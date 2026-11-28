@@ -322,7 +322,7 @@
       zones: [
         // 广场地面必须排第一：它在 zones 里先画，后面的楼阁 / 摊位才压得上去
         // 同时兼作速度区：人挤着看货，走不快（speed 只降步速，不挡人）
-        { kind: 'paved', x: -340, y: -250, w: 680, h: 706, speed: 0.94, name: '青砖广场' },
+        { kind: 'paved', x: -340, y: -250, w: 680, h: 900, speed: 0.94, name: '青砖广场' },
         { kind: 'house', x: 118,  y: -352, w: 240, h: 186, block: true, name: '谷中楼阁' },
         { kind: 'house', x: -344, y: -340, w: 190, h: 156, block: true, name: '西侧楼阁' },
         { kind: 'stonelamp', x: -150, y: -170, w: 132, h: 62, name: '青铜灯盏' },
@@ -1220,7 +1220,17 @@
         'body.story-stage-on #parryBtn,body.story-stage-on #chatBtn,' +
         'body.story-stage-on #skillrow,body.story-stage-on #banner,' +
         'body.story-stage-on #fsHint,body.story-stage-on #ver' +
-        '{opacity:0 !important;pointer-events:none !important;}';
+        '{opacity:0 !important;pointer-events:none !important;}' +
+        // 构图：对话框压扁、贴到中下部，把画面中上部让给剧情主体（人物 / 布景）。
+        // 只在剧情层生效（body.story-stage-on），战斗图普通对白不受影响。
+        'body.story-stage-on #dialog{padding-bottom:3.5%;}' +
+        'body.story-stage-on #dialogbox{width:88%;max-width:436px;padding:10px 16px 8px;box-shadow:0 6px 22px rgba(0,0,0,.55);}' +
+        'body.story-stage-on #dialogText{font-size:15px;line-height:1.62;min-height:40px;}' +
+        'body.story-stage-on #dialogSpeaker{font-size:15px;margin-bottom:5px;letter-spacing:1px;}' +
+        'body.story-stage-on #dialogHint{margin-top:2px;}' +
+        'body.story-stage-on #dialogFace{width:46px;height:52px;top:8px;left:8px;}' +
+        'body.story-stage-on #dialogFace canvas{height:42px;}' +
+        'body.story-stage-on #dialogbox.has-face{padding-left:62px;}';
       document.head.appendChild(styleEl);
     }
     document.body.classList.add('story-stage-on');
@@ -1267,11 +1277,15 @@
     if (typeof a.gait === 'number') p.gait = a.gait;
   }
 
+  // 构图上抬：对话框压在中下部后，把整台演出往上挪，人物落在画面中上部，
+  // 下沿留给对白 —— 台上是景，台下是词，两不相压。
+  // 只动镜头（cam 是主画布与剧情层共用的），世界坐标、走位、挡路判定全不碰。
+  var FRAME_LIFT = 72;
   function applyCam() {
     var g = G();
     if (!P || !g) return;
     g.cam.x = P.baseCam.x + P.cam.x;
-    g.cam.y = P.baseCam.y + P.cam.y;
+    g.cam.y = P.baseCam.y + P.cam.y + FRAME_LIFT;
   }
 
   function inRect(x, y, z) { return x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h; }
