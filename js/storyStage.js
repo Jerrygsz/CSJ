@@ -20,6 +20,9 @@
     qixuan: {
       canon: '第一卷·七玄门（第1~8章：彩霞山入门试、炼骨崖结绳、墨大夫带入神手谷药庐，授无名口诀〈后称长春功〉）',
       title: '彩霞山 · 炼骨崖',
+      // 剧情演完接着教学战（山道山兽挡路）：战斗沿用这片布景 —— 按原著就是
+      // 彩霞山山道上的小范围遭遇，小地图口径，不另起大战场。
+      battleScenery: true,
       zones: [
         { kind: 'house',  x: -300, y: -120, w: 100, h: 70,  block: true,  name: '五里沟旧屋' },
         { kind: 'house',  x: -190, y: -95,  w: 80,  h: 60,  block: true,  name: '青牛镇客舍' },
@@ -1133,6 +1136,8 @@
 
   var P = null;
   var cv = null, ctx = null, styleEl = null, raf = 0, lastT = 0, nextQueued = false;
+  // 剧情图接战：把开演时的世界原点记下来，战斗背板（drawBattleScene）按同一坐标系画
+  var battleOrigin = {};
 
   var API = {
     force: false,
@@ -1157,7 +1162,31 @@
     stop: stop,
     skip: skip,
     tick: tick,
-    state: state
+    state: state,
+    // 剧情布景战斗背板：把 zones 直接画进主画布（世界坐标系，主画布已 translate 到世界）。
+    // 用于「剧情演完紧接着战斗」的图（battleScenery: true）：战斗不再打在地图原生地形上，
+    // 而是沿用剧情动画里的同一片布景 —— 该小范围战斗的就小地图，按原著口径。
+    drawBattleScene: function (tc, mapId) {
+      var st = STAGES[mapId];
+      if (!st || !st.battleScenery || !tc) return false;
+      var o = battleOrigin[mapId];
+      if (!o) {
+        // 兜底：QA/webdriver 通道没走过 StoryStage.start，就用当前主角落点当原点
+        // （进图原点本来就是固定的地图出生点，两者一致）
+        var f2 = FR(), g2 = f2 && f2.G, pp = g2 && g2.player;
+        if (!pp) return false;
+        o = { x: pp.x, y: pp.y };
+        battleOrigin[mapId] = o;
+      }
+      var saved = ctx; ctx = tc;
+      try {
+        for (var i = 0; i < st.zones.length; i++) {
+          var z = st.zones[i];
+          drawZone(z, o.x + z.x, o.y + z.y);
+        }
+      } finally { ctx = saved; }
+      return true;
+    }
   };
 
   function cloneZone(z) {
@@ -1220,17 +1249,10 @@
         'body.story-stage-on #parryBtn,body.story-stage-on #chatBtn,' +
         'body.story-stage-on #skillrow,body.story-stage-on #banner,' +
         'body.story-stage-on #fsHint,body.story-stage-on #ver' +
-        '{opacity:0 !important;pointer-events:none !important;}' +
-        // 构图：对话框压扁、贴到中下部，把画面中上部让给剧情主体（人物 / 布景）。
-        // 只在剧情层生效（body.story-stage-on），战斗图普通对白不受影响。
-        'body.story-stage-on #dialog{padding-bottom:3.5%;}' +
-        'body.story-stage-on #dialogbox{width:88%;max-width:436px;padding:10px 16px 8px;box-shadow:0 6px 22px rgba(0,0,0,.55);}' +
-        'body.story-stage-on #dialogText{font-size:15px;line-height:1.62;min-height:40px;}' +
-        'body.story-stage-on #dialogSpeaker{font-size:15px;margin-bottom:5px;letter-spacing:1px;}' +
-        'body.story-stage-on #dialogHint{margin-top:2px;}' +
-        'body.story-stage-on #dialogFace{width:46px;height:52px;top:8px;left:8px;}' +
-        'body.story-stage-on #dialogFace canvas{height:42px;}' +
-        'body.story-stage-on #dialogbox.has-face{padding-left:62px;}';
+        '{opacity:0 !important;pointer-events:none !important;}';
+      // 构图：对话框压扁、走到下半部中间（不贴底），画面让给剧情主体。
+      // 样式本体在 css/style.css 全局生效（战斗图对白与剧情对白同一套）；
+      // 这里只保留剧情层特有的：遮罩透地 + 战斗 HUD 全退。
       document.head.appendChild(styleEl);
     }
     document.body.classList.add('story-stage-on');
@@ -3097,6 +3119,7 @@
       origin: { x: p.x, y: p.y },
       heroDir: p.dir || 1,
       baseCam: { x: g.cam.x, y: g.cam.y },
+      battleOrigin: null,   // 记录在下方
       cam: { x: 0, y: 0 }, camFrom: { x: 0, y: 0 }, camTo: { x: 0, y: 0 },
       weather: null, fade: 0, clock: 0,
       // 场调：indoor 会把整屏压成暖褐暗场 + 中心灯烛光，室内戏才不像站在野地里
@@ -3111,6 +3134,8 @@
       replay: !!opts.replay,
       view: null
     };
+    // 剧情图接战：记下这局开演原点（同图重进会刷新），战斗背板用同一坐标系
+    battleOrigin[mapId] = { x: P.origin.x, y: P.origin.y };
     g.state = 'dialog';
     if (P.drawHero) g.hideHero = true;
     // 地上不留战斗残留：灵石 / 灵草 / 掉落物都不该出现在小人剧情里

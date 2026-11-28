@@ -10552,6 +10552,12 @@
     // 与 px.grain 同款 createPattern，纯视觉，不进 G.zones / G.hazards。
     // sc3 已在纸底阶段取得并复用（ensureScenery3 带缓存，热路径只是一次字符串比较）
     if (sc3.on && sc3.terrainPat) { ctx.fillStyle = sc3.terrainPat; ctx.fillRect(G.cam.x, G.cam.y, W, H); }
+    // 剧情图接战（battleScenery）：教学战等「剧情演完紧接着战斗」的图，
+    // 战斗沿用剧情动画里的同一片布景 —— zones 画进主画布世界层，敌人与主角都压在布景之上。
+    // 按原著定大小：小范围遭遇（如七玄门山道山兽）就留在剧情小地图里，不另起大战场。
+    if (G.trial && window.StoryStage && window.StoryStage.drawBattleScene) {
+      window.StoryStage.drawBattleScene(ctx, G.mapId);
+    }
 
     // 性能优化·视口裁剪：相机视野矩形（含安全边距）。屏外实体不绘制 —— 纯渲染优化，零视觉变化。
     const _vw = W / PR, _vh = H / PR;
