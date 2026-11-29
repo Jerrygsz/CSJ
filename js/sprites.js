@@ -1992,6 +1992,13 @@
       '...KSSSSK...', '..KGGGGGGK..', '.KGgGGGGgGK.', '.KGgGBBGgGK.', '..KgGGGGgK..',
       '..KGGKKGGK..', '..KGK..KGK..', '..KGK..KGK..', '..KKK..KKK..'
     ] },
+    // 叶师叔：ch144~145「姓叶」的灰衣老者，筑基修士、黄枫谷实权，用灵石法器换走韩立的
+    // 筑基丹。灰袍 + 花白发顶，和颜悦色但眼里在算账——别画成恶相，他是笑着压价的。
+    { name: 'yeshishu', label: '叶师叔', pal: { K, H: '#c9c4b6', S: '#d8b088', G: '#8a8a84', g: '#5e5e58', B: '#6e6a60' }, rows: [
+      '....KKKK....', '...KHHHHK...', '..KHHHHHHK..', '..KSSSSSSK..', '..KSKSSKSK..',
+      '...KSSSSK...', '..KGGGGGGK..', '.KGgGGGGgGK.', '.KGgGBBGgGK.', '..KgGGGGgK..',
+      '..KGGKKGGK..', '..KGK..KGK..', '..KGK..KGK..', '..KKK..KKK..'
+    ] },
     { name: 'tianbuli', label: '田卜离', pal: { K, H: '#303038', S: '#dfc4a8', G: '#b8b8ae', g: '#898980', B: '#6a6a62' }, rows: [
       '....KKKK....', '...KHHHHK...', '..KHHHHHHK..', '..KSSSSSSK..', '..KSKSSKSK..',
       '...KSSSSK...', '..KGGGGGGK..', '.KGgGGGGgGK.', '.KGgGBBGgGK.', '..KgGGGGgK..',

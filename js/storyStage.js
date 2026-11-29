@@ -757,6 +757,106 @@
         { t: 'fade', from: 0, to: 1, dur: 0.5, label: '收场' }
       ]
     },
+    huangfeng: {
+      canon: '第二卷·入黄枫谷（第144~145章原著：王师弟引见叶姓老者——黄枫谷实权筑基修士，掌门钟灵道'
+        + '让出一粒筑基丹，叶师叔以灵石法器换丹、许韩立自择一门差事，韩立挑了人人躲着走的青石岭'
+        + '百药园。开场六句「万小山散会山道被劫」为本作补写演绎，原著中万家自太南谷后无下文，'
+        + '用作「修仙界第一课」的转折铺垫；测灵碑 / 四灵根伪灵根 / 升仙令入门为原著口径）',
+      title: '黄枫谷 · 山门与换丹',
+      zones: [
+        /* ── 一·太南谷外山道（黄昏，劫道） ── */
+        { kind: 'ground', x: -360, y: -560, w: 900, h: 1200, name: '太南山道' },
+        { kind: 'pine',   x: -300, y: -300, w: 170, h: 240, speed: 0.86, name: '道旁老松' },
+        { kind: 'pine',   x: 260,  y: -260, w: 150, h: 210, speed: 0.88, name: '林口孤松' },
+        /* ── 二·黄枫谷山门（另一头，测灵） ── */
+        /* ── 二·黄枫谷山门（另一头，测灵）── 屏幕位 ≈ zone.x + 240 - dx(dx=820) */
+        { kind: 'paved',  x: 500,  y: -300, w: 760, h: 1000, speed: 0.96, name: '山门广场' },
+        { kind: 'wall',   x: 480,  y: -420, w: 800, h: 260, block: true, name: '黄枫谷照壁' },
+        { kind: 'stele',  x: 750,  y: -120, w: 60,  h: 96,  block: true, name: '测灵碑' },
+        { kind: 'stall',  x: 640,  y: 160,  w: 92,  h: 56,  block: true, name: '山门杂摊' },
+        /* ── 三·山门客舍（室内，换丹）── 屏幕位 ≈ zone.x + 240 - dx(dx=1860) */
+        { kind: 'floor',  x: 1540, y: -520, w: 800, h: 1040, name: '山门客舍' },
+        { kind: 'wall',   x: 1520, y: -520, w: 840, h: 170, block: true, name: '客舍后壁' },
+        { kind: 'table',  x: 1720, y: -20,  w: 110, h: 34,  block: true, name: '客舍条案' },
+        { kind: 'candle', x: 1738, y: -66,  w: 72,  h: 42,  name: '案上红烛' },
+        { kind: 'chair',  x: 1960, y: -6,   w: 44,  h: 16,  name: '客位交椅' },
+        { kind: 'screen', x: 2120, y: -72,  w: 100, h: 72,  block: true, name: '厅后折屏' },
+        { kind: 'lamp',   x: 1650, y: -330, w: 150, h: 95,  name: '舍上灯烛' }
+      ],
+      actors: [
+        { id: 'hanli',       x: -180, y: 20, dir: 1,  spr: 'hanli',       scale: 1.70, show: true },
+        { id: 'wanshanxiao', x: -96,  y: 30, dir: 1,  spr: 'wanshanxiao', scale: 1.48, show: false },
+        { id: 'ze1',         x: -30,  y: 12, dir: -1, spr: 'bandit',      scale: 1.54, show: false },
+        { id: 'ze2',         x: 30,   y: 26, dir: -1, spr: 'bandit',      scale: 1.50, show: false },
+        { id: 'ze3',         x: 84,   y: 18, dir: -1, spr: 'bandit',      scale: 1.52, show: false },
+        { id: 'zhishi',      x: 860,  y: 16, dir: -1, spr: 'zhishi',      scale: 1.52, show: false },
+        { id: 'yeshishu',    x: 1940, y: 20, dir: -1, spr: 'yeshishu',    scale: 1.78, show: false }
+      ],
+      steps: [
+        /* ── 一·山道黄昏 ── */
+        { t: 'weather', kind: 'clear', speed: 1, label: '散会那日的山道' },
+        { t: 'fade', from: 1, to: 0, dur: 0.5, label: '亮灯' },
+        { t: 'actor', who: 'wanshanxiao', show: true, x: -96, y: 30, rot: 1.42, label: '万小山趴在石头边上' },
+        { t: 'prop',  x: -76, y: 40, n: 'pouch', s: 1.1, label: '包袱被人扯开' },
+        { t: 'say', li: [0], label: '一声闷响' },
+        { t: 'say', li: [1], label: '韩立认出万小山' },
+        { t: 'walk', who: 'hanli', to: [-110, 16], speed: 110, dur: 1.4, label: '韩立赶上前' },
+        { t: 'actor', who: 'ze1', show: true, label: '三个散修' },
+        { t: 'actor', who: 'ze2', show: true, label: '劫道的' },
+        { t: 'actor', who: 'ze3', show: true, label: '一人逃进林子' },
+        { t: 'say', li: [2], label: '小子，装没看见，走你的路' },
+        { t: 'act',  who: 'hanli', anim: 'slash', dir: 1, dur: 0.9, label: '先动手的那一个没料到韩立会出手' },
+        { t: 'actor', who: 'ze2', rot: 1.5, y: 10, label: '第一个倒下' },
+        { t: 'actor', who: 'ze1', rot: -1.5, y: -6, label: '第二个倒下' },
+        { t: 'walk', who: 'ze3', to: [330, -60], speed: 190, dur: 1.5, label: '一人钻进林子' },
+        { t: 'actor', who: 'ze3', show: false, label: '没进林子' },
+        { t: 'say', li: [3], label: '三个人，先动手的没料到' },
+        { t: 'say', li: [4], label: '还望多照应——这话说出去才几日' },
+        { t: 'act',  who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '盯着林口' },
+        { t: 'say', li: [5], label: '修仙界的第一课' },
+        { t: 'fade', from: 0, to: 1, dur: 0.45, label: '离了山道' },
+        /* ── 二·黄枫谷山门 ── */
+        { t: 'actor', who: 'hanli', x: 760, y: 30, dir: 1, label: '韩立到黄枫谷山门' },
+        { t: 'actor', who: 'wanshanxiao', show: false, label: '万小山不再出场' },
+        { t: 'prop', clear: true, label: '清道具' },
+        { t: 'actor', who: 'zhishi', show: true, label: '执事在测灵碑前' },
+        { t: 'cam', dx: 820, dy: 0, dur: 0.2, label: '镜头交到山门' },
+        { t: 'fade', from: 1, to: 0, dur: 0.5, label: '山门的日光' },
+        { t: 'say', li: [6], label: '黄枫谷，测灵碑泛着微光' },
+        { t: 'act',  who: 'zhishi', anim: 'refuse', dir: -1, dur: 1.0, label: '执事摇头，手抬起来要摆手' },
+        { t: 'say', li: [7], label: '四灵根，缺金，伪灵根' },
+        { t: 'prop', who: 'hanli', n: 'order', hand: 1, s: 1.15, label: '升仙令出袖' },
+        { t: 'say', li: [8], label: '七派认令不认人' },
+        { t: 'act',  who: 'zhishi', anim: 'bow', dir: -1, dur: 0.9, label: '执事脸色变了' },
+        { t: 'say', li: [9], label: '持令入门，配发筑基丹，自择差事' },
+        { t: 'say', li: [10], label: '丹还没到手，先来了人' },
+        { t: 'fade', from: 0, to: 1, dur: 0.45, label: '进客舍' },
+        /* ── 三·山门客舍，换丹 ── */
+        { t: 'actor', who: 'hanli', x: 1860, y: 28, dir: 1, label: '韩立立在客舍中' },
+        { t: 'actor', who: 'zhishi', show: false, label: '执事不进客舍' },
+        { t: 'prop', who: 'hanli', n: null, label: '令牌收袖' },
+        { t: 'actor', who: 'yeshishu', show: true, label: '叶师叔到了' },
+        { t: 'cam', dx: 1860, dy: -8, dur: 0.2, label: '镜头交到客舍' },
+        { t: 'fade', from: 1, to: 0, dur: 0.5, label: '客舍的灯' },
+        { t: 'say', li: [11], label: '这枚丹，陆鸣远正等着' },
+        { t: 'act',  who: 'yeshishu', anim: 'gaze', dir: -1, dur: 1.0, label: '打量韩立' },
+        { t: 'say', li: [12], label: '灰衣老者，姓叶，筑基修士' },
+        { t: 'say', li: [13], label: '一枚丹，换灵石法器，差事任挑' },
+        { t: 'act',  who: 'yeshishu', anim: 'point', dir: -1, dur: 0.9, label: '这买卖不亏' },
+        { t: 'say', li: [14], label: '不亏？我算了三息' },
+        { t: 'act',  who: 'hanli', anim: 'fist', dir: 1, dur: 0.9, label: '差事我自己挑' },
+        { t: 'say', li: [15], label: '差事我自己挑' },
+        { t: 'say', li: [16], label: '挑了青石岭百药园' },
+        { t: 'act',  who: 'yeshishu', anim: 'refuse', dir: -1, dur: 0.9, label: '叶师叔略一错愕，随即应下' },
+        { t: 'say', li: [17], label: '躲着走才好' },
+        { t: 'walk', who: 'yeshishu', to: [2300, 6], speed: 46, dur: 1.8, label: '叶师叔告辞' },
+        { t: 'actor', who: 'yeshishu', show: false, label: '灵石后来只给了一半' },
+        { t: 'say', li: [18], label: '灵石法器只给了一半' },
+        { t: 'act',  who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '没去要' },
+        { t: 'say', li: [19], label: '等我结丹再说' },
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '收场' }
+      ]
+    },
     xiaoxiang: {
       canon: '第二卷·嘉元城（第119~122章：孙二狗打探到沈重山每日下午必去西城潇湘院；韩立一句「全杀了就是」定下夺帮之计，'
         + '把曲魂与引魂钟交给孙二狗，又放云翅鸟盯着他；韩立扮作替李二跑腿的小厮，捧托盘送酒菜进包房，'

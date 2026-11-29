@@ -71,7 +71,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yelang', 'xuesestory']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'huangfeng', 'yelang', 'xuesestory']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -385,6 +385,30 @@ for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', '
     const yyCams = st.steps.filter(s => s.t === 'cam').map(s => s.dx || 0);
     ok(yyCams.some(v => v >= 800),
        '有一拍 cam 把机位从园门口搬到药田角（dx ≥ 800）', yyCams);
+  } else if (id === 'huangfeng') {
+    const spr = st.actors.map(a => a.spr);
+    ok(spr.includes('yeshishu') && st.actors.some(a => a.id === 'zhishi'),
+       '叶师叔与测灵执事都要真人到场（ch144~145 换丹与入门两场缺一不可）', spr);
+    ok(spr.includes('bandit') && st.actors.some(a => a.id === 'wanshanxiao'),
+       '山道劫杀三名散修与万小山都要到场（补写演绎，canon 注明非原著原文）', spr);
+    ok(kinds.includes('stele') && kinds.includes('paved') && kinds.includes('floor'),
+       '测灵碑 / 山门广场 / 客舍地板三处布景都要在（测灵与换丹不能站在野地里）', kinds);
+    const txt = (stories.huangfeng || []).map(l => l[1]).join('');
+    ok(/升仙令/.test(txt) && /四灵根/.test(txt) && /伪灵根/.test(txt),
+       '入门三件套：升仙令 / 四灵根 / 伪灵根（ch141~144 原著口径）', null);
+    ok(/陆鸣远/.test(txt) && /百药园/.test(txt),
+       '换丹两件套：丹是给陆鸣远留的 / 差事挑了百药园（ch144~145 原著口径）', null);
+    const orderOut = st.steps.findIndex(s => s.t === 'prop' && s.n === 'order' && s.who === 'hanli');
+    const bowZhi = st.steps.findIndex(s => s.t === 'act' && s.who === 'zhishi' && s.anim === 'bow');
+    ok(orderOut > 0 && bowZhi > orderOut, '升仙令先出袖，执事脸色才变', { orderOut, bowZhi });
+    const yeIn = st.steps.findIndex(s => s.t === 'actor' && s.who === 'yeshishu' && s.show);
+    const fistMe = st.steps.findIndex(s => s.t === 'act' && s.who === 'hanli' && s.anim === 'fist');
+    ok(yeIn > 0 && fistMe > yeIn, '叶师叔先到场，韩立才抱拳应下差事', { yeIn, fistMe });
+    const hfCams = st.steps.filter(s => s.t === 'cam').map(s => s.dx || 0);
+    ok(hfCams.some(v => v >= 800) && hfCams.some(v => v >= 1800),
+       '三场两跳：山道 → 山门（dx ≥ 800）→ 客舍（dx ≥ 1800）', hfCams);
+    ok(st.actors.some(a => a.id === 'ze3') && st.steps.some(s => s.t === 'walk' && s.who === 'ze3'),
+       '第三个散修是走进林子而不是原地消失（原著口径：一人逃进林子）', null);
   }
 }
 
@@ -424,7 +448,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yelang', 'xuesestory']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'huangfeng', 'yelang', 'xuesestory']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }

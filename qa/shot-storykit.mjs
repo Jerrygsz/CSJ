@@ -68,7 +68,14 @@ const shots = [
   ['duba', '暖阳宝玉在此，当场两讫', 0.40, 'duba-jade'],
   ['yaoyuan', '韩立挑中百药园', 0.45, 'yy-choice'],
   ['yaoyuan', '马师伯嫌他年轻功力差', 0.45, 'yy-mashi'],
-  ['yaoyuan', '子夜，瓶口凝出一滴绿液', 0.45, 'yy-bottle']
+  ['yaoyuan', '子夜，瓶口凝出一滴绿液', 0.45, 'yy-bottle'],
+  ['huangfeng', '小子，装没看见，走你的路', 0.40, 'hf-robbery'],
+  ['huangfeng', '三个人，先动手的没料到', 0.40, 'hf-kill'],
+  ['huangfeng', '四灵根，缺金，伪灵根', 0.45, 'hf-stele'],
+  ['huangfeng', '七派认令不认人', 0.40, 'hf-order'],
+  ['huangfeng', '这枚丹，陆鸣远正等着', 0.45, 'hf-yee'],
+  ['huangfeng', '一枚丹，换灵石法器，差事任挑', 0.45, 'hf-deal'],
+  ['huangfeng', '等我结丹再说', 0.45, 'hf-end']
 ];
 
 const b = await chromium.launch({ channel: 'chrome' });

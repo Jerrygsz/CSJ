@@ -394,6 +394,29 @@
           cam:{ z:[1.10,1.00], x:[0,-2], y:[-2,0] } }
       ]
     },
+    // 黄枫谷山门：山道劫杀（补写）→ 测灵碑 → 叶师叔换丹挑差事。只作剧目登记 / 旧插画兜底，
+    // 真实玩家与洞府回顾由 StoryStage 分流到主画布层。
+    huangfeng: {
+      title: '卷二 · 黄枫谷山门', sub: '测灵 · 换丹 · 挑差事', seal: '入园',
+      shots: [
+        { id:0, t:0,    dur:2.6, kind:'chapter', scene:'hill', fx:'unroll',
+          cam:{ z:[1.00,1.05], x:[0,-6], y:[0,0] }, label:'卷二 · 黄枫谷山门' },
+        { id:1, t:2.6,  dur:3.0, scene:'hill', actors:[['hanli','L'],['wanshanxiao','R']], fx:'ink', li: 1,
+          cam:{ z:[1.05,1.14], x:[-6,-14], y:[0,-6] } },
+        { id:2, t:5.6,  dur:3.0, scene:'hill', actors:[['hanli','L']], fx:'seal', li: 4,
+          cam:{ z:[1.14,1.18], x:[-14,-4], y:[-6,0] } },
+        { id:3, t:8.6,  dur:3.0, scene:'gate', actors:[['hanli','L']], fx:'ink', li: 7,
+          cam:{ z:[1.00,1.12], x:[8,-4], y:[0,-6] } },
+        { id:4, t:11.6, dur:3.0, scene:'gate', actors:[['hanli','L'],['zhishi','R']], fx:'glow', li: 9,
+          cam:{ z:[1.12,1.16], x:[-4,6], y:[-6,0] } },
+        { id:5, t:14.6, dur:3.2, scene:'hut', actors:[['hanli','L'],['yeshishu','R']], fx:'dim', li: 13,
+          cam:{ z:[1.02,1.12], x:[0,4], y:[0,-4] } },
+        { id:6, t:17.8, dur:3.0, scene:'hut', actors:[['hanli','L'],['yeshishu','R']], fx:'ink', li: 15,
+          cam:{ z:[1.12,1.18], x:[4,-4], y:[-4,0] } },
+        { id:7, t:20.8, dur:3.2, scene:'hill', actors:[['hanli','L']], fx:'roll', li: 19,
+          cam:{ z:[1.18,1.00], x:[-4,0], y:[0,0] } }
+      ]
+    },
     // 野狼帮之围：七玄门后期人物在战斗地图当群众演员；这里只作剧目登记 / 旧插画兜底，
     // 真实玩家与洞府回顾都由 StoryStage 分流到主画布层（见 game.js replayStoryLive）。
     yelang: {
