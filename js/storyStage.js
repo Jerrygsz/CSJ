@@ -757,6 +757,82 @@
         { t: 'fade', from: 0, to: 1, dur: 0.5, label: '收场' }
       ]
     },
+    yaopu: {
+      canon: '第二卷·黄枫谷（第212章《恍然》：禁地归来、马师伯「如同见了鬼一样」、百药园重新交予韩立；'
+        + '第152章黄铜瓶只能把绿液从一刻钟存到一整天；第25章原文「黄龙草叶子有些发紫，苦莲花竟然开了'
+        + '九个花瓣，忘忧果的果皮变成了黑色」；第221章「从百药园里搜集的奇花异草种子」另辟药园）。'
+        + '补写演绎两处：本图把玉髓芝、紫猴花、天灵果三株主药苗栽进西北角这一畦、以及灵猿摸进来扒土 —— '
+        + '原著没有这两笔，灵猿是本图 boss，栽苗是照「主药一株都没有」做的推演，均非原著原文',
+      title: '青石岭 · 百药园西北角',
+      opaque: true,
+      zones: [
+        // 支线图是单屏：机位死在 cam.x=-240，屏幕位 ≈ 世界 x + 240（实测，y 近似 1:1）。
+        // 全幅可用的世界 x 只有 -240~240，东西一律按「屏幕位」反推摆。
+        // 一版实拍教训：只铺三畦、屋脚又抬得太高，画面下半整块空着、茅屋像悬空的凉棚。
+        // 现在四畦铺满上下两层（畦1/2 在上、畦3/4 压在下缘），药案挪到左下前景把空角补掉。
+        { kind: 'ground', x: -300, y: -640, w: 900,  h: 1240, name: '药园夯土' },
+        // 竹林在单屏里只剩几根竖竿，读出来像一道木栅栏；东边这一角改用松树压住上缘。
+        // 松树的树干从 y+h 往上量，h 一高就甩出两根几十像素的枯竿挂在树冠下面，所以只留树冠。
+        // 西边不放树：hut 的墙身只有三成暗色（半透明），树在墙后仍会透出来，像长在屋顶上。
+        { kind: 'pine',   x: 200,  y: -300, w: 150,  h: 180,  name: '园东老松' },
+        // 茅屋用 hut 不用 shed：shed 只画一片檐 + 两根细柱，撑到 190 宽就成了一把大凉伞。
+        // 屋脚收到 y=-96（与绿液区那一畦的上沿齐），下缘被畦挡住，才不像一块悬在半空的灰板。
+        { kind: 'hut',    x: -250, y: -266, w: 190,  h: 170,  block: true, name: '园中茅屋' },
+        { kind: 'herb',   x: -190, y: -96,  w: 180,  h: 190,  name: '绿液区这一畦' },
+        { kind: 'herb',   x: 20,   y: -90,  w: 190,  h: 180,  name: '隔壁老畦' },
+        { kind: 'herb',   x: -170, y: 110,  w: 210,  h: 150,  speed: 0.88, name: '畦前矮药' },
+        { kind: 'herb',   x: 60,   y: 100,  w: 170,  h: 160,  name: '东头新畦' },
+        { kind: 'table',  x: -230, y: 42,   w: 90,   h: 32,   name: '畦边药案' }
+      ],
+      actors: [
+        { id: 'hanli', x: 200,  y: 12, dir: -1, spr: 'hanli',  scale: 1.70, show: true },
+        { id: 'mashi', x: -168, y: -2, dir: 1,  spr: 'mashibo', scale: 1.66, show: false },
+        { id: 'ape',   x: 252,  y: 8,  dir: -1, spr: 'ape',     scale: 2.80, show: false }
+      ],
+      steps: [
+        { t: 'weather', kind: 'clear', speed: 1, label: '禁地回来的第二日' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '白雾重新围拢' },
+        { t: 'actor', who: 'mashi', show: true, label: '马师伯在茅屋前等着' },
+        { t: 'prop', x: -206, y: 22, n: 'basket', s: 1.3, label: '药篓搁在畦边' },
+        { t: 'walk', who: 'hanli', to: [-30, 12], speed: 145, dur: 1.6, label: '沿畦间小路进来' },
+        { t: 'say', li: [0], label: '禁地回来第二日，马师伯等在园里' },
+        { t: 'act', who: 'mashi', anim: 'point', dir: 1, dur: 1.3, label: '枯手指着他，瞪眼' },
+        { t: 'say', li: [1], label: '「你不但没死，还上交了二十多株灵药」' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: -1, dur: 1.0, label: '韩立拱手' },
+        { t: 'say', li: [2], label: '「弟子只是运气好」' },
+        { t: 'act', who: 'mashi', anim: 'throw', dir: 1, dur: 0.9, label: '把禁制令牌扔回来' },
+        { t: 'act', who: 'hanli', anim: 'pickup', dir: -1, dur: 0.8, label: '伸手接住' },
+        { t: 'say', li: [3], label: '「园子还交给你，你自个儿看着办」' },
+        { t: 'actor', who: 'mashi', show: false, label: '马师伯飞天而去' },
+        { t: 'say', li: [4], label: '西北角那片土，草木比别处高出一头' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.1, label: '目光落到那一畦' },
+        { t: 'cam', dx: 10, dy: 8, dur: 0.9, label: '镜头压到畦边' },
+        { t: 'walk', who: 'hanli', to: [-118, 22], speed: 55, dur: 1.6, label: '走到畦前蹲下' },
+        { t: 'say', li: [5], label: '「三味主药我一株都不敢露在外头」' },
+        { t: 'act', who: 'hanli', anim: 'dig', dir: 1, dur: 1.3, label: '在畦边挖开三个小坑' },
+        { t: 'prop', who: 'hanli', n: 'bottle', hand: 1, s: 1.0, label: '取出巴掌大的小瓶' },
+        { t: 'say', li: [6], label: '三株药苗栽下，一滴绿液落进土里' },
+        { t: 'act', who: 'hanli', anim: 'pour', dir: 1, dur: 1.2, label: '一滴绿液落下去' },
+        { t: 'prop', who: 'hanli', n: null, label: '瓶收回怀里' },
+        { t: 'say', li: [7], label: '「这一畦要是成了，筑基丹就不必看人脸色」' },
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '一夜过去' },
+        { t: 'cam', dx: 14, dy: 2, dur: 0.6, label: '晨光挪了个角度' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '翌日清晨' },
+        { t: 'say', li: [8], label: '黄龙草泛紫、苦莲花九瓣、忘忧果皮黑如墨' },
+        { t: 'act', who: 'hanli', anim: 'herb', dir: 1, dur: 1.2, label: '蹲下去拨开草叶' },
+        { t: 'say', li: [9], label: '「这瓶子催得动的不只是辅药」' },
+        { t: 'fade', from: 0, to: 1, dur: 0.45, label: '入夜' },
+        { t: 'weather', kind: 'mist', speed: 1, label: '夜雾漫进园子' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '当夜' },
+        { t: 'say', li: [10], label: '那一角的土是松的' },
+        { t: 'actor', who: 'ape', show: true, label: '林子里摸进来一团影子' },
+        { t: 'walk', who: 'ape', to: [-40, 26], speed: 180, dur: 1.6, label: '蹲到畦边' },
+        { t: 'act', who: 'ape', anim: 'dig', dir: -1, dur: 1.5, label: '爪子插进土里' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立回头' },
+        { t: 'say', li: [11], label: '「灵猿。它知道这底下有什么」' },
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '收场' }
+      ]
+    },
     huangfeng: {
       canon: '第二卷·入黄枫谷（第144~145章原著：王师弟引见叶姓老者——黄枫谷实权筑基修士，掌门钟灵道'
         + '让出一粒筑基丹，叶师叔以灵石法器换丹、许韩立自择一门差事，韩立挑了人人躲着走的青石岭'
@@ -1768,6 +1844,14 @@
     if (!g) return;
     var w = P.view.w, h = P.view.h;
     ctx.clearRect(0, 0, w, h);
+    // 自带纸底的段落（opaque:true）：先铺一层不透明的宣纸。
+    // 地面那块 zone 本身是半透明的，不垫纸，底下战斗地图的羊皮纸、山形、
+    // 甚至灵草名字的小标签都会整片透上来（实拍里「子夜花」就悬在药案前）。
+    if (P.opaque) {
+      var pp = (window.MAP_CODEX_STYLE && window.MAP_CODEX_STYLE.paper && window.MAP_CODEX_STYLE.paper.base) || '#ddd6c3';
+      ctx.fillStyle = pp;
+      ctx.fillRect(0, 0, w, h);
+    }
     drawZones(g);
     // 场调压在「地面之后、人物之前」：地面是不透明的，场调画在前面会被整片盖掉
     // （曾经 indoor / dusk 一点效果都没有，就是因为顺序反了）；放在人物之前，
@@ -3479,6 +3563,9 @@
       weather: null, fade: 0, clock: 0,
       // 场调：indoor 会把整屏压成暖褐暗场 + 中心灯烛光，室内戏才不像站在野地里
       tone: st.tone || '',
+      // 纸底：默认透明，让没铺地面的段落（qixuan 山门 / yelang）继续用战斗地图当背景；
+      // 自带地面的段落可以置 opaque:true，把底下的战斗地图彻底盖掉。
+      opaque: !!st.opaque,
       // 实色地面（floor 室内石砖 / paved 青砖广场）会整块盖住主画布画的主角，
       // 只留一个淡影 —— 凡是铺了实色地面的段落，韩立都交回本层自己画。
       drawHero: !!(st.tone || (st.zones || []).some(function (z) {
@@ -3495,6 +3582,9 @@
     if (P.drawHero) g.hideHero = true;
     // 地上不留战斗残留：灵石 / 灵草 / 掉落物都不该出现在小人剧情里
     g.storyClean = true;
+    // 进图那一刻掉落物的飘字（「于夜花」之类）也一并掐掉 —— 它是 DOM 之上的浮字，
+    // 剧情层盖不住它，实拍里就这么悬在药案前。
+    if (g.texts) g.texts.length = 0;
     g.camLag = null; g.shake = 0; g.flash = 0;
     g.dialogLines = null; g.dialogEnd = null; g.dialogId = null; g.dialogIdx = 0;
     g.dialogSynced = false; g.dialogIsChoice = false;

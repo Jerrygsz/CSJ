@@ -394,6 +394,27 @@
           cam:{ z:[1.10,1.00], x:[0,-2], y:[-2,0] } }
       ]
     },
+    // 百药园绿液区：禁地归来、马师伯「见了鬼」、三株主药苗下土。只作剧目登记 / 旧插画兜底，
+    // 真实玩家与洞府回顾由 StoryStage 分流到主画布层（见 game.js replayStoryLive）。
+    yaopu: {
+      title: '卷二 · 百药园绿液区', sub: '禁地归来 · 栽苗 · 催熟', seal: '催药',
+      shots: [
+        { id:0, t:0,    dur:2.6, kind:'chapter', scene:'herb', fx:'unroll',
+          cam:{ z:[1.00,1.05], x:[0,2], y:[0,0] }, label:'卷二 · 百药园绿液区' },
+        { id:1, t:2.6,  dur:3.2, scene:'hut', actors:[['hanli','L'],['mashibo','R']], fx:'ink', li: 1,
+          cam:{ z:[1.05,1.12], x:[2,0], y:[0,-2] } },
+        { id:2, t:5.8,  dur:3.0, scene:'herb', actors:[['hanli','L']], fx:'dim', li: 4,
+          cam:{ z:[1.12,1.16], x:[0,2], y:[-2,-4] } },
+        { id:3, t:8.8,  dur:3.4, scene:'herb', actors:[['hanli','L']], fx:'glow', li: 6,
+          cam:{ z:[1.16,1.22], x:[2,0], y:[-4,-2] } },
+        { id:4, t:12.2, dur:3.0, scene:'herb', actors:[['hanli','L']], fx:'seal', li: 8,
+          cam:{ z:[1.22,1.18], x:[0,2], y:[-2,0] } },
+        { id:5, t:15.2, dur:3.0, scene:'herb', actors:[['hanli','L']], fx:'mist', li: 10,
+          cam:{ z:[1.18,1.14], x:[2,0], y:[0,-2] } },
+        { id:6, t:18.2, dur:3.2, scene:'forest', actors:[['hanli','L']], fx:'roll', li: 11,
+          cam:{ z:[1.14,1.00], x:[0,-2], y:[-2,0] } }
+      ]
+    },
     // 黄枫谷山门：山道劫杀（补写）→ 测灵碑 → 叶师叔换丹挑差事。只作剧目登记 / 旧插画兜底，
     // 真实玩家与洞府回顾由 StoryStage 分流到主画布层。
     huangfeng: {
@@ -1062,7 +1083,9 @@
       var g = elScene.getContext('2d');
       g.clearRect(0, 0, 480, 864);
       g.imageSmoothingEnabled = true;
-      g.drawImage(sceneCache[key], 0, 0);
+      // SCENE_KEYS 只预烘那九张；后加的段用了表外的键（如 night）就按需补烘一张底板，
+      // 否则取到 undefined，drawImage 直接抛错。
+      g.drawImage(sceneCache[key] || (sceneCache[key] = bake(key)), 0, 0);
     }
   }
   function setActors(sh) {
@@ -1072,7 +1095,9 @@
       if (!want) { el.classList.remove('in'); return; }
       var cv = el.firstElementChild, g = cv.getContext('2d');
       g.clearRect(0, 0, 190, 320);
-      g.drawImage(actorCache[want], 0, 0);
+      // 演员按需烘焙：预烘的只有 hanli/mo/zhangtie，后加的段（mashibo / yuzhishi / yeshishu）
+      // 若只在 act 里点名就会取到 undefined，drawImage 直接抛错。缺的在这儿补烘一次。
+      g.drawImage(actorCache[want] || (actorCache[want] = bakeActor(want)), 0, 0);
       el.classList.add('in');
     }
     apply(elActorL, wantL); apply(elActorR, wantR);

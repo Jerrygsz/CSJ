@@ -71,7 +71,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -438,6 +438,27 @@ for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', '
     const hxClear = st.steps.findIndex(s => s.t === 'prop' && s.clear);
     ok(hxOre > 0 && hxSay > hxOre && hxClear > hxSay,
        '黑铁先摊上桌，散修才报价，拿了铁再清摊（顺序反了就成空桌报价）', { hxOre, hxSay, hxClear });
+  } else if (id === 'yaopu') {
+    ok(kinds.includes('herb') && kinds.includes('hut') && kinds.includes('table'),
+       '药畦 / 园中茅屋 / 畦边药案三样都要在（绿液区得看得见畦和屋）', kinds);
+    ok(st.actors.some(a => a.spr === 'ape' && !a.show)
+       && st.steps.some(s => s.t === 'actor' && s.who === 'ape' && s.show),
+       '灵猿先藏在画外，收场才摸进来（它是本图 boss，不能一开演就站在畦里）', st.actors.map(a => a.id));
+    const ypTxt = (stories.yaopu || []).map(l => l[1]).join('');
+    ok(/这不可能/.test(ypTxt) && /二十多株/.test(ypTxt) && /记名弟子/.test(ypTxt),
+       '马师伯「见了鬼」三处原著措辞：这不可能 / 二十多株灵药 / 记名弟子（ch212）', null);
+    ok(/玉髓芝/.test(ypTxt) && /紫猴花/.test(ypTxt) && /天灵果/.test(ypTxt),
+       '筑基丹三主药齐名（原著：整个黄枫谷一株都没有）', null);
+    ok(/黄龙草/.test(ypTxt) && /九个花瓣/.test(ypTxt) && /忘忧果/.test(ypTxt),
+       'ch25 原文三样征状：黄龙草发紫 / 苦莲花九瓣 / 忘忧果皮黑', null);
+    const ypBottle = st.steps.findIndex(s => s.t === 'prop' && s.who === 'hanli' && s.n === 'bottle');
+    const ypPut = st.steps.findIndex((s, k) => k > ypBottle && s.t === 'prop' && s.who === 'hanli' && s.n === null);
+    const ypApe = st.steps.findIndex(s => s.t === 'actor' && s.who === 'ape' && s.show);
+    ok(ypBottle > 0 && ypPut > ypBottle && ypApe > ypPut,
+       '先取瓶滴绿液 → 瓶收回怀里 → 夜里灵猿才摸进来（顺序反了就成了当着人偷药）', { ypBottle, ypPut, ypApe });
+    ok(st.steps.filter(s => s.t === 'weather').map(s => s.kind).includes('mist'),
+       '入夜改换雾气（本段不设 night 场调，夜里靠黑场与雾交代）',
+       st.steps.filter(s => s.t === 'weather').map(s => s.kind));
   }
 }
 
@@ -477,7 +498,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }
