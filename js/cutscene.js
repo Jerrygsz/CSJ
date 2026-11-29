@@ -417,6 +417,47 @@
           cam:{ z:[1.18,1.00], x:[-4,0], y:[0,0] } }
       ]
     },
+    // 张铁的练功石（补写）：后山石室前收旧物、拾铁牌。只作剧目登记 / 旧插画兜底，
+    // 真实玩家与洞府回顾都由 StoryStage 走 zhangtie 段（主画布层）。
+    zhangtie: {
+      title: '卷一 · 张铁的练功石', sub: '后山 · 松林边', seal: '收牌',
+      shots: [
+        { id:0, t:0,    dur:2.4, kind:'chapter', scene:'forest', fx:'unroll',
+          cam:{ z:[1.00,1.05], x:[0,-6], y:[0,0] }, label:'卷一 · 张铁的练功石' },
+        { id:1, t:2.4,  dur:3.0, scene:'forest', actors:[['hanli','L']], fx:'ink', li: 0,
+          cam:{ z:[1.05,1.12], x:[-6,-10], y:[0,-2] } },
+        { id:2, t:5.4,  dur:3.2, scene:'forest', actors:[['hanli','L']], fx:'dim', li: 1,
+          cam:{ z:[1.12,1.16], x:[-10,-6], y:[-2,0] } },
+        { id:3, t:8.6,  dur:3.0, scene:'forest', actors:[['hanli','L']], fx:'ink', li: 2,
+          cam:{ z:[1.16,1.20], x:[-6,-2], y:[0,-4] } },
+        { id:4, t:11.6, dur:3.2, scene:'hut', actors:[['hanli','L']], fx:'dim', li: 3,
+          cam:{ z:[1.12,1.20], x:[0,6], y:[-2,-6] } },
+        { id:5, t:14.8, dur:3.0, scene:'hut', actors:[['hanli','L']], fx:'seal', li: 4,
+          cam:{ z:[1.20,1.24], x:[6,2], y:[-6,-4] } },
+        { id:6, t:17.8, dur:3.0, scene:'hut', actors:[['hanli','L']], fx:'glow', li: 5,
+          cam:{ z:[1.24,1.18], x:[2,-2], y:[-4,-2] } },
+        { id:7, t:20.8, dur:3.2, scene:'forest', actors:[['hanli','L']], fx:'roll', li: 6,
+          cam:{ z:[1.18,1.00], x:[-2,0], y:[-2,0] } }
+      ]
+    },
+    // 太南小会后巷（补写）：玄铁寒铁黑市。只作剧目登记 / 旧插画兜底。
+    heixiang: {
+      title: '卷一 · 太南小会后巷', sub: '太南山 · 不问来路', seal: '收铁',
+      shots: [
+        { id:0, t:0,   dur:2.4, kind:'chapter', scene:'village', fx:'unroll',
+          cam:{ z:[1.00,1.05], x:[0,-4], y:[0,0] }, label:'卷一 · 太南小会后巷' },
+        { id:1, t:2.4, dur:3.0, scene:'village', actors:[['hanli','L'],['daoshi','R']], fx:'ink', li: 0,
+          cam:{ z:[1.05,1.12], x:[-4,-8], y:[0,-2] } },
+        { id:2, t:5.4, dur:3.2, scene:'village', actors:[['hanli','L'],['daoshi','R']], fx:'dim', li: 1,
+          cam:{ z:[1.12,1.18], x:[-8,-4], y:[-2,-4] } },
+        { id:3, t:8.6, dur:3.0, scene:'village', actors:[['hanli','L'],['daoshi','R']], fx:'glow', li: 2,
+          cam:{ z:[1.18,1.22], x:[-4,0], y:[-4,-2] } },
+        { id:4, t:11.6, dur:3.0, scene:'village', actors:[['hanli','L'],['daoshi','R']], fx:'ink', li: 3,
+          cam:{ z:[1.22,1.16], x:[0,4], y:[-2,-4] } },
+        { id:5, t:14.6, dur:3.2, scene:'village', actors:[['hanli','L']], fx:'roll', li: 4,
+          cam:{ z:[1.16,1.00], x:[4,0], y:[-4,0] } }
+      ]
+    },
     // 野狼帮之围：七玄门后期人物在战斗地图当群众演员；这里只作剧目登记 / 旧插画兜底，
     // 真实玩家与洞府回顾都由 StoryStage 分流到主画布层（见 game.js replayStoryLive）。
     yelang: {

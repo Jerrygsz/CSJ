@@ -857,6 +857,104 @@
         { t: 'fade', from: 0, to: 1, dur: 0.5, label: '收场' }
       ]
     },
+    zhangtie: {
+      canon: '第一卷·七玄门（第1~8章与张铁同入七玄门；第43~57章张铁为墨居仁所害、尸身被炼作傀儡，第64章韩立收其躯壳为曲魂）。'
+        + '本段是补写的一场：韩立回后山收旧物、拾铁牌 —— 练功石与铁牌细节非原著原文，张铁被害、尸身成曲魂为原著口径',
+      title: '彩霞山北麓 · 张铁的练功石',
+      tone: 'dusk',
+      zones: [
+        // 主角起点 x=120 → 机位底线在 x=-120，屏幕位 ≈ 世界 x + 120。
+        // 石室压在中左（screen 40~300），练功石压在画面正中下方，松林补右上角，
+        // 三样都不出画、也不把中间那块空地空成一片。
+        // 支线图是单屏，机位死在 cam.x=-240，屏幕位 = 世界 x + 240（实测）。
+        // 石室压在中左（screen 70~270），练功石压在中（180~260），人站石右侧，
+        // 松林左右各一丛收到墙脚线上 —— 谁都不出画，中间也不剩一片空地。
+        { kind: 'ground',     x: -300, y: -640, w: 900, h: 1240, name: '松林土坡' },
+        { kind: 'ruin',       x: -170, y: -264, w: 200, h: 160, block: true, name: '半塌石室' },
+        { kind: 'stair',      x: -112, y: -118, w: 124, h: 32,  speed: 0.86, name: '阶前石阶' },
+        { kind: 'stoneblock', x: -60,  y: -30,  w: 80,  h: 32,  block: true, name: '练功石' },
+        { kind: 'pine',       x: -380, y: -354, w: 200, h: 250, name: '石室后松林' },
+        { kind: 'pine',       x: 92,   y: -334, w: 150, h: 230, name: '林口孤松' }
+      ],
+      actors: [
+        { id: 'hanli', x: 130, y: -6, dir: -1, spr: 'hanli', scale: 1.7, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '后山，松林边上' },
+        { t: 'prop', x: -76, y: -26, n: 'sword', s: 1.7, label: '旧木剑靠在石旁' },
+        { t: 'prop', x: -26, y: -40, n: 'token7', s: 2.0, flat: true, label: '铁牌压在石面上' },
+        { t: 'say', li: [0], label: '半塌的石室，阶前一块练功石' },
+        { t: 'walk', who: 'hanli', to: [56, -4], speed: 55, dur: 1.4, label: '韩立从林子里走出来' },
+        { t: 'say', li: [1], label: '张铁每日去赤水峰瀑布下顶水' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 1.0, label: '望着石门' },
+        { t: 'say', li: [2], label: '「他说皮肉练得像铁，就替我把剑练出来」' },
+        { t: 'walk', who: 'hanli', to: [50, 2], speed: 26, dur: 1.0, label: '走到练功石前' },
+        { t: 'act', who: 'hanli', anim: 'kneel', dir: -1, dur: 1.4, label: '单膝点地蹲下' },
+        { t: 'cam', dx: 8, dy: 12, dur: 0.9, label: '镜头推近石面' },
+        { t: 'say', li: [3], label: '铁牌压在石台上，边角磨得发亮' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 1.1, label: '盯着那块牌子' },
+        { t: 'say', li: [4], label: '「墨居仁要一具尸傀，就把他拿走了」' },
+        { t: 'act', who: 'hanli', anim: 'pickup', dir: -1, dur: 1.1, label: '探手把铁牌拾起来' },
+        { t: 'prop', clear: true, label: '石面上空了' },
+        { t: 'prop', x: -76, y: -26, n: 'sword', s: 1.7, label: '旧木剑还在原处' },
+        { t: 'prop', who: 'hanli', n: 'token7', hand: 1, s: 1.1, label: '铁牌捏在指间，翻过来' },
+        { t: 'say', li: [5], label: '背面刻着一个「铁」字' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 1.0, label: '把牌子收进掌心' },
+        { t: 'say', li: [6], label: '「这牌子我收着」' },
+        { t: 'prop', who: 'hanli', n: null, label: '铁牌收进怀里' },
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '收场' }
+      ]
+    },
+    heixiang: {
+      canon: '第一卷·太南小会（第128~130章：太南谷散修聚市、明面上禁卖之物在后巷交易）。'
+        + '玄铁、寒铁换购与「筑基之前谁不是这么过来」的一段是补写演绎，非原著原文；'
+        + '原著此处韩立买的是制符材料与灵药种子',
+      title: '太南山 · 小会后巷',
+      tone: 'dusk',
+      zones: [
+        // 巷子要「横向」才夹得出来：巷底砖墙是一条横带压在画面上三分之一，
+        // 棚子搭在墙根，摊子摆在巷心，人沿巷横着走 —— 两侧立两片窄墙只会全在画外。
+        // 机位底线在 x=-150（主角起点 90），屏幕位 ≈ 世界 x + 150。
+        { kind: 'ground',    x: -300, y: -640, w: 900,  h: 1240, name: '巷外土坡' },
+        { kind: 'lane',      x: -300, y: -110, w: 800,  h: 700,  speed: 0.90, name: '后巷夯土' },
+        { kind: 'wall',      x: -300, y: -520, w: 800,  h: 410,  name: '巷底砖墙' },
+        // 棚子是「檐」不是「帐篷」：h 一高，尖顶就顶到画面上沿，棚变成了大三角。
+        // 压到 80 上下，只留一道矮檐和四根短柱，人才站得进去。
+        { kind: 'shed',      x: -84,  y: -190, w: 188,  h: 80,   name: '东头竹棚' },
+        { kind: 'shed',      x: 120,  y: -182, w: 164,  h: 72,   name: '西头竹棚' },
+        // 摊桌用 table：stall 是一根挑杆 + 一道横杆，正对着看就是一个空画框。
+        // table 的 y 就是桌面高度，腿到 y+h —— 让 y+h 等于人的落脚线，桌子才不悬空。
+        { kind: 'table',     x: -60,  y: 14,   w: 130,  h: 46,   block: true, name: '散修摊桌' },
+        { kind: 'crate',     x: 150,  y: 62,   w: 120,  h: 36,   name: '墙角烂筐' },
+        { kind: 'crate',     x: -180, y: 132,  w: 110,  h: 34,   name: '墙根破袋' }
+      ],
+      actors: [
+        { id: 'hanli',  x: 50,  y: 44,  dir: -1, spr: 'hanli',  scale: 1.7,  show: true },
+        { id: 'sanxiu', x: -30, y: -6,  dir: 1,  spr: 'daoshi', scale: 1.55, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '天暗了，后巷才开张' },
+        { t: 'say', li: [0], label: '两张棚子，摆的都是明面上不许摆的' },
+        { t: 'actor', who: 'sanxiu', show: true, label: '散修从棚影里探出身' },
+        { t: 'act', who: 'sanxiu', anim: 'beckon', dir: 1, dur: 1.0, label: '招手示意他近前' },
+        { t: 'cam', dx: -10, dy: 8, dur: 0.9, label: '镜头压到摊前' },
+        { t: 'prop', x: 6, y: 3, n: 'ore', s: 1.5, label: '摊布上摊开四块黑铁' },
+        { t: 'say', li: [1], label: '「玄铁三块，寒铁一块」' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 1.1, label: '目光扫过袖口那截冷光' },
+        { t: 'say', li: [2], label: '「玄铁是真的，寒铁泛着冷光」' },
+        { t: 'prop', who: 'hanli', n: 'stone', hand: 1, s: 1.15, label: '取出灵石' },
+        { t: 'act', who: 'hanli', anim: 'give', dir: -1, dur: 1.0, label: '灵石推过去' },
+        { t: 'say', li: [3], label: '一手交石，一手揣铁，一句不问' },
+        { t: 'prop', who: 'hanli', n: null, label: '灵石脱手' },
+        { t: 'prop', clear: true, label: '摊布空了' },
+        { t: 'prop', who: 'hanli', n: 'pouch', hand: 1, s: 1.0, label: '黑铁揣进怀里' },
+        { t: 'act', who: 'sanxiu', anim: 'refuse', dir: -1, dur: 0.9, label: '散修收了灵石，不再多话' },
+        { t: 'say', li: [4], label: '「筑基之前，谁不是这么过来的」' },
+        { t: 'walk', who: 'hanli', to: [236, 50], speed: 148, dur: 1.6, label: '转身出巷' },
+        { t: 'actor', who: 'hanli', show: false, label: '巷口没人了' },
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '收场' }
+      ]
+    },
     xiaoxiang: {
       canon: '第二卷·嘉元城（第119~122章：孙二狗打探到沈重山每日下午必去西城潇湘院；韩立一句「全杀了就是」定下夺帮之计，'
         + '把曲魂与引魂钟交给孙二狗，又放云翅鸟盯着他；韩立扮作替李二跑腿的小厮，捧托盘送酒菜进包房，'
@@ -1520,7 +1618,7 @@
           pa.prop = s.n ? { n: s.n, hand: s.hand == null ? 1 : s.hand, s: s.s == null ? 1 : s.s, tint: s.tint || null } : null;
         }
       } else if (s.n) {
-        P.props.push({ x: s.x || 0, y: s.y || 0, n: s.n, s: s.s == null ? 1 : s.s, t: 0, tint: s.tint || null });
+        P.props.push({ x: s.x || 0, y: s.y || 0, n: s.n, s: s.s == null ? 1 : s.s, t: 0, tint: s.tint || null, flat: !!s.flat });
       } else if (s.clear) {
         P.props.length = 0;
       }
@@ -1706,13 +1804,77 @@
     c.strokeStyle = 'rgba(28,24,20,.62)';
     c.fillStyle = 'rgba(28,24,20,.30)';
     if (z.kind === 'house' || z.kind === 'hut' || z.kind === 'ruin') {
-      c.fillRect(x, y + 10, z.w, z.h - 10);
-      c.beginPath();
-      c.moveTo(x - 8, y + 12); c.lineTo(x + z.w / 2, y - z.h * 0.34); c.lineTo(x + z.w + 8, y + 12);
-      c.closePath(); c.fill(); c.stroke();
       if (z.kind === 'ruin') {
-        c.globalAlpha = 0.5;
-        c.beginPath(); c.moveTo(x + z.w * 0.2, y + z.h * 0.2); c.lineTo(x + z.w * 0.35, y + z.h * 0.8); c.stroke();
+        // 半塌石室：画成「一整间带屋顶的房子」就再没有塌的意思了。
+        // 只留三面断墙 —— 顶边参差（缺口高低不齐）、右上一角整块塌掉、墙脚一堆碎石。
+        var ry = y + z.h * 0.16, rh = z.h * 0.84;
+        var segN = Math.max(3, Math.round(z.w / 42));
+        c.globalAlpha = 0.92;
+        var rgd = c.createLinearGradient(0, ry, 0, ry + rh);
+        rgd.addColorStop(0, 'rgba(112,106,96,1)');
+        rgd.addColorStop(1, 'rgba(76,70,62,1)');
+        c.fillStyle = rgd;
+        c.beginPath();
+        c.moveTo(x, ry + rh);
+        c.lineTo(x, ry + 4);
+        // 断口：一块高一块低，最后一截塌到墙腰
+        for (var ri = 0; ri < segN; ri++) {
+          var rx0 = x + z.w * ri / segN, rx1 = x + z.w * (ri + 1) / segN;
+          var cut = ri === segN - 1 ? rh * 0.62
+                  : rh * (ri % 2 ? 0.14 : 0.26) * (0.7 + (ri % 3) * 0.18);
+          c.lineTo(rx0 + 3, ry + cut);
+          c.lineTo(rx1 - 3, ry + cut * 0.82 + rh * 0.06);
+        }
+        c.lineTo(x + z.w, ry + rh);
+        c.closePath();
+        c.fill();
+        c.globalAlpha = 0.42; c.strokeStyle = 'rgba(34,30,26,.9)';
+        c.lineWidth = 1.2;
+        c.stroke();
+        // 石砌横缝：只画在墙身里，不越过断口
+        c.globalAlpha = 0.18;
+        for (var ry2 = ry + rh * 0.22; ry2 < ry + rh - 4; ry2 += 15) {
+          c.beginPath(); c.moveTo(x + 2, ry2); c.lineTo(x + z.w - 2, ry2); c.stroke();
+        }
+        // 门洞：塌了半边，黑洞只到墙腰（别开成整面墙的方口，那是城门不是石室）
+        c.globalAlpha = 0.80;
+        c.fillStyle = 'rgba(26,22,18,1)';
+        c.fillRect(x + z.w * 0.47, ry + rh * 0.46, z.w * 0.22, rh * 0.54);
+        // 塌落的一根横梁：从断口斜搭到门框上 —— 这一笔才把「塌」讲清楚
+        c.globalAlpha = 0.86;
+        c.strokeStyle = 'rgba(74,60,44,1)';
+        c.lineWidth = 5;
+        c.beginPath();
+        c.moveTo(x + z.w * 0.62, ry + rh * 0.06);
+        c.lineTo(x + z.w * 0.50, ry + rh * 0.50);
+        c.stroke();
+        c.lineWidth = 1.2;
+        // 断梁下缘一道亮边，读得出是木料不是裂缝
+        c.globalAlpha = 0.40;
+        c.strokeStyle = 'rgba(160,140,110,.9)';
+        c.beginPath();
+        c.moveTo(x + z.w * 0.64, ry + rh * 0.09);
+        c.lineTo(x + z.w * 0.52, ry + rh * 0.50);
+        c.stroke();
+        // 墙脚碎石：三块大小不一的落石
+        c.globalAlpha = 0.80;
+        c.fillStyle = 'rgba(124,118,106,1)';
+        c.strokeStyle = 'rgba(40,36,30,.9)';
+        for (var rk = 0; rk < 3; rk++) {
+          var kx2 = x + z.w * (0.06 + rk * 0.30) + (rk % 2) * 10;
+          var kw2 = 12 + (rk % 3) * 5, kh2 = 6 + (rk % 2) * 3;
+          c.beginPath();
+          c.moveTo(kx2, ry + rh);
+          c.lineTo(kx2 + kw2 * 0.2, ry + rh - kh2);
+          c.lineTo(kx2 + kw2 * 0.8, ry + rh - kh2 * 0.8);
+          c.lineTo(kx2 + kw2, ry + rh);
+          c.closePath(); c.fill(); c.stroke();
+        }
+      } else {
+        c.fillRect(x, y + 10, z.w, z.h - 10);
+        c.beginPath();
+        c.moveTo(x - 8, y + 12); c.lineTo(x + z.w / 2, y - z.h * 0.34); c.lineTo(x + z.w + 8, y + 12);
+        c.closePath(); c.fill(); c.stroke();
       }
     } else if (z.kind === 'wall') {
       // 高墙：黑水巷两岸、七玄门山门都用这个。整块压暗 + 错缝石砌 + 墙头压顶。
@@ -2358,6 +2520,47 @@
         c.fillStyle = cgl2;
         c.beginPath(); c.arc(cdx2, cdb - z.h * 0.78, 21, 0, 6.283); c.fill();
       }
+    } else if (z.kind === 'stoneblock') {
+      // 练功石：一块半人高的方石。z 的框是「石头占的地面范围」——
+      // 上三成是顶面（被掌印磨得发亮），下七成是朝人的前壁，脚下一圈暗影。
+      // 只描一个方框就成了一块贴纸，必须顶面亮 / 前壁暗 / 落脚有影三层。
+      var kx = x + z.w * 0.06, kw = z.w * 0.88;
+      var kty = y + z.h * 0.06, kfy = y + z.h * 0.34, kby = y + z.h;
+      c.globalAlpha = 0.22;
+      c.fillStyle = 'rgba(24,20,16,1)';
+      c.beginPath();
+      c.ellipse(x + z.w * 0.5, kby - 1, kw * 0.58, 4.2, 0, 0, 6.283); c.fill();
+      // 前壁
+      c.globalAlpha = 0.9;
+      var kgd = c.createLinearGradient(0, kfy, 0, kby);
+      kgd.addColorStop(0, 'rgba(96,90,80,1)');
+      kgd.addColorStop(1, 'rgba(72,68,60,1)');
+      c.fillStyle = kgd;
+      c.beginPath();
+      c.moveTo(kx, kfy); c.lineTo(kx + kw, kfy - 2);
+      c.lineTo(kx + kw - 2, kby); c.lineTo(kx + 2, kby);
+      c.closePath(); c.fill();
+      c.globalAlpha = 0.34; c.strokeStyle = 'rgba(28,24,20,.9)';
+      c.beginPath(); c.moveTo(kx + 1, kfy + 2); c.lineTo(kx + kw - 1, kfy); c.stroke();
+      // 顶面：磨亮的一片，比前壁亮两档
+      c.globalAlpha = 0.94;
+      c.fillStyle = 'rgba(164,156,138,1)';
+      c.beginPath();
+      c.moveTo(kx, kfy + 1);
+      c.lineTo(kx + kw * 0.10, kty);
+      c.lineTo(kx + kw * 0.94, kty + 1);
+      c.lineTo(kx + kw, kfy - 2);
+      c.closePath(); c.fill();
+      c.globalAlpha = 0.5; c.strokeStyle = 'rgba(214,206,186,.95)';
+      c.beginPath(); c.moveTo(kx + kw * 0.10, kty + 0.6); c.lineTo(kx + kw * 0.94, kty + 1.6); c.stroke();
+      // 掌印：石面被掌根磨出的几处浅坑
+      c.globalAlpha = 0.20; c.fillStyle = 'rgba(80,74,64,1)';
+      for (var kp = 0; kp < 3; kp++) {
+        c.beginPath();
+        c.ellipse(kx + kw * (0.28 + kp * 0.22), kty + z.h * 0.10 + (kp % 2) * 2.2,
+                  3.4 - kp * 0.5, 1.6, 0, 0, 6.283);
+        c.fill();
+      }
     }
     c.restore();
   }
@@ -2463,7 +2666,25 @@
       ctx.strokeStyle = 'rgba(126,176,128,.9)';
       ctx.beginPath(); ctx.moveTo(-2, -9); ctx.lineTo(-5, -15); ctx.moveTo(1, -9); ctx.lineTo(3, -16); ctx.stroke();
     },
-    token7: function () {           // 七玄门铁牌：小方牌 + 穿绳孔
+    token7: function (t, o) {       // 七玄门铁牌：小方牌 + 穿绳孔；o.flat = 平放在石面上
+      if (o && o.flat) {
+        // 立着的牌位摆在石台上像一块小碑 —— 平放要压成斜四边形。
+        // 描写是「铁牌」，所以牌身必须是深铁色；只在朝上的那条边留一道磨亮的高光，
+        // 反过来把描边也画亮，石面上就只剩一道白痕（实拍踩过）。
+        ctx.fillStyle = 'rgba(58,54,48,.96)';
+        ctx.strokeStyle = 'rgba(34,30,26,.95)';
+        ctx.beginPath();
+        ctx.moveTo(-5.2, 0.4); ctx.lineTo(3.8, -1.8); ctx.lineTo(5.6, -5.0); ctx.lineTo(-3.4, -2.6);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.globalAlpha *= 0.72;
+        ctx.strokeStyle = 'rgba(228,220,198,.95)';
+        ctx.beginPath(); ctx.moveTo(-3.4, -2.6); ctx.lineTo(5.6, -5.0); ctx.stroke();
+        // 绳孔：平放着是一点暗
+        ctx.globalAlpha *= 1.3;
+        ctx.fillStyle = 'rgba(18,16,14,.95)';
+        ctx.beginPath(); ctx.arc(2.6, -3.6, 0.9, 0, 6.283); ctx.fill();
+        return;
+      }
       ctx.fillStyle = 'rgba(72,68,62,.75)';
       ctx.strokeStyle = 'rgba(206,198,178,.95)';
       ctx.beginPath(); ctx.rect(-3.6, -10, 7.2, 10); ctx.fill(); ctx.stroke();
@@ -2542,6 +2763,40 @@
       ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.globalAlpha *= g2;
       ctx.beginPath(); ctx.arc(0, -5, 9 + g2 * 5, 0, 6.283); ctx.stroke();
+    },
+    ore: function (t, o) {          // 玄铁 / 寒铁：几块压手的黑铁；o.cold = 那块寒铁
+      // 散修摊上不许明着摆的东西。黑铁在暖褐的摊布上要压出「沉」的感觉：
+      // 每块先铺实底，再在朝上的一边留一道亮棱 —— 只描轮廓就是几片碎纸。
+      var CH = [[-9.5, -1.5, 7.5, 5.0], [-1.0, -3.0, 8.6, 5.6], [7.8, -0.6, 6.4, 4.2]];
+      for (var i = 0; i < CH.length; i++) {
+        var cx = CH[i][0], cy = CH[i][1], cw = CH[i][2], chh = CH[i][3];
+        ctx.fillStyle = i === 0 ? 'rgba(52,54,58,.95)' : 'rgba(44,46,50,.95)';
+        ctx.strokeStyle = 'rgba(28,28,30,.9)';
+        ctx.beginPath();
+        ctx.moveTo(cx - cw * 0.5, cy);
+        ctx.lineTo(cx - cw * 0.14, cy - chh);
+        ctx.lineTo(cx + cw * 0.46, cy - chh * 0.62);
+        ctx.lineTo(cx + cw * 0.42, cy + chh * 0.16);
+        ctx.lineTo(cx - cw * 0.10, cy + chh * 0.30);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.globalAlpha *= 0.78;
+        ctx.strokeStyle = 'rgba(168,170,176,.95)';
+        ctx.beginPath();
+        ctx.moveTo(cx - cw * 0.14, cy - chh);
+        ctx.lineTo(cx + cw * 0.46, cy - chh * 0.62);
+        ctx.stroke();
+        ctx.globalAlpha /= 0.55;
+      }
+      // 寒铁那一块：色偏冷，边上一道冷光 —— 韩立认的就是这截冷光
+      var cg = 0.34 + Math.abs(Math.sin(t * 1.6)) * 0.24;
+      ctx.fillStyle = 'rgba(88,102,112,.95)';
+      ctx.strokeStyle = 'rgba(30,34,38,.95)';
+      ctx.beginPath();
+      ctx.moveTo(-1.6, -9.4); ctx.lineTo(6.4, -11.6); ctx.lineTo(8.4, -7.0); ctx.lineTo(0.6, -5.4);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.globalAlpha *= cg + 0.35;
+      ctx.strokeStyle = 'rgba(198,224,236,.95)';
+      ctx.beginPath(); ctx.moveTo(-1.6, -9.4); ctx.lineTo(6.4, -11.6); ctx.stroke();
     },
     pouch: function () {            // 储物袋：束口布袋
       ctx.fillStyle = 'rgba(120,104,84,.55)';

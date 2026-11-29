@@ -71,7 +71,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'huangfeng', 'yelang', 'xuesestory']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -409,6 +409,35 @@ for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', '
        '三场两跳：山道 → 山门（dx ≥ 800）→ 客舍（dx ≥ 1800）', hfCams);
     ok(st.actors.some(a => a.id === 'ze3') && st.steps.some(s => s.t === 'walk' && s.who === 'ze3'),
        '第三个散修是走进林子而不是原地消失（原著口径：一人逃进林子）', null);
+  } else if (id === 'zhangtie') {
+    // 支线：韩立回后山收旧物。张铁此时已是尸傀（曲魂），不能当活人站上台。
+    ok(kinds.includes('ruin') && kinds.includes('stoneblock'),
+       '半塌石室与练功石两样都要在（石室不能画成完整房子，练功石不能画成方框）', kinds);
+    ok(st.actors.length === 1 && st.actors[0].id === 'hanli',
+       '只有韩立一人到场（张铁已成尸傀，本段不出场）', st.actors.map(a => a.id));
+    const ztTxt = (stories.zhangtie || []).map(l => l[1]).join('');
+    ok(/象甲功/.test(ztTxt) && /赤水峰/.test(ztTxt) && /尸傀/.test(ztTxt),
+       '三处原著锚点：象甲功 / 赤水峰顶水 / 墨居仁要一具尸傀', null);
+    const ztPick = st.steps.findIndex(s => s.t === 'act' && s.anim === 'pickup');
+    const ztClear = st.steps.findIndex(s => s.t === 'prop' && s.clear);
+    const ztHand = st.steps.findIndex(s => s.t === 'prop' && s.who === 'hanli' && s.n === 'token7');
+    ok(ztPick > 0 && ztClear > ztPick && ztHand > ztClear,
+       '先拾牌 → 石面清空 → 才拿在手里翻看（石面上不能还压着那块牌）', { ztPick, ztClear, ztHand });
+  } else if (id === 'heixiang') {
+    ok(kinds.includes('lane') && kinds.includes('wall') && kinds.includes('table'),
+       '夯土巷 + 巷底砖墙 + 摊桌（后巷要夹得出巷子，摊桌要有腿）', kinds);
+    ok(st.actors.some(a => a.id === 'sanxiu' && a.spr === 'daoshi')
+       && st.steps.some(s => s.t === 'actor' && s.who === 'sanxiu' && s.show),
+       '散修从棚影里现身（散修道士精灵）', st.actors.map(a => a.id));
+    const hxTxt = (stories.heixiang || []).map(l => l[1]).join('');
+    ok(/玄铁/.test(hxTxt) && /寒铁/.test(hxTxt) && /筑基/.test(hxTxt),
+       '玄铁 / 寒铁 / 筑基之前（补写演绎，原著此处买的是符材与种子）', null);
+    const hxOre = st.steps.findIndex(s => s.t === 'prop' && s.n === 'ore');
+    const hxSay = st.steps.findIndex(s => s.t === 'say' && (stories.heixiang[s.li[0]] || [])[1]
+      && /玄铁三块/.test(stories.heixiang[s.li[0]][1]));
+    const hxClear = st.steps.findIndex(s => s.t === 'prop' && s.clear);
+    ok(hxOre > 0 && hxSay > hxOre && hxClear > hxSay,
+       '黑铁先摊上桌，散修才报价，拿了铁再清摊（顺序反了就成空桌报价）', { hxOre, hxSay, hxClear });
   }
 }
 
@@ -448,7 +477,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'huangfeng', 'yelang', 'xuesestory']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }

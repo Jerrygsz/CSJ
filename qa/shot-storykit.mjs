@@ -75,15 +75,24 @@ const shots = [
   ['huangfeng', '七派认令不认人', 0.40, 'hf-order'],
   ['huangfeng', '这枚丹，陆鸣远正等着', 0.45, 'hf-yee'],
   ['huangfeng', '一枚丹，换灵石法器，差事任挑', 0.45, 'hf-deal'],
-  ['huangfeng', '等我结丹再说', 0.45, 'hf-end']
+  ['huangfeng', '等我结丹再说', 0.45, 'hf-end'],
+  ['zhangtie', '半塌的石室，阶前一块练功石', 0.45, 'zt-stone'],
+  ['zhangtie', '铁牌压在石台上，边角磨得发亮', 0.45, 'zt-token'],
+  ['zhangtie', '「这牌子我收着」', 0.45, 'zt-end'],
+  ['heixiang', '两张棚子，摆的都是明面上不许摆的', 0.45, 'hx-lane'],
+  ['heixiang', '「玄铁三块，寒铁一块」', 0.40, 'hx-ore'],
+  ['heixiang', '「筑基之前，谁不是这么过来的」', 0.45, 'hx-end']
 ];
 
 const b = await chromium.launch({ channel: 'chrome' });
 const allErrs = [];
+// 只拍某几张（改版式时省时间）：ONLY=zt-,hx- node qa/shot-storykit.mjs
+const ONLY = (process.env.ONLY || '').split(',').map(s => s.trim()).filter(Boolean);
+const picked = ONLY.length ? shots.filter(s => ONLY.some(k => s[3].indexOf(k) === 0)) : shots;
 // 剧目 id 与地图 id 不同名时（血色禁地 / 松林小溪 / 墨府小楼），进图要换成能承载它的那张
 const ENTER_MAP = { xuesestory: 'xuese', chuisui: 'houshan', wagang: 'tainan', mofu: 'jiayuan', xiaoxiang: 'jiayuan', duba: 'tainan', yaoyuan: 'yaoyuan' };
 
-for (const [mapId, label, hold, name] of shots) {
+for (const [mapId, label, hold, name] of picked) {
   const page = await b.newPage({ viewport: { width: 480, height: 900 }, deviceScaleFactor: 2 });
   page.on('pageerror', e => allErrs.push(name + ' PAGEERR ' + e.message));
   page.on('console', m => { if (m.type() === 'error') allErrs.push(name + ' CONSOLE ' + m.text()); });
