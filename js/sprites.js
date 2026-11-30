@@ -2171,6 +2171,17 @@
       '..KSKSSKSK..', '...KLLSSK...', '...KSSSSK...', '..KWWWWWWK..',
       '.KWgWWWWgWK.', '.KWgWWWWgWK.', '..KWgWWgWK..', '..KWK..KWK..',
       '..KWK..KWK..', '..KKK..KKK..'
+    ] },
+    // 陈胖子（ch272「这个摊位长有七八丈…摊主则是位胖乎乎的筑基中期修士」，
+    // 同章「胖乎乎的肥手」「笑眯眯的」，ch273 揭出他是陈巧倩的五伯）：
+    // 金鼓原营地那间金黄大屋里的最大摊主，韩立在此换龙吟草、买两张古方。
+    // 胖子不能只靠加宽袍子 —— 头巾压到眉、脖子被双下巴吃掉、腰身一格不收，
+    // 三处一起改，剪影才和宋蒙那种「宽肩厚背的壮汉」分得开。
+    { name: 'chenpangzi', label: '陈胖子·金鼓原交易所摊主', pal: { K, H: '#3a2e24', S: '#e0b48c', G: '#8a6a3e', g: '#5e4728', B: '#c9a24a' }, rows: [
+      '...KKKKKK...', '..KHHHHHHK..', '.KHHHHHHHHK.', '.KSSSSSSSSK.',
+      '.KSKSSSSKSK.', '.KSSSSSSSSK.', '..KSSSSSSK..', '.KGGGGGGGGK.',
+      'KGgGGGGGGgGK', 'KGgGBBGGGgGK', 'KGgGGGGGGgGK', '.KGGKKKKGGK.',
+      '..KGK..KGK..', '..KKK..KKK..'
     ] }
   ];
   // 只登记进 DEFS：map 的统一生成在下面，这里不能提前碰 map（TDZ）。

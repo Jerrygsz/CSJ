@@ -576,6 +576,24 @@
         { id:6, t:18.4, dur:3.4, scene:'trial', actors:[['hanli','L'],['wangchan','R']], fx:'roll', li: 15,
           cam:{ z:[1.20,1.00], x:[2,-4], y:[-2,0] } }
       ]
+    },
+    // 金鼓原（ch272《一年》为主）：营地 / 原心互猎 / 阵裂。6 拍，台词索引对齐 MAP_STORIES.jingu。
+    jingu: {
+      title: '卷三 · 金鼓原', sub: '七派营垒 · 一月一大打 · 阵裂', seal: '金鼓原',
+      shots: [
+        { id:0, t:0,    dur:2.6, kind:'chapter', scene:'hill', fx:'unroll',
+          cam:{ z:[1.00,1.06], x:[0,-4], y:[0,0] }, label:'卷三 · 金鼓原' },
+        { id:1, t:2.6,  dur:3.4, scene:'hut', actors:[['hanli','L'],['chenpangzi','R']], fx:'ink', li: 3,
+          cam:{ z:[1.06,1.12], x:[-4,-10], y:[0,-4] } },
+        { id:2, t:6.0,  dur:3.2, scene:'forest', actors:[['mo','L'],['guard','R']], fx:'ink', li: 5,
+          cam:{ z:[1.12,1.16], x:[-10,-2], y:[-4,-6] } },
+        { id:3, t:9.2,  dur:3.2, scene:'trial', actors:[['hanli','L'],['guard','R']], fx:'dim', li: 8,
+          cam:{ z:[1.16,1.22], x:[-2,4], y:[-6,-2] } },
+        { id:4, t:12.4, dur:3.2, scene:'trial', actors:[['hanli','L'],['mo','R']], fx:'ink', li: 9,
+          cam:{ z:[1.22,1.26], x:[4,-2], y:[-2,-4] } },
+        { id:5, t:15.6, dur:3.4, scene:'hill', actors:[['hanli','L']], fx:'roll', li: 12,
+          cam:{ z:[1.26,1.00], x:[-2,-6], y:[-4,0] } }
+      ]
     }
   };
   var curMap = 'qixuan', SHOTS = CUTSCENES.qixuan.shots;

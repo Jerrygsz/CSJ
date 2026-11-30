@@ -1612,6 +1612,155 @@
         { t: 'say', li: [16], label: '这堡里的人，还当这是场热闹' },
         { t: 'fade', from: 0, to: 1, dur: 0.55, label: '收场，接战' }
       ]
+    },
+
+    // 金鼓原（第十二图，燕家堡之后）：营地 → 原心 → 阵裂，一条长带三场。
+    // 这一图进图即 Boss（七派阵势已经裂了），所以演的是「我怎么被留在这里」，
+    // 不是「怎么打这一仗」——最后一拍把人推向灵石矿，接 guchuan 那座古传送阵。
+    jingu: {
+      canon: '第三卷·金鼓原。第265章《战况》：韩立在灵石矿底听出「七派中的灵兽山，'
+        + '竟然原本是魔道御灵宗的一个分支。是数千年前魔道中人提前就埋在越国的一个潜伏暗桩」，'
+        + '「如今韩立已渐渐了解到了」；第271章《大挪移令和古传送阵》：矿底洞中发现一角破损的'
+        + '上古传送阵、蓝色大挪移令、两枚蜘蛛妖兽卵，把传送阵的样式花纹「复制了下来」；'
+        + '第272章《一年》：「七派与六宗的主战场，越国与车骑国交界的金鼓原某一片乱石中」、'
+        + '「一年前，他奉命和其他人押送一批灵石来到此地，然后就被留在了此地，成为了七派的'
+        + '一名高级炮灰」、「一月一大打，每日都小打」、「凌晨到傍晚时间留给筑基期修士互相'
+        + '厮杀。到了晚上，则双方结丹高手才会出动」、「双方的筑基期修士都损伤了数百人，'
+        + '而结丹期修士却一个都没有少」、「至于炼气期修士，因为法力低微，只能作为预备力量，'
+        + '反而保存的十分完整」、「一间间大小不一的木屋、石屋在禁制大阵中若隐若现，排列的'
+        + '乱七八糟…当然，这是要按门派来划分区域的」、金黄木屋交易所「浑身涂成了金黄色…'
+        + '竟如同纯金制成一般」与「胖乎乎的筑基中期修士」陈姓摊主；第346章《令狐老祖》：'
+        + '「前方的残余修士，顶多为我们争取两三天的时间」。另取第3xx章御灵宗修士口述：'
+        + '「七派和其他两国修士联军，正布下大阵和魔道六宗对决时…将在灵兽山的倒戈一击下，'
+        + '能轻易的撕裂七派的阵势」。两处演绎：①阵中「让开一道口子」只写现场所见的现象，'
+        + '不点名倒戈（原著那句是事后由御灵宗修士讲给韩立听的）；②传令符上「替大队争三日」'
+        + '是把第346章「争取两三天」落成令文措辞。',
+      title: '金鼓原 · 七派营垒',
+      // 扬尘天色：荒原不是晴空白日，亮白会把三场一起提亮成「野外郊游」。
+      opaque: '#cbc3ae',
+      // 落日（ch272 金黄大屋「在落日的照射下…如同纯金制成」）：dusk 只压边，
+      // 中心留一点暖，人还看得清。
+      tone: 'dusk',
+      // 三场共用一条长带。cam 依次 0 / 900 / 1800，屏幕位按实拍校准 ——
+      // 场一人物落在世界 x −280~200，场二 700~1050，场三 1560~2000。
+      // 屋群与乱石一律三层错落（远处小、近处大），底线不对齐：
+      // 齐着一条线排开，一排房子就成了一堵墙、一排石墩就成了马路牙子（实拍前两版）。
+      zones: [
+        // ── 场一：七派营垒（ch272 营地）──
+        { kind: 'ground', x: -560, y: -40, w: 1180, h: 900, speed: 0.98, name: '金鼓原荒土' },
+        // 「在禁制大阵中若隐若现」：薄雾必须画在屋群之前（数组顺序=绘制顺序）。
+        // 画在后面就是一条白带横切房屋腰线 —— 一排房子从中间被切开（实拍第一版）。
+        { kind: 'mist', x: -560, y: -112, w: 1180, h: 96, tint: '236,230,214', a: 0.24, name: '禁制大阵的薄雾' },
+        // 屋群：远处两间小的、中景三间、前沿一间大的（木屋石屋混着，谁先来谁占）
+        { kind: 'house', x: -96,  y: -170, w: 62,  h: 46,  fill: '#7e6a52', roof: '#5c4c3a', name: '木屋·远处' },
+        { kind: 'house', x: 74,   y: -162, w: 56,  h: 40,  fill: '#8a8478', roof: '#5e5a52', name: '石屋·远处' },
+        { kind: 'house', x: -330, y: -142, w: 80,  h: 62,  fill: '#8a8478', roof: '#5e5a52', name: '石屋·营角' },
+        // 金黄大屋：营内交易所（「五六十丈之广，浑身涂成了金黄色…如同纯金制成一般」）
+        { kind: 'house', x: -60,  y: -156, w: 160, h: 116, fill: '#c9a24a', roof: '#e2bf63', name: '金黄大屋·交易所' },
+        { kind: 'house', x: 150,  y: -112, w: 92,  h: 72,  fill: '#8e7554', roof: '#6a5540', name: '木屋' },
+        { kind: 'house', x: -120, y: -46,  w: 104, h: 84,  fill: '#8e7554', roof: '#6a5540', name: '木屋·前沿' },
+        { kind: 'house', x: -440, y: -180, w: 120, h: 100, fill: '#7e6a52', roof: '#5c4c3a', name: '木屋·营尾' },
+        // 营旗只留一面：七派的旗在这一场本就剩得不多，六宗的旗在后一场才是成排压上来
+        { kind: 'banner', x: -252, y: -186, w: 54, h: 164, red: true, name: '七派联军营旗' },
+        { kind: 'stoneblock', x: 52,   y: 236, w: 150, h: 82, name: '近景碎石堆' },
+        { kind: 'stoneblock', x: -330, y: 300, w: 170, h: 92, name: '近景碎石堆' },
+
+        // ── 场二：原心乱石（ch272「某一片乱石中」）──
+        { kind: 'ground', x: 620, y: -40, w: 820, h: 900, speed: 0.99, name: '原心荒土' },
+        { kind: 'stoneblock', x: 646,  y: -78,  w: 58,  h: 34, block: true, name: '远处乱石' },
+        { kind: 'stoneblock', x: 752,  y: -92,  w: 72,  h: 42, block: true, name: '远处乱石' },
+        { kind: 'stoneblock', x: 968,  y: -72,  w: 54,  h: 32, block: true, name: '远处乱石' },
+        { kind: 'stoneblock', x: 700,  y: 40,   w: 92,  h: 54, block: true, name: '乱石' },
+        { kind: 'stoneblock', x: 880,  y: 8,    w: 74,  h: 44, block: true, name: '乱石' },
+        { kind: 'stoneblock', x: 1052, y: 62,   w: 100, h: 58, block: true, name: '乱石' },
+        { kind: 'stoneblock', x: 632,  y: 232,  w: 130, h: 74, name: '近景石堆' },
+        { kind: 'stoneblock', x: 1092, y: 264,  w: 140, h: 80, name: '近景石堆' },
+
+        // ── 场三：阵裂（灵兽山让开口子的那一段）──
+        { kind: 'ground', x: 1400, y: -40, w: 1000, h: 900, speed: 0.97, name: '阵裂处荒土' },
+        // 黑气先铺在背景层（写在旗与人的前面）：压在魔修后头，
+        // 铺到人身上就把人糊成一团灰 —— 这是「身后一片黑气」，不是「人被雾盖住」。
+        { kind: 'mist', x: 1690, y: 70,  w: 620, h: 170, tint: '54,44,50', a: 0.52, name: '魔道黑气·贴地' },
+        { kind: 'mist', x: 1770, y: -30, w: 430, h: 130, tint: '62,52,60', a: 0.34, name: '魔道黑气·上浮' },
+        { kind: 'banner', x: 1588, y: -176, w: 50,  h: 140, red: true, name: '七派阵旗' },
+        { kind: 'banner', x: 1618, y: -168, w: 46,  h: 132, name: '七派阵旗' },
+        { kind: 'banner', x: 1650, y: -96,  w: 56,  h: 196, red: true, name: '七派阵旗·近' },
+        // 折断的那一面正落在「让开的那道口子」上：阵破不是一句台词，是中间的旗先倒了
+        { kind: 'banner', x: 1742, y: -118, w: 52,  h: 170, broken: true, name: '折断的阵旗' },
+        { kind: 'banner', x: 1866, y: -190, w: 56,  h: 150, dark: true, name: '六宗黑旗' },
+        { kind: 'banner', x: 1922, y: -182, w: 50,  h: 142, dark: true, name: '六宗黑旗' },
+        { kind: 'banner', x: 1976, y: -110, w: 60,  h: 200, dark: true, name: '六宗黑旗·近' },
+        { kind: 'stoneblock', x: 1430, y: 250, w: 150, h: 84, name: '近景石堆' }
+      ],
+      actors: [
+        // 场一：营垒（ch273 宋蒙「双臂抱肩的站在屋外…仿佛放哨站岗一样」）
+        { id: 'hanli', x: -100, y: 158, dir: 1,  spr: 'hanli',      scale: 2.30, show: true },
+        { id: 'song',  x: -206, y: 132, dir: 1,  spr: 'songmeng',   scale: 2.26, show: true },
+        { id: 'pang',  x: 16,   y: 66,  dir: -1, spr: 'chenpangzi', scale: 2.26, show: true },
+        { id: 'xiu1',  x: -262, y: 54,  dir: 1,  spr: 'daoshi',     scale: 1.94, show: true },
+        { id: 'xiu2',  x: 116,  y: 104, dir: -1, spr: 'shusheng',   scale: 1.92, show: true },
+        // 场二：原心那一场互猎（ch272 韩立围杀一名鬼灵门筑基弟子）。
+        // 鬼灵门弟子用鬼修皮（面无血色、深袍、空眼窝）—— 白发白须那位读成老者，不像魔修。
+        { id: 'mo1',   x: 830,  y: 26,  dir: 1,  spr: 'guixiu',    scale: 1.80, show: false },
+        { id: 'pa1',   x: 1010, y: 44,  dir: -1, spr: 'guard',      scale: 1.78, show: false },
+        // 场三：往后撤的七派弟子 / 压上来的魔道（压阵的是暗术一路，所以有一个黑衣）
+        { id: 'pa2',   x: 1640, y: 116, dir: -1, spr: 'guard',      scale: 2.02, show: false },
+        // 从缺口里第一个踏进来的那个 —— 站得最近、最大，阵破才有分量
+        { id: 'mo4',   x: 1798, y: 244, dir: -1, spr: 'guixiu',     scale: 2.34, show: false },
+        { id: 'mo2',   x: 1914, y: 32,  dir: -1, spr: 'guixiu',     scale: 2.26, show: false },
+        { id: 'mo3',   x: 1988, y: 86,  dir: -1, spr: 'assassin',   scale: 2.10, show: false }
+      ],
+      steps: [
+        { t: 'weather', kind: 'mist', speed: 0.72, label: '金鼓原 · 扬尘' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '亮天' },
+        { t: 'say', li: [0], label: '越国与车骑国交界，金鼓原' },
+        { t: 'say', li: [1], label: '押一批灵石来，人就被留下了' },
+        { t: 'say', li: [2], label: '七派的一名高级炮灰' },
+        { t: 'act', who: 'pang', anim: 'beckon', dir: -1, dur: 1.0, label: '陈胖子在金黄大屋前招手' },
+        { t: 'say', li: [3], label: '营地木屋石屋按门派分片' },
+        { t: 'act', who: 'song', anim: 'fist', dir: 1, dur: 0.9, label: '宋蒙抱肩站着' },
+        { t: 'say', li: [4], label: '一月一大打，每日都小打' },
+        // ── 场二：原心乱石 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '转去原心' },
+        { t: 'actor', who: 'hanli', x: 716, y: 196, dir: 1, label: '韩立伏在乱石后' },
+        { t: 'actor', who: 'mo1', show: true, label: '一名鬼灵门弟子' },
+        { t: 'actor', who: 'pa1', show: true, label: '被围住的七派修士' },
+        { t: 'cam', dx: 900, dy: 0, dur: 0.2, label: '镜头交到原心' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '雾收' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '乱石原心' },
+        { t: 'say', li: [5], label: '天亮到天黑，原心归筑基修士' },
+        { t: 'act', who: 'mo1', anim: 'slash', dir: 1, dur: 0.8, label: '魔道修士一刀劈下' },
+        { t: 'act', who: 'pa1', anim: 'block', dir: -1, dur: 0.8, label: '七派修士横剑去挡' },
+        { t: 'say', li: [6], label: '入夜才轮到结丹修士' },
+        { t: 'act', who: 'pa1', anim: 'fall', dir: -1, dur: 0.9, label: '横剑的修士倒下' },
+        { t: 'actor', who: 'pa1', rot: -1.2, label: '倒在乱石之间' },
+        { t: 'say', li: [7], label: '一年下来，结丹修士一个都没少' },
+        // ── 场三：阵裂 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '转去阵前' },
+        { t: 'actor', who: 'hanli', x: 1716, y: 186, dir: 1, label: '韩立退回阵中' },
+        { t: 'actor', who: 'pa2', show: true, label: '七派弟子往后撤' },
+        { t: 'actor', who: 'mo1', show: false, label: '原心那一场收掉' },
+        { t: 'actor', who: 'mo4', show: true, label: '缺口里先踏进来一个' },
+        { t: 'actor', who: 'mo2', show: true, label: '黑气里压上来一名魔修' },
+        { t: 'actor', who: 'mo3', show: true, label: '后头还跟着一名' },
+        { t: 'cam', dx: 1800, dy: -10, dur: 0.2, label: '镜头交到阵前' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '六宗的旗压上来' },
+        { t: 'say', li: [8], label: '七派阵中忽然让开一道口子' },
+        { t: 'act', who: 'pa2', anim: 'fall', dir: -1, dur: 0.9, label: '撤到一半的弟子被截住' },
+        { t: 'actor', who: 'pa2', rot: 1.1, label: '倒在一面断旗底下' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.1, label: '韩立盯着那道口子' },
+        { t: 'say', li: [9], label: '灵兽山，七派里人人都疑过' },
+        { t: 'prop', who: 'hanli', n: 'talisman', hand: 1, s: 1, label: '传令符递到掌心' },
+        { t: 'act', who: 'hanli', anim: 'seal', dir: 1, dur: 1.0, label: '传令符在掌心碎掉' },
+        { t: 'prop', clear: true, label: '符已成粉' },
+        { t: 'say', li: [10], label: '令上只有一句：替大队争三日' },
+        { t: 'say', li: [11], label: '三日之后谁来接？令上没写' },
+        { t: 'act', who: 'mo2', anim: 'thrust', dir: -1, dur: 0.9, label: '魔修刃锋递到阵前' },
+        { t: 'act', who: 'hanli', anim: 'block', dir: 1, dur: 0.8, label: '韩立横剑挡住' },
+        { t: 'say', li: [12], label: '要跑就往灵石矿跑' },
+        { t: 'walk', who: 'hanli', to: [1642, 196], speed: 120, dur: 1.0, label: '韩立往阵外撤' },
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '收场，接战' }
+      ]
     }
   };
 
@@ -2169,10 +2318,34 @@
           c.closePath(); c.fill(); c.stroke();
         }
       } else {
+        // 木屋 / 石屋（ch272 营地：「一间间大小不一的木屋、石屋在禁制大阵中若隐若现」）：
+        // 默认那层半透明暗块只够当远景剪影 —— 一排房子挨着排，会糊成一道灰墙。
+        // 近景给 fill（墙）与 roof（屋顶）两个色，再挖一个门洞：
+        // 认得出「这一间朝哪边开门」，营地「按门派分片、排列乱七八糟」才立得住。
+        var hF = z.fill || null, hR = z.roof || null;
+        if (hF) { c.globalAlpha = 0.96; c.fillStyle = hF; }
         c.fillRect(x, y + 10, z.w, z.h - 10);
         c.beginPath();
         c.moveTo(x - 8, y + 12); c.lineTo(x + z.w / 2, y - z.h * 0.34); c.lineTo(x + z.w + 8, y + 12);
-        c.closePath(); c.fill(); c.stroke();
+        c.closePath();
+        if (hR) { c.globalAlpha = 0.96; c.fillStyle = hR; }
+        c.fill();
+        c.globalAlpha = hF ? 0.42 : c.globalAlpha;
+        if (hF) c.strokeStyle = 'rgba(30,24,18,.88)';
+        c.stroke();
+        if (hF) {
+          // 墙脚一道暗边：屋从地上「立」起来靠的就是这一道
+          c.globalAlpha = 0.26;
+          c.fillStyle = 'rgba(20,16,12,1)';
+          c.fillRect(x, y + z.h - 5, z.w, 5);
+          // 门洞 + 一扇小窗：门开在正中，窗偏左（近景才看得出门朝人）
+          c.globalAlpha = 0.74;
+          c.fillStyle = 'rgba(26,20,14,1)';
+          var hDW = Math.max(12, z.w * 0.20), hDH = Math.min(z.h * 0.48, 36);
+          c.fillRect(x + z.w * 0.5 - hDW / 2, y + z.h - hDH, hDW, hDH);
+          c.globalAlpha = 0.44;
+          c.fillRect(x + z.w * 0.16, y + z.h * 0.36, z.w * 0.15, z.h * 0.11);
+        }
       }
     } else if (z.kind === 'wall') {
       // 高墙：黑水巷两岸、七玄门山门都用这个。整块压暗 + 错缝石砌 + 墙头压顶。
@@ -2607,15 +2780,19 @@
       // 白雾：太南山北那道「常年不散、伸手不见五指」的怪雾（ch126）。
       // 只画在人物之下当背景墙 —— 盖到人脸上就成了马赛克，不是雾。
       // 每条雾带左右用横向渐变收边、上下用正弦起伏；硬边矩形一眼就是贴上去的白纸。
+      // tint 给的是 rgb 分量串（'96,80,62' 这样的土黄）：金鼓原那种尘土 / 魔道黑气
+      // 都要用同一条雾形带，只换颜色与浓度，另起一个 kind 就是抄一遍正弦。
+      var mTint = z.tint || '240,238,230';
+      var mA0 = z.a != null ? +z.a : 0.52;
       for (var mi = 0; mi < 3; mi++) {
         var my0 = y + z.h * (mi * 0.24);
         var mh = z.h * 0.38;
-        c.globalAlpha = 0.52 - mi * 0.11;
+        c.globalAlpha = mA0 - mi * (mA0 * 0.21);
         var mgx = c.createLinearGradient(x, 0, x + z.w, 0);
-        mgx.addColorStop(0, 'rgba(240,238,230,0)');
-        mgx.addColorStop(0.20, 'rgba(240,238,230,.96)');
-        mgx.addColorStop(0.80, 'rgba(240,238,230,.96)');
-        mgx.addColorStop(1, 'rgba(240,238,230,0)');
+        mgx.addColorStop(0, 'rgba(' + mTint + ',0)');
+        mgx.addColorStop(0.20, 'rgba(' + mTint + ',.96)');
+        mgx.addColorStop(0.80, 'rgba(' + mTint + ',.96)');
+        mgx.addColorStop(1, 'rgba(' + mTint + ',0)');
         c.fillStyle = mgx;
         c.beginPath();
         c.moveTo(x, my0 + 14);
@@ -3091,20 +3268,44 @@
     } else if (z.kind === 'banner') {
       // 招旗（mapCodex landmarks「夺宝大会抽签招旗」）：一根长杆 + 一面竖旗。
       // 旗面上不写字 —— 十来像素的字在 480 宽的舞台上糊成一团，只留两道褶和下缘流苏。
+      // 金鼓原另加两档：dark 是六宗那种近乎黑的旗，broken 是折断的旗杆 ——
+      // 只把整根杆照画、旗降一半，读出来是「降旗」；杆从中段斜折的那一笔，
+      // 才读得出「这一阵已经败了」（outro「只剩尸身与断旗」）。
       var bnX = x + z.w * 0.5, bnB = y + z.h;
+      var bnBroken = !!z.broken;
+      var bnPoleH = bnBroken ? z.h * 0.58 : z.h;
       c.globalAlpha = 0.9;
       c.strokeStyle = 'rgba(58,46,34,.95)'; c.lineWidth = 2.6;
-      c.beginPath(); c.moveTo(bnX, bnB); c.lineTo(bnX, bnB - z.h); c.stroke();
+      c.beginPath(); c.moveTo(bnX, bnB); c.lineTo(bnX, bnB - bnPoleH); c.stroke();
+      if (bnBroken) {
+        // 折断的那半截：斜着插回地里，杆要粗、要长 —— 画细画短了，
+        // 读出来只是「一根歪掉的杆」，看不出是折的。
+        c.globalAlpha = 0.88;
+        c.lineWidth = 3.6;
+        c.beginPath();
+        c.moveTo(bnX, bnB - bnPoleH);
+        c.lineTo(bnX + z.w * 0.62, bnB - z.h * 0.06);
+        c.stroke();
+      }
       c.lineWidth = 1.2;
-      var bnW = z.w * 0.66, bnH = z.h * 0.52;
-      var bnTop = bnB - z.h + 6;
+      var bnW = z.w * 0.66, bnH = bnBroken ? z.h * 0.34 : z.h * 0.52;
+      var bnTop = bnB - bnPoleH + 6;
       c.globalAlpha = 0.88;
-      c.fillStyle = z.red ? 'rgba(158,38,32,.95)' : 'rgba(170,138,56,.95)';
+      c.fillStyle = z.dark ? 'rgba(40,34,42,.95)'
+                  : (z.red ? 'rgba(158,38,32,.95)' : 'rgba(170,138,56,.95)');
       c.beginPath();
       c.moveTo(bnX + 2, bnTop);
       c.lineTo(bnX + 2 + bnW, bnTop + 8);
-      c.lineTo(bnX + 2 + bnW, bnTop + 8 + bnH);
-      c.lineTo(bnX + 2, bnTop + bnH);
+      if (bnBroken) {
+        // 垂下来的旗面：底边斜着、右下角还缺一块 —— 一块平底的小旗读成「矮旗」，
+        // 缺角加斜底才读成「撕下来的半幅」。
+        c.lineTo(bnX + 2 + bnW, bnTop + 8 + bnH * 0.52);
+        c.lineTo(bnX + 2 + bnW * 0.50, bnTop + 8 + bnH);
+        c.lineTo(bnX + 2, bnTop + bnH);
+      } else {
+        c.lineTo(bnX + 2 + bnW, bnTop + 8 + bnH);
+        c.lineTo(bnX + 2, bnTop + bnH);
+      }
       c.closePath(); c.fill();
       c.globalAlpha = 0.28;
       c.strokeStyle = 'rgba(24,14,10,.9)';

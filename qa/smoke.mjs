@@ -780,8 +780,10 @@ ok(hasLine('yanjia_out', '韩立', '厉飞雨'), '燕家堡逃命时报出「黄
 ok(hasLine('yanjia_out', null, '墨蛟'), '燕家堡的毒出自血色禁地那条墨蛟');
 ok(hasLine('yanjia_out', null, '金骷髅'), '王蝉丢下金骷髅符宝，被韩立捡走');
 
-// 古传送阵：辛如音所设，韩立与曲魂独自走（现场无南宫婉）
-ok(hasLine('jingu', null, '辛如音') && hasLine('jingu', null, '古阵'), '古传送阵是辛如音所设');
+// 古传送阵：古修士所建、阵图由辛如音修好（ch271 韩立在矿底把阵纹复制成玉简，
+// ch278 与辛如音立半年之约）。「所设」是旧口径 —— 她只是修，不是建。
+ok(hasLine('guchuan', null, '辛如音') && hasLine('guchuan', null, '阵图'), '古传送阵的阵图由辛如音修好');
+ok(hasLine('jingu', null, '矿') && hasLine('jingu', null, '阵图'), '金鼓原收尾把人推向灵石矿底那座古阵（阵图在韩立手上）');
 ok(!hasLine('guchuan', null, '南宫婉'), '古传送阵现场无南宫婉（仅韩立与曲魂）');
 ok(!hasLine('guchuan', null, '拉进阵中'), '南宫屏不再跟着一起传送');
 
@@ -894,8 +896,9 @@ ok(M('xuese').boss.kind === 'beast', '墨蛟按妖兽打法（beast），不是�
 ok(W.CAVES.huangfeng.pos.indexOf('百药') >= 0 || W.CAVES.huangfeng.name.indexOf('百药') >= 0, '黄枫谷洞府落在百药园');
 ok(M('zhangtie').name.indexOf('练功石') >= 0 && M('zhangtie').name.indexOf('铁匠') < 0, '张铁支线改成练功石（原著里他没有坟，也不是铁匠出身）');
 
-// 金鼓原：令狐老祖把低阶弟子当弃子；古阵在灵石矿底下
-ok(hasLine('jingu', null, '令狐老祖'), '金鼓原点明令狐老祖的弃子之计');
+// 金鼓原：韩立被留作「高级炮灰」、令上只写「替大队争三日」（ch272 时点他还不知道
+// 黄枫谷上层已在筹划撤国，令狐老祖的打算到 ch346 才当面摊开 —— 此时点名他=穿越）
+ok(hasLine('jingu', null, '高级炮灰') && hasLine('jingu', null, '争三日'), '金鼓原点明被当作弃子的处境');
 ok(hasLine('guchuan', null, '王蝉'), '古传送阵遭鬼灵门王蝉、李氏兄弟压顶');
 ok(!hasLine('guchuan', null, '南宫屏'), '不再误作南宫屏');
 ok(hasLine('guchuan', null, '灵石矿底'), '古传送阵在灵石矿底');

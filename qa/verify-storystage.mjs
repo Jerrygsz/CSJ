@@ -74,7 +74,7 @@ vm.runInNewContext(fs.readFileSync(join(root, 'js', 'maps.js'), 'utf8'), sandbox
   // 从 late.js 里按 [ ] 配平切出数组字面量（跳过单引号字符串里的括号）。
   // 每加一段后期台词就把它加到这个清单里 —— 漏一个，对应的段在沙箱里就是空的，
   // 断言会报「stories.xxx 为空」，看起来像台词没写。
-  const CUT_KEYS = ['zhuji', 'yanjia'];
+  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu'];
   for (const key of CUT_KEYS) {
     const KEY = '    ' + key + ': [';
     const at = lateSrc.indexOf(KEY);
@@ -98,7 +98,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -555,6 +555,61 @@ for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', '
        st.actors.map(a => ({ id: a.id, show: !!a.show })));
     ok(st.steps.some(s => s.t === 'actor' && s.who === 'zhang' && s.show),
        '燕家长老要有人请上场（漏了这一步，台上只有两伙人对峙，没人喊「败了四场」）', null);
+  } else if (id === 'jingu') {
+    // 主线第十二图：金鼓原（ch272《一年》）。三场一条长带：七派营垒 → 原心乱石 → 阵裂。
+    ok(kinds.filter(k => k === 'house').length >= 6,
+       '营地要有成排的「大小不一的木屋石屋」（ch272 原文），至少六间才排得出前后层次', kinds);
+    ok(st.zones.some(z => z.fill === '#c9a24a'),
+       '金黄大屋（ch272「浑身涂成了金黄色…竟如同纯金制成一般」）必须上色，不能只是一间暗块', null);
+    const jgMist = st.zones.filter(z => z.kind === 'mist' && z.tint);
+    ok(jgMist.length >= 2,
+       '薄雾 / 扬尘 / 黑气共用 mist，只换 tint —— 三处都得给色，否则全是同一条白雾', jgMist.map(z => z.tint));
+    const jgDark = st.zones.filter(z => z.kind === 'banner' && z.dark);
+    const jgLight = st.zones.filter(z => z.kind === 'banner' && !z.dark && !z.broken);
+    ok(jgDark.length >= 3 && jgLight.length >= 1,
+       '六宗的黑旗要成排（三面），不能只剩一两面挂在角落', { dark: jgDark.length, light: jgLight.length });
+    ok(st.zones.some(z => z.kind === 'banner' && z.broken),
+       '断旗要有一面（outro「只剩尸身与断旗」，也在这一图里先立起来）', null);
+    ok(typeof st.opaque === 'string' && /^#/.test(st.opaque),
+       'opaque 给的是扬尘天色 —— 荒原不铺宣纸白底', st.opaque);
+    ok(st.tone === 'dusk',
+       '场调走 dusk（ch272 金黄大屋「在落日的照射下」），压边一点暖才不像郊游', st.tone);
+    const jgCams = st.steps.filter(s => s.t === 'cam' && s.dx > 0).map(s => s.dx);
+    ok(jgCams.length >= 2 && jgCams[1] > jgCams[0],
+       '三场靠 cam dx 换镜，且越换越远（营垒 0 → 原心 → 阵前）', jgCams);
+    const jgTxt = (stories.jingu || []).map(l => l[1]).join('');
+    ok(/金鼓原/.test(jgTxt) && /越国/.test(jgTxt) && /车骑国/.test(jgTxt),
+       'ch272 地理硬点：越国与车骑国交界的金鼓原', null);
+    ok(/高级炮灰/.test(jgTxt) && /灵石/.test(jgTxt) && /留下/.test(jgTxt),
+       'ch272 身份硬点：押送灵石来此后被留下、成了七派的「高级炮灰」', null);
+    ok(/一月一大打/.test(jgTxt) && /每日都小打/.test(jgTxt),
+       'ch272 战争形态硬点：一月一大打、每日都小打', null);
+    ok(/结丹修士/.test(jgTxt) && /一个都没少/.test(jgTxt),
+       'ch272 消耗硬点：筑基各折数百，结丹修士一个都没少', null);
+    ok(/灵兽山/.test(jgTxt) && /御灵宗/.test(jgTxt),
+       'ch265 灵兽山本是魔道御灵宗的分支（韩立在矿底「已渐渐了解到了」）', null);
+    ok(/争三日/.test(jgTxt),
+       'ch346 令狐老祖「顶多为我们争取两三天的时间」——落成令文就是「争三日」', null);
+    ok(/禁制大阵/.test(jgTxt) && /按门派/.test(jgTxt),
+       'ch272 营地：在禁制大阵中若隐若现、按门派分片', null);
+    ok(st.actors.some(a => a.spr === 'chenpangzi'),
+       '陈胖子（ch272 金黄大屋里的胖摊主、ch273 揭出是陈巧倩的五伯）在册', st.actors.map(a => a.spr));
+    ok(st.actors.some(a => a.spr === 'songmeng'),
+       '四师兄宋蒙在册（ch273「双臂抱肩的站在屋外…仿佛放哨站岗一样」）', st.actors.map(a => a.spr));
+    ok(st.actors.filter(a => !a.show).length >= 3,
+       '原心与阵前的魔修、撤下来的弟子都默认藏在画外，由分镜请出来', st.actors.map(a => ({ id: a.id, show: !!a.show })));
+    // 顺序：营地说完 → 换镜到原心 → 才换镜到阵前（先换镜后说话=话落在空场上）
+    const jgCampSay = st.steps.findIndex(s => s.t === 'say' && s.li && s.li[0] === 3);
+    const jgCam1 = st.steps.findIndex(s => s.t === 'cam' && s.dx === jgCams[0]);
+    const jgCam2 = st.steps.findIndex(s => s.t === 'cam' && s.dx === jgCams[1]);
+    ok(jgCampSay > 0 && jgCam1 > jgCampSay && jgCam2 > jgCam1,
+       '营地那句在营垒里说、换到原心才讲原心、最后才到阵前', { jgCampSay, jgCam1, jgCam2 });
+    // 跌倒不能只播 fall：动作只画地上一道线与起尘，精灵本身还站着。
+    ok(st.steps.some(s => s.t === 'actor' && s.who === 'pa1' && s.rot != null)
+       && st.steps.some(s => s.t === 'actor' && s.who === 'pa2' && s.rot != null),
+       '原心被劈倒的七派修士、阵前被截住的弟子都要 rot 放倒（只播 fall 的话人还站着）', null);
+    ok(st.steps.some(s => s.t === 'act' && s.anim === 'seal') && st.steps.some(s => s.t === 'act' && s.anim === 'gaze'),
+       '传令符碎（掐诀）与看那道口子（审视）都有贴身动作', null);
   }
 }
 
@@ -594,7 +649,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }
