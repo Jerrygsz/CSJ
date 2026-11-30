@@ -2020,6 +2020,14 @@
       '...KSSSSK...', '..KGGGGGGK..', '.KGgGGGGgGK.', '.KGgGBBGgGK.', '..KgGGGGgK..',
       '..KGGKKGGK..', '..KGK..KGK..', '..KGK..KGK..', '..KKK..KKK..'
     ] },
+    // 燕铃（ch247「燕铃是位十五六岁的少女，从相貌上看长的活泼可人」）：
+    // 燕家暖褐衣，比堂兄燕雨的靛蓝轻两档；腰间一条浅金，是这一家小辈的配色，
+    // 和董萱儿的玫红、燕如嫣的紫灰都分得开。
+    { name: 'yanling', label: '燕铃', pal: { K, H: '#2a2028', S: '#f4dcc0', G: '#b0703e', g: '#854f28', B: '#e8cc86' }, rows: [
+      '....KKKK....', '...KHHHHK...', '..KHHHHHHK..', '..KSSSSSSK..', '..KSKSSKSK..',
+      '...KSSSSK...', '..KGGGGGGK..', '.KGgGGGGgGK.', '.KGgGBBGgGK.', '..KgGGGGgK..',
+      '..KGGKKGGK..', '..KGK..KGK..', '..KGK..KGK..', '..KKK..KKK..'
+    ] },
     { name: 'yanruyan', label: '燕如嫣', pal: { K, H: '#1c1d26', S: '#eac8a4', G: '#8a5a94', g: '#633c6a', B: '#d8b8e0' }, rows: [
       '....KKKK....', '...KHHHHK...', '..KHHHHHHK..', '..KSSSSSSK..', '..KSKSSKSK..',
       '...KSSSSK...', '..KGGGGGGK..', '.KGgGGGGgGK.', '.KGgGBBGgGK.', '..KgGGGGgK..',

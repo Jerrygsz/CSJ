@@ -71,10 +71,14 @@ vm.runInNewContext(fs.readFileSync(join(root, 'js', 'maps.js'), 'utf8'), sandbox
 // 字面量原样切出来求值，取到的那一份就是线上跑的那一份，不做任何转写。
 {
   const lateSrc = fs.readFileSync(join(root, 'js', 'late.js'), 'utf8');
-  const KEY = '    zhuji: [';
-  const at = lateSrc.indexOf(KEY);
-  if (at >= 0) {
-    // 按 [ ] 配平，跳过单引号字符串里的括号
+  // 从 late.js 里按 [ ] 配平切出数组字面量（跳过单引号字符串里的括号）。
+  // 每加一段后期台词就把它加到这个清单里 —— 漏一个，对应的段在沙箱里就是空的，
+  // 断言会报「stories.xxx 为空」，看起来像台词没写。
+  const CUT_KEYS = ['zhuji', 'yanjia'];
+  for (const key of CUT_KEYS) {
+    const KEY = '    ' + key + ': [';
+    const at = lateSrc.indexOf(KEY);
+    if (at < 0) continue;
     let i = at + KEY.length - 1, depth = 0, quote = false, end = -1;
     for (let j = i; j < lateSrc.length; j++) {
       const ch = lateSrc[j];
@@ -85,7 +89,7 @@ vm.runInNewContext(fs.readFileSync(join(root, 'js', 'maps.js'), 'utf8'), sandbox
     }
     if (end > i) {
       const arr = vm.runInNewContext('(' + lateSrc.slice(i, end + 1) + ')', {});
-      sandbox.window.MAP_STORIES.zhuji = arr;
+      sandbox.window.MAP_STORIES[key] = arr;
     }
   }
 }
@@ -94,7 +98,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -515,6 +519,42 @@ for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', '
        { zjSeal, zjRefine, zjEmber });
     const zjPot = st.steps.findIndex(s => s.t === 'prop' && s.n === 'cauldron');
     ok(zjPot > 0 && zjPot < zjSeal, '丹炉先悬在圆敦上方，掐诀之前就得在画里', { zjPot, zjSeal });
+  } else if (id === 'yanjia') {
+    // 主线第十一图：燕家堡（燕翎堡）。三场一条长带：接引峰 → 堡门 → 竞武场。
+    ok(kinds.includes('rampart') && kinds.includes('wardome') && kinds.includes('banner'),
+       '城墙垛口 / 白色光罩 / 招旗三样都要在（ch247 就是靠这三样认出「燕家堡在比试」）', kinds);
+    ok(typeof st.opaque === 'string' && /^#/.test(st.opaque),
+       'opaque 给的是山间天色 —— 露天戏不铺宣纸白底，否则三场一起变成晴空白日', st.opaque);
+    const yjCams = st.steps.filter(s => s.t === 'cam' && s.dx > 0).map(s => s.dx);
+    ok(yjCams.length >= 2 && yjCams[1] > yjCams[0],
+       '三场靠 cam dx 换镜，且越换越远（接引峰 0 → 堡门 → 竞武场）', yjCams);
+    const yjTxt = (stories.yanjia || []).map(l => l[1]).join('');
+    ok(/乾坤塔/.test(yjTxt) && /蔺州/.test(yjTxt) && /陆续失踪/.test(yjTxt),
+       'ch245~246 三处硬点：头名彩头乾坤塔 / 燕家根基在蔺州燕梁山 / 近来有修士陆续失踪', null);
+    ok(/双首/.test(yjTxt) && /请帖/.test(yjTxt) && /五色毫光/.test(yjTxt),
+       'ch247 三处硬点：双首骛接引 / 验请帖 / 五色毫光散尽现堡', null);
+    ok(/鬼灵门/.test(yjTxt) && /败了四场/.test(yjTxt) && /血修士/.test(yjTxt),
+       'ch249 三处硬点：鬼灵门 / 燕家五场败四场 / 少门主点出自家血修士', null);
+    ok(/魔道六宗/.test(yjTxt) && /掩月宗/.test(yjTxt),
+       'ch253 鬼灵门的来头：天罗国魔道六宗之一、比越国最强的掩月宗还强三分', null);
+    ok(st.actors.some(a => a.spr === 'yanling'), '燕铃（ch247 燕家小妹）在册', st.actors.map(a => a.spr));
+    // 顺序：验帖注灵力 → 换镜进堡 → 光罩里斗法 → 堂兄倒下 → 少门主才开口
+    const yjSeal = st.steps.findIndex(s => s.t === 'act' && s.anim === 'seal');
+    const yjDome = st.steps.findIndex(s => s.t === 'cam' && s.dx > 1000);
+    const yjFlame = st.steps.findIndex(s => s.t === 'act' && s.anim === 'flame');
+    const yjFall = st.steps.findIndex(s => s.t === 'act' && s.anim === 'fall');
+    const yjShao = st.steps.findIndex(s => s.t === 'actor' && s.who === 'shao' && s.show);
+    ok(yjSeal > 0 && yjDome > yjSeal && yjFlame > yjDome && yjFall > yjFlame && yjShao > yjFall,
+       '注灵力破禁 → 换镜进堡 → 绿袍人放黑气 → 堂兄被击落 → 少门主才开口（顺序乱了就成了先说话后动手）',
+       { yjSeal, yjDome, yjFlame, yjFall, yjShao });
+    // 跌倒不能只播一个 fall 动作：动作只是地上一道线与起尘，精灵本身仍旧站着。
+    ok(st.steps.some(s => s.t === 'actor' && s.who === 'tang' && s.rot != null),
+       '燕家堂兄被打落之后要把人放倒（rot），否则画面里「败了」的那个人还站着', null);
+    ok(st.actors.some(a => a.spr === 'wangchan' && !a.show),
+       '银鬼脸少门主默认藏在画外，由分镜请出来（一开场就在场，就没了「忽然开口」的分量）',
+       st.actors.map(a => ({ id: a.id, show: !!a.show })));
+    ok(st.steps.some(s => s.t === 'actor' && s.who === 'zhang' && s.show),
+       '燕家长老要有人请上场（漏了这一步，台上只有两伙人对峙，没人喊「败了四场」）', null);
   }
 }
 
@@ -554,7 +594,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }

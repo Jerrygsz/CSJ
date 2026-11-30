@@ -1490,6 +1490,128 @@
         { t: 'say', li: [11], label: '丹在炉里，炉在我身后' },
         { t: 'fade', from: 0, to: 1, dur: 0.55, label: '收场，接战' }
       ]
+    },
+    // 主线第十一图：燕家堡（燕翎堡）。
+    // 原著这一趟是两层：进堡前「越国第一家族待客」，进堡后堡角竞武场已经在流血。
+    // 三场一条长带：接引峰（古松下候接、验帖）→ 堡门前（令牌破禁、五色毫光散尽现堡）
+    // → 竞武场（白色光罩里燕家弟子连败四场）。红绸挂在城门上是全图的主色 ——
+    // 「喜庆底下是圈套」，这条红比任何旁白都省事。
+    yanjia: {
+      canon: '第三卷·燕家堡（第245章《远行与意外》：李化元与红拂商定，派韩立陪董萱儿'
+        + '代表二人赴燕家夺宝大会、头名彩头为符宝「乾坤塔」、临行叮嘱「最近的修仙界'
+        + '似乎不太平静了，经常有修仙者陆续失踪……连筑基期的修士，都有人出了意外」；'
+        + '第246章《董萱儿》：燕家根基在越国十三州中最不起眼的蔺州、青良城外的燕梁山、'
+        + '家族重地燕翎堡、董萱儿倚在古松下伸懒腰、在接引山峰候了大半日；'
+        + '第247章《燕氏兄妹》：燕雨与燕铃骑双首骛来接、验过请帖、燕雨双手握令牌狂注灵力'
+        + '射出黄濛濛华光、「五色光芒一散尽……一座雄伟之极的古堡，出现在了原本空旷的'
+        + '山梁之间」、「高达三四十丈的巨大城墙」、堡角比武场上的巨型白色光罩、'
+        + '对峙的燕家褐衣大汉与「卷曲胡子，灰眼黄发，皮肤黝黑」的青绿长袍怪人、'
+        + '绿袍人打伤接待客人的小十五小十六、一比十场全由筑基期弟子比试；'
+        + '第249章《比试》：燕家长老「鬼灵门的玄法果然精妙绝伦，我们燕家竟然在五场中'
+        + '败了四场」、银鬼脸少门主「久闻燕家血修士的大名」；第253章《鬼灵门》：'
+        + '无游子「鬼灵门，天罗国魔道六宗之一，擅长驱鬼役妖之术，也精通毒术和一些'
+        + '暗术……比我们越国实力最大的掩月宗还强盛三分」。本段未补写原著之外的情节',
+      title: '燕翎堡 · 竞武场',
+      // 接引峰那一场是天光下的山脊，上半屏得有一层天色。不铺 opaque 时，
+      // 战斗地图的房子、枯树和淡蓝战斗圈会整片透到地平线以上（实拍第一版就是这样）。
+      // 灰调宣纸色，不是亮白 —— 亮白会把三场戏一起提亮成「晴空白日」，原著那几天是雾天。
+      opaque: '#d3cfbe',
+      // 三场共用一条长带。屏幕位：场一 ≈ 世界 x + 278，场二 = 世界 x − 660，
+      // 场三 = 世界 x − 1532（cam 依次 0 / 900 / 1810，都是实拍量的）。
+      zones: [
+        // ── 场一：接引峰 ──
+        { kind: 'ground', x: -520, y: -40, w: 1040, h: 900, speed: 0.98, name: '接引峰土坡' },
+        // 候客的那一株古松（ch246「整个人正依靠在一颗古松之下伸了伸懒腰」）：
+        // 只画一株，董萱儿就站在树右侧。
+        { kind: 'pine',   x: -220, y: -240, w: 110, h: 280, one: true, name: '峰上古松' },
+        { kind: 'stoneblock', x: 150,  y: 140, w: 64, h: 36, block: true, name: '坡上块石' },
+        { kind: 'stoneblock', x: -60,  y: 168, w: 50, h: 28, block: true, name: '碎石' },
+        // 地平线那道硬缝：一条薄雾压上去，天与地才接得住（松树也一并从雾里长出来）
+        { kind: 'mist',   x: -520, y: -96, w: 1040, h: 76, name: '山脊薄雾' },
+        // ── 场二：燕翎堡门前 ──
+        { kind: 'rampart', x: 380, y: -370, w: 1100, h: 300, gate: true, gw: 112, name: '燕翎堡城墙' },
+        { kind: 'paved',   x: 620, y: -100, w: 990,  h: 900, speed: 0.98, name: '堡门青石路' },
+        { kind: 'banner',  x: 686, y: -186, w: 76,   h: 178, red: true, name: '堡门招旗' },
+        { kind: 'banner',  x: 1052, y: -186, w: 76,  h: 178, red: true, name: '堡门招旗' },
+        // ── 场三：竞武场 ──
+        { kind: 'rampart', x: 1400, y: -370, w: 900, h: 300, name: '城墙内角' },
+        { kind: 'paved',   x: 1400, y: -100, w: 1000, h: 900, speed: 0.97, name: '竞武场平台' },
+        { kind: 'wardome', x: 1672, y: -190, w: 220, h: 240, name: '白色光罩' },
+        { kind: 'banner',  x: 1556, y: -206, w: 60,  h: 188, name: '抽签招旗' }
+      ],
+      actors: [
+        { id: 'hanli',   x: 60,   y: 58, dir: 1,  spr: 'hanli',       scale: 2.30, show: true },
+        // 董萱儿倚在古松下伸懒腰（ch246），一开始就站在树右侧
+        { id: 'dong',    x: -70,  y: 78, dir: -1, spr: 'dongxuaner',  scale: 2.20, show: true },
+        { id: 'yanyu',   x: 160,  y: 44, dir: -1, spr: 'yanyu',       scale: 2.26, show: false },
+        { id: 'yanling', x: 190,  y: 92, dir: -1, spr: 'yanling',     scale: 2.00, show: false },
+        // 城门两侧的守门弟子（ch247「这里原有燕家弟子在等候贵客的」）
+        { id: 'wei1',    x: 872,  y: 26, dir: 1,  spr: 'guard',       scale: 1.90, show: true },
+        { id: 'wei2',    x: 988,  y: 36, dir: -1, spr: 'guard',       scale: 1.90, show: true },
+        // 罩里斗法的两方：燕家演武堂的堂兄 / 鬼灵门的绿袍人
+        { id: 'tang',    x: 1722, y: 24, dir: 1,  spr: 'zhaozhanglao', scale: 2.20, show: false },
+        { id: 'gui',     x: 1842, y: 16, dir: -1, spr: 'guixiu',       scale: 2.30, show: false },
+        { id: 'zhang',   x: 1900, y: 58, dir: -1, spr: 'lizhanglao',   scale: 2.10, show: false },
+        { id: 'shao',    x: 1946, y: 34, dir: -1, spr: 'wangchan',     scale: 2.20, show: false }
+      ],
+      steps: [
+        { t: 'weather', kind: 'mist', speed: 0.90, label: '燕梁山 · 接引峰' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '亮天' },
+        { t: 'say', li: [0], label: '李化元把这差事派了下来' },
+        { t: 'say', li: [1], label: '头名彩头是乾坤塔' },
+        { t: 'say', li: [2], label: '蔺州燕梁山，藏着燕翎堡' },
+        { t: 'act', who: 'dong', anim: 'lift', dir: -1, dur: 1.2, label: '董萱儿倚松伸个懒腰' },
+        { t: 'say', li: [3], label: '燕家大门口能有什么危险' },
+        { t: 'say', li: [4], label: '近来有修士陆续失踪' },
+        // 候了大半日，燕家接引的人才到
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '候了大半日' },
+        { t: 'actor', who: 'yanyu', show: true, label: '燕雨落地' },
+        { t: 'actor', who: 'yanling', show: true, label: '燕铃跟着落下来' },
+        { t: 'act', who: 'yanyu', anim: 'bow', dir: -1, dur: 0.8, label: '燕雨赔礼' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '双首骛落在峰上' },
+        { t: 'say', li: [5], label: '双首骛落下，验过请帖' },
+        { t: 'walk', who: 'yanyu', to: [108, 6], speed: 70, dur: 1.0, label: '燕雨上前两步' },
+        { t: 'act', who: 'yanyu', anim: 'seal', dir: -1, dur: 1.4, label: '双手握令牌狂注灵力' },
+        { t: 'say', li: [6], label: '两位稍候' },
+        // ── 场二：黄光扫过虚空，古堡现形 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '黄光扫过虚空' },
+        { t: 'actor', who: 'yanyu', x: 830, y: 8, dir: -1, label: '燕雨落在堡门前引路' },
+        { t: 'actor', who: 'yanling', x: 892, y: 44, dir: -1, label: '燕铃跟在后头' },
+        { t: 'actor', who: 'hanli', x: 950, y: 26, dir: 1, label: '韩立立在青石路上' },
+        { t: 'actor', who: 'dong', x: 1012, y: 64, dir: -1, label: '董萱儿落在右侧' },
+        { t: 'cam', dx: 900, dy: 0, dur: 0.2, label: '镜头交到堡门' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '雾散' },
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '五色毫光散尽，古堡现形' },
+        { t: 'say', li: [7], label: '令牌上的黄光扫过虚空' },
+        { t: 'say', li: [8], label: '三四十丈高的城墙' },
+        { t: 'say', li: [9], label: '董萱儿先看见了' },
+        // ── 场三：竞武场 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '转去堡角' },
+        { t: 'actor', who: 'dong', x: 1592, y: 112, dir: 1, scale: 2.20, label: '董萱儿挤在左侧' },
+        { t: 'actor', who: 'hanli', x: 1642, y: 92, dir: 1, scale: 2.30, label: '韩立站到场边' },
+        { t: 'actor', who: 'yanyu', x: 1692, y: 72, dir: 1, label: '燕雨陪着' },
+        { t: 'actor', who: 'yanling', x: 1734, y: 84, dir: 1, label: '燕铃挤到前头' },
+        { t: 'actor', who: 'tang', show: true, label: '罩里燕家堂兄已在对峙' },
+        { t: 'actor', who: 'gui', show: true, label: '绿袍人立在对面' },
+        { t: 'actor', who: 'zhang', show: true, label: '燕家长老立在场边' },
+        { t: 'cam', dx: 1810, dy: -20, dur: 0.2, label: '镜头交到竞武场' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '光罩里的斗法' },
+        { t: 'say', li: [10], label: '白罩罩着两道人影' },
+        { t: 'act', who: 'gui', anim: 'flame', dir: -1, dur: 1.4, label: '绿袍人放出黑气' },
+        { t: 'act', who: 'tang', anim: 'block', dir: 1, dur: 1.0, label: '燕家堂兄举臂格挡' },
+        { t: 'say', li: [11], label: '燕铃气得攥拳头' },
+        { t: 'say', li: [12], label: '这些不是燕家的客人' },
+        { t: 'act', who: 'tang', anim: 'fall', dir: 1, dur: 0.9, label: '堂兄被击穿护风' },
+        { t: 'actor', who: 'tang', rot: -1.15, label: '堂兄跌在罩里' },
+        { t: 'say', li: [13], label: '五场败了四场' },
+        { t: 'say', li: [14], label: '鬼灵门，天罗国魔道六宗' },
+        { t: 'actor', who: 'shao', show: true, label: '银鬼脸的少门主开口' },
+        { t: 'act', who: 'shao', anim: 'beckon', dir: -1, dur: 0.9, label: '少门主一转身' },
+        { t: 'say', li: [15], label: '剩下五场，等生死堂弟子到了再比' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.2, label: '韩立盯着那群绿袍' },
+        { t: 'say', li: [16], label: '这堡里的人，还当这是场热闹' },
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '收场，接战' }
+      ]
     }
   };
 
@@ -2245,21 +2367,27 @@
     } else if (z.kind === 'pine') {
       // 松树：细直干 + 三层填充的针叶伞。用线画三层会叠成栅栏，必须填充。
       // alpha 低于 .35 时在宣纸米底上几乎只剩树干轮廓，看着像一排空心三角，别往下调。
-      var pnum = Math.max(1, Math.round(z.w / 46));
+      // one:true —— 只画一株，且针叶按整幅宽度算（默认一株只占 46px 宽，
+      // 放大到 280 高以后树干还在，针叶却缩成顶上三个小三角，读成一串浮着的标志）。
+      var pnum = z.one ? 1 : Math.max(1, Math.round(z.w / 46));
       for (var pi = 0; pi < pnum; pi++) {
         var pcx = x + z.w * (pi + 0.5) / pnum;
-        var pph = z.h * (0.72 + (pi % 3) * 0.10);
+        var pph = z.h * (z.one ? 0.95 : (0.72 + (pi % 3) * 0.10));
         var pby = y + z.h;
         c.globalAlpha = 0.34;
         c.strokeStyle = 'rgba(46,44,38,.95)';
-        c.lineWidth = 1.2;
+        c.lineWidth = z.one ? 2.4 : 1.2;
         // 树干只画到树冠下缘 —— 直接画到树顶会有一根线从三角中间穿出来，像旗杆
-        c.beginPath(); c.moveTo(pcx, pby); c.lineTo(pcx, pby - pph * 0.42); c.stroke();
+        c.beginPath(); c.moveTo(pcx, pby); c.lineTo(pcx, pby - pph * (z.one ? 0.55 : 0.42)); c.stroke();
+        c.lineWidth = 1.2;
         c.globalAlpha = 0.40;
         c.fillStyle = 'rgba(46,58,44,.95)';
+        // 单独一株时三层要挤紧（0.15 而不是 0.24）：针叶伞放大后，按小树的间距排，
+        // 层与层之间留出 50 多像素的空白，整棵树就读成「三个浮着的三角」。
+        var plStep = z.one ? 0.20 : 0.24;
         for (var pl = 0; pl < 3; pl++) {
-          var ply = pby - pph + pl * pph * 0.24;
-          var plw = (12 + pl * 8) * (z.w / 130);
+          var ply = pby - pph + pl * pph * plStep;
+          var plw = (12 + pl * 8) * (z.w / (z.one ? 58 : 130));
           c.beginPath();
           c.moveTo(pcx - plw, ply + plw * 0.40);
           c.lineTo(pcx, ply - plw * 0.72);
@@ -2878,6 +3006,152 @@
       hg.addColorStop(1, 'rgba(150,60,180,0)');
       c.fillStyle = hg;
       c.beginPath(); c.arc(fmx, fmcy - z.h * 0.22, z.w * 0.46, 0, 6.283); c.fill();
+    } else if (z.kind === 'rampart') {
+      // 燕翎堡城墙（ch247「高达三四十丈的巨大城墙，还有墙内望去数不清的高大古式建筑」）。
+      // 光一块灰墙铺在宣纸上读成天幕 —— 必须有墙头垛口，才认得出这是城墙不是背景板；
+      // 城门洞开在正中，门楣横一道红绸：夺宝大会的喜气挂在门上，「喜庆底下是圈套」的底色也在门上。
+      var rpW = z.w, rpH = z.h;
+      c.globalAlpha = 1;
+      var rpG = c.createLinearGradient(0, y, 0, y + rpH);
+      rpG.addColorStop(0, 'rgba(128,122,108,1)');
+      rpG.addColorStop(0.42, 'rgba(110,104,92,1)');
+      rpG.addColorStop(1, 'rgba(74,70,62,1)');
+      c.fillStyle = rpG; c.fillRect(x, y, rpW, rpH);
+      // 石砌：横缝贯通、竖缝错半格。压得很浅 —— 城墙在远处，砖缝一黑就读成一排栅栏。
+      c.globalAlpha = 0.20;
+      c.strokeStyle = 'rgba(32,28,24,.9)';
+      var rpRow = 0;
+      for (var rpY = 0; rpY < rpH; rpY += 22, rpRow++) {
+        c.beginPath(); c.moveTo(x, y + rpY); c.lineTo(x + rpW, y + rpY); c.stroke();
+        for (var rpX = (rpRow % 2) * 26; rpX < rpW; rpX += 52) {
+          c.beginPath(); c.moveTo(x + rpX, y + rpY); c.lineTo(x + rpX, y + rpY + 22); c.stroke();
+        }
+      }
+      // 墙头垛口：一排凸起的垛子，垛间凹口露出后头的天
+      var rpMW = 30, rpMG = 20;
+      var rpN = Math.max(1, Math.floor((rpW + rpMG) / (rpMW + rpMG)));
+      for (var rpI = 0; rpI < rpN; rpI++) {
+        var rpX2 = x + rpI * (rpMW + rpMG);
+        c.globalAlpha = 1;
+        c.fillStyle = 'rgba(136,130,114,1)';
+        c.fillRect(rpX2, y - 24, rpMW, 28);
+        c.globalAlpha = 0.30;
+        c.fillStyle = 'rgba(228,222,202,.9)';
+        c.fillRect(rpX2, y - 24, rpMW, 3);
+      }
+      // 墙脚厚暗影：墙从地面上「立」起来靠的就是这一道
+      c.globalAlpha = 0.34;
+      c.fillStyle = 'rgba(16,13,10,1)';
+      c.fillRect(x, y + rpH - 8, rpW, 8);
+      if (z.gate) {
+        var rpCX = x + rpW * 0.5;
+        var rpGW = z.gw || Math.min(rpW * 0.18, 150);
+        var rpGH = rpH * 0.56;
+        var rpGB = y + rpH;
+        c.globalAlpha = 1;
+        c.fillStyle = 'rgba(26,22,20,1)';
+        c.beginPath();
+        c.moveTo(rpCX - rpGW / 2, rpGB);
+        c.lineTo(rpCX - rpGW / 2, rpGB - rpGH + rpGW * 0.30);
+        c.quadraticCurveTo(rpCX, rpGB - rpGH - rpGW * 0.04, rpCX + rpGW / 2, rpGB - rpGH + rpGW * 0.30);
+        c.lineTo(rpCX + rpGW / 2, rpGB);
+        c.closePath(); c.fill();
+        // 门洞里透出一点堡内的暖光 —— 堡里住着十几万口人，不是一座空城
+        c.globalAlpha = 0.22;
+        // 暖光要一直透到拱顶 —— 只铺到门洞矩形上沿时，拱顶那一顶会留成纯黑，
+        // 门洞读成「扣了个黑锅盖」（实拍第一版）。
+        var rpGS = c.createLinearGradient(0, rpGB, 0, rpGB - rpGH - rpGW * 0.12);
+        rpGS.addColorStop(0, 'rgba(240,206,150,1)');
+        rpGS.addColorStop(1, 'rgba(200,150,90,0)');
+        c.fillStyle = rpGS;
+        c.fillRect(rpCX - rpGW / 2 + 3, rpGB - rpGH - rpGW * 0.12, rpGW - 6, rpGH + rpGW * 0.12);
+        // 门框两道浅石边
+        c.globalAlpha = 0.46;
+        c.strokeStyle = 'rgba(196,188,166,.9)'; c.lineWidth = 2.4;
+        c.beginPath();
+        c.moveTo(rpCX - rpGW / 2, rpGB);
+        c.lineTo(rpCX - rpGW / 2, rpGB - rpGH + rpGW * 0.30);
+        c.stroke();
+        c.beginPath();
+        c.moveTo(rpCX + rpGW / 2, rpGB);
+        c.lineTo(rpCX + rpGW / 2, rpGB - rpGH + rpGW * 0.30);
+        c.stroke();
+        c.lineWidth = 1.2;
+        // 挂红：门楣横一道，两端各垂一段
+        var rpRY = rpGB - rpGH + rpGW * 0.30;
+        c.globalAlpha = 0.9;
+        c.fillStyle = 'rgba(186,52,42,.92)';
+        c.fillRect(rpCX - rpGW / 2 - 26, rpRY, rpGW + 52, 12);
+        c.fillRect(rpCX - rpGW / 2 - 26, rpRY, 10, 46);
+        c.fillRect(rpCX + rpGW / 2 + 16, rpRY, 10, 46);
+        c.globalAlpha = 0.30;
+        c.fillStyle = 'rgba(255,214,180,.9)';
+        c.fillRect(rpCX - rpGW / 2 - 26, rpRY, rpGW + 52, 2.5);
+      }
+    } else if (z.kind === 'banner') {
+      // 招旗（mapCodex landmarks「夺宝大会抽签招旗」）：一根长杆 + 一面竖旗。
+      // 旗面上不写字 —— 十来像素的字在 480 宽的舞台上糊成一团，只留两道褶和下缘流苏。
+      var bnX = x + z.w * 0.5, bnB = y + z.h;
+      c.globalAlpha = 0.9;
+      c.strokeStyle = 'rgba(58,46,34,.95)'; c.lineWidth = 2.6;
+      c.beginPath(); c.moveTo(bnX, bnB); c.lineTo(bnX, bnB - z.h); c.stroke();
+      c.lineWidth = 1.2;
+      var bnW = z.w * 0.66, bnH = z.h * 0.52;
+      var bnTop = bnB - z.h + 6;
+      c.globalAlpha = 0.88;
+      c.fillStyle = z.red ? 'rgba(158,38,32,.95)' : 'rgba(170,138,56,.95)';
+      c.beginPath();
+      c.moveTo(bnX + 2, bnTop);
+      c.lineTo(bnX + 2 + bnW, bnTop + 8);
+      c.lineTo(bnX + 2 + bnW, bnTop + 8 + bnH);
+      c.lineTo(bnX + 2, bnTop + bnH);
+      c.closePath(); c.fill();
+      c.globalAlpha = 0.28;
+      c.strokeStyle = 'rgba(24,14,10,.9)';
+      c.beginPath(); c.moveTo(bnX + 2 + bnW * 0.34, bnTop + 3); c.lineTo(bnX + 2 + bnW * 0.34, bnTop + 3 + bnH); c.stroke();
+      c.beginPath(); c.moveTo(bnX + 2 + bnW * 0.68, bnTop + 5); c.lineTo(bnX + 2 + bnW * 0.68, bnTop + 5 + bnH); c.stroke();
+      c.globalAlpha = 0.5;
+      for (var bnI = 0; bnI < 5; bnI++) {
+        var bnFx = bnX + 6 + bnI * (bnW - 8) / 4;
+        c.beginPath(); c.moveTo(bnFx, bnTop + bnH); c.lineTo(bnFx, bnTop + bnH + 7); c.stroke();
+      }
+    } else if (z.kind === 'wardome') {
+      // 竞武场的光罩（ch247「在他们的四周则有一个巨型的白色光罩，若有如无的闪烁着」）。
+      // 「若有如无」是这句的要点：填太实就成了一盏白灯罩，把罩里斗法的两个人糊没了。
+      // 只给极淡的一层 + 一圈亮边 + 内里几道扫描弧 —— 罩要「看得见、但不挡人」。
+      var wdX = x + z.w * 0.5, wdY = y + z.h * 0.60;
+      var wdRx = z.w * 0.5, wdRy = z.h * 0.46;
+      var wdClk = P.clock || 0;
+      var wdP = 0.86 + Math.sin(wdClk * 1.7) * 0.14;
+      c.globalAlpha = 0.10 * wdP;
+      var wdG = c.createRadialGradient(wdX, wdY - wdRy * 0.3, 4, wdX, wdY, wdRx);
+      wdG.addColorStop(0, 'rgba(238,244,248,1)');
+      wdG.addColorStop(0.7, 'rgba(214,228,238,.55)');
+      wdG.addColorStop(1, 'rgba(196,216,232,.15)');
+      c.fillStyle = wdG;
+      c.beginPath(); c.ellipse(wdX, wdY, wdRx, wdRy, 0, 0, 6.283); c.fill();
+      // 亮边：上缘实、下缘虚（落到地面那一截若也画实，罩子会像贴在土上的一片玻璃）
+      c.globalAlpha = 0.52 * wdP;
+      c.strokeStyle = 'rgba(240,248,252,.9)'; c.lineWidth = 2.2;
+      c.beginPath(); c.ellipse(wdX, wdY, wdRx, wdRy, 0, Math.PI * 1.02, Math.PI * 1.98); c.stroke();
+      c.globalAlpha = 0.24;
+      c.beginPath(); c.ellipse(wdX, wdY, wdRx, wdRy, 0, -0.10, Math.PI * 1.02); c.stroke();
+      c.lineWidth = 1.2;
+      // 扫描弧：三道细弧沿着罩面上下走，罩才「活着」
+      for (var wdI = 0; wdI < 3; wdI++) {
+        var wdF = ((wdClk * 0.24 + wdI * 0.33) % 1);
+        var wdY2 = wdY - wdRy * 0.82 + wdRy * 1.5 * wdF;
+        var wdW2 = wdRx * Math.sqrt(Math.max(0, 1 - Math.pow((wdY2 - wdY) / wdRy, 2))) * 0.96;
+        c.globalAlpha = 0.10 + 0.10 * Math.sin(wdF * Math.PI);
+        c.beginPath(); c.ellipse(wdX, wdY2, wdW2, wdW2 * 0.16, 0, 0, Math.PI); c.stroke();
+      }
+      // 落脚亮斑：罩子压在地面上那一圈。压得太淡时光罩读成「浮在空中的气泡」，
+      // 罩内那两个人也就跟着浮起来了 —— 这一圈是唯一把罩子「钉」在地上的东西。
+      c.globalAlpha = 0.30 * wdP;
+      c.fillStyle = 'rgba(236,244,250,.9)';
+      c.beginPath(); c.ellipse(wdX, wdY + wdRy * 0.98, wdRx * 0.80, wdRy * 0.14, 0, 0, 6.283); c.fill();
+      c.globalAlpha = 0.14 * wdP;
+      c.beginPath(); c.ellipse(wdX, wdY + wdRy * 0.98, wdRx * 1.02, wdRy * 0.20, 0, 0, 6.283); c.fill();
     }
     c.restore();
   }

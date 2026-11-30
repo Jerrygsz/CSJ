@@ -557,6 +557,25 @@
         { id:6, t:18.2, dur:3.2, scene:'cave', actors:[['hanli','L']], fx:'roll', li: 10,
           cam:{ z:[1.18,1.00], x:[2,-4], y:[-2,0] } }
       ]
+    },
+    yanjia: {
+      title: '卷三 · 燕家堡', sub: '夺宝大会 · 绿袍 · 血灵阵', seal: '燕翎堡',
+      shots: [
+        { id:0, t:0,    dur:2.6, kind:'chapter', scene:'hill', fx:'unroll',
+          cam:{ z:[1.00,1.06], x:[0,-4], y:[0,0] }, label:'卷三 · 燕家堡' },
+        { id:1, t:2.6,  dur:3.2, scene:'hill', actors:[['hanli','L'],['dongxuaner','R']], fx:'ink', li: 2,
+          cam:{ z:[1.06,1.12], x:[-4,-10], y:[0,-4] } },
+        { id:2, t:5.8,  dur:3.2, scene:'hill', actors:[['hanli','L'],['yanyu','R'],['yanling','R']], fx:'ink', li: 5,
+          cam:{ z:[1.12,1.16], x:[-10,-2], y:[-4,-6] } },
+        { id:3, t:9.0,  dur:3.0, scene:'gate', fx:'glow', li: 8,
+          cam:{ z:[1.16,1.22], x:[-2,4], y:[-6,-2] } },
+        { id:4, t:12.0, dur:3.2, scene:'gate', actors:[['hanli','L'],['dongxuaner','R']], fx:'ink', li: 10,
+          cam:{ z:[1.22,1.26], x:[4,-2], y:[-2,-4] } },
+        { id:5, t:15.2, dur:3.2, scene:'trial', actors:[['zhaozhanglao','L'],['guixiu','R']], fx:'dim', li: 13,
+          cam:{ z:[1.26,1.20], x:[-2,2], y:[-4,-2] } },
+        { id:6, t:18.4, dur:3.4, scene:'trial', actors:[['hanli','L'],['wangchan','R']], fx:'roll', li: 15,
+          cam:{ z:[1.20,1.00], x:[2,-4], y:[-2,0] } }
+      ]
     }
   };
   var curMap = 'qixuan', SHOTS = CUTSCENES.qixuan.shots;

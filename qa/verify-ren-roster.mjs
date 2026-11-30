@@ -40,7 +40,7 @@ const REN_NAMES = ['sanshu','wuyan','yuetangzhu','wanghufa','zhangjun','wumingru
   'heixiong','lieru','liuru','wangru',
   'shenzhongshan','qianjin','fanju','shensan','xiaojinzhi','ouyangfeitian',
   'mashibo','yuzhishi',
-  'yeshishu'];
+  'yeshishu','yanling'];
 const CROWD_NAMES = ['cunfu','cunpo','zayi','xiaofan','tanzhu','huojie','kuli','chefu','chuanfu',
   'shusheng','daoshi','heshang','tongzi','jintongzi','tiewei','peijiu1','peijiu2'];
 const REN1 = REN_NAMES.slice(0, 25), REN2 = REN_NAMES.slice(25, 37), REN3 = REN_NAMES.slice(37, 43);
@@ -65,8 +65,8 @@ ok(REN6.every(n => src.includes("name: '" + n + "'")) && REN6.length === 2,
    '第六批 2 位黄枫谷人物全部登记（ch149–152 考据）', REN6);
 // 第七批：黄枫谷换丹（ch144~145）。叶姓老者是黄枫谷实权筑基修士，
 // 灰袍花白发顶；王师弟不用单独画（复用杂役口径，台词里也不占名）。缺一张换丹就少一人。
-ok(REN7.every(n => src.includes("name: '" + n + "'")) && REN7.length === 1,
-   '第七批 1 位黄枫谷换丹人物全部登记（ch144–145 考据）', REN7);
+ok(REN7.every(n => src.includes("name: '" + n + "'")) && REN7.length === 2,
+   '第七批 1 位黄枫谷换丹人物 + 燕铃全部登记（ch144–145 / ch247 考据）', REN7);
 ok(CROWD_NAMES.every(n => src.includes("name: '" + n + "'")) && CROWD_NAMES.length === 17,
    '第一批 15 类路人 / 群众 + 2 名陪酒女子全部登记', null);
 ok(!REN_NAMES.concat(CROWD_NAMES).some(n => ['wangxia','wulong','maliang'].includes(n))
@@ -116,9 +116,9 @@ const probe = await page.evaluate(() => {
   const meanDrop = jinSat.reduce((a, b) => a + b, 0) / jinSat.length - inkSat.reduce((a, b) => a + b, 0) / inkSat.length;
   return { count: all.length, same, blanks, dimSame: JSON.stringify(dimJin) === JSON.stringify(dimInk), meanDrop };
 });
-ok(probe.count === 73, '图鉴 73 项（56 具名 + 17 路人）', probe.count);
+ok(probe.count === 74, '图鉴 74 项（57 具名 + 17 路人）', probe.count);
 ok(probe.same.length === 0, '金皮 / 墨皮取到两份不同画布', probe.same.slice(0, 4));
-ok(probe.blanks.length === 0, '73 张全部非空白（墨皮也画得出）', probe.blanks.slice(0, 6));
+ok(probe.blanks.length === 0, '74 张全部非空白（墨皮也画得出）', probe.blanks.slice(0, 6));
 ok(probe.dimSame, '墨化不改像素尺寸', null);
 ok(probe.meanDrop > 0.04, '墨皮平均饱和度显著下降（墨阶重绘真生效）', probe.meanDrop.toFixed(3));
 
