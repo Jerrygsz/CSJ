@@ -535,6 +535,28 @@
         { id:12, t:34.4, dur:3.2, scene:'hill', fx:'roll', li: 11,
           cam:{ z:[1.18,1.00], x:[-10,0], y:[0,0] } }
       ]
+    },
+    // 地火之屋（筑基）：只作剧目登记 / 旧插画兜底 —— 真实玩家与洞府回顾由 StoryStage
+    // 分流到主画布层（STAGES.zhuji 有布景）。场景键沿用 cave / trial 两张已有底板，
+    // 不新增烘焙资源；丑汉在列里是 CROWD 的 zayi（杂役装），也就是原文那位「丑汉」。
+    zhuji: {
+      title: '卷三 · 地火之屋', sub: '借地火 · 一炉丹 · 筑基', seal: '筑基',
+      shots: [
+        { id:0, t:0,    dur:2.6, kind:'chapter', scene:'cave', fx:'unroll',
+          cam:{ z:[1.00,1.06], x:[0,-4], y:[0,0] }, label:'卷三 · 地火之屋' },
+        { id:1, t:2.6,  dur:3.2, scene:'cave', actors:[['hanli','L']], fx:'ink', li: 0,
+          cam:{ z:[1.06,1.12], x:[-4,-10], y:[0,-4] } },
+        { id:2, t:5.8,  dur:3.0, scene:'cave', fx:'dim', li: 2,
+          cam:{ z:[1.12,1.16], x:[-10,-2], y:[-4,-6] } },
+        { id:3, t:8.8,  dur:3.2, scene:'cave', actors:[['hanli','L'],['zayi','R']], fx:'ink', li: 3,
+          cam:{ z:[1.16,1.20], x:[-2,4], y:[-6,-2] } },
+        { id:4, t:12.0, dur:3.2, scene:'trial', actors:[['hanli','L']], fx:'glow', li: 5,
+          cam:{ z:[1.20,1.24], x:[4,-2], y:[-2,-4] } },
+        { id:5, t:15.2, dur:3.0, scene:'trial', fx:'seal', li: 8,
+          cam:{ z:[1.24,1.18], x:[-2,2], y:[-4,-2] } },
+        { id:6, t:18.2, dur:3.2, scene:'cave', actors:[['hanli','L']], fx:'roll', li: 10,
+          cam:{ z:[1.18,1.00], x:[2,-4], y:[-2,0] } }
+      ]
     }
   };
   var curMap = 'qixuan', SHOTS = CUTSCENES.qixuan.shots;

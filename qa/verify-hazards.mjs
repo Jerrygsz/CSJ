@@ -22,7 +22,7 @@ const BOSSES = ['山贼头目','野狼帮帮主·贾天龙','七级妖兽','妙�
 
 const b = await chromium.launch({ channel: 'chrome' });
 const p = await b.newPage({ viewport: { width: 480, height: 1040 } });
-await p.goto('http://127.0.0.1:8123/index.html?test=1', { waitUntil: 'load' });
+await p.goto(`http://127.0.0.1:${process.env.PORT || 8123}/index.html?test=1`, { waitUntil: 'load' });
 await p.waitForFunction(() => !!window.__FR, { timeout: 30000 });
 const SKIN = process.env.SKIN || '';
 if (SKIN === 'ink') await p.evaluate(() => { const el = document.getElementById('skinGuigu'); if (el) el.click(); });

@@ -66,12 +66,35 @@ ok(/story-stage-on #topbar/.test(stageSrc) && /classList\.add\('story-stage-on'\
 // ---- 数据真源：在 Node 里只跑数据层，不碰 DOM ----
 const sandbox = { window: { addEventListener() {} }, console: { warn() {} } };
 vm.runInNewContext(fs.readFileSync(join(root, 'js', 'maps.js'), 'utf8'), sandbox);
+// 后期篇章的台词在 late.js 里追加（地火之屋起的地图都在那儿）。late.js 是个依赖半套游戏
+// 运行时的 IIFE，在 Node 里整体执行等于要造一个假引擎 —— 这里只从源码里把需要的数组
+// 字面量原样切出来求值，取到的那一份就是线上跑的那一份，不做任何转写。
+{
+  const lateSrc = fs.readFileSync(join(root, 'js', 'late.js'), 'utf8');
+  const KEY = '    zhuji: [';
+  const at = lateSrc.indexOf(KEY);
+  if (at >= 0) {
+    // 按 [ ] 配平，跳过单引号字符串里的括号
+    let i = at + KEY.length - 1, depth = 0, quote = false, end = -1;
+    for (let j = i; j < lateSrc.length; j++) {
+      const ch = lateSrc[j];
+      if (quote) { if (ch === "'" && lateSrc[j - 1] !== '\\') quote = false; continue; }
+      if (ch === "'") { quote = true; continue; }
+      if (ch === '[') depth++;
+      else if (ch === ']') { depth--; if (depth === 0) { end = j; break; } }
+    }
+    if (end > i) {
+      const arr = vm.runInNewContext('(' + lateSrc.slice(i, end + 1) + ')', {});
+      sandbox.window.MAP_STORIES.zhuji = arr;
+    }
+  }
+}
 vm.runInNewContext(stageSrc, sandbox);
 const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -459,6 +482,39 @@ for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', '
     ok(st.steps.filter(s => s.t === 'weather').map(s => s.kind).includes('mist'),
        '入夜改换雾气（本段不设 night 场调，夜里靠黑场与雾交代）',
        st.steps.filter(s => s.t === 'weather').map(s => s.kind));
+  } else if (id === 'zhuji') {
+    // 主线第十图：地火之屋（筑基）。两场一条长带 + cam dx 换镜。
+    ok(kinds.includes('rockfloor') && kinds.includes('firemouth') && kinds.includes('stoneDoor'),
+       '坞石地 / 八龙首地火口 / 石门三样都要在（ch214 靠这三样才认得出是地火之屋）', kinds);
+    ok(st.actors.some(a => a.spr === 'zayi' && !a.show) && st.actors.some(a => a.spr === 'hanli'),
+       '管地火的丑汉用 CROWD 的 zayi 杂役装，且默认藏在画外、由分镜请出来',
+       st.actors.map(a => a.id));
+    ok(typeof st.opaque === 'string' && /^#/.test(st.opaque),
+       'opaque 给的是坞石底色（室内暗场），不是宣纸 true —— 否则整屏发白', st.opaque);
+    const zjTxt = (stories.zhuji || []).map(l => l[1]).join('');
+    ok(/三年/.test(zjTxt) && /一枚筑基丹/.test(zjTxt) && /孝敬/.test(zjTxt),
+       'ch213 三处硬点：三年备料 / 王师叔只送来一枚筑基丹 / 李师祖改成「孝敬」', null);
+    ok(/三十六间/.test(zjTxt) && /十九号/.test(zjTxt) && /屋门一关/.test(zjTxt),
+       'ch214 三处硬点：三十六间地火间 / 十九号屋子 / 屋门一关就断了联系', null);
+    ok(/八个龙首/.test(zjTxt) && /紫色火苗/.test(zjTxt) && /银丝鼎/.test(zjTxt),
+       'ch214 器物名：八个龙首 / 紫色火苗 / 银丝鼎（鼎名是原文，别写成「丹炉」了事）', null);
+    ok(/火灵/.test(zjTxt), '本图 boss 是地火凝成的火灵，收场必须点名', null);
+    // 顺序：丑汉先领路 → 退出通道 → 才换镜到十九号石屋
+    const zjChou = st.steps.findIndex(s => s.t === 'actor' && s.who === 'chou' && s.show);
+    const zjChouOut = st.steps.findIndex(s => s.t === 'actor' && s.who === 'chou' && !s.show);
+    const zjCam = st.steps.findIndex(s => s.t === 'cam' && s.dx > 800);
+    ok(zjChou > 0 && zjChouOut > zjChou && zjCam > zjChouOut,
+       '丑汉先进场领路、退出通道之后镜头才换到十九号石屋（人还在通道里就换镜=人凭空消失）',
+       { zjChou, zjChouOut, zjCam });
+    // 顺序：掐诀点火 → 控火炼丹 → 火灵撞炉
+    const zjSeal = st.steps.findIndex(s => s.t === 'act' && s.anim === 'seal');
+    const zjRefine = st.steps.findIndex(s => s.t === 'act' && s.anim === 'refine');
+    const zjEmber = st.steps.findIndex(s => s.t === 'prop' && s.n === 'ember');
+    ok(zjSeal > zjCam && zjRefine > zjSeal && zjEmber > zjRefine,
+       '掐诀点地火 → 掌压炉口控火 → 火灵才翻上来（顺序反了就成了先炸后炼）',
+       { zjSeal, zjRefine, zjEmber });
+    const zjPot = st.steps.findIndex(s => s.t === 'prop' && s.n === 'cauldron');
+    ok(zjPot > 0 && zjPot < zjSeal, '丹炉先悬在圆敦上方，掐诀之前就得在画里', { zjPot, zjSeal });
   }
 }
 
@@ -498,7 +554,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }

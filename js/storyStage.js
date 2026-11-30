@@ -1405,6 +1405,91 @@
         { t: 'say', li: [11], label: '黄枫谷的门开了' },
         { t: 'fade', from: 0, to: 1, dur: 0.3, label: '收场' }
       ]
+    },
+    // 主线第十图：黄枫谷·地火之屋（筑基）。
+    // 这是整条主线第一次「进门之前」也要交代的段落 —— 玩家在血色禁地打完，手里只有
+    // 三味主药和一枚奖赏下来的筑基丹；原著还要过三年（ch213）才凑得齐一炉料，
+    // 再凭李化元的名号去岳麓殿借地火（ch213 末）。所以分两场：
+    //   一·岳麓殿圆厅（丑汉领路、讲十九号石屋的规矩）
+    //   二·十九号石屋（八龙首地火口、银丝鼎、废丹再炼、地火暴动）
+    // 两场都在室内，opaque 用近黑的坞石底色而不是宣纸 —— 地火之屋的战场底图是岩石地表，
+    // 一透上来就成了「站在野外炼丹」。
+    zhuji: {
+      canon: '第三卷·筑基（第213章《准备》：禁地回来后一觉睡到次日中午、三味主药催熟、'
+        + '「最起码也要花费数年的光景」才备齐一炉料、王师叔「真的只带来了一枚筑基丹」、'
+        + '李师祖取走灵药的说辞「改成了是做弟子的应尽孝敬」、岳麓殿前抬李化元名号并出示'
+        + '《青元剑诀》亲笔署名；第214章《地火之屋》：坞石通道、直径四五十丈的圆形大厅、'
+        + '「一共在此开辟了三十六间炼器炼丹的地火间」、十九号屋、「屋门一经关闭后，就和外界'
+        + '断绝一切联系了」、「八个火红色迷你型龙首……正好对准圆敦中心的上空，做喷吐姿势」、'
+        + '银丝鼎打漂浮术悬在圆敦上方、地火为紫色火苗；第215章《炼丹与筑基》：前二十几次'
+        + '凝丹不成、废丹倒进玉盒收着、半年炼出二十几颗、就地服丹筑基）。'
+        + '本段未补写原著之外的情节；「丑汉」是原文对该管事的称呼，非外号',
+      title: '岳麓殿 · 地火之屋',
+      opaque: '#1c1a18',
+      tone: 'indoor',
+      zones: [
+        // 场一（cam dx=0）：可见世界 x 只有 -240~240，屏幕位 ≈ 世界 x + 240。
+        // 层次（实拍第一版踩过）：地面铺满整屏时，画面上半也全是砖缝，整间石厅读成一张砖纸，
+        // 人和门都浮在砖上。这里把地面压到下半屏（y=-120 起），上半交给坞石墙，
+        // 石屋门立在墙上 —— 墙 / 地 / 门三层分开，才看得出「站在一间砌石的屋子里」。
+        { kind: 'wall',      x: -560, y: -420, w: 1100, h: 300,  name: '坞石壁' },
+        { kind: 'rockfloor', x: -560, y: -120, w: 1100, h: 900,  speed: 0.98, name: '坞石通道' },
+        { kind: 'stoneDoor', x: -176, y: -268, w: 96,   h: 148,  lit: true, name: '十六号石屋' },
+        { kind: 'stoneDoor', x: -26,  y: -268, w: 96,   h: 148,  lit: true, name: '十七号石屋' },
+        { kind: 'stoneDoor', x: 124,  y: -268, w: 96,   h: 148,  lit: true, name: '十八号石屋' },
+        // 大厅中央那座地火口（ch214「这个大厅下面就地火最旺盛的聚集地」）。
+        // 原先这里只铺了一片空砖，两个人站在空地上像在野外；补上台子，
+        // 「一圈石门 + 中央地火」这个圆厅格局才立得住。灵石灯试过一版，
+        // 灯杆只有一像素、在深色坞石上读成两点白光飘着，撤了。
+        { kind: 'firemouth', x: -100, y: 116,  w: 200,  h: 112,  name: '圆厅中央地火口' },
+        // 场二（cam dx=1300）：可见 x 1060~1540。圆敦在人物身后偏右，门在最右的墙上。
+        { kind: 'wall',      x: 980,  y: -420, w: 900,  h: 300,  block: true, name: '石屋后壁' },
+        { kind: 'rockfloor', x: 980,  y: -120, w: 900,  h: 900,  speed: 0.94, name: '十九号石屋' },
+        { kind: 'firemouth', x: 1200, y: -100, w: 112,  h: 74,   name: '八龙首地火口' },
+        { kind: 'stoneDoor', x: 1440, y: -268, w: 96,   h: 148,  lit: true, name: '十九号屋门（已封）' }
+      ],
+      actors: [
+        { id: 'hanli', x: -150, y: 20, dir: 1,  spr: 'hanli', scale: 1.70, show: true },
+        { id: 'chou',  x: -30,  y: 26, dir: -1, spr: 'zayi',  scale: 1.56, show: false }
+      ],
+      steps: [
+        { t: 'weather', kind: 'clear', speed: 1, label: '坞石通道里没风' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '亮灯' },
+        { t: 'actor', who: 'chou', show: true, label: '丑汉领着路' },
+        { t: 'say', li: [0], label: '三年。三味主药才长成' },
+        { t: 'say', li: [1], label: '王师叔只送来一枚筑基丹' },
+        { t: 'say', li: [2], label: '圆厅三十六间地火间' },
+        { t: 'act', who: 'chou', anim: 'point', dir: -1, dur: 1.0, label: '丑汉指路' },
+        { t: 'say', li: [3], label: '十九号屋子，门一关就断' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 0.9, label: '韩立拱手' },
+        { t: 'say', li: [4], label: '正好，最怕有人敲门' },
+        { t: 'walk', who: 'chou', to: [430, -6], speed: 120, dur: 1.6, label: '丑汉退出通道' },
+        { t: 'actor', who: 'chou', show: false, label: '门在身后合上' },
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '进十九号石屋' },
+        // ── 场二 ──
+        { t: 'actor', who: 'hanli', x: 1180, y: 30, dir: 1, scale: 2.05, label: '韩立立在圆敦前' },
+        { t: 'cam', dx: 1300, dy: -50, dur: 0.2, label: '镜头交到石屋' },
+        { t: 'prop', x: 1256, y: -108, n: 'cauldron', s: 2.0, label: '银丝鼎悬在圆敦上方' },
+        { t: 'prop', x: 1160, y: 48, n: 'box', s: 1.2, label: '装废丹的玉盒搁在脚边' },
+        { t: 'prop', x: 1134, y: 52, n: 'pouch', s: 1.1, label: '储物袋放在地上' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '石屋里只有地火的紫光' },
+        { t: 'act', who: 'hanli', anim: 'seal', dir: 1, dur: 1.3, label: '掐诀，八道红光打在龙首上' },
+        { t: 'say', li: [5], label: '八个龙首喷出紫色火苗' },
+        { t: 'say', li: [6], label: '三味主药，一炉丹' },
+        { t: 'act', who: 'hanli', anim: 'refine', dir: 1, dur: 1.8, label: '掌压炉口，控火' },
+        { t: 'say', li: [7], label: '废丹倒进玉盒，再炼' },
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '三日过去' },
+        { t: 'cam', dx: 1306, dy: -4, dur: 0.5, label: '火色比先前亮了一档' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '第四日' },
+        { t: 'say', li: [8], label: '地火忽然往上翻' },
+        { t: 'act', who: 'hanli', anim: 'block', dir: 1, dur: 1.0, label: '韩立抬臂挡热浪' },
+        { t: 'say', li: [9], label: '火脉乱了' },
+        { t: 'prop', x: 1256, y: -128, n: 'ember', s: 2.6, label: '地火凝成一头火灵' },
+        { t: 'say', li: [10], label: '火灵撞在丹炉上' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 1.0, label: '横剑挡在炉前' },
+        { t: 'say', li: [11], label: '丹在炉里，炉在我身后' },
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '收场，接战' }
+      ]
     }
   };
 
@@ -1665,6 +1750,9 @@
         if (s.y != null) a.y = s.y;
         if (s.dir != null) a.dir = s.dir;
         if (s.rot != null) a.rot = s.rot;   // 绕脚底旋转，演倒地 / 倚靠
+        // scale：同一段里换景别（大远景 → 近景）。两场戏共用一张长带时，
+        // 只在 actors 定义里给一个 scale，人就永远是同一个大小，远处那场会空得看不见人。
+        if (s.scale != null) a.scale = s.scale;
       }
       next();
     } else if (s.t === 'say') {
@@ -1847,8 +1935,12 @@
     // 自带纸底的段落（opaque:true）：先铺一层不透明的宣纸。
     // 地面那块 zone 本身是半透明的，不垫纸，底下战斗地图的羊皮纸、山形、
     // 甚至灵草名字的小标签都会整片透上来（实拍里「子夜花」就悬在药案前）。
+    // 也可以给一个颜色字符串（opaque:'#2a2622'）：室内暗场用宣纸那种亮黄底会整屏发白，
+    // 地火之屋这类坞石石室要的是近乎全黑的底子。
     if (P.opaque) {
-      var pp = (window.MAP_CODEX_STYLE && window.MAP_CODEX_STYLE.paper && window.MAP_CODEX_STYLE.paper.base) || '#ddd6c3';
+      var pp = typeof P.opaque === 'string'
+        ? P.opaque
+        : ((window.MAP_CODEX_STYLE && window.MAP_CODEX_STYLE.paper && window.MAP_CODEX_STYLE.paper.base) || '#ddd6c3');
       ctx.fillStyle = pp;
       ctx.fillRect(0, 0, w, h);
     }
@@ -2039,6 +2131,27 @@
       c.fillRect(x, y + 8, z.w, z.h - 8);
       c.strokeRect(x, y + 8, z.w, z.h - 8);
       c.beginPath(); c.moveTo(x + z.w / 2, y + 8); c.lineTo(x + z.w / 2, y + z.h); c.stroke();
+      // lit：门后就是地火间，门框与门缝透出一线红光。
+      // 坞石墙本身近黑，石门只画一块深色矩形会和墙糊成一片（实拍里三扇门读成「墙上的暗块」）；
+      // 靠这道门缝的红光，才认得出「一排地火间」。
+      if (z.lit) {
+        // 门扇本身要压到几乎全黑，和墙拉开：只描一圈亮框、里面照旧是墙色，
+        // 读出来是「墙上的三个橙色空画框」（实拍踩过）。
+        c.globalAlpha = 0.94;
+        c.fillStyle = 'rgba(14,12,11,1)';
+        c.fillRect(x + 2, y + 10, z.w - 4, z.h - 12);
+        c.globalAlpha = 0.82;
+        c.strokeStyle = 'rgba(176,96,64,.9)';
+        c.lineWidth = 1.8;
+        c.strokeRect(x - 1, y + 7, z.w + 2, z.h - 5);
+        c.globalAlpha = 0.68;
+        c.strokeStyle = 'rgba(246,150,86,.92)';
+        c.beginPath(); c.moveTo(x + z.w / 2, y + 13); c.lineTo(x + z.w / 2, y + z.h - 3); c.stroke();
+        c.globalAlpha = 0.26;
+        c.fillStyle = 'rgba(226,110,64,.95)';
+        c.fillRect(x - 3, y + z.h - 4, z.w + 6, 3);
+        c.lineWidth = 1.2;
+      }
     } else if (z.kind === 'herb') {
       // 灵田：只画竖苗线就是一排篱笆桩。先铺一整块畦底（比地面深一档），
       // 苗画成簇状短撇、按垄排布，垄间留出沟 —— 这样才读得出「一畦一畦的药田」。
@@ -2645,6 +2758,126 @@
                   3.4 - kp * 0.5, 1.6, 0, 0, 6.283);
         c.fill();
       }
+    } else if (z.kind === 'rockfloor') {
+      // 坞石地（ch214）：地火之地通铺的黑石，「滑腻冰凉」，不怕地火熔炼。
+      // 这段戏的地面必须接近实色压住战斗地图 —— 地火之屋的战场底图是岩石地表，
+      // 一透上来就成了「站在野外炼丹」。
+      c.globalAlpha = 1;
+      var rg2 = c.createLinearGradient(0, y, 0, y + z.h);
+      rg2.addColorStop(0, 'rgba(52,48,46,1)');
+      rg2.addColorStop(0.5, 'rgba(44,41,39,1)');
+      rg2.addColorStop(1, 'rgba(33,31,30,1)');
+      c.fillStyle = rg2; c.fillRect(x, y, z.w, z.h);
+      // 错缝石砖：横缝贯通、竖缝各错半格。坞石的缝比青砖细，压得也更深
+      c.globalAlpha = 0.55;
+      c.strokeStyle = 'rgba(18,16,15,.9)';
+      var rr = 0;
+      for (var ry2 = 0; ry2 < z.h; ry2 += 30, rr++) {
+        c.beginPath(); c.moveTo(x, y + ry2); c.lineTo(x + z.w, y + ry2); c.stroke();
+        for (var rx = (rr % 2) * 23; rx < z.w; rx += 46) {
+          c.beginPath(); c.moveTo(x + rx, y + ry2); c.lineTo(x + rx, y + ry2 + 30); c.stroke();
+        }
+      }
+      // 石面反光：滑腻的「凉光」只给砖的右下角一点点，多了整片地就成了湿的
+      c.globalAlpha = 0.12;
+      c.strokeStyle = 'rgba(196,198,196,.9)';
+      for (var ry3 = 0, r3 = 0; ry3 < z.h; ry3 += 30, r3++) {
+        for (var rx3 = (r3 % 2) * 23; rx3 < z.w; rx3 += 46) {
+          c.beginPath();
+          c.moveTo(x + rx3 + 6, y + ry3 + 26);
+          c.lineTo(x + rx3 + 38, y + ry3 + 26);
+          c.stroke();
+        }
+      }
+      // 砖缝里透出来的地火：按面积给（固定 7 处涂在 900×900 上等于没有），
+      // 下半屏那片空地全靠这点暗红撑起来 —— 没有它，石屋读成一块空砖纸。
+      var rn = Math.min(34, Math.max(6, Math.round(z.w * z.h / 40000)));
+      c.globalAlpha = 0.18;
+      for (var ri = 0; ri < rn; ri++) {
+        var rix = x + ((ri * 191 + 63) % Math.max(1, Math.round(z.w)));
+        var riy = y + ((ri * 137 + 41) % Math.max(1, Math.round(z.h)));
+        var rgl = c.createRadialGradient(rix, riy, 1, rix, riy, 30 + (ri % 3) * 10);
+        rgl.addColorStop(0, 'rgba(218,78,44,.95)');
+        rgl.addColorStop(1, 'rgba(218,78,44,0)');
+        c.fillStyle = rgl;
+        c.beginPath(); c.arc(rix, riy, 34 + (ri % 3) * 10, 0, 6.283); c.fill();
+      }
+    } else if (z.kind === 'firemouth') {
+      // 地火口（ch214）：半尺来高的坞石圆敦，外壁嵌八个火红迷你龙首，
+      // 龙口微抬对准圆敦中心，做喷吐姿势。
+      // 只画台面 + 火苗会读成一圈蜡烛 —— 必须有「台身侧壁 + 八个凸起的龙首 +
+      // 中心那圈烧穿的熔口」这三层，才看得出是个地火口。
+      var fmx = x + z.w * 0.5, fmyb = y + z.h;           // 圆心 / 台底
+      var frx = z.w * 0.46, fry = z.h * 0.20;            // 台面椭圆半径
+      var fmcy = fmyb - z.h * 0.30;                      // 台面椭圆中心
+      var clock = P.clock || 0;
+      // 落脚暗影
+      c.globalAlpha = 0.3;
+      c.fillStyle = 'rgba(10,8,7,1)';
+      c.beginPath(); c.ellipse(fmx, fmyb - 2, frx * 1.04, fry * 0.7, 0, 0, 6.283); c.fill();
+      // 台身侧壁（台面到下沿之间那圈）
+      c.globalAlpha = 0.96;
+      var fwg = c.createLinearGradient(0, fmcy, 0, fmyb);
+      fwg.addColorStop(0, 'rgba(88,80,74,1)');
+      fwg.addColorStop(1, 'rgba(48,44,41,1)');
+      c.fillStyle = fwg;
+      c.beginPath();
+      c.moveTo(fmx - frx, fmcy);
+      c.lineTo(fmx - frx, fmyb - fry * 0.5);
+      c.ellipse(fmx, fmyb - fry * 0.5, frx, fry * 0.5, 0, Math.PI, 0, true);
+      c.lineTo(fmx + frx, fmcy);
+      c.closePath(); c.fill();
+      // 台面
+      c.globalAlpha = 1;
+      c.fillStyle = 'rgba(104,96,88,1)';
+      c.beginPath(); c.ellipse(fmx, fmcy, frx, fry, 0, 0, 6.283); c.fill();
+      c.globalAlpha = 0.34; c.strokeStyle = 'rgba(186,180,164,.9)';
+      c.beginPath(); c.ellipse(fmx, fmcy, frx * 0.99, fry * 0.97, 0, Math.PI * 1.05, Math.PI * 1.95); c.stroke();
+      // 中心熔口：烧穿的一圈，内红外黑
+      var mrx = frx * 0.34, mry = fry * 0.52;
+      c.globalAlpha = 1;
+      var mgl = c.createRadialGradient(fmx, fmcy, 1, fmx, fmcy, mrx);
+      mgl.addColorStop(0, 'rgba(255,232,186,1)');
+      mgl.addColorStop(0.32, 'rgba(246,150,58,1)');
+      mgl.addColorStop(0.72, 'rgba(190,62,30,1)');
+      mgl.addColorStop(1, 'rgba(70,26,18,1)');
+      c.fillStyle = mgl;
+      c.beginPath(); c.ellipse(fmx, fmcy, mrx, mry, 0, 0, 6.283); c.fill();
+      // 八个龙首：沿台面前缘均分，口部朝中心抬起来
+      for (var di = 0; di < 8; di++) {
+        var dao = Math.PI * 0.10 + (Math.PI * 0.80) * di / 7;   // 只排在朝向观众的这半圈
+        var dlx = fmx + Math.cos(dao) * frx * 0.94;
+        var dly = fmcy + Math.sin(dao) * fry * 0.94;
+        c.globalAlpha = 0.98;
+        c.fillStyle = 'rgba(122,54,40,1)';
+        c.beginPath(); c.ellipse(dlx, dly, 5.4, 3.4, 0, 0, 6.283); c.fill();
+        c.globalAlpha = 0.85;
+        c.fillStyle = 'rgba(196,86,52,1)';
+        c.beginPath(); c.ellipse(dlx, dly - 1.6, 3.1, 1.7, 0, 0, 6.283); c.fill();
+        // 火苗：一道细紫火，随时间抖动；越靠中心越高
+        // 火苗长度要跟着 z.h 走：写死 10~18px 时，台子一缩小就只剩几根白线贴着台面。
+        var fh = z.h * (0.40 + (di % 3) * 0.10) * (1 + Math.sin(clock * 2.4 + di * 1.1) * 0.22);
+        c.globalAlpha = 0.80;
+        var fgr = c.createLinearGradient(0, dly - 2, 0, dly - 2 - fh);
+        fgr.addColorStop(0, 'rgba(232,180,255,.95)');
+        fgr.addColorStop(0.45, 'rgba(178,108,236,.78)');
+        fgr.addColorStop(1, 'rgba(128,70,200,0)');
+        c.strokeStyle = fgr; c.lineWidth = 2.6;
+        c.beginPath();
+        c.moveTo(dlx, dly - 2);
+        c.quadraticCurveTo(dlx + Math.sin(clock * 3.1 + di) * 3.4, dly - 2 - fh * 0.55,
+                           fmx + (dlx - fmx) * 0.34, fmcy - fh * 0.85);
+        c.stroke();
+        c.lineWidth = 1.2;
+      }
+      // 熔口上方的热晕：紫红一团，压住八道火苗的收口
+      c.globalAlpha = 0.20 + Math.sin(clock * 1.6) * 0.04;
+      var hg = c.createRadialGradient(fmx, fmcy - z.h * 0.22, 2, fmx, fmcy - z.h * 0.22, z.w * 0.46);
+      hg.addColorStop(0, 'rgba(244,170,120,.9)');
+      hg.addColorStop(0.5, 'rgba(206,96,168,.34)');
+      hg.addColorStop(1, 'rgba(150,60,180,0)');
+      c.fillStyle = hg;
+      c.beginPath(); c.arc(fmx, fmcy - z.h * 0.22, z.w * 0.46, 0, 6.283); c.fill();
     }
     c.restore();
   }
@@ -3067,6 +3300,45 @@
       ctx.beginPath(); ctx.ellipse(0, -6 - f * 2, 1.5, 3 * f, 0, 0, 6.283); ctx.fill();
       ctx.globalAlpha *= 0.34 * f;
       ctx.beginPath(); ctx.arc(0, -7, 8 + f * 4, 0, 6.283); ctx.stroke();
+    },
+    ember: function (t) {           // 地火之灵：炉口翻上来的一团赤红火球（zhuji 收场）
+      // 只描一个红圈读成「一个洞」。要有芯（近白）、有焰（橙红）、有热晕、有溅出来的火星。
+      var f = 0.82 + Math.abs(Math.sin(t * 3.4)) * 0.18;
+      // 热晕
+      ctx.globalAlpha *= 0.34 + f * 0.1;
+      var hg = ctx.createRadialGradient(0, -6, 1, 0, -6, 26);
+      hg.addColorStop(0, 'rgba(252,196,132,.85)');
+      hg.addColorStop(0.45, 'rgba(224,98,60,.42)');
+      hg.addColorStop(1, 'rgba(180,60,40,0)');
+      ctx.fillStyle = hg;
+      ctx.beginPath(); ctx.arc(0, -6, 26, 0, 6.283); ctx.fill();
+      // 焰身：外焰宽、内焰窄，两层不同透明度
+      ctx.globalAlpha *= 1.0;
+      ctx.fillStyle = 'rgba(214,74,40,.72)';
+      ctx.beginPath();
+      ctx.moveTo(0, -30 * f);
+      ctx.bezierCurveTo(11, -18, 12, -8, 0, -1);
+      ctx.bezierCurveTo(-12, -8, -11, -18, 0, -30 * f);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(246,158,68,.86)';
+      ctx.beginPath();
+      ctx.moveTo(0, -20 * f);
+      ctx.bezierCurveTo(7, -13, 7.5, -6, 0, -1);
+      ctx.bezierCurveTo(-7.5, -6, -7, -13, 0, -20 * f);
+      ctx.fill();
+      // 芯：近白的一点
+      ctx.fillStyle = 'rgba(255,242,206,.95)';
+      ctx.beginPath(); ctx.ellipse(0, -6, 2.6, 3.6 * f, 0, 0, 6.283); ctx.fill();
+      // 溅出来的火星
+      for (var i = 0; i < 5; i++) {
+        var a2 = t * 1.6 + i * 1.35;
+        var rr2 = 12 + (i % 3) * 5;
+        ctx.globalAlpha *= 0.9;
+        ctx.fillStyle = 'rgba(250,190,120,.8)';
+        ctx.beginPath();
+        ctx.arc(Math.cos(a2) * rr2, -8 - Math.abs(Math.sin(a2)) * rr2 * 0.8, 1.1, 0, 6.283);
+        ctx.fill();
+      }
     }
   };
 
@@ -3564,8 +3836,9 @@
       // 场调：indoor 会把整屏压成暖褐暗场 + 中心灯烛光，室内戏才不像站在野地里
       tone: st.tone || '',
       // 纸底：默认透明，让没铺地面的段落（qixuan 山门 / yelang）继续用战斗地图当背景；
-      // 自带地面的段落可以置 opaque:true，把底下的战斗地图彻底盖掉。
-      opaque: !!st.opaque,
+      // 自带地面的段落可以置 opaque:true（宣纸底）或 opaque:'#2a2622'（指定底色，
+      // 室内暗场用），把底下的战斗地图彻底盖掉。
+      opaque: st.opaque === true ? true : (typeof st.opaque === 'string' ? st.opaque : false),
       // 实色地面（floor 室内石砖 / paved 青砖广场）会整块盖住主画布画的主角，
       // 只留一个淡影 —— 凡是铺了实色地面的段落，韩立都交回本层自己画。
       drawHero: !!(st.tone || (st.zones || []).some(function (z) {

@@ -18,7 +18,9 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');            // fanren/
-const PORT = 8123;
+// 静态服务端口：默认 8123；被别的常驻服务占住时用 CSJ_QA_PORT=8124 换一个
+// （EADDRINUSE 会让整轮回归在起服务这一步直接退出，看起来像「闸门全挂了」，其实是端口冲突）
+const PORT = +(process.env.CSJ_QA_PORT || 8123);
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.json': 'application/json', '.mjs': 'text/javascript; charset=utf-8' };
 
@@ -85,7 +87,7 @@ if (needsServer) {
 
 const runOne = (it) => new Promise((resolve) => {
   const t0 = Date.now();
-  const cp = spawn(process.execPath, [join(HERE, it.file)], { cwd: ROOT, env: { ...process.env } });
+  const cp = spawn(process.execPath, [join(HERE, it.file)], { cwd: ROOT, env: { ...process.env, PORT: String(PORT) } });
   let out = '';
   cp.stdout.on('data', d => { out += d; });
   cp.stderr.on('data', d => { out += d; });
