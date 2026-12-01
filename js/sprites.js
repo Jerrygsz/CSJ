@@ -41,6 +41,26 @@
       '....KKKK....', '..KBBBBBBK..', '.KBBBBBBBBK.', 'KBBBBBBBBBBK', 'KBbBBBBBBBbK',
       'K.BBBBBBBB.K', '..KBBBBBBK..', '..KBK.KBK...', '..KBK.KBK...', '..KK...KK...'
     ] },
+    // 血玉蜘蛛：ch385「两只『血玉蜘蛛』…个头已经涨到了头颅般大小」「一级上阶」。
+    // 俯视视角 —— 八条腿向四周张开、中间一团白身、头上两颗红眼（「血玉」的朱点）。
+    // 一坑：只画一个白圆读成「一颗白纽扣」；蜘蛛靠「八条腿向外张 + 身子明显小于腿的跨度」
+    // 才认得出来。腿是 K 描边线，身子是 W 白、w 是身下阴影、R 是那对红眼。
+    { name: 'xueyuzhizhu', pal: { K, W: '#e8e8e4', w: '#b4b4ae', R: '#b03030' }, rows: [
+      'K..K......K..K',
+      '.K..K....K..K.',
+      '..K..K..K..K..',
+      '...K..KK..K...',
+      '...KWWWWWWK...',
+      '..KWWWWWWWWK..',
+      '..KWWWRRWWWK..',
+      '..KWWWRRWWWK..',
+      '..KWWWWWWWWK..',
+      '..KWWWWWWWWK..',
+      '...KWWWWWWK...',
+      '...K..KK..K...',
+      '..K..K..K..K..',
+      '.K..K....K..K.'
+    ] },
     { name: 'bandit', pal: { K, H: '#2a2a36', S: '#e9bd97', d: '#6e5a3f', B: '#8a5a3b', b: '#5e3c25' }, rows: [
       '....KKKK....', '...KHHHHK...', '..KHHHHHHK..', '..KSSSSSSK..', '..KSKSSKSK..',
       '...KSSSSK...', '..KddddddK..', '.KdBBBBBBdK.', '.KdBbBBbBdK.', '..KdBBBBdK..',

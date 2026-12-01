@@ -635,6 +635,30 @@
         { id:6, t:18.8, dur:3.6, scene:'sea',  actors:[['hanli','L']], fx:'ink', li: 16,
           cam:{ z:[1.20,1.00], x:[-2,-6], y:[-1,0] } }
       ]
+    },
+    // 海猿岛闭关（ch385《海猿岛》/ ch386《四年结丹》/ ch387《噬金虫》）：海岛 → 荒山 → 密室天劫 → 药园噬金虫。
+    // 8 拍，台词索引对齐 MAP_STORIES.haian（46 句）；sea/forest 底景轮换。
+    // 这只是「主画布剧情层不可用时」的旧插画兜底，正常玩家走 StoryStage 的 haian 段。
+    haian: {
+      title: '卷四 · 风起海外', sub: '海猿岛 · 四年结丹 · 噬金虫', seal: '闭关',
+      shots: [
+        { id:0, t:0,    dur:2.6, kind:'chapter', scene:'sea', fx:'unroll',
+          cam:{ z:[1.00,1.04], x:[0,-4], y:[0,0] }, label:'卷四 · 风起海外' },
+        { id:1, t:2.6,  dur:3.4, scene:'sea', actors:[['hanli','L'],['quhun','R']], fx:'ink', li: 0,
+          cam:{ z:[1.04,1.08], x:[-4,-8], y:[0,-3] } },
+        { id:2, t:6.0,  dur:3.2, scene:'forest', actors:[['hanli','L']], fx:'dim', li: 4,
+          cam:{ z:[1.08,1.12], x:[-8,-4], y:[-3,-5] } },
+        { id:3, t:9.2,  dur:3.2, scene:'cave', actors:[['hanli','L'],['quhun','R']], fx:'ink', li: 9,
+          cam:{ z:[1.12,1.16], x:[-4,0], y:[-5,-2] } },
+        { id:4, t:12.4, dur:3.2, scene:'cave', actors:[['hanli','L']], fx:'glow', li: 18,
+          cam:{ z:[1.16,1.20], x:[0,4], y:[-2,-4] } },
+        { id:5, t:15.6, dur:3.2, scene:'sea', actors:[['hanli','L']], fx:'dim', li: 21,
+          cam:{ z:[1.20,1.16], x:[4,-2], y:[-4,-1] } },
+        { id:6, t:18.8, dur:3.4, scene:'herb', actors:[['hanli','L'],['quhun','R']], fx:'roll', li: 30,
+          cam:{ z:[1.16,1.22], x:[-2,-6], y:[-1,-3] } },
+        { id:7, t:22.2, dur:3.6, scene:'herb', actors:[['hanli','L']], fx:'ink', li: 44,
+          cam:{ z:[1.22,1.00], x:[-6,-8], y:[-3,0] } }
+      ]
     }
   };
   var curMap = 'qixuan', SHOTS = CUTSCENES.qixuan.shots;

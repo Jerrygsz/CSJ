@@ -2096,6 +2096,204 @@
         { t: 'say', li: [22], label: '这里是乱星海的西南角' },
         { t: 'fade', from: 0, to: 1, dur: 0.7, label: '收场，接结算' }
       ]
+    },
+    haian: {
+      canon: '第四卷·风起海外。第385章《海猿岛》：两个月海上跋涉（「遇见荒岛就暂时落脚，恢复下法力，'
+        + '遇见有修士和人占据的岛屿，则马上避开」），抵达海猿岛（「比一般的小岛大的多，勉强能挤进中型岛屿之列」'
+        + '「自由之地」）；因附近海域产低阶妖兽「海猿」得名，海猿「会使用低阶法术水箭术」「灵智相当的高」。'
+        + '两天后在荒山开临时洞府（「除了一个简易的药园和两个隐秘的密室外，没有什么复杂的其他结构」），'
+        + '「用了一套布阵器具…设了一个普通的隐匿阵法封住了洞口」，放出两只「血玉蜘蛛」守门（'
+        + '「个头已经涨到了头颅般大小…升了两阶，到了一级上阶的水准」）。'
+        + '第386章《四年结丹》：韩立服「天火液」+不知名灵药，练青元剑诀第七层（「第七层剑诀大成之时，'
+        + '也就是韩立结丹成功之日」）；曲魂服天火液+「血凝五行丹」直接炼化丹力结煞丹（「速成的魔道功法」'
+        + '「正常情况下根本没有可能结丹」）。三年后韩立停功，承认「这次结丹根本无望成功，连一丝真元凝固的'
+        + '迹象都没有」，转辅助曲魂。第四年天降异象：「一大片黑压压的乌云」「银色闪电，震耳欲聋的惊雷，'
+        + '如狂蛇般乱舞」「四面八方的天地灵气以荒山为中心…形成了一个直径数里的巨大漩涡」；'
+        + '「一声清亮的凤鸣声后，就彻底崩散了开来…隐隐映出了五色的霞光」；喝退散修「擅自靠近此山者，杀！」。'
+        + '结丹成功的是曲魂（结煞丹），不是韩立。第387章《噬金虫》：回小寰岛真洞府无恙，奇虫密室'
+        + '「禁制荡然无存」「石门更是蜂窝般的千疮百孔」，捡到「一块豆粒般大小的虫壳，银光灿灿」；'
+        + '药园「某株粗壮的花树下…一颗光灿灿的银球」；御灵宗玉简「噬金虫，群聚凶虫，排名奇虫榜十二，'
+        + '爱分食奇虫，善吞五金与天地灵气…好群聚于球体，栖居于灵木之下。玉木之物可困，蛛类奇虫互克」；'
+        + '曲魂魔火试探→银球「分裂成了点点银光」→血玉蜘蛛吐网活捉装玉匣。'
+        + '本段为实时场景演绎，四场空间（海岛/荒山/密室/药园）在原著里跨了数月甚至数年，'
+        + '此处并成一条长带连播；台词不替韩立宣布结丹成败（成败由 jiedan 判定）。',
+      title: '乱星海 · 海猿岛闭关',
+      // 四场一条长带，cam 依次 0 / 780 / 1560 / 2340（屏幕位 ≈ 世界 x + 240 − cam）。
+      // 竖向口径（cam 不动时 sy = 378 + 局部 y）：dialog 框顶在 sy≈575，人的脚落在 sy≈505。
+      // 室外段（海岛/荒山/药园）自带地面，不依赖战斗地图背景 → opaque 铺宣纸底；
+      // 场三密室用 cavern+cavefloor，场二洞口用 cliffedge 荒山 + cavern 洞腔。
+      opaque: true,
+      tone: 'none',
+      zones: [
+        // ── 场一：海上抵达海猿岛（远景）──
+        // 海天一线 + 日头 + 几块远礁；岛的剪影用 sea 的 isles，人站在左侧崖顶远眺。
+        // 一坑：cliffedge 只铺左半屏，右半屏就露一长条深蓝海 —— 崖顶是「人站着的地」，
+        // 得横贯大半屏宽，只留右缘一线海透出去，才读成「崖伸进海里」而不是「海缺了一块」。
+        { kind: 'sea', x: -240, y: -470, w: 780, h: 1000, horizon: 0.30, sun: 0.30,
+          isles: [0.16, 0.30, 0.72], glitter: 14, name: '海猿岛外的海' },
+        // 荒山崖顶：人站的地方（韩立+曲魂抵达后落脚远眺的岸）
+        { kind: 'cliffedge', x: -240, y: 26, w: 520, h: 520, peak: 0.16, pkw: 0.34, seed: 3, name: '海猿岛·荒山崖顶' },
+        // 崖顶不能是一片空场：左下角压一块出画的大石、右边点两颗小的，前后才有层次。
+        { kind: 'boulder', x: -244, y: 250, w: 236, h: 210, seed: 9, pale: true, shadowA: 0.30, name: '崖顶·脚边大石' },
+        { kind: 'boulder', x: 150, y: 150, w: 104, h: 86, seed: 5, pale: true, shadowA: 0.30, name: '崖顶·右首碎石' },
+        { kind: 'boulder', x: -220, y: 60, w: 92, h: 74, seed: 7, pale: true, shadowA: 0.30, name: '崖顶·左首碎石' },
+
+        // ── 场二：荒山 · 开洞府 ──
+        // 荒山崖顶扩宽，作为「荒山」地面；洞口用 stoneDoor 嵌在崖壁里（不是整间洞腔）。
+        // 一坑①：场二只铺地面不铺天，画面上半屏就是一片宣纸底（实拍：左侧米白一大片空）。
+        // 海猿岛是海边孤岛，荒山背后就是海天 —— 用 sea 只取「天」的部分，
+        // horizon 抬得够高，海水那一截被下面的崖顶地面整个盖掉。
+        // 一坑②：把洞口画成整间 cavern（洞腔）会是一块浮在半空的深黑形状，压在亮海天上
+        // 像贴纸。洞口在崖壁上是「一个掏出来的门洞」，用 stoneDoor 的 pale 门洞进深才对。
+        { kind: 'sea', x: 540, y: -560, w: 720, h: 1000, horizon: 0.58, sun: 0.34,
+          isles: [0.24, 0.68], glitter: 10, name: '荒山外的天' },
+        { kind: 'cliffedge', x: 540, y: 26, w: 720, h: 520, peak: 0.15, pkw: 0.30, seed: 5, speed: 0.97, name: '荒山·山腰空地' },
+        // 洞口：崖壁上一个掏出来的门洞（洞府入口）
+        { kind: 'stoneDoor', x: 760, y: -20, w: 92, h: 150, pale: true, name: '临时洞府·洞口' },
+        // 隐匿阵：洞口前一个淡淡的阵纹（封住洞口那套普通隐匿阵）
+        { kind: 'array', x: 700, y: -60, w: 300, h: 200, lit: 0.25, name: '隐匿阵' },
+        // 简易药园：洞口旁一畦畦灵田
+        { kind: 'herb', x: 520, y: 150, w: 200, h: 120, name: '简易药园' },
+        // 洞口旁一块大石：荒山开洞凿出来的碎石，挡在洞口一侧
+        { kind: 'boulder', x: 980, y: 130, w: 130, h: 110, block: true, seed: 4, name: '洞口碎石' },
+
+        // ── 场三：荒山 · 结丹天劫异象 ──
+        // 天劫是「天上的事」，不是「洞里的」：ch386「四面八方的天地灵气以荒山为中心」——
+        // 异象罩在荒山头顶，人在山下闭关。一坑：把天劫画在 cavern（洞腔）里，
+        // 洞顶把天空整个盖掉，tone:'cave' 再把天压成近黑，实拍就是一片死黑、异象全无。
+        // 正解：天劫在碧空里，底下是荒山地面（他们闭关的那座山），人才盘坐在山脚。
+        // 二坑：tribulation 摆太高（y=-760）会把整片乌云顶到画面外（sy 只到 -454），
+        // 实拍只剩半截淡蓝天、异象全无 —— 云底（y+h*0.34）要落在天区里（sy≈-120~90，
+        // 即世界 y≈-490），乌云银雷才进得了画。
+        { kind: 'tribulation', x: 1280, y: -490, w: 800, h: 800, lit: 0, seed: 9, name: '结丹天劫·异象' },
+        // 荒山地面：天劫「以荒山为中心」，脚下就铺一片暗色荒山（不是崖顶那种临海灰岩，
+        // 用较暗的冷褐，天劫压下来时地也跟着暗）。
+        { kind: 'cliffedge', x: 1280, y: 30, w: 760, h: 520, peak: 0.15, pkw: 0.30, seed: 11, name: '荒山·闭关山脚' },
+        { kind: 'boulder', x: 1284, y: 300, w: 236, h: 210, seed: 9, pale: true, shadowA: 0.30, name: '山脚·脚边大石' },
+        { kind: 'boulder', x: 1800, y: 200, w: 104, h: 86, seed: 5, pale: true, shadowA: 0.30, name: '山脚·右首碎石' },
+
+        // ── 场四：小寰岛 · 药园 + 噬金虫 ──
+        // 药园：一畦畦灵田铺底，一株花树，树下挂银球。
+        // 药园是露天的，头顶也要有天，不然上半屏又是一片宣纸底。
+        { kind: 'sea', x: 2050, y: -560, w: 700, h: 1000, horizon: 0.58, sun: 0.40,
+          isles: [0.20, 0.72], glitter: 9, name: '药园外的天' },
+        { kind: 'herb', x: 2050, y: 40, w: 700, h: 260, name: '小寰岛·药园' },
+        { kind: 'flowertree', x: 2420, y: -180, w: 220, h: 300, name: '花树' },
+        { kind: 'silverball', x: 2380, y: -20, w: 60, h: 60, lit: 0, name: '噬金虫·银球' }
+      ],
+      actors: [
+        // 场一：韩立与曲魂落在荒山崖顶，远眺海面
+        { id: 'hanli', x: -140, y: 110, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        { id: 'quhun', x: -60, y: 116, dir: 1, spr: 'quhun', scale: 2.10, show: true },
+        // 场二：血玉蜘蛛两只守门（头颅大小，缩到 0.9）
+        { id: 'zhizhu1', x: 760, y: 100, dir: 1, spr: 'xueyuzhizhu', scale: 0.95, show: false },
+        { id: 'zhizhu2', x: 830, y: 106, dir: -1, spr: 'xueyuzhizhu', scale: 0.95, show: false },
+        // 场四：血玉蜘蛛移到药园里吐网（复用两只）
+        { id: 'zhizhu3', x: 2250, y: 120, dir: 1, spr: 'xueyuzhizhu', scale: 0.95, show: false },
+        { id: 'zhizhu4', x: 2310, y: 126, dir: -1, spr: 'xueyuzhizhu', scale: 0.95, show: false }
+      ],
+      steps: [
+        // ── 场一：海上抵达 ──
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '两个月后 · 海猿岛' },
+        { t: 'weather', kind: 'mist', speed: 0.92, label: '海上的薄雾' },
+        { t: 'say', li: [0], label: '两个月跋涉，终于到了' },
+        { t: 'act', who: 'hanli', anim: 'gaze', hold: true, dir: 1, label: '韩立远眺海岛' },
+        { t: 'say', li: [1], label: '比魁星岛小得多，自由之地' },
+        { t: 'say', li: [2], label: '海猿妖兽，会水箭术' },
+        { t: 'say', li: [3], label: '海猿岛，灵脉够大' },
+        { t: 'act', who: 'hanli', act: '', label: '韩立收回目光' },
+
+        // ── 场二：荒山开洞府 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '两天后 · 荒山' },
+        { t: 'cam', dx: 780, dy: 0, dur: 0.2, label: '镜头交到荒山' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '雾散' },
+        { t: 'actor', who: 'hanli', x: 560, y: 112, dir: 1, act: '', label: '韩立站在新洞府前' },
+        { t: 'actor', who: 'quhun', x: 660, y: 116, dir: 1, label: '曲魂跟在身后' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '新开辟的临时洞府' },
+        { t: 'say', li: [4], label: '荒山新洞府，满意之极' },
+        { t: 'say', li: [5], label: '一个药园，两间密室' },
+        { t: 'say', li: [6], label: '隐匿阵封洞口，放出血玉蜘蛛' },
+        { t: 'actor', who: 'zhizhu1', show: true, label: '一只白蜘蛛趴在洞口' },
+        { t: 'actor', who: 'zhizhu2', show: true, label: '另一只守在另一边' },
+        { t: 'say', li: [7], label: '守门' },
+        { t: 'say', li: [8], label: '各进一间密室' },
+        { t: 'walk', who: 'hanli', to: [660, 108], speed: 84, dur: 1.4, label: '韩立走向洞口' },
+        { t: 'actor', who: 'hanli', show: false, label: '韩立走进密室' },
+        { t: 'actor', who: 'quhun', show: false, label: '曲魂也进了密室' },
+        { t: 'actor', who: 'zhizhu1', show: false, label: '蜘蛛收回' },
+        { t: 'actor', who: 'zhizhu2', show: false, label: '蜘蛛收回' },
+
+        // ── 场三：荒山 · 结丹天劫 ──
+        // 天劫是户外的事：人在山脚闭关，异象在头顶的碧空里聚散。
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '荒山 · 闭关' },
+        { t: 'cam', dx: 1560, dy: 0, dur: 0.2, label: '镜头交到荒山' },
+        { t: 'tone', v: 'none', label: '山脚的天光' },
+        { t: 'actor', who: 'hanli', show: true, x: 1470, y: 128, dir: 1, scale: 2.30, label: '韩立盘坐山脚' },
+        { t: 'actor', who: 'quhun', show: true, x: 1660, y: 130, dir: -1, scale: 2.05, label: '曲魂在旁闭关' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '结丹，成败就看这一回' },
+        { t: 'say', li: [9], label: '结丹三五年，成败就看这回' },
+        { t: 'act', who: 'hanli', anim: 'meditate', hold: true, dir: 1, label: '韩立盘膝打坐' },
+        { t: 'say', li: [10], label: '服天火液，经脉滚烫' },
+        { t: 'say', li: [11], label: '练青元剑诀第七层' },
+        { t: 'say', li: [12], label: '曲魂服血凝五行丹结煞丹' },
+        { t: 'say', li: [13], label: '血炼神光本无结丹指望' },
+        { t: 'say', li: [14], label: '石门落下，没有昼夜' },
+        { t: 'act', who: 'hanli', act: '', label: '韩立停功' },
+        { t: 'say', li: [15], label: '第三年，结丹无望' },
+        { t: 'say', li: [16], label: '罢了，给曲魂护法' },
+        { t: 'say', li: [17], label: '第四年，海猿交配季' },
+        // 天劫异象：tribulation 的 lit 从 0 推到 1，乌云银雷漩涡全亮
+        { t: 'say', li: [18], label: '天降异象，乌云银雷漩涡' },
+        { t: 'zone', name: '结丹天劫·异象', lit: 1, label: '风云色变' },
+        { t: 'wait', dur: 0.8, label: '银雷乱舞' },
+        { t: 'say', li: [19], label: '凤鸣霞光，云开雾散' },
+        { t: 'zone', name: '结丹天劫·异象', lit: 0, glow: 0.8, label: '五色霞光' },
+        { t: 'wait', dur: 0.7, label: '霞光散尽' },
+        { t: 'say', li: [20], label: '散修赶到' },
+        { t: 'say', li: [21], label: '擅自靠近此山者，杀' },
+        { t: 'act', who: 'hanli', anim: 'threaten', dur: 1.2, dir: 1, label: '韩立喝退散修' },
+        { t: 'say', li: [22], label: '散修掉头' },
+        { t: 'say', li: [23], label: '人去楼空，远走高飞' },
+        { t: 'act', who: 'hanli', act: '', label: '韩立收势' },
+        { t: 'say', li: [24], label: '曲魂倒先凝了煞丹' },
+
+        // ── 场四：小寰岛药园 + 噬金虫 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '一个多月后 · 小寰岛' },
+        { t: 'cam', dx: 2340, dy: 0, dur: 0.2, label: '镜头交到药园' },
+        { t: 'tone', v: 'none', label: '洞外的天光' },
+        { t: 'actor', who: 'hanli', show: true, x: 2120, y: 118, dir: 1, scale: 2.30, label: '韩立进真洞府' },
+        { t: 'actor', who: 'quhun', show: true, x: 2230, y: 122, dir: 1, scale: 2.05, label: '曲魂跟在身后' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '真洞府安然无恙' },
+        { t: 'say', li: [25], label: '回小寰岛，神识搜索' },
+        { t: 'say', li: [26], label: '真假洞府都无恙' },
+        { t: 'say', li: [27], label: '走向密室，张大了嘴' },
+        { t: 'say', li: [28], label: '石门千疮百孔' },
+        { t: 'say', li: [29], label: '半蹲细看小孔' },
+        { t: 'say', li: [30], label: '捡起银灿灿虫壳' },
+        { t: 'say', li: [31], label: '不是我的奇虫外壳' },
+        { t: 'say', li: [32], label: '药园花树下银球' },
+        { t: 'actor', who: 'hanli', x: 2360, y: 116, dir: 1, label: '韩立走到花树下' },
+        { t: 'say', li: [33], label: '玉简噬金虫榜十二' },
+        { t: 'say', li: [34], label: '噬金虫介绍' },
+        { t: 'say', li: [35], label: '千肯万肯' },
+        { t: 'say', li: [36], label: '曲魂血光试探，银球没动静' },
+        { t: 'act', who: 'quhun', anim: 'palm', dur: 0.9, dir: 1, label: '曲魂血光一冒' },
+        { t: 'say', li: [37], label: '魔火逼散银球' },
+        { t: 'zone', name: '噬金虫·银球', lit: 1, label: '银球分裂成点点银光' },
+        { t: 'say', li: [38], label: '非但不死还吞火' },
+        { t: 'say', li: [39], label: '再看不烧反吞火' },
+        { t: 'say', li: [40], label: '就是它，活捉' },
+        { t: 'actor', who: 'zhizhu3', show: true, label: '血玉蜘蛛放出' },
+        { t: 'actor', who: 'zhizhu4', show: true, label: '另一只血玉蜘蛛' },
+        { t: 'say', li: [41], label: '血玉蜘蛛吐网' },
+        { t: 'say', li: [42], label: '噬金虫箭矢撞网' },
+        { t: 'say', li: [43], label: '玉匣装走' },
+        { t: 'actor', who: 'zhizhu3', show: false, label: '蜘蛛收回' },
+        { t: 'actor', who: 'zhizhu4', show: false, label: '蜘蛛收回' },
+        { t: 'say', li: [44], label: '噬金虫，能养' },
+        { t: 'say', li: [45], label: '收阵冲天而去' },
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '收场，接结算' }
+      ]
     }
   };
 
@@ -2407,11 +2605,13 @@
       // 改场上某一块东西的参数（按 zone 的 name 找）。
       // 没有这一条，「低阶灵石闪一下就灭 → 换中阶灵石 → 黄芒冲顶」只能靠
       // 两座阵叠着演（会同时亮）或黑场硬切（因果就断了）。
-      // 目前只放四个开关：lit（阵纹亮度）/ show（显不显示）/ a（浓度）/ broken（阵缺角多大）。
+      // 目前只放五个开关：lit（亮度）/ show（显不显示）/ a（浓度）/ broken（阵缺角多大）
+      // / glow（霞光强度，tribulation 结丹天劫收尾的五色霞光用）。
       for (var zi = 0; zi < P.zones.length; zi++) {
         var zn = P.zones[zi];
         if (!s.name || zn.name !== s.name) continue;
         if (s.lit != null) zn.lit = s.lit;
+        if (s.glow != null) zn.glow = s.glow;
         if (s.a != null) zn.a = s.a;
         if (s.broken != null) zn.broken = s.broken;
         if (s.show != null) zn.hidden = !s.show;
@@ -5156,6 +5356,211 @@
       c.beginPath();
       c.ellipse(boPx(1.06), boWaterY + boH * 0.085, boW * 0.10, boH * 0.022, 0, 0, 6.283);
       c.fill();
+    } else if (z.kind === 'tribulation') {
+      // 结丹天劫异象（ch386「一大片黑压压的乌云…银色闪电，震耳欲聋的惊雷，如狂蛇般乱舞。
+      // 四面八方的天地灵气以荒山为中心，开始旋转长鸣着…形成了一个直径数里的巨大漩涡」；
+      // 「一声清亮的凤鸣声后，就彻底崩散了开来…隐隐映出了五色的霞光」）。
+      // 这是「天」不是「地」：整块填在画面上半的云层 + 云下转动的灵气漩涡 + 乱舞的银雷。
+      // lit（0~1）控制异象强度：lit=0 是万里无云的碧空，lit 推到 1 才「风云色变」——
+      // 戏里先晴天再慢慢聚雷，最后霞光一炸又回到晴天，全由 zone 的 lit 一步推进。
+      // 一坑：乌云画成一块纯黑矩形会读成「一块黑板压在山上」—— 云要有参差的下缘、
+      // 由外向内越来越黑、边缘翻着受光的亮边，才像「黑压压地罩下来」。
+      var trLit = clamp(z.lit == null ? 1 : +z.lit, 0, 1);
+      var trCX = x + z.w * 0.5;
+      var trTop = y;
+      var trCloud = y + z.h * 0.34;      // 云底的高度（漩涡从这里往下旋）
+      // 碧空底色：异象来之前是「万里无云」，来了以后也被云和霞光压着，只在边缘露一点
+      c.globalAlpha = 1;
+      var trSky = c.createLinearGradient(0, y, 0, y + z.h);
+      trSky.addColorStop(0, 'rgba(120,168,204,1)');
+      trSky.addColorStop(0.55, 'rgba(172,204,222,1)');
+      trSky.addColorStop(1, 'rgba(224,234,232,1)');
+      c.fillStyle = trSky;
+      c.fillRect(x, y, z.w, z.h);
+      // 乌云：一层层叠上去，由外向内加深。云底参差（种子固定）。
+      var trN = 16, trLip = [];
+      for (var ti = 0; ti <= trN; ti++) {
+        var tjag = Math.abs(Math.sin(ti * 1.9 + (z.seed || 5))) * 0.5
+                 + Math.abs(Math.sin(ti * 0.63 + (z.seed || 5) * 2)) * 0.5;
+        trLip.push([x + z.w * ti / trN, trCloud + tjag * z.h * 0.14]);
+      }
+      c.globalAlpha = 0.30 + trLit * 0.70;
+      var trCloudG = c.createLinearGradient(0, trTop, 0, trCloud);
+      trCloudG.addColorStop(0, 'rgba(22,22,30,1)');
+      trCloudG.addColorStop(0.55, 'rgba(34,32,42,1)');
+      trCloudG.addColorStop(1, 'rgba(56,50,60,1)');
+      c.fillStyle = trCloudG;
+      c.beginPath();
+      c.moveTo(x, trTop); c.lineTo(x + z.w, trTop);
+      for (var tj = trLip.length - 1; tj >= 0; tj--) c.lineTo(trLip[tj][0], trLip[tj][1]);
+      c.closePath(); c.fill();
+      // 云底受光的亮边：压在参差下缘，云才「翻着白」
+      c.globalAlpha = (0.20 + trLit * 0.30);
+      c.strokeStyle = 'rgba(214,214,226,.9)';
+      c.lineWidth = 1.6;
+      c.beginPath();
+      for (var tk = 0; tk < trLip.length; tk++) {
+        if (tk === 0) c.moveTo(trLip[tk][0], trLip[tk][1]);
+        else c.lineTo(trLip[tk][0], trLip[tk][1]);
+      }
+      c.stroke();
+      c.lineWidth = 1.2;
+      // 灵气漩涡：云下中心一个旋转的漏斗，几道螺旋弧往下收。lighter 叠加，alpha 乘 lit。
+      var trPrev = c.globalCompositeOperation;
+      c.globalCompositeOperation = 'lighter';
+      var trSpin = 0.28 + trLit * 0.72;
+      var trClk = P.clock || 0;
+      for (var ts = 0; ts < 4; ts++) {
+        var tsa = trClk * 0.7 + ts * 1.57;
+        c.globalAlpha = (0.10 + 0.06 * ts) * trLit;
+        c.strokeStyle = 'rgba(196,222,236,.95)';
+        c.lineWidth = 2.0 - ts * 0.3;
+        c.beginPath();
+        var trR0 = z.w * 0.06, trR1 = z.w * (0.34 - ts * 0.05);
+        c.moveTo(trCX + Math.cos(tsa) * trR0, trCloud + Math.sin(tsa) * trR0 * 0.35);
+        c.quadraticCurveTo(
+          trCX + Math.cos(tsa + 0.8) * trR1 * 0.6, trCloud + trR1 * 0.30,
+          trCX + Math.cos(tsa + 1.5) * trR1, trCloud + trR1 * 0.82);
+        c.stroke();
+      }
+      // 银雷：云底到地面的几道乱舞折线，只在异象最盛时亮
+      var trRng = function (s2) { return Math.abs(Math.sin(s2 * 12.9898) * 43758.5453) % 1; };
+      c.lineWidth = 1.4;
+      for (var tl = 0; tl < 5; tl++) {
+        var tlx = trCX + (trRng(tl * 7 + 3) - 0.5) * z.w * 0.8;
+        var tly = trCloud + trRng(tl * 13 + 1) * z.h * 0.1;
+        var flick = 0.5 + 0.5 * Math.sin(trClk * 9 + tl * 2.4);
+        c.globalAlpha = (0.35 + 0.45 * flick) * trLit;
+        c.strokeStyle = 'rgba(226,236,248,.95)';
+        c.beginPath();
+        c.moveTo(tlx, tly);
+        var tlx2 = tlx + (trRng(tl * 5 + 2) - 0.5) * z.w * 0.16;
+        var tly2 = tly + z.h * 0.30;
+        c.lineTo(tlx2, tly2);
+        c.lineTo(tlx2 + (trRng(tl * 9 + 4) - 0.5) * z.w * 0.10, tly2 + z.h * 0.22);
+        c.stroke();
+      }
+      c.globalCompositeOperation = trPrev;
+      // 五色霞光：异象收尾（lit 接近收束时由 step 单独控制）。此处只画「崩散后」的霞 ——
+      // 一圈五色从漩涡中心往外晕，极淡，才「隐隐映出」。
+      if (z.glow != null) {
+        var trG = clamp(+z.glow, 0, 1);
+        // 五色：青 / 赤 / 黄 / 白 / 紫。lighter 叠在亮天上会把颜色全洗成白，
+        // 改用 source-over + 更饱和的色，一圈扇形排开才「五色可分」。
+        var trW5 = ['rgba(64,186,176,.55)', 'rgba(214,84,70,.55)', 'rgba(230,178,60,.55)', 'rgba(240,240,236,.60)', 'rgba(140,118,184,.55)'];
+        for (var tg = 0; tg < 5; tg++) {
+          var gA = tg / 5 * 6.283 - 0.9;
+          var gR = z.w * 0.20;
+          var gx = trCX + Math.cos(gA) * gR;
+          var gy = trCloud + z.h * 0.34 + Math.sin(gA) * gR * 0.5;
+          c.globalAlpha = trG;
+          c.fillStyle = trW5[tg];
+          c.beginPath();
+          c.ellipse(gx, gy, z.w * 0.13, z.h * 0.07, gA, 0, 6.283);
+          c.fill();
+        }
+        c.globalAlpha = 1;
+      }
+    } else if (z.kind === 'flowertree') {
+      // 药园里的花树（ch387「在某株粗壮的花树下，竟然悬挂着一颗光灿灿的银球」）。
+      // 这棵树是「银球挂在哪」的定位物，必须立得住：粗干 + 一大片繁花树冠。
+      // 一坑：树干画太细、树冠画太疏，读成「一根插在地上的扫帚」—— 花树要「繁」，
+      // 树冠是一整团、压着许多深色的花点，才像一棵正在开花的树。
+      var ftX = x + z.w * 0.5, ftBy = y + z.h;
+      var ftH = z.h * 0.92;
+      // 树干：一根略弯的粗干，下粗上细，带两道分杈
+      c.globalAlpha = 0.9;
+      c.strokeStyle = 'rgba(64,52,40,.95)';
+      c.lineWidth = z.w * 0.11;
+      c.beginPath();
+      c.moveTo(ftX, ftBy);
+      c.quadraticCurveTo(ftX + z.w * 0.06, ftBy - ftH * 0.55, ftX + z.w * 0.03, ftBy - ftH * 0.72);
+      c.stroke();
+      c.lineWidth = z.w * 0.05;
+      c.beginPath();
+      c.moveTo(ftX + z.w * 0.03, ftBy - ftH * 0.62);
+      c.quadraticCurveTo(ftX + z.w * 0.16, ftBy - ftH * 0.70, ftX + z.w * 0.20, ftBy - ftH * 0.78);
+      c.stroke();
+      c.beginPath();
+      c.moveTo(ftX + z.w * 0.02, ftBy - ftH * 0.50);
+      c.quadraticCurveTo(ftX - z.w * 0.14, ftBy - ftH * 0.60, ftX - z.w * 0.18, ftBy - ftH * 0.68);
+      c.stroke();
+      c.lineWidth = 1.2;
+      // 树冠：一整团繁花，浅粉底 + 深色花点
+      var ftCrownY = ftBy - ftH;
+      c.globalAlpha = 0.72;
+      var ftC = c.createRadialGradient(ftX, ftCrownY + z.h * 0.10, 2, ftX, ftCrownY + z.h * 0.10, z.w * 0.52);
+      ftC.addColorStop(0, 'rgba(232,204,200,1)');
+      ftC.addColorStop(0.6, 'rgba(214,178,176,.85)');
+      ftC.addColorStop(1, 'rgba(196,156,160,.55)');
+      c.fillStyle = ftC;
+      c.beginPath();
+      c.ellipse(ftX, ftCrownY + z.h * 0.16, z.w * 0.52, z.h * 0.30, 0, 0, 6.283);
+      c.fill();
+      c.globalAlpha = 0.42;
+      c.fillStyle = 'rgba(150,96,112,.95)';
+      for (var fp = 0; fp < 22; fp++) {
+        var fpa = (fp * 2.399) % 6.283;
+        var fpr = Math.sqrt((fp * 1.7) % 1) * z.w * 0.44;
+        c.beginPath();
+        c.arc(ftX + Math.cos(fpa) * fpr, ftCrownY + z.h * 0.15 + Math.sin(fpa) * fpr * 0.55, 2.4 + (fp % 3), 0, 6.283);
+        c.fill();
+      }
+    } else if (z.kind === 'silverball') {
+      // 噬金虫银球（ch387「一颗光灿灿的银球…那种闪烁地妖异银光，实在是太惹眼了」；
+      // 魔火一烤「刹那间就分裂成了点点银光，并发出了嗡嗡的响声」）。
+      // lit 从 0 到 1：0 是聚成一团的银球，1 是炸开成一片银点（被魔火逼散）。
+      // 一坑：只画一个银圆读成「一颗银弹珠」—— 妖异感来自「银光往外晕 + 表面密密的颗粒」。
+      var svX = x + z.w * 0.5, svY = y + z.h * 0.5;
+      var svR = Math.min(z.w, z.h) * 0.5;
+      var svLit = clamp(z.lit == null ? 0 : +z.lit, 0, 1);
+      var svClk = P.clock || 0;
+      // 外晕：一圈银光，微微呼吸
+      c.globalAlpha = 0.5 + 0.15 * Math.sin(svClk * 2.6);
+      var svGlow = c.createRadialGradient(svX, svY, svR * 0.5, svX, svY, svR * 1.9);
+      svGlow.addColorStop(0, 'rgba(224,232,240,.55)');
+      svGlow.addColorStop(0.5, 'rgba(206,218,230,.28)');
+      svGlow.addColorStop(1, 'rgba(196,210,226,0)');
+      c.fillStyle = svGlow;
+      c.beginPath(); c.arc(svX, svY, svR * 1.9, 0, 6.283); c.fill();
+      if (svLit < 0.5) {
+        // 聚成的银球：银白球体，表面一圈圈细颗粒 + 一块高光
+        c.globalAlpha = 0.96;
+        var svB = c.createRadialGradient(svX - svR * 0.3, svY - svR * 0.35, svR * 0.1, svX, svY, svR);
+        svB.addColorStop(0, 'rgba(248,250,252,1)');
+        svB.addColorStop(0.55, 'rgba(216,224,232,1)');
+        svB.addColorStop(1, 'rgba(150,164,180,1)');
+        c.fillStyle = svB;
+        c.beginPath(); c.arc(svX, svY, svR, 0, 6.283); c.fill();
+        // 颗粒：表面一圈密密的银点，才「群聚」
+        c.globalAlpha = 0.5;
+        c.fillStyle = 'rgba(168,182,196,.95)';
+        for (var sg = 0; sg < 20; sg++) {
+          var sga = (sg * 2.513) % 6.283;
+          var sgr = svR * (0.55 + ((sg * 7) % 10) / 26);
+          c.beginPath();
+          c.arc(svX + Math.cos(sga) * sgr, svY + Math.sin(sga) * sgr * 0.92, 1.3 + (sg % 3) * 0.5, 0, 6.283);
+          c.fill();
+        }
+        // 高光：左上一点白
+        c.globalAlpha = 0.9;
+        c.fillStyle = 'rgba(255,255,252,1)';
+        c.beginPath();
+        c.ellipse(svX - svR * 0.32, svY - svR * 0.38, svR * 0.18, svR * 0.12, -0.6, 0, 6.283);
+        c.fill();
+      } else {
+        // 炸开的银点：一颗颗黄豆大的银虫散开，往外飘
+        var svN = 16;
+        for (var se = 0; se < svN; se++) {
+          var sea2 = (se * 2.19) % 6.283;
+          var ser = svR * (0.6 + svLit * 1.1 + ((se * 5) % 7) * 0.09);
+          var sex = svX + Math.cos(sea2) * ser + Math.sin(svClk * 3 + se) * 3;
+          var sey = svY + Math.sin(sea2) * ser * 0.9;
+          c.globalAlpha = 0.9;
+          c.fillStyle = 'rgba(226,232,240,.95)';
+          c.beginPath(); c.arc(sex, sey, 2.2 + (se % 3) * 0.7, 0, 6.283); c.fill();
+        }
+      }
     }
     c.restore();
   }

@@ -74,7 +74,7 @@ vm.runInNewContext(fs.readFileSync(join(root, 'js', 'maps.js'), 'utf8'), sandbox
   // 从 late.js 里按 [ ] 配平切出数组字面量（跳过单引号字符串里的括号）。
   // 每加一段后期台词就把它加到这个清单里 —— 漏一个，对应的段在沙箱里就是空的，
   // 断言会报「stories.xxx 为空」，看起来像台词没写。
-  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing'];
+  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian'];
   for (const key of CUT_KEYS) {
     const KEY = '    ' + key + ': [';
     const at = lateSrc.indexOf(KEY);
@@ -98,7 +98,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -805,6 +805,63 @@ for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', '
     const kxHoleOn = st.steps.findIndex(s => s.t === 'zone' && s.lit >= 1 && /洞口/.test(s.name || ''));
     ok(kxBreakLast > 0 && kxBreakLast < kxCam0 && kxCam0 < kxHoleOn,
        '砍烂阵（洞里）→ 才换镜到石阶 → 才劈开巨石见天日', { kxBreakLast, kxCam0, kxHoleOn });
+  } else if (id === 'haian') {
+    // 主线第十五图：海猿岛闭关（ch385《海猿岛》/ ch386《四年结丹》/ ch387《噬金虫》）。
+    // 首个纯 story 破境图（scene 通道，无 endLevel）；四场跨海岛 / 荒山 / 密室 / 药园，
+    // 一条长带连播。结丹成功的是曲魂（结煞丹），不是韩立 —— 这是全段最不能写错的一点。
+    const hxTxt = (stories.haian || []).map(l => l[1]).join('');
+    ok(/曲魂/.test(hxTxt) && /煞丹/.test(hxTxt) && /血凝五行丹/.test(hxTxt),
+       'ch386 结丹硬点：曲魂服「血凝五行丹」结煞丹（不是韩立结丹）', null);
+    ok(/结丹无望|真元凝固|一丝真元/.test(hxTxt),
+       'ch386 韩立三年后承认「结丹根本无望，连一丝真元凝固的迹象都没有」—— 不许替韩立宣布结丹成功',
+       null);
+    ok(/擅自靠近此山者，杀/.test(hxTxt),
+       'ch386 喝退散修的原话「擅自靠近此山者，杀！」一字不差', null);
+    ok(/血玉蜘蛛/.test(hxTxt) && /海猿/.test(hxTxt),
+       'ch385 灵兽硬点：血玉蜘蛛守门 + 海猿岛得名妖兽都到场', null);
+    ok(/噬金虫/.test(hxTxt) && /奇虫榜十二/.test(hxTxt),
+       'ch387 噬金虫硬点：御灵宗玉简「排名奇虫榜十二」', null);
+    ok(/群聚凶虫|善吞五金|蛛类奇虫互克/.test(hxTxt),
+       'ch387 玉简原句「善吞五金」「蛛类奇虫互克」进台词', null);
+    ok(/银色|银光|银球/.test(hxTxt),
+       'ch387 银球 / 银灿灿虫壳的「银」字硬点（噬金虫是银色，不是金色）', null);
+    ok(/两个月/.test(hxTxt) && /自由之地/.test(hxTxt),
+       'ch385 地理硬点：两个月海上跋涉 + 海猿岛是「自由之地」', null);
+    ok(!/结丹成功.*韩立|韩立.*结丹成功/.test(hxTxt),
+       '全段不许出现「韩立结丹成功」（成的是曲魂，韩立的成败由 jiedan 判定）', null);
+    // 地形：天劫异象 / 花树 / 银球 / 海 / 崖顶 / 药园 六件关键地形都要有
+    ok(kinds.includes('tribulation') && kinds.includes('flowertree') && kinds.includes('silverball'),
+       '新增三件地形：tribulation（天劫异象）+ flowertree（花树）+ silverball（噬金虫银球）', kinds);
+    ok(kinds.includes('sea') && kinds.includes('cliffedge') && kinds.includes('herb'),
+       '海猿岛 / 荒山 / 药园三处都有对应地形（sea / cliffedge / herb）', kinds);
+    // 天劫异象是「演出来的」：lit 从 0（晴天）推到 1（风云色变），再 glow 出五色霞光
+    const hxTri = st.zones.filter(z => z.kind === 'tribulation');
+    ok(hxTri.length === 1 && hxTri[0].lit === 0,
+       '天劫异象开场 lit=0（万里无云），由戏里推到 1 —— 不是一进图就满天乌云', hxTri.map(z => z.lit));
+    const hxTriSteps = st.steps.filter(s => s.t === 'zone' && /天劫|异象/.test(s.name || ''));
+    ok(hxTriSteps.some(s => s.lit === 1) && hxTriSteps.some(s => s.glow != null),
+       '天劫分两步演：先 lit→1（乌云银雷漩涡），再 glow 出五色霞光（ch386「凤鸣…五色的霞光」）',
+       hxTriSteps.map(s => ({ lit: s.lit, glow: s.glow })));
+    // 银球是「逼散」的：lit 从 0（聚成一团）到 1（炸成银点），不是一开始就散着
+    const hxBall = st.zones.filter(z => z.kind === 'silverball');
+    ok(hxBall.length === 1 && hxBall[0].lit === 0,
+       '银球开场 lit=0（聚成一团），魔火一烤才炸成银点', hxBall.map(z => z.lit));
+    ok(st.steps.some(s => s.t === 'zone' && s.lit === 1 && /银球|噬金虫/.test(s.name || '')),
+       '魔火逼散银球要真触发（zone lit→1），不能只靠台词说「分裂成了点点银光」', null);
+    // 盘坐：闭关的核心动作，韩立要 meditate 且 hold（撑过后头十几句）
+    ok(st.steps.some(s => s.t === 'act' && s.anim === 'meditate' && s.hold),
+       'ch386 韩立盘坐闭关要 meditate 且 hold —— 不 hold 下一句还没说完人就站起来了', null);
+    // 血玉蜘蛛要真的出场（守门 + 吐网），不是只写台词
+    const hxSpr = st.actors.map(a => a.spr).filter(Boolean);
+    ok(hxSpr.filter(x => x === 'xueyuzhizhu').length >= 2,
+       '两只血玉蜘蛛都上精灵（ch385「两只血玉蜘蛛…涨到了头颅般大小」），吐网活捉也要它们出场', hxSpr);
+    // 四场靠 cam dx 逐段推进（0 → 荒山 → 密室 → 药园）
+    const hxCams = st.steps.filter(s => s.t === 'cam' && s.dx > 0).map(s => s.dx);
+    ok(hxCams.length >= 3 && hxCams.every((v, i) => i === 0 || v > hxCams[i - 1]) && hxCams[0] >= 700,
+       '四场靠 cam dx 逐段推进（0 → 荒山 → 密室 → 药园），演员挪到世界另一头必须补 cam', hxCams);
+    // 天劫异象过后要收场：lit 回到 0，别让乌云永远罩着
+    ok(st.steps.some(s => s.t === 'zone' && s.lit === 0 && /天劫|异象/.test(s.name || '')),
+       '凤鸣霞光之后天劫异象要收（lit→0 回到晴天），别让乌云永远罩着荒山', null);
   }
 }
 
@@ -844,7 +901,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }
