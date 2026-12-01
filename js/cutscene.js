@@ -594,6 +594,25 @@
         { id:5, t:15.6, dur:3.4, scene:'hill', actors:[['hanli','L']], fx:'roll', li: 12,
           cam:{ z:[1.26,1.00], x:[-2,-6], y:[-4,0] } }
       ]
+    },
+    // 古传送阵（ch363《传送》为主）：矿底钟乳洞 → 试灵石 → 洞顶掀开 → 传送。
+    // 6 拍，台词索引对齐 MAP_STORIES.guchuan；用的是旧插画的 cave 底景（洞窟是现成的）。
+    guchuan: {
+      title: '卷三 · 古传送阵', sub: '灵石矿底 · 洞顶掀开 · 天南到此为止', seal: '传送',
+      shots: [
+        { id:0, t:0,    dur:2.6, kind:'chapter', scene:'cave', fx:'unroll',
+          cam:{ z:[1.00,1.04], x:[0,-4], y:[0,0] }, label:'卷三 · 古传送阵' },
+        { id:1, t:2.6,  dur:3.4, scene:'cave', actors:[['hanli','L'],['quhun','R']], fx:'ink', li: 0,
+          cam:{ z:[1.04,1.08], x:[-4,-8], y:[0,-3] } },
+        { id:2, t:6.0,  dur:3.2, scene:'cave', actors:[['hanli','L']], fx:'dim', li: 5,
+          cam:{ z:[1.08,1.12], x:[-8,-4], y:[-3,-5] } },
+        { id:3, t:9.2,  dur:3.2, scene:'cave', actors:[['hanli','L']], fx:'ink', li: 8,
+          cam:{ z:[1.12,1.16], x:[-4,0], y:[-5,-2] } },
+        { id:4, t:12.4, dur:3.2, scene:'trial', actors:[['hanli','L'],['wangchan','R']], fx:'dim', li: 9,
+          cam:{ z:[1.16,1.20], x:[0,4], y:[-2,-4] } },
+        { id:5, t:15.6, dur:3.4, scene:'cave', actors:[['hanli','L']], fx:'roll', li: 15,
+          cam:{ z:[1.20,1.00], x:[4,-4], y:[-4,0] } }
+      ]
     }
   };
   var curMap = 'qixuan', SHOTS = CUTSCENES.qixuan.shots;

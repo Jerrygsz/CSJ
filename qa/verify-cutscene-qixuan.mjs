@@ -489,9 +489,9 @@ try {
       overflow: body.scrollWidth > body.clientWidth + 2, state: F.G.state
     };
   });
-  ok('50 洞府新增「剧情回顾」页签，列表跨全部地图（含没有洞府的后山 / 松林小溪 / 太南山下 / 太南谷 / 嘉元城三场[码头·墨府·潇湘院] / 百药园 / 百药园绿液区 / 黄枫谷山门 / 张铁练功石 / 太南后巷 / 独霸山庄回述 / 墨府密室 / 野狼帮之围 / 血色试炼 / 地火之屋 / 燕家堡 / 金鼓原）',
-     out.review.tabs.indexOf('story') >= 0 && out.review.ids.length === 20
-     && out.review.rows.length === 20 && out.review.rows[0].id === 'qixuan'
+  ok('50 洞府新增「剧情回顾」页签，列表跨全部地图（含没有洞府的后山 / 松林小溪 / 太南山下 / 太南谷 / 嘉元城三场[码头·墨府·潇湘院] / 百药园 / 百药园绿液区 / 黄枫谷山门 / 张铁练功石 / 太南后巷 / 独霸山庄回述 / 墨府密室 / 野狼帮之围 / 血色试炼 / 地火之屋 / 燕家堡 / 金鼓原 / 古传送阵）',
+     out.review.tabs.indexOf('story') >= 0 && out.review.ids.length === 21
+     && out.review.rows.length === 21 && out.review.rows[0].id === 'qixuan'
      && out.review.rows[1].id === 'houshan' && out.review.rows[2].id === 'mishi'
      && out.review.rows[3].id === 'chuisui'
      && out.review.rows[4].id === 'wagang' && out.review.rows[5].id === 'tainan'
@@ -501,7 +501,7 @@ try {
      && out.review.rows[12].id === 'huangfeng' && out.review.rows[13].id === 'zhangtie'
      && out.review.rows[14].id === 'heixiang' && out.review.rows[15].id === 'yelang' && out.review.rows[16].id === 'xuesestory'
      && out.review.rows[17].id === 'zhuji' && out.review.rows[18].id === 'yanjia'
-     && out.review.rows[19].id === 'jingu'
+     && out.review.rows[19].id === 'jingu' && out.review.rows[20].id === 'guchuan'
      && /七玄门·后山/.test(out.review.rows[1].nm) && /墨大夫·密室/.test(out.review.rows[2].nm)
      && /松林小溪/.test(out.review.rows[3].nm)
      && /怪坡/.test(out.review.rows[4].nm) && /青砖广场/.test(out.review.rows[5].nm)
@@ -513,10 +513,10 @@ try {
      && /张铁的练功石/.test(out.review.rows[13].nm) && /小会后巷/.test(out.review.rows[14].nm)
      && /野狼帮之围/.test(out.review.rows[15].nm)
      && /血色禁地/.test(out.review.rows[16].nm) && /地火之屋/.test(out.review.rows[17].nm) && /竞武场/.test(out.review.rows[18].nm)
-     && /七派营垒/.test(out.review.rows[19].nm)
+     && /七派营垒/.test(out.review.rows[19].nm) && /古传送阵/.test(out.review.rows[20].nm)
      && out.review.state === 'cave', out.review);
   ok('51 列表元数据取自分镜表与 MAP_STORIES，已阅/未阅按 save.seen 显示',
-     /20 段/.test(out.review.title)
+     /21 段/.test(out.review.title)
      && /卷一 · 七玄门/.test(out.review.rows[0].meta) && /9 拍 \/ 28\.4s/.test(out.review.rows[0].meta)
      && /8 句台词 · 已阅/.test(out.review.rows[0].meta)
      && /卷一 · 后山采药/.test(out.review.rows[1].meta) && /8 句台词 · 未阅/.test(out.review.rows[1].meta)
@@ -538,6 +538,7 @@ try {
      && /地火之屋/.test(out.review.rows[17].meta) && /12 句台词/.test(out.review.rows[17].meta)
      && /燕家堡/.test(out.review.rows[18].meta) && /17 句台词/.test(out.review.rows[18].meta)
      && /金鼓原/.test(out.review.rows[19].meta) && /13 句台词/.test(out.review.rows[19].meta)
+     && /古传送阵/.test(out.review.rows[20].meta) && /17 句台词/.test(out.review.rows[20].meta)
      && out.review.overflow === false, out.review);
   ok('52 Cutscene.meta() 返回章节卡/地点/拍数/时长，与分镜表同源',
      out.review.meta && out.review.meta.title === '卷一 · 后山采药'
@@ -577,7 +578,7 @@ try {
   });
   ok('55 播完只收层回洞府：账本一字不改、列表仍在、不进战斗',
      out.reviewEnd.active === false && out.reviewEnd.display === 'none'
-     && out.reviewEnd.state === 'cave' && out.reviewEnd.rows === 20
+     && out.reviewEnd.state === 'cave' && out.reviewEnd.rows === 21
      && JSON.stringify(out.reviewEnd.seen) === JSON.stringify(['scene:qixuan']), out.reviewEnd);
 
   out.reviewQX = await page.evaluate(() => {
@@ -601,7 +602,7 @@ try {
              overflow: b.scrollWidth > b.clientWidth + 2 };
   });
   ok('57 墨皮下剧情回顾列表仍完整、无横向溢出',
-     out.reviewInk.rows === 20 && out.reviewInk.ink === true && out.reviewInk.overflow === false, out.reviewInk);
+     out.reviewInk.rows === 21 && out.reviewInk.ink === true && out.reviewInk.overflow === false, out.reviewInk);
 
   // ---- 逐拍审片回归（2026-11-10）：矮视口不裁、印章不裁、场景元素不落进字幕区 ----
   await page.setViewportSize({ width: 1280, height: 720 });

@@ -74,7 +74,7 @@ vm.runInNewContext(fs.readFileSync(join(root, 'js', 'maps.js'), 'utf8'), sandbox
   // 从 late.js 里按 [ ] 配平切出数组字面量（跳过单引号字符串里的括号）。
   // 每加一段后期台词就把它加到这个清单里 —— 漏一个，对应的段在沙箱里就是空的，
   // 断言会报「stories.xxx 为空」，看起来像台词没写。
-  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu'];
+  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu', 'guchuan'];
   for (const key of CUT_KEYS) {
     const KEY = '    ' + key + ': [';
     const at = lateSrc.indexOf(KEY);
@@ -98,7 +98,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -610,6 +610,97 @@ for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', '
        '原心被劈倒的七派修士、阵前被截住的弟子都要 rot 放倒（只播 fall 的话人还站着）', null);
     ok(st.steps.some(s => s.t === 'act' && s.anim === 'seal') && st.steps.some(s => s.t === 'act' && s.anim === 'gaze'),
        '传令符碎（掐诀）与看那道口子（审视）都有贴身动作', null);
+  } else if (id === 'guchuan') {
+    // 主线第十三图：古传送阵（ch268 钟乳洞 → ch271 破损的阵 → ch363《传送》）。
+    // 与前面十九段最大的不同：这场戏在地底下，没有天空、没有地平线、没有可当背景的远景，
+    // 全靠「掏出来的洞窟」本身撑 —— 所以地形是全新的一套，不能拿 wall / rockfloor 套。
+    ok(kinds.filter(k => k === 'cavern').length >= 3,
+       '三场各要一段 cavern（洞顶参差的下缘 + 远壁层理 + 往黑里没下去的地脚），少一段就散', kinds);
+    ok(kinds.filter(k => k === 'cavefloor').length >= 3,
+       '三场各要一段 cavefloor（湿黑岩地面），只铺洞顶不铺地，人是站在一片黑里的', kinds);
+    ok(kinds.filter(k => k === 'stalactite').length >= 8,
+       '钟乳石 / 石笋要够密：齐刷刷两根就是一排牙，撑不出「四通八达的钟乳洞」（ch268）',
+       kinds.filter(k => k === 'stalactite').length);
+    ok(st.zones.some(z => z.kind === 'stalactite' && z.up),
+       '石笋要从地面往上戳（up）—— 全是倒挂的，洞里就只有洞顶没有地面', null);
+    const gcArray = st.zones.filter(z => z.kind === 'array');
+    ok(gcArray.length === 2 && gcArray.every(z => !!z.name),
+       '两座阵台各给一个 name：分镜要靠 name 点灯（低阶灵石那一下 / 换中阶之后 / 收场黄光大涨）',
+       gcArray.map(z => z.name));
+    ok(gcArray[0].lit === 0 && gcArray[1].lit >= 1,
+       '场一那座开场是灭的（未通电），场三那座开场就是亮的', gcArray.map(z => z.lit));
+    ok(kinds.filter(k => k === 'skylight').length === 1,
+       '洞顶破口只有一处（ch363「不知被什么法器彻底掀开了」）', kinds);
+    const gcDome = st.zones.filter(z => z.kind === 'wardome');
+    ok(gcDome.length === 1 && gcDome[0].five === true,
+       '颠倒五行阵是「五色的光幕」（ch363），wardome 必须开 five；只给白罩描彩边读成白灯罩挂彩带',
+       gcDome.map(z => ({ five: !!z.five })));
+    ok(st.tone === 'cave',
+       '场调走 cave：indoor 的暖褐会把钟乳染成土墙，night 的冷蓝像露天地面', st.tone);
+    ok(typeof st.opaque === 'string' && /^#/.test(st.opaque),
+       'opaque 先铺一层近黑底（地下没有天光），再把洞窟画上去', st.opaque);
+    const gcCams = st.steps.filter(s => s.t === 'cam' && s.dx > 0).map(s => s.dx);
+    ok(gcCams.length >= 2 && gcCams[0] >= 700 && gcCams[1] > gcCams[0],
+       '三场靠 cam dx 换镜（0 → 洞顶 → 阵心），演员被挪到世界另一头就必须补 cam，'
+       + '否则整场戏演在画外', gcCams);
+    // ── 原著硬点（逐句有锚，写错就是张冠李戴）──
+    const gcTxt = (stories.guchuan || []).map(l => l[1]).join('');
+    // 有些硬点是「谁在说」而不是「说了什么」（王蝉这两个字只出现在说话人栏里），
+    // 单独拼一份带说话人的全文来断言，别把说话人当台词查。
+    const gcAll = (stories.guchuan || []).map(l => l[0] + '：' + l[1]).join('');
+    ok(/钟乳洞/.test(gcTxt),
+       'ch268 地形硬点：被魔道逼进的是一处「四通八达的钟乳洞」', null);
+    ok(/缺了一角|破损/.test(gcTxt),
+       'ch271 器物硬点：「传送阵的一角已破损掉了」—— 阵必须是坏的，开场就全好，后头描阵纹那七天没由头', null);
+    ok(/六七天/.test(gcTxt) && /辛如音|如音/.test(gcTxt),
+       'ch363 时长硬点：六七天日夜不眠照着辛如音修好的阵图补纹', null);
+    ok(/黄芒/.test(gcTxt) && /白花花/.test(gcTxt) && /低阶灵石/.test(gcTxt),
+       'ch363 因果硬点：低阶灵石只让阵黄芒一闪，拔出来白花花、灵气全无 —— '
+       + '缺这一环，「换中阶灵石」就成了随手加码', null);
+    ok(/颠倒五行阵/.test(gcTxt) && /五色/.test(gcTxt),
+       'ch363 护身硬点：简化的颠倒五行阵、五色光幕', null);
+    ok(/大挪移令/.test(gcTxt) && /蓝/.test(gcTxt),
+       'ch271/363 令牌硬点：大挪移令，且是「蓝灿灿的」—— 蓝不是青、不是金（金的那件是升仙令）', null);
+    ok(/王蝉/.test(gcAll) && /又是你/.test(gcTxt),
+       'ch363 人物硬点：王蝉在燕翎堡之后第二次照面，「又是你？」', null);
+    ok(/李氏兄弟|一老一少/.test(gcAll) && /古传送阵！/.test(gcTxt),
+       'ch363 人物硬点：李氏兄弟一老一少，一眼认出古传送阵', null);
+    ok(/虚空/.test(gcTxt),
+       'ch363 收场硬点：「各种攻击，全都击到了一片虚空处」', null);
+    // 台词里不许张冠李戴：这段只该出现矿底 / 传送这一条线
+    ok(!/升仙令|燕翎堡堡主|黄枫谷/.test(gcTxt),
+       'guchuan 台词没混进别的图的专名（升仙令 / 堡主 / 黄枫谷）', null);
+    const gcSpr = st.actors.map(a => a.spr);
+    ok(['wangchan', 'hermit', 'jintongzi', 'quhun'].every(x => gcSpr.includes(x)),
+       '银面王蝉 / 白发老者（hermit）/ 锦衣幼童（jintongzi）/ 曲魂 四张精灵都复用既有素材，不新增',
+       gcSpr);
+    ok(!gcSpr.includes('liyitong') && !gcSpr.includes('yanling'),
+       '燕翎堡的人没跟到矿底来（这一场只该有王蝉与李氏兄弟）', gcSpr);
+    // ── 机制：这一图新增了 zone 步与 hold，都是必须的，不是顺手 ──
+    const gcZoneSteps = st.steps.filter(s => s.t === 'zone');
+    ok(gcZoneSteps.length >= 3 && gcZoneSteps.filter(s => s.lit != null).length >= 3,
+       '低阶灵石点亮 → 灭掉 → 换中阶再亮，必须能运行时改同一座阵的 lit；'
+       + '两座阵叠着演会同时亮，黑场硬切会把因果切掉', gcZoneSteps.map(s => s.label));
+    ok(gcZoneSteps.some(s => s.show === false && /光幕/.test(s.name)),
+       '五色光幕「爆裂了开来」之后要真的撤掉，不能只是台词说它碎了', null);
+    ok(st.steps.some(s => s.t === 'prop' && s.n === 'order' && s.tint === 'blue'),
+       '大挪移令是蓝色的（ch271「令牌蓝灿灿的」），金色那件是升仙令', null);
+    ok(st.steps.some(s => s.t === 'act' && s.anim === 'sit' && s.hold),
+       '曲魂「盘坐在传送阵边，一动不动」—— 盘坐只演 dur 秒就自动清掉，会变成站起来又坐下', null);
+    ok(st.steps.filter(s => s.t === 'act' && s.hold).length >= 3,
+       '蹲着描纹 / 盘坐 / 闭目掐诀这几拍都要 hold，撑过后头十几句台词', null);
+    ok(st.steps.some(s => s.t === 'walk' && s.who === 'hanli'),
+       '「退开两步」要真退：只播一个 guard 动作，人钉在阵边不动，光冲起来像没砸到他', null);
+    ok(st.steps.filter(s => s.t === 'actor' && s.show === false).length >= 2,
+       '传送之后韩立与曲魂都要从画面里消失（ch363「攻击全都击到虚空处」）', null);
+    ok(st.steps.some(s => s.t === 'actor' && s.act === ''),
+       '从洞窟盘坐挪到阵心时要把姿势清掉，否则曲魂一路盘着腿被挪过去', null);
+    // 顺序：先把阵点着 → 才切洞顶 → 才切阵心（跳着来就变成先跑后点灯）
+    const gcLit = st.steps.findIndex(s => s.t === 'zone' && s.lit === 1);
+    const gcCam1 = st.steps.findIndex(s => s.t === 'cam' && s.dx === gcCams[0]);
+    const gcCam2 = st.steps.findIndex(s => s.t === 'cam' && s.dx === gcCams[1]);
+    ok(gcLit > 0 && gcLit < gcCam1 && gcCam1 < gcCam2,
+       '阵先点亮 → 洞顶才被掀开 → 最后落回阵心传送', { gcLit, gcCam1, gcCam2 });
   }
 }
 
@@ -649,7 +740,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }

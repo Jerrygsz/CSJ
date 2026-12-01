@@ -1761,6 +1761,157 @@
         { t: 'walk', who: 'hanli', to: [1642, 196], speed: 120, dur: 1.0, label: '韩立往阵外撤' },
         { t: 'fade', from: 0, to: 1, dur: 0.6, label: '收场，接战' }
       ]
+    },
+
+    // 主线第十三图：古传送阵（灵石矿底的钟乳洞）。
+    // 三场一条长带：洞窟阵台（补阵纹、试低阶灵石）→ 洞顶破口（阳光灌下、魔道压顶）
+    // → 阵心（举大挪移令、五色光幕爆裂、传送）。
+    // 这一图是全篇的转折：在这儿之前是「在越国怎么活」，过了这一图就是「在乱星海怎么重来」。
+    guchuan: {
+      canon: '第三卷·古传送阵。第268章《白蜘蛛》：韩立被魔道逼进「四通八达的钟乳洞」，'
+        + '一路穿行走风的方向才摸到地表；第271章《大挪移令和古传送阵》：「传送阵的一角已破损掉了，'
+        + '虽然损坏的不多，但也足以让传送阵无法正常使用了」、「令牌蓝灿灿的，放射着淡淡的莹光」、'
+        + '「一股庞大的吸力从令牌上传来，让他体内的灵力大量脱体而出」、「将传送阵的样式、花纹复制'
+        + '了下来」、石柱后的蜘蛛卵；第277~278章：辛如音一眼认出「古传送阵」、「这的确是货真价实的'
+        + '古传送阵…它毁坏的地方很少，只是其中的一小角而已」，约定半年修好阵图；第351章《齐云霄之死》：'
+        + '「未亡人辛氏」——齐云霄被元武国付家追杀、逃到辛如音住处即咽气，辛如音「自愿过门给齐公子'
+        + '守寡」，交出两只玉匣（《云霄心得》与炼器典籍／阵法心血与道书），并说「再给一个月的时间'
+        + '就可彻底完工」；第352章《承诺》：她要韩立「有一天真能进入结丹期」时替她夫妇灭付家一族；'
+        + '第363章《传送》：曲魂「盘坐在传送阵边，一动不动」、六七天日夜不眠补完阵纹、'
+        + '低阶灵石只让阵「黄芒一闪…犹如昙花一现」、拔出来「白花花的，早已没了一丝灵气」、'
+        + '换中阶灵石后「一股刺目的黄芒，从洞窟上方穿透而出」、洞顶「不知被什么法器彻底掀开了」、'
+        + '王蝉「脸带银色面具」并喝问「又是你？」、李氏兄弟「一老一少」惊呼「古传送阵！」、'
+        + '老者认出「大挪移令！这小子，真的有这法器？」、简化的颠倒五行阵「五色的光幕，爆裂了开来」、'
+        + '韩立「手举一件令牌状的法器，双目紧闭，口中念念有词」、睁眼吐出「传送！」、'
+        + '「各种攻击，全都击到了一片虚空处」。'
+        + '本段未补写原著之外的情节；王蝉的银面由台词交代，不另做精灵（画面里只有二十来个像素高，'
+        + '画了也读不出是面具）',
+      title: '灵石矿底 · 古传送阵',
+      // 地下没有天光：底色先压成近黑，再用 cave 场调把四边压死。
+      opaque: '#141317',
+      tone: 'cave',
+      // 三场共用一条长带，cam 依次 0 / 780 / 1560（屏幕位 ≈ 世界 x + 240 − cam）。
+      // 洞窟不是「围起来的」，是「掏出来的」：每场各铺一段 cavern（洞顶参差的下缘 +
+      // 远壁层理 + 往黑里没下去的地脚），再叠 cavefloor（湿黑岩地面）。
+      zones: [
+        // 竖向口径（cam 不动时 sy = 378 + 局部 y）：dialog 框顶在 sy≈575，
+        // 所以「人的脚」必须落在 sy≈505、阵台中心 sy≈420 —— 第一版把脚放在 sy 614，
+        // 人被对话框下半截整个切掉，实拍一看就废。
+        // ── 场一：洞窟 · 阵台（阵纹缺一角，还没通电）──
+        { kind: 'cavern', x: -240, y: -700, w: 960, h: 1000, ceil: 432, seed: 3, name: '钟乳洞·岩腔' },
+        { kind: 'cavefloor', x: -240, y: 22, w: 960, h: 820, speed: 0.97, name: '洞底湿黑岩' },
+        // 钟乳：从岩檐往下垂的四根，长短不一。齐刷刷一样长就是一排牙
+        { kind: 'stalactite', x: -180, y: -470, w: 40, h: 250, name: '钟乳石' },
+        { kind: 'stalactite', x: -90,  y: -460, w: 34, h: 200, name: '钟乳石' },
+        { kind: 'stalactite', x: 60,   y: -470, w: 46, h: 280, name: '钟乳石' },
+        { kind: 'stalactite', x: 180,  y: -480, w: 30, h: 170, name: '钟乳石' },
+        // 石笋：ch271 那根「粗状的石柱」—— 天生的一块，不是砌的柱子。
+        // 两根都算实体：它们是洞里唯一挡得住人的东西（block 只按矩形判，不按视觉遮挡）。
+        { kind: 'stalactite', x: -215, y: -50,  w: 48, h: 130, up: true, block: true, name: '石笋' },
+        { kind: 'stalactite', x: 212,  y: -120, w: 52, h: 190, up: true, block: true, name: '粗石柱' },
+        // 古传送阵：半塌的石台。beam 给足，点亮时黄芒要顶到洞顶之上
+        { kind: 'array', x: -170, y: -67, w: 320, h: 210, beam: 560, lit: 0, name: '古传送阵·阵台' },
+        // 洞里不要 stoneblock：那是张铁练功石（顶面磨亮、四四方方），
+        // 摆在洞窟里读成「水泥墩」。碎石交给 cavefloor 自己撒。
+
+        // ── 场二：洞顶破口 ──
+        { kind: 'cavern', x: 700, y: -700, w: 960, h: 1000, ceil: 400, seed: 7, name: '洞顶·岩腔' },
+        { kind: 'cavefloor', x: 700, y: 22, w: 960, h: 820, speed: 0.97, name: '洞底湿黑岩' },
+        // 「刺眼的阳光毫不客气的照射了下来」：破口在洞顶正中偏上，光斜着切到地面偏左
+        { kind: 'skylight', x: 560, y: -320, w: 420, h: 442, name: '洞顶破口·天光' },
+        { kind: 'stalactite', x: 500, y: -470, w: 40, h: 230, name: '断口旁的钟乳' },
+        { kind: 'stalactite', x: 1000, y: -480, w: 44, h: 250, name: '断口旁的钟乳' },
+
+        // ── 场三：阵心 · 传送 ──
+        { kind: 'cavern', x: 1500, y: -700, w: 960, h: 1000, ceil: 432, seed: 11, name: '阵心·岩腔' },
+        { kind: 'cavefloor', x: 1500, y: 22, w: 960, h: 820, speed: 0.97, name: '洞底湿黑岩' },
+        { kind: 'stalactite', x: 1360, y: -470, w: 38, h: 240, name: '钟乳石' },
+        { kind: 'stalactite', x: 1470, y: -460, w: 30, h: 190, name: '钟乳石' },
+        { kind: 'stalactite', x: 1650, y: -465, w: 26, h: 150, name: '钟乳石' },
+        { kind: 'stalactite', x: 1750, y: -475, w: 42, h: 260, name: '钟乳石' },
+        { kind: 'array', x: 1390, y: -67, w: 320, h: 210, lit: 1, beam: 620, name: '古传送阵·阵心' },
+        // 颠倒五行阵：五色光幕罩着阵台（ch363「一片五色的光幕竟然当下了乌光」）。
+        // 罩子要比阵台小一圈才「罩住」阵台，比阵台大一圈就成了套在洞里的一个气泡。
+        { kind: 'wardome', x: 1380, y: -170, w: 340, h: 330, five: true, name: '颠倒五行阵·光幕' }
+      ],
+      actors: [
+        // 场一：韩立蹲在阵边描阵纹，曲魂盘坐在阵边（ch363「盘坐在传送阵边，一动不动」）
+        { id: 'hanli', x: -150, y: 127, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'quhun', x: 148,  y: 133, dir: -1, spr: 'quhun',  scale: 2.10, show: true },
+        // 场二：破口外悬在空中的魔道。人必须落在破口里（衬着天光才是「半空中」），
+        // 且要前后错开两排 —— 排成一条水平线，读成「站在洞口边上的一排人」。
+        // 「又是你？」那位是银面王蝉，身后李氏兄弟一老一少 —— 老者用 hermit（白发灰袍），
+        // 幼童用 jintongzi（锦衣、身量矮一格）。
+        { id: 'mo_b1',   x: 660, y: -312, dir: 1,  spr: 'guixiu',    scale: 1.45, show: true },
+        { id: 'mo_b2',   x: 700, y: -300, dir: 1,  spr: 'assassin',  scale: 1.40, show: true },
+        { id: 'wangchan',x: 790, y: -290, dir: -1, spr: 'wangchan',  scale: 1.55, show: true },
+        { id: 'hermit',  x: 845, y: -278, dir: -1, spr: 'hermit',    scale: 1.45, show: true },
+        { id: 'jintongzi', x: 885, y: -266, dir: -1, spr: 'jintongzi', scale: 1.30, show: true },
+        // 场三：阵心里的两个人，和光幕外压上来的魔修（光幕右缘 screen≈400，
+        // 两个魔修要压在 400 以外，否则读成「他自己人站在罩子里」）
+        { id: 'mo_c1', x: 1745, y: 150, dir: -1, spr: 'guixiu',  scale: 2.15, show: true },
+        { id: 'mo_c2', x: 1785, y: 90,  dir: -1, spr: 'assassin', scale: 2.00, show: true }
+      ],
+      steps: [
+        { t: 'weather', kind: 'clear', speed: 1, label: '洞窟里连风都没有' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '灵石矿底 · 钟乳洞' },
+        { t: 'say', li: [0], label: '石台上一座古传送阵，阵纹缺了一角' },
+        { t: 'act', who: 'hanli', anim: 'kneel', hold: true, dir: 1, label: '韩立蹲在阵边，照着阵图描纹' },
+        { t: 'say', li: [1], label: '再补一处，这古阵就全了' },
+        { t: 'act', who: 'quhun', anim: 'sit', hold: true, dir: -1, label: '曲魂盘坐在阵边' },
+        { t: 'say', li: [2], label: '和昨日那个姿势一模一样' },
+        { t: 'say', li: [3], label: '如音自己过门，替云霄守了寡' },
+        { t: 'say', li: [4], label: '两个玉匣，我还没敢翻' },
+        { t: 'prop', who: 'hanli', n: 'stone', hand: 1, s: 1.0, label: '摸出几块低阶灵石' },
+        { t: 'act', who: 'hanli', anim: 'dig', hold: true, dir: 1, label: '把低阶灵石一块块嵌进阵周' },
+        { t: 'zone', name: '古传送阵·阵台', lit: 0.55, label: '古阵嗡了一声' },
+        { t: 'say', li: [5], label: '黄芒一闪，随即灭了' },
+        { t: 'zone', name: '古传送阵·阵台', lit: 0, label: '黄芒灭了' },
+        { t: 'act', who: 'hanli', anim: 'pickup', dir: 1, dur: 1.0, label: '把灵石拔出来，白花花的' },
+        { t: 'say', li: [6], label: '不是阵坏了，是低阶灵石喂不动' },
+        { t: 'prop', who: 'hanli', n: 'stone', hand: 1, s: 1.45, label: '换上中阶灵石' },
+        { t: 'act', who: 'hanli', anim: 'dig', hold: true, dir: 1, label: '把中阶灵石按进阵心' },
+        { t: 'prop', who: 'hanli', clear: true, label: '灵石嵌稳' },
+        { t: 'zone', name: '古传送阵·阵台', lit: 1, label: '黄芒从阵心冲起，直透洞顶' },
+        // 「退开两步」得真退：只播一个 guard 动作，人是钉在阵边不动的，光冲起来像没砸到他。
+        // 退的方向是右下（朝画面外/观者一侧），往左退会把自己退出画面。
+        { t: 'walk', who: 'hanli', to: [-151, 176], speed: 40, dur: 1.4, label: '韩立退开两步' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 1.1, label: '横臂挡光' },
+        { t: 'say', li: [7], label: '颠倒五行阵的禁制，一分都没拦下' },
+        // ── 场二：洞顶破口 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '轰' },
+        { t: 'cam', dx: 780, dy: 0, dur: 0.2, label: '镜头交到洞顶' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '阳光灌下来' },
+        { t: 'say', li: [8], label: '洞窟顶部被法器整个掀开' },
+        { t: 'say', li: [9], label: '王蝉：又是你？' },
+        { t: 'act', who: 'wangchan', anim: 'point', dir: -1, dur: 1.0, label: '银面少主抬手一指' },
+        { t: 'say', li: [10], label: '一老一少，燕翎堡见过的那对' },
+        { t: 'say', li: [11], label: '李氏兄弟：古传送阵！' },
+        { t: 'act', who: 'hermit', anim: 'threaten', dir: -1, dur: 0.9, label: '老者脸色骤变' },
+        // ── 场三：阵心 · 传送 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '镜头落回阵心' },
+        { t: 'cam', dx: 1560, dy: 0, dur: 0.2, label: '镜头交到阵心' },
+        { t: 'actor', who: 'hanli', x: 1500, y: 127, dir: 1, act: '', label: '韩立站进阵心' },
+        { t: 'actor', who: 'quhun', x: 1600, y: 133, dir: -1, act: '', label: '曲魂站到阵心' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '五色光幕' },
+        { t: 'act', who: 'hanli', anim: 'beckon', dir: 1, dur: 0.9, label: '韩立朝曲魂一招手' },
+        { t: 'prop', who: 'hanli', n: 'order', hand: 1, s: 1.2, tint: 'blue', label: '手举大挪移令' },
+        { t: 'act', who: 'hanli', anim: 'seal', hold: true, dir: 1, label: '闭目掐诀，口中念念有词' },
+        { t: 'say', li: [12], label: '大挪移令！这小子，真的有这法器' },
+        { t: 'act', who: 'mo_c1', anim: 'slash', dir: -1, dur: 0.9, label: '魔修的法宝砸在光幕上' },
+        { t: 'say', li: [13], label: '五色光幕晃了几晃，爆裂开来' },
+        { t: 'zone', name: '颠倒五行阵·光幕', show: false, label: '光幕碎了' },
+        { t: 'say', li: [14], label: '睁眼吐出两个字：传送' },
+        { t: 'zone', name: '古传送阵·阵心', lit: 1.7, label: '黄光大涨' },
+        { t: 'actor', who: 'hanli', show: false, label: '人影在黄芒里不见了' },
+        { t: 'actor', who: 'quhun', show: false, label: '曲魂也不见了' },
+        { t: 'say', li: [15], label: '所有攻击都落在虚空处' },
+        { t: 'say', li: [16], label: '天南，到此为止了' },
+        // 收场前留一拍空镜：人没了、光还在、洞窟上空一片死寂。
+        // 直接切黑场，「所有攻击落在虚空处」这句就没了落点。
+        { t: 'wait', dur: 1.1, label: '洞窟上空一片死寂' },
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '收场，接战' }
+      ]
     }
   };
 
@@ -2021,6 +2172,9 @@
         if (s.y != null) a.y = s.y;
         if (s.dir != null) a.dir = s.dir;
         if (s.rot != null) a.rot = s.rot;   // 绕脚底旋转，演倒地 / 倚靠
+        // act：改 / 清当前姿势。hold 摆下的盘坐要能在换场时收掉 ——
+        // 不然曲魂从洞窟盘坐到阵心，还是那一副盘腿。
+        if (s.act != null) { a.act = s.act; a.actT = 0; }
         // scale：同一段里换景别（大远景 → 近景）。两场戏共用一张长带时，
         // 只在 actors 定义里给一个 scale，人就永远是同一个大小，远处那场会空得看不见人。
         if (s.scale != null) a.scale = s.scale;
@@ -2065,6 +2219,19 @@
       P.fade = s.from || 0;
     } else if (s.t === 'wait') {
       // 只有计时，没有副作用
+    } else if (s.t === 'zone') {
+      // 改场上某一块东西的参数（按 zone 的 name 找）。
+      // 没有这一条，「低阶灵石闪一下就灭 → 换中阶灵石 → 黄芒冲顶」只能靠
+      // 两座阵叠着演（会同时亮）或黑场硬切（因果就断了）。
+      // 目前只放三个开关：lit（阵纹亮度）/ show（显不显示）/ a（浓度）。
+      for (var zi = 0; zi < P.zones.length; zi++) {
+        var zn = P.zones[zi];
+        if (!s.name || zn.name !== s.name) continue;
+        if (s.lit != null) zn.lit = s.lit;
+        if (s.a != null) zn.a = s.a;
+        if (s.show != null) zn.hidden = !s.show;
+      }
+      next();
     } else {
       console.warn('[StoryStage] 未实现的命令：', s.t);
       next();
@@ -2090,8 +2257,10 @@
     } else if (s.t === 'act') {
       var b = actor(s.who);
       if (b) b.actT = Math.min(b.actDur || 0.6, P.stepT);
-      done = P.stepT >= (s.dur || 0.6);
-      if (done && b) { b.act = ''; b.actT = 0; }
+      // hold：这一拍只负责「摆姿势」，不陪着等它演完。
+      // 盘坐、拄剑站着这类姿势要撑过后头十几句台词，按 dur 自动清掉等于没摆。
+      done = s.hold ? P.stepT >= 0.02 : P.stepT >= (s.dur || 0.6);
+      if (done && b && !s.hold) { b.act = ''; b.actT = 0; }
     } else if (s.t === 'cam') {
       var k = ease(P.stepT / (s.dur || 1));
       P.cam.x = lerp(P.camFrom.x, P.camTo.x, k);
@@ -2146,6 +2315,10 @@
     // 版本前缀：改了配色/参数一定换 key，否则旧场调会被缓存一直贴下去
     var isDusk = P.tone === 'dusk';
     var isNight = P.tone === 'night';
+    // 洞窟：地下没有天光，四周要压到近黑；但中心不能压 —— 人还得看得清。
+    // 用「indoor 的暖褐」会把钟乳石染成土墙，用「night 的冷蓝」又像露天地面，
+    // 所以单开一档：冷墨（近黑偏蓝灰）+ 中心一层极弱的冷白，像洞壁的湿光。
+    var isCave = P.tone === 'cave';
     var key = 't3:' + P.tone + ':' + w + 'x' + h;
     if (key !== toneKey || !toneCv) {
       toneKey = key;
@@ -2163,6 +2336,15 @@
         grd.addColorStop(0.42, 'rgba(10,14,28,.26)');
         grd.addColorStop(0.76, 'rgba(6,9,20,.56)');
         grd.addColorStop(1, 'rgba(3,4,10,.84)');
+      } else if (isCave) {
+        // 洞窟：离天光最远的地方。整屏那层别压太狠 —— 洞壁与洞底本身已经是近黑，
+        // 再叠 .42 就只剩一片糊；真正要压的是四边（暗角），中心留给洞壁反光。
+        t2.fillStyle = 'rgba(12,14,18,.14)';
+        t2.fillRect(0, 0, w, h);
+        grd.addColorStop(0, 'rgba(14,16,20,0)');
+        grd.addColorStop(0.40, 'rgba(12,14,19,.12)');
+        grd.addColorStop(0.74, 'rgba(8,10,14,.38)');
+        grd.addColorStop(1, 'rgba(4,5,8,.74)');
       } else if (isDusk) {
         // 傍晚的广场：天光退了，照明全靠青铜灯盏里的白石（ch129）。
         // 冷蓝紫压边，中心留一点暖 —— 压得太黑就看不出是「灯火通明」。
@@ -2181,8 +2363,10 @@
       t2.fillRect(0, 0, w, h);
       // 中心光：室内是油灯火色，傍晚是灵石那层冷白，都是很轻的一层气氛
       var warm = t2.createRadialGradient(cx, cy, 8, cx, cy, Math.min(w, h) * 0.42);
-      if (isDusk || isNight) {
-        var cw = isNight ? 0.06 : 0.10;
+      if (isDusk || isNight || isCave) {
+        // 洞窟中心只留一层「洞壁反光」级别的冷白：给多了，钟乳石和人都被洗成灰的；
+        // 给没了，画面正中就是一块死黑，人物站进去像剪影。
+        var cw = isCave ? 0.070 : (isNight ? 0.06 : 0.10);
         warm.addColorStop(0, 'rgba(214,226,236,' + cw + ')');
         warm.addColorStop(0.55, 'rgba(176,196,222,' + (cw * 0.5) + ')');
         warm.addColorStop(1, 'rgba(160,186,214,0)');
@@ -2237,6 +2421,7 @@
   function drawZones(g) {
     for (var i = 0; i < P.zones.length; i++) {
       var z = P.zones[i];
+      if (z.hidden) continue;                       // zone 步可以中途藏起 / 放出某一块
       var x = sx(z.x, g), y = sy(z.y, g);
       if (x + z.w < -40 || y + z.h < -40 || x > P.view.w + 40 || y > P.view.h + 40) continue;
       drawZone(z, x, y);
@@ -3324,20 +3509,59 @@
       var wdRx = z.w * 0.5, wdRy = z.h * 0.46;
       var wdClk = P.clock || 0;
       var wdP = 0.86 + Math.sin(wdClk * 1.7) * 0.14;
-      c.globalAlpha = 0.10 * wdP;
+      // five：颠倒五行阵的五色光幕（ch363「一片五色的光幕竟然当下了乌光」）。
+      // 只给白罩描五道彩边最省事，可那样读出来是「白灯罩挂了彩带」——
+      // 所以罩面整层换色（青碧底），罩边按五行轮着上色，才看得出是「阵」不是「罩」。
+      var wdFive = !!z.five;
+      // 洞里天光极弱，罩子第一版按「明处」的浓度给（填充 .14 / 彩边 .30），
+      // 实拍几乎看不见，只剩一圈淡到发虚的细线 —— 洞窟场要给足，才立得住「挡了几十人齐攻」。
+      c.globalAlpha = (wdFive ? 0.24 : 0.14) * wdP;
       var wdG = c.createRadialGradient(wdX, wdY - wdRy * 0.3, 4, wdX, wdY, wdRx);
-      wdG.addColorStop(0, 'rgba(238,244,248,1)');
-      wdG.addColorStop(0.7, 'rgba(214,228,238,.55)');
-      wdG.addColorStop(1, 'rgba(196,216,232,.15)');
+      if (wdFive) {
+        wdG.addColorStop(0, 'rgba(196,232,224,1)');
+        wdG.addColorStop(0.55, 'rgba(168,208,206,.55)');
+        wdG.addColorStop(1, 'rgba(146,182,190,.15)');
+      } else {
+        wdG.addColorStop(0, 'rgba(238,244,248,1)');
+        wdG.addColorStop(0.7, 'rgba(214,228,238,.55)');
+        wdG.addColorStop(1, 'rgba(196,216,232,.15)');
+      }
       c.fillStyle = wdG;
       c.beginPath(); c.ellipse(wdX, wdY, wdRx, wdRy, 0, 0, 6.283); c.fill();
       // 亮边：上缘实、下缘虚（落到地面那一截若也画实，罩子会像贴在土上的一片玻璃）
-      c.globalAlpha = 0.52 * wdP;
-      c.strokeStyle = 'rgba(240,248,252,.9)'; c.lineWidth = 2.2;
+      c.globalAlpha = 0.72 * wdP;
+      c.strokeStyle = wdFive ? 'rgba(206,236,230,.9)' : 'rgba(240,248,252,.9)';
+      c.lineWidth = 2.4;
       c.beginPath(); c.ellipse(wdX, wdY, wdRx, wdRy, 0, Math.PI * 1.02, Math.PI * 1.98); c.stroke();
-      c.globalAlpha = 0.24;
+      c.globalAlpha = 0.30;
       c.beginPath(); c.ellipse(wdX, wdY, wdRx, wdRy, 0, -0.10, Math.PI * 1.02); c.stroke();
       c.lineWidth = 1.2;
+      // 五色的那一层：沿罩面上缘分五段，青赤黄白黑轮流。
+      // 画满一圈会变成彩虹气球 —— 只走上半圈。
+      // 但「淡」不等于「没画」：只描一道彩边在洞里认不出来。
+      // 也不能从罩心往外铺扇形 —— 五个扇形在中心叠成一团脏色（实拍成了「罩顶一团灰」）。
+      // 所以只画靠近罩缘的一道环形带，五段各自独立，才看得出是五行轮转。
+      if (wdFive) {
+        var wdC5 = ['96,190,178', '206,92,72', '222,186,86', '228,230,222', '120,116,150'];
+        var wdR0 = 0.74, wdR1 = 0.99;
+        for (var w5 = 0; w5 < 5; w5++) {
+          var a0 = Math.PI * (1.02 + w5 * 0.192), a1 = a0 + Math.PI * 0.176;
+          c.globalAlpha = 0.30 * wdP;
+          c.fillStyle = 'rgba(' + wdC5[w5] + ',1)';
+          c.beginPath();
+          c.moveTo(wdX + Math.cos(a0) * wdRx * wdR0, wdY + Math.sin(a0) * wdRy * wdR0);
+          c.lineTo(wdX + Math.cos(a0) * wdRx * wdR1, wdY + Math.sin(a0) * wdRy * wdR1);
+          c.ellipse(wdX, wdY, wdRx * wdR1, wdRy * wdR1, 0, a0, a1);
+          c.lineTo(wdX + Math.cos(a1) * wdRx * wdR0, wdY + Math.sin(a1) * wdRy * wdR0);
+          c.ellipse(wdX, wdY, wdRx * wdR0, wdRy * wdR0, 0, a1, a0, true);
+          c.closePath(); c.fill();
+          c.globalAlpha = 0.62 * wdP;
+          c.strokeStyle = 'rgba(' + wdC5[w5] + ',.98)';
+          c.lineWidth = 2.6;
+          c.beginPath(); c.ellipse(wdX, wdY, wdRx, wdRy, 0, a0, a1); c.stroke();
+        }
+        c.lineWidth = 1.2;
+      }
       // 扫描弧：三道细弧沿着罩面上下走，罩才「活着」
       for (var wdI = 0; wdI < 3; wdI++) {
         var wdF = ((wdClk * 0.24 + wdI * 0.33) % 1);
@@ -3348,11 +3572,464 @@
       }
       // 落脚亮斑：罩子压在地面上那一圈。压得太淡时光罩读成「浮在空中的气泡」，
       // 罩内那两个人也就跟着浮起来了 —— 这一圈是唯一把罩子「钉」在地上的东西。
-      c.globalAlpha = 0.30 * wdP;
+      c.globalAlpha = 0.22 * wdP;
       c.fillStyle = 'rgba(236,244,250,.9)';
       c.beginPath(); c.ellipse(wdX, wdY + wdRy * 0.98, wdRx * 0.80, wdRy * 0.14, 0, 0, 6.283); c.fill();
       c.globalAlpha = 0.14 * wdP;
       c.beginPath(); c.ellipse(wdX, wdY + wdRy * 0.98, wdRx * 1.02, wdRy * 0.20, 0, 0, 6.283); c.fill();
+    } else if (z.kind === 'cavern') {
+      // 洞窟岩腔（ch268「四通八达的钟乳洞」／ch271「巨大洞穴」）：古传送阵那一整场的底子。
+      // 之前所有室内戏都有墙（坞石壁 / 砖墙），洞窟没有墙 —— 它不是「围起来」的，
+      // 是「掏出来」的：顶上要有一道参差的岩檐（钟乳就长在那上头），
+      // 中间是拿不准深浅的远壁，脚下一道往黑里没下去的过渡。
+      // 三层缺一层就散：只铺一片深色，读成「夜里站在野外」；只画岩檐不画远壁，
+      // 上半屏就空成一块黑板。
+      c.globalAlpha = 1;
+      var cvG = c.createLinearGradient(0, y, 0, y + z.h);
+      cvG.addColorStop(0, 'rgba(26,25,27,1)');
+      cvG.addColorStop(0.30, 'rgba(46,43,44,1)');
+      cvG.addColorStop(0.62, 'rgba(38,36,37,1)');
+      cvG.addColorStop(1, 'rgba(20,19,21,1)');
+      c.fillStyle = cvG; c.fillRect(x, y, z.w, z.h);
+      // 远壁的层理：几道斜下去的水痕 / 岩层，走向不一致才不像棚布。
+      // 只压深色层是看不见的（底本身就是深的）—— 必须一亮一暗成对画，
+      // 亮的那道贴着暗的那道，石头才有「面」。
+      var cvN = Math.max(5, Math.round(z.w / 130));
+      for (var ci2 = 0; ci2 < cvN; ci2++) {
+        var cvX = x + ((ci2 * 211 + 37) % Math.max(1, Math.round(z.w)));
+        var cvY = y + z.h * (0.22 + (ci2 % 5) * 0.13);
+        var cvW2 = z.w * (0.06 + (ci2 % 3) * 0.03);
+        c.lineWidth = 5 + (ci2 % 3) * 3;
+        c.globalAlpha = 0.16;
+        c.strokeStyle = 'rgba(96,91,86,.95)';
+        c.beginPath();
+        c.moveTo(cvX, cvY);
+        c.quadraticCurveTo(cvX + cvW2 * 0.5, cvY + z.h * 0.05, cvX + cvW2, cvY + z.h * 0.028);
+        c.stroke();
+        c.lineWidth = 1.5 + (ci2 % 3) * 0.7;
+        c.globalAlpha = 0.42;
+        c.strokeStyle = 'rgba(13,12,14,.95)';
+        c.beginPath();
+        c.moveTo(cvX + 3, cvY + 3);
+        c.quadraticCurveTo(cvX + cvW2 * 0.5, cvY + z.h * 0.05 + 3, cvX + cvW2, cvY + z.h * 0.028 + 3);
+        c.stroke();
+      }
+      c.lineWidth = 1.2;
+      // 岩檐：顶上一道参差的下缘。振幅给足 —— 平的下缘立刻读成天花板。
+      // 檐下再压一道更黑的反影，钟乳从这道反影里伸出来才「长在岩上」。
+      var cvCeil = z.ceil == null ? z.h * 0.26 : +z.ceil;
+      var cvSeg = Math.max(8, Math.round(z.w / 34));
+      c.globalAlpha = 0.94;
+      c.fillStyle = 'rgba(14,13,15,1)';
+      c.beginPath();
+      c.moveTo(x, y);
+      c.lineTo(x + z.w, y);
+      c.lineTo(x + z.w, y + cvCeil * 0.6);
+      for (var si2 = cvSeg; si2 >= 0; si2--) {
+        var sxp = x + z.w * si2 / cvSeg;
+        var jag = Math.abs(Math.sin(si2 * 1.7 + (z.seed || 3))) * 0.55
+                + Math.abs(Math.sin(si2 * 0.61 + (z.seed || 3))) * 0.45;
+        c.lineTo(sxp, y + cvCeil * (0.72 + jag * 0.36));
+      }
+      c.closePath(); c.fill();
+      c.globalAlpha = 0.20;
+      c.fillStyle = 'rgba(150,146,140,.9)';
+      c.beginPath();
+      for (var si3 = 0; si3 <= cvSeg; si3++) {
+        var sxp3 = x + z.w * si3 / cvSeg;
+        var jag3 = Math.abs(Math.sin(si3 * 1.7 + (z.seed || 3))) * 0.55
+                 + Math.abs(Math.sin(si3 * 0.61 + (z.seed || 3))) * 0.45;
+        var yy3 = y + cvCeil * (0.72 + jag3 * 0.36);
+        if (si3 === 0) c.moveTo(sxp3, yy3); else c.lineTo(sxp3, yy3);
+      }
+      c.stroke();
+      // 地面过渡：底部往黑里没下去，石头地面压上来时才有「深」的感觉
+      var cvFoot = c.createLinearGradient(0, y + z.h * 0.78, 0, y + z.h);
+      cvFoot.addColorStop(0, 'rgba(12,11,13,0)');
+      cvFoot.addColorStop(1, 'rgba(10,9,11,.82)');
+      c.globalAlpha = 1;
+      c.fillStyle = cvFoot;
+      c.fillRect(x, y + z.h * 0.78, z.w, z.h * 0.22);
+    } else if (z.kind === 'cavefloor') {
+      // 湿黑岩地面：洞窟的地，不是坞石砖（砖缝一画就成了矿道里的人工砌石）。
+      // 三层：整片湿岩 / 散落碎石 / 低处的几摊水光。
+      c.globalAlpha = 1;
+      var cfG = c.createLinearGradient(0, y, 0, y + z.h);
+      cfG.addColorStop(0, 'rgba(48,45,44,1)');
+      cfG.addColorStop(0.35, 'rgba(38,36,36,1)');
+      cfG.addColorStop(1, 'rgba(24,23,24,1)');
+      c.fillStyle = cfG; c.fillRect(x, y, z.w, z.h);
+      // 顶边：地面与远壁的接缝，一道暗影压住，人才站得住
+      var cfEdge = c.createLinearGradient(0, y - 26, 0, y + 22);
+      cfEdge.addColorStop(0, 'rgba(10,9,11,0)');
+      cfEdge.addColorStop(0.5, 'rgba(10,9,11,.55)');
+      cfEdge.addColorStop(1, 'rgba(10,9,11,0)');
+      c.fillStyle = cfEdge; c.fillRect(x, y - 26, z.w, 48);
+      // 碎石：大小混着撒，密度跟面积走
+      var cfN = Math.min(220, Math.max(26, Math.round(z.w * z.h / 5200)));
+      for (var fi = 0; fi < cfN; fi++) {
+        var fx2 = x + ((fi * 173 + 61) % Math.max(1, Math.round(z.w)));
+        var fy2 = y + ((fi * 97 + 43) % Math.max(1, Math.round(z.h)));
+        var fr2 = 1.6 + (fi % 4) * 1.5;
+        c.globalAlpha = 0.24;
+        c.fillStyle = 'rgba(126,124,118,.95)';
+        c.beginPath(); c.ellipse(fx2, fy2, fr2, fr2 * 0.62, 0, 0, 6.283); c.fill();
+        c.globalAlpha = 0.16;
+        c.fillStyle = 'rgba(8,8,10,.95)';
+        c.beginPath(); c.ellipse(fx2, fy2 + fr2 * 0.7, fr2 * 0.9, fr2 * 0.34, 0, 0, 6.283); c.fill();
+      }
+      // 水光：低处几摊，横着拉长、极淡。没有这几摊，湿黑岩读成「灰土地」
+      c.globalAlpha = 0.13;
+      for (var wi2 = 0; wi2 < 3; wi2++) {
+        var wx2 = x + z.w * (0.18 + wi2 * 0.31);
+        var wy2 = y + z.h * (0.30 + (wi2 % 2) * 0.34);
+        var wg2 = c.createRadialGradient(wx2, wy2, 1, wx2, wy2, z.w * 0.16);
+        wg2.addColorStop(0, 'rgba(196,204,208,1)');
+        wg2.addColorStop(1, 'rgba(196,204,208,0)');
+        c.fillStyle = wg2;
+        c.beginPath(); c.ellipse(wx2, wy2, z.w * 0.16, 7, 0, 0, 6.283); c.fill();
+      }
+    } else if (z.kind === 'stalactite') {
+      // 钟乳石 / 石笋（up:true 就是石笋，从地面往上戳）。
+      // 一律画成「上粗下尖的一条」，中途两处收腰、贴着一条亮边 ——
+      // 只画一个三角，一根钟乳就成了挂着的纸旗。
+      var stTop = z.up ? y + z.h : y;
+      var stBot = z.up ? y : y + z.h;
+      var stSgn = z.up ? -1 : 1;            // 尖头朝哪边
+      var stX = x + z.w * 0.5;
+      var stHalf = z.w * 0.5;
+      c.globalAlpha = 0.92;
+      var stG = c.createLinearGradient(stX - stHalf, 0, stX + stHalf, 0);
+      stG.addColorStop(0, 'rgba(34,32,33,1)');
+      stG.addColorStop(0.42, 'rgba(64,60,58,1)');
+      stG.addColorStop(1, 'rgba(28,27,28,1)');
+      c.fillStyle = stG;
+      c.beginPath();
+      c.moveTo(stX - stHalf, stTop);
+      c.quadraticCurveTo(stX - stHalf * 0.72, stTop + stSgn * z.h * 0.46, stX - stHalf * 0.10, stBot);
+      c.quadraticCurveTo(stX + stHalf * 0.66, stTop + stSgn * z.h * 0.44, stX + stHalf, stTop);
+      c.closePath(); c.fill();
+      // 亮边：朝光的那一侧。石笋朝上就反过来
+      c.globalAlpha = 0.26;
+      c.strokeStyle = 'rgba(178,176,168,.95)';
+      c.beginPath();
+      c.moveTo(stX + stHalf * 0.62, stTop + stSgn * 4);
+      c.quadraticCurveTo(stX + stHalf * 0.42, stTop + stSgn * z.h * 0.44, stX + stHalf * 0.08, stBot - stSgn * 3);
+      c.stroke();
+      // 尖头一滴水光
+      c.globalAlpha = 0.30;
+      c.fillStyle = 'rgba(206,214,216,.95)';
+      c.beginPath(); c.arc(stX, stBot - stSgn * 2, Math.max(1.2, z.w * 0.06), 0, 6.283); c.fill();
+    } else if (z.kind === 'array') {
+      // 古传送阵（ch271「一圈圈的阵纹」／ch363「完整的古传送阵」）：
+      // 地面上的一座圆石台。难点全在透视 —— 阵纹是画在「地上」的，
+      // 所以同心圆一律压成椭圆、放射线一律收进椭圆里，不能按正圆画。
+      var arX = x + z.w * 0.5;
+      var arCY = y + z.h * 0.52;
+      var arRx = z.w * 0.5, arRy = z.h * 0.30;
+      var arLit = z.lit == null ? 0 : +z.lit;        // 0 暗 / 1 全亮
+      var arClk = P.clock || 0;
+      // 台身：椭圆的下半截往下拉出台厚，再压一道底部暗影
+      c.globalAlpha = 0.30;
+      c.fillStyle = 'rgba(6,6,8,1)';
+      c.beginPath(); c.ellipse(arX, arCY + z.h * 0.20, arRx * 0.94, arRy * 0.52, 0, 0, 6.283); c.fill();
+      c.globalAlpha = 0.96;
+      var arSide = c.createLinearGradient(0, arCY, 0, arCY + z.h * 0.20);
+      arSide.addColorStop(0, 'rgba(74,70,62,1)');
+      arSide.addColorStop(1, 'rgba(40,38,34,1)');
+      c.fillStyle = arSide;
+      c.beginPath();
+      c.moveTo(arX - arRx, arCY);
+      c.lineTo(arX - arRx, arCY + z.h * 0.16);
+      c.quadraticCurveTo(arX, arCY + z.h * 0.30, arX + arRx, arCY + z.h * 0.16);
+      c.lineTo(arX + arRx, arCY);
+      c.closePath(); c.fill();
+      // 台面
+      c.globalAlpha = 0.98;
+      var arTop = c.createRadialGradient(arX, arCY - arRy * 0.30, 2, arX, arCY, arRx);
+      arTop.addColorStop(0, 'rgba(112,106,94,1)');
+      arTop.addColorStop(0.72, 'rgba(88,82,72,1)');
+      arTop.addColorStop(1, 'rgba(62,58,52,1)');
+      c.fillStyle = arTop;
+      c.beginPath(); c.ellipse(arX, arCY, arRx, arRy, 0, 0, 6.283); c.fill();
+      // 阵纹：三圈同心 + 十六条放射 + 中心一块符座
+      c.globalAlpha = 0.30 + arLit * 0.50;
+      c.strokeStyle = arLit > 0.4 ? 'rgba(252,226,138,.98)' : 'rgba(206,196,166,.9)';
+      for (var ari = 0; ari < 3; ari++) {
+        var arr2 = 0.30 + ari * 0.30;
+        c.lineWidth = ari === 1 ? 1.8 : 1.1;
+        c.beginPath(); c.ellipse(arX, arCY, arRx * arr2, arRy * arr2, 0, 0, 6.283); c.stroke();
+      }
+      c.lineWidth = 1;
+      for (var arj = 0; arj < 16; arj++) {
+        var arA = arj * 6.283 / 16;
+        c.beginPath();
+        c.moveTo(arX + Math.cos(arA) * arRx * 0.30, arCY + Math.sin(arA) * arRy * 0.30);
+        c.lineTo(arX + Math.cos(arA) * arRx * 0.90, arCY + Math.sin(arA) * arRy * 0.90);
+        c.stroke();
+      }
+      // 缺的那一角：ch271「传送阵的一角已破损掉了」。做法是掏掉一块扇形 ——
+      // 第一版填了一个平涂的深色四边形，压在台缘上，实拍读成「台面上贴了一块黑板」。
+      // 第二版补了新茬与碎屑，但碎屑用了亮色，在黑缺口里变成一把白点，更像贴纸。
+      // 现在三件一起给：①缺口填洞底岩色（带一点上下渐变，别是死黑）；
+      // ②沿缺口的外弧补一道「台身断面」—— 石板是有厚度的，断口露出一条侧面才叫崩了；
+      // ③碎屑用暗色，只落在缺口外侧的地面上。
+      var arNotch0 = -0.40, arNotch1 = 0.26;      // 缺口占的椭圆角区间（右前方）
+      var arNotchR = 0.52;                        // 缺口内缘半径（台心符座要留着）
+      var arN0x = Math.cos(arNotch0), arN0y = Math.sin(arNotch0);
+      var arN1x = Math.cos(arNotch1), arN1y = Math.sin(arNotch1);
+      // 缺口内缘要参差：给一段平滑圆弧，读成「台面上放了一块扇形的东西」；
+      // 参差的内缘才读成「这里本来有石头，崩了」。
+      var arJag = [0.50, 0.66, 0.46, 0.60, 0.52];
+      c.globalAlpha = 1;
+      var arHole = c.createLinearGradient(0, arCY - arRy, 0, arCY + arRy);
+      arHole.addColorStop(0, 'rgba(38,35,35,1)');
+      arHole.addColorStop(1, 'rgba(24,23,24,1)');
+      c.fillStyle = arHole;
+      c.beginPath();
+      c.moveTo(arX + arN0x * arRx * arNotchR, arCY + arN0y * arRy * arNotchR);
+      c.lineTo(arX + arN0x * arRx * 1.02, arCY + arN0y * arRy * 1.02);
+      c.ellipse(arX, arCY, arRx * 1.02, arRy * 1.02, 0, arNotch0, arNotch1);
+      for (var aj = arJag.length - 1; aj >= 0; aj--) {
+        var ajt = arNotch1 + (arNotch0 - arNotch1) * (aj / (arJag.length - 1));
+        c.lineTo(arX + Math.cos(ajt) * arRx * arJag[aj], arCY + Math.sin(ajt) * arRy * arJag[aj]);
+      }
+      c.closePath(); c.fill();
+      // 断面：沿缺口外弧的一条石色厚带，即「台身厚度」—— 断口露一条侧面才有立体感。
+      // 别画亮：描一道浅色轮廓，整个缺口就读成「台面上摆着一块石板」。
+      c.globalAlpha = 0.5;
+      c.strokeStyle = 'rgba(64,59,52,.95)';
+      c.lineWidth = 4.5;
+      c.beginPath();
+      c.ellipse(arX, arCY, arRx * 0.99, arRy * 0.99, 0, arNotch0, arNotch1);
+      c.stroke();
+      // 崩到台外的碎屑：暗色，落在缺口右下方的地面上
+      c.globalAlpha = 0.55;
+      c.fillStyle = 'rgba(52,48,44,.95)';
+      for (var arChip = 0; arChip < 4; arChip++) {
+        var arCt = arNotch0 + (arNotch1 - arNotch0) * (0.20 + arChip * 0.22);
+        var arCr = 1.10 + (arChip % 2) * 0.16;
+        var arCxp = arX + Math.cos(arCt) * arRx * arCr;
+        var arCyp = arCY + Math.sin(arCt) * arRy * arCr;
+        c.beginPath();
+        c.moveTo(arCxp - 3.0, arCyp + 1.4);
+        c.lineTo(arCxp + 0.5, arCyp - 2.4);
+        c.lineTo(arCxp + 3.4, arCyp + 1.8);
+        c.closePath(); c.fill();
+      }
+      // 符座：中心一小块，点亮时从这儿起黄芒
+      c.globalAlpha = 0.34 + arLit * 0.60;
+      c.fillStyle = arLit > 0.4 ? 'rgba(255,238,176,.98)' : 'rgba(140,132,108,.9)';
+      c.beginPath(); c.ellipse(arX, arCY, arRx * 0.15, arRy * 0.15, 0, 0, 6.283); c.fill();
+      // 点亮：径向黄芒 + 一圈慢慢转的光带 + 直上洞顶的黄柱
+      if (arLit > 0.01) {
+        var arP = arLit * (0.88 + Math.sin(arClk * 2.1) * 0.12);
+        c.globalAlpha = 0.42 * arP;
+        var arGlow = c.createRadialGradient(arX, arCY, 2, arX, arCY, arRx * 1.9);
+        arGlow.addColorStop(0, 'rgba(255,238,170,1)');
+        arGlow.addColorStop(0.45, 'rgba(236,196,86,.62)');
+        arGlow.addColorStop(1, 'rgba(210,168,60,0)');
+        c.fillStyle = arGlow;
+        c.beginPath(); c.ellipse(arX, arCY, arRx * 1.9, arRy * 2.4, 0, 0, 6.283); c.fill();
+        // 立柱：「黄芒从阵心直透洞顶」。柱宽只有台的六成，顶到 z.beam 为止 ——
+        // 柱脚不落在阵心上就成了天上掉下来的一根光棒。
+        // 必须用叠加（lighter）：普通混合下黄光一层层压上去会变成一根灰褐色石柱，
+        // 实拍第一版就是「洞里立了一根水泥柱」。
+        var arBH = z.beam == null ? 420 : +z.beam;
+        // 柱子的高度跟着亮度走：低阶灵石那一下只让阵「黄芒一闪」，
+        // 光柱要是照旧顶穿洞顶，「一闪」就成了「点着了」，后头换中阶灵石那一下也就没了分量。
+        arBH = arBH * Math.pow(Math.min(1.2, Math.max(0.05, arLit)), 1.6);
+        var arPrev = c.globalCompositeOperation;
+        c.globalCompositeOperation = 'lighter';
+        // 叠加混合下 alpha 就是「加多少光」：.30 加出来的是一根灰褐柱子（实拍两版都是），
+        // 真正的光要加到 .5 以上，且靠下端最亮 —— 光是从阵心射出来的。
+        // 三档由宽到窄叠着画会露出「一节一节」的边；改成六层等浓度叠加，
+        // 叠加混合把中轴加亮、两侧留薄，边缘才化得开。
+        // 每一层都要乘 arP：漏乘的话阵只亮一半时柱子也是满的（实拍 gc-stone 抓到的）。
+        var arBands = [1.00, 0.86, 0.72, 0.58, 0.44, 0.30];
+        for (var ab = 0; ab < arBands.length; ab++) {
+          var abW = arBands[ab];
+          c.globalAlpha = 0.115 * arP;
+          var abG = c.createLinearGradient(0, arCY - arBH, 0, arCY);
+          abG.addColorStop(0, 'rgba(255,232,140,0)');
+          abG.addColorStop(0.42, 'rgba(255,226,120,.70)');
+          abG.addColorStop(0.86, 'rgba(255,236,150,.92)');
+          abG.addColorStop(1, 'rgba(255,244,186,1)');
+          c.fillStyle = abG;
+          c.beginPath();
+          c.moveTo(arX - arRx * 0.30 * abW, arCY);
+          c.lineTo(arX - arRx * 0.15 * abW, arCY - arBH);
+          c.lineTo(arX + arRx * 0.17 * abW, arCY - arBH);
+          c.lineTo(arX + arRx * 0.30 * abW, arCY);
+          c.closePath(); c.fill();
+        }
+        c.globalCompositeOperation = arPrev;
+        // 转着走的那圈光带：不动的话「亮」只是一个静态色块
+        c.globalAlpha = 0.30 * arP;
+        c.strokeStyle = 'rgba(255,246,210,.95)';
+        c.lineWidth = 2;
+        var arSw = (arClk * 0.9) % 6.283;
+        c.beginPath(); c.ellipse(arX, arCY, arRx * 0.66, arRy * 0.66, 0, arSw, arSw + 1.5); c.stroke();
+        c.lineWidth = 1.2;
+      }
+    } else if (z.kind === 'skylight') {
+      // 洞顶破口 + 阳光斜灌（ch363「整个洞窟的顶部，不知被什么法器彻底掀开了，
+      // 刺眼的阳光毫不客气的照射了下来」）。这一场要的就是「地下忽然有天光」。
+      // 第一版把「天」画成一块灰蓝多边形、岩齿只排在它的下沿 —— 实拍读成
+      // 「洞顶贴了一张灰纸，纸边上钉了一排黑三角」。三处修正：
+      // ①天要近白（日光），不能是阴天的灰蓝；②岩齿要围满一圈（破口是四面崩的）；
+      // ③光柱与落地亮斑一律叠加混合，否则一根灰柱。
+      var skX = x + z.w * 0.5;
+      var skW = z.w, skH = z.h;
+      var skCY = y + skH * 0.045, skRx = skW * 0.38, skRy = skH * 0.145;
+      // 破口轮廓：一圈带随机起伏的椭圆（种子固定，每帧不能抖）
+      var skPts = [], skN = 26;
+      for (var spi = 0; spi < skN; spi++) {
+        var spa = spi / skN * 6.283;
+        var spr = 1 + (Math.sin(spi * 2.7 + (z.seed || 5)) * 0.10)
+                    + (Math.sin(spi * 1.13 + (z.seed || 5) * 2) * 0.07);
+        skPts.push([skX + Math.cos(spa) * skRx * spr, skCY + Math.sin(spa) * skRy * spr]);
+      }
+      // 天：上暖下冷的日光，正中偏上压一颗日头
+      c.globalAlpha = 1;
+      var skSky2 = c.createLinearGradient(0, skCY - skRy, 0, skCY + skRy);
+      skSky2.addColorStop(0, 'rgba(255,253,240,1)');
+      skSky2.addColorStop(0.46, 'rgba(250,252,255,1)');
+      skSky2.addColorStop(1, 'rgba(206,224,240,1)');
+      c.fillStyle = skSky2;
+      c.beginPath();
+      c.moveTo(skPts[0][0], skPts[0][1]);
+      for (var sp2 = 1; sp2 < skN; sp2++) c.lineTo(skPts[sp2][0], skPts[sp2][1]);
+      c.closePath(); c.fill();
+      // 日头：破口里那团白 —— 没有它，天上就是一块灰板
+      var skSunX = skX - skRx * 0.10, skSunY = skCY - skRy * 0.34;
+      var skSun = c.createRadialGradient(skSunX, skSunY, 2, skSunX, skSunY, skRx * 0.46);
+      skSun.addColorStop(0, 'rgba(255,255,255,1)');
+      skSun.addColorStop(0.30, 'rgba(255,252,232,.85)');
+      skSun.addColorStop(1, 'rgba(255,250,226,0)');
+      c.fillStyle = skSun;
+      c.beginPath(); c.ellipse(skSunX, skSunY, skRx * 0.46, skRy * 0.78, 0, 0, 6.283); c.fill();
+      // 云：两三道横着的淡白带。没有云，破口里就是一整块灰板 ——
+      // 「天」是靠云和日头认出来的，不是靠颜色。
+      c.globalAlpha = 0.55;
+      c.fillStyle = 'rgba(255,255,255,.9)';
+      for (var cl = 0; cl < 3; cl++) {
+        var clx = skX + (cl - 1) * skRx * 0.44, cly = skCY - skRy * (0.06 + cl * 0.20);
+        c.beginPath();
+        c.ellipse(clx, cly, skRx * (0.30 - cl * 0.05), skRy * (0.14 - cl * 0.02), 0, 0, 6.283);
+        c.fill();
+      }
+      // 破口的进深阴影：贴着一圈内缘压暗，天才是「在上头、有距离」，不是一张贴纸
+      c.globalAlpha = 1;
+      var skIn = c.createRadialGradient(skX, skCY, Math.min(skRx, skRy) * 0.55, skX, skCY, skRx * 1.04);
+      skIn.addColorStop(0, 'rgba(40,40,44,0)');
+      skIn.addColorStop(1, 'rgba(26,26,30,.55)');
+      c.fillStyle = skIn;
+      c.beginPath();
+      c.moveTo(skPts[0][0], skPts[0][1]);
+      for (var sp4 = 1; sp4 < skN; sp4++) c.lineTo(skPts[sp4][0], skPts[sp4][1]);
+      c.closePath(); c.fill();
+      // 岩口：沿轮廓压一条厚暗边（岩层的厚度），再怎么往内带一条受光的石口。
+      // 之前每段轮廓都压一个朝内扎的小黑三角，26 段连起来是一枚齿轮；
+      // 破口是「崩」的，不是「切」的 —— 齿要少、要大、长短错开。
+      c.globalAlpha = 1;
+      c.strokeStyle = 'rgba(13,12,14,1)';
+      c.lineWidth = 10;
+      c.beginPath();
+      c.moveTo(skPts[0][0], skPts[0][1]);
+      for (var sp3 = 1; sp3 < skN; sp3++) c.lineTo(skPts[sp3][0], skPts[sp3][1]);
+      c.closePath(); c.stroke();
+      // 崩口断面：贴着内缘的一道窄亮边（太阳照亮了上方的断面），
+      // 只描下半圈 —— 上半圈的断面背光，描了就成了一个发亮的环。
+      c.globalAlpha = 0.34;
+      c.strokeStyle = 'rgba(150,142,126,.95)';
+      c.lineWidth = 2.2;
+      c.beginPath();
+      for (var sh = 0; sh <= skN / 2; sh++) {
+        var shp = skPts[(sh + Math.round(skN * 0.0)) % skN];
+        if (sh === 0) c.moveTo(shp[0] + 2, shp[1] + 4); else c.lineTo(shp[0] + 2, shp[1] + 4);
+      }
+      c.stroke();
+      // 崩落的岩檐：两块大的一块小的，从轮廓往破口里插
+      c.globalAlpha = 1;
+      c.fillStyle = 'rgba(15,14,16,1)';
+      var skLedge = [
+        [0.08, 0.30, 0.56],   // [起始段, 结束段, 扎进去的深度系数]
+        [0.40, 0.56, 0.40],
+        [0.74, 0.96, 0.62]
+      ];
+      for (var kt = 0; kt < skLedge.length; kt++) {
+        var li0 = Math.round(skLedge[kt][0] * skN) % skN;
+        var li1 = Math.round(skLedge[kt][1] * skN) % skN;
+        if (li1 <= li0) li1 += skN;
+        var ldp = skLedge[kt][2] * skRy * 1.10;
+        c.beginPath();
+        c.moveTo(skPts[li0][0], skPts[li0][1]);
+        for (var lj = li0 + 1; lj <= li1; lj++) {
+          var lp = skPts[lj % skN];
+          // 每个轮廓点往里挪一段（越靠中段扎得越深，形成一块「斜插进来的岩板」）
+          var lf = (lj - li0) / (li1 - li0);
+          var ld = ldp * (0.35 + Math.sin(lf * Math.PI) * 0.65);
+          var lvx = skX - lp[0], lvy = skCY - lp[1];
+          var lvl = Math.hypot(lvx, lvy) || 1;
+          c.lineTo(lp[0] + lvx / lvl * ld, lp[1] + lvy / lvl * ld);
+        }
+        c.closePath(); c.fill();
+      }
+      // 光柱：从破口斜着切到地面偏左，越往下越淡（叠加混合）。
+      // 顶边必须是淡出的 —— 从破口下沿硬切一刀，破口底下就多一条水平直线。
+      // 横向也必须是软的：三层宽窄不同的梯形叠出来是一节一节的「玻璃板」，
+      // 改成六层等浓度叠加，叠加混合会把中轴加亮、两侧留薄，边缘才化开。
+      var skPrev = c.globalCompositeOperation;
+      c.globalCompositeOperation = 'lighter';
+      var skBx0 = skX - skW * 0.30, skBx1 = skX + skW * 0.16;
+      var skLx0 = skX - skW * 0.52, skLx1 = skX - skW * 0.12;
+      var skTopY = skCY - skRy * 0.30, skBotY = y + skH;
+      var skBands = [1.00, 0.86, 0.72, 0.58, 0.44, 0.30];
+      for (var sbi = 0; sbi < skBands.length; sbi++) {
+        var sbW = skBands[sbi];
+        c.globalAlpha = 0.095;
+        var skBeam = c.createLinearGradient(0, skTopY, 0, skBotY);
+        skBeam.addColorStop(0, 'rgba(255,252,230,0)');
+        skBeam.addColorStop(0.16, 'rgba(255,252,230,.62)');
+        skBeam.addColorStop(0.55, 'rgba(252,244,208,.38)');
+        skBeam.addColorStop(1, 'rgba(246,234,196,0)');
+        c.fillStyle = skBeam;
+        c.beginPath();
+        c.moveTo(skX + (skBx0 - skX) * sbW, skTopY);
+        c.lineTo(skX + (skBx1 - skX) * sbW, skTopY);
+        c.lineTo(skX + (skLx1 - skX) * sbW, skBotY);
+        c.lineTo(skX + (skLx0 - skX) * sbW, skBotY);
+        c.closePath(); c.fill();
+      }      // 落地的亮斑：光要有落点，否则柱子悬在半空。
+      // 别用「一个椭圆 + 径向渐变」：径向渐变是正圆、椭圆是扁的，两边先归零、上下还亮，
+      // 画出来是一圈边缘清楚的灰环；也别用「若干同心椭圆叠」——那是梯田。
+      // 正解是把画布按扁率缩一下，再画正圆渐变，晕开的形状就跟着变椭圆。
+      var skPoolX = (skLx0 + skLx1) / 2;
+      var skPoolRx = skW * 0.50, skPoolRy = skH * 0.072;
+      c.save();
+      c.translate(skPoolX, skBotY);
+      c.scale(1, skPoolRy / skPoolRx);
+      c.globalAlpha = 0.55;
+      var skPool = c.createRadialGradient(0, 0, 2, 0, 0, skPoolRx);
+      skPool.addColorStop(0, 'rgba(255,250,224,1)');
+      skPool.addColorStop(0.34, 'rgba(252,240,196,.66)');
+      skPool.addColorStop(0.68, 'rgba(250,238,196,.24)');
+      skPool.addColorStop(1, 'rgba(250,238,196,0)');
+      c.fillStyle = skPool;
+      c.beginPath(); c.arc(0, 0, skPoolRx, 0, 6.283); c.fill();
+      c.restore();
+      // 光里的浮尘
+      c.globalAlpha = 0.55;
+      c.fillStyle = 'rgba(255,252,236,.95)';
+      var skClk = P.clock || 0;
+      for (var di = 0; di < 26; di++) {
+        var df = (di * 0.37 + skClk * 0.06) % 1;
+        var ddx = skBx1 - skW * 0.62 * df + Math.sin(di * 2.1 + skClk) * 5;
+        var ddy = skTopY + (skBotY - skTopY) * (0.10 + df * 0.86);
+        c.beginPath(); c.arc(ddx, ddy, 0.9 + (di % 3) * 0.5, 0, 6.283); c.fill();
+      }
+      c.globalCompositeOperation = skPrev;
     }
     c.restore();
   }
@@ -3484,16 +4161,22 @@
       ctx.beginPath(); ctx.moveTo(-1.8, -5); ctx.lineTo(1.8, -5); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(-1.8, -2.6); ctx.lineTo(1.8, -2.6); ctx.stroke();
     },
-    order: function (t) {           // 升仙令：长条令牌 + 云头 + 金晕
+    order: function (t, o) {        // 升仙令：长条令牌 + 云头 + 金晕
+      // tint='blue' 是大挪移令（ch271「令牌蓝灿灿的，放射着淡淡的莹光」）。
+      // 两件都是「令牌状的法器」，形状可以照抄，颜色必须分开 ——
+      // 金的那件是黄枫谷给的升仙令，蓝的这件是古修士超远距离传送用的，
+      // 画成同一个色，ch363 老者一眼认出「大挪移令」那一下就没有由头了。
+      var bl = !!(o && o.tint === 'blue');
       var g2 = 0.34 + Math.abs(Math.sin(t * 1.7)) * 0.2;
-      ctx.fillStyle = 'rgba(214,176,86,.30)';
-      ctx.strokeStyle = 'rgba(232,204,132,.98)';
+      ctx.fillStyle = bl ? 'rgba(96,150,196,.34)' : 'rgba(214,176,86,.30)';
+      ctx.strokeStyle = bl ? 'rgba(158,206,232,.98)' : 'rgba(232,204,132,.98)';
       ctx.beginPath();
       ctx.moveTo(-3.2, 2); ctx.lineTo(-3.2, -12); ctx.quadraticCurveTo(0, -16, 3.2, -12);
       ctx.lineTo(3.2, 2); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(-1.4, -7.5); ctx.lineTo(1.4, -7.5); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(0, -4); ctx.stroke();
       ctx.globalAlpha *= g2;
+      ctx.strokeStyle = bl ? 'rgba(150,200,230,.9)' : 'rgba(232,204,132,.9)';
       ctx.beginPath(); ctx.arc(0, -6, 13 + g2 * 8, 0, 6.283); ctx.stroke();
     },
     sword: function () {            // 长剑：细长剑身 + 护手
@@ -3862,6 +4545,30 @@
       for (var i = 0; i < 2; i++) {
         ctx.beginPath(); ctx.arc(x - dir * (5 + i * 5), y - 1, 2 + k * 2.4, 0, 6.283); ctx.stroke();
       }
+    },
+    sit: function (x, y, dir, k) {          // 盘坐：膝上一道横线 + 脚边两道盘起的弧
+      // 精灵只有站姿。只把整张图往下压（ACT_DROP.sit）压完还是站着，只是矮了一截 ——
+      // 必须补上「膝线 + 盘腿弧」，下身才收成一团。曲魂在传送阵边一坐就是十几句台词，
+      // 这条配 hold:true 用（见 steps 里 act 的 hold）。
+      ctx.beginPath(); ctx.moveTo(x - 8, y - 6); ctx.lineTo(x + 8, y - 6); ctx.stroke();
+      for (var i = 0; i < 2; i++) {
+        ctx.beginPath();
+        ctx.ellipse(x - dir * 3, y - 1 + i * 2, 9 - i * 2.5, 3.2 - i * 0.8, 0, 0, 6.283);
+        ctx.stroke();
+      }
+    },
+    gaze: function (x, y, dir, k) {         // 抬眼盯着某处：极短的一道视线，不出画
+      // 金鼓原「韩立盯着那道口子」当时写的 anim:'gaze'，动作表里根本没有这一条 ——
+      // 闸门不校验动作名，实拍上也只是一动不动，等于白写了一拍。补上。
+      ctx.globalAlpha *= 0.55;
+      ctx.beginPath();
+      ctx.moveTo(x + dir * 4, y - 30);
+      ctx.lineTo(x + dir * (12 + k * 6), y - 33 - k * 2);
+      ctx.stroke();
+      ctx.globalAlpha /= 0.55;
+      ctx.beginPath();
+      ctx.arc(x + dir * (12 + k * 6), y - 33 - k * 2, 1.6, 0, 6.283);
+      ctx.fill();
     },
     point: function (x, y, dir, k) {        // 抬手一指
       var ex = x + dir * (13 + k * 6), ey = y - 24 - k * 2;
