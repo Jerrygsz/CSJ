@@ -74,7 +74,7 @@ vm.runInNewContext(fs.readFileSync(join(root, 'js', 'maps.js'), 'utf8'), sandbox
   // 从 late.js 里按 [ ] 配平切出数组字面量（跳过单引号字符串里的括号）。
   // 每加一段后期台词就把它加到这个清单里 —— 漏一个，对应的段在沙箱里就是空的，
   // 断言会报「stories.xxx 为空」，看起来像台词没写。
-  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu', 'guchuan'];
+  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing'];
   for (const key of CUT_KEYS) {
     const KEY = '    ' + key + ': [';
     const at = lateSrc.indexOf(KEY);
@@ -98,7 +98,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -701,6 +701,110 @@ for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', '
     const gcCam2 = st.steps.findIndex(s => s.t === 'cam' && s.dx === gcCams[1]);
     ok(gcLit > 0 && gcLit < gcCam1 && gcCam1 < gcCam2,
        '阵先点亮 → 洞顶才被掀开 → 最后落回阵心传送', { gcLit, gcCam1, gcCam2 });
+  } else if (id === 'kuixing') {
+    // 主线第十四图：乱星海开篇（ch364《孤岛、巨舟》/ ch365《王长青》）。
+    // 与 guchuan 正相反：这一场从「地底下」一路走到「大白天望海」，同一条带子里换昼夜，
+    // 所以场调不能钉死在 stage 上，必须能中途切；也因此新增了 sea / cliffedge / boat /
+    // sunhole / boulder 五件地形 —— 没有海，乱星海这一整批图都只能画成灰地。
+    ok(kinds.filter(k => k === 'sea').length >= 3,
+       '场三（崖顶望海）/ 场四（外海巨舟）/ 场五（船舷外）各要一段 sea，少一段就露出底下的实色底',
+       kinds);
+    ok(st.zones.filter(z => z.kind === 'sea').every(z => z.sun != null && z.horizon != null),
+       '每片海都要给 sun 与 horizon：没有日头的天是一块灰板，没有水平线的海是一块蓝墙', null);
+    const kxBoat = st.zones.filter(z => z.kind === 'boat');
+    ok(kxBoat.length === 1 && kxBoat[0].tow >= 2,
+       '巨舟只一艘，且必须带拖鱼（ch365「十几只…巨大鱼类，在拉着此船飞驰前进」）',
+       kxBoat.map(z => ({ tow: z.tow, bow: z.bow })));
+    // 原著明写「没有一根桅杆和一条船帆」—— 船上唯一立着的东西只能是一面小旗。
+    const kxTxt = (stories.kuixing || []).map(l => l[1]).join('');
+    ok(/没有一根桅杆/.test(kxTxt) && /没有一条船帆/.test(kxTxt),
+       'ch365 船形硬点：巨舟「没有一根桅杆和一条船帆」—— 旧稿「一道巨帆从海面驶来」与原著正相反',
+       null);
+    ok(!/巨帆/.test(kxTxt),
+       '不许再写「巨帆」：原著那艘船恰恰无桅无帆，写成巨帆就是与原文对撞', null);
+    ok(/十几条巨鱼|巨鱼/.test(kxTxt),
+       'ch365 拖行硬点：船头前头的巨鱼在拉它（不是划桨、不是风帆）', null);
+    const kxHole = st.zones.filter(z => z.kind === 'sunhole');
+    // 只数 block:true 的那一块 —— 崖顶还散着几颗碎石，那些是点缀，不挡路
+    const kxBoulder = st.zones.filter(z => z.kind === 'boulder' && z.block);
+    ok(kxHole.length === 1 && kxBoulder.length === 1,
+       'ch364「一块巨大的山石，堵住了圆形出口」：洞口 + 一块挡路的巨石，巨石要真挡（block）',
+       { hole: kxHole.length, boulder: kxBoulder.length });
+    ok(kxBoulder[0].w > kxHole[0].w && kxBoulder[0].h > kxHole[0].h,
+       '巨石要比洞口大一圈：塞得比洞口还小的石头，实拍是「洞眼里镶了一枚圆石奖章」——'
+       + '石头盖住洞口、四边各留一线白光，才读得出「一块大石堵死了一个口」',
+       { bw: kxBoulder[0].w, hw: kxHole[0].w });
+    ok(kxHole[0].lit < 0.5,
+       '开场洞口只漏一圈光（lit 低）—— 读者先看见「缝里有光」，劈开才炸满', kxHole[0].lit);
+    ok(kinds.filter(k => k === 'cliffedge').length === 1,
+       'ch364「身处一处颇高的峭壁上」：要一段 cliffedge（崖顶石台 + 压黑的崖壁 + 崖脚白浪），'
+       + '拿一段 cliff 平铺顶上只是一片带纹的灰', kinds);
+    ok(st.zones.some(z => z.kind === 'stair' && z.stone === true),
+       'ch364「长长的青石阶梯」：stair 要开 stone（踏面受光 + 踢面背光 + 错开的石缝），'
+       + '默认那版只是几条等距横线，读成一把贴在墙上的梯子', null);
+    ok(st.tone === 'cave' && st.steps.some(s => s.t === 'tone' && s.v === 'none'),
+       '开场在洞里（cave），巨石一劈开必须切到 none —— 场调钉死的话，洞外白昼的骄阳就白给了',
+       { tone: st.tone, toneSteps: st.steps.filter(s => s.t === 'tone').map(s => s.v) });
+    const kxCams = st.steps.filter(s => s.t === 'cam' && s.dx > 0).map(s => s.dx);
+    ok(kxCams.length >= 4 && kxCams.every((v, i) => i === 0 || v > kxCams[i - 1]) && kxCams[0] >= 700,
+       '五场靠 cam dx 逐段推进（0 → 石阶 → 崖顶 → 外海 → 船头），演员挪到世界另一头就必须补 cam，'
+       + '否则整场戏演在画外', kxCams);
+    // ── 原著硬点（逐句有锚）──
+    ok(/月光石/.test(kxTxt),
+       'ch364 道具硬点：「从储物袋中摸出了块月光石，屋内变得清晰可见了」', null);
+    ok(/尘土/.test(kxTxt) && /腐烂/.test(kxTxt),
+       'ch364 气味硬点：久无人来的废屋，「一股浓浓的腐烂味」+「厚厚一层尘土」', null);
+    ok(/阵的一角|阵角/.test(kxTxt) && /曲魂/.test(kxTxt),
+       'ch364 破坏硬点：曲魂「一剑剑的把传送阵的一角，砍得稀巴烂」—— 断掉追兵这条路', null);
+    ok(/咸味/.test(kxTxt),
+       'ch364 感官硬点：空气「微潮」「一点淡淡的咸味」（他此前从未见过海）', null);
+    ok(/碧蓝/.test(kxTxt) && /望不到头/.test(kxTxt),
+       'ch364 海景硬点：「到处都是碧蓝的无限水色」+「一眼望不到头」', null);
+    ok(/孤岛/.test(kxTxt) && /方圆十几里/.test(kxTxt),
+       'ch364 地理硬点：正下方是「方圆十几里的孤岛」', null);
+    ok(/真元被南宫屏吸干/.test(kxTxt) && /修为跌回炼气/.test(kxTxt),
+       'ch361/364 因果硬点：真元被南宫屏吸干，修为跌回炼气（不是被打残、不是掉海）', null);
+    ok(/王长青/.test(kxTxt) && /顾东主/.test(kxTxt),
+       'ch365 人物硬点：通译王长青 + 顾东主（船主）两位都到场，缺一位船头那场就推不下去', null);
+    ok(/魁星岛/.test(kxTxt) && /尾星岛/.test(kxTxt) && /桑星岛/.test(kxTxt),
+       'ch365 地名硬点：附近「尾星岛、魁星岛、桑星岛等三座大岛」', null);
+    ok(/乱星海/.test(kxTxt) && /西南角/.test(kxTxt),
+       'ch365 定位硬点：此处是「乱星海的西南角」', null);
+    ok(!/水遁符|老船工|落海/.test(kxTxt),
+       'kuixing 台词没退回旧说（落海 / 水遁符 / 老船工指路）', null);
+    // ── 素材：船头那两位必须是具名精灵，不能拿路人顶 ──
+    const kxSpr = st.actors.map(a => a.spr).filter(Boolean);
+    ok(kxSpr.includes('wangchangqing') && kxSpr.includes('gudongzhu'),
+       '王长青 / 顾东主 各要一张具名精灵（灰发白须的老者 / 衣饰最华贵的船主），'
+       + '拿「船夫 / 坊市摊主」顶上，船头那场就认不出谁在翻译', kxSpr);
+    ok(!kxSpr.includes('liyitong') && !kxSpr.includes('wangchan'),
+       '天南的追兵没跟到乱星海来（这一场只该有韩立与曲魂）', kxSpr);
+    // ── 机制：阵是「砍出来」的，不是一进洞就烂着 ──
+    const kxArray = st.zones.filter(z => z.kind === 'array');
+    ok(kxArray.length === 1 && kxArray[0].broken != null && kxArray[0].broken < 0.3,
+       '开场那座阵只崩了一小块（broken 小）—— 阵是曲魂在戏里一剑一剑砍烂的，'
+       + '进洞就摆一座烂阵，因果就断了', kxArray.map(z => z.broken));
+    const kxBreak = st.steps.filter(s => s.t === 'zone' && s.broken != null).map(s => s.broken);
+    ok(kxBreak.length >= 3 && kxBreak[kxBreak.length - 1] === 1
+       && kxBreak.every((v, i) => i === 0 || v > kxBreak[i - 1]),
+       '三剑下去缺口一级一级变大，最后一剑砍到 1（「砍得稀烂」）', kxBreak);
+    ok(st.steps.filter(s => s.t === 'act' && s.anim === 'slash').length >= 3,
+       '「一剑一剑」要真砍三下：只播一刀，台词里的「稀烂」就没有着落', null);
+    ok(st.steps.some(s => s.t === 'act' && s.anim === 'sit' && s.hold),
+       'ch364 他一抬腿就天旋地转、双腿一软坐倒在地 —— 坐姿要 hold，'
+       + '不压 hold 的话下一句还没说完人就站回去了', null);
+    ok(st.steps.some(s => s.t === 'prop' && s.n === 'moonstone'),
+       '月光石是这段唯一的光源，必须真的摸出来（ch364），不能只写在台词里', null);
+    ok(st.steps.some(s => s.t === 'zone' && s.show === false && /巨石/.test(s.name || '')),
+       '巨石「劈成了数瓣」之后要真的撤掉，不能只让台词说它碎了', null);
+    ok(st.steps.some(s => s.t === 'zone' && s.lit >= 1 && /洞口/.test(s.name || '')),
+       '巨石一撤，洞口要真的亮起来（lit → 1），否则外面还是黑的，「日光射进来」全靠嘴说', null);
+    // 顺序：先砍阵 → 才推石门 → 才劈石 → 才见海（跳着来就成了先见海后砍阵）
+    const kxBreakLast = st.steps.map(s => s.t === 'zone' && s.broken === 1).lastIndexOf(true);
+    const kxCam0 = st.steps.findIndex(s => s.t === 'cam' && s.dx === kxCams[0]);
+    const kxHoleOn = st.steps.findIndex(s => s.t === 'zone' && s.lit >= 1 && /洞口/.test(s.name || ''));
+    ok(kxBreakLast > 0 && kxBreakLast < kxCam0 && kxCam0 < kxHoleOn,
+       '砍烂阵（洞里）→ 才换镜到石阶 → 才劈开巨石见天日', { kxBreakLast, kxCam0, kxHoleOn });
   }
 }
 
@@ -740,7 +844,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }

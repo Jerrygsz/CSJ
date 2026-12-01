@@ -2182,6 +2182,25 @@
       '.KSKSSSSKSK.', '.KSSSSSSSSK.', '..KSSSSSSK..', '.KGGGGGGGGK.',
       'KGgGGGGGGgGK', 'KGgGBBGGGgGK', 'KGgGGGGGGgGK', '.KGGKKKKGGK.',
       '..KGK..KGK..', '..KKK..KKK..'
+    ] },
+    // ---- 乱星海（第三卷 D 篇）：ch365《王长青》船上两人 ----
+    // 王长青：灰发白须的凡人老者，替顾东主做通译，站在仙师跟前一副诚惶诚恐的样子。
+    // 剪影靠「灰白发 + 盖住下巴的白须 + 收窄的肩」和别的老者（墨大夫 / 叶师叔）分开；
+    // 袍色取灰蓝，是船员里最不起眼的那一档，一看就不是主事的。
+    { name: 'wangchangqing', label: '王长青·乱星海巨舟通译', pal: { K, H: '#b9bcc0', W: '#e6e8e6', S: '#dcb894', G: '#7c8792', g: '#5a636d', B: '#c9b47a' }, rows: [
+      '....KKKK....', '...KHHHHK...', '..KHHHHHHK..', '..KSSSSSSK..',
+      '..KSKSSKSK..', '...KWWWWK...', '..KGGGGGGK..', '.KGgGGGGgGK.',
+      '.KGgGBBGgGK.', '..KgGGGGgK..', '..KGGKKGGK..', '..KGK..KGK..',
+      '..KGK..KGK..', '..KKK..KKK..'
+    ] },
+    // 顾东主：ch365「衣饰最华贵的中年人」「财力气粗」。富态靠三样做出来 ——
+    // 双下巴（脸占两行）、肩比常人多一格、腰上一圈通体的赤金带；
+    // 绛紫锦袍是船上唯一的饱和色，人群里一眼认得出谁是东主。
+    { name: 'gudongzhu', label: '顾东主·乱星海巨舟船主', pal: { K, H: '#3a2a34', S: '#e6bf96', G: '#7c3550', g: '#54223a', B: '#d8b04a' }, rows: [
+      '....KKKK....', '...KHHHHK...', '..KHHHHHHK..', '..KSSSSSSK..',
+      '..KSKSSKSK..', '..KSSSSSSK..', '.KGGGGGGGGK.', 'KGgBBBBBBgGK',
+      'KGgGGGGGGgGK', '.KgGGGGGGgK.', '..KGGKKGGK..', '..KGK..KGK..',
+      '..KGK..KGK..', '..KKK..KKK..'
     ] }
   ];
   // 只登记进 DEFS：map 的统一生成在下面，这里不能提前碰 map（TDZ）。

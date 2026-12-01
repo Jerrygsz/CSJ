@@ -613,12 +613,34 @@
         { id:5, t:15.6, dur:3.4, scene:'cave', actors:[['hanli','L']], fx:'roll', li: 15,
           cam:{ z:[1.20,1.00], x:[4,-4], y:[-4,0] } }
       ]
+    },
+    // 乱星海开篇（ch364《孤岛、巨舟》/ ch365《王长青》）：山石洞 → 青石阶 → 峭壁 → 巨舟。
+    // 7 拍，台词索引对齐 MAP_STORIES.kuixing（23 句）；后三拍换到 sea 底景。
+    // 这只是「主画布剧情层不可用时」的旧插画兜底，正常玩家走 StoryStage 的 kuixing 段。
+    kuixing: {
+      title: '卷三 · 乱星海', sub: '魁星岛 · 孤岛石屋 · 无桅巨舟', seal: '出海',
+      shots: [
+        { id:0, t:0,    dur:2.6, kind:'chapter', scene:'cave', fx:'unroll',
+          cam:{ z:[1.00,1.04], x:[0,-4], y:[0,0] }, label:'卷三 · 乱星海' },
+        { id:1, t:2.6,  dur:3.2, scene:'cave', actors:[['hanli','L'],['quhun','R']], fx:'ink', li: 0,
+          cam:{ z:[1.04,1.08], x:[-4,-8], y:[0,-3] } },
+        { id:2, t:5.8,  dur:3.2, scene:'cave', actors:[['hanli','L'],['quhun','R']], fx:'seal', li: 1,
+          cam:{ z:[1.08,1.12], x:[-8,-4], y:[-3,-5] } },
+        { id:3, t:9.0,  dur:3.2, scene:'cave', actors:[['hanli','L']], fx:'dim', li: 4,
+          cam:{ z:[1.12,1.16], x:[-4,0], y:[-5,-2] } },
+        { id:4, t:12.2, dur:3.2, scene:'cave', actors:[['hanli','L'],['quhun','R']], fx:'roll', li: 9,
+          cam:{ z:[1.16,1.10], x:[0,4], y:[-2,-4] } },
+        { id:5, t:15.4, dur:3.4, scene:'sea',  actors:[['hanli','L']], fx:'glow', li: 11,
+          cam:{ z:[1.10,1.20], x:[4,-2], y:[-4,-1] } },
+        { id:6, t:18.8, dur:3.6, scene:'sea',  actors:[['hanli','L']], fx:'ink', li: 16,
+          cam:{ z:[1.20,1.00], x:[-2,-6], y:[-1,0] } }
+      ]
     }
   };
   var curMap = 'qixuan', SHOTS = CUTSCENES.qixuan.shots;
   function totalOf() { return SHOTS[SHOTS.length-1].t + SHOTS[SHOTS.length-1].dur; }
   var TOTAL = totalOf();
-  var SCENE_KEYS = ['village','gate','trial','hut','hill','forest','fall','herb','cave'];
+  var SCENE_KEYS = ['village','gate','trial','hut','hill','forest','fall','herb','cave','sea'];
 
   // ===================== 程序化场景（烘焙一次） =====================
   function rnd(seed) { var s = seed; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
@@ -924,6 +946,83 @@
       jg.addColorStop(1, 'rgba(0,0,0,0)');
       g.fillStyle = jg; g.fillRect(160, 474, 168, 168);
       mist(g, 430, 150, .26); titleSeal(g, '山澗');
+    } else if (key === 'sea') {
+      // 乱星海（ch364「到处都是碧蓝的无限水色，一眼望不到头」/ ch365 巨舟）。
+      // 与主画布 storyStage 的 sea 同一套口径：海是靠透视认出来的 ——
+      // ①海天一亮一暗两道分界；②浪线越靠下越长越粗、间距越大（等长等距＝斑马线）；
+      // ③巨舟**没有桅杆也没有帆**（原著特意写明的），靠船头前头的巨鱼拖行。
+      var shz = 452;
+      var sg2 = g.createLinearGradient(0, 0, 0, shz);
+      sg2.addColorStop(0, skin === 'paper' ? 'rgba(206,220,222,1)' : 'rgba(13,22,32,1)');
+      sg2.addColorStop(1, skin === 'paper' ? 'rgba(246,242,226,1)' : 'rgba(44,62,72,1)');
+      g.fillStyle = sg2; g.fillRect(0, 0, 480, shz);
+      // 日头
+      var sx0 = 328, sy0 = 388;
+      var sgr = g.createRadialGradient(sx0, sy0, 3, sx0, sy0, 132);
+      sgr.addColorStop(0, skin === 'paper' ? 'rgba(255,252,236,.95)' : 'rgba(226,240,242,.82)');
+      sgr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = sgr; g.fillRect(sx0 - 132, sy0 - 132, 264, 264);
+      g.fillStyle = skin === 'paper' ? 'rgba(255,253,240,1)' : 'rgba(238,248,248,1)';
+      g.beginPath(); g.arc(sx0, sy0, 13, 0, 6.2832); g.fill();
+      // 海
+      var ow = g.createLinearGradient(0, shz, 0, 864);
+      ow.addColorStop(0, skin === 'paper' ? 'rgba(152,174,170,1)' : 'rgba(26,42,56,1)');
+      ow.addColorStop(0.30, skin === 'paper' ? 'rgba(104,136,140,1)' : 'rgba(19,43,59,1)');
+      ow.addColorStop(1, skin === 'paper' ? 'rgba(62,90,98,1)' : 'rgba(9,25,38,1)');
+      g.fillStyle = ow; g.fillRect(0, shz, 480, 864 - shz);
+      // 海天分界：一亮一暗
+      g.globalAlpha = .58; g.strokeStyle = skin === 'paper' ? 'rgba(255,255,250,.9)' : 'rgba(190,214,220,.8)';
+      g.lineWidth = 1.6; g.beginPath(); g.moveTo(0, shz + .8); g.lineTo(480, shz + .8); g.stroke();
+      g.globalAlpha = .28; g.strokeStyle = C.ink;
+      g.lineWidth = 1.2; g.beginPath(); g.moveTo(0, shz + 3); g.lineTo(480, shz + 3); g.stroke();
+      // 远礁
+      g.globalAlpha = .32; g.fillStyle = C.mid;
+      g.beginPath(); g.moveTo(48, shz + 1); g.quadraticCurveTo(62, shz - 13, 80, shz - 15);
+      g.quadraticCurveTo(96, shz - 7, 108, shz + 1); g.closePath(); g.fill();
+      // 浪纹：透视
+      for (var wi2 = 0; wi2 < 17; wi2++) {
+        var wt2 = wi2 / 16, wy2 = shz + (864 - shz) * Math.pow(wt2, 1.7);
+        var len2 = 10 + wt2 * 94, step2 = len2 * (1.8 + wt2 * 1.4);
+        var off2 = ((wi2 * 53) % 97) / 97;
+        for (var wx3 = -off2 * step2; wx3 < 480; wx3 += step2) {
+          g.globalAlpha = .10 + wt2 * .20;
+          g.strokeStyle = C.ink; g.lineWidth = .8 + wt2 * 2.2;
+          g.beginPath(); g.moveTo(wx3, wy2 + 1.4); g.lineTo(wx3 + len2, wy2 + 1.4); g.stroke();
+          g.globalAlpha = .16 + wt2 * .32;
+          g.strokeStyle = skin === 'paper' ? 'rgba(255,255,248,.95)' : 'rgba(176,204,214,.9)';
+          g.lineWidth = .6 + wt2 * 1.8;
+          g.beginPath(); g.moveTo(wx3, wy2); g.lineTo(wx3 + len2, wy2); g.stroke();
+        }
+      }
+      g.globalAlpha = 1;
+      // 拖鱼（在船首前头）：先画鱼，再画船，船头压在绳头上
+      g.fillStyle = skin === 'paper' ? 'rgba(56,64,70,.9)' : 'rgba(8,12,18,.95)';
+      for (var tf = 0; tf < 3; tf++) {
+        var tfx = 176 - tf * 46, tfy = 588 + (tf % 2) * 9;
+        g.beginPath();
+        g.moveTo(tfx, tfy - 5);
+        g.quadraticCurveTo(tfx - 26, tfy - 9, tfx - 48, tfy + 2);
+        g.quadraticCurveTo(tfx - 24, tfy + 10, tfx, tfy + 5);
+        g.closePath(); g.fill();
+        g.globalAlpha = .44; g.strokeStyle = 'rgba(240,240,232,.85)'; g.lineWidth = 1;
+        g.beginPath(); g.moveTo(tfx + 2, 570); g.lineTo(tfx - 22, tfy - 1); g.stroke();
+        g.globalAlpha = 1;
+      }
+      // 巨舟：翘首船身 + 两层舱楼 + 一排小窗。**不许画桅杆和帆**。
+      g.fillStyle = skin === 'paper' ? 'rgba(70,58,42,.94)' : 'rgba(13,17,23,.94)';
+      g.beginPath();
+      g.moveTo(194, 582); g.lineTo(210, 566); g.lineTo(392, 558); g.lineTo(410, 546);
+      g.lineTo(410, 592); g.quadraticCurveTo(300, 630, 200, 600); g.closePath(); g.fill();
+      g.fillRect(262, 512, 136, 46);
+      g.fillRect(254, 505, 152, 8);
+      g.fillStyle = skin === 'paper' ? 'rgba(250,232,190,.9)' : 'rgba(226,196,130,.72)';
+      for (var bw3 = 0; bw3 < 5; bw3++) g.fillRect(272 + bw3 * 26, 523, 12, 8);
+      g.globalAlpha = .5;
+      g.strokeStyle = skin === 'paper' ? 'rgba(255,255,250,.9)' : 'rgba(200,222,226,.85)';
+      g.lineWidth = 1.4;
+      g.beginPath(); g.moveTo(198, 600); g.quadraticCurveTo(300, 632, 412, 596); g.stroke();
+      g.globalAlpha = 1;
+      mist(g, 300, 120, .28); titleSeal(g, '亂星');
     }
     ground(g);
     paperGrain(g, key.length * 37 + 11);
@@ -934,7 +1033,8 @@
   // 与 js/game.js 的 NPC_FACE 一一对应：韩立→hanli、墨大夫→mo2、张铁→zhangtie。
   // js/sprites.js 是零依赖 IIFE，加载后 window.Sprites[key] 就是游戏里那张 12×14 像素精灵；
   // window.SKIN_INK = true 时其 Proxy 自动返回水墨墨版 —— 双皮直接复用游戏自己的机制。
-  var ACTOR_SPRITE = { hanli: 'hanli', mo: 'mo2', zhangtie: 'zhangtie' };
+  // quhun：曲魂（张铁尸身）在游戏精灵里早就有，映射上才不至于退回通用剪影。
+  var ACTOR_SPRITE = { hanli: 'hanli', mo: 'mo2', zhangtie: 'zhangtie', quhun: 'quhun' };
   var FACE_SPRITE  = { '韩立': 'hanli', '墨大夫': 'mo2', '张铁': 'zhangtie' };
   function gameSprite(key) {
     try { var s = window.Sprites && window.Sprites[key]; return (s && s.width > 0) ? s : null; }

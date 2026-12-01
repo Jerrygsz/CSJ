@@ -128,7 +128,18 @@ const shots = [
   ['guchuan', '手举大挪移令', 0.45, 'gc-token'],
   // 别把机位挂在「黄光大涨」那一拍上：那是个零时长的 zone 步，
   // 截的时候早过去好几拍了（实拍拍到的是收场黑场）。挂在收场前那拍空镜上。
-  ['guchuan', '洞窟上空一片死寂', 0.45, 'gc-gone']
+  ['guchuan', '洞窟上空一片死寂', 0.45, 'gc-gone'],
+  // 乱星海·魁星岛（ch364~365）。机位 label 必须是 steps[].label 原文，写缩写一律 MISS。
+  ['kuixing', '坐在阵边，半天回不过神', 0.45, 'kx-sit'],
+  ['kuixing', '阵角砍得稀烂', 0.40, 'kx-cut'],
+  ['kuixing', '月光石一亮，屋里四壁空空', 0.40, 'kx-moon'],
+  ['kuixing', '一块巨大的山石堵住了圆形的出口', 0.45, 'kx-rock'],
+  ['kuixing', '日光与微潮的空气一起涌进来', 0.45, 'kx-day'],
+  ['kuixing', '碧蓝的水色，一眼望不到头', 0.45, 'kx-sea'],
+  ['kuixing', '岛上没活物，灵气稀薄；修为跌回炼气', 0.40, 'kx-isle'],
+  ['kuixing', '没有桅杆，没有船帆；十几条巨鱼拖着它飞驰', 0.45, 'kx-boat'],
+  ['kuixing', '老朽王长青', 0.45, 'kx-wang'],
+  ['kuixing', '这里是乱星海的西南角', 0.45, 'kx-deck']
 ];
 
 const b = await chromium.launch({ channel: 'chrome' });
@@ -216,7 +227,16 @@ for (const [mapId, label, hold, name] of picked) {
     const n = Math.max(0, Math.round(hold / 0.05));
     // hold 里不要 skipStory：say 那一拍被一按就直接结算、跳去下一拍，
     // 想拍「某句台词正在说」的机位就永远拍不到。只 tick，让这一拍自己演完。
-    for (let i = 0; i < n; i++) { S.tick(0.05); await yield_(); }
+    // 但也不能 tick 过头 —— 台词一拍演完会自己往下走，紧跟着的往往是一记
+    // 关灯 fade（拍出来是一张黑场 / 半黑的图）。所以一旦「拍号」变了就停手。
+    const stepIdx = S.state().step;
+    for (let i = 0; i < n; i++) {
+      const s2 = S.state();
+      // 拍号或台词都变了就停手：台词一拍演完会自己往下走，紧跟着的常常是一记
+      // 关灯 fade（只按拍号判，会正好停在 fade 里，拍出一张半黑的图）。
+      if (s2.step !== stepIdx || s2.label !== label) break;
+      S.tick(0.05); await yield_();
+    }
     const st = S.state();
     return { ok: true, map: g && g.mapId, step: st.step + '/' + st.total, label: st.label, want: label, hero: st.hero };
   }, { mapId, label, hold });

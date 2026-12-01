@@ -1912,6 +1912,190 @@
         { t: 'wait', dur: 1.1, label: '洞窟上空一片死寂' },
         { t: 'fade', from: 0, to: 1, dur: 0.6, label: '收场，接战' }
       ]
+    },
+    kuixing: {
+      canon: '第三卷·乱星海开篇。第364章《孤岛、巨舟》：传送后「出现在了一个黒糊糊的地方」，'
+        + '「一抬腿就要走出法阵…一阵天旋地转，双腿一软的坐在了地上」——长距离传送的后劲，'
+        + '「完全是因为他此时的修为太低了」；随即「赶紧向曲魂下了破坏传送阵的命令」，曲魂'
+        + '「抽出他所给的银色巨剑，一剑剑的把传送阵的一角，砍得稀巴烂」；「此处仿佛是一间废弃的屋子」，'
+        + '「一股浓浓的腐烂之味」、「地上厚厚的一层尘土」；「摸出了块月光石」、「一间久无人来的石屋」，'
+        + '「只有一扇石门横在了身前」；石门一推就开，「一个长长的青石阶梯，缓缓的向上延伸而去」，'
+        + '「阶梯上同样灰尘一层」；回头看「所谓的石屋，其实只是一个不大的山石洞而已」；'
+        + '「一块巨大的山石，堵住了圆形出口」→「劈开它！」→ 曲魂「犹如切豆腐一样将这巨石三下五除二的'
+        + '劈成了数瓣」，「从外面射进来了耀眼的日光」，空气「微潮」「一点淡淡的咸味」；'
+        + '「到处都是碧蓝的无限水色」；「身处一处颇高的峭壁上」，底下「一波接一波的巨大海浪不停的'
+        + '击打着岸边的礁石」；神识扫过一盏茶，放出神风舟冲天而起，「正下方则是一个方圆十几里的孤岛」，'
+        + '岛上「除了石头树木和几条小蛇外，一个活着的动物都没有」，灵气稀薄；飞回山洞睡了一天一夜，'
+        + '醒来把洞口重新堵死，认准太阳落下的方向飞去。第365章《王长青》：大半日后发现巨船，'
+        + '「船体竟然没有一根桅杆和一条船帆。而在船头处，有十几只…巨大鱼类，在拉着此船飞驰前进」；'
+        + '船头「涌出来一大群人，足有二三百名之多」，纷纷躬身施礼；「衣饰最华贵的中年人」说话一句'
+        + '也听不懂，换了几种古语后「一名灰发老者神色终于动了一下」，自称「老朽王长青」；'
+        + '顾东主「打算邀请仙师去他居住的魁星岛居住，他愿意供应仙师修行的一切费用和开销」；'
+        + '此处是「乱星海的西南角」，附近有「尾星岛、魁星岛、桑星岛等三座大岛」。'
+        + '本段未补写原著之外的情节；ch361 真元被南宫屏吸干跌回炼气本身就发生在传送前，'
+        + '故只由韩立一句内心话带过，不再画。',
+      title: '乱星海 · 魁星岛孤岛',
+      // 石头洞里没有天光：先给一层近黑的实底，再用 cave 场调把四边压死。
+      // 场二巨石一破就切到 tone:'none'（洞外的骄阳），一条带子走完「昼与夜」。
+      opaque: '#0b0a0c',
+      tone: 'cave',
+      // 五场一条长带，cam 依次 0 / 780 / 1560 / 2340 / 3120
+      // （屏幕位 ≈ 世界 x + 240 − cam）。竖向 sy = 378 + 局部 y，对白框顶在 sy≈575：
+      // 人的脚落在 sy 505~530，超过 575 就被对白框吃掉。
+      zones: [
+        // ── 场一：山石洞 · 破损的古阵 ──
+        { kind: 'cavern', x: -240, y: -600, w: 960, h: 900, ceil: 330, seed: 5, name: '山石洞·岩腔' },
+        { kind: 'cavefloor', x: -240, y: 22, w: 960, h: 760, speed: 0.97, name: '洞底湿黑岩' },
+        { kind: 'stalactite', x: -190, y: -420, w: 34, h: 180, name: '钟乳石' },
+        { kind: 'stalactite', x: 150, y: -430, w: 42, h: 240, name: '钟乳石' },
+        // 石笋：洞里只有倒挂的钟乳，上半屏是黑的、下半屏是空的，看不出「是个洞」
+        { kind: 'stalactite', x: -216, y: -30, w: 46, h: 128, up: true, block: true, name: '石笋' },
+        { kind: 'stalactite', x: -146, y: 40, w: 34, h: 82, up: true, name: '石笋' },
+        // 古阵：开演只崩了一小块（broken .12）—— 阵是曲魂在戏里一剑一剑砍烂的，
+        // 进洞就摆一座烂阵，因果就断了。
+        { kind: 'array', x: -175, y: -60, w: 330, h: 215, lit: 0.65, broken: 0.12, name: '古传送阵·残阵' },
+        // pale：洞壁近黑，深色门扇根本看不见（试过，整场没露过面）
+        { kind: 'stoneDoor', x: 130, y: 4, w: 62, h: 118, pale: true, name: '唯一的石门' },
+
+        // ── 场二：青石阶梯 · 被巨石堵住的圆形出口 ──
+        { kind: 'cavern', x: 540, y: -600, w: 960, h: 900, ceil: 320, seed: 9, name: '阶顶·岩腔' },
+        { kind: 'cavefloor', x: 540, y: 22, w: 960, h: 760, speed: 0.97, name: '洞底湿黑岩' },
+        // bank：石阶是从岩体里凿出来的，不画阶上那道岩壁就是一片斜搭在空中的板。
+        // topFrac：阶口（最下面一级的踏面）落在带子高度的几成处 —— 要和演员的
+        // 站位（620,140）→（862,96）那条线对得上，否则人站在阶外悬着。
+        // 左端 500：镜头左沿在 540，阶的起点要落在画框外 —— 落在框里就是一道
+        // 笔直的竖边（压黑更糟：左边是浅岩、压黑的一侧是黑的，边界反而更显眼）。
+        // topFrac 0.743 是跟着 x 一起挪的：阶面那条斜线还要穿过两个演员的脚。
+        { kind: 'stair', x: 500, y: 40, w: 720, h: 170, stone: true, skew: 0.18, stepW: 40,
+          topFrac: 0.743, bank: true, speed: 0.86, seed: 2, name: '青石阶梯' },
+        // 洞口先 lit:.22 —— 巨石堵着时只有洞缘一圈白光，读者先看见「缝里有光」。
+        { kind: 'sunhole', x: 850, y: -190, w: 164, h: 180, lit: 0.22, seed: 4, name: '圆形洞口' },
+        // 巨石要比洞口整整大一圈：石头塞得比洞口小，实拍就是「洞眼里镶了一枚
+        // 圆石奖章」—— 只留四边各一线白光，才读得出「一块大石堵死了一个口」。
+        // 巨石要明显大于洞口：它是一块「堵」在口外的山石，不是「镶」在口里的塞子。
+        // 小了就整片盖在洞口上，那圈缝里漏光被压没，只剩一颗浮着的贴纸。
+        { kind: 'boulder', x: 826, y: -226, w: 216, h: 250, block: true, seed: 6, name: '堵住出口的巨石' },
+
+        // ── 场三：峭壁 · 大海 ──
+        { kind: 'sea', x: 1300, y: -430, w: 620, h: 1060, horizon: 0.20, sun: 0.62,
+          isles: [0.30, 0.80], glitter: 15, name: '望不到头的大海' },
+        // 崖顶就是「地面」，只是这块地面的远沿就是断口；左边坐一座圆肩石山
+        // （他刚钻出来的那个山包）。peak/pkw 是「高 / 宽」—— 高宽比过了 1:1.4
+        // 就成了插在海里的黑色尖片，实拍验证过。
+        { kind: 'cliffedge', x: 1300, y: 30, w: 520, h: 640, peak: 0.17, pkw: 0.46, seed: 3, name: '峭壁崖顶' },
+        // 崖顶不能是一片空场：左下角压一块出画的大石、右边点两颗小的，
+        // 前后才有层次（实拍：只有一片平灰地，人像站在水泥地上）。
+        { kind: 'boulder', x: 1296, y: 486, w: 236, h: 210, seed: 9, pale: true, shadowA: 0.30, name: '崖顶·脚边大石' },
+        { kind: 'boulder', x: 1694, y: 150, w: 104, h: 86, seed: 5, pale: true, shadowA: 0.30, name: '崖顶·右首碎石' },
+        { kind: 'boulder', x: 1318, y: 250, w: 92, h: 74, seed: 7, pale: true, shadowA: 0.30, name: '崖顶·左首碎石' },
+
+        // ── 场四：海面 · 顾家巨舟（远景）──
+        { kind: 'sea', x: 2080, y: -430, w: 620, h: 1060, horizon: 0.18, sun: 0.30,
+          isles: [0.12], glitter: 12, name: '外海' },
+        // 舟的位置按「拖鱼要进画」定：鱼在船首外 0.055~0.30 个船宽处，
+        // 船太靠左，鱼就整排切在画框外，只剩三根缆绳。
+        { kind: 'boat', x: 2260, y: -30, w: 310, h: 240, bow: 'left', tow: 3, name: '顾家巨舟·远景' },
+
+        // ── 场五：船头 · 三人 ──
+        { kind: 'sea', x: 2840, y: -430, w: 620, h: 1060, horizon: 0.26, sun: 0.62,
+          isles: [0.12], glitter: 13, name: '舷外的海' },
+        { kind: 'dock', x: 2840, y: 120, w: 620, h: 400, rail: true, name: '船头甲板' }
+      ],
+      actors: [
+        // 场一：他跌坐在阵边，曲魂站在阵角
+        { id: 'hanli', x: -40, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        { id: 'quhun', x: 90, y: 118, dir: -1, spr: 'quhun', scale: 2.10, show: true },
+        // 场五的三位：王长青（灰发老者）与顾东主先不显示，到船头才放出来
+        { id: 'wangchangqing', x: 3140, y: 130, dir: -1, spr: 'wangchangqing', scale: 2.20, show: false },
+        { id: 'gudongzhu', x: 3252, y: 130, dir: -1, spr: 'gudongzhu', scale: 2.20, show: false }
+      ],
+      steps: [
+        { t: 'weather', kind: 'clear', speed: 1, label: '洞里连风都没有' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '黄光散尽 · 山石洞' },
+        { t: 'say', li: [0], label: '天旋地转，双腿一软坐倒在地' },
+        // 落地就瘫：得真坐下去。只播一个 sit 不压 hold，下一句还没说完人就站回去了。
+        { t: 'act', who: 'hanli', anim: 'sit', hold: true, dir: 1, label: '坐在阵边，半天回不过神' },
+        { t: 'zone', name: '古传送阵·残阵', lit: 0, label: '阵上的黄光灭了' },
+        { t: 'say', li: [1], label: '曲魂一剑一剑，把阵角砍得稀烂' },
+        { t: 'act', who: 'quhun', anim: 'slash', dur: 0.7, dir: -1, label: '曲魂抽出银色巨剑' },
+        { t: 'zone', name: '古传送阵·残阵', broken: 0.45, label: '一剑下去，崩掉一块' },
+        { t: 'act', who: 'quhun', anim: 'slash', dur: 0.7, dir: -1, label: '第二剑' },
+        { t: 'zone', name: '古传送阵·残阵', broken: 0.75, label: '又崩掉一块' },
+        { t: 'act', who: 'quhun', anim: 'slash', dur: 0.7, dir: -1, label: '第三剑' },
+        { t: 'zone', name: '古传送阵·残阵', broken: 1, label: '阵角砍得稀烂' },
+        { t: 'say', li: [2], label: '断了这条路，就追不过来' },
+        { t: 'say', li: [3], label: '一股浓浓的腐烂味，地上厚厚一层尘土' },
+        { t: 'prop', who: 'hanli', n: 'moonstone', hand: 1, s: 1.0, label: '摸出一块月光石' },
+        { t: 'actor', who: 'hanli', act: '', label: '他撑着地站起身来' },
+        // 「走到石门前，尝试的略用力一推」：起身要真走两步。
+        // 只播一个动作、人钉在原地，下一拍石门就开了，读成「隔空推门」。
+        { t: 'walk', who: 'hanli', to: [88, 112], speed: 96, dur: 1.5, label: '他撑着地站起身，走到石门前' },
+        { t: 'say', li: [4], label: '月光石一亮，屋里四壁空空' },
+
+        // ── 场二：青石阶 · 出口 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '石门一推就开' },
+        { t: 'cam', dx: 780, dy: 0, dur: 0.2, label: '镜头交到青石阶' },
+        { t: 'actor', who: 'hanli', x: 620, y: 140, dir: 1, act: '', label: '他站在阶底' },
+        { t: 'actor', who: 'quhun', x: 700, y: 140, dir: 1, label: '曲魂寸步不离' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '长长的青石阶梯' },
+        { t: 'say', li: [5], label: '一级一级往上，不知有多长' },
+        { t: 'say', li: [6], label: '所谓石屋，不过一个不大的山石洞' },
+        { t: 'say', li: [7], label: '一块巨大的山石堵住了圆形的出口' },
+        { t: 'say', li: [8], label: '劈开它' },
+        // 「曲魂却一个大步上前」：这一大步必须真走，动作再漂亮，人离那块石头还有两百像素
+        { t: 'walk', who: 'quhun', to: [862, 96], speed: 128, dur: 1.5, label: '曲魂一大步上前' },
+        { t: 'act', who: 'quhun', anim: 'lift', dur: 0.8, dir: 1, label: '曲魂高举银剑' },
+        { t: 'act', who: 'quhun', anim: 'slash', dur: 0.8, dir: 1, label: '像切豆腐一样劈下去' },
+        { t: 'zone', name: '堵住出口的巨石', show: false, label: '三下五除二，劈成数瓣' },
+        { t: 'zone', name: '圆形洞口', lit: 1, label: '耀眼的日光射进来' },
+        // 洞口一破，整屏的场调从「洞里」切成「洞外」—— 不切，白昼的骄阳就白给了。
+        { t: 'tone', v: 'none', label: '外面的天亮了' },
+        { t: 'say', li: [9], label: '日光与微潮的空气一起涌进来' },
+        { t: 'say', li: [10], label: '空气里有股淡淡的咸味' },
+
+        // ── 场三：峭壁 · 大海 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '走出洞口' },
+        { t: 'cam', dx: 1560, dy: 0, dur: 0.2, label: '镜头交到崖顶' },
+        { t: 'weather', kind: 'mist', speed: 0.92, label: '海上的薄雾' },
+        { t: 'actor', who: 'hanli', x: 1408, y: 86, dir: 1, act: '', label: '他站到崖沿' },
+        { t: 'actor', who: 'quhun', x: 1336, y: 92, dir: 1, label: '曲魂跟在身后' },
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '碧蓝的水色，一眼望不到头' },
+        { t: 'say', li: [11], label: '碧蓝的水色，一眼望不到头' },
+        { t: 'act', who: 'hanli', anim: 'gaze', hold: true, dir: 1, label: '半眯着眼睛迎向骄阳' },
+        { t: 'say', li: [12], label: '这就是书上说的大海' },
+        { t: 'say', li: [13], label: '崖底下不远就是海，巨浪拍着礁石' },
+        { t: 'say', li: [14], label: '神风舟冲天而起，正下方是一座孤岛' },
+        { t: 'say', li: [15], label: '岛上没活物，灵气稀薄；修为跌回炼气' },
+
+        // ── 场四：海面 · 巨舟（远景）──
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '半日之后' },
+        { t: 'cam', dx: 2340, dy: 0, dur: 0.2, label: '镜头交到海面' },
+        { t: 'actor', who: 'hanli', show: false, label: '巨舟从海平线上压过来' },
+        { t: 'actor', who: 'quhun', show: false, label: '曲魂落在舟上' },
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '海面上出现一只巨大的海船' },
+        { t: 'say', li: [16], label: '大半日后，海面上出现一只巨大的海船' },
+        { t: 'say', li: [17], label: '没有桅杆，没有船帆；十几条巨鱼拖着它飞驰' },
+
+        // ── 场五：船头 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '船头' },
+        { t: 'cam', dx: 3120, dy: 0, dur: 0.2, label: '镜头交到船头' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '船头风静' },
+        { t: 'actor', who: 'hanli', show: true, x: 2960, y: 130, dir: 1, act: '', scale: 2.30, label: '他落到船头' },
+        { t: 'actor', who: 'quhun', show: true, x: 2900, y: 130, dir: 1, scale: 2.05, label: '曲魂跟下来' },
+        { t: 'actor', who: 'wangchangqing', show: true, x: 3140, y: 130, dir: -1, act: '', label: '灰发老者站了出来' },
+        { t: 'actor', who: 'gudongzhu', show: true, x: 3252, y: 130, dir: -1, act: '', label: '顾东主跟在后头' },
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '船舷外就是海' },
+        { t: 'say', li: [18], label: '二三百人躬身施礼，为首的说的话一句也听不懂' },
+        { t: 'act', who: 'gudongzhu', anim: 'bow', dur: 1.0, dir: -1, label: '顾东主上前一揖' },
+        { t: 'say', li: [19], label: '换了几种古语，一名灰发老者站了出来' },
+        { t: 'walk', who: 'wangchangqing', to: [3082, 130], speed: 62, dur: 1.1, label: '老者上前两步' },
+        { t: 'act', who: 'wangchangqing', anim: 'bow', dur: 1.1, dir: -1, label: '老者躬身' },
+        { t: 'say', li: [20], label: '老朽王长青' },
+        { t: 'act', who: 'hanli', anim: 'beckon', dur: 0.9, dir: 1, label: '韩立抬手示意' },
+        { t: 'say', li: [21], label: '顾东主想请仙师去魁星岛居住' },
+        { t: 'say', li: [22], label: '这里是乱星海的西南角' },
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '收场，接结算' }
+      ]
     }
   };
 
@@ -2223,14 +2407,21 @@
       // 改场上某一块东西的参数（按 zone 的 name 找）。
       // 没有这一条，「低阶灵石闪一下就灭 → 换中阶灵石 → 黄芒冲顶」只能靠
       // 两座阵叠着演（会同时亮）或黑场硬切（因果就断了）。
-      // 目前只放三个开关：lit（阵纹亮度）/ show（显不显示）/ a（浓度）。
+      // 目前只放四个开关：lit（阵纹亮度）/ show（显不显示）/ a（浓度）/ broken（阵缺角多大）。
       for (var zi = 0; zi < P.zones.length; zi++) {
         var zn = P.zones[zi];
         if (!s.name || zn.name !== s.name) continue;
         if (s.lit != null) zn.lit = s.lit;
         if (s.a != null) zn.a = s.a;
+        if (s.broken != null) zn.broken = s.broken;
         if (s.show != null) zn.hidden = !s.show;
       }
+      next();
+    } else if (s.t === 'tone') {
+      // 中途换场调。kuixing 一条带子里走完「山洞 → 石阶 → 崖顶 → 海上」，
+      // 场调要是钉死在 stage 上，出了洞口整屏还是洞里的冷黑，白昼的骄阳就白给了。
+      P.tone = s.v || 'none';
+      toneKey = '';                 // 换调必须让离屏缓存重画
       next();
     } else {
       console.warn('[StoryStage] 未实现的命令：', s.t);
@@ -2406,6 +2597,7 @@
     drawTone(w, h);
     drawProps(g);
     drawActors(g);
+    drawPropLight(g);
     drawWeather(Math.min(w, h));
     if (P.fade > 0.001) {
       ctx.globalAlpha = clamp(P.fade, 0, 1);
@@ -2426,6 +2618,39 @@
       if (x + z.w < -40 || y + z.h < -40 || x > P.view.w + 40 || y > P.view.h + 40) continue;
       drawZone(z, x, y);
     }
+  }
+
+  // 手持光源在场景里的照度：月光石一出，整间石屋要「亮起来」（ch364「屋内变得
+  // 清晰可见了」）。只给道具本体画一圈光晕是不够的 —— 人手上亮着一颗，
+  // 四壁照旧漆黑，读成「他拿着一颗发光的小石头站着」，不是「屋里亮了」。
+  // 注意：手持道具挂在 actor.prop 上（不是 P.props，那个是落地道具）。
+  function drawPropLight(g) {
+    if (!P || !P.actors) return;
+    var lights = [];
+    for (var i = 0; i < P.actors.length; i++) {
+      var a = P.actors[i];
+      if (!a || !a.show || !a.prop || a.prop.n !== 'moonstone') continue;
+      lights.push(a);
+    }
+    if (!lights.length) return;
+    var prev = ctx.globalCompositeOperation;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (var li = 0; li < lights.length; li++) {
+      var ac = lights[li];
+      var cx = sx(ac.x || 0, g), cy = sy(ac.y || 0, g) - 14 * (ac.scale || 1) * 0.5;
+      var rr = 96 + 110 * (ac.scale || 1) * 0.5;
+      var fl = 0.88 + Math.abs(Math.sin((P.clock || 0) * 1.1 + li)) * 0.12;
+      var lg = ctx.createRadialGradient(cx, cy, 5, cx, cy, rr);
+      lg.addColorStop(0, 'rgba(158,192,212,' + (0.34 * fl) + ')');
+      lg.addColorStop(0.42, 'rgba(126,166,192,' + (0.15 * fl) + ')');
+      lg.addColorStop(1, 'rgba(104,146,176,0)');
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = lg;
+      ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 6.283); ctx.fill();
+    }
+    ctx.restore();
+    ctx.globalCompositeOperation = prev;
   }
 
   function drawZone(z, x, y) {
@@ -2558,8 +2783,119 @@
       c.beginPath(); c.moveTo(x - 10, y + z.h); c.lineTo(x + 4, y - 12); c.stroke();
       c.beginPath(); c.moveTo(x + z.w - 4, y - 12); c.lineTo(x + z.w + 10, y + z.h); c.stroke();
     } else if (z.kind === 'stair') {
-      c.globalAlpha = 0.32;
-      for (var t = 0; t < z.h; t += 16) { c.beginPath(); c.moveTo(x, y + t); c.lineTo(x + z.w, y + t - 5); c.stroke(); }
+      if (z.stone) {
+        // 青石阶（ch364「长长的青石阶梯，缓缓向上延伸而去，也不知道有多长」）。
+        // 一坑（实拍两轮才认出来）：把每级踏面都画成「从画面左端拉到右端的一条斜带」，
+        // 整片就读成一条**斑马纹斜坡 / 一条贴着地的传送带** —— 一级台阶也数不出来，
+        // 而且带状条纹一路糊到人物脚下，人像站在条纹地毯上。
+        // 台阶唯一的辨识点是**锯齿状轮廓**：踏面横、踢面竖，两者都短。
+        // 做法：按级数把这条带子切成一段段「横一竖」，先描出锯齿轮廓，再把轮廓以下
+        // 填成石体；每级只画三笔（踏面亮带 / 踢面暗竖 / 前沿影）。
+        var qsN = Math.max(8, Math.round(z.w / (z.stepW || 26)));
+        var qsRx = z.w / qsN;
+        var qsSlope = z.slope == null ? (z.skew == null ? 0.18 : +z.skew) : +z.slope;
+        var qsRise = z.w * qsSlope / qsN;
+        var qsTop = y + z.h * (z.topFrac == null ? 0.62 : z.topFrac);
+        var qsPath = [[x, qsTop]];
+        for (var qi = 0; qi < qsN; qi++) {
+          var qxe = x + (qi + 1) * qsRx;
+          var qyt = qsTop - qi * qsRise;
+          qsPath.push([qxe, qyt]);
+          if (qi < qsN - 1) qsPath.push([qxe, qyt - qsRise]);
+        }
+        // 阶上那道岩壁（bank）：石阶是从岩体里凿出来的，不画就是一片斜搭在空中的板。
+        // 填法：从锯齿轮廓往上一直填到这条带子的顶，下缘就贴着锯齿走。
+        if (z.bank !== false) {
+          c.globalAlpha = 0.96;
+          var qsBankG = c.createLinearGradient(0, y - z.h * 0.20, 0, qsTop);
+          qsBankG.addColorStop(0, 'rgba(20,19,20,0)');
+          qsBankG.addColorStop(0.10, 'rgba(24,23,24,.72)');
+          qsBankG.addColorStop(0.32, 'rgba(29,27,28,.94)');
+          qsBankG.addColorStop(1, 'rgba(25,24,25,1)');
+          c.fillStyle = qsBankG;
+          c.beginPath();
+          c.moveTo(x, y - z.h * 0.20);
+          c.lineTo(x + z.w, y - z.h * 0.20);
+          for (var qb = qsPath.length - 1; qb >= 0; qb--) c.lineTo(qsPath[qb][0] - 2.6, qsPath[qb][1] - 2.6);
+          c.closePath(); c.fill();
+          // 岩壁层理：三道，顺着阶的斜率，不能长过整条带子（通长直线 = 划痕）
+          for (var ql = 0; ql < 3; ql++) {
+            var qly = y - z.h * (0.02 + ql * 0.055);
+            c.globalAlpha = 0.09;
+            c.strokeStyle = 'rgba(132,124,112,.95)';
+            c.lineWidth = 2.2;
+            c.beginPath();
+            c.moveTo(x, qly);
+            c.lineTo(x + z.w * 0.72, qly - z.w * 0.72 * qsSlope * 0.9);
+            c.stroke();
+            c.globalAlpha = 0.26;
+            c.strokeStyle = 'rgba(9,8,9,.95)';
+            c.lineWidth = 1.3;
+            c.beginPath();
+            c.moveTo(x, qly + 2.6);
+            c.lineTo(x + z.w * 0.72, qly + 2.6 - z.w * 0.72 * qsSlope * 0.9);
+            c.stroke();
+          }
+        }
+        // 石体：锯齿轮廓以下整块填掉（越往下越暗 —— 近处背光）
+        c.globalAlpha = 1;
+        var qsMassG = c.createLinearGradient(0, qsTop - qsRise * qsN * 0.5, 0, y + z.h);
+        qsMassG.addColorStop(0, 'rgba(104,99,89,1)');
+        qsMassG.addColorStop(0.35, 'rgba(80,76,68,1)');
+        qsMassG.addColorStop(0.72, 'rgba(38,36,33,1)');
+        qsMassG.addColorStop(1, 'rgba(26,25,25,1)');
+        c.fillStyle = qsMassG;
+        c.beginPath();
+        c.moveTo(qsPath[0][0], qsPath[0][1]);
+        for (var qm = 1; qm < qsPath.length; qm++) c.lineTo(qsPath[qm][0], qsPath[qm][1]);
+        c.lineTo(x + z.w, y + z.h + 150);
+        c.lineTo(x, y + z.h + 150);
+        c.closePath(); c.fill();
+        // 一级一级：踏面亮带 / 踢面暗竖 / 前沿影
+        for (var qs = 0; qs < qsN; qs++) {
+          var qxs = x + qs * qsRx, qxe2 = qxs + qsRx;
+          var qy = qsTop - qs * qsRise;
+          var qThick = 1.8 + (qs / qsN) * 1.5;              // 越往下（越近）踏面越厚
+          c.globalAlpha = 0.62;
+          c.fillStyle = 'rgba(158,151,136,1)';
+          c.fillRect(qxs, qy - qThick, qsRx, qThick);
+          c.globalAlpha = 0.80;
+          c.fillStyle = 'rgba(26,25,24,.95)';
+          c.fillRect(qxs, qy, 2.4, qsRise);                 // 踢面（竖）
+          c.globalAlpha = 0.16;
+          c.fillStyle = 'rgba(12,11,11,.95)';
+          c.fillRect(qxs, qy + 0.4, qsRx, 3.0);             // 前沿影
+          c.globalAlpha = 0.30;
+          c.strokeStyle = 'rgba(224,218,200,.95)';
+          c.lineWidth = 1;
+          c.beginPath();
+          c.moveTo(qxs, qy - qThick + 0.5);
+          c.lineTo(qxe2, qy - qThick + 0.5);
+          c.stroke();
+          // 踏面上的石缝：一级一道，位置错开，不然是一片网格
+          c.globalAlpha = 0.16;
+          c.strokeStyle = 'rgba(22,21,21,.95)';
+          c.lineWidth = 1;
+          c.beginPath();
+          c.moveTo(qxs + qsRx * ((qs % 3) * 0.29 + 0.16), qy);
+          c.lineTo(qxs + qsRx * ((qs % 3) * 0.29 + 0.16), qy - qThick);
+          c.stroke();
+        }
+        // 灰尘：久无人走（「阶梯上同样灰尘一层」）—— 撮在踏面上，不是白点乱飘
+        c.globalAlpha = 0.12;
+        c.fillStyle = 'rgba(218,212,196,.95)';
+        for (var qd = 0; qd < 22; qd++) {
+          var qdi = (qd * 7) % qsN;
+          var qdx = x + (qdi + 0.5 + Math.sin(qd * 2.1) * 0.30) * qsRx;
+          var qdy = qsTop - qdi * qsRise - 1.3;
+          c.beginPath();
+          c.ellipse(qdx, qdy, 3 + (qd % 3) * 2.2, 1.0, 0, 0, 6.283);
+          c.fill();
+        }
+      } else {
+        c.globalAlpha = 0.32;
+        for (var t = 0; t < z.h; t += 16) { c.beginPath(); c.moveTo(x, y + t); c.lineTo(x + z.w, y + t - 5); c.stroke(); }
+      }
     } else if (z.kind === 'bamboo') {
       // 竹丛：光杆细线远看是篱笆桩。竿要分节（一道道亮档），顶部要压叶簇，
       // 底下再铺一层落竹叶 —— 三样齐了才读得出「竹」。
@@ -2611,6 +2947,60 @@
       c.fillRect(x, y + 8, z.w, z.h - 8);
       c.strokeRect(x, y + 8, z.w, z.h - 8);
       c.beginPath(); c.moveTo(x + z.w / 2, y + 8); c.lineTo(x + z.w / 2, y + z.h); c.stroke();
+      // pale：洞里的石门（kuixing 场一「只有一扇石门横在了身前」）。
+      // 洞壁本身就近黑，再画一块深色矩形等于没画 —— 实拍里那扇门整场都没露过面。
+      // 会透出月光的石头门扇要比洞壁亮一档，靠一圈更亮的门框认出来。
+      if (z.pale) {
+        // 门洞的进深：先掏一圈比门更大的暗，门才「嵌」在墙里
+        c.globalAlpha = 1;
+        c.fillStyle = 'rgba(9,8,8,1)';
+        c.fillRect(x - 9, y - 8, z.w + 18, z.h + 16);
+        // 门楣 / 门槛：一上一下两道石头，门才有框
+        c.globalAlpha = 0.94;
+        c.fillStyle = 'rgba(74,69,60,1)';
+        c.fillRect(x - 9, y - 8, z.w + 18, 9);
+        c.fillRect(x - 9, y + z.h + 1, z.w + 18, 7);
+        c.globalAlpha = 0.36;
+        c.strokeStyle = 'rgba(198,190,170,.95)';
+        c.lineWidth = 1.5;
+        c.beginPath();
+        c.moveTo(x - 9, y - 8); c.lineTo(x + z.w + 9, y - 8);
+        c.stroke();
+        // 门扇：会透月光的青石，横向渐变（左边受光）
+        c.globalAlpha = 1;
+        var sdG = c.createLinearGradient(x, 0, x + z.w, 0);
+        sdG.addColorStop(0, 'rgba(112,106,94,1)');
+        sdG.addColorStop(0.55, 'rgba(98,92,81,1)');
+        sdG.addColorStop(1, 'rgba(82,77,68,1)');
+        c.fillStyle = sdG;
+        c.fillRect(x, y, z.w, z.h);
+        // 两道铁箍（不是三等分的格 —— 画成等距横线，实拍读成「墙上的储物柜」）
+        for (var sdl = 0; sdl < 2; sdl++) {
+          var sdy = y + z.h * (0.17 + sdl * 0.56);
+          c.globalAlpha = 0.62;
+          c.fillStyle = 'rgba(46,43,38,1)';
+          c.fillRect(x + 1, sdy, z.w - 2, 4);
+          c.globalAlpha = 0.26;
+          c.strokeStyle = 'rgba(226,218,198,.95)';
+          c.lineWidth = 1;
+          c.beginPath(); c.moveTo(x + 1, sdy + 0.5); c.lineTo(x + z.w - 1, sdy + 0.5); c.stroke();
+        }
+        // 门环
+        c.globalAlpha = 0.72;
+        c.strokeStyle = 'rgba(58,54,46,.95)';
+        c.lineWidth = 2.2;
+        c.beginPath();
+        c.ellipse(x + z.w * 0.72, y + z.h * 0.50, z.w * 0.10, z.h * 0.045, 0, 0, 6.283);
+        c.stroke();
+        // 门缝在右侧，底下漏一线月光
+        c.globalAlpha = 0.44;
+        c.strokeStyle = 'rgba(30,28,25,.95)';
+        c.lineWidth = 1.6;
+        c.beginPath(); c.moveTo(x + z.w - 1, y + 2); c.lineTo(x + z.w - 1, y + z.h); c.stroke();
+        c.globalAlpha = 0.42;
+        c.fillStyle = 'rgba(226,230,214,.95)';
+        c.fillRect(x + 3, y + z.h + 2, z.w - 6, 2);
+      }
       // lit：门后就是地火间，门框与门缝透出一线红光。
       // 坞石墙本身近黑，石门只画一块深色矩形会和墙糊成一片（实拍里三扇门读成「墙上的暗块」）；
       // 靠这道门缝的红光，才认得出「一排地火间」。
@@ -3099,6 +3489,71 @@
       c.beginPath(); c.moveTo(x, y); c.lineTo(x + z.w, y); c.stroke();
       for (var dp = 14; dp < z.w; dp += 48) {
         c.beginPath(); c.moveTo(x + dp, y); c.lineTo(x + dp, y - 12); c.stroke();
+      }
+      // rail：船舷的栏。甲板上没有这道横木，脚下一片板地读成「站在码头上」，
+      // 加一根通长横木 + 几根立柱，才知道自己是在船上、栏外就是海。
+      if (z.rail) {
+        c.globalAlpha = 0.88;
+        c.strokeStyle = 'rgba(92,68,44,.95)';
+        c.lineWidth = 4.2;
+        c.beginPath(); c.moveTo(x, y - 22); c.lineTo(x + z.w, y - 22); c.stroke();
+        c.lineWidth = 3;
+        for (var dr = 12; dr < z.w; dr += 62) {
+          c.beginPath(); c.moveTo(x + dr, y - 22); c.lineTo(x + dr, y + 3); c.stroke();
+        }
+        // 横木上沿的一道高光：只给暗木会读成「一根黑铁管」
+        c.globalAlpha = 0.32;
+        c.strokeStyle = 'rgba(240,226,196,.95)';
+        c.lineWidth = 1.2;
+        c.beginPath(); c.moveTo(x, y - 23.8); c.lineTo(x + z.w, y - 23.8); c.stroke();
+        // 舱口与盘绳：船头甲板不能是一整片光板 —— 人站在最上沿、下面一大块空板，
+        // 实拍整场读成「四个人站在一块棕色的地板上」。给它两件船上的东西做落点。
+        // 舱口：0.52 太靠右，实拍被画框切掉一半；挪到 0.30，左边留给那盘缆绳
+        var dhX = x + z.w * 0.30, dhY = y + z.h * 0.17, dhW = z.w * 0.34, dhH = z.h * 0.10;
+        // 围板（舱口的木框）：先一圈比开口大的浅木，舱口才不是「甲板上挖的黑洞」
+        c.globalAlpha = 0.86;
+        c.fillStyle = 'rgba(146,118,84,.95)';
+        c.fillRect(dhX - 6, dhY - 5, dhW + 12, dhH + 12);
+        // 开口要真的黑：0.34 压在浅木框上是一块中褐色木板（实拍读成「甲板上放着个箱子」）
+        c.globalAlpha = 0.86;
+        c.fillStyle = 'rgba(26,20,14,.95)';
+        c.fillRect(dhX, dhY, dhW, dhH);
+        c.globalAlpha = 0.5;
+        c.fillStyle = 'rgba(6,5,4,1)';
+        c.fillRect(dhX, dhY, dhW, dhH * 0.34);
+        c.globalAlpha = 0.80;
+        c.strokeStyle = 'rgba(96,74,48,.95)';
+        c.lineWidth = 2.6;
+        c.strokeRect(dhX, dhY, dhW, dhH);
+        // 横梁：格栅是横的（竖条读成「一排板缝」）
+        c.globalAlpha = 0.34;
+        c.lineWidth = 2;
+        for (var dh = 1; dh < 4; dh++) {
+          c.beginPath();
+          c.moveTo(dhX + 2, dhY + dhH * dh / 4); c.lineTo(dhX + dhW - 2, dhY + dhH * dh / 4);
+          c.stroke();
+        }
+        // 甲板越靠前越暗：不压一道，整块板地是平的
+        c.globalAlpha = 1;
+        var dkG = c.createLinearGradient(0, y + z.h * 0.10, 0, y + z.h);
+        dkG.addColorStop(0, 'rgba(14,10,6,0)');
+        dkG.addColorStop(1, 'rgba(14,10,6,.34)');
+        c.fillStyle = dkG;
+        c.fillRect(x, y + z.h * 0.10, z.w, z.h * 0.90);
+        // 一盘缆绳：同心几圈 + 一道回头的绳尾
+        var drX = x + z.w * 0.20, drY = y + z.h * 0.22;
+        c.globalAlpha = 0.62;
+        c.strokeStyle = 'rgba(176,150,110,.95)';
+        c.lineWidth = 1.8;
+        for (var dc = 0; dc < 3; dc++) {
+          c.beginPath();
+          c.ellipse(drX, drY, 13 - dc * 3.4, 5.2 - dc * 1.4, 0, 0, 6.283);
+          c.stroke();
+        }
+        c.beginPath();
+        c.moveTo(drX + 12, drY + 1);
+        c.quadraticCurveTo(drX + 24, drY + 6, drX + 30, drY - 2);
+        c.stroke();
       }
     } else if (z.kind === 'shed') {
       // 竹棚：ch100「码头上搭建的唯一两座竹棚内，各站着数十名精壮的汉子」。
@@ -3735,8 +4190,8 @@
       c.beginPath(); c.ellipse(arX, arCY + z.h * 0.20, arRx * 0.94, arRy * 0.52, 0, 0, 6.283); c.fill();
       c.globalAlpha = 0.96;
       var arSide = c.createLinearGradient(0, arCY, 0, arCY + z.h * 0.20);
-      arSide.addColorStop(0, 'rgba(74,70,62,1)');
-      arSide.addColorStop(1, 'rgba(40,38,34,1)');
+      arSide.addColorStop(0, 'rgba(56,52,46,1)');
+      arSide.addColorStop(1, 'rgba(28,27,25,1)');
       c.fillStyle = arSide;
       c.beginPath();
       c.moveTo(arX - arRx, arCY);
@@ -3774,7 +4229,12 @@
       // 现在三件一起给：①缺口填洞底岩色（带一点上下渐变，别是死黑）；
       // ②沿缺口的外弧补一道「台身断面」—— 石板是有厚度的，断口露出一条侧面才叫崩了；
       // ③碎屑用暗色，只落在缺口外侧的地面上。
-      var arNotch0 = -0.40, arNotch1 = 0.26;      // 缺口占的椭圆角区间（右前方）
+      // broken（0~1）：缺口大小。kuixing 要在戏里「由曲魂一剑一剑砍出来」——
+      // 开演只崩了一小块（0.15），砍完才拉到 1，否则因果就断了（进洞时阵已经烂了）。
+      var arBk = z.broken == null ? 1 : clamp(+z.broken, 0, 1);
+      var arWid = 0.10 + arBk * 0.90;
+      var arMid = (-0.40 + 0.26) * 0.5, arHalf = (0.26 - (-0.40)) * 0.5;
+      var arNotch0 = arMid - arHalf * arWid, arNotch1 = arMid + arHalf * arWid;  // 缺口占的椭圆角区间（右前方）
       var arNotchR = 0.52;                        // 缺口内缘半径（台心符座要留着）
       var arN0x = Math.cos(arNotch0), arN0y = Math.sin(arNotch0);
       var arN1x = Math.cos(arNotch1), arN1y = Math.sin(arNotch1);
@@ -3797,16 +4257,16 @@
       c.closePath(); c.fill();
       // 断面：沿缺口外弧的一条石色厚带，即「台身厚度」—— 断口露一条侧面才有立体感。
       // 别画亮：描一道浅色轮廓，整个缺口就读成「台面上摆着一块石板」。
-      c.globalAlpha = 0.5;
+      c.globalAlpha = 0.5 * Math.min(1, arBk * 1.6);
       c.strokeStyle = 'rgba(64,59,52,.95)';
-      c.lineWidth = 4.5;
+      c.lineWidth = 1.6 + 2.9 * arBk;
       c.beginPath();
       c.ellipse(arX, arCY, arRx * 0.99, arRy * 0.99, 0, arNotch0, arNotch1);
       c.stroke();
       // 崩到台外的碎屑：暗色，落在缺口右下方的地面上
       c.globalAlpha = 0.55;
       c.fillStyle = 'rgba(52,48,44,.95)';
-      for (var arChip = 0; arChip < 4; arChip++) {
+      for (var arChip = 0; arChip < Math.round(4 * arBk); arChip++) {
         var arCt = arNotch0 + (arNotch1 - arNotch0) * (0.20 + arChip * 0.22);
         var arCr = 1.10 + (arChip % 2) * 0.16;
         var arCxp = arX + Math.cos(arCt) * arRx * arCr;
@@ -4030,6 +4490,672 @@
         c.beginPath(); c.arc(ddx, ddy, 0.9 + (di % 3) * 0.5, 0, 6.283); c.fill();
       }
       c.globalCompositeOperation = skPrev;
+    } else if (z.kind === 'sea') {
+      // 大海（ch364「到处都是碧蓝的无限水色，一眼望不到头」「一波接一波的巨大海浪
+      // 不停的击打着岸边的礁石」）：乱星海这一整批图的地基，liulian / haian / waihai
+      // 都要靠它。一坑：一块蓝色矩形读成「一堵蓝墙」—— 海是靠透视认出来的，三条硬规矩：
+      // ① 海天必须有分界：一亮一暗两道线，只画一条读成「贴了一根胶带」；
+      // ② 浪纹必须横向，且越靠下越长、越粗、间距越大 —— 等长等距立刻变斑马线；
+      // ③ 远海要淡、要细、要密（大气把它洗白了），近海才深、才亮。
+      // 再加日光碎金（从日头正下方往下铺，近宽远窄）和天边几块远礁，才不像一块色板。
+      var seaW = z.w, seaH = z.h;
+      var seaHz = y + seaH * (z.horizon == null ? 0.26 : z.horizon);
+      // 天：上冷下暖，压到水平线附近几乎发白
+      c.globalAlpha = 1;
+      var skyG = c.createLinearGradient(0, y, 0, seaHz);
+      // 一坑：天蓝色放在渐变最上面（0 位），可镜头里能看到的那一段天往往只剩
+      // 「靠水平线的后三分之一」，实拍就是一整片惨白 —— 天空带必须把蓝压到下面来。
+      skyG.addColorStop(0, 'rgba(126,172,204,1)');
+      skyG.addColorStop(0.30, 'rgba(148,188,214,1)');
+      skyG.addColorStop(0.62, 'rgba(178,208,222,1)');
+      skyG.addColorStop(0.86, 'rgba(216,230,230,1)');
+      skyG.addColorStop(1, 'rgba(240,240,228,1)');
+      c.fillStyle = skyG;
+      c.fillRect(x, y, seaW, seaHz - y);
+      // 日头：没有它，天就是一块灰板 —— 「天」是靠日头与云认出来的。
+      // 高度按「天空带」算，不按整片海算：天只有一百多像素时，按海高算会把日头顶出画面。
+      var sunX = null, sunY = null;
+      if (z.sun != null) {
+        sunX = x + seaW * z.sun;
+        sunY = seaHz - (seaHz - y) * 0.42;
+        var sunGlow = c.createRadialGradient(sunX, sunY, 3, sunX, sunY, seaW * 0.30);
+        sunGlow.addColorStop(0, 'rgba(255,254,242,.92)');
+        sunGlow.addColorStop(0.24, 'rgba(255,250,222,.40)');
+        sunGlow.addColorStop(1, 'rgba(255,248,214,0)');
+        c.fillStyle = sunGlow;
+        c.beginPath(); c.arc(sunX, sunY, seaW * 0.30, 0, 6.283); c.fill();
+        c.fillStyle = 'rgba(255,255,250,1)';
+        c.beginPath(); c.arc(sunX, sunY, Math.max(4, (seaHz - y) * 0.075), 0, 6.283); c.fill();
+      }
+      // 云：横着几条淡白带（不能画成一团一团的棉花）
+      c.globalAlpha = 0.44;
+      c.fillStyle = 'rgba(252,252,248,.95)';
+      for (var sc2 = 0; sc2 < 4; sc2++) {
+        var clx2 = x + seaW * (0.08 + sc2 * 0.25) + ((sc2 % 2) ? 22 : -14);
+        var cly2 = y + (seaHz - y) * (0.18 + (sc2 % 3) * 0.18);
+        c.beginPath();
+        c.ellipse(clx2, cly2, seaW * (0.14 - sc2 * 0.016), Math.max(2, (seaHz - y) * 0.026), 0, 0, 6.283);
+        c.fill();
+      }
+      // 海：四段色。色阶按「能看见的那一段」压 —— 海面下面大半截被崖顶 / 甲板盖着，
+      // 把深色全排在后半程，镜头里就只剩一片淡灰蓝（实拍：读成「一堵雾墙」）。
+      var seaG = c.createLinearGradient(0, seaHz, 0, y + seaH);
+      seaG.addColorStop(0, 'rgba(146,180,192,1)');
+      seaG.addColorStop(0.06, 'rgba(88,140,168,1)');
+      seaG.addColorStop(0.17, 'rgba(48,104,140,1)');
+      seaG.addColorStop(0.32, 'rgba(30,80,116,1)');
+      seaG.addColorStop(0.60, 'rgba(22,62,94,1)');
+      seaG.addColorStop(1, 'rgba(16,46,72,1)');
+      c.globalAlpha = 1;
+      c.fillStyle = seaG;
+      c.fillRect(x, seaHz, seaW, y + seaH - seaHz);
+      // 水平线附近那条大气白带：有它，海才「远」，否则近海的浪一直贴到天边
+      c.globalAlpha = 1;
+      var seaHaze = c.createLinearGradient(0, seaHz, 0, seaHz + (y + seaH - seaHz) * 0.13);
+      seaHaze.addColorStop(0, 'rgba(228,238,238,.72)');
+      seaHaze.addColorStop(1, 'rgba(214,230,234,0)');
+      c.fillStyle = seaHaze;
+      c.fillRect(x, seaHz, seaW, (y + seaH - seaHz) * 0.13);
+      // 海天分界：一亮一暗
+      c.globalAlpha = 0.50;
+      c.strokeStyle = 'rgba(248,250,242,.95)';
+      c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(x, seaHz + 0.8); c.lineTo(x + seaW, seaHz + 0.8); c.stroke();
+      c.globalAlpha = 0.24;
+      c.strokeStyle = 'rgba(24,56,80,.95)';
+      c.lineWidth = 1.2;
+      c.beginPath(); c.moveTo(x, seaHz + 3.0); c.lineTo(x + seaW, seaHz + 3.0); c.stroke();
+      // 远礁：水平线上几块淡墨（有它，海才有「距离」）
+      c.globalAlpha = 0.26;
+      c.fillStyle = 'rgba(58,80,92,.95)';
+      var isles = z.isles || [];
+      for (var il = 0; il < isles.length; il++) {
+        var ilx = x + seaW * isles[il], ilw = seaW * 0.052;
+        var ilh = (seaHz - y) * 0.075;
+        c.beginPath();
+        c.moveTo(ilx - ilw, seaHz + 1);
+        c.quadraticCurveTo(ilx - ilw * 0.30, seaHz - ilh, ilx + ilw * 0.12, seaHz - ilh * 1.06);
+        c.quadraticCurveTo(ilx + ilw * 0.60, seaHz - ilh * 0.52, ilx + ilw, seaHz + 1);
+        c.closePath(); c.fill();
+      }
+      // 浪纹：透视的 —— 越靠下越长、越粗、间距越大。
+      // 一坑：远海那一段如果只有稀疏的短横，屏幕上看到的就是「一堆刮痕」。
+      // 远的必须「细而密、几乎连成线」，近的才「粗而疏、断开」。所以间距系数
+      // 随深度收得比长度慢一点：远段 → 一条虚线，近段 → 一根根粗浪。
+      var waveN = 22;
+      for (var wi = 0; wi < waveN; wi++) {
+        var wt = wi / (waveN - 1);
+        var wy = seaHz + (y + seaH - seaHz) * Math.pow(wt, 2.1);
+        var segLen = seaW * (0.10 + wt * 0.34);
+        var segStep = segLen * (1.06 + wt * 0.13);
+        var wlw = 0.45 + wt * 2.4;
+        var sd0 = ((wi * 53) % 97) / 97;
+        for (var wx2 = x - sd0 * segStep; wx2 < x + seaW; wx2 += segStep) {
+          var ry2 = wy + Math.sin(wx2 * 0.035 + wi * 1.3) * (0.4 + wt * 1.5);
+          var sx2 = Math.max(x, wx2), ex2 = Math.min(x + seaW, wx2 + segLen);
+          if (ex2 <= sx2) continue;
+          // 每道浪要一亮一暗两条：只画亮线，屏幕上就只是一道道白杠
+          c.globalAlpha = 0.09 + wt * 0.22;
+          c.strokeStyle = 'rgba(18,50,72,.95)';
+          c.lineWidth = wlw + 1.2;
+          c.beginPath(); c.moveTo(sx2, ry2 + 1.2); c.lineTo(ex2, ry2 + 1.2); c.stroke();
+          c.globalAlpha = 0.13 + wt * 0.38;
+          c.strokeStyle = 'rgba(216,238,242,.95)';
+          c.lineWidth = wlw;
+          c.beginPath(); c.moveTo(sx2, ry2); c.lineTo(ex2, ry2); c.stroke();
+        }
+      }
+      // 日光碎金：从日头正下方往下铺，近处宽、远处窄
+      if (sunX != null) {
+        var glit = z.glitter == null ? 15 : z.glitter;
+        for (var gi = 0; gi < glit; gi++) {
+          var gt = gi / (glit - 1);
+          var gy2 = seaHz + (y + seaH - seaHz) * Math.pow(gt, 1.35);
+          var gw2 = seaW * (0.008 + gt * 0.052);
+          var gx2 = sunX + Math.sin(gi * 2.7 + (P.clock || 0) * 0.8) * seaW * (0.005 + gt * 0.028);
+          c.globalAlpha = 0.28 + gt * 0.42;
+          c.strokeStyle = 'rgba(255,252,226,.95)';
+          c.lineWidth = 0.8 + gt * 2.0;
+          c.beginPath(); c.moveTo(gx2 - gw2, gy2); c.lineTo(gx2 + gw2, gy2); c.stroke();
+        }
+      }
+      // 脚下的白浪：礁石 / 船舷拍出来的那一排
+      if (z.surf) {
+        c.globalAlpha = 0.52;
+        c.fillStyle = 'rgba(238,246,246,.95)';
+        for (var sf2 = 0; sf2 < 11; sf2++) {
+          var sfx = x + seaW * (0.02 + sf2 * 0.096);
+          var sfy = y + seaH - seaH * 0.045 * (sf2 % 3);
+          c.beginPath();
+          c.ellipse(sfx, sfy, seaW * 0.058, Math.max(2, seaH * 0.013), 0, 0, 6.283);
+          c.fill();
+        }
+      }
+    } else if (z.kind === 'cliffedge') {
+      // 峭壁崖顶（ch364「身处一处颇高的峭壁上，而在峭壁底部不远的地方，就是大海边」）。
+      // 一坑：把「崖」画成一根立在画面左边的石柱（崖顶平台 + 侧壁 + 崖脚白浪），
+      // 实拍读成「海上漂着的一块方石」—— 因为它的上缘是一道笔直的水平线，
+      // 侧缘又是一道笔直的竖线，两块直角边凑成了个方盒子。
+      // 正解：崖顶就是「地面」，只不过这块地面的远沿就是断口 ——
+      //   ①远沿（上缘）必须参差，不能是一条直线；
+      //   ②沿口压一道受光的亮边，有这道边才读得出「到这儿就断下去了」；
+      //   ③左边竖一座起伏的岩体（peak），那是他刚钻出来的那座小石山，也是「高」的来处。
+      // 崖壁不画：镜头就站在崖顶上，崖壁在脚下，本来就看不见。
+      var clPeak = z.h * (z.peak == null ? 0.34 : z.peak);
+      var clN = 14, clLip = [];
+      for (var ci3 = 0; ci3 <= clN; ci3++) {
+        var cjag = Math.abs(Math.sin(ci3 * 1.7 + (z.seed || 3))) * 0.62
+                 + Math.abs(Math.sin(ci3 * 0.66 + (z.seed || 3) * 2)) * 0.38;
+        clLip.push([x + z.w * (ci3 / clN), y + cjag * z.h * 0.05]);
+      }
+      // 左侧岩体：一座圆肩的小石山坐在崖顶上（他刚钻出来的那个山包）。
+      // 一坑：把山脊画成「从左上斜插回崖沿」的一道楔形，收在一个尖 apex 上 ——
+      // 实拍读成「海面上插着一片黑色的帆 / 一块撕开的铁皮」，因为它只有一个尖、
+      // 两条硬直边、身上还挂着通长的斜纹（像涂花的划痕）。
+      // 正解：①山包要「两头都落回崖沿」，是个鼓包不是尖角；
+      //      ②受光在左上、背光在右下，用横向渐变给体积，不靠斜纹；
+      //      ③层理只留三五道短弧，贴着山顶的轮廓走。
+      c.globalAlpha = 1;
+      var clPk = z.w * (z.pkw == null ? 0.40 : z.pkw);
+      var clHump = [];
+      for (var pk = 0; pk <= 10; pk++) {
+        var pf = pk / 10;
+        var phy = y - clPeak * Math.sin(Math.PI * Math.pow(pf, 0.62));
+        clHump.push([x + clPk * pf, phy + Math.sin(pk * 2.1 + (z.seed || 3)) * z.h * 0.012]);
+      }
+      // 山包右肩收在沿口上：再往外伸一段会在地面上留一个黑方块（山体尾巴与
+      // 参差的沿口对不齐），实拍比硬直边更难看。收在沿口就行。
+
+      var clRock = c.createLinearGradient(x, 0, x + clPk, 0);
+      clRock.addColorStop(0, 'rgba(114,110,102,1)');
+      clRock.addColorStop(0.52, 'rgba(76,74,68,1)');
+      clRock.addColorStop(1, 'rgba(46,45,42,1)');
+      c.fillStyle = clRock;
+      c.beginPath();
+      c.moveTo(clHump[0][0], y + z.h * 0.02);
+      for (var ph = 0; ph < clHump.length; ph++) c.lineTo(clHump[ph][0], clHump[ph][1]);
+      c.lineTo(clHump[clHump.length - 1][0], y + z.h * 0.02);
+      c.closePath(); c.fill();
+      // 山脊的亮边：贴着轮廓压一条（只用一道，宽 1.8，别糊成一片白）
+      c.globalAlpha = 0.36;
+      c.strokeStyle = 'rgba(232,222,198,.95)';
+      c.lineWidth = 1.9;
+      c.beginPath();
+      for (var pk2 = 1; pk2 < clHump.length - 1; pk2++) {
+        if (pk2 === 1) c.moveTo(clHump[pk2][0], clHump[pk2][1] + 1);
+        else c.lineTo(clHump[pk2][0], clHump[pk2][1] + 1);
+      }
+      c.stroke();
+      // 石头的面：把峰的右半块压暗（边界就用山包自己的轮廓 —— 手画的折线会
+      // 一头戳出石头、斜斜地划到海面上去，实拍是两道横在海上的划痕）
+      var clPeakAt = 0;
+      for (var pf2 = 0; pf2 < clHump.length; pf2++) {
+        if (clHump[pf2][1] < clHump[clPeakAt][1]) clPeakAt = pf2;
+      }
+      c.globalAlpha = 0.24;
+      c.fillStyle = 'rgba(10,9,9,.95)';
+      c.beginPath();
+      c.moveTo(clHump[clPeakAt][0], clHump[clPeakAt][1]);
+      for (var pf3 = clPeakAt; pf3 < clHump.length; pf3++) c.lineTo(clHump[pf3][0], clHump[pf3][1]);
+      c.lineTo(clHump[clHump.length - 1][0], y + z.h * 0.02);
+      c.lineTo(clHump[clPeakAt][0], y + z.h * 0.02);
+      c.closePath(); c.fill();
+      // 山脚接线：石头坐在地上那道暗，不然山包是「贴」上去的
+      c.globalAlpha = 0.40;
+      c.strokeStyle = 'rgba(14,13,12,.95)';
+      c.lineWidth = 2.4;
+      c.beginPath();
+      c.moveTo(x, y + z.h * 0.02);
+      c.lineTo(x + clPk, y + z.h * 0.02);
+      c.stroke();
+      // 崖顶石地：远沿参差，往下越靠前越暗（近处背光）。
+      // 色偏要压冷一点：暖褐一律读成「干土坡」，海崖是灰岩。
+      c.globalAlpha = 1;
+      var clG = c.createLinearGradient(0, y, 0, y + z.h);
+      clG.addColorStop(0, 'rgba(120,116,106,1)');
+      clG.addColorStop(0.18, 'rgba(102,99,91,1)');
+      clG.addColorStop(0.58, 'rgba(74,72,66,1)');
+      clG.addColorStop(1, 'rgba(44,43,40,1)');
+      c.fillStyle = clG;
+      c.beginPath();
+      c.moveTo(clLip[0][0], clLip[0][1]);
+      for (var cli = 1; cli < clLip.length; cli++) c.lineTo(clLip[cli][0], clLip[cli][1]);
+      c.lineTo(x + z.w, y + z.h);
+      c.lineTo(x, y + z.h);
+      c.closePath(); c.fill();
+      // 沿口：先压一道暗（断口的厚度），再压一道亮（被天光照着的石灰边）
+      c.globalAlpha = 0.34;
+      c.strokeStyle = 'rgba(20,19,18,.95)';
+      c.lineWidth = 3.2;
+      c.beginPath();
+      for (var clj = 0; clj < clLip.length; clj++) {
+        if (clj === 0) c.moveTo(clLip[clj][0], clLip[clj][1] + 2.6);
+        else c.lineTo(clLip[clj][0], clLip[clj][1] + 2.6);
+      }
+      c.stroke();
+      c.globalAlpha = 0.46;
+      c.strokeStyle = 'rgba(246,240,220,.95)';
+      c.lineWidth = 1.8;
+      c.beginPath();
+      for (var clk = 0; clk < clLip.length; clk++) {
+        if (clk === 0) c.moveTo(clLip[clk][0], clLip[clk][1] - 0.6);
+        else c.lineTo(clLip[clk][0], clLip[clk][1] - 0.6);
+      }
+      c.stroke();
+      // 台面：石缝 + 碎石 + 沿口的枯草（只有一片平滑的灰，读成「地板」；
+      // 但石缝别画成一排等距竖线 —— 六道通长竖线实拍读成「爪痕」）
+      c.globalAlpha = 0.14;
+      c.strokeStyle = 'rgba(26,24,22,.95)';
+      c.lineWidth = 1.2;
+      for (var ck = 0; ck < 4; ck++) {
+        var ckx = x + z.w * (0.08 + ck * 0.24);
+        var cky = y + z.h * (0.16 + (ck % 2) * 0.10);
+        c.beginPath();
+        c.moveTo(ckx, cky);
+        c.quadraticCurveTo(ckx + 26, cky + z.h * 0.03, ckx + 58, cky + z.h * 0.055);
+        c.stroke();
+      }
+      c.globalAlpha = 0.32;
+      c.fillStyle = 'rgba(66,60,52,.95)';
+      for (var cg2 = 0; cg2 < 16; cg2++) {
+        var cgx = x + z.w * (((cg2 * 41) % 89) / 89);
+        var cgy = y + z.h * (0.10 + (((cg2 * 67) % 71) / 71) * 0.66);
+        c.beginPath();
+        c.moveTo(cgx - 3, cgy + 1.4); c.lineTo(cgx + 0.4, cgy - 2.2); c.lineTo(cgx + 3.2, cgy + 1.8);
+        c.closePath(); c.fill();
+      }
+      // 沿口的枯草：海风大，草一律往右倒；贴着断口长，顺带把「到这儿就断了」讲清楚
+      c.globalAlpha = 0.60;
+      c.strokeStyle = 'rgba(112,106,72,.95)';
+      c.lineWidth = 1.3;
+      for (var cw = 0; cw < 18; cw++) {
+        var cwf = ((cw * 29) % 97) / 97;
+        var cwx = x + z.w * cwf;
+        var cwy = clLip[Math.min(clLip.length - 1, Math.round(cwf * clN))][1] + 4;
+        for (var cb2 = 0; cb2 < 4; cb2++) {
+          c.beginPath();
+          c.moveTo(cwx, cwy);
+          c.quadraticCurveTo(cwx + 4 + cb2 * 1.8, cwy - 9 - cb2 * 2.6, cwx + 12 + cb2 * 4.2, cwy - 16 - cb2 * 3.6);
+          c.stroke();
+        }
+      }
+      // 日头在右上，崖沿这一带该是被晒着的：只铺沿口往里一小段，越往下越收。
+      // 没有这层光，整片地面是一块死灰，人像站在水泥地上。
+      c.globalAlpha = 0.12;
+      var clSun = c.createLinearGradient(0, y - 6, 0, y + z.h * 0.46);
+      clSun.addColorStop(0, 'rgba(255,248,220,1)');
+      clSun.addColorStop(0.45, 'rgba(255,244,208,.45)');
+      clSun.addColorStop(1, 'rgba(255,244,208,0)');
+      c.fillStyle = clSun;
+      c.fillRect(x, y - 6, z.w, z.h * 0.46);
+    } else if (z.kind === 'sunhole') {
+      // 圆形洞口 + 洞外的天光（ch364「那是一块巨大的山石，堵住了圆形出口」）。
+      // lit 从 0 到 1：堵着石头时只有洞口缝里漏出来的一圈白光，石头一劈开就炸满整屏。
+      // 一坑：把洞口画成一个亮圆，读成「墙上挂了一面白盘子」——
+      // 光必须「溢出来」：洞缘要有参差的岩口、内侧压一圈暗（进深），
+      // 外面再叠几道光柱和地上的一摊亮斑，才叫「光从洞口灌进来」。
+      var shR = Math.min(z.w, z.h) * 0.5;
+      var shCX = x + z.w * 0.5, shCY = y + z.h * 0.5;
+      var shLit = clamp(z.lit == null ? 1 : +z.lit, 0, 1.6);
+      var shRh = z.w * 0.5, shRv = z.h * 0.5;
+      // 岩口轮廓：带起伏的一圈（种子固定，每帧不能抖）。
+      // 点不能太少：16 点配 9px 粗边，实拍读成一枚「齿轮」，24 点才开始像凿出来的口。
+      var shN = 24, shPts = [];
+      for (var shi = 0; shi < shN; shi++) {
+        var sha = shi / shN * 6.283;
+        var shr = 1 + Math.sin(shi * 2.3 + (z.seed || 4)) * 0.055
+                    + Math.sin(shi * 1.07 + (z.seed || 4) * 2) * 0.035;
+        shPts.push([shCX + Math.cos(sha) * shRh * shr, shCY + Math.sin(sha) * shRv * shr]);
+      }
+      // 洞外：一片近白的日光
+      c.globalAlpha = 1;
+      var shSky = c.createLinearGradient(0, shCY - shRv, 0, shCY + shRv);
+      shSky.addColorStop(0, 'rgba(255,255,248,1)');
+      shSky.addColorStop(0.50, 'rgba(255,253,238,1)');
+      shSky.addColorStop(1, 'rgba(246,240,214,1)');
+      c.fillStyle = shSky;
+      c.beginPath();
+      c.moveTo(shPts[0][0], shPts[0][1]);
+      for (var shp2 = 1; shp2 < shN; shp2++) c.lineTo(shPts[shp2][0], shPts[shp2][1]);
+      c.closePath(); c.fill();
+      // 进深：贴内缘一圈暗，天才在「外头、有距离」
+      var shIn = c.createRadialGradient(shCX, shCY, shR * 0.42, shCX, shCY, shR * 0.98);
+      shIn.addColorStop(0, 'rgba(30,28,26,0)');
+      shIn.addColorStop(1, 'rgba(24,22,20,' + (0.52 * Math.min(1, shLit * 1.4)) + ')');
+      c.fillStyle = shIn;
+      c.beginPath();
+      c.moveTo(shPts[0][0], shPts[0][1]);
+      for (var shp3 = 1; shp3 < shN; shp3++) c.lineTo(shPts[shp3][0], shPts[shp3][1]);
+      c.closePath(); c.fill();
+      // 岩口：厚暗边（岩石的厚度）。破口是「凿」出来的，齿要小、要密，边不能太粗。
+      c.strokeStyle = 'rgba(14,13,14,1)';
+      c.lineWidth = 6.5;
+      c.beginPath();
+      c.moveTo(shPts[0][0], shPts[0][1]);
+      for (var shp4 = 1; shp4 < shN; shp4++) c.lineTo(shPts[shp4][0], shPts[shp4][1]);
+      c.closePath(); c.stroke();
+      // 光柱：从洞口往右下斜灌。叠加混合，否则是一根灰柱。
+      var shPrev = c.globalCompositeOperation;
+      c.globalCompositeOperation = 'lighter';
+      var shBands = [1.00, 0.84, 0.68, 0.52, 0.36];
+      for (var shb = 0; shb < shBands.length; shb++) {
+        var shbW = shBands[shb];
+        c.globalAlpha = 0.085 * clamp(shLit, 0, 1);
+        var shBeam = c.createLinearGradient(0, shCY - shRv * 0.4, 0, y + z.h * 1.9);
+        shBeam.addColorStop(0, 'rgba(255,252,226,.78)');
+        shBeam.addColorStop(0.55, 'rgba(252,246,214,.46)');
+        shBeam.addColorStop(1, 'rgba(248,238,200,0)');
+        c.fillStyle = shBeam;
+        c.beginPath();
+        c.moveTo(shCX - shRh * 0.52 * shbW, shCY - shRv * 0.30 * shbW);
+        c.lineTo(shCX + shRh * 0.46 * shbW, shCY - shRv * 0.24 * shbW);
+        c.lineTo(shCX + shRh * 0.98 * shbW, y + z.h * 1.9);
+        c.lineTo(shCX - shRh * 0.30 * shbW, y + z.h * 1.9);
+        c.closePath(); c.fill();
+      }
+      // 地上的亮斑：把画布按扁率缩一下再画正圆渐变（见 skylight 的同一条坑）
+      var shPoolRx = z.w * 0.78, shPoolRy = z.h * 0.085;
+      c.save();
+      c.translate(shCX + z.w * 0.10, y + z.h * 1.88);
+      c.scale(1, shPoolRy / shPoolRx);
+      c.globalAlpha = 0.42 * clamp(shLit, 0, 1);
+      var shPool = c.createRadialGradient(0, 0, 2, 0, 0, shPoolRx);
+      shPool.addColorStop(0, 'rgba(255,250,224,1)');
+      shPool.addColorStop(0.40, 'rgba(252,242,200,.54)');
+      shPool.addColorStop(1, 'rgba(250,238,196,0)');
+      c.fillStyle = shPool;
+      c.beginPath(); c.arc(0, 0, shPoolRx, 0, 6.283); c.fill();
+      c.restore();
+      c.globalCompositeOperation = shPrev;
+      // 洞口缝里漏出来的那圈光：石头堵着时全靠它，人才知道外面是白天。
+      // 不能描细边（描粗是一圈白边框 = 镶银边镜子；描细又被后面盖上去的巨石吞没）。
+      // 正解：在洞口边缘「外」画一圈实体亮环（0.86~1.42 半径），不透明、近纯白 ——
+      // 巨石（比洞口大）盖上去后，它四周自然露出这圈白光，读成「石头卡在一个亮口上」。
+      // lighter 半透明晕会被洞壁的暗色吞掉（实拍：只剩一圈模糊灰晕，看不出光）。
+      if (shLit < 0.9) {
+        c.globalCompositeOperation = shPrev;
+        c.globalAlpha = 1;
+        var shRimA = (0.9 - shLit) * 0.92;
+        var shRim = c.createRadialGradient(shCX, shCY, shR * 0.84, shCX, shCY, shR * 1.38);
+        shRim.addColorStop(0, 'rgba(255,253,230,' + shRimA + ')');
+        shRim.addColorStop(0.40, 'rgba(255,250,214,' + (shRimA * 0.82) + ')');
+        shRim.addColorStop(1, 'rgba(255,246,200,0)');
+        c.fillStyle = shRim;
+        c.beginPath(); c.arc(shCX, shCY, shR * 1.38, 0, 6.283); c.fill();
+      }
+    } else if (z.kind === 'boulder') {
+      // 堵住出口的巨石（ch364「那是一块巨大的山石，堵住了圆形出口」）。
+      // 一坑：轮廓半径只抖 ±10% 再按椭圆连曲线 → 画出来是一颗「胶囊 / 药丸」，
+      // 抹平了棱角就不叫石头。石头是靠「面」认出来的：点数少（9 点）、半径抖得狠
+      // （0.78~1.00）、顶点之间一律直线，再按「朝左上的面亮、朝右下的面暗」逐面填色，
+      // 一块有体积的岩块就出来了，一根描边线都不用。
+      var boN = 11, boPts = [];
+      for (var bi = 0; bi < boN; bi++) {
+        // 角度也要抖：等分角度 + 只抖半径，11 个点连起来仍旧是一个正多边形，
+        // 实拍读成「一块磨圆的石饼」。只有角与半径一起乱，轮廓才有凹有凸。
+        var ba = (bi + (Math.sin(bi * 3.7 + (z.seed || 6)) * 0.34)) / boN * 6.283 - 0.42;
+        var br = 0.74 + Math.abs(Math.sin(bi * 2.31 + (z.seed || 6))) * 0.26;
+        boPts.push([x + z.w * 0.5 + Math.cos(ba) * z.w * 0.5 * br,
+                    y + z.h * 0.5 + Math.sin(ba) * z.h * 0.5 * br]);
+      }
+      var boCx = x + z.w * 0.5, boCy = y + z.h * 0.5;
+      // 石头的投影：它挡在洞口前面，身后那圈光被它压掉一块，不然石头是「贴」上去的
+      // （露天场景阴影给淡一点：地面本来就暗，0.42 压下去石头成了地上的一个坑）
+      c.globalAlpha = z.shadowA == null ? 0.42 : +z.shadowA;
+      c.fillStyle = 'rgba(12,11,10,.95)';
+      c.beginPath();
+      c.ellipse(boCx + z.w * 0.06, boCy + z.h * 0.07, z.w * 0.54, z.h * 0.50, 0, 0, 6.283);
+      c.fill();
+      c.globalAlpha = 1;
+      c.fillStyle = z.pale ? 'rgba(118,111,99,1)' : 'rgba(96,88,76,1)';
+      c.beginPath();
+      c.moveTo(boPts[0][0], boPts[0][1]);
+      for (var bp2 = 1; bp2 < boN; bp2++) c.lineTo(boPts[bp2][0], boPts[bp2][1]);
+      c.closePath(); c.fill();
+      // 逐面明暗：法线大致朝左上的是受光面，朝右下的是背光面
+      for (var bf = 0; bf < boN; bf++) {
+        var bp0 = boPts[bf], bp1 = boPts[(bf + 1) % boN];
+        var bmx = (bp0[0] + bp1[0]) * 0.5 - boCx;
+        var bmy = (bp0[1] + bp1[1]) * 0.5 - boCy;
+        var blit = (-bmx * 0.55 - bmy) / (z.h * 0.5 + 1);
+        c.globalAlpha = blit > 0 ? 0.06 + blit * 0.30 : 0.06 + (-blit) * 0.30;
+        c.fillStyle = blit > 0 ? 'rgba(232,220,196,.95)' : 'rgba(10,9,9,.95)';
+        c.beginPath();
+        c.moveTo(boCx, boCy);
+        c.lineTo(bp0[0], bp0[1]);
+        c.lineTo(bp1[0], bp1[1]);
+        c.closePath(); c.fill();
+      }
+      // 下缘的天光回边：石头背着一个亮口，它的下缘该被身后的光勾亮一圈，
+      // 这既是体积感，也把「外面是白天」讲出来（否则石头和洞壁同色，糊成一片）。
+      c.globalAlpha = 0.46;
+      c.strokeStyle = 'rgba(255,248,214,.95)';
+      c.lineWidth = 2.2;
+      for (var be = 0; be < boN; be++) {
+        var bep0 = boPts[be], bep1 = boPts[(be + 1) % boN];
+        var bemy = (bep0[1] + bep1[1]) * 0.5 - boCy;
+        if (bemy < z.h * 0.08) continue;            // 只描法线朝下（朝光口）的那几段
+        c.beginPath(); c.moveTo(bep0[0], bep0[1]); c.lineTo(bep1[0], bep1[1]); c.stroke();
+      }
+      // 裂：两三道斜着切过石面的暗纹（横纹会把它画成一只木桶）
+      c.globalAlpha = 0.30;
+      c.strokeStyle = 'rgba(14,13,12,.95)';
+      c.lineWidth = 1.6;
+      for (var bcr = 0; bcr < 3; bcr++) {
+        var bcx0 = boCx + (bcr - 1) * z.w * 0.16;
+        c.beginPath();
+        c.moveTo(bcx0 - z.w * 0.10, boCy - z.h * 0.30);
+        c.lineTo(bcx0 + z.w * 0.16, boCy + z.h * 0.26);
+        c.stroke();
+      }
+      // 外轮廓：不描边（洞窟里描近黑边，衬在洞口白光上反成浅色贴纸边；
+      // 描浅色受光沿，就是一圈「银边」）。石头靠两样和洞壁区分：
+      // ① 底部压一道与洞壁同色的落地影（石头「坐」在岩壁上，不是浮着）；
+      // ② 逐面明暗本身已经勾出了棱，再描就是画蛇添足。
+      c.globalAlpha = 0.5;
+      c.fillStyle = 'rgba(12,11,12,.95)';
+      c.beginPath();
+      c.moveTo(boPts[0][0], boPts[0][1]);
+      for (var be2 = 1; be2 < boN; be2++) c.lineTo(boPts[be2][0], boPts[be2][1]);
+      c.closePath();
+      c.save();
+      c.clip();
+      c.fillRect(boCx - z.w * 0.62, boCy + z.h * 0.06, z.w * 1.24, z.h * 0.62);
+      c.restore();
+    } else if (z.kind === 'boat') {
+      // 顾家巨舟（ch365「长达数丈的巨鱼」「船体竟然没有一根桅杆和一条船帆，
+      // 而在船头处，有十几只…巨大鱼类，在拉着此船飞驰前进」）。
+      // 这艘船的形状本身就是剧情：**绝不画桅杆、绝不画帆** —— 画了就与原著相反
+      // （旧台词「一道巨帆从海面驶来」正是这么写错的）。
+      // 三件东西撑起「巨舟」：翘起来的船首（鱼在拉它）、两层的舱楼与一排小窗、
+      // 船首底下的白浪。拖鱼与缆绳单算：鱼在前、绳绷直，才读得出谁拉着谁。
+      var boW = z.w, boH = z.h;
+      var boBowL = z.bow !== 'right';
+      var boPx = function (f) { return boBowL ? x + boW * f : x + boW * (1 - f); };
+      var boGun = y + boH * 0.40;            // 舷缘（甲板面）所在的高度
+      // 船体：一坑是「舷缘一条横线 + 底下一道弧」，画出来是一只浴缸 / 一条渡船。
+      // 海船的辨识点是**舷弧**（sheer）—— 船首高高翘起、中段沉下去、船尾再抬一点，
+      // 再加一条深色水线。三样齐了才有「巨舟」的分量。
+      c.globalAlpha = 1;
+      var boHull = c.createLinearGradient(0, boGun - boH * 0.48, 0, boGun + boH * 0.58);
+      boHull.addColorStop(0, 'rgba(112,84,56,1)');
+      boHull.addColorStop(0.42, 'rgba(76,56,37,1)');
+      boHull.addColorStop(1, 'rgba(34,25,17,1)');
+      c.fillStyle = boHull;
+      c.beginPath();
+      c.moveTo(boPx(0.00), boGun - boH * 0.48);                       // 船首尖（高翘）
+      c.quadraticCurveTo(boPx(0.06), boGun - boH * 0.22, boPx(0.13), boGun - boH * 0.06);
+      c.lineTo(boPx(0.30), boGun + boH * 0.00);                       // 舷弧最低处
+      c.lineTo(boPx(0.76), boGun - boH * 0.01);
+      c.lineTo(boPx(0.94), boGun - boH * 0.05);
+      // 船尾要是一块平的尾封板，不是一个尖：f=1.00 与 f=0.99 之间跨 0.46h，
+      // 收出来是一根竖着的刃（实拍读成「船尾挂了一把镰刀」）
+      c.lineTo(boPx(1.00), boGun - boH * 0.11);                       // 尾楼角
+      c.lineTo(boPx(1.00), boGun + boH * 0.30);                       // 尾封板
+      c.quadraticCurveTo(boPx(0.62), boGun + boH * 0.60, boPx(0.09), boGun + boH * 0.44);
+      c.closePath(); c.fill();
+      // 舷缘的亮木条：一道通长的受光边，船才有「边」
+      c.globalAlpha = 0.32;
+      c.strokeStyle = 'rgba(216,186,140,.95)';
+      c.lineWidth = 2.8;
+      c.beginPath();
+      c.moveTo(boPx(0.02), boGun - boH * 0.30);
+      c.quadraticCurveTo(boPx(0.07), boGun - boH * 0.16, boPx(0.14), boGun - boH * 0.055);
+      c.lineTo(boPx(0.30), boGun - boH * 0.004);
+      c.lineTo(boPx(0.76), boGun - boH * 0.014);
+      c.lineTo(boPx(0.94), boGun - boH * 0.054);
+      c.stroke();
+      // 水线：船身没在水里的那一段压深（没有它，船像搁在蓝纸上的模型）
+      c.globalAlpha = 0.42;
+      c.fillStyle = 'rgba(24,20,16,.95)';
+      c.beginPath();
+      c.moveTo(boPx(0.10), boGun + boH * 0.22);
+      c.quadraticCurveTo(boPx(0.60), boGun + boH * 0.32, boPx(0.99), boGun + boH * 0.16);
+      c.lineTo(boPx(0.99), boGun + boH * 0.31);
+      c.quadraticCurveTo(boPx(0.62), boGun + boH * 0.61, boPx(0.09), boGun + boH * 0.45);
+      c.closePath(); c.fill();
+      // 船身的板缝：顺着舷弧走，不是横平竖直线
+      c.globalAlpha = 0.16;
+      c.strokeStyle = 'rgba(22,16,12,.95)';
+      c.lineWidth = 1.3;
+      for (var bh = 0; bh < 3; bh++) {
+        var bho = 0.10 + bh * 0.12;
+        c.beginPath();
+        c.moveTo(boPx(0.09), boGun + boH * bho);
+        c.quadraticCurveTo(boPx(0.60), boGun + boH * (bho + 0.10), boPx(0.98), boGun + boH * (bho - 0.02));
+        c.stroke();
+      }
+      // 舱楼：两层，一排排小窗（「船舱内四通八达」是全船最显眼的体量）
+      var boCabY = boGun - boH * 0.38;
+      c.globalAlpha = 0.98;
+      var boCab = c.createLinearGradient(0, boCabY, 0, boGun);
+      boCab.addColorStop(0, 'rgba(102,78,52,1)');
+      boCab.addColorStop(1, 'rgba(62,46,30,1)');
+      c.fillStyle = boCab;
+      c.fillRect(boPx(0.24), boCabY, Math.abs(boPx(0.96) - boPx(0.24)), boGun - boCabY);
+      // 立柱：窗与窗之间要有木柱，否则一排黑方格读成「集装箱的开口」
+      c.globalAlpha = 0.34;
+      c.fillStyle = 'rgba(36,26,16,.95)';
+      for (var bcol = 0; bcol < 8; bcol++) {
+        c.fillRect(boPx(0.255 + bcol * 0.089), boCabY, Math.max(2, boW * 0.006), boGun - boCabY);
+      }
+      // 檐口：一道出挑的横木（屋顶压边，防止舱楼读成一块方箱子）
+      c.globalAlpha = 0.92;
+      c.fillStyle = 'rgba(38,28,18,1)';
+      c.fillRect(boPx(0.21), boCabY - boH * 0.045, Math.abs(boPx(0.99) - boPx(0.21)), boH * 0.05);
+      c.globalAlpha = 0.28;
+      c.strokeStyle = 'rgba(222,198,156,.95)';
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.moveTo(boPx(0.21), boCabY - boH * 0.048);
+      c.lineTo(boPx(0.99), boCabY - boH * 0.048);
+      c.stroke();
+      // 两层窗：上面一排小、下面一排大
+      for (var br2 = 0; br2 < 2; br2++) {
+        var bwRowY = boCabY + boH * (0.055 + br2 * 0.135);
+        var bwH = boH * (0.055 + br2 * 0.020);
+        for (var bw = 0; bw < 7; bw++) {
+          var bwf = 0.285 + bw * 0.093;
+          var bwX = boPx(bwf);
+          var bwW = boW * (0.038 + br2 * 0.010);
+          c.globalAlpha = 0.86;
+          c.fillStyle = 'rgba(28,24,20,.95)';
+          c.fillRect(bwX - bwW * 0.5, bwRowY, bwW, bwH);
+          // 窗里透出的灯色：舱里住着人
+          c.globalAlpha = 0.34;
+          c.fillStyle = 'rgba(246,196,110,.95)';
+          c.fillRect(bwX - bwW * 0.5 + 1, bwRowY + 1, bwW - 2, Math.max(1, bwH * 0.42));
+        }
+      }
+      // 舱顶的一支小旗：认得出是「顾家的船」，又不是桅杆（杆只有半人高）
+      var boFlX = boPx(0.52), boFlY = boCabY - boH * 0.045;
+      c.globalAlpha = 0.9;
+      c.strokeStyle = 'rgba(40,30,20,.95)';
+      c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(boFlX, boFlY); c.lineTo(boFlX, boFlY - boH * 0.12); c.stroke();
+      c.globalAlpha = 0.62;
+      c.fillStyle = 'rgba(176,60,52,.95)';
+      c.beginPath();
+      c.moveTo(boFlX, boFlY - boH * 0.12);
+      c.lineTo(boFlX + boW * 0.075, boFlY - boH * 0.095);
+      c.lineTo(boFlX, boFlY - boH * 0.062);
+      c.closePath(); c.fill();
+      // 拖鱼与缆绳：鱼在船首前头的水里，绳从船首尖拉过去，必须绷直
+      var boTow = z.tow == null ? 3 : Math.round(z.tow);
+      var boWaterY = boGun + boH * 0.46;               // 吃水线：鱼得在水里，不能在船舷上
+      for (var bt = 0; bt < boTow; bt++) {
+        // 间距要大于鱼身长（0.176 个船宽）：挨太近三两条就叠成一堆石头
+        var btX = boPx(-0.05 - bt * 0.19);             // 越靠后的鱼离船首越远
+        var btY = boWaterY + boH * (0.05 + (bt % 2) * 0.045);
+        // 绳
+        c.globalAlpha = 0.44;
+        c.strokeStyle = 'rgba(226,206,168,.95)';
+        c.lineWidth = 1.3;
+        c.beginPath();
+        c.moveTo(boPx(0.015), boGun + boH * 0.02);
+        c.quadraticCurveTo((boPx(0.015) + btX) * 0.5, btY - boH * 0.10, btX, btY - boH * 0.01);
+        c.stroke();
+        // 鱼身：头大、口里满排尖牙、尾鳍摆动
+        var btDir = boBowL ? -1 : 1;
+        c.globalAlpha = 0.92;
+        c.fillStyle = 'rgba(74,86,96,.95)';
+        c.beginPath();
+        c.moveTo(btX, btY - boH * 0.052);
+        c.quadraticCurveTo(btX + btDir * boW * 0.086, btY - boH * 0.086,
+                           btX + btDir * boW * 0.176, btY + boH * 0.006);
+        c.quadraticCurveTo(btX + btDir * boW * 0.084, btY + boH * 0.066, btX, btY + boH * 0.044);
+        c.closePath(); c.fill();
+        // 腹线：一道浅色的肚子，鱼才有正反（全暗一块读成石头）
+        c.globalAlpha = 0.40;
+        c.strokeStyle = 'rgba(196,212,222,.95)';
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.moveTo(btX + btDir * boW * 0.020, btY + boH * 0.030);
+        c.quadraticCurveTo(btX + btDir * boW * 0.090, btY + boH * 0.050,
+                           btX + btDir * boW * 0.160, btY + boH * 0.014);
+        c.stroke();
+        // 尾鳍
+        c.beginPath();
+        c.moveTo(btX, btY - boH * 0.006);
+        c.lineTo(btX - btDir * boW * 0.040, btY - boH * 0.040);
+        c.lineTo(btX - btDir * boW * 0.030, btY + boH * 0.034);
+        c.closePath(); c.fill();
+        // 口与牙
+        c.globalAlpha = 0.72;
+        c.strokeStyle = 'rgba(244,246,242,.95)';
+        c.lineWidth = 1.1;
+        c.beginPath();
+        c.moveTo(btX + btDir * boW * 0.170, btY - boH * 0.008);
+        c.lineTo(btX + btDir * boW * 0.100, btY + boH * 0.018);
+        c.stroke();
+        c.globalAlpha = 0.9;
+        c.fillStyle = 'rgba(255,255,250,.95)';
+        for (var btz = 0; btz < 3; btz++) {
+          var btfx = btX + btDir * boW * (0.164 - btz * 0.020);
+          var btfy = btY - boH * 0.007 + boH * 0.007 * btz;
+          c.beginPath();
+          c.moveTo(btfx, btfy); c.lineTo(btfx - btDir * 2.2, btfy + 3.2); c.lineTo(btfx + btDir * 1.2, btfy + 1.4);
+          c.closePath(); c.fill();
+        }
+      }
+      // 船首的白浪：船在走，鱼在拉，浪是唯一动起来的东西
+      c.globalAlpha = 0.62;
+      c.fillStyle = 'rgba(240,248,248,.95)';
+      c.beginPath();
+      c.ellipse(boPx(0.02), boWaterY + boH * 0.055, boW * 0.055, boH * 0.026, 0, 0, 6.283);
+      c.fill();
+      c.globalAlpha = 0.34;
+      for (var bw2 = 0; bw2 < 4; bw2++) {
+        c.beginPath();
+        c.ellipse(boPx(0.16 + bw2 * 0.13), boWaterY + boH * (0.075 + (bw2 % 2) * 0.02),
+                  boW * 0.070, boH * 0.018, 0, 0, 6.283);
+        c.fill();
+      }
+      // 船尾的浪迹：往船尾方向拉长的一条
+      c.globalAlpha = 0.30;
+      c.beginPath();
+      c.ellipse(boPx(1.06), boWaterY + boH * 0.085, boW * 0.10, boH * 0.022, 0, 0, 6.283);
+      c.fill();
     }
     c.restore();
   }
@@ -4458,6 +5584,37 @@
       ctx.beginPath(); ctx.ellipse(0, -6 - f * 2, 1.5, 3 * f, 0, 0, 6.283); ctx.fill();
       ctx.globalAlpha *= 0.34 * f;
       ctx.beginPath(); ctx.arc(0, -7, 8 + f * 4, 0, 6.283); ctx.stroke();
+    },
+    moonstone: function (t) {       // 月光石：ch364「从储物袋中摸出了块月光石，屋内变得清晰可见了」
+      // 一件「照明的东西」，但不是火 —— 冷白、没有焰、光晕是圆的。
+      // 一坑：画成一颗发光的小圆球，读成「手里捏着一颗珠子」；
+      // 石头得有形（斜放的六面体），光要从石头里透出来而不是围着它转。
+      var g2 = 0.74 + Math.abs(Math.sin(t * 1.6)) * 0.26;
+      // 外晕：冷白，两层
+      ctx.globalAlpha *= 0.30 * g2;
+      var mg = ctx.createRadialGradient(0, -3, 1, 0, -3, 26);
+      mg.addColorStop(0, 'rgba(232,244,250,.9)');
+      mg.addColorStop(0.42, 'rgba(196,224,240,.34)');
+      mg.addColorStop(1, 'rgba(180,214,236,0)');
+      ctx.fillStyle = mg;
+      ctx.beginPath(); ctx.arc(0, -3, 26, 0, 6.283); ctx.fill();
+      // 石身：一块斜放的六面体（顶面亮、侧面暗），石头才有块头
+      ctx.globalAlpha *= 1.0;
+      ctx.fillStyle = 'rgba(214,232,240,.92)';
+      ctx.strokeStyle = 'rgba(120,152,172,.95)';
+      ctx.beginPath();
+      ctx.moveTo(-4.4, -7.2); ctx.lineTo(2.6, -9.2); ctx.lineTo(5.0, -4.2); ctx.lineTo(-1.6, -1.4);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // 侧面（压暗一档，才有厚度）
+      ctx.globalAlpha *= 0.55;
+      ctx.fillStyle = 'rgba(140,178,200,.95)';
+      ctx.beginPath();
+      ctx.moveTo(-1.6, -1.4); ctx.lineTo(5.0, -4.2); ctx.lineTo(4.4, -0.6); ctx.lineTo(-1.0, 1.6);
+      ctx.closePath(); ctx.fill();
+      // 透出来的光：石心一点近白
+      ctx.globalAlpha *= 1.5;
+      ctx.fillStyle = 'rgba(252,254,255,.95)';
+      ctx.beginPath(); ctx.ellipse(0.4, -5.4, 1.7, 1.2, -0.3, 0, 6.283); ctx.fill();
     },
     ember: function (t) {           // 地火之灵：炉口翻上来的一团赤红火球（zhuji 收场）
       // 只描一个红圈读成「一个洞」。要有芯（近白）、有焰（橙红）、有热晕、有溅出来的火星。
