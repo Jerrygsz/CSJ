@@ -41,11 +41,11 @@ const REN_NAMES = ['sanshu','wuyan','yuetangzhu','wanghufa','zhangjun','wumingru
   'shenzhongshan','qianjin','fanju','shensan','xiaojinzhi','ouyangfeitian',
   'mashibo','yuzhishi',
   'yeshishu','yanling','chenpangzi',
-  'wangchangqing','gudongzhu'];
+  'wangchangqing','gudongzhu','jinqing'];
 const CROWD_NAMES = ['cunfu','cunpo','zayi','xiaofan','tanzhu','huojie','kuli','chefu','chuanfu',
   'shusheng','daoshi','heshang','tongzi','jintongzi','tiewei','peijiu1','peijiu2'];
 const REN1 = REN_NAMES.slice(0, 25), REN2 = REN_NAMES.slice(25, 37), REN3 = REN_NAMES.slice(37, 43);
-const REN4 = REN_NAMES.slice(43, 47), REN5 = REN_NAMES.slice(47, 53), REN6 = REN_NAMES.slice(53, 55), REN7 = REN_NAMES.slice(55, 58), REN8 = REN_NAMES.slice(58);
+const REN4 = REN_NAMES.slice(43, 47), REN5 = REN_NAMES.slice(47, 53), REN6 = REN_NAMES.slice(53, 55), REN7 = REN_NAMES.slice(55, 58), REN8 = REN_NAMES.slice(58, 60), REN9 = REN_NAMES.slice(60);
 ok(REN1.every(n => src.includes("name: '" + n + "'")),
    '第一批 25 位人界具名人物全部登记（按原著考据）', null);
 ok(REN2.every(n => src.includes("name: '" + n + "'")) && REN2.length === 12,
@@ -75,6 +75,10 @@ ok(REN7.every(n => src.includes("name: '" + n + "'")) && REN7.length === 3,
 // 两位都是原著具名，拿路人图顶这场戏就废了。
 ok(REN8.every(n => src.includes("name: '" + n + "'")) && REN8.length === 2,
    '第九批 2 位乱星海巨舟人物全部登记（ch365 考据）', REN8);
+// 第十批：乱星海·古修遗址（ch416）。金青是住韩立附近的正派结丹修士，邀他破古修遗址残阵，
+// 与胡月同发现两颗古珠 —— 具名人，缺一张那场「破阵会面」就少一人。
+ok(REN9.every(n => src.includes("name: '" + n + "'")) && REN9.length === 1,
+   '第十批 1 位古修遗址结丹修士金青登记（ch416 考据）', REN9);
 ok(CROWD_NAMES.every(n => src.includes("name: '" + n + "'")) && CROWD_NAMES.length === 17,
    '第一批 15 类路人 / 群众 + 2 名陪酒女子全部登记', null);
 ok(!REN_NAMES.concat(CROWD_NAMES).some(n => ['wangxia','wulong','maliang'].includes(n))
@@ -124,9 +128,9 @@ const probe = await page.evaluate(() => {
   const meanDrop = jinSat.reduce((a, b) => a + b, 0) / jinSat.length - inkSat.reduce((a, b) => a + b, 0) / inkSat.length;
   return { count: all.length, same, blanks, dimSame: JSON.stringify(dimJin) === JSON.stringify(dimInk), meanDrop };
 });
-ok(probe.count === 77, '图鉴 77 项（60 具名 + 17 路人）', probe.count);
+ok(probe.count === 78, '图鉴 78 项（61 具名 + 17 路人）', probe.count);
 ok(probe.same.length === 0, '金皮 / 墨皮取到两份不同画布', probe.same.slice(0, 4));
-ok(probe.blanks.length === 0, '77 张全部非空白（墨皮也画得出）', probe.blanks.slice(0, 6));
+ok(probe.blanks.length === 0, '78 张全部非空白（墨皮也画得出）', probe.blanks.slice(0, 6));
 ok(probe.dimSame, '墨化不改像素尺寸', null);
 ok(probe.meanDrop > 0.04, '墨皮平均饱和度显著下降（墨阶重绘真生效）', probe.meanDrop.toFixed(3));
 

@@ -659,6 +659,27 @@
         { id:7, t:22.2, dur:3.6, scene:'herb', actors:[['hanli','L']], fx:'ink', li: 44,
           cam:{ z:[1.22,1.00], x:[-6,-8], y:[-3,0] } }
       ]
+    },
+    // 6 拍，台词索引对齐 MAP_STORIES.guxiu（26 句）；cave/sea 底景轮换。
+    // 这只是「主画布剧情层不可用时」的旧插画兜底，正常玩家走 StoryStage 的 guxiu 段。
+    guxiu: {
+      title: '卷三 · 魔道入侵', sub: '古修遗址 · 封灵柱 · 玄骨', seal: '破阵',
+      shots: [
+        { id:0, t:0,    dur:2.6, kind:'chapter', scene:'sea', fx:'unroll',
+          cam:{ z:[1.00,1.04], x:[0,-4], y:[0,0] }, label:'卷三 · 魔道入侵' },
+        { id:1, t:2.6,  dur:3.2, scene:'sea', actors:[['hanli','L'],['jinqing','R']], fx:'ink', li: 0,
+          cam:{ z:[1.04,1.08], x:[-4,-8], y:[0,-3] } },
+        { id:2, t:5.8,  dur:3.0, scene:'forest', actors:[['hanli','L'],['quhun','R']], fx:'dim', li: 6,
+          cam:{ z:[1.08,1.12], x:[-8,-4], y:[-3,-5] } },
+        { id:3, t:8.8,  dur:3.2, scene:'cave', actors:[['hanli','L'],['quhun','R']], fx:'ink', li: 12,
+          cam:{ z:[1.12,1.16], x:[-4,0], y:[-5,-2] } },
+        { id:4, t:12.0, dur:3.2, scene:'cave', actors:[['hanli','L']], fx:'glow', li: 18,
+          cam:{ z:[1.16,1.20], x:[0,4], y:[-2,-4] } },
+        { id:5, t:15.2, dur:3.4, scene:'cave', actors:[['hanli','L'],['quhun','R']], fx:'dim', li: 20,
+          cam:{ z:[1.20,1.16], x:[4,-2], y:[-4,-1] } },
+        { id:6, t:18.6, dur:3.4, scene:'cave', actors:[['hanli','L']], fx:'roll', li: 24,
+          cam:{ z:[1.16,1.22], x:[-2,-6], y:[-1,-3] } }
+      ]
     }
   };
   var curMap = 'qixuan', SHOTS = CUTSCENES.qixuan.shots;

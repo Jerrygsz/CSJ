@@ -153,7 +153,16 @@ const shots = [
   ['haian', '擅自靠近此山者，杀', 0.45, 'hx-threaten'],
   ['haian', '药园花树下银球', 0.45, 'hx-ball'],
   ['haian', '非但不死还吞火', 0.45, 'hx-split'],
-  ['haian', '玉匣装走', 0.45, 'hx-web']
+  ['haian', '玉匣装走', 0.45, 'hx-web'],
+  // label 故意比目标画面早一两拍：skipStory 推进时会连带跑掉后面几步，
+  // 写目标那一拍反而会拍到它的下一拍（fade / cam 过渡）。
+  ['guxiu', '金青找上门，古珠藏图样', 0.45, 'gx-meet'],
+  ['guxiu', '狂风飞沙，落在石屋前', 0.45, 'gx-house'],
+  ['guxiu', '阵后立着封灵柱', 0.45, 'gx-pillar'],
+  ['guxiu', '黑洞开着，石阶往下', 0.45, 'gx-hole'],
+  ['guxiu', '水池边半躺一具骸骨', 0.45, 'gx-bone'],
+  ['guxiu', '走一刻钟，方形大厅', 0.45, 'gx-lotus'],
+  ['guxiu', '骸骨一阵模糊，指骨动了一下', 0.45, 'gx-ghost']
 ];
 
 const b = await chromium.launch({ channel: 'chrome' });

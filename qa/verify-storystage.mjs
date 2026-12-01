@@ -74,7 +74,7 @@ vm.runInNewContext(fs.readFileSync(join(root, 'js', 'maps.js'), 'utf8'), sandbox
   // 从 late.js 里按 [ ] 配平切出数组字面量（跳过单引号字符串里的括号）。
   // 每加一段后期台词就把它加到这个清单里 —— 漏一个，对应的段在沙箱里就是空的，
   // 断言会报「stories.xxx 为空」，看起来像台词没写。
-  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian'];
+  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu'];
   for (const key of CUT_KEYS) {
     const KEY = '    ' + key + ': [';
     const at = lateSrc.indexOf(KEY);
@@ -98,7 +98,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -862,6 +862,52 @@ for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', '
     // 天劫异象过后要收场：lit 回到 0，别让乌云永远罩着
     ok(st.steps.some(s => s.t === 'zone' && s.lit === 0 && /天劫|异象/.test(s.name || '')),
        '凤鸣霞光之后天劫异象要收（lit→0 回到晴天），别让乌云永远罩着荒山', null);
+  } else if (id === 'guxiu') {
+    // 主线第十六图：古修遗址·玄骨（ch416~423）。boss 图 intro（intro:guxiu 通道），
+    // 四场一条长带：荒岛土山石屋会面 → 封灵柱大阵 → 地洞大厅七霞莲与骸骨 → 骸骨异动。
+    // 玄骨夺舍曲魂、取锦帕残图这段留给 outro（guxiu_out），intro 不写夺舍 —— 这是全段最不能写错的一点。
+    const gxTxt = (stories.guxiu || []).map(l => l[1]).join('');
+    ok(/封灵柱/.test(gxTxt) && /转三圈|三圈/.test(gxTxt),
+       'ch421 封灵柱硬点：两丈巨柱、巨力转三圈放倒', null);
+    ok(/曲魂/.test(gxTxt) && /巨力|推倒|放倒/.test(gxTxt),
+       'ch421 曲魂施巨力符推柱（韩立暗吩咐，曲魂主动揽下）', null);
+    ok(/七霞莲/.test(gxTxt) && /千年石乳|石乳/.test(gxTxt),
+       'ch422 七霞莲 + 千年石乳池硬点', null);
+    ok(/骸骨/.test(gxTxt) && /翠绿小箭|绿小箭/.test(gxTxt),
+       'ch422 洁白骸骨头颅插翠绿小箭钉地', null);
+    ok(/绿影/.test(gxTxt) && /玄魂之体/.test(gxTxt),
+       'ch423 绿影（玄魂之体）窜出扑人', null);
+    ok(/金青/.test(gxTxt) && /胡月/.test(gxTxt) && /石蝶/.test(gxTxt),
+       'ch416~417 人物硬点：金青（邀约）+ 胡月/石蝶（会面）都到场', null);
+    ok(/荒岛|方圆千里|土黄/.test(gxTxt),
+       'ch418 地理硬点：荒岛方圆千里、土黄无树无灵脉', null);
+    ok(!/夺舍/.test(gxTxt) && !/锦帕|残图/.test(gxTxt),
+       'intro 不写夺舍曲魂、不写锦帕残图 —— 那段留给 outro（guxiu_out），避免与 boss 战后重复', null);
+    // 地形：封灵柱 / 骸骨 / 七霞莲 三件新地形都要有
+    ok(kinds.includes('sealpillar') && kinds.includes('skeleton') && kinds.includes('qixialian'),
+       '新增三件地形：sealpillar（封灵柱）+ skeleton（洁白骸骨）+ qixialian（七霞莲）', kinds);
+    ok(kinds.includes('array') && kinds.includes('cavern') && kinds.includes('cavefloor'),
+       '封印大阵（array）+ 地洞大厅（cavern+cavefloor）都有对应地形', kinds);
+    // 封灵柱是「推倒」的：lit 从 0（立着）到 1（放倒），不是一开始就倒着
+    const gxPillar = st.zones.filter(z => z.kind === 'sealpillar');
+    ok(gxPillar.length === 1 && gxPillar[0].lit === 0,
+       '封灵柱开场 lit=0（立着），由曲魂在戏里推倒 —— 不是一进图就倒着', gxPillar.map(z => z.lit));
+    ok(st.steps.some(s => s.t === 'zone' && s.lit === 1 && /封灵柱/.test(s.name || '')),
+       '曲魂推柱要真触发（zone lit→1），不能只靠台词说「推倒」', null);
+    // 骸骨是「异动」的：lit 从 0（静静半躺）到 1（眼眶点绿、指骨颤），不是一进图就动
+    const gxSk = st.zones.filter(z => z.kind === 'skeleton');
+    ok(gxSk.length >= 2 && gxSk.some(z => z.lit === 0),
+       '骸骨开场 lit=0（静静半躺），异动那一下才点绿（ch423「骸骨忽然一阵模糊」）', gxSk.map(z => z.lit));
+    ok(st.steps.some(s => s.t === 'zone' && s.lit === 1 && /骸骨/.test(s.name || '')),
+       '骸骨异动要真触发（zone lit→1），不能只靠台词说「动了一下」', null);
+    // 金青 / 曲魂上精灵（韩立、曲魂、金青、胡月、石蝶、简兄六人）
+    const gxSpr = st.actors.map(a => a.spr).filter(Boolean);
+    ok(gxSpr.includes('jinqing') && gxSpr.includes('quhun') && gxSpr.includes('hanli'),
+       '金青（新增精灵）+ 曲魂 + 韩立都上精灵，不是只写台词', gxSpr);
+    // 四场靠 cam dx 逐段推进（0 → 封灵柱 → 大厅 → 骸骨近景）
+    const gxCams = st.steps.filter(s => s.t === 'cam' && s.dx > 0).map(s => s.dx);
+    ok(gxCams.length >= 3 && gxCams.every((v, i) => i === 0 || v > gxCams[i - 1]) && gxCams[0] >= 700,
+       '四场靠 cam dx 逐段推进（0 → 封灵柱 → 大厅 → 骸骨），演员挪到世界另一头必须补 cam', gxCams);
   }
 }
 
@@ -901,7 +947,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }

@@ -2294,6 +2294,169 @@
         { t: 'say', li: [45], label: '收阵冲天而去' },
         { t: 'fade', from: 0, to: 1, dur: 0.7, label: '收场，接结算' }
       ]
+    },
+    guxiu: {
+      canon: '原著第三卷·魔道入侵。第416~423章（金青邀约→荒岛土山→石屋会面→封灵柱→曲魂推柱→'
+        + '地洞大厅七霞莲与骸骨→骸骨异动）。考据锚：'
+        + 'ch416：金青结丹修士、住韩立附近、为人正派，邀韩立破古修遗址残阵（还人情）；'
+        + 'ch417《以阵破阵》：胡月（白衫结丹修士，与金青同发现两颗古珠）、石蝶（红月岛石真人女儿、'
+        + '筑基阵法高手、神情倨傲）、简兄（结丹中期高瘦修士）三人先到石屋会面；'
+        + 'ch418：荒岛方圆千里、山丘土坡、土黄一片、无树无灵脉；往西百余里千丈黄土山、狂风飞沙走石；'
+        + 'ch421：封灵柱（高约两丈、数人粗、巨力转三圈放倒，古修士封灵气或镇压鬼灵妖魔）；'
+        + 'ch422《七霞莲》：封灵柱倒露大洞、黑隆隆寒风、白石阶深入地下走一刻钟；二十余丈方形大厅、'
+        + '夜明珠照成乳白；七霞莲三色花苞+上空七色彩虹+千年石乳池；洁白如玉骸骨半躺池边、'
+        + '头颅插尺许翠绿小箭钉地；ch423：骸骨异动，绿影（玄魂之体）窜出扑人。'
+        + '玄骨夺舍曲魂、取肋骨里锦帕残图（指向虚天殿）这一段留给 outro（guxiu_out，打完 boss 后播），'
+        + 'intro 不写夺舍，避免重复。本段为实时场景演绎，跨月/跨千里的路程并成一条长带连播。',
+      title: '乱星海 · 古修遗址',
+      // 四场一条长带，cam 依次 0 / 780 / 1560 / 2340（屏幕位 ≈ 世界 x + 240 − cam）。
+      // 竖向口径（cam 不动时 sy = 378 + 局部 y）：dialog 框顶在 sy≈575，人的脚落在 sy≈505。
+      // 场一/场二在荒岛土山（户外，opaque 铺土黄色），场三/场四在洞窟大厅（cavern+cavefloor，
+      // 中途 tone 切 'cave' 把四边压暗）。
+      opaque: '#c7b98f',
+      tone: 'none',
+      zones: [
+        // ── 场一：荒岛土山 · 石屋会面 ──
+        // 荒岛是「土山」，不是临海崖 —— 头顶就是天，底下铺黄土，几座灰白石屋。
+        // 一坑：只铺地面不铺天，画面上半屏就是宣纸底 —— 用 sea 只取「天」，
+        // horizon 抬得够高，海水那一截被黄土地面整个盖掉。
+        { kind: 'sea', x: -240, y: -560, w: 720, h: 1000, horizon: 0.60, sun: 0.42,
+          isles: [], glitter: 0, name: '荒岛的天' },
+        // 黄土山：ch418「浑身土黄，不见一丝绿色」—— 土黄地面，不是海边的灰岩崖顶。
+        { kind: 'ground', x: -240, y: -30, w: 720, h: 900, speed: 0.97, name: '荒岛黄土坡' },
+        // 灰白石屋：ch418「几座石屋…颜色全都是千篇一律的灰白之色」—— 石化之术点化。
+        { kind: 'house', x: -170, y: -150, w: 130, h: 96, fill: '#b8b4a8', roof: '#9a968c', block: true, name: '石屋' },
+        { kind: 'house', x: 70, y: -140, w: 110, h: 86, fill: '#b8b4a8', roof: '#9a968c', block: true, name: '石屋' },
+        { kind: 'house', x: 210, y: -70, w: 150, h: 110, fill: '#b0aca0', roof: '#8e8a80', block: true, name: '石屋·近' },
+        // 飞沙：ch418「狂风大作，飞沙走石」—— 土黄尘雾，不是白雾
+        { kind: 'mist', x: -240, y: -130, w: 720, h: 90, tint: '196,178,132', a: 0.28, name: '飞沙走石' },
+        // 荒坡上的几块碎石，前后层次
+        { kind: 'stoneblock', x: -200, y: 210, w: 110, h: 60, name: '荒坡碎石' },
+        { kind: 'stoneblock', x: 180, y: 250, w: 130, h: 70, name: '荒坡碎石' },
+
+        // ── 场二：土山背面 · 封灵柱大阵 ──
+        // 封印大阵（array 古阵）+ 阵后一根封灵柱。柱要立在大阵之后，曲魂上前推柱。
+        { kind: 'sea', x: 540, y: -560, w: 720, h: 1000, horizon: 0.60, sun: 0.40,
+          isles: [], glitter: 0, name: '土山背面的天' },
+        { kind: 'ground', x: 540, y: -160, w: 720, h: 980, speed: 0.97, name: '土山背面荒土' },
+        // 封印大阵：一座压在山坡前的古阵，阵纹还亮着（ch421「大阵封印」）
+        { kind: 'array', x: 620, y: -30, w: 320, h: 210, lit: 0.45, name: '封印大阵' },
+        // 封灵柱：立在大阵正中偏后（阵眼上「压着一样东西」），cam 780 时屏幕位≈世界x-540，
+        // 所以必须落在 540~1020 之间才拍得到 —— 原先写 1080 整根出画只露一条边。
+        { kind: 'sealpillar', x: 810, y: -170, w: 54, h: 210, lit: 0, name: '封灵柱' },
+        // 柱倒之洞：柱倒后才露出来（lit 0 → 1，由 zone 步触发）
+        { kind: 'pitfall', x: 710, y: 40, w: 200, h: 170, lit: 0, name: '柱倒之洞' },
+        // 阵前碎石
+        { kind: 'stoneblock', x: 590, y: 200, w: 120, h: 66, name: '阵前碎石' },
+        { kind: 'stoneblock', x: 950, y: 230, w: 130, h: 70, name: '柱旁碎石' },
+
+        // ── 场三：地洞大厅 · 七霞莲与骸骨 ──
+        // 洞窟大厅：cavern（岩腔顶）+ cavefloor（洞底），夜明珠照乳白（lamp 提亮）。
+        // 一坑：把大厅画成室外的房子就错了 —— 它在地下，用 cavern+cavefloor 才有「洞」感。
+        { kind: 'cavern', x: 1320, y: -700, w: 960, h: 1000, ceil: 400, seed: 7, name: '地洞大厅·岩腔' },
+        { kind: 'cavefloor', x: 1320, y: 22, w: 960, h: 820, speed: 0.97, name: '大厅湿黑岩' },
+        { kind: 'stalactite', x: 1340, y: -470, w: 40, h: 230, name: '洞顶钟乳' },
+        { kind: 'stalactite', x: 2140, y: -480, w: 44, h: 250, name: '洞顶钟乳' },
+        { kind: 'stalactite', x: 1500, y: -460, w: 34, h: 200, name: '洞顶钟乳' },
+        // 夜明珠：大厅顶上的几颗，照成乳白（用 lamp 灯烛提亮）
+        { kind: 'lamp', x: 1400, y: -360, w: 200, h: 90, name: '夜明珠·乳白光' },
+        { kind: 'lamp', x: 1980, y: -370, w: 180, h: 84, name: '夜明珠·乳白光' },
+        // 七霞莲 + 千年石乳池：大厅正中的水池（cam 1560 时屏幕位≈世界x-1320，必须落 1320~1800）
+        { kind: 'qixialian', x: 1480, y: -20, w: 70, h: 76, name: '七霞莲' },
+        // 洁白骸骨：半躺水池边，头颅插翠绿小箭（尺寸按人体比例，不能比活人大好几倍）
+        { kind: 'skeleton', x: 1596, y: 6, w: 110, h: 68, lit: 0, name: '洁白骸骨' },
+
+        // ── 场四：骸骨异动 · 绿影窜出 ──
+        // 复用场三的大厅布景（同一空间），镜头推近骸骨，绿影（玄魂之体）窜出。
+        { kind: 'cavern', x: 2100, y: -700, w: 960, h: 1000, ceil: 400, seed: 11, name: '大厅·近景岩腔' },
+        { kind: 'cavefloor', x: 2100, y: 22, w: 960, h: 820, speed: 0.97, name: '大厅湿黑岩' },
+        { kind: 'stalactite', x: 2120, y: -470, w: 40, h: 230, name: '洞顶钟乳' },
+        { kind: 'lamp', x: 2140, y: -360, w: 180, h: 84, name: '夜明珠·乳白光' },
+        // 骸骨推近（同一具，位置靠中），异动时 lit 拉到 1
+        { kind: 'skeleton', x: 2368, y: 24, w: 128, h: 78, lit: 0, name: '异动的骸骨' }
+      ],
+      actors: [
+        // 场一：韩立、曲魂、金青、胡月、石蝶、简兄（会面）
+        { id: 'hanli', x: -120, y: 60, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        { id: 'quhun', x: -40, y: 64, dir: 1, spr: 'quhun', scale: 2.10, show: true },
+        { id: 'jinqing', x: -170, y: 40, dir: -1, spr: 'jinqing', scale: 2.20, show: true },
+        { id: 'huyue', x: 60, y: 40, dir: -1, spr: 'shusheng', scale: 2.15, show: true },
+        { id: 'shidie', x: 120, y: 46, dir: -1, spr: 'yanruyan', scale: 2.10, show: true },
+        { id: 'jianxiong', x: 180, y: 40, dir: -1, spr: 'daoshi', scale: 2.20, show: true },
+        // 场二：韩立曲魂绕到土山背面（金青等暂隐）
+        // 场三/场四：进洞大厅
+      ],
+      steps: [
+        // ── 场一：荒岛土山 · 石屋会面 ──
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '两个月后 · 荒岛' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '荒岛无风' },
+        { t: 'say', li: [0], label: '金青找上门，古珠藏图样' },
+        { t: 'act', who: 'jinqing', anim: 'beckon', dur: 1.1, dir: -1, label: '金青抬手相邀' },
+        { t: 'say', li: [1], label: '两日后我来接你' },
+        { t: 'say', li: [2], label: '这趟是还人情' },
+        { t: 'say', li: [3], label: '飞了两个月，一座大岛' },
+        { t: 'say', li: [4], label: '方圆千里，寸草不生' },
+        { t: 'say', li: [5], label: '没灵脉，越不寻常越像有遗址' },
+        { t: 'say', li: [6], label: '往西百余里，黄土大土山' },
+        { t: 'say', li: [7], label: '狂风飞沙，落在石屋前' },
+        { t: 'say', li: [8], label: '石门推开，走出两男一女' },
+        { t: 'act', who: 'huyue', anim: 'bow', dur: 1.0, dir: -1, label: '胡月热情迎上' },
+        { t: 'say', li: [9], label: '金道友，你们也到了' },
+        { t: 'say', li: [10], label: '石蝶丑话说前面' },
+        { t: 'say', li: [11], label: '金青传音，多担待' },
+
+        // ── 场二：土山背面 · 封灵柱 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '绕到土山背面' },
+        { t: 'cam', dx: 780, dy: 0, dur: 0.2, label: '镜头交到封灵柱' },
+        { t: 'weather', kind: 'mist', speed: 0.85, label: '飞沙走石' },
+        { t: 'actor', who: 'hanli', x: 620, y: 100, dir: 1, act: '', label: '韩立站到阵前' },
+        { t: 'actor', who: 'quhun', x: 700, y: 100, dir: 1, label: '曲魂跟在身后' },
+        { t: 'actor', who: 'jinqing', show: false, label: '金青等在阵外' },
+        { t: 'actor', who: 'huyue', show: false, label: '胡月等在阵外' },
+        { t: 'actor', who: 'shidie', show: false, label: '石蝶等在阵外' },
+        { t: 'actor', who: 'jianxiong', show: false, label: '简兄等在阵外' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '封印大阵现形' },
+        { t: 'say', li: [12], label: '阵后立着封灵柱' },
+        { t: 'say', li: [13], label: '封灵柱封灵气、镇妖魔' },
+        { t: 'say', li: [14], label: '石蝶说柱得转三圈' },
+        { t: 'say', li: [15], label: '韩立暗吩咐，曲魂站出' },
+        { t: 'say', li: [16], label: '曲魂说让我来' },
+        // 曲魂推柱：上前 + 施巨力符 + 转柱
+        { t: 'walk', who: 'quhun', to: [800, 96], speed: 128, dur: 1.5, label: '曲魂大步上前' },
+        { t: 'act', who: 'quhun', anim: 'lift', dur: 0.9, dir: 1, label: '曲魂抱住石柱' },
+        { t: 'say', li: [17], label: '转三圈，一把推倒' },
+        { t: 'zone', name: '封灵柱', lit: 1, label: '石柱轰然倒地' },
+        { t: 'zone', name: '柱倒之洞', lit: 1, label: '露出黑隆隆的大洞' },
+        // 停留一拍：洞刚露出来那一下要让人看清（零时长的 zone 步一闪就过，
+        // 实拍和实际播放都来不及看）
+        { t: 'wait', dur: 1.4, label: '黑洞开着，石阶往下' },
+        { t: 'zone', name: '封印大阵', lit: 0, label: '阵纹熄灭' },
+        { t: 'say', li: [18], label: '柱倒露出大洞' },
+
+        // ── 场三：地洞大厅 · 七霞莲与骸骨 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '沿阶而下' },
+        { t: 'cam', dx: 1560, dy: 0, dur: 0.2, label: '镜头交到大厅' },
+        { t: 'tone', v: 'cave', label: '深入地底，四边压暗' },
+        { t: 'actor', who: 'hanli', x: 1440, y: 120, dir: 1, act: '', label: '韩立走进大厅' },
+        { t: 'actor', who: 'quhun', x: 1520, y: 122, dir: 1, label: '曲魂跟着下来' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '夜明珠照得满室乳白' },
+        { t: 'say', li: [19], label: '走一刻钟，方形大厅' },
+        { t: 'say', li: [20], label: '水池边半躺一具骸骨' },
+        { t: 'say', li: [21], label: '七霞莲，千年石乳' },
+        { t: 'say', li: [22], label: '骸骨是什么人' },
+
+        // ── 场四：骸骨异动 · 绿影窜出 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '镜头推近骸骨' },
+        { t: 'cam', dx: 2340, dy: 0, dur: 0.25, label: '镜头交到骸骨' },
+        { t: 'actor', who: 'hanli', x: 2260, y: 130, dir: 1, act: '', label: '韩立盯着骸骨' },
+        { t: 'actor', who: 'quhun', x: 2320, y: 132, dir: 1, label: '曲魂护在身侧' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '骸骨忽然动了一下' },
+        { t: 'say', li: [23], label: '骸骨一阵模糊，指骨动了一下' },
+        { t: 'zone', name: '异动的骸骨', lit: 1, label: '眼眶里点起一点绿' },
+        { t: 'say', li: [24], label: '一道绿影窜出' },
+        { t: 'say', li: [25], label: '玄魂之体，元婴期才炼得出' },
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '收场，接守阵战' }
+      ]
     }
   };
 
@@ -5560,6 +5723,278 @@
           c.fillStyle = 'rgba(226,232,240,.95)';
           c.beginPath(); c.arc(sex, sey, 2.2 + (se % 3) * 0.7, 0, 6.283); c.fill();
         }
+      }
+    } else if (z.kind === 'sealpillar') {
+      // 封灵柱（ch421「两丈高」「数人粗」，古修士封灵气/镇鬼魔的巨柱，需巨力转三圈放倒）。
+      // lit 0 → 立着；lit 1 → 绕柱底放倒横躺。第一版只画了「立着」，lit=1 时柱子纹丝
+      // 不动，「石柱轰然倒地」这句就只剩台词 —— 改成整根按 lit 绕柱底旋转。
+      var spX = x + z.w * 0.5;
+      var spBot = y + z.h;
+      var spH = z.h;
+      var spHalf = z.w * 0.5;
+      var spLit = clamp(z.lit == null ? 0 : +z.lit, 0, 1);
+      var spClk = P.clock || 0;
+      c.save();
+      c.translate(spX, spBot);
+      c.rotate(-spLit * Math.PI * 0.47);   // 负角 = 朝画面左边倒下
+      c.lineCap = 'butt';
+      // 柱身：上细下粗（局部坐标 y 从 -spH 到 0）
+      c.globalAlpha = 0.96;
+      var spG = c.createLinearGradient(-spHalf, 0, spHalf, 0);
+      spG.addColorStop(0, 'rgba(90,82,66,1)');
+      spG.addColorStop(0.40, 'rgba(138,126,100,1)');
+      spG.addColorStop(1, 'rgba(74,68,54,1)');
+      c.fillStyle = spG;
+      c.beginPath();
+      c.moveTo(-spHalf, -spH);
+      c.lineTo(spHalf, -spH);
+      c.lineTo(spHalf * 0.78, 0);
+      c.lineTo(-spHalf * 0.78, 0);
+      c.closePath(); c.fill();
+      // 柱顶：一道浅色顶面
+      c.globalAlpha = 0.9;
+      c.fillStyle = 'rgba(168,156,128,1)';
+      c.beginPath();
+      c.moveTo(-spHalf, -spH);
+      c.lineTo(spHalf, -spH);
+      c.lineTo(spHalf * 0.80, -spH + 7);
+      c.lineTo(-spHalf * 0.80, -spH + 7);
+      c.closePath(); c.fill();
+      // 柱身三道箍纹 + 中缝
+      c.globalAlpha = 0.5;
+      c.strokeStyle = 'rgba(58,52,40,.95)';
+      c.lineWidth = 1.6;
+      for (var spb = 0; spb < 3; spb++) {
+        var spy = -spH * (0.72 - spb * 0.30);
+        c.beginPath();
+        c.moveTo(-spHalf * (0.78 + (spb === 1 ? 0.05 : 0)), spy);
+        c.lineTo(spHalf * (0.78 + (spb === 1 ? 0.05 : 0)), spy);
+        c.stroke();
+      }
+      c.globalAlpha = 0.4;
+      c.lineWidth = 1.2;
+      c.beginPath(); c.moveTo(0, -spH + 7); c.lineTo(0, 0); c.stroke();
+      c.restore();
+      // 底部：一圈被土埋住的地脚 + 两侧翻起的土堆（不随旋转）
+      c.globalAlpha = 0.34;
+      c.fillStyle = 'rgba(20,18,15,1)';
+      c.beginPath(); c.ellipse(spX, spBot + 2, spHalf * 1.4, spH * 0.08, 0, 0, 6.283); c.fill();
+      c.globalAlpha = 0.5;
+      c.fillStyle = 'rgba(66,60,48,1)';
+      c.beginPath(); c.ellipse(spX - spHalf * 0.9, spBot + 3, spHalf * 0.5, spH * 0.06, 0, 0, 6.283); c.fill();
+      c.beginPath(); c.ellipse(spX + spHalf * 0.9, spBot + 3, spHalf * 0.5, spH * 0.06, 0, 0, 6.283); c.fill();
+      // 转柱时的轻微颤抖
+      if (spLit > 0 && spLit < 1) {
+        c.globalAlpha = 0.3;
+        c.strokeStyle = 'rgba(200,186,150,.8)';
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.arc(spX, spBot - spH * 0.5, spHalf * (1.1 + Math.sin(spClk * 8) * 0.06), 0, 6.283);
+        c.stroke();
+      }
+    } else if (z.kind === 'pitfall') {
+      // 柱倒之洞（ch422「封灵柱被推倒之处，露出一个黑隆隆的大洞，隐有寒风吹出，
+      // 一道白石台阶直深入地下」）。洞口是地上一个椭圆黑洞，往里一层层收窄的白石阶。
+      // lit 0 = 柱还立着（洞没露），1 = 洞开着；用 lit 卡住，别让洞一开始就摆在那里。
+      var pfX = x + z.w * 0.5, pfY = y + z.h * 0.5;
+      var pfW = z.w, pfH = z.h;
+      var pfOp = z.lit == null ? 1 : clamp(+z.lit, 0, 1);
+      if (pfOp > 0.01) {
+        // 洞口：中心的深黑（一眼看不到底）向外转到土色的洞沿
+        c.globalAlpha = pfOp;
+        var pfG = c.createRadialGradient(pfX, pfY - pfH * 0.08, pfW * 0.05, pfX, pfY, pfW * 0.52);
+        pfG.addColorStop(0, 'rgba(6,6,5,1)');
+        pfG.addColorStop(0.55, 'rgba(14,12,10,1)');
+        pfG.addColorStop(1, 'rgba(46,40,31,1)');
+        c.fillStyle = pfG;
+        c.beginPath(); c.ellipse(pfX, pfY, pfW * 0.5, pfH * 0.32, 0, 0, 6.283); c.fill();
+        // 洞沿：一圈被翻开的新土（亮一档，才显得是刚破开的）
+        c.globalAlpha = pfOp * 0.5;
+        c.strokeStyle = 'rgba(158,142,108,1)';
+        c.lineWidth = 3.2;
+        c.beginPath(); c.ellipse(pfX, pfY, pfW * 0.5, pfH * 0.32, 0, 0, 6.283); c.stroke();
+        c.globalAlpha = pfOp * 0.28;
+        c.strokeStyle = 'rgba(96,88,70,1)';
+        c.lineWidth = 1.4;
+        c.beginPath(); c.ellipse(pfX, pfY, pfW * 0.60, pfH * 0.42, 0, 0, 6.283); c.stroke();
+        // 白石台阶：从洞口近侧（下）往深处（上）一级级收窄，越深越暗
+        for (var pfs = 0; pfs < 5; pfs++) {
+          var pft = pfs / 5;
+          var pfw = pfW * 0.32 * (1 - pft * 0.70);
+          var pfy = pfY + pfH * 0.22 - pfs * (pfH * 0.098);
+          c.globalAlpha = pfOp * (0.88 - pft * 0.52);
+          c.fillStyle = (pfs % 2 === 0) ? 'rgba(198,192,178,1)' : 'rgba(168,162,148,1)';
+          c.beginPath();
+          c.moveTo(pfX - pfw, pfy);
+          c.lineTo(pfX + pfw, pfy);
+          c.lineTo(pfX + pfw * 0.93, pfy - pfH * 0.052);
+          c.lineTo(pfX - pfw * 0.93, pfy - pfH * 0.052);
+          c.closePath(); c.fill();
+        }
+      }
+    } else if (z.kind === 'skeleton') {
+      // 洁白如玉的骸骨（ch422「一具洁白如玉的骸骨半躺在…水池旁边，头颅上还插着一枚
+      // 尺许长的翠绿小箭钉在地上」）。要点：读出来必须是一具「人形骨架」——
+      // 头小、肋骨成笼、骨盆收腰、两条腿各带膝弯。第一版把头画得比躯干还大、
+      // 脊椎画成一串珠、腿只有一根，实拍读成「蜗牛」，整块重画。
+      var skX = x + z.w * 0.5, skY = y + z.h * 0.5;
+      var skClk = P.clock || 0;
+      var skW = z.w, skH = z.h;
+      var skR = skW * 0.105;
+      var hcx = skX - skW * 0.25, hcy = skY - skH * 0.25;   // 头颅（左上，半躺时头抬高）
+      var pelX = skX + skW * 0.04, pelY = skY + skH * 0.14;  // 骨盆
+      var skBone = 'rgba(232,226,212,1)';
+      // —— 四肢与脊椎先铺（压在骨笼下面）——
+      c.globalAlpha = 0.94;
+      c.strokeStyle = skBone; c.lineWidth = Math.max(2.4, skR * 0.42); c.lineCap = 'round';
+      // 脊椎：从头下往右下，一条略弯的线
+      c.beginPath();
+      c.moveTo(hcx + skR * 0.7, hcy + skR * 0.7);
+      c.quadraticCurveTo(skX - skW * 0.06, skY - skH * 0.02, pelX, pelY);
+      c.stroke();
+      // 两腿：从骨盆向右下，各两段带膝弯
+      c.beginPath();
+      c.moveTo(pelX, pelY);
+      c.lineTo(skX + skW * 0.22, skY + skH * 0.20);
+      c.lineTo(skX + skW * 0.34, skY + skH * 0.36);
+      c.moveTo(pelX, pelY);
+      c.lineTo(skX + skW * 0.16, skY + skH * 0.32);
+      c.lineTo(skX + skW * 0.26, skY + skH * 0.44);
+      c.stroke();
+      // 一条手臂：从肩往下，肘微屈
+      c.beginPath();
+      c.moveTo(skX - skW * 0.17, skY - skH * 0.08);
+      c.lineTo(skX - skW * 0.25, skY + skH * 0.08);
+      c.lineTo(skX - skW * 0.17, skY + skH * 0.22);
+      c.stroke();
+      // —— 肋骨笼：以脊椎为轴，几根向右弯的弧 ——
+      c.lineWidth = Math.max(1.6, skR * 0.20);
+      for (var rb = 0; rb < 4; rb++) {
+        var rt = rb / 3;
+        var rbx = hcx + skR * 0.85 + (pelX - hcx) * (0.32 + rt * 0.55);
+        var rby = hcy + skR * 1.0 + (pelY - hcy) * (0.28 + rt * 0.55);
+        var rw2 = skR * (1.45 - rt * 0.40);
+        c.beginPath();
+        c.moveTo(rbx, rby - skR * 0.28);
+        c.quadraticCurveTo(rbx + rw2, rby + skR * 0.05, rbx + rw2 * 0.28, rby + skR * 0.72);
+        c.stroke();
+      }
+      // 关节球：肩 / 肘 / 膝 / 踝各一颗，把细线串成「骨头」而不是「火柴人」
+      c.globalAlpha = 0.95; c.fillStyle = skBone;
+      var skJ = [
+        [skX - skW * 0.17, skY - skH * 0.08], [skX - skW * 0.25, skY + skH * 0.08],
+        [skX + skW * 0.22, skY + skH * 0.20], [skX + skW * 0.16, skY + skH * 0.32],
+        [skX + skW * 0.34, skY + skH * 0.36], [skX + skW * 0.26, skY + skH * 0.44]
+      ];
+      for (var ji = 0; ji < skJ.length; ji++) {
+        c.beginPath(); c.arc(skJ[ji][0], skJ[ji][1], skR * 0.24, 0, 6.283); c.fill();
+      }
+      // 骨盆
+      c.globalAlpha = 0.95; c.fillStyle = skBone;
+      c.beginPath(); c.ellipse(pelX, pelY, skR * 0.98, skR * 0.62, 0.42, 0, 6.283); c.fill();
+      // —— 颅骨（比躯干小一档，才不会读成蜗牛壳）——
+      c.globalAlpha = 0.97;
+      var skGrad = c.createRadialGradient(hcx - skR * 0.3, hcy - skR * 0.35, skR * 0.2, hcx, hcy, skR);
+      skGrad.addColorStop(0, 'rgba(248,244,234,1)');
+      skGrad.addColorStop(0.7, 'rgba(224,216,200,1)');
+      skGrad.addColorStop(1, 'rgba(190,180,164,1)');
+      c.fillStyle = skGrad;
+      c.beginPath(); c.arc(hcx, hcy, skR, 0, 6.283); c.fill();
+      // 下颚
+      c.fillStyle = 'rgba(206,198,182,1)';
+      c.beginPath(); c.ellipse(hcx, hcy + skR * 0.72, skR * 0.50, skR * 0.32, 0, 0, 6.283); c.fill();
+      // 眼窝两道深洞
+      c.globalAlpha = 0.92; c.fillStyle = 'rgba(22,20,18,1)';
+      c.beginPath(); c.ellipse(hcx - skR * 0.33, hcy - skR * 0.06, skR * 0.22, skR * 0.27, 0, 0, 6.283); c.fill();
+      c.beginPath(); c.ellipse(hcx + skR * 0.33, hcy - skR * 0.06, skR * 0.22, skR * 0.27, 0, 0, 6.283); c.fill();
+      // 鼻腔
+      c.globalAlpha = 0.68;
+      c.beginPath();
+      c.moveTo(hcx, hcy + skR * 0.14);
+      c.lineTo(hcx - skR * 0.10, hcy + skR * 0.44);
+      c.lineTo(hcx + skR * 0.10, hcy + skR * 0.44);
+      c.closePath(); c.fill();
+      // 头顶斜插的翠绿小箭（钉在地上，尺许长）
+      c.globalAlpha = 0.95; c.strokeStyle = 'rgba(48,138,86,1)';
+      c.lineWidth = Math.max(2, skR * 0.22);
+      c.beginPath();
+      c.moveTo(hcx + skR * 0.16, hcy - skR * 1.55);
+      c.lineTo(hcx + skR * 0.44, hcy - skR * 0.55);
+      c.stroke();
+      // 箭羽
+      c.fillStyle = 'rgba(48,138,86,1)';
+      c.beginPath();
+      c.moveTo(hcx + skR * 0.16, hcy - skR * 1.55);
+      c.lineTo(hcx + skR * 0.16 - 5, hcy - skR * 1.78);
+      c.lineTo(hcx + skR * 0.16 + 5, hcy - skR * 1.70);
+      c.closePath(); c.fill();
+      // 异动（lit>0）：眼眶里点起一点绿
+      if (z.lit > 0) {
+        c.globalAlpha = 0.55 + 0.3 * Math.sin(skClk * 6);
+        c.fillStyle = 'rgba(70,190,120,1)';
+        c.beginPath(); c.ellipse(hcx - skR * 0.33, hcy - skR * 0.06, skR * 0.11, skR * 0.15, 0, 0, 6.283); c.fill();
+        c.beginPath(); c.ellipse(hcx + skR * 0.33, hcy - skR * 0.06, skR * 0.11, skR * 0.15, 0, 0, 6.283); c.fill();
+      }
+    } else if (z.kind === 'qixialian') {
+      // 七霞莲（ch422「一个花苞。此花竟有三种颜色，青红黄三色的光辉」「上空数寸处，
+      // 一道小巧玲珑的七色彩虹」+「池水是白色的千年石乳」）。
+      // 要点：花瓣要从花托向上、一层层往外张开才读成「莲」。
+      // 第一版三片各自朝一个方向的花瓣实拍读成「彩色饺子」，改成青/黄/红三层、
+      // 每层三瓣、外张角逐层收小；底下补一汪白色乳液的池子，彩虹贴着花顶。
+      var qx = x + z.w * 0.5, qy = y + z.h * 0.5;
+      var qr = Math.min(z.w, z.h) * 0.5;
+      var qClk = P.clock || 0;
+      var qBase = qy + qr * 0.42;   // 花托（贴着池面）
+      // 千年石乳池：一汪白色乳液的扁池（比花略宽一圈）
+      c.globalAlpha = 0.46;
+      c.fillStyle = 'rgba(238,236,226,1)';
+      c.beginPath(); c.ellipse(qx, qBase + qr * 0.10, qr * 1.16, qr * 0.30, 0, 0, 6.283); c.fill();
+      c.globalAlpha = 0.28;
+      c.fillStyle = 'rgba(255,255,252,1)';
+      c.beginPath(); c.ellipse(qx, qBase + qr * 0.06, qr * 0.82, qr * 0.18, 0, 0, 6.283); c.fill();
+      // 花瓣：外 4 瓣向外张开、中 3 瓣半开、内 3 瓣几乎直立。
+      // 三层都从同一个点放射会读成「彩色爆炸 / 烟花」，必须让各层出发点抬高、开角逐层收小。
+      var qLay = [
+        { col: 'rgba(120,176,166,1)', n: 4, spread: 0.86, len: 1.02, waist: 0.56, lift: 0.00 },
+        { col: 'rgba(230,198,106,1)', n: 3, spread: 0.62, len: 0.80, waist: 0.48, lift: 0.06 },
+        { col: 'rgba(210,110,98,1)',  n: 3, spread: 0.34, len: 0.56, waist: 0.40, lift: 0.11 }
+      ];
+      for (var ql = 0; ql < qLay.length; ql++) {
+        var L = qLay[ql];
+        c.globalAlpha = 0.95;
+        c.fillStyle = L.col;
+        for (var pi = 0; pi < L.n; pi++) {
+          var pa = (pi - (L.n - 1) / 2) * L.spread;
+          var sway = Math.sin(qClk * 1.1 + pi + ql) * 0.015;
+          var tipX = qx + Math.sin(pa + sway) * qr * L.len;
+          var tipY = qBase - qr * L.lift - Math.cos(pa) * qr * L.len * 1.05;
+          var wDx = Math.cos(pa + sway) * qr * L.waist;
+          c.beginPath();
+          c.moveTo(qx, qBase - qr * L.lift);
+          c.quadraticCurveTo(qx + wDx, qBase - qr * (L.len * 0.52 + L.lift), tipX, tipY);
+          c.quadraticCurveTo(qx - wDx * 0.5, qBase - qr * (L.len * 0.40 + L.lift), qx, qBase - qr * L.lift);
+          c.closePath(); c.fill();
+        }
+      }
+      // 三色光辉：一层极淡的青蓝晕，把花从黑地里托出来
+      c.globalAlpha = 0.09 + 0.04 * Math.sin(qClk * 1.6);
+      c.fillStyle = 'rgba(176,206,216,1)';
+      c.beginPath(); c.arc(qx, qBase - qr * 0.35, qr * 1.10, 0, 6.283); c.fill();
+      // 花心
+      c.globalAlpha = 0.92;
+      c.fillStyle = 'rgba(252,250,242,1)';
+      c.beginPath(); c.ellipse(qx, qBase - qr * 0.16, qr * 0.16, qr * 0.13, 0, 0, 6.283); c.fill();
+      // 花顶数寸处的七色小彩虹：短弧、饱和色、微微呼吸
+      c.globalAlpha = 0.58 + 0.14 * Math.sin(qClk * 2);
+      var rainbow = ['rgba(224,96,96,1)', 'rgba(232,168,80,1)', 'rgba(232,220,100,1)',
+                     'rgba(120,200,120,1)', 'rgba(100,170,220,1)', 'rgba(140,120,210,1)'];
+      var rar = qr * 0.62, raCx = qx, raCy = qBase - qr * 1.35;
+      for (var rj = 0; rj < 6; rj++) {
+        c.strokeStyle = rainbow[rj];
+        c.lineWidth = 2.4;
+        c.beginPath();
+        c.arc(raCx, raCy, rar - rj * 1.5, Math.PI + 0.30, Math.PI * 1.70);
+        c.stroke();
       }
     }
     c.restore();

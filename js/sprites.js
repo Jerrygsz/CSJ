@@ -2221,6 +2221,14 @@
       '..KSKSSKSK..', '..KSSSSSSK..', '.KGGGGGGGGK.', 'KGgBBBBBBgGK',
       'KGgGGGGGGgGK', '.KgGGGGGGgK.', '..KGGKKGGK..', '..KGK..KGK..',
       '..KGK..KGK..', '..KKK..KKK..'
+    ] },
+    // 金青（ch416「住在韩立附近的一位结丹期修士，为人还算正派」）：邀韩立破古修遗址残阵，
+    // ch417 与胡月同发现两颗古珠（残图一分为二）。结丹散修、青白道袍、发髻整齐。
+    // 和散修道士（灰袍白须老者）分得开：黑发髻 + 青袍（不是灰）+ 肩挺括（正派修士，不是宽袍道士）。
+    { name: 'jinqing', label: '金青·乱星海结丹修士', pal: { K, H: '#2a2420', S: '#e0b48a', G: '#6a8a96', g: '#4a626e', B: '#c9b47a' }, rows: [
+      '....KKKK....', '...KHHHHK...', '..KHHHHHHK..', '..KSSSSSSK..', '..KSKSSKSK..',
+      '...KSSSSK...', '..KGGGGGGK..', '.KGgGGGGgGK.', '.KGgGBBGgGK.', '..KgGGGGgK..',
+      '..KGGKKGGK..', '..KGK..KGK..', '..KGK..KGK..', '..KKK..KKK..'
     ] }
   ];
   // 只登记进 DEFS：map 的统一生成在下面，这里不能提前碰 map（TDZ）。

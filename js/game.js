@@ -11299,7 +11299,7 @@
   // 剧情回顾列表的「已阅」标记：与 startMap() / storySceneOf() 写进 save.seen 的键一致。
   // qixuan 是整场剧情图（scene:qixuan），houshan 是战斗图进图序章（cut:houshan）。
   // 只用于展示，不写、不删；铺新图时同步登记。
-  const CUTSCENE_SEEN = { qixuan: 'scene:qixuan', houshan: 'cut:houshan', chuisui: 'cut:chuisui', wagang: 'cut:wagang', tainan: 'intro:tainan', jiayuan: 'scene:jiayuan', mofu: 'cut:mofu', xiaoxiang: 'cut:xiaoxiang', duba: 'cut:duba', yaoyuan: 'cut:yaoyuan', yaopu: 'cut:yaopu', mishi: 'intro:mishi', yelang: 'intro:yelang', xuesestory: 'cut:xuesestory', huangfeng: 'scene:huangfeng', zhangtie: 'scene:zhangtie', heixiang: 'scene:heixiang', zhuji: 'intro:zhuji', yanjia: 'intro:yanjia', jingu: 'intro:jingu' };
+  const CUTSCENE_SEEN = { qixuan: 'scene:qixuan', houshan: 'cut:houshan', chuisui: 'cut:chuisui', wagang: 'cut:wagang', tainan: 'intro:tainan', jiayuan: 'scene:jiayuan', mofu: 'cut:mofu', xiaoxiang: 'cut:xiaoxiang', duba: 'cut:duba', yaoyuan: 'cut:yaoyuan', yaopu: 'cut:yaopu', mishi: 'intro:mishi', yelang: 'intro:yelang', xuesestory: 'cut:xuesestory', huangfeng: 'scene:huangfeng', zhangtie: 'scene:zhangtie', heixiang: 'scene:heixiang', zhuji: 'intro:zhuji', yanjia: 'intro:yanjia', jingu: 'intro:jingu', guxiu: 'intro:guxiu' };
   // 剧目 id → 回放时铺的战斗地图 id；只有 xuesestory 与地图不同名。
   // chuisui（松林小溪）在神手谷外，铺后山那张图最贴合；
   // wagang（怪坡）是太南小会的谷外前半场，铺 tainan 那张图；
@@ -11307,7 +11307,7 @@
   // 后几场，duba 的收尾（墨府正厅交玉）也铺 jiayuan 那张图做背景。
   const STORY_REPLAY_MAP = { xuesestory: 'xuese', chuisui: 'houshan', wagang: 'tainan', mofu: 'jiayuan', xiaoxiang: 'jiayuan', duba: 'tainan', yaoyuan: 'yaoyuan', yaopu: 'yaopu', huangfeng: 'huangfeng', zhangtie: 'zhangtie', heixiang: 'heixiang' };
   // 剧目 id → 回顾列表显示名；不在 MAPS 里的剧目必须在这里给名字。
-  const STORY_REPLAY_NAME = { xuesestory: '血色禁地·中心区', chuisui: '七玄门·松林小溪', wagang: '太南山下·怪坡', tainan: '太南谷·青砖广场', jiayuan: '嘉元城·小码头与黑水巷', mofu: '嘉元城·墨府小楼', xiaoxiang: '嘉元城·潇湘院', duba: '独霸山庄·赏月夜袭（回述）', yaoyuan: '黄枫谷·百药园', yaopu: '黄枫谷·百药园绿液区', huangfeng: '黄枫谷·山门与换丹', zhangtie: '彩霞山北麓·张铁的练功石', heixiang: '太南山·小会后巷', zhuji: '岳麓殿·地火之屋', yanjia: '燕翎堡·竞武场', jingu: '金鼓原·七派营垒', guchuan: '灵石矿底·古传送阵', kuixing: '乱星海·魁星岛孤岛', haian: '乱星海·海猿岛闭关' };
+  const STORY_REPLAY_NAME = { xuesestory: '血色禁地·中心区', chuisui: '七玄门·松林小溪', wagang: '太南山下·怪坡', tainan: '太南谷·青砖广场', jiayuan: '嘉元城·小码头与黑水巷', mofu: '嘉元城·墨府小楼', xiaoxiang: '嘉元城·潇湘院', duba: '独霸山庄·赏月夜袭（回述）', yaoyuan: '黄枫谷·百药园', yaopu: '黄枫谷·百药园绿液区', huangfeng: '黄枫谷·山门与换丹', zhangtie: '彩霞山北麓·张铁的练功石', heixiang: '太南山·小会后巷', zhuji: '岳麓殿·地火之屋', yanjia: '燕翎堡·竞武场', jingu: '金鼓原·七派营垒', guchuan: '灵石矿底·古传送阵', kuixing: '乱星海·魁星岛孤岛', haian: '乱星海·海猿岛闭关', guxiu: '乱星海·古修遗址' };
 
   function startMap(id, diffId) {
     const m = MAPS.find(x => x.id === id);
