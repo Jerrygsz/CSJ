@@ -74,7 +74,7 @@ vm.runInNewContext(fs.readFileSync(join(root, 'js', 'maps.js'), 'utf8'), sandbox
   // 从 late.js 里按 [ ] 配平切出数组字面量（跳过单引号字符串里的括号）。
   // 每加一段后期台词就把它加到这个清单里 —— 漏一个，对应的段在沙箱里就是空的，
   // 断言会报「stories.xxx 为空」，看起来像台词没写。
-  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu'];
+  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian'];
   for (const key of CUT_KEYS) {
     const KEY = '    ' + key + ': [';
     const at = lateSrc.indexOf(KEY);
@@ -98,7 +98,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -908,6 +908,54 @@ for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', '
     const gxCams = st.steps.filter(s => s.t === 'cam' && s.dx > 0).map(s => s.dx);
     ok(gxCams.length >= 3 && gxCams.every((v, i) => i === 0 || v > gxCams[i - 1]) && gxCams[0] >= 700,
        '四场靠 cam dx 逐段推进（0 → 封灵柱 → 大厅 → 骸骨），演员挪到世界另一头必须补 cam', gxCams);
+  } else if (id === 'xutian') {
+    // 主线第十七图：虚天殿（ch431~436 + ch458）。五场一条长带，全靠新加的四件地形撑起来。
+    ok(['skyhall', 'jadecorr', 'jadehall', 'jadedoor', 'canyon'].every(k => kinds.includes(k)),
+       '千丈天上的白玉宫殿（skyhall）+ 玉壁通道（jadecorr）+ 玉柱大厅（jadehall）'
+       + ' + 白玉石门（jadedoor）+ 冰火道大峡谷（canyon）五件地形都有', kinds);
+    const xtSky = st.zones.filter(z => z.kind === 'skyhall');
+    ok(xtSky.length === 1 && xtSky[0].block === true && +xtSky[0].lit === 1,
+       '白玉宫殿是殿体本身挡路（block），金色光罩开场就亮着（lit=1）', xtSky.map(z => ({ b: !!z.block, lit: z.lit })));
+    // 玉壁通道「两三丈宽、三四十丈高」：洞口占宽必须窄，写成 0.3 就成了大厅立面
+    const xtCorr = st.zones.filter(z => z.kind === 'jadecorr');
+    ok(xtCorr.length === 1 && +xtCorr[0].mouth <= 0.16,
+       '玉壁通道洞口只占宽度一小截（mouth ≤ 0.16）—— 两三丈宽、三四十丈高，不是大厅', xtCorr.map(z => z.mouth));
+    // 白玉石门：第四日才落下，必须是一步 zone lit 推上去，不是一进图就封死
+    const xtDoor = st.zones.filter(z => z.kind === 'jadedoor');
+    ok(xtDoor.length === 1 && +xtDoor[0].lit === 0,
+       '白玉石门开场 lit=0（门洞开着），第四日才由 zone 步砸下来', xtDoor.map(z => z.lit));
+    ok(st.steps.some(s => s.t === 'zone' && +s.lit === 1 && /石门/.test(s.name || '')),
+       '石门落下要真触发（zone lit→1），不能只靠台词说「轰然落下」', null);
+    // 传送阵：阵纹亮起才成路
+    ok(st.zones.some(z => z.kind === 'array' && +z.lit === 0)
+       && st.steps.some(s => s.t === 'zone' && +s.lit === 1 && /传送阵/.test(s.name || '')),
+       '厅心传送阵开场暗着、亮起那一拍才成路（array lit 0 → 1）', null);
+    // 三位新老怪都得上精灵，不能只写台词
+    const xtSpr = st.actors.map(a => a.spr).filter(Boolean);
+    ok(['jiyin', 'qingyi', 'xinggong', 'xuangu', 'hanli'].every(x => xtSpr.includes(x)),
+       '极阴祖师 / 青易居士 / 星宫执法长老三张新精灵 + 玄骨 + 韩立全部上场', xtSpr);
+    // 五场靠 cam dx 逐段推进（殿外 0 → 通道 → 大厅 → 另一角 → 峡谷）
+    const xtCams = st.steps.filter(s => s.t === 'cam' && s.dx > 0).map(s => s.dx);
+    ok(xtCams.length >= 4 && xtCams.every((v, i) => i === 0 || v > xtCams[i - 1]) && xtCams[0] >= 700,
+       '五场靠 cam dx 逐段推进（0 → 玉壁通道 → 玉柱大厅 → 大厅另一角 → 冰火道），'
+       + '演员挪到世界另一头必须补 cam', xtCams);
+    {
+      const xtTxt = (stories.xutian || []).map(l => l[1]).join('');
+      // 原著六处硬锚点，少一处这段就白写了
+      ok(/三百年一开/.test(xtTxt) && /虚天殿/.test(xtTxt) && /玉壁/.test(xtTxt),
+         '虚天殿三处开场锚点：三百年一开 / 三个斗大银字 / 玉壁通道', xtTxt.slice(0, 40));
+      ok(/血玉蜘蛛/.test(xtTxt) && /九曲灵参/.test(xtTxt) && /星宫/.test(xtTxt),
+         '三处关键情节锚点：极阴认出「血玉蜘蛛」/ 玄骨以「九曲灵参」换联手 / 星宫只监督外殿', null);
+      ok(/玄晶道/.test(xtTxt) && /熔岩路/.test(xtTxt),
+         '内殿冰火道两条道名按原著写全（玄晶道 / 熔岩路）', null);
+      // 旧版把取鼎的由头写反了：原著是极阴要借韩立的血玉蜘蛛取鼎、以乌丑为徒，
+      // 「联手除极阴、给你九曲灵参」是玄骨开出的价码。不能再写回「拜我为师」。
+      ok(!/拜我为师/.test(xtTxt),
+         '不写「拜我为师。这鼎你替我取」—— 原著里极阴要的是那只蜘蛛，玄骨才是联手除极阴的一方', null);
+      // outro（xutian_out）已经写玄骨散、乾蓝冰焰裹鼎、四家争鼎、遇元瑶，intro 不许重复
+      ok(!/玄骨散|乾蓝冰焰|元瑶/.test(xtTxt),
+         'intro 不写玄骨散 / 乾蓝冰焰裹鼎 / 元瑶 —— 那段留给 outro（xutian_out），避免与 boss 战后重复', null);
+    }
   }
 }
 
@@ -947,7 +995,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }

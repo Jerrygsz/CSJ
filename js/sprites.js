@@ -2229,6 +2229,35 @@
       '....KKKK....', '...KHHHHK...', '..KHHHHHHK..', '..KSSSSSSK..', '..KSKSSKSK..',
       '...KSSSSK...', '..KGGGGGGK..', '.KGgGGGGgGK.', '.KGgGBBGgGK.', '..KgGGGGgK..',
       '..KGGKKGGK..', '..KGK..KGK..', '..KGK..KGK..', '..KKK..KKK..'
+    ] },
+    // ---- 乱星海（第三卷 E 篇）：虚天殿 ch431–436 ----
+    // 极阴祖师（ch432–435「一位披散着头发的老者」「面皮发青」，附在弟子乌丑身上进殿，
+    // 一眼认出韩立袖中的血玉蜘蛛）。剪影靠三样分开：**披发垂到肩下**（两侧各一条竖向发绺，
+    // 别的老者都是束发）、**青灰面皮**（比常人暗一档且偏绿）、**玄黑赤带**（魔道元婴的配色）。
+    // 披发不能只画在头顶 —— 头顶一圈黑谁都有，垂到肩上才读得出「披」。
+    { name: 'jiyin', label: '极阴祖师·乱星海魔道元婴', pal: { K, H: '#16161c', S: '#a6b298', G: '#242430', g: '#15151d', B: '#8c2626' }, rows: [
+      '....KKKK....', '...KHHHHK...', '..KHHHHHHK..', '..KHSSSSHK..',
+      '..KHKSKSHK..', '..KHSSSSHK..', '..KHGGGGHK..', '.KGHGGGGHGK.',
+      '.KGHGBBGHGK.', '..KHGGGGHK..', '..KGGKKGGK..', '..KGK..KGK..',
+      '..KGK..KGK..', '..KKK..KKK..'
+    ] },
+    // 青易居士（ch432「一位黄袍白眉的老年儒生，手捧一卷竹简」，万法门元婴，
+    // 在殿里替众人道破「血玉蜘蛛是取虚天鼎的最佳灵兽」）。与王长青（灰蓝袍通译）分开：
+    // 黄袍是殿里唯一的大面积土黄，加上两行白眉白须，人群里一眼认得出是那位老儒。
+    { name: 'qingyi', label: '青易居士·万法门白眉儒生', pal: { K, H: '#d8d8ce', W: '#f2f0e6', S: '#dcb894', G: '#b08a3c', g: '#84662a', B: '#5a4a2c' }, rows: [
+      '....KKKK....', '...KHHHHK...', '..KHHHHHHK..', '..KWWWWWWK..',
+      '..KWKWWKWK..', '...KWWWWK...', '..KGGGGGGK..', '.KGgGGGGgGK.',
+      '.KGgGBBGgGK.', '..KgGGGGgK..', '..KGGKKGGK..', '..KGK..KGK..',
+      '..KGK..KGK..', '..KKK..KKK..'
+    ] },
+    // 星宫执法长老（ch435「两名白衣长老，须发如银」「星宫只管外殿，恃强凌弱、杀人夺宝者
+    // 星宫追缉到底」）。与散修道士（灰褐袍）、王长青（灰蓝袍）分开：**纯白袍 + 银发白须**，
+    // 殿里唯一一身素白，站哪儿都像个「监场的」。
+    { name: 'xinggong', label: '星宫执法长老', pal: { K, H: '#dde1e4', W: '#f5f6f3', S: '#dcb894', G: '#dfe3e6', g: '#b6bcc0', B: '#7a8a9a' }, rows: [
+      '....KKKK....', '...KHHHHK...', '..KHHHHHHK..', '..KSSSSSSK..',
+      '..KSKSSKSK..', '...KWWWWK...', '..KGGGGGGK..', '.KGgGGGGgGK.',
+      '.KGgGBBGgGK.', '..KgGGGGgK..', '..KGGKKGGK..', '..KGK..KGK..',
+      '..KGK..KGK..', '..KKK..KKK..'
     ] }
   ];
   // 只登记进 DEFS：map 的统一生成在下面，这里不能提前碰 map（TDZ）。

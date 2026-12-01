@@ -2457,6 +2457,198 @@
         { t: 'say', li: [25], label: '玄魂之体，元婴期才炼得出' },
         { t: 'fade', from: 0, to: 1, dur: 0.7, label: '收场，接守阵战' }
       ]
+    },
+    xutian: {
+      canon: '原著第三卷·魔道入侵。第431~436章 + 第458章（千丈天上的白玉宫殿→玉壁通道→'
+        + '玉柱大厅群修→玄骨传音联手→极阴祖师认出血玉蜘蛛→星宫执法长老只管外殿→'
+        + '第四日白玉石门落下、传送阵→内殿冰火道大峡谷）。考据锚：'
+        + 'ch431《虚天殿》：三百年一开；百余丈白玉宫殿悬千丈高空、外罩金色光罩；'
+        + '殿门上方三个斗大银色古文「虚天殿」，望久则目痛；入门两三丈宽、三四十丈高的玉壁通道，'
+        + '神识探去被禁制弹回；尽头三四百丈大厅、数十根数人粗玉柱刻珍禽异兽各不相同，'
+        + '修士各占一柱或站或坐；'
+        + 'ch432《极阴祖师》：玄骨上人少年形孤坐一角；青易居士黄袍白眉捧竹简；'
+        + '温夫人洁白衣擦乌黑长剑；六连殿苗长老；'
+        + 'ch433《九曲灵参》：玄骨传音「你想不想结成元婴」→提议联手除极阴、以九曲灵参为酬'
+        + '（天地灵气所化，能变幻动物昆虫、钻土入木，倍增凝婴把握）；'
+        + 'ch435《虚天鼎、补天丹》：极阴祖师（附身乌丑）入厅；青易居士道破血玉蜘蛛是取虚天鼎'
+        + '最佳灵兽（远胜火蟒与金丝蚕）、极阴遂不敢杀韩立；星宫两位白衣执法长老只监督外殿、'
+        + '内殿不进、遇难不救；玄骨提醒「星宫不是善碴，正魔势大就打压谁」；'
+        + 'ch436《紫灵再遇》：第四日白玉石门落下封厅、地面石板升起丈许传送阵，'
+        + '星宫长老先走、万天明一伙跟走、玄骨混在其中；阵一消失要一个月后才再现；'
+        + 'ch458：冰火道大峡谷，青黑两色巨山自中间一裂到底，两条通道各立石碑「玄晶道」'
+        + '（白寒之气 + 厉风）与「熔岩路」（炙热之风），踏入即被禁制随机传送、不能腾空只能步行。'
+        + '玄骨散、乾蓝冰焰裹鼎、补天丹与玄阴经、四家争鼎、二层偏殿遇元瑶这一段'
+        + '全部留给 outro（xutian_out，打完 boss 后播），intro 收在「踏进熔岩路」这个钩子上。'
+        + '本段为实时场景演绎，跨四处地界并成一条长带连播。',
+      title: '乱星海 · 虚天殿',
+      // 五场一条长带，cam 依次 0 / 900 / 1800 / 2600 / 3500
+      // （屏幕位 ≈ 世界 x + 240 − cam.dx，所以每场取景带是 [dx−240, dx+240]）。
+      // 竖向口径（cam 不动时 sy = 378 + 局部 y）：dialog 框顶在 sy≈575，
+      // 脚落在 sy≈505 → 站立的人 y≈110（ch/2 ≈ 16）。
+      opaque: '#8496a8',
+      tone: 'none',
+      zones: [
+        // ── 场一：千丈天上 · 虚天殿外 ──
+        // 宫殿悬在千丈空中：底下没有地，只有几带云托着殿基，所以只刷「殿前玉阶平台」。
+        // 一坑：先画 skyhall 再画平台 —— 反过来云带会压到台上，殿就像坐在云里。
+        { kind: 'skyhall', x: -500, y: -320, w: 1000, h: 380, lit: 1, block: true, name: '虚天殿·千丈天上' },
+        { kind: 'paved', x: -500, y: 60, w: 1000, h: 640, speed: 0.96, jade: true, name: '殿前玉阶平台' },
+
+        // ── 场二：玉壁通道 ──
+        // 两三丈宽、三四十丈高：洞口宽只占 0.10（写成 0.30 就成了「大厅立面」）。
+        { kind: 'jadecorr', x: 400, y: -378, w: 1000, h: 900, mouth: 0.11, topFrac: 0.10, botFrac: 0.54,
+          lit: 1, speed: 0.94, name: '玉壁通道' },
+
+        // ── 场三：玉柱大厅（群修各占一柱） ──
+        { kind: 'jadehall', x: 1300, y: -378, w: 1000, h: 900, cols: 5, lit: 1, speed: 0.96, name: '玉柱大厅' },
+
+        // ── 场四：大厅另一角（极阴入厅 / 星宫长老 / 石门落下 / 传送阵） ──
+        { kind: 'jadehall', x: 2100, y: -378, w: 1000, h: 900, cols: 4, lit: 1, speed: 0.96, name: '大厅另一角' },
+        // 白玉石门：lit 0 是门洞开着，lit 1 是门板落到底（第四日封厅）
+        { kind: 'jadedoor', x: 2478, y: -152, w: 124, h: 242, lit: 0, name: '白玉石门' },
+        // 传送阵：石板上的古阵，阵纹亮起才成路
+        { kind: 'array', x: 2596, y: 96, w: 244, h: 150, lit: 0, name: '厅心传送阵' },
+
+        // ── 场五：内殿 · 冰火道大峡谷 ──
+        // 青黑两色巨山自中间一裂到底；左冷（玄晶道）右热（熔岩路），靠色温分左右。
+        { kind: 'canyon', x: 3000, y: -378, w: 1000, h: 900, split: 0.46, horizon: 0.42, lit: 1, speed: 0.92, name: '冰火道大峡谷' },
+        { kind: 'stele', x: 3258, y: 26, w: 34, h: 88, name: '玄晶道石碑' },
+        { kind: 'stele', x: 3612, y: 22, w: 34, h: 88, name: '熔岩路石碑' },
+        { kind: 'mist', x: 3006, y: -210, w: 430, h: 130, tint: '208,236,246', a: 0.30, name: '玄晶道寒气' },
+        { kind: 'mist', x: 3470, y: -180, w: 430, h: 120, tint: '228,148,92', a: 0.24, name: '熔岩路热风' }
+      ],
+      actors: [
+        // 场一：韩立与曲魂踏进殿门
+        { id: 'hanli', x: -80, y: 110, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        { id: 'quhun', x: -10, y: 112, dir: 1, spr: 'quhun', scale: 2.10, show: true },
+        // 场三：大厅群像（先到的修士各占一柱 + 三位老怪）。默认隐匿，按分镜逐个现身。
+        { id: 'xuangu', x: 1620, y: 96, dir: 1, spr: 'xuangu', scale: 2.30, show: false },
+        { id: 'qingyi', x: 1876, y: 104, dir: -1, spr: 'qingyi', scale: 2.20, show: false },
+        { id: 'wenfuren', x: 1948, y: 100, dir: -1, spr: 'yanruyan', scale: 2.15, show: false },
+        { id: 'manhuzi', x: 1586, y: 92, dir: 1, spr: 'mo2', scale: 2.35, show: false },
+        { id: 'sanxiu1', x: 1660, y: 86, dir: 1, spr: 'daoshi', scale: 2.00, show: false },
+        { id: 'sanxiu2', x: 2004, y: 84, dir: -1, spr: 'shusheng', scale: 1.95, show: false },
+        // 场四：极阴祖师（附身乌丑）+ 星宫两位执法长老
+        { id: 'jiyin', x: 2408, y: 104, dir: 1, spr: 'jiyin', scale: 2.30, show: false },
+        { id: 'wuchou', x: 2470, y: 108, dir: 1, spr: 'mo', scale: 2.10, show: false },
+        { id: 'zg1', x: 2642, y: 84, dir: -1, spr: 'xinggong', scale: 2.10, show: false },
+        { id: 'zg2', x: 2706, y: 84, dir: -1, spr: 'xinggong', scale: 2.10, show: false }
+      ],
+      steps: [
+        // ── 场一：千丈天上 · 白玉宫殿 ──
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '虚天殿 · 三百年一开' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '千丈高空，无风' },
+        { t: 'say', li: [0], label: '千丈天上悬着一座白玉宫殿' },
+        { t: 'say', li: [1], label: '门楣三个斗大银字' },
+        { t: 'say', li: [2], label: '凭空悬着，托着的是金光' },
+        { t: 'say', li: [3], label: '残图的来路' },
+        { t: 'walk', who: 'hanli', to: [-30, 110], speed: 74, dur: 1.2, label: '韩立走向殿门' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dur: 1.0, dir: 1, label: '抬头看那三个银字' },
+
+        // ── 场二：玉壁通道 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '踏进殿门' },
+        { t: 'cam', dx: 900, dy: 0, dur: 0.2, label: '镜头交到玉壁通道' },
+        { t: 'actor', who: 'hanli', x: 840, y: 112, dir: 1, act: '', label: '韩立走进玉壁通道' },
+        { t: 'actor', who: 'quhun', x: 900, y: 114, dir: 1, label: '曲魂跟在身后' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '玉壁通道，神识被弹回' },
+        { t: 'say', li: [4], label: '两三丈宽、三四十丈高的玉壁通道' },
+        { t: 'say', li: [5], label: '神识都伸不进去' },
+
+        // ── 场三：玉柱大厅 · 群修与三位老怪 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '通道尽头一亮' },
+        { t: 'cam', dx: 1800, dy: 0, dur: 0.22, label: '镜头交到玉柱大厅' },
+        { t: 'actor', who: 'hanli', x: 1700, y: 112, dir: 1, act: '', label: '韩立走进大厅' },
+        { t: 'actor', who: 'quhun', x: 1760, y: 114, dir: 1, label: '曲魂跟在侧后' },
+        { t: 'actor', who: 'sanxiu1', show: true, label: '柱后立着一个先到的散修' },
+        { t: 'actor', who: 'sanxiu2', show: true, label: '另一根柱子下也坐着人' },
+        { t: 'actor', who: 'manhuzi', show: true, label: '蛮胡子独占一根柱子' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '三四百丈大厅，数十根玉柱' },
+        { t: 'say', li: [6], label: '三四百丈大厅，数十根玉柱' },
+        { t: 'say', li: [7], label: '各占一柱，谁也不看谁' },
+        { t: 'say', li: [8], label: '乱星海结丹大半在此' },
+        { t: 'actor', who: 'xuangu', show: true, label: '角落里的少年修士' },
+        { t: 'say', li: [9], label: '角落孤零零坐着一个少年模样的修士' },
+        { t: 'say', li: [10], label: '玄骨上人，眼里没有活人的东西' },
+        { t: 'act', who: 'xuangu', anim: 'gaze', dur: 1.1, dir: 1, label: '玄骨抬眼' },
+        { t: 'actor', who: 'qingyi', show: true, label: '黄袍白眉的老儒生踱进来' },
+        { t: 'say', li: [11], label: '黄袍白眉老儒生，青易居士' },
+        { t: 'act', who: 'qingyi', anim: 'read', dur: 1.2, dir: -1, label: '青易居士翻那卷竹简' },
+        { t: 'actor', who: 'wenfuren', show: true, label: '另一边白衣美妇在擦剑' },
+        { t: 'say', li: [12], label: '白衣美妇低头擦乌黑长剑' },
+        { t: 'act', who: 'wenfuren', anim: 'wipe', dur: 1.3, dir: -1, label: '擦得极慢，像在数纹' },
+        { t: 'say', li: [13], label: '一道传音钻进耳中' },
+
+        // ── 场三续：玄骨传音 · 九曲灵参 ──
+        { t: 'act', who: 'hanli', anim: 'refuse', dur: 0.9, dir: 1, label: '韩立脚步一顿' },
+        { t: 'say', li: [14], label: '你想不想结成元婴' },
+        { t: 'say', li: [15], label: '隔着半个大厅，他连头都没抬' },
+        { t: 'say', li: [16], label: '我要极阴的命，九曲灵参归你' },
+        { t: 'say', li: [17], label: '九曲灵参，天地灵气所化' },
+        { t: 'say', li: [18], label: '口头盟约，翻脸比翻书快' },
+        { t: 'act', who: 'hanli', anim: 'fist', dur: 0.9, dir: 1, label: '韩立抱拳应下' },
+        { t: 'say', li: [19], label: '成交' },
+        { t: 'say', li: [20], label: '在这殿里谁都别信，包括我' },
+
+        // ── 场四：极阴祖师 · 血玉蜘蛛 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '殿门又是一暗' },
+        { t: 'cam', dx: 2600, dy: 0, dur: 0.25, label: '镜头交到大厅另一角' },
+        { t: 'actor', who: 'hanli', x: 2560, y: 112, dir: -1, act: '', label: '韩立退到柱侧' },
+        { t: 'actor', who: 'quhun', x: 2600, y: 114, dir: -1, label: '曲魂护在身侧' },
+        { t: 'actor', who: 'xuangu', show: false, label: '玄骨退回暗处' },
+        { t: 'actor', who: 'qingyi', show: false, label: '青易居士退开半步' },
+        { t: 'actor', who: 'wenfuren', show: false, label: '温夫人不再抬头' },
+        { t: 'actor', who: 'manhuzi', show: false, label: '蛮胡子靠回柱上' },
+        { t: 'actor', who: 'jiyin', show: true, label: '披发老者缓步进来' },
+        { t: 'actor', who: 'wuchou', show: true, label: '身后跟着面色发青的年轻人' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '极阴祖师入厅' },
+        { t: 'say', li: [21], label: '披发老者进来，跟着面色发青的年轻人' },
+        { t: 'say', li: [22], label: '极阴祖师，附身乌丑' },
+        { t: 'act', who: 'jiyin', anim: 'point', dur: 1.1, dir: 1, label: '极阴抬手一指韩立袖口' },
+        { t: 'say', li: [23], label: '目光落在袖口上' },
+        { t: 'say', li: [24], label: '血玉蜘蛛，你身上有一只' },
+        { t: 'say', li: [25], label: '他不看我的脸，看我的袖子' },
+        { t: 'say', li: [26], label: '这东西比你的命值钱' },
+        { t: 'actor', who: 'qingyi', show: true, label: '青易居士搁下竹简' },
+        { t: 'say', li: [27], label: '青易居士慢悠悠开了口' },
+        { t: 'say', li: [28], label: '血玉蜘蛛天生能扯断禁制丝' },
+        { t: 'say', li: [29], label: '原来他从一开始就没打算杀我' },
+        { t: 'actor', who: 'zg1', show: true, label: '殿顶落下一名白衣长老' },
+        { t: 'actor', who: 'zg2', show: true, label: '另一名长老落在半空' },
+        { t: 'say', li: [30], label: '两名白衣长老，须发如银' },
+        { t: 'say', li: [31], label: '星宫只管外殿，内殿不进' },
+        { t: 'say', li: [32], label: '星宫不是善碴，正魔谁势大就压谁' },
+
+        // ── 场四续：白玉石门落下 · 传送阵 ──
+        { t: 'zone', name: '白玉石门', lit: 1, label: '第四日，白玉石门轰然落下' },
+        { t: 'say', li: [33], label: '第四日白玉石门落下' },
+        { t: 'zone', name: '厅心传送阵', lit: 1, label: '石板上的阵纹亮起白芒' },
+        { t: 'say', li: [34], label: '厅心石板上传送阵亮起白芒' },
+        { t: 'say', li: [35], label: '星宫长老先走，玄骨混在里头' },
+        { t: 'say', li: [36], label: '阵一关，再等一个月' },
+        { t: 'walk', who: 'jiyin', to: [2536, 108], speed: 92, dur: 1.0, label: '极阴从韩立身边走过' },
+        { t: 'say', li: [37], label: '极阴祖师从他身边走过' },
+        { t: 'say', li: [38], label: '跟紧我，你比鼎还贵重' },
+
+        // ── 场五：内殿 · 冰火道 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '阵光散去' },
+        { t: 'cam', dx: 3500, dy: 0, dur: 0.25, label: '镜头交到冰火大峡谷' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '谷里一半寒气一半热风' },
+        { t: 'actor', who: 'hanli', x: 3380, y: 112, dir: 1, act: '', label: '韩立落在谷口' },
+        { t: 'actor', who: 'quhun', x: 3432, y: 114, dir: 1, label: '曲魂跟在身后' },
+        { t: 'actor', who: 'jiyin', x: 3320, y: 104, dir: 1, label: '极阴祖师已在谷口' },
+        { t: 'actor', who: 'xuangu', x: 3462, y: 98, dir: 1, show: true, label: '玄骨也在' },
+        { t: 'actor', who: 'wuchou', x: 3372, y: 106, dir: 1, label: '乌丑紧跟极阴' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '青黑两色的巨山一裂到底' },
+        { t: 'say', li: [39], label: '青黑两色的巨山一裂到底' },
+        { t: 'say', li: [40], label: '两块石碑，玄晶道与熔岩路' },
+        { t: 'say', li: [41], label: '被禁制随机传送，只能走' },
+        { t: 'say', li: [42], label: '走熔岩路，你身上有辟火的东西' },
+        { t: 'say', li: [43], label: '泰阳诀、白犀佩、寒冰珠' },
+        { t: 'walk', who: 'hanli', to: [3560, 120], speed: 86, dur: 1.4, label: '韩立抬脚踏进那条通红的路' },
+        { t: 'say', li: [44], label: '热气扑上来，把眉毛燎得发卷' },
+        { t: 'say', li: [45], label: '十不存三，看看我算不算那三个' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场，接玄骨战' }
+      ]
     }
   };
 
@@ -3601,20 +3793,42 @@
     } else if (z.kind === 'paved') {
       // 青砖广场：太南谷那片上百亩谷地中央的广场（ch128「宽阔的青砖广场」）。
       // 与室内 floor 的暖石色分开——广场是青灰方砖，一冷一暖，一眼能分出屋里屋外。
+      // jade：虚天殿殿前那片白玉平台（ch431）。同一个「铺地」，只换色温与砖缝密度 ——
+      // 另起一个 kind 就是把两块填色抄一遍。玉砖要更浅、缝更细、横线按透视收，
+      // 等距方格会读成「棋盘」，那是广场不是殿前。
+      var pJade = !!z.jade;
       c.globalAlpha = 1;
       var pg = c.createLinearGradient(0, y, 0, y + z.h);
-      pg.addColorStop(0, 'rgba(112,120,114,1)');
-      pg.addColorStop(0.5, 'rgba(126,134,126,1)');
-      pg.addColorStop(1, 'rgba(102,110,104,1)');
+      if (pJade) {
+        pg.addColorStop(0, 'rgba(232,234,230,1)');
+        pg.addColorStop(0.45, 'rgba(216,219,214,1)');
+        pg.addColorStop(1, 'rgba(186,190,186,1)');
+      } else {
+        pg.addColorStop(0, 'rgba(112,120,114,1)');
+        pg.addColorStop(0.5, 'rgba(126,134,126,1)');
+        pg.addColorStop(1, 'rgba(102,110,104,1)');
+      }
       c.fillStyle = pg;
       c.fillRect(x, y, z.w, z.h);
-      c.globalAlpha = 0.28;
-      c.strokeStyle = 'rgba(56,62,58,.9)';
-      for (var py = 0; py < z.h; py += 30) {
-        c.beginPath(); c.moveTo(x, y + py); c.lineTo(x + z.w, y + py); c.stroke();
-      }
-      for (var pxx = 0; pxx < z.w; pxx += 30) {
-        c.beginPath(); c.moveTo(x + pxx, y); c.lineTo(x + pxx, y + z.h); c.stroke();
+      c.globalAlpha = pJade ? 0.16 : 0.28;
+      c.strokeStyle = pJade ? 'rgba(96,100,96,.9)' : 'rgba(56,62,58,.9)';
+      if (pJade) {
+        // 玉砖：横缝按透视递增，竖缝跟着横缝的高度收间距
+        var jAcc = 14, jGap = 74;
+        for (var jyy = y; jyy < y + z.h; jyy += jAcc) {
+          c.beginPath(); c.moveTo(x, jyy); c.lineTo(x + z.w, jyy); c.stroke();
+          for (var jxx = x + (jGap * 0.5); jxx < x + z.w; jxx += jGap) {
+            c.beginPath(); c.moveTo(jxx, jyy); c.lineTo(jxx, jyy + jAcc); c.stroke();
+          }
+          jAcc *= 1.22; jGap *= 1.06;
+        }
+      } else {
+        for (var py = 0; py < z.h; py += 30) {
+          c.beginPath(); c.moveTo(x, y + py); c.lineTo(x + z.w, y + py); c.stroke();
+        }
+        for (var pxx = 0; pxx < z.w; pxx += 30) {
+          c.beginPath(); c.moveTo(x + pxx, y); c.lineTo(x + pxx, y + z.h); c.stroke();
+        }
       }
     } else if (z.kind === 'table') {
       // 案几：一条实木桌面 + 两条腿，侧视才像桌子（不要用 pillar 的椭圆，会像一摊水）
@@ -5996,6 +6210,567 @@
         c.arc(raCx, raCy, rar - rj * 1.5, Math.PI + 0.30, Math.PI * 1.70);
         c.stroke();
       }
+        } else if (z.kind === 'skyhall') {
+      // 虚天殿殿外（ch431「一座百余丈高的白玉宫殿」「殿外笼罩着一层金色的光罩」
+      // 「殿门上方三个斗大的银色古文——虚天殿，望得久了眼睛发疼」）。
+      // 「悬在千丈高空」靠两样讲：底下没有地，只有几带云托着殿基；罩子是半圆，
+      // 落脚处一圈亮斑 —— 缺了亮斑，罩子和殿都浮着。
+      // 三条坑（第一版全踩了）：①殿高按 z.h 百分比推，三层飞檐整片推到画外，
+      // 实拍只剩一堵白墙；②银字直接写在白墙上，白字压白墙等于没写；
+      // ③光罩/云带不乘 lit，zone 步一推就是「点着了」。
+      var shLit = clamp(z.lit == null ? 1 : +z.lit, 0, 1);
+      var shCx = x + z.w * 0.5, shB = y + z.h;
+      var shPH = z.h * 0.86;                  // 殿的总高（含檐）
+      var shBaseH = z.h * 0.06;               // 台基
+      var shBodyH = shPH * 0.52, shBodyW = z.w * 0.30;
+      var shBodyTop = shB - shBaseH - shBodyH;
+      var shPalTop = shB - shPH;
+      var shEaveGap = (shBodyTop - shPalTop) / 3;
+      var shEaveH = shEaveGap * 0.95;
+      // 云海：三带横向云托住殿基。带距与正弦相位都要错开 —— 等距等长读成斑马线。
+      for (var sk = 0; sk < 3; sk++) {
+        var sky = shB - shPH * 0.22 + sk * (shPH * 0.09);
+        c.globalAlpha = (0.40 - sk * 0.09) * shLit;
+        var skg = c.createLinearGradient(x, 0, x + z.w, 0);
+        skg.addColorStop(0, 'rgba(232,238,242,0)');
+        skg.addColorStop(0.22, 'rgba(232,238,242,.95)');
+        skg.addColorStop(0.78, 'rgba(232,238,242,.95)');
+        skg.addColorStop(1, 'rgba(232,238,242,0)');
+        c.fillStyle = skg;
+        c.beginPath();
+        c.moveTo(x, sky + 22);
+        for (var sx2 = 0; sx2 <= z.w; sx2 += 20) {
+          c.lineTo(x + sx2, sky + Math.sin(sx2 / (58 + sk * 19) + sk * 2.1) * (5 + sk * 2));
+        }
+        c.lineTo(x + z.w, sky + 28 + sk * 7);
+        c.closePath(); c.fill();
+      }
+      // 殿身：白玉，左暗中间亮右缘灰（墙体转折），下缘压一道暗边才落地
+      c.globalAlpha = 0.98;
+      var sbg = c.createLinearGradient(shCx - shBodyW / 2, 0, shCx + shBodyW / 2, 0);
+      sbg.addColorStop(0, 'rgba(198,200,194,1)');
+      sbg.addColorStop(0.40, 'rgba(246,246,240,1)');
+      sbg.addColorStop(1, 'rgba(176,178,174,1)');
+      c.fillStyle = sbg;
+      // 殿身要一直砌到最上一层的檐下：只砌到第一层檐口，三层檐之间就是三道空缝，
+      // 实拍读成「三个白碟叠着飘」，不成楼阁。
+      var shWallTop = shPalTop + shEaveH * 0.18;
+      c.fillRect(shCx - shBodyW / 2, shWallTop, shBodyW, shB - shWallTop);
+      // 台基：两级须弥座，一级比一级宽，每级下缘一道暗线
+      for (var bk = 0; bk < 2; bk++) {
+        var bw2 = shBodyW * (1.14 - bk * 0.20);
+        c.globalAlpha = bk ? 0.97 : 0.93;
+        c.fillStyle = bk ? 'rgba(240,240,234,1)' : 'rgba(206,208,202,1)';
+        c.fillRect(shCx - bw2 / 2, shB - shBaseH + bk * (shBaseH / 2), bw2, shBaseH / 2);
+        c.globalAlpha = 0.26;
+        c.fillStyle = 'rgba(84,82,74,1)';
+        c.fillRect(shCx - bw2 / 2, shB - shBaseH + bk * (shBaseH / 2) + shBaseH / 2 - 2, bw2, 2);
+      }
+      // 三重飞檐：左右两坡在正脊交会，檐口中间低、两头起翘。
+      // 一坑：只画「一条下弯的弧 + 一条细檐身」，实拍读成三道白波浪（跟云带分不开）——
+      // 必须补正脊（厚边）与檐下影，屋面才有厚度，才像屋顶不像水纹。
+      for (var ek = 0; ek < 3; ek++) {
+        var ew = shBodyW * (1.26 - ek * 0.10);
+        var ey = shBodyTop - ek * shEaveGap;
+        var eh = shEaveH;
+        var ridgeY = ey - eh;
+        c.globalAlpha = 0.98;
+        var eg = c.createLinearGradient(0, ridgeY, 0, ey + 10);
+        eg.addColorStop(0, 'rgba(250,250,246,1)');
+        eg.addColorStop(0.60, 'rgba(224,226,220,1)');
+        eg.addColorStop(1, 'rgba(180,182,176,1)');
+        c.fillStyle = eg;
+        c.beginPath();
+        c.moveTo(shCx - ew / 2, ey - 12);
+        c.quadraticCurveTo(shCx - ew * 0.34, ey + 10, shCx, ey + 10);
+        c.quadraticCurveTo(shCx + ew * 0.34, ey + 10, shCx + ew / 2, ey - 12);
+        c.lineTo(shCx + ew * 0.11, ridgeY);
+        c.lineTo(shCx - ew * 0.11, ridgeY);
+        c.closePath(); c.fill();
+        // 正脊：一道厚边压住两坡，脊两端各起一个小翘
+        c.globalAlpha = 0.94;
+        c.fillStyle = 'rgba(236,238,232,1)';
+        c.fillRect(shCx - ew * 0.14, ridgeY - 6, ew * 0.28, 8);
+        c.globalAlpha = 0.28;
+        c.fillStyle = 'rgba(58,56,50,1)';
+        c.fillRect(shCx - ew * 0.14, ridgeY + 2, ew * 0.28, 2);
+        c.globalAlpha = 0.30;
+        c.strokeStyle = 'rgba(90,86,78,.95)';
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.moveTo(shCx - ew * 0.14, ridgeY - 6); c.lineTo(shCx - ew * 0.14, ridgeY - 12);
+        c.moveTo(shCx + ew * 0.14, ridgeY - 6); c.lineTo(shCx + ew * 0.14, ridgeY - 12);
+        c.stroke();
+        // 檐口：一道深线 + 檐下影（白檐压白殿，没有这两笔就是一坨白）
+        c.globalAlpha = 0.46;
+        c.strokeStyle = 'rgba(68,64,56,.95)';
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.moveTo(shCx - ew / 2, ey - 12);
+        c.quadraticCurveTo(shCx - ew * 0.34, ey + 10, shCx, ey + 10);
+        c.quadraticCurveTo(shCx + ew * 0.34, ey + 10, shCx + ew / 2, ey - 12);
+        c.stroke();
+        c.globalAlpha = 0.15;
+        c.fillStyle = 'rgba(30,30,34,1)';
+        c.fillRect(shCx - ew * 0.44, ey + 10, ew * 0.88, 7);
+      }
+      // 殿身分间：四道竖向壁柱的暗边，一片白墙才读得出「几间」
+      c.globalAlpha = 0.13;
+      c.fillStyle = 'rgba(46,46,50,1)';
+      for (var pg4 = 1; pg4 <= 3; pg4++) {
+        var px4 = shCx - shBodyW / 2 + shBodyW * pg4 / 4;
+        c.fillRect(px4 - 1.5, shBodyTop + 6, 3, shB - shBodyTop - 12);
+      }
+      // 墙脚一道暗：殿身与台基之间要有缝，不然整块浮着
+      c.globalAlpha = 0.18;
+      c.fillStyle = 'rgba(40,40,44,1)';
+      c.fillRect(shCx - shBodyW / 2, shB - shBaseH - 4, shBodyW, 4);
+      // 殿门：黑洞洞的拱门 + 门洞里透出来的那点金光（光罩透进去的那点亮）
+      var shDW = shBodyW * 0.34, shDH = shBodyH * 0.60;
+      var shDX = shCx - shDW / 2, shDY = shB - shBaseH - shDH;
+      c.globalAlpha = 1;
+      c.fillStyle = 'rgba(30,30,38,1)';
+      c.beginPath();
+      c.moveTo(shDX, shB - shBaseH);
+      c.lineTo(shDX, shDY + shDW * 0.5);
+      c.arc(shCx, shDY + shDW * 0.5, shDW / 2, Math.PI, 0);
+      c.lineTo(shDX + shDW, shB - shBaseH);
+      c.closePath(); c.fill();
+      c.globalAlpha = 0.42 * shLit;
+      c.fillStyle = 'rgba(228,192,112,1)';
+      c.beginPath();
+      c.moveTo(shDX + 4, shB - shBaseH);
+      c.lineTo(shDX + 4, shDY + shDW * 0.5);
+      c.arc(shCx, shDY + shDW * 0.5, shDW / 2 - 4, Math.PI, 0);
+      c.lineTo(shDX + shDW - 4, shB - shBaseH);
+      c.closePath(); c.fill();
+      // 门楣上的匾额：三个斗大银字必须压在深色匾上 —— 直接写白墙上等于没写
+      var shPw = shDW * 1.36, shPh = shPH * 0.09;
+      var shPy = shDY - shPh - shPH * 0.04;
+      c.globalAlpha = 0.94;
+      var shPg = c.createLinearGradient(0, shPy, 0, shPy + shPh);
+      shPg.addColorStop(0, 'rgba(48,54,62,1)');
+      shPg.addColorStop(1, 'rgba(26,30,36,1)');
+      c.fillStyle = shPg;
+      c.fillRect(shCx - shPw / 2, shPy, shPw, shPh);
+      c.globalAlpha = 0.42;
+      c.strokeStyle = 'rgba(206,178,110,.95)';
+      c.lineWidth = 1.2;
+      c.strokeRect(shCx - shPw / 2, shPy, shPw, shPh);
+      c.save();
+      var shFs = Math.max(9, Math.round(shPh * 0.72));
+      c.font = 'bold ' + shFs + 'px serif';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.globalAlpha = 0.92 * shLit;
+      c.fillStyle = 'rgba(226,234,242,1)';
+      for (var ti = 0; ti < 3; ti++) {
+        c.fillText('虚天殿'.charAt(ti), shCx + (ti - 1) * shFs * 1.16, shPy + shPh * 0.54);
+      }
+      c.restore();
+      // 金色光罩：半圆罩顶，只在近罩缘画亮环（从罩心铺扇形会叠成一团脏色）；
+      // 椭圆一律 translate + scale(1, ry/rx) 再画正圆，直接画椭圆渐变会出同心灰环。
+      var shRx = shBodyW * 0.95, shRy = shPH * 1.05;
+      var shCy = shB;
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      c.translate(shCx, shCy);
+      c.scale(1, shRy / shRx);
+      var dg = c.createRadialGradient(0, 0, shRx * 0.50, 0, 0, shRx);
+      dg.addColorStop(0, 'rgba(226,186,96,0)');
+      dg.addColorStop(0.70, 'rgba(226,186,96,' + (0.08 * shLit).toFixed(3) + ')');
+      dg.addColorStop(0.93, 'rgba(240,208,128,' + (0.28 * shLit).toFixed(3) + ')');
+      dg.addColorStop(1, 'rgba(240,208,128,0)');
+      c.fillStyle = dg;
+      c.beginPath();
+      c.arc(0, 0, shRx, Math.PI, 0);
+      c.closePath();
+      c.fill();
+      c.restore();
+      // 罩底落脚亮斑：没有这一圈，罩子和殿都浮着
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      c.globalAlpha = 0.32 * shLit;
+      c.translate(shCx, shB);
+      c.scale(1, 0.14);
+      var bg2 = c.createRadialGradient(0, 0, 1, 0, 0, shRx * 1.04);
+      bg2.addColorStop(0, 'rgba(240,206,126,.58)');
+      bg2.addColorStop(1, 'rgba(240,206,126,0)');
+      c.fillStyle = bg2;
+      c.beginPath(); c.arc(0, 0, shRx * 1.04, 0, 6.283); c.fill();
+      c.restore();} else if (z.kind === 'jadecorr') {
+      // 玉壁通道（ch431「一条两三丈宽、三四十丈高的玉壁通道」「神识往里一探，
+      // 就被一层禁制原样弹了回来」）。透视全靠「两侧玉壁往内收」：
+      // 画成一对等宽竖条就成了走廊立面图，走不进去。
+      var jcLit = clamp(z.lit == null ? 1 : +z.lit, 0, 1);
+      var jcB = y + z.h;
+      // mouth 是尽头洞口占整块宽度的比例：两三丈宽的通道要窄（0.10 上下），
+      // 写成 0.30 就成了「大厅立面」，三四十丈的高却只画出一道矮门。
+      var jcMouth = clamp(z.mouth == null ? 0.30 : +z.mouth, 0.06, 0.9);
+      var jcL = x + z.w * (0.5 - jcMouth / 2), jcR = x + z.w * (0.5 + jcMouth / 2);
+      var jcFT = y + z.h * (z.topFrac == null ? 0.30 : +z.topFrac);
+      var jcFB = jcB - z.h * (z.botFrac == null ? 0.13 : +z.botFrac);
+      // 尽头那点亮（通道出口的蓝芒）
+      c.globalAlpha = 1;
+      c.fillStyle = 'rgba(28,34,40,1)';
+      c.fillRect(x, y, z.w, z.h);
+      var jgl = c.createLinearGradient(0, jcFT, 0, jcFB);
+      jgl.addColorStop(0, 'rgba(126,168,196,' + (0.86 * jcLit).toFixed(3) + ')');
+      jgl.addColorStop(1, 'rgba(196,222,232,' + (0.96 * jcLit).toFixed(3) + ')');
+      c.fillStyle = jgl;
+      c.fillRect(jcL, jcFT, jcR - jcL, jcFB - jcFT);
+      // 侧壁：一块梯形（外缘贴画面边、内缘贴洞口），左壁亮、右壁暗
+      function jcWall(xa, xb, bright) {
+        c.globalAlpha = 0.98;
+        var wgd = c.createLinearGradient(xa, 0, xb, 0);
+        wgd.addColorStop(0, bright ? 'rgba(150,158,156,1)' : 'rgba(96,104,104,1)');
+        wgd.addColorStop(0.55, bright ? 'rgba(198,206,202,1)' : 'rgba(126,134,134,1)');
+        wgd.addColorStop(1, bright ? 'rgba(226,232,228,1)' : 'rgba(166,174,172,1)');
+        c.fillStyle = wgd;
+        c.beginPath();
+        c.moveTo(xa, y);
+        c.lineTo(xa, jcB);
+        c.lineTo(xb, jcFB);
+        c.lineTo(xb, jcFT);
+        c.closePath(); c.fill();
+        // 玉壁上的两道竖向接缝：没有缝，整面墙读成一块纸
+        c.globalAlpha = 0.22;
+        c.strokeStyle = 'rgba(52,58,58,.9)';
+        c.lineWidth = 1.1;
+        for (var js = 1; js <= 2; js++) {
+          var jt = js / 3;
+          c.beginPath();
+          c.moveTo(xa + (xb - xa) * jt, y + (jcFT - y) * jt);
+          c.lineTo(xa + (xb - xa) * jt, jcB + (jcFB - jcB) * jt);
+          c.stroke();
+        }
+      }
+      jcWall(x, jcL, true);
+      jcWall(jcR, x + z.w, false);
+      // 顶与地：两块梯形把上下封住
+      c.globalAlpha = 0.96;
+      c.fillStyle = 'rgba(70,76,78,1)';
+      c.beginPath();
+      c.moveTo(x, y); c.lineTo(jcL, jcFT); c.lineTo(jcR, jcFT); c.lineTo(x + z.w, y);
+      c.closePath(); c.fill();
+      var jfg = c.createLinearGradient(0, jcFB, 0, jcB);
+      jfg.addColorStop(0, 'rgba(164,172,170,1)');
+      jfg.addColorStop(1, 'rgba(120,128,126,1)');
+      c.fillStyle = jfg;
+      c.beginPath();
+      c.moveTo(x, jcB); c.lineTo(jcL, jcFB); c.lineTo(jcR, jcFB); c.lineTo(x + z.w, jcB);
+      c.closePath(); c.fill();
+      // 出口那一束天光：光柱高度跟 lit 走，别一上来就顶到殿顶
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      c.globalAlpha = 0.34 * jcLit;
+      var jlg = c.createLinearGradient(0, jcFT, 0, jcB);
+      jlg.addColorStop(0, 'rgba(190,220,238,.62)');
+      jlg.addColorStop(1, 'rgba(190,220,238,0)');
+      c.fillStyle = jlg;
+      c.beginPath();
+      c.moveTo(jcL, jcFT);
+      c.lineTo(jcR, jcFT);
+      c.lineTo(jcR + (x + z.w - jcR) * 0.5, jcB);
+      c.lineTo(jcL - (jcL - x) * 0.5, jcB);
+      c.closePath(); c.fill();
+      c.restore();
+        } else if (z.kind === 'jadehall') {
+      // 虚天殿大厅（ch431「一片三四百丈大小的厅堂」「数十根数人粗的玉柱，
+      // 每一根上面雕的珍禽异兽都不相同」「先到的修士各自占了一根玉柱」）。
+      // 一坑：`pillar` 是填色椭圆、`post` 是木柱 —— 玉柱必须自带柱础 + 柱身 + 柱头，
+      // 而且每根刻纹不同；一排等距等长竖条会读成「栅栏」。
+      // 二坑（第一版实拍）：柱脚线、地面底线、远壁交线全按 z.h 的同一套比例推，
+      // 结果地面只铺到半屏就断了，下面露出一整片底色板 —— 三条线必须分开给。
+      var jhLit = clamp(z.lit == null ? 1 : +z.lit, 0, 1);
+      var jhCols = Math.max(2, z.cols || 5);
+      var jhB = y + z.h * (z.baseFrac == null ? 0.52 : +z.baseFrac);       // 柱脚线
+      var jhFloorY = y + z.h * (z.floorFrac == null ? 0.26 : +z.floorFrac); // 远壁与地面交线
+      var jhBot = y + z.h;                                                  // 地面一直铺到这儿
+      var jhTop = y + z.h * 0.012;
+      var jhCW = z.w / jhCols;
+      var jhPW = Math.min(z.w * 0.048, jhCW * 0.34);
+      // 殿顶：一片压暗的梁枋，越往下越亮（大厅是「仰头看不到顶」的）
+      var jhg = c.createLinearGradient(0, y, 0, jhFloorY);
+      jhg.addColorStop(0, 'rgba(26,28,32,1)');
+      jhg.addColorStop(0.55, 'rgba(72,78,82,1)');
+      jhg.addColorStop(1, 'rgba(146,152,152,1)');
+      c.globalAlpha = 1;
+      c.fillStyle = jhg;
+      c.fillRect(x, y, z.w, jhFloorY - y);
+      // 顶上一道斗拱：一排短斗 + 一道横枋，殿顶才有「结构」，不是一条渐变
+      c.globalAlpha = 0.55;
+      c.fillStyle = 'rgba(16,18,22,1)';
+      c.fillRect(x, y + (jhFloorY - y) * 0.10, z.w, (jhFloorY - y) * 0.055);
+      for (var dg3 = x + 18; dg3 < x + z.w - 10; dg3 += 46) {
+        c.fillRect(dg3, y + (jhFloorY - y) * 0.155, 12, (jhFloorY - y) * 0.05);
+      }
+      // 地面：玉砖，横缝按透视递增（等距横线读成阶梯），一直铺到 z.h 底
+      var jflg = c.createLinearGradient(0, jhFloorY, 0, jhBot);
+      jflg.addColorStop(0, 'rgba(178,184,182,1)');
+      jflg.addColorStop(0.55, 'rgba(160,166,164,1)');
+      jflg.addColorStop(1, 'rgba(128,134,132,1)');
+      c.fillStyle = jflg;
+      c.fillRect(x, jhFloorY, z.w, jhBot - jhFloorY);
+      c.globalAlpha = 0.22;
+      c.strokeStyle = 'rgba(46,52,50,.9)';
+      c.lineWidth = 1.1;
+      var jhAcc = 4;
+      for (var jy2 = jhFloorY; jy2 < jhBot; jy2 += jhAcc) {
+        c.beginPath(); c.moveTo(x, jy2); c.lineTo(x + z.w, jy2); c.stroke();
+        jhAcc *= 1.30;
+      }
+      // 两排玉柱：后排小而暗、错开半格，前排大而实
+      for (var row = 1; row >= 0; row--) {
+        var rowY = row ? jhFloorY + (jhB - jhFloorY) * 0.24 : jhB;
+        var rowK = row ? 0.56 : 1;
+        var rowA = row ? 0.50 : 1;
+        var rowW = jhPW * rowK;
+        var pH = (rowY - jhTop) * (row ? 0.58 : 0.96);
+        var pTop = rowY - pH;
+        for (var ci2 = 0; ci2 < jhCols + (row ? 1 : 0); ci2++) {
+          var cx3 = x + jhCW * (ci2 + 0.5 - (row ? 0.5 : 0));
+          if (cx3 - rowW * 0.9 < x || cx3 + rowW * 0.9 > x + z.w) continue;
+          // 柱础
+          c.globalAlpha = 0.95 * rowA;
+          c.fillStyle = 'rgba(200,202,196,1)';
+          c.fillRect(cx3 - rowW * 0.80, rowY - 7 * rowK, rowW * 1.60, 7 * rowK);
+          // 柱身：左亮中高右灰（圆柱的转折全靠这三道）
+          var pgx = c.createLinearGradient(cx3 - rowW / 2, 0, cx3 + rowW / 2, 0);
+          pgx.addColorStop(0, 'rgba(196,199,193,1)');
+          pgx.addColorStop(0.36, 'rgba(248,248,242,1)');
+          pgx.addColorStop(1, 'rgba(166,169,164,1)');
+          c.globalAlpha = 0.98 * rowA;
+          c.fillStyle = pgx;
+          c.fillRect(cx3 - rowW / 2, pTop + 9 * rowK, rowW, pH - 16 * rowK);
+          // 柱头
+          c.fillStyle = 'rgba(212,214,208,1)';
+          c.fillRect(cx3 - rowW * 0.74, pTop, rowW * 1.48, 9 * rowK);
+          // 柱身刻纹：六种轮着来（禽 / 兽 / 云 / 雷 / 水 / 火），别整排一个样
+          c.globalAlpha = 0.42 * rowA;
+          c.strokeStyle = 'rgba(64,68,62,.95)';
+          c.lineWidth = 1.15;
+          var mCx = cx3, mCy = pTop + pH * 0.44, mR = rowW * 0.32;
+          var mot = (ci2 + (row ? 3 : 0)) % 6;
+          if (mot === 0) {
+            c.beginPath(); c.arc(mCx, mCy - mR, mR * 0.32, 0, 6.283); c.stroke();
+            c.beginPath();
+            c.moveTo(mCx, mCy - mR * 0.55); c.lineTo(mCx - mR, mCy + mR * 0.45);
+            c.moveTo(mCx, mCy - mR * 0.55); c.lineTo(mCx + mR, mCy + mR * 0.45);
+            c.stroke();
+          } else if (mot === 1) {
+            c.beginPath();
+            c.moveTo(mCx - mR, mCy); c.quadraticCurveTo(mCx, mCy - mR * 1.1, mCx + mR, mCy);
+            c.moveTo(mCx - mR, mCy); c.lineTo(mCx - mR, mCy + mR * 0.85);
+            c.moveTo(mCx + mR, mCy); c.lineTo(mCx + mR, mCy + mR * 0.85);
+            c.moveTo(mCx - mR * 0.34, mCy + 1); c.lineTo(mCx - mR * 0.34, mCy + mR * 0.8);
+            c.moveTo(mCx + mR * 0.34, mCy + 1); c.lineTo(mCx + mR * 0.34, mCy + mR * 0.8);
+            c.stroke();
+          } else if (mot === 2) {
+            for (var cu = 0; cu < 3; cu++) {
+              c.beginPath();
+              c.arc(mCx - mR * 0.3 + (cu % 2) * mR * 0.6, mCy - mR * 0.6 + cu * mR * 0.50,
+                    mR * 0.34, Math.PI, 0);
+              c.stroke();
+            }
+          } else if (mot === 3) {
+            c.beginPath();
+            c.moveTo(mCx - mR * 0.55, mCy - mR); c.lineTo(mCx + mR * 0.30, mCy);
+            c.lineTo(mCx - mR * 0.30, mCy); c.lineTo(mCx + mR * 0.55, mCy + mR);
+            c.stroke();
+          } else if (mot === 4) {
+            for (var wv = 0; wv < 3; wv++) {
+              c.beginPath();
+              c.moveTo(mCx - mR, mCy - mR * 0.55 + wv * mR * 0.55);
+              c.quadraticCurveTo(mCx, mCy - mR * 0.95 + wv * mR * 0.55,
+                                 mCx + mR, mCy - mR * 0.55 + wv * mR * 0.55);
+              c.stroke();
+            }
+          } else {
+            for (var fm = 0; fm < 3; fm++) {
+              var fx2 = mCx - mR * 0.6 + fm * mR * 0.6;
+              c.beginPath();
+              c.moveTo(fx2, mCy + mR * 0.6);
+              c.quadraticCurveTo(fx2 - mR * 0.34, mCy - mR * 0.35, fx2, mCy - mR);
+              c.stroke();
+            }
+          }
+        }
+      }
+      // 殿顶那点冷白（玉殿本身会发柔光）
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      c.globalAlpha = 0.13 * jhLit;
+      c.fillStyle = 'rgba(226,234,238,1)';
+      c.fillRect(x, jhFloorY - (jhFloorY - y) * 0.30, z.w, (jhFloorY - y) * 0.30);
+      c.restore();} else if (z.kind === 'jadedoor') {
+      // 白玉石门（ch436「第四日，白玉石门落下，厅堂与外殿一同封死」）。
+      // lit=0 门洞开着（黑洞），lit=1 石门落到底 —— 用一步 zone 把门砸下来，
+      // 别写两套 zone，那样「落下」这一下只剩台词。
+      var jdLit = clamp(z.lit == null ? 0 : +z.lit, 0, 1);
+      var jdX = x + z.w * 0.5;
+      // 门框：白玉门楣 + 两侧门柱
+      c.globalAlpha = 0.96;
+      c.fillStyle = 'rgba(224,226,220,1)';
+      c.fillRect(x, y, z.w, z.h * 0.10);
+      c.fillRect(x, y + z.h * 0.10, z.w * 0.09, z.h * 0.90);
+      c.fillRect(x + z.w * 0.91, y + z.h * 0.10, z.w * 0.09, z.h * 0.90);
+      // 门洞：纯黑一块读成「贴了张黑纸」，要有一层往里收的暗（上深下浅）+ 门槛
+      c.globalAlpha = 1;
+      var jdHole = c.createLinearGradient(0, y + z.h * 0.10, 0, y + z.h);
+      jdHole.addColorStop(0, 'rgba(14,14,18,1)');
+      jdHole.addColorStop(1, 'rgba(34,36,44,1)');
+      c.fillStyle = jdHole;
+      c.fillRect(x + z.w * 0.09, y + z.h * 0.10, z.w * 0.82, z.h * 0.90);
+      c.globalAlpha = 0.90;
+      c.fillStyle = 'rgba(206,208,202,1)';
+      c.fillRect(x + z.w * 0.05, y + z.h * 0.94, z.w * 0.90, z.h * 0.06);
+      // 门板：从上往下压
+      if (jdLit > 0.002) {
+        var jdH2 = z.h * 0.90 * jdLit;
+        var jdg = c.createLinearGradient(0, y + z.h * 0.10, 0, y + z.h * 0.10 + jdH2);
+        jdg.addColorStop(0, 'rgba(248,248,242,1)');
+        jdg.addColorStop(0.60, 'rgba(228,230,224,1)');
+        jdg.addColorStop(1, 'rgba(200,202,196,1)');
+        c.globalAlpha = 0.98;
+        c.fillStyle = jdg;
+        c.fillRect(x + z.w * 0.11, y + z.h * 0.10, z.w * 0.78, jdH2);
+        // 门板中缝 + 两道横箍：一块整板读成「墙」，有缝有箍才是门
+        c.globalAlpha = 0.28;
+        c.strokeStyle = 'rgba(96,92,82,.95)';
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.moveTo(jdX, y + z.h * 0.10); c.lineTo(jdX, y + z.h * 0.10 + jdH2);
+        c.stroke();
+        c.globalAlpha = 0.18;
+        for (var jb2 = 1; jb2 <= 2; jb2++) {
+          var jby = y + z.h * 0.10 + jdH2 * (jb2 / 3);
+          c.beginPath(); c.moveTo(x + z.w * 0.11, jby); c.lineTo(x + z.w * 0.89, jby); c.stroke();
+        }
+        // 门板底缘一道落地的暗影：不压这道，门像贴在洞口上的白纸
+        c.globalAlpha = 0.22;
+        c.fillStyle = 'rgba(20,18,16,1)';
+        c.fillRect(x + z.w * 0.11, y + z.h * 0.10 + jdH2 - 4, z.w * 0.78, 4);
+      }
+        } else if (z.kind === 'canyon') {
+      // 冰火道大峡谷（ch458「一座大峡谷，青黑两色的巨山从正中一裂到底，裂到根基」
+      // 「一边石碑刻着玄晶道，一边刻着熔岩路」「踏进去就被禁制随机传送，飞不起来，只能走」）。
+      // 一坑（第一版实拍）：谷口开得太高、谷底又是一整片同色的暗灰，整块读成「一片泥地」，
+      // 两座山只剩顶上两个三角。三处补救：谷口压低到 0.42（两面山壁占足上半屏）、
+      // 谷底正中压一条更亮的路、左右山壁各给足色温（左霜白、右赤红）。
+      var cyLit = clamp(z.lit == null ? 1 : +z.lit, 0, 1);
+      var cyCx = x + z.w * (z.split || 0.46);
+      var cyB = y + z.h;
+      var cyMidY = y + z.h * (z.horizon == null ? 0.42 : +z.horizon);   // 谷口（裂得最深处）
+      var cyHalfW = z.w * 0.10;                                        // 谷口半宽
+      // 谷底：整片暗，越靠下越亮（近处受光）
+      var cyg = c.createLinearGradient(0, cyMidY, 0, cyB);
+      cyg.addColorStop(0, 'rgba(44,44,48,1)');
+      cyg.addColorStop(0.55, 'rgba(70,68,70,1)');
+      cyg.addColorStop(1, 'rgba(104,100,98,1)');
+      c.globalAlpha = 1;
+      c.fillStyle = cyg;
+      c.beginPath();
+      c.moveTo(x, cyB); c.lineTo(cyCx - cyHalfW, cyMidY);
+      c.lineTo(cyCx + cyHalfW, cyMidY); c.lineTo(x + z.w, cyB);
+      c.closePath(); c.fill();
+      // 谷底那条路：比两侧亮一档，人踩在上面才不是「站在一片黑里」
+      var cyPath = c.createLinearGradient(0, cyMidY, 0, cyB);
+      cyPath.addColorStop(0, 'rgba(120,118,116,1)');
+      cyPath.addColorStop(1, 'rgba(150,146,142,1)');
+      c.fillStyle = cyPath;
+      c.beginPath();
+      c.moveTo(cyCx - z.w * 0.32, cyB);
+      c.lineTo(cyCx - cyHalfW * 0.7, cyMidY);
+      c.lineTo(cyCx + cyHalfW * 0.7, cyMidY);
+      c.lineTo(cyCx + z.w * 0.32, cyB);
+      c.closePath(); c.fill();
+      // 左山（青）：从画面左下角一路收到谷口，山脊参差
+      var lg2 = c.createLinearGradient(x, cyMidY, x + z.w * 0.42, cyB);
+      lg2.addColorStop(0, 'rgba(96,122,124,1)');
+      lg2.addColorStop(0.55, 'rgba(66,88,92,1)');
+      lg2.addColorStop(1, 'rgba(42,58,62,1)');
+      c.globalAlpha = 1;
+      c.fillStyle = lg2;
+      c.beginPath();
+      c.moveTo(x, cyB);
+      c.lineTo(x, y - 10);
+      c.lineTo(x + z.w * 0.08, y + z.h * 0.09);
+      c.lineTo(x + z.w * 0.20, y + z.h * 0.03);
+      c.lineTo(x + z.w * 0.31, y + z.h * 0.17);
+      c.lineTo(cyCx - cyHalfW, cyMidY);
+      c.closePath(); c.fill();
+      // 右山（黑）：更高更陡，山脊压得更黑
+      var rg2 = c.createLinearGradient(x + z.w, cyMidY, x + z.w * 0.58, cyB);
+      rg2.addColorStop(0, 'rgba(62,54,58,1)');
+      rg2.addColorStop(0.55, 'rgba(40,34,38,1)');
+      rg2.addColorStop(1, 'rgba(24,20,24,1)');
+      c.fillStyle = rg2;
+      c.beginPath();
+      c.moveTo(x + z.w, cyB);
+      c.lineTo(x + z.w, y - 10);
+      c.lineTo(x + z.w * 0.91, y + z.h * 0.07);
+      c.lineTo(x + z.w * 0.77, y + z.h * 0.02);
+      c.lineTo(x + z.w * 0.65, y + z.h * 0.20);
+      c.lineTo(cyCx + cyHalfW, cyMidY);
+      c.closePath(); c.fill();
+      // 山脊的受光亮边：没有这道，两座山就是两块色板
+      c.globalAlpha = 0.34;
+      c.strokeStyle = 'rgba(206,232,238,.95)';
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.moveTo(x, y - 10);
+      c.lineTo(x + z.w * 0.08, y + z.h * 0.09);
+      c.lineTo(x + z.w * 0.20, y + z.h * 0.03);
+      c.lineTo(x + z.w * 0.31, y + z.h * 0.17);
+      c.lineTo(cyCx - cyHalfW, cyMidY);
+      c.stroke();
+      c.strokeStyle = 'rgba(226,140,96,.95)';
+      c.beginPath();
+      c.moveTo(x + z.w, y - 10);
+      c.lineTo(x + z.w * 0.91, y + z.h * 0.07);
+      c.lineTo(x + z.w * 0.77, y + z.h * 0.02);
+      c.lineTo(x + z.w * 0.65, y + z.h * 0.20);
+      c.lineTo(cyCx + cyHalfW, cyMidY);
+      c.stroke();
+      // 冰侧：白霜斑 + 厉风线（全部 lighter，逐层乘 lit）
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      c.globalAlpha = 0.30 * cyLit;
+      c.fillStyle = 'rgba(214,238,246,1)';
+      for (var fr = 0; fr < 16; fr++) {
+        var frx = x + ((fr * 137) % Math.max(Math.round(z.w * 0.34), 1));
+        var fry = cyMidY - z.h * 0.30 + ((fr * 91) % Math.max(Math.round(z.h * 0.28), 1));
+        c.beginPath(); c.ellipse(frx, fry, 8 + (fr % 4) * 4, 2.2, 0.4, 0, 6.283); c.fill();
+      }
+      c.globalAlpha = 0.22 * cyLit;
+      c.strokeStyle = 'rgba(226,244,250,1)';
+      c.lineWidth = 1.2;
+      for (var fw = 0; fw < 6; fw++) {
+        var fwy = cyMidY - z.h * 0.24 + fw * z.h * 0.035;
+        c.beginPath();
+        c.moveTo(x + z.w * 0.02, fwy);
+        c.quadraticCurveTo(x + z.w * 0.13, fwy - 6, x + z.w * (0.28 - fw * 0.02), fwy + 3);
+        c.stroke();
+      }
+      // 火侧：谷底一片通红的热光 + 贴着右山壁上升的热浪
+      var hgl = c.createLinearGradient(0, cyB, 0, cyB - z.h * 0.46);
+      hgl.addColorStop(0, 'rgba(226,110,48,' + (0.40 * cyLit).toFixed(3) + ')');
+      hgl.addColorStop(1, 'rgba(226,110,48,0)');
+      c.fillStyle = hgl;
+      c.fillRect(cyCx + cyHalfW, cyB - z.h * 0.46, z.w * 0.42, z.h * 0.46);
+      c.globalAlpha = 0.34 * cyLit;
+      c.strokeStyle = 'rgba(244,168,96,1)';
+      c.lineWidth = 1.3;
+      for (var hw = 0; hw < 7; hw++) {
+        var hwx = x + z.w * (0.62 + hw * 0.05);
+        var hwy = cyB - z.h * (0.04 + (hw % 3) * 0.05);
+        c.beginPath();
+        c.moveTo(hwx, hwy);
+        c.quadraticCurveTo(hwx - 6, hwy - z.h * 0.10, hwx + 2, hwy - z.h * 0.19);
+        c.stroke();
+      }
+      c.restore();
     }
     c.restore();
   }

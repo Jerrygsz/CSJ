@@ -139,7 +139,7 @@ const POS = {
   ok(by.qingzhu.items.indexOf('w_qingzhu') >= 0, '青竹蜂云剑出在青竹小轩（不是虚天殿）', by.qingzhu.items);
   ok(/玄骨/.test(t('guxiu')) && /曲魂/.test(t('guxiu')) && /金青/.test(t('guxiu')), '古修遗址：金青破阵、撞上被封印的玄骨、曲魂被夺', t('guxiu').slice(-40));
   ok(/虚天鼎/.test(t('xutian')) && /极阴祖师/.test(t('xutian')) && /玄骨上人/.test(t('xutian')) && /元瑶/.test(t('xutian')),
-    '虚天殿：极阴逼拜师取鼎、玄骨散功、出殿遇元瑶', t('xutian').slice(-40));
+    '虚天殿：极阴点破血玉蜘蛛、玄骨散功裹鼎、出殿遇元瑶', t('xutian').slice(-40));
   ok(by.xutian.items.indexOf('t_xutianding') >= 0 && by.xutian.items.indexOf('t_yinyue') >= 0, '虚天鼎 + 银月出在虚天殿', by.xutian.items);
   ok(/星宫/.test(t('wuzhong')) && /补天丹/.test(t('wuzhong')) && /噬金虫/.test(t('wuzhong')) && /龟妖/.test(t('wuzhong')),
     '雾中岛：星宫追捕远遁外星海、补天丹改灵根、三色噬金虫、龟妖化形雷劫', t('wuzhong').slice(-40));

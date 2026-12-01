@@ -162,7 +162,17 @@ const shots = [
   ['guxiu', '黑洞开着，石阶往下', 0.45, 'gx-hole'],
   ['guxiu', '水池边半躺一具骸骨', 0.45, 'gx-bone'],
   ['guxiu', '走一刻钟，方形大厅', 0.45, 'gx-lotus'],
-  ['guxiu', '骸骨一阵模糊，指骨动了一下', 0.45, 'gx-ghost']
+  ['guxiu', '骸骨一阵模糊，指骨动了一下', 0.45, 'gx-ghost'],
+  // 乱星海·虚天殿（ch431~436 + ch458）。五场一条长带：
+  // 殿外白玉宫殿 + 金色光罩 / 玉壁通道 / 玉柱大厅群修 / 极阴认蜘蛛 + 石门落下 / 冰火道峡谷。
+  // 机位 label 仍按「早一两拍」取，别写目标那一拍本身。
+  ['xutian', '虚天殿 · 三百年一开', 0.45, 'xt-palace'],
+  ['xutian', '玉壁通道，神识被弹回', 0.45, 'xt-corridor'],
+  ['xutian', '三四百丈大厅，数十根玉柱', 0.45, 'xt-hall'],
+  ['xutian', '角落里的少年修士', 0.45, 'xt-xuangu'],
+  ['xutian', '极阴抬手一指韩立袖口', 0.45, 'xt-jiyin'],
+  ['xutian', '第四日，白玉石门轰然落下', 0.45, 'xt-door'],
+  ['xutian', '青黑两色的巨山一裂到底', 0.45, 'xt-canyon']
 ];
 
 const b = await chromium.launch({ channel: 'chrome' });

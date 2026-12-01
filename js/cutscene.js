@@ -680,6 +680,27 @@
         { id:6, t:18.6, dur:3.4, scene:'cave', actors:[['hanli','L']], fx:'roll', li: 24,
           cam:{ z:[1.16,1.22], x:[-2,-6], y:[-1,-3] } }
       ]
+    },
+    // 7 拍，台词索引对齐 MAP_STORIES.xutian（46 句）；gate/cave/hill 底景轮换。
+    // 这只是「主画布剧情层不可用时」的旧插画兜底，正常玩家走 StoryStage 的 xutian 段。
+    xutian: {
+      title: '卷三 · 魔道入侵', sub: '虚天殿 · 血玉蜘蛛 · 冰火道', seal: '取鼎',
+      shots: [
+        { id:0, t:0,    dur:2.6, kind:'chapter', scene:'sea', fx:'unroll',
+          cam:{ z:[1.00,1.04], x:[0,-4], y:[0,0] }, label:'卷三 · 魔道入侵' },
+        { id:1, t:2.6,  dur:3.2, scene:'gate', actors:[['hanli','L'],['quhun','R']], fx:'ink', li: 0,
+          cam:{ z:[1.04,1.08], x:[-4,-8], y:[0,-3] } },
+        { id:2, t:5.8,  dur:3.2, scene:'cave', actors:[['hanli','L']], fx:'dim', li: 6,
+          cam:{ z:[1.08,1.12], x:[-8,-4], y:[-3,-5] } },
+        { id:3, t:9.0,  dur:3.2, scene:'cave', actors:[['hanli','L'],['xuangu','R']], fx:'ink', li: 14,
+          cam:{ z:[1.12,1.16], x:[-4,0], y:[-5,-2] } },
+        { id:4, t:12.2, dur:3.4, scene:'cave', actors:[['jiyin','R'],['hanli','L']], fx:'dim', li: 24,
+          cam:{ z:[1.16,1.20], x:[0,4], y:[-2,-4] } },
+        { id:5, t:15.6, dur:3.2, scene:'cave', actors:[['xinggong','R'],['hanli','L']], fx:'glow', li: 31,
+          cam:{ z:[1.20,1.16], x:[4,-2], y:[-4,-1] } },
+        { id:6, t:18.8, dur:3.6, scene:'hill', actors:[['hanli','L'],['jiyin','R']], fx:'roll', li: 39,
+          cam:{ z:[1.16,1.22], x:[-2,-6], y:[-1,-3] } }
+      ]
     }
   };
   var curMap = 'qixuan', SHOTS = CUTSCENES.qixuan.shots;
