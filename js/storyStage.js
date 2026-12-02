@@ -2649,6 +2649,243 @@
         { t: 'say', li: [45], label: '十不存三，看看我算不算那三个' },
         { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场，接玄骨战' }
       ]
+    },
+    waihai: {
+      canon: '原著第四卷·风雷翅。第516章（千叶露须取八级妖兽身畔的伴妖草；外星海黑石城见闻最高七级）'
+        + ' + 第542~547章（磷火潭礁石上撞见九级裂风兽风希→请入洞府→碧焰酒与软威胁→'
+        + '珊瑚壁密室半年→意外突破结丹后期→毒蛟龟妖登场→风雷翅的来历与三妖分工→'
+        + '混沌邪气的钩子→地火炼器室与雷鹏骨翅）。考据锚：'
+        + 'ch542：青袍妖修头束银冠、脚穿麻鞋、两眼碧绿细小、长有角质尖鼻，其余与人族男子无异；'
+        + '「刚刚经历完化形的第二阶」=九级；灵兽袋被劈手抢去又抛还；韩立吞乾蓝冰珠欲自爆；'
+        + '「现在和你们人类开战的，只是附近海族的事情，风某可不受他们管辖。我只是喜欢这里的磷火潭」；'
+        + '青球带下深水潭，水下只有巴掌大的白色怪鱼；巨大黑石门；嵌龙眼大珍珠的五光十色通道'
+        + '（珠取自活了上千年的通灵贝类）；珊瑚装饰的艳丽大厅、洁白晶莹玉桌、四角古鼎插黑色香烛；'
+        + 'ch543：「在下风希」/韩立自报姓厉；道破敛气术乃本族故人秘传；未动手的真正原因是木属性功法精纯；'
+        + '金壶白玉杯倒碧绿碧焰酒，百余年一坛、须化形阶妖丹做主料、只裂风兽一族酿得；'
+        + '软威胁原句「怎么！害怕风某在酒中做什么手脚？……弹指之间的功夫！」；'
+        + '「厉道友执意不喝此酒的话，后果怎样，道友应该很清楚吧！」；'
+        + '「我若饮下此酒，还无法突破瓶颈呢？」→「那厉道友就没有什么用处了……就拿道友的性命来抵偿一二吧」；'
+        + '「好，我喝！」；火红石壁（巨大珊瑚礁削成）上的丈许洞口，半年为期；'
+        + 'ch544：丹火全开＋万年灵液续火；乾蓝冰珠在腹中不稳，情急以碧焰酒裹珠；'
+        + '意外突破结丹后期，可同时喷二十四柄青竹蜂云剑；半年期满；'
+        + 'ch545：二妖登场（蛟首钢尾、浑身血红鳞片的毒蛟，龟壳青面、身材高大异常的龟妖，皆八级天地灵族真海族）；'
+        + '「见了他们尽量少说话」；毒蛟「人类，你以前见过我？」→韩立「在下是第一次见前辈」→'
+        + '捏碎硕大珍珠「人类个个都是狡诈狡猾之辈」；风雷翅来历（古修士遗址里化形末期雷鹏的银色骸骨、'
+        + '残存骨翅仍含惊人雷电之力、「学人类法宝一样将这对雷翅安在身上」、须掺风属性才好操纵）；'
+        + '三妖分工（毒蛟龟妖土属性法阵融合雷力、风希风属性相合、韩立木属性中和细微差别）；'
+        + '钩子「人类喝了年许之后，体内就会多出一丝混沌邪气出来……最终灵力自爆而亡」、'
+        + '条件=翅炼成方解、失败则「在下发泄怒气的第一个祭品」；'
+        + 'ch546：当面再点混沌魔气（击杀魔道修士炼化而来）、支走韩立巩固境界；'
+        + 'ch547：青色玉璧上的拱形小门→地火炼器室（十余丈方形台子、池中火红之焰、台周已布好炼制法阵）→'
+        + '风希抛储物袋放出一对丈许大小白骨磷磷的骨翅（一只缺上半截翅尖、一只破烂残缺、残骨银光闪闪威压庞大）→'
+        + '三妖白蓝黄三色妖气施法、火团包裹、蓝黄灵丝补成完整形态、白球雷鸣化银白灵丝、五色光罩罩下→'
+        + '韩立盘坐一角同样被光罩困住、灵力被缓缓吸去（「只是把他当作一块巨大灵石来使用」）。'
+        + '暗算（ch549）／风灵劲／万年灵乳骗三妖分饮／噬蛟（ch551）／夺翅／被风希与妙鹤追半个外星海，'
+        + '全部留给 outro（waihai_out，打完 boss 后播），intro 收在「三妖施法、韩立被困在光罩里」这个钩子上。'
+        + '本段为实时场景演绎，跨四处地界（磷火潭礁石 → 珍珠通道 → 珊瑚大厅／珊瑚密室 → 地火炼器室）连播。',
+      title: '乱星海 · 外星海',
+      // 四条 band，cam 依次 0 / 800 / 1600 / 2400
+      // （屏幕位 ≈ 世界 x + 240 − cam.dx，所以每场取景带是 [dx−240, dx+240]）。
+      // 竖向口径（cam 不动时 sy = 378 + 局部 y）：dialog 框顶在 sy≈575，
+      // 脚落在 sy≈505 → 站立的人 y≈110（ch/2 ≈ 16）。
+      // 场三 一间屋两套布景：珊瑚大厅与珊瑚密室叠在同一 band 里，靠 zone show 互换
+      // （黑场一盖一开，读作「半年过去」），省掉一条多余的长带。
+      opaque: '#1a2430',
+      tone: 'none',
+      zones: [
+        // ── 场一：外星海 · 磷火潭礁石滩 ──
+        { kind: 'reef', x: -420, y: -378, w: 1000, h: 900, horizon: 0.33, shore: 0.545, lit: 1, name: '磷火潭' },
+
+        // ── 场二：水下 · 黑石门与珍珠通道 ──
+        // mouth 0.20 → 0.17：洞口再窄一档，两侧壁才收得出「通道」的透视
+        { kind: 'pearlcorr', x: 560, y: -378, w: 480, h: 900, mouth: 0.24, topFrac: 0.16, botFrac: 0.46,
+          lit: 1, speed: 0.94, name: '珍珠通道' },
+
+        // ── 场三A：珊瑚大厅（碧焰酒 / 二妖 / 风雷翅 / 混沌魔气） ──
+        { kind: 'coralhall', x: 1260, y: -378, w: 620, h: 900, floorFrac: 0.555,
+          tableX: 0.50, tableW: 0.24, lit: 1, speed: 0.96, name: '珊瑚大厅' },
+
+        // ── 场三B：珊瑚壁里的密室（半年） ── 先藏，进洞后调出来盖住大厅
+        { kind: 'jadecell', x: 1260, y: -378, w: 620, h: 420, hidden: true, block: true, name: '密室石壁' },
+        { kind: 'jadefloor', x: 1260, y: 42, w: 620, h: 520, hidden: true, speed: 0.96, name: '密室地面' },
+        { kind: 'jadetai', x: 1500, y: 56, w: 150, h: 70, hidden: true, name: '玉榻' },
+
+        // ── 场四：地火炼器室（雷鹏骨翅） ──
+        // doorX 0.10 时拱门正好卡在画幅左缘（只露半个），挪到 0.26 才在画里
+        { kind: 'forge', x: 2160, y: -378, w: 480, h: 900, pitTop: 0.395, floorFrac: 0.555,
+          doorX: 0.105, lit: 0.7, speed: 0.94, name: '地火炼器室' },
+        // 骨翅：立在地火池上方，二妖施法之后才放出来
+        { kind: 'bones', x: 2210, y: -304, w: 380, h: 340, lit: 1, hidden: true, name: '雷鹏骨翅' },
+        // 五色光罩：罩住骨翅的那一层（大）+ 罩住韩立的那一层（小）。
+        // 原著 ch547 的两句「五色光罩罩了下来」和「同样的罩子也生在他身上」是这一段的收口，
+        // 第一版只有台词没有画面，收口成了两句空话。
+        { kind: 'wardome', x: 2222, y: -276, w: 356, h: 300, five: true, hidden: true, name: '五色光罩' },
+        { kind: 'wardome', x: 2266, y: 18, w: 108, h: 150, five: true, hidden: true, name: '韩立身上那层罩' }
+      ],
+      actors: [
+        { id: 'hanli', x: 60, y: 110, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        { id: 'fengxi', x: -90, y: 110, dir: 1, spr: 'fengxi', scale: 2.55, show: false },
+        // 二妖：化形初阶的八级妖修。y 必须跟人一个量级（110 上下）——
+        // 第一版给的是 0~8，站到离地一百像素的半空，实拍就是两个飘在珊瑚丛里的影子。
+        // 龟妖「身材高大异常」，scale 给到 3.10，比人高出一头才符合原文。
+        { id: 'wujiao', x: 1450, y: 106, dir: 1, spr: 'wujiao', scale: 2.90, show: false },
+        { id: 'guiyao', x: 1690, y: 104, dir: -1, spr: 'guiyao', scale: 3.10, show: false }
+      ],
+      steps: [
+        // ── 场一：磷火潭 · 礁石上 ──
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '磷火潭 · 外星海' },
+        { t: 'weather', kind: 'mist', speed: 0.85, label: '海上起了一层雾' },
+        { t: 'say', li: [0], label: '他要的是长在八级妖兽身畔的伴妖草' },
+        { t: 'say', li: [1], label: '礁石上守了半个多月' },
+        { t: 'actor', who: 'fengxi', show: true, label: '身后多了一个人' },
+        { t: 'actor', who: 'hanli', dir: -1, label: '韩立转身' },
+        { t: 'say', li: [2], label: '你在附近逗留了这么长时间' },
+        { t: 'say', li: [3], label: '银冠、麻鞋、碧绿细眼、角质尖鼻' },
+        { t: 'say', li: [4], label: '哪是什么八级，九级' },
+        { t: 'act', who: 'fengxi', anim: 'gaze', dur: 1.1, dir: 1, label: '风希眯着眼看他' },
+        { t: 'say', li: [5], label: '你刚来那一天我就发现了' },
+        { t: 'act', who: 'hanli', anim: 'palm', dur: 0.9, dir: -1, label: '十几道青芒护身' },
+        { t: 'say', li: [6], label: '灵兽袋被抢走，又抛了回来' },
+        { t: 'say', li: [7], label: '裂风兽。速度和瞬移差不多' },
+        { t: 'act', who: 'hanli', anim: 'swallow', dur: 1.0, dir: -1, label: '一口吞下乾蓝冰珠' },
+        { t: 'say', li: [8], label: '死之前，他要它陪葬' },
+        { t: 'act', who: 'fengxi', anim: 'beckon', dur: 1.1, dir: 1, label: '风希抬手相邀' },
+        { t: 'say', li: [9], label: '去在下真正的洞府坐客' },
+
+        // ── 场二：水下 · 黑石门 → 珍珠通道 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '青球罩住两人，沉进水潭' },
+        { t: 'cam', dx: 800, dy: 0, dur: 0.2, label: '镜头交到水底' },
+        { t: 'actor', who: 'hanli', x: 750, y: 110, dir: 1, act: '', label: '韩立随光球下落' },
+        { t: 'actor', who: 'fengxi', x: 682, y: 110, dir: 1, label: '风希在前引路' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '水底没有风' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '一顿饭的功夫，黑石门自行开了' },
+        { t: 'say', li: [10], label: '一顿饭的功夫，黑石门自行开了' },
+        { t: 'say', li: [11], label: '五光十色的通道，嵌满龙眼大的珍珠' },
+
+        // ── 场三A：珊瑚大厅 · 碧焰酒 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '通道尽头是珊瑚装饰的大厅' },
+        { t: 'cam', dx: 1600, dy: 0, dur: 0.25, label: '镜头交到珊瑚大厅' },
+        { t: 'actor', who: 'hanli', x: 1640, y: 110, dir: -1, act: '', label: '韩立站到玉桌这一侧' },
+        { t: 'actor', who: 'fengxi', x: 1500, y: 104, dir: 1, label: '风希立在对侧' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '珊瑚装饰的艳丽大厅' },
+        { t: 'say', li: [12], label: '道友请坐，在下风希' },
+        { t: 'act', who: 'fengxi', anim: 'sit', dur: 1.2, dir: 1, hold: true, label: '风希先坐下' },
+        { t: 'act', who: 'hanli', anim: 'sit', dur: 1.2, dir: -1, hold: true, label: '韩立依言坐在对面' },
+        { t: 'say', li: [13], label: '在下姓厉' },
+        { t: 'say', li: [14], label: '没动手，是因为阁下修的是木属性功法' },
+        { t: 'act', who: 'fengxi', anim: 'pour', dur: 1.3, dir: 1, label: '金壶白玉杯，注出碧绿一线' },
+        { t: 'say', li: [15], label: '金壶白玉杯，酒香灌满大厅' },
+        { t: 'say', li: [16], label: '百余年才酿得一坛' },
+        { t: 'act', who: 'fengxi', anim: 'point', dur: 1.0, dir: 1, label: '风希眼中寒光一闪' },
+        { t: 'say', li: [17], label: '害怕风某在酒中做什么手脚' },
+        { t: 'say', li: [18], label: '晚辈还是想先弄明白' },
+        { t: 'say', li: [19], label: '化形阶妖丹做主料，只有裂风族酿得出来' },
+        { t: 'say', li: [20], label: '执意不喝的话，后果怎样' },
+        { t: 'say', li: [21], label: '我若饮下此酒，还无法突破瓶颈呢' },
+        { t: 'act', who: 'fengxi', anim: 'taunt', dur: 1.0, dir: 1, label: '风希冷笑一声' },
+        { t: 'say', li: [22], label: '就拿道友的性命来抵偿一二吧' },
+        { t: 'say', li: [23], label: '厅里静了一瞬' },
+        { t: 'act', who: 'hanli', anim: 'fist', dur: 0.9, dir: -1, label: '韩立深吸一口气' },
+        { t: 'say', li: [24], label: '好，我喝' },
+        { t: 'act', who: 'hanli', anim: 'swallow', dur: 1.1, dir: -1, label: '单掌一拍桌面，碧绿一线入口' },
+        { t: 'say', li: [25], label: '连滋味都没尝出来' },
+        { t: 'say', li: [26], label: '一面火红的石壁，是珊瑚礁削成的' },
+        { t: 'say', li: [27], label: '就在里面炼化，至多半年' },
+
+        // ── 场三B：珊瑚密室 · 半年 ── 黑场里一换布景
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '洞口在他身后消失了' },
+        { t: 'zone', name: '珊瑚大厅', show: false, label: '珊瑚壁合上了' },
+        { t: 'zone', name: '密室石壁', show: true, label: '四壁满是麻点一样的小圆坑' },
+        { t: 'zone', name: '密室地面', show: true, label: '室里的地面' },
+        { t: 'zone', name: '玉榻', show: true, label: '只有一块青光闪闪的玉榻' },
+        { t: 'actor', who: 'fengxi', show: false, label: '外面只剩风希' },
+        { t: 'actor', who: 'hanli', x: 1575, y: 100, dir: 1, act: '', label: '韩立走到玉榻前' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '密室里只有一块玉榻' },
+        { t: 'act', who: 'hanli', anim: 'sit', dur: 1.2, dir: 1, hold: true, label: '盘膝坐下' },
+        { t: 'say', li: [28], label: '神识弹回来，禁制一层压一层' },
+        { t: 'say', li: [29], label: '那就先炼' },
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '半年' },
+        { t: 'say', li: [30], label: '半年。丹火日夜不停' },
+        { t: 'act', who: 'hanli', anim: 'flame', dur: 1.4, dir: 1, label: '青色丹火裹住碧绿酒液' },
+        { t: 'act', who: 'hanli', anim: 'pulse', dur: 1.3, dir: 1, label: '二十四柄青竹蜂云剑同时出' },
+        { t: 'say', li: [31], label: '二十四柄青竹蜂云剑，结丹后期' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '半年之期刚过几日' },
+        { t: 'actor', who: 'fengxi', x: 1700, y: 110, dir: -1, show: true, act: '', label: '珊瑚壁上开了一个孔洞' },
+        { t: 'say', li: [32], label: '珊瑚壁上准时开了一个孔洞' },
+        { t: 'say', li: [33], label: '厉道友出来吧，时间差不多了' },
+        { t: 'say', li: [34], label: '恭喜道友进入后期' },
+        { t: 'say', li: [35], label: '介绍另外两位挚友' },
+        { t: 'say', li: [36], label: '见了他们尽量少说话' },
+
+        // ── 场三C：回珊瑚大厅 · 二妖登场 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '回到大厅' },
+        { t: 'zone', name: '密室石壁', show: false, label: '石壁退开' },
+        { t: 'zone', name: '密室地面', show: false, label: '地面换了' },
+        { t: 'zone', name: '玉榻', show: false, label: '玉榻不在' },
+        { t: 'zone', name: '珊瑚大厅', show: true, label: '珊瑚大厅回来了' },
+        { t: 'actor', who: 'hanli', x: 1640, y: 110, dir: -1, act: '', label: '韩立回到玉桌前' },
+        { t: 'actor', who: 'fengxi', x: 1500, y: 104, dir: 1, label: '风希招呼他坐下' },
+        { t: 'actor', who: 'wujiao', show: true, label: '桌对面多了一条蛟' },
+        { t: 'actor', who: 'guiyao', show: true, label: '还有一个龟壳青面的' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '大厅里多出两个身影' },
+        { t: 'say', li: [37], label: '一个蛟首钢尾，一个龟壳青面' },
+        { t: 'say', li: [38], label: '毒蛟。雾海那边就是它' },
+        { t: 'act', who: 'wujiao', anim: 'gaze', dur: 1.1, dir: 1, label: '毒蛟绿眼寒光一闪' },
+        { t: 'say', li: [39], label: '人类，你以前见过我' },
+        { t: 'act', who: 'hanli', anim: 'bow', dur: 1.1, dir: -1, label: '韩立把姿态放低' },
+        { t: 'say', li: [40], label: '在下是第一次见前辈' },
+        { t: 'act', who: 'wujiao', anim: 'clench', dur: 1.0, dir: 1, label: '五指一用力，珍珠化成粉末' },
+        { t: 'say', li: [41], label: '一颗硕大的珍珠被捏成粉末' },
+        { t: 'say', li: [42], label: '人类个个都是狡诈狡猾之辈' },
+
+        // ── 场三C续：风雷翅与混沌魔气 ──
+        { t: 'say', li: [43], label: '风某要炼的是一对通灵之翅' },
+        { t: 'say', li: [44], label: '古修士遗址里一具上古巨鸟的残骸' },
+        { t: 'say', li: [45], label: '化形末期的雷鹏' },
+        { t: 'say', li: [46], label: '土属性融合雷力，木属性中和差别' },
+        { t: 'act', who: 'fengxi', anim: 'seal', dur: 1.1, dir: 1, label: '风希嘴唇微动，向二妖传音' },
+        { t: 'say', li: [47], label: '向二妖传音，桌下双手搅到一起' },
+        { t: 'say', li: [48], label: '人类喝了年许，体内会多出一丝混沌邪气' },
+        { t: 'say', li: [49], label: '邪气扩散，最终灵力自爆而亡' },
+        { t: 'say', li: [50], label: '是不是翅炼成才有一条活路' },
+        { t: 'say', li: [51], label: '若是失败，就是第一个祭品' },
+        { t: 'say', li: [52], label: '元婴期修士也根除不了' },
+        { t: 'say', li: [53], label: '我知道该怎么做' },
+        { t: 'say', li: [54], label: '翅出炉之时，怕也是我小命不保之刻' },
+
+        // ── 场四：地火炼器室 · 雷鹏骨翅 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '两日后，青色玉璧裂开一扇拱形小门' },
+        { t: 'cam', dx: 2400, dy: 0, dur: 0.25, label: '镜头交到地火炼器室' },
+        { t: 'actor', who: 'hanli', x: 2240, y: 110, dir: 1, act: '', label: '韩立踏进地火室' },
+        { t: 'actor', who: 'fengxi', x: 2450, y: 108, dir: -1, act: '', label: '风希已在室内' },
+        { t: 'actor', who: 'wujiao', x: 2340, y: 106, dir: -1, label: '毒蛟站在阵眼上' },
+        { t: 'actor', who: 'guiyao', x: 2520, y: 104, dir: -1, label: '龟妖站在另一侧' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '门里通红一片，炙热扑面' },
+        { t: 'say', li: [55], label: '门里通红一片，炙热扑面' },
+        { t: 'say', li: [56], label: '十余丈大的方形台子，中间是地火池' },
+        { t: 'say', li: [57], label: '站在法阵的角落，提供木灵力即可' },
+        { t: 'walk', who: 'hanli', to: [2320, 110], speed: 44, dur: 1.4, label: '韩立走到法阵一角' },
+        { t: 'act', who: 'hanli', anim: 'sit', dur: 1.2, dir: 1, hold: true, label: '盘膝坐下' },
+        { t: 'say', li: [58], label: '韩立走到法阵一角，盘膝坐下' },
+        { t: 'act', who: 'fengxi', anim: 'throw', dur: 1.1, dir: -1, label: '风希一拍储物袋' },
+        { t: 'zone', name: '雷鹏骨翅', show: true, label: '银光由小变大' },
+        { t: 'say', li: [59], label: '一对丈许大小、白骨磷磷的骨翅' },
+        { t: 'say', li: [60], label: '一只缺了上半截翅尖' },
+        { t: 'say', li: [61], label: '这就是雷鹏之翅' },
+        { t: 'zone', name: '地火炼器室', lit: 1, label: '法阵嗡鸣起来' },
+        { t: 'say', li: [62], label: '三妖低吟，三色妖气腾起' },
+        { t: 'say', li: [63], label: '火球裹住骨翅，灵丝补成完整形态' },
+        { t: 'act', who: 'fengxi', anim: 'seal', dur: 1.4, dir: -1, label: '五道彩光汇成一点' },
+        { t: 'zone', name: '五色光罩', show: true, label: '五道彩光汇成一点，罩了下来' },
+        { t: 'zone', name: '韩立身上那层罩', show: true, label: '同样的罩子也生在他身上' },
+        { t: 'say', li: [64], label: '五色光罩罩了下来' },
+        { t: 'say', li: [65], label: '同样的罩子也生在他身上' },
+        { t: 'say', li: [66], label: '灵力自行逸散，被罩子吸走' },
+        { t: 'say', li: [67], label: '被当成一块巨大灵石在用' },
+        { t: 'say', li: [68], label: '迟早，要让我出手' },
+        { t: 'say', li: [69], label: '袖口里那只小瓶一直扣在掌心' },
+        { t: 'fade', from: 0, to: 1, dur: 0.85, label: '收场，接毒蛟战' }
+      ]
     }
   };
 
@@ -6770,6 +7007,1033 @@
         c.quadraticCurveTo(hwx - 6, hwy - z.h * 0.10, hwx + 2, hwy - z.h * 0.19);
         c.stroke();
       }
+      c.restore();
+    } else if (z.kind === 'reef') {
+      // 磷火潭（ch542「我只是喜欢这里的磷火潭，暂时定居此地而已」）：不闭合的环礁围出一片
+      // 静水，水面浮着磷火，环心那个洞口就是通洞府的水潭。三条硬规矩：
+      // ① 海天分界要一亮一暗两道（只一道读成「贴了根胶带」）；
+      // ② 礁脊绝不能连成一圈 —— 连上了就成了「湖心岛」，留缺口才看得出是「礁围着的一片水」；
+      // ③ 磷火不能等距排一行 —— 等距就是一串路灯，要成簇、大小差一档、各自明灭。
+      // 落日压到近黑：磷火是这场的唯一冷光源，天色一亮它就没了。
+      var rfLit = clamp(z.lit == null ? 1 : +z.lit, 0, 1);
+      var rfHz = y + z.h * (z.horizon == null ? 0.33 : +z.horizon);
+      var rfB = y + z.h;
+      var rfTop = y + z.h * (z.shore == null ? 0.545 : +z.shore);
+      var rfClk = P.clock || 0;
+      // 天
+      var rfg = c.createLinearGradient(0, y, 0, rfHz);
+      rfg.addColorStop(0, 'rgba(34,42,54,1)');
+      rfg.addColorStop(0.44, 'rgba(56,66,78,1)');
+      rfg.addColorStop(0.80, 'rgba(94,102,106,1)');
+      rfg.addColorStop(1, 'rgba(138,140,130,1)');
+      c.globalAlpha = 1;
+      c.fillStyle = rfg; c.fillRect(x, y, z.w, rfHz - y);
+      // 海天分界：一亮一暗
+      c.globalAlpha = 0.30 * rfLit;
+      c.strokeStyle = 'rgba(212,214,202,.95)';
+      c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(x, rfHz + 0.8); c.lineTo(x + z.w, rfHz + 0.8); c.stroke();
+      c.globalAlpha = 0.42;
+      c.strokeStyle = 'rgba(22,26,32,.9)';
+      c.beginPath(); c.moveTo(x, rfHz + 2.6); c.lineTo(x + z.w, rfHz + 2.6); c.stroke();
+      // 静水：远淡近深
+      var rfw = c.createLinearGradient(0, rfHz, 0, rfB);
+      rfw.addColorStop(0, 'rgba(104,120,126,1)');
+      rfw.addColorStop(0.12, 'rgba(58,80,94,1)');
+      rfw.addColorStop(0.42, 'rgba(32,50,64,1)');
+      rfw.addColorStop(1, 'rgba(16,26,34,1)');
+      c.globalAlpha = 1;
+      c.fillStyle = rfw; c.fillRect(x, rfHz, z.w, rfB - rfHz);
+      // 浪线：越靠下越长越粗、行距越大。等长等距就是一排斑马线，
+      // 实拍第一版整片水没有任何横向笔触，读成一块塑料渐变。
+      var rfWy = rfHz + 5, rfGap = 5.5, rfLen = 13, rfRow = 0;
+      while (rfWy < rfB - 12 && rfRow < 15) {
+        c.globalAlpha = (0.13 + rfRow * 0.008) * rfLit;
+        c.strokeStyle = 'rgba(190,210,212,.95)';
+        c.lineWidth = 0.5 + rfRow * 0.09;
+        for (var rfwi = 0; rfwi < 7; rfwi++) {
+          var rfwX = x + ((rfwi * 199 + rfRow * 71) % Math.max(1, Math.round(z.w)));
+          var rfwL = rfLen * (0.40 + rfRow * 0.16) * (0.62 + ((rfwi * 53 + rfRow * 31) % 90) / 100);
+          c.beginPath();
+          c.moveTo(rfwX, rfWy);
+          c.quadraticCurveTo(rfwX + rfwL * 0.5, rfWy - 0.8 - rfRow * 0.12, rfwX + rfwL, rfWy);
+          c.stroke();
+        }
+        rfWy += rfGap + rfRow * 2.4;
+        rfLen *= 1.20; rfRow++;
+      }
+      // 远景环礁：一圈断续的黑礁，两个缺口
+      var rfN = Math.max(5, Math.round(z.w / 92));
+      for (var rri = 0; rri < rfN; rri++) {
+        if (rri === 2 || rri === rfN - 2) continue;
+        var rrx = x + z.w * (rri + 0.5) / rfN;
+        var rrw = (z.w / rfN) * (1.4 + (rri % 3) * 0.42);
+        var rrh = 13 + (rri % 4) * 7;
+        c.globalAlpha = 0.86;
+        c.fillStyle = 'rgba(' + (32 + (rri % 3) * 6) + ',' + (36 + (rri % 3) * 6) + ',' + (40 + (rri % 3) * 5) + ',1)';
+        c.beginPath();
+        c.moveTo(rrx - rrw * 0.5, rfHz + 7);
+        c.quadraticCurveTo(rrx - rrw * 0.28, rfHz - rrh, rrx - rrw * 0.04, rfHz - rrh * 0.55);
+        c.quadraticCurveTo(rrx + rrw * 0.13, rfHz - rrh * 1.04, rrx + rrw * 0.33, rfHz - rrh * 0.44);
+        c.quadraticCurveTo(rrx + rrw * 0.45, rfHz - rrh * 0.64, rrx + rrw * 0.5, rfHz + 7);
+        c.closePath(); c.fill();
+        // 礁顶受光的一道：暗礁没有它就成了剪影纸片
+        c.globalAlpha = 0.20 * rfLit;
+        c.strokeStyle = 'rgba(152,162,156,.9)';
+        c.lineWidth = 1.1;
+        c.beginPath();
+        c.moveTo(rrx - rrw * 0.30, rfHz - rrh * 0.70);
+        c.quadraticCurveTo(rrx - rrw * 0.06, rfHz - rrh * 0.96, rrx + rrw * 0.16, rfHz - rrh * 0.64);
+        c.stroke();
+      }
+      // 磷火：七簇、簇内五点到七点、大小差一档、各自明灭。
+      // 第一版 36 点按取模伪随机铺满整片水，读成「萤火虫」—— 磷火是「一簇一簇浮上来」的，
+      // 而且必须有水里的倒影柱，否则读者不知道它在水上还是在天上。
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      var rfClu = [[0.05, 0.28], [0.14, 0.62], [0.23, 0.30], [0.32, 0.72], [0.41, 0.26], [0.50, 0.58],
+        [0.59, 0.34], [0.68, 0.74], [0.77, 0.30], [0.86, 0.60], [0.95, 0.26]];
+      for (var rfc = 0; rfc < rfClu.length; rfc++) {
+        var rfcx = x + z.w * rfClu[rfc][0];
+        var rfcy = rfHz + (rfTop - rfHz) * rfClu[rfc][1];
+        var rfDp = clamp((rfcy - rfHz) / Math.max(1, rfTop - rfHz), 0, 1);
+        var rfn2 = 5 + (rfc % 3);
+        for (var rfn = 0; rfn < rfn2; rfn++) {
+          var rfx = rfcx + (((rfn * 137 + rfc * 61) % 92) - 46) * (0.5 + rfDp * 0.9);
+          var rfy = rfcy + (((rfn * 83 + rfc * 29) % 34) - 17) * (0.35 + rfDp * 0.7);
+          var rfR = 1.1 + rfDp * 2.5 + (rfn % 3) * 0.85;
+          var rfF = 0.34 + 0.66 * Math.abs(Math.sin(rfClk * 1.25 + rfn * 1.9 + rfc * 0.7));
+          // 倒影柱：一寸宽、三四寸高，越往下越淡
+          var rfsg = c.createLinearGradient(0, rfy, 0, rfy + rfR * 6);
+          rfsg.addColorStop(0, 'rgba(148,236,204,.30)');
+          rfsg.addColorStop(1, 'rgba(148,236,204,0)');
+          c.globalAlpha = 0.32 * rfF * rfLit;
+          c.fillStyle = rfsg;
+          c.fillRect(rfx - rfR * 0.42, rfy, rfR * 0.84, rfR * 6);
+          // 晕
+          var rfGl = c.createRadialGradient(rfx, rfy, 0.4, rfx, rfy, rfR * 3.4);
+          rfGl.addColorStop(0, 'rgba(198,246,214,1)');
+          rfGl.addColorStop(0.34, 'rgba(118,212,176,.42)');
+          rfGl.addColorStop(1, 'rgba(76,178,156,0)');
+          c.globalAlpha = (0.24 + 0.32 * rfDp) * rfF * rfLit;
+          c.fillStyle = rfGl;
+          c.beginPath(); c.arc(rfx, rfy, rfR * 3.4, 0, 6.283); c.fill();
+          // 芯
+          c.globalAlpha = (0.42 + 0.58 * rfF) * rfLit;
+          c.fillStyle = 'rgba(234,252,240,.95)';
+          c.beginPath(); c.arc(rfx, rfy, rfR * 0.40, 0, 6.283); c.fill();
+        }
+      }
+      c.restore();
+      // 海雾横带：压在环礁下沿，把「远处」与「近处的水」隔开
+      var rfm = c.createLinearGradient(0, rfHz - 8, 0, rfHz + (rfB - rfHz) * 0.24);
+      rfm.addColorStop(0, 'rgba(204,212,208,0)');
+      rfm.addColorStop(0.42, 'rgba(204,212,208,.95)');
+      rfm.addColorStop(1, 'rgba(204,212,208,0)');
+      c.globalAlpha = 0.26 * rfLit;
+      c.fillStyle = rfm;
+      c.fillRect(x, rfHz - 8, z.w, (rfB - rfHz) * 0.24 + 8);
+      // 近景礁盘：人脚下这块黑石。没有它，人就站在水上
+      var rfSeg = Math.max(5, Math.round(z.w / 84));
+      c.globalAlpha = 1;
+      var rsg = c.createLinearGradient(0, rfTop, 0, rfB);
+      rsg.addColorStop(0, 'rgba(58,58,56,1)');
+      rsg.addColorStop(0.32, 'rgba(40,40,40,1)');
+      rsg.addColorStop(1, 'rgba(20,20,22,1)');
+      c.fillStyle = rsg;
+      c.beginPath();
+      c.moveTo(x, rfB);
+      c.lineTo(x, rfTop + 10);
+      // 岸线参差：等高的岸线读成一块台子
+      for (var rsi = 0; rsi <= rfSeg; rsi++) {
+        c.lineTo(x + z.w * rsi / rfSeg, rfTop + ((rsi * 37) % 19) - 9);
+      }
+      c.lineTo(x + z.w, rfB);
+      c.closePath(); c.fill();
+      // 岸沿湿光：浪打在石上不散
+      c.globalAlpha = 0.24 * rfLit;
+      c.strokeStyle = 'rgba(180,204,204,.95)';
+      c.lineWidth = 1.6;
+      c.beginPath();
+      for (var rw2 = 0; rw2 <= rfSeg; rw2++) {
+        var rwx = x + z.w * rw2 / rfSeg;
+        var rwy = rfTop + ((rw2 * 37) % 19) - 9 + 1.6;
+        if (rw2 === 0) c.moveTo(rwx, rwy); else c.lineTo(rwx, rwy);
+      }
+      c.stroke();
+      // 石面裂纹：几道斜下短笔（等长等向会读成排线）
+      c.globalAlpha = 0.18;
+      c.strokeStyle = 'rgba(10,10,12,.9)';
+      c.lineWidth = 1.1;
+      for (var rc = 0; rc < 16; rc++) {
+        var rcx = x + ((rc * 211 + 23) % Math.max(1, Math.round(z.w)));
+        var rcy = rfTop + 16 + ((rc * 97) % Math.max(1, Math.round(rfB - rfTop - 28)));
+        c.beginPath();
+        c.moveTo(rcx, rcy);
+        c.lineTo(rcx + 16 + (rc % 4) * 8, rcy + 5 + (rc % 3) * 4);
+        c.stroke();
+      }
+      // 碎石：二十来粒，带上缘天光。石面大块面已撤 —— 实拍那是几片水渍，不是石
+      // 岸脚几块大石：石滩上离水最近的一层，没有它，礁盘就是一整片黑。
+      // 第一版画成「深色椭圆 + 上缘亮弧」，实拍读成石滩上四个水洼 ——
+      // 石头得有受光的顶面和成棱的轮廓，暗底加亮边只会读成坑。
+      for (var rfb = 0; rfb < 4; rfb++) {
+        var rfbx = x + z.w * (0.08 + rfb * 0.24) + ((rfb * 37) % 20);
+        var rfby = rfTop + 20 + (rfb % 2) * 9;
+        var rfbr = 9 + (rfb % 3) * 4;
+        var rfBg = c.createLinearGradient(0, rfby - rfbr, 0, rfby + rfbr * 0.7);
+        rfBg.addColorStop(0, 'rgba(84,86,80,1)');
+        rfBg.addColorStop(0.55, 'rgba(56,58,54,1)');
+        rfBg.addColorStop(1, 'rgba(28,30,28,1)');
+        c.globalAlpha = 0.9;
+        c.fillStyle = rfBg;
+        c.beginPath();
+        c.moveTo(rfbx - rfbr * 1.7, rfby + rfbr * 0.55);
+        c.lineTo(rfbx - rfbr * 1.25, rfby - rfbr * 0.62);
+        c.lineTo(rfbx - rfbr * 0.30, rfby - rfbr * 1.02);
+        c.lineTo(rfbx + rfbr * 0.85, rfby - rfbr * 0.74);
+        c.lineTo(rfbx + rfbr * 1.62, rfby + rfbr * 0.20);
+        c.lineTo(rfbx + rfbr * 0.9, rfby + rfbr * 0.56);
+        c.closePath(); c.fill();
+        // 顶棱受光：只描上缘那一段
+        c.globalAlpha = 0.28 * rfLit;
+        c.strokeStyle = 'rgba(184,196,190,.95)';
+        c.lineWidth = 1.3;
+        c.beginPath();
+        c.moveTo(rfbx - rfbr * 1.22, rfby - rfbr * 0.60);
+        c.lineTo(rfbx - rfbr * 0.28, rfby - rfbr * 1.00);
+        c.lineTo(rfbx + rfbr * 0.82, rfby - rfbr * 0.72);
+        c.stroke();
+      }
+      // 湿石带：岸线以下第一条潮痕，永远比干石亮一档
+      var rfWet = c.createLinearGradient(0, rfTop, 0, rfTop + (rfB - rfTop) * 0.20);
+      rfWet.addColorStop(0, 'rgba(150,166,164,' + (0.16 * rfLit).toFixed(3) + ')');
+      rfWet.addColorStop(1, 'rgba(150,166,164,0)');
+      c.globalAlpha = 1;
+      c.fillStyle = rfWet;
+      c.fillRect(x, rfTop, z.w, (rfB - rfTop) * 0.20);
+      for (var rfp = 0; rfp < 22; rfp++) {
+        var rfpx = x + ((rfp * 173 + 37) % Math.max(1, Math.round(z.w)));
+        var rfpy = rfTop + 16 + ((rfp * 89) % Math.max(1, Math.round(rfB - rfTop - 26)));
+        var rfpr = 1.6 + (rfp % 4) * 1.2;
+        c.globalAlpha = 0.32;
+        c.fillStyle = 'rgba(48,50,48,1)';
+        c.beginPath(); c.ellipse(rfpx, rfpy, rfpr * 1.5, rfpr, 0, 0, 6.283); c.fill();
+        c.globalAlpha = 0.15 * rfLit;
+        c.strokeStyle = 'rgba(166,178,174,.95)';
+        c.lineWidth = 0.9;
+        c.beginPath();
+        c.moveTo(rfpx - rfpr, rfpy - rfpr * 0.35);
+        c.lineTo(rfpx + rfpr * 0.70, rfpy - rfpr * 0.58);
+        c.stroke();
+      }
+    } else if (z.kind === 'pearlcorr') {
+      // 珍珠通道（ch542「一条五光十色的通道，石壁上镶嵌着各色的龙眼大珍珠，交相辉映，
+      // 如同白昼一般」「这些圆珠……都是其深入海底深处，专门找活了上千年的通灵贝类下手」）。
+      // 透视与玉壁通道同法（两侧壁往内收），材质换成黑石 + 珍珠。
+      // 一坑：珍珠等距排一行 → 读成一串跑道灯。必须成簇、大小差一档、明暗不一。
+      var pcLit = clamp(z.lit == null ? 1 : +z.lit, 0, 1);
+      var pcB = y + z.h;
+      var pcMouth = clamp(z.mouth == null ? 0.20 : +z.mouth, 0.06, 0.9);
+      var pcL = x + z.w * (0.5 - pcMouth / 2), pcR = x + z.w * (0.5 + pcMouth / 2);
+      var pcFT = y + z.h * (z.topFrac == null ? 0.14 : +z.topFrac);
+      var pcFB = pcB - z.h * (z.botFrac == null ? 0.50 : +z.botFrac);
+      var pcClk = P.clock || 0;
+      c.globalAlpha = 1;
+      c.fillStyle = 'rgba(14,14,18,1)';
+      c.fillRect(x, y, z.w, z.h);
+      // 尽头：门里透出珊瑚的红（洞口）
+      var pdg = c.createLinearGradient(0, pcFT, 0, pcFB);
+      pdg.addColorStop(0, 'rgba(112,56,52,' + (0.94 * pcLit).toFixed(3) + ')');
+      pdg.addColorStop(1, 'rgba(202,124,96,' + (0.92 * pcLit).toFixed(3) + ')');
+      c.fillStyle = pdg;
+      c.fillRect(pcL, pcFT, pcR - pcL, pcFB - pcFT);
+      // 门楣 + 门柱：尽头一块红矩形只是「贴了张红纸」，加一道门楣两根立柱才是门
+      c.globalAlpha = 0.96;
+      c.fillStyle = 'rgba(38,32,36,1)';
+      c.fillRect(pcL - 7, pcFT - 17, (pcR - pcL) + 14, 19);
+      c.fillRect(pcL - 9, pcFT - 17, 9, pcFB - pcFT + 17);
+      c.fillRect(pcR, pcFT - 17, 9, pcFB - pcFT + 17);
+      c.globalAlpha = 0.44 * pcLit;
+      c.fillStyle = 'rgba(250,198,160,.95)';
+      c.fillRect(pcL - 7, pcFT + 1, (pcR - pcL) + 14, 1.6);
+      // 洞口的两道竖棱：没有它，尽头就是一面发红的墙而不是一个出口
+      c.globalAlpha = 0.88 * pcLit;
+      c.strokeStyle = 'rgba(12,10,14,.95)';
+      c.lineWidth = 3.4;
+      c.beginPath(); c.moveTo(pcL, pcFT - 1); c.lineTo(pcL, pcFB); c.stroke();
+      c.beginPath(); c.moveTo(pcR, pcFT - 1); c.lineTo(pcR, pcFB); c.stroke();
+      // 内缘的一线暖光：洞口自己也在发光
+      c.globalAlpha = 0.52 * pcLit;
+      c.strokeStyle = 'rgba(250,198,160,.95)';
+      c.lineWidth = 1.2;
+      c.beginPath(); c.moveTo(pcL + 2.6, pcFT + 2); c.lineTo(pcL + 2.6, pcFB); c.stroke();
+      c.beginPath(); c.moveTo(pcR - 2.6, pcFT + 2); c.lineTo(pcR - 2.6, pcFB); c.stroke();
+      // 侧壁：左亮右暗。壁是黑石 —— 第一版给了 126/116/116 的浅灰，
+      // 结果整面墙比洞口的红光还亮，读成「一面贴了珍珠的灰板」。
+      // 通道的光是珍珠给的，壁只能黑，珍珠才亮得出来。
+      function pcWall(xa, xb, bright) {
+        c.globalAlpha = 0.98;
+        var wgd = c.createLinearGradient(xa, 0, xb, 0);
+        wgd.addColorStop(0, bright ? 'rgba(32,28,35,1)' : 'rgba(36,32,40,1)');
+        wgd.addColorStop(0.55, bright ? 'rgba(50,44,52,1)' : 'rgba(52,46,56,1)');
+        wgd.addColorStop(1, bright ? 'rgba(74,64,70,1)' : 'rgba(72,62,72,1)');
+        c.fillStyle = wgd;
+        c.beginPath();
+        c.moveTo(xa, y); c.lineTo(xa, pcB);
+        c.lineTo(xb, pcFB); c.lineTo(xb, pcFT);
+        c.closePath(); c.fill();
+        // 石壁的横缝：横缝不随透视递增就成了一张纸
+        c.globalAlpha = 0.30;
+        c.strokeStyle = 'rgba(120,108,116,.75)';
+        c.lineWidth = 1.1;
+        for (var ps2 = 1; ps2 <= 4; ps2++) {
+          var pt2 = ps2 / 5;
+          c.beginPath();
+          c.moveTo(xa, y + (pcB - y) * pt2);
+          c.lineTo(xa + (xb - xa) * 0.92, pcFT + (pcFB - pcFT) * pt2);
+          c.stroke();
+        }
+        // 竖缝：只有横缝的壁是一块布；竖缝越往里越密，才看得出「壁在往里收」
+        c.globalAlpha = 0.30;
+        for (var pv = 1; pv <= 3; pv++) {
+          var pvf = pv / 4, pvs = 1 - pvf * 0.78;
+          c.beginPath();
+          c.moveTo(xa + (xb - xa) * pvf, y + (pcFT - y) * pvs);
+          c.lineTo(xa + (xb - xa) * pvf, pcB + (pcFB - pcB) * pvs);
+          c.stroke();
+        }
+        // 珍珠：三簇，簇内五颗大小不一；等距排一行就是一串跑道灯。
+        // 落点必须按「壁面坐标」算（深度 f × 宽度 u × 高低 v）——
+        // 第一版直接给世界坐标加偏移，一半珠子弹到壁外的虚空里，连成两道弧。
+        var pcClu = [[0.10, 0.36], [0.36, 0.54], [0.64, 0.30]];
+        for (var pcc = 0; pcc < pcClu.length; pcc++) {
+          var pcf = pcClu[pcc][0];
+          var pcv = pcClu[pcc][1];
+          for (var pj = 0; pj < 5; pj++) {
+            var pf2 = clamp(pcf + (((pj * 37 + pcc * 13) % 40) - 20) / 220, 0.03, 0.92);
+            var pv2 = clamp(pcv + (((pj * 53 + pcc * 7) % 40) - 20) / 150, 0.10, 0.88);
+            var pu2 = 0.22 + (((pj * 29 + pcc * 11) % 52) / 100);
+            var pcInX = xa + (xb - xa) * (1 - pf2);
+            var pcTopY = y + (pcFT - y) * (1 - pf2);
+            var pcBotY = pcB + (pcFB - pcB) * (1 - pf2);
+            var ppx = xa + (pcInX - xa) * pu2;
+            var ppy = pcTopY + (pcBotY - pcTopY) * pv2;
+            var ppr = (1.3 + (1 - pf2) * 2.4) * (0.82 + ((pj * 19) % 40) / 100);
+            var pcol = ['244,236,206', '226,232,240', '240,214,206', '212,238,232', '238,226,246'][(pj + pcc) % 5];
+            var pfl = 0.58 + 0.42 * Math.abs(Math.sin(pcClk * 0.9 + pj * 1.1 + pcc));
+            c.globalAlpha = (0.36 + 0.46 * (1 - pf2)) * pfl * pcLit;
+            var pgl = c.createRadialGradient(ppx, ppy, 0.3, ppx, ppy, ppr * 3.0);
+            pgl.addColorStop(0, 'rgba(' + pcol + ',1)');
+            pgl.addColorStop(1, 'rgba(' + pcol + ',0)');
+            c.fillStyle = pgl;
+            c.beginPath(); c.arc(ppx, ppy, ppr * 3.0, 0, 6.283); c.fill();
+            c.globalAlpha = (0.74 + 0.26 * pfl) * pcLit;
+            c.fillStyle = 'rgba(' + pcol + ',1)';
+            c.beginPath(); c.arc(ppx, ppy, ppr, 0, 6.283); c.fill();
+            // 高光点：珍珠没有高光就只是「亮点」
+            c.globalAlpha = 0.6 * pfl * pcLit;
+            c.fillStyle = 'rgba(255,255,255,.95)';
+            c.beginPath(); c.arc(ppx - ppr * 0.32, ppy - ppr * 0.34, Math.max(0.5, ppr * 0.24), 0, 6.283); c.fill();
+          }
+        }
+      }
+      // 两壁都必须「先近后远」传参：第一版右壁把近远写反，
+      // 多边形翻了个面，右下角漏出一块黑三角，透视也跟着塌了。
+      pcWall(x, pcL, true);
+      pcWall(x + z.w, pcR, false);
+      // 顶与地
+      c.globalAlpha = 0.96;
+      c.fillStyle = 'rgba(26,24,30,1)';
+      c.beginPath();
+      c.moveTo(x, y); c.lineTo(pcL, pcFT); c.lineTo(pcR, pcFT); c.lineTo(x + z.w, y);
+      c.closePath(); c.fill();
+      var pfg = c.createLinearGradient(0, pcFB, 0, pcB);
+      pfg.addColorStop(0, 'rgba(104,94,94,1)');
+      pfg.addColorStop(1, 'rgba(62,56,60,1)');
+      c.fillStyle = pfg;
+      c.beginPath();
+      c.moveTo(x, pcB); c.lineTo(pcL, pcFB); c.lineTo(pcR, pcFB); c.lineTo(x + z.w, pcB);
+      c.closePath(); c.fill();
+      // 尽头的红光铺在通道地上：没有它，洞口就是贴在墙上的一块红纸
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      var prg = c.createLinearGradient(0, pcFB, 0, pcB);
+      prg.addColorStop(0, 'rgba(224,128,96,' + (0.34 * pcLit).toFixed(3) + ')');
+      prg.addColorStop(1, 'rgba(224,128,96,0)');
+      c.fillStyle = prg;
+      c.beginPath();
+      c.moveTo(pcL, pcFB); c.lineTo(pcR, pcFB);
+      c.lineTo(pcR + (x + z.w - pcR) * 0.7, pcB);
+      c.lineTo(pcL - (pcL - x) * 0.7, pcB);
+      c.closePath(); c.fill();
+      c.restore();
+    } else if (z.kind === 'coralhall') {
+      // 珊瑚大厅（ch542「到了一处用各色珊瑚，装饰起来的艳丽大厅。厅内中心处，放着一张
+      // 洁白晶莹的玉桌，还有数把同样用美玉雕成的椅子。四角则各有一件古色古香的小鼎，
+      // 鼎中插着一只手指粗细的黑色香烛，隐隐有一股清香」）。
+      // 这场的底不是「洞窟」也不是「殿堂」—— 它是「艳」：红珊瑚当墙饰，玉器当家具，
+      // 黑香烛是唯一的暗点。少了那四支黑烛，整间就是一座红洞。
+      var chLit = clamp(z.lit == null ? 1 : +z.lit, 0, 1);
+      var chB = y + z.h;
+      var chClk = P.clock || 0;
+      // 墙：暗紫底，越往下越暖
+      var chg = c.createLinearGradient(0, y, 0, y + z.h);
+      chg.addColorStop(0, 'rgba(34,22,32,1)');
+      chg.addColorStop(0.42, 'rgba(52,30,38,1)');
+      chg.addColorStop(0.72, 'rgba(44,26,32,1)');
+      chg.addColorStop(1, 'rgba(26,18,22,1)');
+      c.globalAlpha = 1;
+      c.fillStyle = chg; c.fillRect(x, y, z.w, z.h);
+      // 洞顶：上半屏不能空着。第一版整块只有渐变，实拍上半屏是一片空墙，
+      // 「厅」的感觉全无 —— 补一道石穹 + 穹口一线受光，把空间圈起来。
+      var chVault = y + z.h * 0.115;
+      c.globalAlpha = 0.92;
+      var chvg = c.createLinearGradient(0, y, 0, chVault + 34);
+      chvg.addColorStop(0, 'rgba(18,11,16,1)');
+      chvg.addColorStop(0.62, 'rgba(36,22,30,1)');
+      chvg.addColorStop(1, 'rgba(50,29,37,1)');
+      c.fillStyle = chvg;
+      c.beginPath();
+      c.moveTo(x, y);
+      c.lineTo(x + z.w, y);
+      c.lineTo(x + z.w, chVault);
+      for (var cvi = 12; cvi >= 0; cvi--) {
+        c.lineTo(x + z.w * cvi / 12, chVault + Math.sin(cvi / 12 * Math.PI) * 34);
+      }
+      c.closePath(); c.fill();
+      c.globalAlpha = 0.22 * chLit;
+      c.strokeStyle = 'rgba(200,132,116,.95)';
+      c.lineWidth = 2.2;
+      c.beginPath();
+      for (var cvj = 0; cvj <= 12; cvj++) {
+        var cvX = x + z.w * cvj / 12;
+        var cvY = chVault + Math.sin(cvj / 12 * Math.PI) * 34;
+        if (cvj === 0) c.moveTo(cvX, cvY); else c.lineTo(cvX, cvY);
+      }
+      c.stroke();
+      // 珊瑚：六丛长在墙脚，丛内四到七枝、基部粗顶端细、各自分叉。
+      // 第一版 22 根等距从地板长到半空（最长 378px，比人高十倍），
+      // 读成一片红芦苇 / 红栅栏 —— 珊瑚是「一丛一丛」的摆件，不是背景林。
+      var chClump = [0.045, 0.185, 0.315, 0.665, 0.825, 0.955];
+      var chBaseY = y + z.h * 0.596;
+      c.lineCap = 'round';
+      for (var cc = 0; cc < chClump.length; cc++) {
+        var ccx = x + z.w * chClump[cc];
+        var ccN = 4 + (cc % 4);
+        var ccH = z.h * (0.078 + ((cc * 37) % 55) / 1300);
+        for (var cb2 = 0; cb2 < ccN; cb2++) {
+          var cdir = (cb2 % 2 ? 1 : -1);
+          var csx = ccx + (cb2 - ccN / 2) * (2.4 + (cc % 3));
+          var cH = ccH * (0.62 + ((cb2 * 41) % 60) / 130);
+          var cBend = cdir * (6 + ((cb2 * 23) % 13));
+          var ccol = ['176,66,68', '198,96,96', '148,58,72', '210,124,104', '164,74,96',
+            '196,158,120', '178,130,158'][(cc + cb2) % 7];
+          c.globalAlpha = (0.46 + ((cb2 * 17) % 34) / 100) * chLit;
+          c.strokeStyle = 'rgba(' + ccol + ',1)';
+          c.lineWidth = 4.6 - (cb2 % 3) * 1.1;
+          c.beginPath();
+          c.moveTo(csx, chBaseY);
+          c.quadraticCurveTo(csx + cBend * 0.4, chBaseY - cH * 0.55, csx + cBend, chBaseY - cH);
+          c.stroke();
+          // 分叉：往外撇，长度逐级减半
+          c.lineWidth = 2.4 - (cb2 % 2) * 0.5;
+          for (var cbr = 1; cbr <= 2; cbr++) {
+            var cbf = 0.34 + cbr * 0.26;
+            var cmx = csx + cBend * cbf * 0.9;
+            var cmy = chBaseY - cH * cbf;
+            var cbl = cH * (0.32 - cbr * 0.055);
+            c.beginPath();
+            c.moveTo(cmx, cmy);
+            c.quadraticCurveTo(cmx + cdir * cbl * 0.7, cmy - cbl * 0.2, cmx + cdir * cbl, cmy - cbl * 0.72);
+            c.stroke();
+          }
+        }
+      }
+      c.lineCap = 'butt';
+      // 地面：玉石反光的地砖
+      var chFloor = y + z.h * (z.floorFrac == null ? 0.555 : +z.floorFrac);
+      var chf = c.createLinearGradient(0, chFloor, 0, chB);
+      chf.addColorStop(0, 'rgba(150,132,128,1)');
+      chf.addColorStop(0.35, 'rgba(112,96,96,1)');
+      chf.addColorStop(1, 'rgba(64,54,58,1)');
+      c.globalAlpha = 1;
+      c.fillStyle = chf; c.fillRect(x, chFloor, z.w, chB - chFloor);
+      // 地砖横缝：按透视递增间距，等距就成棋盘
+      c.globalAlpha = 0.16;
+      c.strokeStyle = 'rgba(32,24,26,.9)';
+      c.lineWidth = 1.1;
+      var chAcc = 10;
+      for (var chl = chFloor + chAcc; chl < chB; chAcc *= 1.24, chl += chAcc) {
+        c.beginPath(); c.moveTo(x, chl); c.lineTo(x + z.w, chl); c.stroke();
+      }
+      // 墙脚一线暗影：地墙不分开，整间就糊成一片
+      c.globalAlpha = 0.34;
+      c.fillStyle = 'rgba(18,12,14,1)';
+      c.fillRect(x, chFloor - 4, z.w, 8);
+      // 玉砖反光：地板占了下半屏，只有横缝的话读成一块木地板。
+      // 铺一层从厅心往外衰减的冷光，再横着几道被拉长的反光条，才像「玉」。
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      var chSheen = c.createRadialGradient(x + z.w * 0.5, chFloor + z.h * 0.09, 4,
+        x + z.w * 0.5, chFloor + z.h * 0.09, z.w * 0.62);
+      chSheen.addColorStop(0, 'rgba(176,196,196,' + (0.16 * chLit).toFixed(3) + ')');
+      chSheen.addColorStop(0.55, 'rgba(150,168,172,' + (0.07 * chLit).toFixed(3) + ')');
+      chSheen.addColorStop(1, 'rgba(140,156,164,0)');
+      c.globalAlpha = 1;
+      c.fillStyle = chSheen;
+      c.fillRect(x, chFloor, z.w, chB - chFloor);
+      for (var chSh = 0; chSh < 5; chSh++) {
+        var chShY = chFloor + (chB - chFloor) * (0.08 + chSh * 0.13);
+        c.globalAlpha = (0.10 - chSh * 0.014) * chLit;
+        c.fillStyle = 'rgba(214,226,224,1)';
+        c.beginPath();
+        c.ellipse(x + z.w * 0.5, chShY, z.w * (0.24 + chSh * 0.07), 2.4 + chSh * 0.7, 0, 0, 6.283);
+        c.fill();
+      }
+      c.restore();
+      // 四角古鼎 + 黑香烛。第一版是一排四个无足的陶罐（底平、无耳、无腿），
+      // 读成「四只花盆插着一根香」。鼎要三足 + 双耳 + 口沿，才认得出是鼎。
+      function chDingAt(ddx, dby, ddw, dim) {
+        var dh = ddw * 1.5;
+        c.globalAlpha = (0.96 - dim * 0.28) * chLit;
+        var dgd = c.createLinearGradient(ddx - ddw, dby - dh, ddx + ddw, dby);
+        dgd.addColorStop(0, 'rgba(140,118,76,1)');
+        dgd.addColorStop(1, 'rgba(56,46,32,1)');
+        c.fillStyle = dgd;
+        // 三足：先画，让鼎腹压住腿根
+        for (var dl = -1; dl <= 1; dl++) {
+          var dlx = ddx + dl * ddw * 0.60;
+          c.beginPath();
+          c.moveTo(dlx - ddw * 0.11, dby - dh * 0.34);
+          c.lineTo(dlx + ddw * 0.11, dby - dh * 0.34);
+          c.lineTo(dlx + ddw * 0.055, dby + dh * 0.40);
+          c.lineTo(dlx - ddw * 0.055, dby + dh * 0.40);
+          c.closePath(); c.fill();
+        }
+        // 鼓腹
+        c.beginPath();
+        c.moveTo(ddx - ddw, dby - dh * 0.92);
+        c.quadraticCurveTo(ddx - ddw * 1.08, dby - dh * 0.30, ddx - ddw * 0.50, dby - dh * 0.04);
+        c.lineTo(ddx + ddw * 0.50, dby - dh * 0.04);
+        c.quadraticCurveTo(ddx + ddw * 1.08, dby - dh * 0.30, ddx + ddw, dby - dh * 0.92);
+        c.closePath(); c.fill();
+        // 双耳
+        c.globalAlpha = (0.86 - dim * 0.28) * chLit;
+        c.strokeStyle = 'rgba(154,130,86,1)';
+        c.lineWidth = 1.8;
+        c.beginPath(); c.arc(ddx - ddw * 0.84, dby - dh * 0.86, ddw * 0.26, 0.5, 4.3); c.stroke();
+        c.beginPath(); c.arc(ddx + ddw * 0.84, dby - dh * 0.86, ddw * 0.26, 5.1, 2.6); c.stroke();
+        // 口沿（两口：外沿亮、内沿暗，读得出「是空的」）
+        c.globalAlpha = (0.92 - dim * 0.22) * chLit;
+        c.fillStyle = 'rgba(162,138,92,1)';
+        c.beginPath(); c.ellipse(ddx, dby - dh * 0.94, ddw * 1.04, ddw * 0.24, 0, 0, 6.283); c.fill();
+        c.globalAlpha = 0.52;
+        c.fillStyle = 'rgba(28,20,16,1)';
+        c.beginPath(); c.ellipse(ddx, dby - dh * 0.96, ddw * 0.70, ddw * 0.15, 0, 0, 6.283); c.fill();
+        // 黑香烛：手指粗，一点火头在顶
+        c.globalAlpha = (0.94 - dim * 0.22) * chLit;
+        c.fillStyle = 'rgba(20,16,18,1)';
+        c.fillRect(ddx - ddw * 0.10, dby - dh * 1.66, ddw * 0.20, dh * 0.72);
+        var dfl = 0.70 + 0.30 * Math.abs(Math.sin(chClk * 2.2 + ddx * 0.05));
+        c.globalAlpha = 0.92 * dfl * chLit;
+        c.fillStyle = 'rgba(252,198,114,1)';
+        c.beginPath(); c.ellipse(ddx, dby - dh * 1.72, ddw * 0.10, ddw * 0.21, 0, 0, 6.283); c.fill();
+        // 一线青烟：出得太长会读成一根绳子
+        c.globalAlpha = 0.15 * chLit;
+        c.strokeStyle = 'rgba(206,214,206,.95)';
+        c.lineWidth = 1.0;
+        c.beginPath();
+        c.moveTo(ddx, dby - dh * 1.86);
+        c.quadraticCurveTo(ddx + ddw * 0.66, dby - dh * 2.34, ddx - ddw * 0.24, dby - dh * 2.92);
+        c.stroke();
+      }
+      chDingAt(x + z.w * 0.22, chBaseY + 5, 15, 0);
+      chDingAt(x + z.w * 0.80, chBaseY + 5, 15, 0);
+      // 厅心白玉桌 + 两把玉椅。桌面只有一条 3px 白线 + 两条细腿时，实拍读成
+      // 「一张白长凳」；桌宽再一收、厚度给到 7px、补一道后沿透视面，才立得住。
+      var tbW = z.w * (z.tableW == null ? 0.30 : +z.tableW);
+      var tbX = x + z.w * (z.tableX == null ? 0.5 : +z.tableX) - tbW / 2;
+      var tbTop = chFloor + z.h * 0.012;
+      var tbThick = 7.5;
+      var tbLegB = chFloor + z.h * 0.086;
+      // 地面落影
+      c.globalAlpha = 0.26;
+      c.fillStyle = 'rgba(14,9,12,1)';
+      c.beginPath();
+      c.ellipse(tbX + tbW * 0.5, tbLegB + 2.5, tbW * 0.54, 6, 0, 0, 6.283);
+      c.fill();
+      // 后腿（压暗、内收，先画）
+      c.globalAlpha = 0.55;
+      c.fillStyle = 'rgba(168,180,174,1)';
+      c.fillRect(tbX + 16, tbTop + tbThick, 4.6, tbLegB - tbTop - tbThick);
+      c.fillRect(tbX + tbW - 21, tbTop + tbThick, 4.6, tbLegB - tbTop - tbThick);
+      // 桌面：后沿那一条窄面（透视）+ 前立面
+      c.globalAlpha = 0.95;
+      c.fillStyle = 'rgba(228,236,230,1)';
+      c.beginPath();
+      c.moveTo(tbX + tbW * 0.07, tbTop - 4);
+      c.lineTo(tbX + tbW * 0.93, tbTop - 4);
+      c.lineTo(tbX + tbW, tbTop);
+      c.lineTo(tbX, tbTop);
+      c.closePath(); c.fill();
+      c.globalAlpha = 0.99;
+      var tbg = c.createLinearGradient(0, tbTop, 0, tbTop + tbThick);
+      tbg.addColorStop(0, 'rgba(252,254,248,1)');
+      tbg.addColorStop(1, 'rgba(186,198,194,1)');
+      c.fillStyle = tbg;
+      c.fillRect(tbX, tbTop, tbW, tbThick);
+      // 桌牙：面板下一道浅槽，桌子的「下沿」才不是一条直线
+      c.globalAlpha = 0.38;
+      c.fillStyle = 'rgba(92,106,102,1)';
+      c.fillRect(tbX + 6, tbTop + tbThick, tbW - 12, 1.8);
+      // 前腿（外二，粗一档）
+      c.globalAlpha = 0.94;
+      c.fillStyle = 'rgba(222,230,224,1)';
+      c.fillRect(tbX + 6, tbTop + tbThick, 6, tbLegB - tbTop - tbThick);
+      c.fillRect(tbX + tbW - 12, tbTop + tbThick, 6, tbLegB - tbTop - tbThick);
+      // 玉椅：左右各一（座面 + 椅背 + 两条腿）。椅背别画成 3px 的细杆，
+      // 那个尺寸在 480 宽的画面里读成栅栏柱。
+      for (var tci = 0; tci < 2; tci++) {
+        var tcx = tbX + (tci ? tbW + 6 : -31);
+        c.globalAlpha = 0.90;
+        c.fillStyle = 'rgba(214,222,216,1)';
+        c.fillRect(tcx, tbTop + 1, 25, 4.6);                     // 座面
+        c.fillRect(tcx + (tci ? 20 : 0), tbTop - 19, 5, 20);      // 椅背（朝外）
+        c.fillRect(tcx + 3, tbTop + 5, 4, tbLegB - tbTop - 4);    // 腿
+        c.fillRect(tcx + 18, tbTop + 5, 4, tbLegB - tbTop - 4);
+      }
+    } else if (z.kind === 'forge') {
+      // 地火炼器室（ch546「里面通红一片，隐隐有炙热之感从门内涌出」「一个十余丈大的方形台子，
+      // 里面满是咆哮炙热的火红之焰在池内乱窜。而在平台的四周，已布置好了一个复杂巨大的炼制法阵」）。
+      // 三层缺一层就散：① 墙 + 拱形小门（门是来路，没它读成野外）② 方形石台（台沿要厚）
+      // ③ 池里的火（不能是一片红渐变，要火舌 + 台沿被烧红的亮边）。
+      var fgLit = clamp(z.lit == null ? 1 : +z.lit, 0, 1);
+      var fgB = y + z.h;
+      var fgClk = P.clock || 0;
+      var fgFloor = y + z.h * (z.floorFrac == null ? 0.555 : +z.floorFrac);
+      // 墙：暗红岩壁，上暗下亮
+      var fgg = c.createLinearGradient(0, y, 0, fgFloor);
+      fgg.addColorStop(0, 'rgba(38,24,22,1)');
+      fgg.addColorStop(0.55, 'rgba(58,32,26,1)');
+      fgg.addColorStop(1, 'rgba(74,42,32,1)');
+      c.globalAlpha = 1;
+      c.fillStyle = fgg; c.fillRect(x, y, z.w, fgFloor - y);
+      // 岩层：一亮一暗成对，走向不一致才不像棚布
+      for (var fi = 0; fi < 9; fi++) {
+        var ffx = x + ((fi * 197 + 41) % Math.max(1, Math.round(z.w)));
+        var ffy = y + (fgFloor - y) * (0.12 + (fi % 5) * 0.16);
+        var ffw = z.w * (0.05 + (fi % 3) * 0.03);
+        c.globalAlpha = 0.16;
+        c.strokeStyle = 'rgba(112,66,48,.95)';
+        c.lineWidth = 4 + (fi % 3) * 3;
+        c.beginPath();
+        c.moveTo(ffx, ffy);
+        c.quadraticCurveTo(ffx + ffw * 0.5, ffy + 6, ffx + ffw, ffy + 3);
+        c.stroke();
+      }
+      // 拱形小门：青玉璧上裂开的一道（lit 0 关门 / 1 门开）
+      var dgX = x + z.w * (z.doorX == null ? 0.085 : +z.doorX);
+      var dgW = z.w * 0.14, dgH = z.h * 0.125;
+      var dgB = fgFloor + 2;
+      c.globalAlpha = 0.96;
+      c.fillStyle = 'rgba(60,72,66,1)';
+      c.beginPath();
+      c.moveTo(dgX - dgW / 2, dgB);
+      c.lineTo(dgX - dgW / 2, dgB - dgH * 0.62);
+      c.quadraticCurveTo(dgX, dgB - dgH * 1.16, dgX + dgW / 2, dgB - dgH * 0.62);
+      c.lineTo(dgX + dgW / 2, dgB);
+      c.closePath(); c.fill();
+      var dLit = z.lit == null ? 1 : clamp(+z.lit, 0, 1);
+      c.globalAlpha = 0.30 + 0.62 * dLit;
+      var dgl = c.createLinearGradient(0, dgB - dgH, 0, dgB);
+      dgl.addColorStop(0, 'rgba(226,132,86,' + (0.86 * dLit).toFixed(3) + ')');
+      dgl.addColorStop(1, 'rgba(186,78,52,' + (0.90 * dLit).toFixed(3) + ')');
+      c.fillStyle = dgl;
+      c.beginPath();
+      c.moveTo(dgX - dgW * 0.38, dgB);
+      c.lineTo(dgX - dgW * 0.38, dgB - dgH * 0.60);
+      c.quadraticCurveTo(dgX, dgB - dgH * 1.02, dgX + dgW * 0.38, dgB - dgH * 0.60);
+      c.lineTo(dgX + dgW * 0.38, dgB);
+      c.closePath(); c.fill();
+      // 地面：石板，被地火映成暖灰
+      var fgf = c.createLinearGradient(0, fgFloor, 0, fgB);
+      fgf.addColorStop(0, 'rgba(104,82,74,1)');
+      fgf.addColorStop(0.45, 'rgba(78,60,56,1)');
+      fgf.addColorStop(1, 'rgba(48,36,34,1)');
+      c.globalAlpha = 1;
+      c.fillStyle = fgf; c.fillRect(x, fgFloor, z.w, fgB - fgFloor);
+      // 石板缝：横缝贯通、竖缝各错半格
+      c.globalAlpha = 0.30;
+      c.strokeStyle = 'rgba(26,18,16,.9)';
+      c.lineWidth = 1.1;
+      var fAcc = 14, fRow = 0;
+      for (var fy2 = fgFloor + fAcc; fy2 < fgB; fAcc *= 1.26, fRow++) {
+        c.beginPath(); c.moveTo(x, fy2); c.lineTo(x + z.w, fy2); c.stroke();
+        for (var fx2 = (fRow % 2) * 26; fx2 < z.w; fx2 += 52) {
+          c.beginPath(); c.moveTo(x + fx2, fy2); c.lineTo(x + fx2, fy2 + fAcc); c.stroke();
+        }
+        fy2 += fAcc;
+      }
+      // 方形石台：顶面（梯形）+ 前壁（短一条）+ 边沿受光。
+      // 第一版只画了一个梯形「前壁」，实拍读成一块竖着的灰板、火像贴在板前面。
+      // 有顶面才叫「台」，池子才开得进台里。
+      var ftTop = y + z.h * (z.pitTop == null ? 0.395 : +z.pitTop);
+      var ftBot = fgFloor + z.h * 0.030;
+      var ftDepth = z.h * 0.088;                        // 台顶进深（透视）
+      var ftL = x + z.w * 0.20, ftR = x + z.w * 0.97;
+      var ftIn = z.w * 0.075;
+      // 台顶面
+      c.globalAlpha = 0.99;
+      var ftg2 = c.createLinearGradient(0, ftTop, 0, ftTop + ftDepth);
+      ftg2.addColorStop(0, 'rgba(102,82,72,1)');
+      ftg2.addColorStop(1, 'rgba(140,108,92,1)');
+      c.fillStyle = ftg2;
+      c.beginPath();
+      c.moveTo(ftL + ftIn, ftTop);
+      c.lineTo(ftR - ftIn, ftTop);
+      c.lineTo(ftR, ftTop + ftDepth);
+      c.lineTo(ftL, ftTop + ftDepth);
+      c.closePath(); c.fill();
+      // 前壁
+      var fwg = c.createLinearGradient(0, ftTop + ftDepth, 0, ftBot);
+      fwg.addColorStop(0, 'rgba(78,58,50,1)');
+      fwg.addColorStop(1, 'rgba(44,32,28,1)');
+      c.fillStyle = fwg;
+      c.fillRect(ftL, ftTop + ftDepth, ftR - ftL, ftBot - ftTop - ftDepth);
+      // 台壁砌石：一整块实色读成木箱，横竖错缝才读成石台
+      c.globalAlpha = 0.26;
+      c.strokeStyle = 'rgba(20,12,10,.9)';
+      c.lineWidth = 1.1;
+      var fRowN = 0;
+      for (var fbye = ftTop + ftDepth + 20; fbye < ftBot; fbye += 24, fRowN++) {
+        c.beginPath(); c.moveTo(ftL, fbye); c.lineTo(ftR, fbye); c.stroke();
+        for (var fbx = ftL + (fRowN % 2) * 30; fbx < ftR; fbx += 60) {
+          c.beginPath(); c.moveTo(fbx, fbye); c.lineTo(fbx, fbye + 24); c.stroke();
+        }
+      }
+      // 台面：几道横缝顺着透视走
+      c.globalAlpha = 0.18;
+      for (var ftl = 1; ftl <= 3; ftl++) {
+        var ftv = ftl / 4;
+        c.beginPath();
+        c.moveTo(ftL + ftIn * (1 - ftv), ftTop + ftDepth * ftv);
+        c.lineTo(ftR - ftIn * (1 - ftv), ftTop + ftDepth * ftv);
+        c.stroke();
+      }
+      // 台沿被地火烧红：顶面前沿最实，后沿虚一道
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      c.globalAlpha = 0.34 * fgLit;
+      c.strokeStyle = 'rgba(250,156,98,1)';
+      c.lineWidth = 2.2;
+      c.beginPath(); c.moveTo(ftL, ftTop + ftDepth + 1); c.lineTo(ftR, ftTop + ftDepth + 1); c.stroke();
+      c.globalAlpha = 0.15 * fgLit;
+      c.lineWidth = 1.2;
+      c.beginPath(); c.moveTo(ftL + ftIn, ftTop + 1); c.lineTo(ftR - ftIn, ftTop + 1); c.stroke();
+      c.restore();
+      // 火池：开在台顶面中间（不在前壁上）
+      var fpCx = (ftL + ftR) / 2;
+      var fpRx = (ftR - ftL) * 0.29, fpRy = fpRx * 0.30;
+      var fpCy = ftTop + ftDepth * 0.54;
+      // 池沿：外一圈暗边 + 内一圈烧红的砖
+      c.globalAlpha = 0.94;
+      c.fillStyle = 'rgba(30,14,10,1)';
+      c.beginPath(); c.ellipse(fpCx, fpCy, fpRx * 1.10, fpRy * 1.10, 0, 0, 6.283); c.fill();
+      c.globalAlpha = 0.42 * fgLit;
+      c.strokeStyle = 'rgba(232,132,80,1)';
+      c.lineWidth = 2.6;
+      c.beginPath(); c.ellipse(fpCx, fpCy, fpRx * 1.10, fpRy * 1.10, 0, 0, 6.283); c.stroke();
+      // 火：池内一团底火 + 五条高低不一的火舌
+      // （等距七条读成一排栅栏）
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      var fpg = c.createRadialGradient(fpCx, fpCy + fpRy * 0.2, 2, fpCx, fpCy, fpRx * 1.06);
+      fpg.addColorStop(0, 'rgba(255,236,190,' + (0.90 * fgLit).toFixed(3) + ')');
+      fpg.addColorStop(0.34, 'rgba(250,150,64,' + (0.62 * fgLit).toFixed(3) + ')');
+      fpg.addColorStop(1, 'rgba(206,66,32,0)');
+      c.globalAlpha = 1;
+      c.fillStyle = fpg;
+      c.beginPath(); c.ellipse(fpCx, fpCy, fpRx * 1.02, fpRy * 1.02, 0, 0, 6.283); c.fill();
+      var fkPos = [-0.80, -0.52, -0.10, 0.34, 0.68];
+      for (var fk = 0; fk < fkPos.length; fk++) {
+        var fkx = fpCx + fpRx * fkPos[fk];
+        var fkh = fpRy * (1.15 + ((fk * 47) % 100) / 100 * 1.05);
+        var fkw = 0.72 + 0.28 * Math.sin(fgClk * 3.1 + fk * 1.7);
+        c.globalAlpha = (0.30 + 0.26 * fkw) * fgLit;
+        var fkg = c.createLinearGradient(0, fpCy, 0, fpCy - fkh);
+        fkg.addColorStop(0, 'rgba(255,214,150,.95)');
+        fkg.addColorStop(0.5, 'rgba(246,132,52,.55)');
+        fkg.addColorStop(1, 'rgba(212,64,28,0)');
+        c.fillStyle = fkg;
+        c.beginPath();
+        c.moveTo(fkx - 7 * fkw, fpCy + 2);
+        c.quadraticCurveTo(fkx - 3, fpCy - fkh * 0.62, fkx + ((fk % 2) ? 4 : -4) * fkw, fpCy - fkh);
+        c.quadraticCurveTo(fkx + 4, fpCy - fkh * 0.5, fkx + 7 * fkw, fpCy + 2);
+        c.closePath(); c.fill();
+      }
+      // 炉火把台前的地面映红一片
+      var flg = c.createRadialGradient(fpCx, ftBot, 6, fpCx, ftBot, z.w * 0.42);
+      flg.addColorStop(0, 'rgba(236,110,52,' + (0.26 * fgLit).toFixed(3) + ')');
+      flg.addColorStop(1, 'rgba(236,110,52,0)');
+      c.globalAlpha = 1;
+      c.fillStyle = flg;
+      c.beginPath(); c.ellipse(fpCx, ftBot, z.w * 0.42, z.h * 0.16, 0, 0, 6.283); c.fill();
+      c.restore();
+      // 平台四周的炼制法阵：地上一圈大环 + 两圈内环 + 十个阵位。
+      // 第一版贴着台子前沿画，读成一块紫边地毯 —— 环得铺在台前的地面上。
+      var arCx = fpCx, arCy = ftBot + z.h * 0.105;
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      for (var an2 = 0; an2 < 3; an2++) {
+        var anRx = z.w * (0.455 - an2 * 0.062), anRy = z.h * (0.105 - an2 * 0.020);
+        c.globalAlpha = (0.26 - an2 * 0.05) * fgLit;
+        c.strokeStyle = 'rgba(196,150,236,1)';
+        c.lineWidth = 1.6;
+        c.beginPath(); c.ellipse(arCx, arCy, anRx, anRy, 0, 0, 6.283); c.stroke();
+      }
+      for (var ap2 = 0; ap2 < 10; ap2++) {
+        var apa = ap2 / 10 * 6.283;
+        var apx = arCx + Math.cos(apa) * z.w * 0.455;
+        var apy = arCy + Math.sin(apa) * z.h * 0.105;
+        c.globalAlpha = (0.30 + 0.22 * Math.abs(Math.sin(fgClk * 1.5 + ap2))) * fgLit;
+        c.fillStyle = 'rgba(212,178,246,1)';
+        c.beginPath(); c.ellipse(apx, apy, 3.6, 1.7, 0, 0, 6.283); c.fill();
+      }
+      c.restore();
+    } else if (z.kind === 'bones') {
+      // 雷鹏骨翅（ch547「一对丈许大小、白骨磷磷的骨翅」「一只缺少上半截翅尖部分，
+      // 另一只则破烂烂残缺不全」「这些残骨银光闪闪，散发出一股庞大的威压」）。
+      // 一坑：画成一片白色羽翼就成了「天使翅膀」。骨翅只剩骨 —— 一根主骨 + 六根梁骨，
+      // 梁骨之间必须空着。缺的半截翅尖要真的缺，否则「残缺不全」这句白写。
+      var bnLit = clamp(z.lit == null ? 1 : +z.lit, 0, 1);
+      var bnClk = P.clock || 0;
+      var bnCx = x + z.w * 0.5, bnBase = y + z.h * 0.94;
+      // 尺寸按「丈许」收：第一版画到 306px 高（人的八倍），实拍成了一副撑在
+      // 火池上方的 X 形脚手架。丈许约合人高的两倍，一百出头顶够。
+      var bnSpan = z.w * 0.30, bnUp = z.h * 0.34;
+      var bnPulse = 0.74 + 0.26 * Math.abs(Math.sin(bnClk * 0.9));
+      // 银光垫在骨下面
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      var bng = c.createRadialGradient(bnCx, bnBase - bnUp * 0.42, 3, bnCx, bnBase - bnUp * 0.42, bnSpan * 1.65);
+      bng.addColorStop(0, 'rgba(198,222,236,' + (0.20 * bnLit * bnPulse).toFixed(3) + ')');
+      bng.addColorStop(1, 'rgba(150,186,208,0)');
+      c.globalAlpha = 1;
+      c.fillStyle = bng;
+      c.beginPath(); c.arc(bnCx, bnBase - bnUp * 0.42, bnSpan * 1.65, 0, 6.283); c.fill();
+      c.restore();
+      // 一只翅 = 前缘骨（臂 + 指）+ 腕点扇开的四根指骨 + 一层极淡的膜。
+      // 第一版把梁骨从主骨上垂直挂下来，读成一把倒挂的伞骨；
+      // 「翅」要成立，指骨必须全部从腕点张开，扇面才出得来。
+      function bnWing(dir, cut) {
+        var rootX = bnCx + dir * 7, rootY = bnBase;
+        var wrX = bnCx + dir * bnSpan * 0.56, wrY = bnBase - bnUp * 0.74;
+        var tipX = bnCx + dir * bnSpan * (cut ? 0.78 : 1.0);
+        var tipY = bnBase - bnUp * (cut ? 0.90 : 1.0);
+        // 膜：极淡一层银，先给个轮廓
+        c.globalAlpha = 0.13 * bnLit;
+        c.fillStyle = 'rgba(188,214,232,1)';
+        c.beginPath();
+        c.moveTo(rootX, rootY);
+        c.quadraticCurveTo(bnCx + dir * bnSpan * 0.30, bnBase - bnUp * 0.40, wrX, wrY);
+        c.lineTo(tipX, tipY);
+        c.quadraticCurveTo(bnCx + dir * bnSpan * 0.86, bnBase - bnUp * 0.26, rootX, rootY);
+        c.closePath(); c.fill();
+        // 轮廓亮边
+        c.globalAlpha = 0.34 * bnLit;
+        c.strokeStyle = 'rgba(214,234,246,.95)';
+        c.lineWidth = 1.9;
+        c.beginPath();
+        c.moveTo(rootX, rootY);
+        c.lineTo(tipX, tipY);
+        c.quadraticCurveTo(bnCx + dir * bnSpan * 0.88, bnBase - bnUp * 0.26, rootX, rootY);
+        c.stroke();
+        // 前缘骨：臂骨 + 指骨
+        c.globalAlpha = 0.96 * bnLit;
+        c.strokeStyle = 'rgba(244,246,238,.97)';
+        c.lineCap = 'round';
+        c.lineWidth = 3.4;
+        c.beginPath();
+        c.moveTo(rootX, rootY);
+        c.quadraticCurveTo(bnCx + dir * bnSpan * 0.22, bnBase - bnUp * 0.42, wrX, wrY);
+        c.stroke();
+        c.lineWidth = 2.6;
+        c.beginPath();
+        c.moveTo(wrX, wrY);
+        c.quadraticCurveTo(bnCx + dir * bnSpan * 0.84, bnBase - bnUp * 0.92, tipX, tipY);
+        c.stroke();
+        // 指骨：从腕点朝外下方张开 —— 扇面
+        for (var bi = 0; bi < 4; bi++) {
+          if (cut && bi >= 3) continue;
+          var bang = 0.26 + bi * 0.40;
+          var bfl = bnUp * (0.64 - bi * 0.085) * (cut ? 0.80 : 1);
+          var bx2 = wrX + dir * Math.cos(bang) * bfl * 0.62;
+          var by2 = wrY + Math.sin(bang) * bfl * 0.92;
+          c.lineWidth = 2.3 - bi * 0.24;
+          c.globalAlpha = (0.94 - bi * 0.10) * bnLit;
+          c.beginPath();
+          c.moveTo(wrX, wrY);
+          c.quadraticCurveTo(wrX + dir * bfl * 0.34, wrY + bfl * 0.46, bx2, by2);
+          c.stroke();
+        }
+        // 腕关节：没有它，指骨像几根白线
+        c.globalAlpha = 0.92 * bnLit;
+        c.fillStyle = 'rgba(248,248,240,.95)';
+        c.beginPath(); c.arc(wrX, wrY, 2.8, 0, 6.283); c.fill();
+        c.lineCap = 'butt';
+        // 断口：这一只缺上半截翅尖 —— 补齐两道毛刺，才读得出「断了」而不是「画短了」
+        if (cut) {
+          c.globalAlpha = 0.72 * bnLit;
+          c.strokeStyle = 'rgba(236,240,232,.95)';
+          c.lineWidth = 1.4;
+          c.beginPath();
+          c.moveTo(tipX - dir * 4, tipY + 8);
+          c.lineTo(tipX + dir * 3, tipY + 1);
+          c.lineTo(tipX - dir * 2, tipY - 6);
+          c.stroke();
+          c.beginPath();
+          c.moveTo(tipX - dir * 13, tipY + 21);
+          c.lineTo(tipX - dir * 6, tipY + 14);
+          c.stroke();
+        }
+      }
+      bnWing(-1, 0.72);
+      bnWing(1, 1);
+      // 残骨里还含着的雷力：几道细电弧，隔一会儿闪一下
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      c.strokeStyle = 'rgba(206,236,252,.9)';
+      c.lineWidth = 0.9;
+      for (var ae = 0; ae < 6; ae++) {
+        if (Math.sin(bnClk * 3.4 + ae * 2.1) < 0.1) continue;
+        var aex = bnCx + (ae % 2 ? 1 : -1) * bnSpan * (0.10 + ae * 0.075);
+        var aey = bnBase - bnUp * (0.26 + (ae % 3) * 0.15);
+        c.globalAlpha = 0.16 + 0.22 * bnLit;
+        c.beginPath();
+        c.moveTo(aex, aey);
+        c.lineTo(aex + 4, aey - 5);
+        c.lineTo(aex + 1, aey - 9);
+        c.lineTo(aex + 6, aey - 14);
+        c.stroke();
+      }
+      c.restore();
+    } else if (z.kind === 'jadecell') {
+      // 珊瑚壁里的密室（ch543「一面火红的石壁，是珊瑚礁削成的」「四壁满是麻点一样的小圆坑」
+      // 「除了一块青光闪闪的玉榻外，再无他物」）。这里不是洞窟，也不是砖墙：
+      // 整面是青玉，唯一的纹理就是麻点。第一版借了通用 wall（错缝石砌），
+      // 实拍整间读成柴房 —— 砖缝一上，玉就没了。
+      var jcLit = clamp(z.lit == null ? 1 : +z.lit, 0, 1);
+      c.globalAlpha = 1;
+      var jcg = c.createLinearGradient(0, y, 0, y + z.h);
+      jcg.addColorStop(0, 'rgba(34,44,43,1)');
+      jcg.addColorStop(0.45, 'rgba(50,64,61,1)');
+      jcg.addColorStop(1, 'rgba(38,50,48,1)');
+      c.fillStyle = jcg; c.fillRect(x, y, z.w, z.h);
+      // 玉的絮纹：几道极淡的斜纹，走向、粗细都不一
+      for (var jv = 0; jv < 7; jv++) {
+        var jvx = x + z.w * ((jv * 137 + 29) % 100) / 100;
+        var jvy = y + z.h * ((jv * 71 + 17) % 90) / 100;
+        c.globalAlpha = 0.05 * jcLit;
+        c.strokeStyle = 'rgba(160,192,182,.95)';
+        c.lineWidth = 2 + (jv % 3) * 1.6;
+        c.beginPath();
+        c.moveTo(jvx, jvy);
+        c.quadraticCurveTo(jvx + 20, jvy - 9, jvx + 46 + (jv % 3) * 14, jvy - 2);
+        c.stroke();
+      }
+      // 麻点：暗芯 + 上缘一点亮边。等距排就是打孔板，位置必须乱
+      // 取点必须散列：第一版用 (jp*167)%w / (jp*113)%h，两个取模都是线性步进，
+      // 几百个点连成一条斜线，实拍就是「一串珠子挂在墙上」。
+      function jHash(n) { var v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); }
+      var jpN = Math.min(80, Math.max(20, Math.round(z.w * z.h / 2200)));
+      for (var jp = 0; jp < jpN; jp++) {
+        var jpx = x + jHash(jp * 1.7 + 3.1) * z.w;
+        var jpy = y + jHash(jp * 2.3 + 7.7) * z.h * 0.96;
+        var jpr = 1.5 + jHash(jp * 3.7) * 2.3;
+        c.globalAlpha = 0.52;
+        c.fillStyle = 'rgba(14,22,22,1)';
+        c.beginPath(); c.arc(jpx, jpy, jpr, 0, 6.283); c.fill();
+        c.globalAlpha = 0.16 * jcLit;
+        c.strokeStyle = 'rgba(190,216,206,.95)';
+        c.lineWidth = 0.9;
+        c.beginPath(); c.arc(jpx, jpy - 0.4, jpr * 1.06, Math.PI * 1.05, Math.PI * 1.95); c.stroke();
+      }
+      // 墙脚一线暗影
+      c.globalAlpha = 0.30;
+      c.fillStyle = 'rgba(10,14,14,1)';
+      c.fillRect(x, y + z.h - 6, z.w, 6);
+    } else if (z.kind === 'jadefloor') {
+      // 密室的地：青玉砖。横缝按透视递增间距；竖缝不给 ——
+      // 满格竖缝一加，玉砖立刻变回瓷砖地面。
+      var jfLit = clamp(z.lit == null ? 1 : +z.lit, 0, 1);
+      c.globalAlpha = 1;
+      var jfg2 = c.createLinearGradient(0, y, 0, y + z.h);
+      jfg2.addColorStop(0, 'rgba(44,56,54,1)');
+      jfg2.addColorStop(0.5, 'rgba(34,44,43,1)');
+      jfg2.addColorStop(1, 'rgba(22,30,30,1)');
+      c.fillStyle = jfg2; c.fillRect(x, y, z.w, z.h);
+      c.globalAlpha = 0.20;
+      c.strokeStyle = 'rgba(12,18,18,.9)';
+      c.lineWidth = 1.1;
+      var jAcc = 12;
+      for (var jl = y + jAcc; jl < y + z.h; jAcc *= 1.22, jl += jAcc) {
+        c.beginPath(); c.moveTo(x, jl); c.lineTo(x + z.w, jl); c.stroke();
+      }
+      // 玉面反光：从室里那点青光散开
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      var jsg = c.createRadialGradient(x + z.w * 0.5, y + z.h * 0.30, 4, x + z.w * 0.5, y + z.h * 0.30, z.w * 0.62);
+      jsg.addColorStop(0, 'rgba(150,206,190,' + (0.14 * jfLit).toFixed(3) + ')');
+      jsg.addColorStop(1, 'rgba(150,206,190,0)');
+      c.globalAlpha = 1;
+      c.fillStyle = jsg;
+      c.fillRect(x, y, z.w, z.h);
+      c.restore();
+    } else if (z.kind === 'jadetai') {
+      // 玉榻（ch543「除了一块青光闪闪的玉榻外，再无他物」）。
+      // 原著是一方石台，不是床架 —— 台面 + 前立面 + 台身一层青光就够，
+      // 加上床腿被褥，立刻读成「客栈的床」。
+      var jtLit = clamp(z.lit == null ? 1 : +z.lit, 0, 1);
+      var jtClk = P.clock || 0;
+      var jtPulse = 0.72 + 0.28 * Math.abs(Math.sin(jtClk * 1.1));
+      // 落地影
+      c.globalAlpha = 0.34;
+      c.fillStyle = 'rgba(8,12,12,1)';
+      c.beginPath(); c.ellipse(x + z.w * 0.5, y + z.h * 0.97, z.w * 0.52, 6, 0, 0, 6.283); c.fill();
+      // 台身
+      var jtg = c.createLinearGradient(0, y + z.h * 0.28, 0, y + z.h);
+      jtg.addColorStop(0, 'rgba(198,238,224,1)');
+      jtg.addColorStop(0.5, 'rgba(152,198,186,1)');
+      jtg.addColorStop(1, 'rgba(84,120,114,1)');
+      c.globalAlpha = 0.96;
+      c.fillStyle = jtg;
+      c.beginPath();
+      c.moveTo(x + z.w * 0.04, y + z.h * 0.30);
+      c.lineTo(x + z.w * 0.96, y + z.h * 0.30);
+      c.lineTo(x + z.w, y + z.h);
+      c.lineTo(x, y + z.h);
+      c.closePath(); c.fill();
+      // 台面：一道椭圆亮面，压出「上面是平的」
+      c.globalAlpha = 0.92;
+      c.fillStyle = 'rgba(226,252,242,1)';
+      c.beginPath();
+      c.ellipse(x + z.w * 0.5, y + z.h * 0.30, z.w * 0.46, z.h * 0.055, 0, 0, 6.283);
+      c.fill();
+      c.globalAlpha = 0.34;
+      c.fillStyle = 'rgba(120,168,158,1)';
+      c.beginPath();
+      c.ellipse(x + z.w * 0.5, y + z.h * 0.32, z.w * 0.40, z.h * 0.040, 0, 0, 6.283);
+      c.fill();
+      // 青光：玉榻自己会发光，密室的冷光全从这儿来
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      var jgg = c.createRadialGradient(x + z.w * 0.5, y + z.h * 0.32, 4, x + z.w * 0.5, y + z.h * 0.32, z.w * 0.80);
+      jgg.addColorStop(0, 'rgba(140,240,206,' + (0.26 * jtPulse * jtLit).toFixed(3) + ')');
+      jgg.addColorStop(1, 'rgba(140,240,206,0)');
+      c.globalAlpha = 1;
+      c.fillStyle = jgg;
+      c.fillRect(x - z.w * 0.4, y - z.h * 0.4, z.w * 1.8, z.h * 1.8);
       c.restore();
     }
     c.restore();

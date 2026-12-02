@@ -74,7 +74,7 @@ vm.runInNewContext(fs.readFileSync(join(root, 'js', 'maps.js'), 'utf8'), sandbox
   // 从 late.js 里按 [ ] 配平切出数组字面量（跳过单引号字符串里的括号）。
   // 每加一段后期台词就把它加到这个清单里 —— 漏一个，对应的段在沙箱里就是空的，
   // 断言会报「stories.xxx 为空」，看起来像台词没写。
-  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian'];
+  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai'];
   for (const key of CUT_KEYS) {
     const KEY = '    ' + key + ': [';
     const at = lateSrc.indexOf(KEY);
@@ -98,7 +98,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -956,6 +956,90 @@ for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', '
       ok(!/玄骨散|乾蓝冰焰|元瑶/.test(xtTxt),
          'intro 不写玄骨散 / 乾蓝冰焰裹鼎 / 元瑶 —— 那段留给 outro（xutian_out），避免与 boss 战后重复', null);
     }
+  } else if (id === 'waihai') {
+    // 主线第十八图：外星海·风希（ch516 + ch542~547）。四条 band + 四件新地形 + 雷鹏骨翅。
+    ok(['reef', 'pearlcorr', 'coralhall', 'forge', 'bones'].every(k => kinds.includes(k)),
+       '磷火潭环礁（reef）+ 珍珠通道（pearlcorr）+ 珊瑚大厅（coralhall）'
+       + ' + 地火炼器室（forge）+ 雷鹏骨翅（bones）五件地形都有', kinds);
+    const whReef = st.zones.filter(z => z.kind === 'reef');
+    ok(whReef.length === 1 && whReef[0].horizon > 0.2 && whReef[0].horizon < 0.5
+       && whReef[0].shore > 0.4 && whReef[0].shore < 0.7,
+       '磷火潭的海天线压在中上部（horizon 0.2~0.5）、人物脚下的礁盘落在 mid（shore 0.4~0.7）'
+       + ' —— 天太高就读成海景，礁盘太低人就站在水上', whReef.map(z => ({ h: z.horizon, s: z.shore })));
+    // 通道：「两三丈宽、三四十丈高」的走廊，mouth 只能窄
+    const whCorr = st.zones.filter(z => z.kind === 'pearlcorr');
+    ok(whCorr.length === 1 && +whCorr[0].mouth <= 0.24,
+       '珍珠通道洞口只占宽度一小截（mouth ≤ 0.24），是走廊不是大厅立面', whCorr.map(z => z.mouth));
+    // 珊瑚大厅 + 密室：同一 band 里叠两套布景，全靠 zone show 互换（读作「半年过去」）
+    const whHidden = st.zones.filter(z => z.hidden).map(z => z.name);
+    ok(['密室石壁', '密室地面', '玉榻'].every(n => whHidden.includes(n)),
+       '珊瑚壁密室三件（石壁 / 地面 / 玉榻）开场全部藏起来，人还在大厅', whHidden);
+    ok(st.steps.some(s => s.t === 'zone' && s.name === '珊瑚大厅' && s.show === false)
+       && st.steps.some(s => s.t === 'zone' && s.name === '珊瑚大厅' && s.show === true)
+       && st.steps.some(s => s.t === 'zone' && s.name === '密室石壁' && s.show === true),
+       '珊瑚大厅 ↔ 密室靠 zone show 互换（黑场里盖一开，不是另拉一条长带）', null);
+    // 地火室：台 + 池 + 门三件要各有参数，光给一个色块就成不了「炼器室」
+    const whForge = st.zones.filter(z => z.kind === 'forge');
+    ok(whForge.length === 1 && whForge[0].pitTop > 0.2 && whForge[0].pitTop < 0.6
+       && whForge[0].floorFrac > 0.4 && whForge[0].floorFrac < 0.7,
+       '地火室带 refine 台面高度（pitTop）与地墙分界（floorFrac）两处参数', whForge.map(z => ({ p: z.pitTop, f: z.floorFrac })));
+    // 骨翅：开场藏着，风希一拍储物袋才放出来
+    const whBones = st.zones.filter(z => z.kind === 'bones');
+    ok(whBones.length === 1 && whBones[0].hidden === true
+       && st.steps.some(s => s.t === 'zone' && s.name === '雷鹏骨翅' && s.show === true),
+       '雷鹏骨翅开场藏着（hidden），风希抛储物袋那一拍才放出来（zone show）', whBones.map(z => z.hidden));
+    // 五色光罩：罩骨翅一层 + 罩韩立一层，收口那一拍必须有画面（只有台词等于收了个空口）
+    const whDome = st.zones.filter(z => z.kind === 'wardome');
+    ok(whDome.length === 2 && whDome.every(z => z.five === true && z.hidden === true)
+       && st.steps.some(s => s.t === 'zone' && s.name === '五色光罩' && s.show === true)
+       && st.steps.some(s => s.t === 'zone' && s.name === '韩立身上那层罩' && s.show === true),
+       '五色光罩两件（罩住骨翅 + 罩住韩立）开场藏着，施法那一拍才落下才是 ch547 的收口', whDome.map(z => z.name));
+    // 二妖站位：y 必须跟人一个量级，给 0~8 就是飘在珊瑚丛里
+    const whDm = st.actors.filter(a => a.id === 'wujiao' || a.id === 'guiyao');
+    const whDmY = whDm.map(a => a.y).concat(st.steps
+      .filter(s => s.t === 'actor' && (s.who === 'wujiao' || s.who === 'guiyao') && s.y != null)
+      .map(s => s.y));
+    ok(whDmY.length > 0 && whDmY.every(y => +y >= 90),
+       '毒蛟龟妖每一次落点的 y 都 ≥ 90（和韩立同一个地面）—— 站到 y≈0 上就是飘在半空', whDmY);
+    // 三张新精灵都要上场
+    const whSpr = st.actors.map(a => a.spr).filter(Boolean);    ok(['fengxi', 'wujiao', 'guiyao', 'hanli'].every(x => whSpr.includes(x)),
+       '风希 / 毒蛟 / 龟妖三张新精灵 + 韩立全部上场（不是只写台词）', whSpr);
+    // 四条 band 逐段推进（0 → 水底 → 珊瑚大厅/密室 → 地火室）
+    const whCams = st.steps.filter(s => s.t === 'cam' && s.dx > 0).map(s => s.dx);
+    ok(whCams.length >= 3 && whCams.every((v, i) => i === 0 || v > whCams[i - 1]) && whCams[0] >= 700,
+       '四条 band 靠 cam dx 逐段推进（0 → 珍珠通道 → 珊瑚大厅 → 地火炼器室），'
+       + '演员挪到世界另一头必须补 cam', whCams);
+    {
+      const whTxt = (stories.waihai || []).map(l => l[1]).join('');
+      // 开场与入洞
+      ok(/伴妖草/.test(whTxt) && /八级妖兽/.test(whTxt),
+         '由头按原著写：千叶露要用长在八级妖兽身畔的伴妖草（不是「海水是黑的」）', whTxt.slice(0, 40));
+      ok(/银冠/.test(whTxt) && /麻鞋/.test(whTxt) && /碧绿/.test(whTxt) && /角质的?尖鼻/.test(whTxt),
+         '风希的化形外观四处锚点照抄原著：银冠 / 麻鞋 / 碧绿细小眼 / 角质尖鼻', null);
+      // 碧焰酒：三句必须原样保住，这是全段张力的来源
+      ok(/在下风希/.test(whTxt) && /在下姓厉/.test(whTxt),
+         '通名两句按原著：「在下风希」「在下姓厉」', null);
+      ok(/弹指之间/.test(whTxt) && /抵偿一二/.test(whTxt) && /好，我喝/.test(whTxt),
+         '碧焰酒三处原句必须保住：软威胁「弹指之间的功夫」/「拿性命抵偿」/「好，我喝」', null);
+      ok(!/送(你|他)一场造化|绿液/.test(whTxt),
+         '不写「你给我炼翅，我送你一场造化」「你身上有绿液」—— 原著里是软威胁加邪气钩子，不是恩赐；'
+         + '绿液（掌天瓶稀释液）这句在当时风希无从看出', null);
+      // 二妖与风雷翅
+      ok(/蛟首/.test(whTxt) && /血红鳞片/.test(whTxt) && /龟壳青面/.test(whTxt),
+         '二妖按原著写形：蛟首钢尾、浑身血红鳞片的毒蛟 + 龟壳青面、身材高大的龟妖', null);
+      ok(/人类，你以前见过我/.test(whTxt) && /第一次见前辈/.test(whTxt) && /狡诈狡猾/.test(whTxt),
+         '毒蛟试探「人类，你以前见过我」→韩立「在下是第一次见前辈」→「人类个个都是狡诈狡猾之辈」三拍不能省', null);
+      ok(/风雷翅/.test(whTxt) && /雷鹏/.test(whTxt) && /化形末期/.test(whTxt) && /木属性/.test(whTxt),
+         '风雷翅的来历与分工按原著：化形末期雷鹏骸骨 / 学人类法宝安在身上 / 木属性中和细微差别', null);
+      ok(/混沌邪气/.test(whTxt) && /自爆/.test(whTxt) && /祭品/.test(whTxt),
+         '钩子三件：混沌邪气 / 灵力自爆 / 失败即是「发泄怒气的第一个祭品」', null);
+      // outro（waihai_out）已经写暗算、噬蛟、夺翅、追杀，intro 不许提前演
+      ok(!/暗算|风灵劲|皇鳞甲|追了/.test(whTxt),
+         'intro 不写暗算 / 风灵劲 / 皇鳞甲 / 追杀 —— 那段留给 outro（waihai_out）', null);
+      // 收口必须是「被困在光罩里被吸灵力」，不是「已经夺了翅」
+      ok(/巨大灵石/.test(whTxt) && /光罩|罩子/.test(whTxt),
+         '收口停在「只是被当成一块巨大灵石在用」，翅还在天上 —— 留钩子给 boss 战', null);
+    }
   }
 }
 
@@ -995,7 +1079,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }

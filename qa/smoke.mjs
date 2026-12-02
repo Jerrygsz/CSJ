@@ -756,7 +756,7 @@ ok(hasLine('huangfeng', '韩立', '升仙令'), '黄枫谷山门补上升仙令'
 // 风希不可击杀：奇渊岛该斩的是毒蛟
 ok(M('waihai').boss.name.includes('毒蛟'), '奇渊岛 Boss 是八级毒蛟');
 ok(!M('waihai').boss.name.includes('风希'), '风希不作为可击杀 Boss');
-ok(hasLine('waihai', '风希', '造化'), '风希以剧情角色登场（擒人 + 赠碧焰酒）');
+ok(hasLine('waihai', '风希', '碧焰酒') && hasLine('waihai', '风希', '抵偿'), '风希以剧情角色登场（擒人 + 逼饮碧焰酒，不是「送一场造化」）');
 
 // 黑煞教在越京，首领是越皇
 ok(M('heisha').name.includes('京城'), '黑煞教改在越国京城');

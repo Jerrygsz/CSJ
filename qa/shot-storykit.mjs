@@ -172,7 +172,18 @@ const shots = [
   ['xutian', '角落里的少年修士', 0.45, 'xt-xuangu'],
   ['xutian', '极阴抬手一指韩立袖口', 0.45, 'xt-jiyin'],
   ['xutian', '第四日，白玉石门轰然落下', 0.45, 'xt-door'],
-  ['xutian', '青黑两色的巨山一裂到底', 0.45, 'xt-canyon']
+  ['xutian', '青黑两色的巨山一裂到底', 0.45, 'xt-canyon'],
+  // 乱星海·外星海（ch516 + ch542~547）。四条 band 一条长带：
+  // 磷火潭礁石滩 / 水底黑石门与珍珠通道 / 珊瑚大厅（玉桌前 · 二妖 · 风雷翅）/ 地火炼器室骨翅。
+  // 机位 label 仍按「早一两拍」取，别写目标那一拍本身。
+  ['waihai', '银冠、麻鞋、碧绿细眼、角质尖鼻', 0.45, 'wh-meet'],
+  ['waihai', '五光十色的通道，嵌满龙眼大的珍珠', 0.45, 'wh-corridor'],
+  ['waihai', '金壶白玉杯，酒香灌满大厅', 0.45, 'wh-wine'],
+  ['waihai', '就拿道友的性命来抵偿一二吧', 0.45, 'wh-threat'],
+  ['waihai', '一个蛟首钢尾，一个龟壳青面', 0.45, 'wh-two'],
+  ['waihai', '盘膝坐下', 0.45, 'wh-cell'],
+  ['waihai', '一对丈许大小、白骨磷磷的骨翅', 0.45, 'wh-wing'],
+  ['waihai', '五道彩光汇成一点，罩了下来', 0.45, 'wh-dome'],
 ];
 
 const b = await chromium.launch({ channel: 'chrome' });

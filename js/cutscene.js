@@ -701,6 +701,25 @@
         { id:6, t:18.8, dur:3.6, scene:'hill', actors:[['hanli','L'],['jiyin','R']], fx:'roll', li: 39,
           cam:{ z:[1.16,1.22], x:[-2,-6], y:[-1,-3] } }
       ]
+    },
+    waihai: {
+      title: '卷四 · 风雷翅', sub: '磷火潭 · 碧焰酒 · 雷鹏骨翅', seal: '炼翅',
+      shots: [
+        { id:0, t:0,    dur:2.6, kind:'chapter', scene:'sea', fx:'unroll',
+          cam:{ z:[1.00,1.04], x:[0,-4], y:[0,0] }, label:'卷四 · 风雷翅' },
+        { id:1, t:2.6,  dur:3.2, scene:'sea', actors:[['hanli','R'],['fengxi','L']], fx:'ink', li: 2,
+          cam:{ z:[1.04,1.10], x:[-4,-8], y:[0,-3] } },
+        { id:2, t:5.8,  dur:3.2, scene:'cave', actors:[['hanli','L'],['fengxi','R']], fx:'dim', li: 12,
+          cam:{ z:[1.10,1.14], x:[-8,-4], y:[-3,-5] } },
+        { id:3, t:9.0,  dur:3.4, scene:'cave', actors:[['fengxi','R'],['hanli','L']], fx:'glow', li: 17,
+          cam:{ z:[1.14,1.18], x:[-4,0], y:[-5,-2] } },
+        { id:4, t:12.4, dur:3.2, scene:'cave', actors:[['hanli','L']], fx:'ink', li: 24,
+          cam:{ z:[1.18,1.22], x:[0,4], y:[-2,-4] } },
+        { id:5, t:15.6, dur:3.4, scene:'cave', actors:[['wujiao','R'],['hanli','L'],['guiyao','R']], fx:'dim', li: 48,
+          cam:{ z:[1.22,1.18], x:[4,-2], y:[-4,-1] } },
+        { id:6, t:19.0, dur:3.8, scene:'cave', actors:[['hanli','L'],['fengxi','R'],['wujiao','R']], fx:'roll', li: 59,
+          cam:{ z:[1.18,1.24], x:[-2,-6], y:[-1,-3] } }
+      ]
     }
   };
   var curMap = 'qixuan', SHOTS = CUTSCENES.qixuan.shots;

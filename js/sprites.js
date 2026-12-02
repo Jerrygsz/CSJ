@@ -2258,6 +2258,38 @@
       '..KSKSSKSK..', '...KWWWWK...', '..KGGGGGGK..', '.KGgGGGGgGK.',
       '.KGgGBBGgGK.', '..KgGGGGgK..', '..KGGKKGGK..', '..KGK..KGK..',
       '..KGK..KGK..', '..KKK..KKK..'
+    ] },
+    // 风希（四卷 ch542「这妖修头束银冠，脚穿麻鞋，除了两眼碧绿细小，长有角质尖鼻外，
+    // 其他部分竟和人类男子一般无二」「刚刚经历完化形的第二阶」= 九级裂风兽）。
+    // 三处必须做在能看见的地方：**银冠**（H 亮到接近白）、**碧绿细眼**（E，比袍色更艳）、
+    // **角质尖鼻**（n 一枚，正脸露出一小截）。袍是青的（原著「青袍妖修」），
+    // 与极阴（暗紫袍）、青易（土黄袍）都不撞色。
+    { name: 'fengxi', label: '风希·外星海九级裂风兽', pal: { K, H: '#e2e6e2', S: '#e3c4a2', G: '#2f6f6a', g: '#1e4d4a', B: '#c8a44a', E: '#4fd08a', n: '#cdb489' }, rows: [
+      '....KKKK....', '..KKHHHHKK..', '..KHHHHHHK..', '..KSSSSSSK..',
+      '..KSESSESK..', '..KSSnSSSK..', '...KSSSSK...', '..KGGGGGGK..',
+      '.KGgGGGGgGK.', '.KGgGBBGgGK.', '..KgGGGGgK..', '..KGGKKGGK..',
+      '..KGK..KGK..', '..KnK..KnK..'
+    ] },
+    // 毒蛟·武道友（四卷 ch545「一个蛟首钢尾，浑身血红鳞片」「绿眼寒光一闪」，
+    // 八级、天地灵族、货真价实的海族）。与战斗图里那条毒绿的 `dujiao` 分开：
+    // 原著写到它时明说「血红鳞片」，按绿画就与台词打架。蛟首用两只短角 + 长吻认，
+    // 血红鳞（R）打底、暗红（r）压分节，眼睛给绿（E）、獠牙给白（T）。
+    // 钢尾在这个尺寸里读不出来，只在腿侧留一道暗红收笔，不硬画。
+    { name: 'wujiao', label: '毒蛟·外星海八级蛟龙', pal: { K: '#150a0c', R: '#a8282c', r: '#7a1a1e', T: '#efe6d8', E: '#5fd08a' }, rows: [
+      '..K......K..', '..KRK..KRK..', '..KRRRRRRK..', '..KRERRERK..',
+      '..KRRRRRRK..', '...KRRRRK...', '...KRTTRK...', '....KRRK....',
+      '...KRRRRK...', '..KRRRRRRK..', '..KRKRRKRK..', '..KRK..KRK..',
+      '.KRRK..KRRK.', '.KrRK..KRrK.', '..KK....KK..'
+    ] },
+    // 龟妖·归道友（四卷 ch545「另一个龟壳青面，身材高大异常」「那背身粗大硬壳的青面龟妖」
+    // 「刚刚度过化形之劫未足百年，对雷属性东西自然大感不舒服」）。
+    // 龟靠背甲认：壳面横三行、壳缘一圈厚边（B），甲上留两道白高光（W）；
+    // 青面（Q）+ 粗颈 + 方肩把他和毒蛟分开。比人高一头，靠 scale 拉，不靠画大格子。
+    { name: 'guiyao', label: '龟妖·外星海八级玄龟', pal: { K: '#101814', Q: '#5f8f78', H: '#6b7a52', h: '#4a5638', B: '#8a9a70', S: '#4b7a62', W: '#d8e0c0' }, rows: [
+      '....KKKK....', '...KQQQQK...', '..KQQQQQQK..', '..KQKQQKQK..',
+      '..KQQQQQQK..', '...KQQQQK...', '..KBBBBBBK..', '.KBHWHHWHBK.',
+      '.KBHHWWHHBK.', '.KBHWHHWHBK.', '..KBBBBBBK..', '..KSSKKSSK..',
+      '..KSK..KSK..', '..KSK..KSK..', '..KSK..KSK..', '..KKK..KKK..'
     ] }
   ];
   // 只登记进 DEFS：map 的统一生成在下面，这里不能提前碰 map（TDZ）。
