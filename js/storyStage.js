@@ -87,6 +87,17 @@
     { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 180, tint: '96,88,80', a: 0.14, name: '余烟' }
   ];
 
+  // 乱星海·六连殿出海：外海捕妖之后，古长老倒在甲板上，混元钵滚在脚边。
+  // 收尾四句直接读 MAP_STORIES.liulian_out。
+  var LL_ZONES = [
+    { kind: 'sea',     x: -420, y: -378, w: 1000, h: 1060, horizon: 0.24, lit: 1, name: '乱星海外海' },
+    { kind: 'dock',    x: -420, y: 60,   w: 1000, h: 820, speed: 0.96, name: '海船甲板' },
+    { kind: 'boulder', x: -360, y: 110,  w: 150,  h: 76,  seed: 9,  name: '压舱礁石' },
+    { kind: 'crate',   x: -160, y: 66,   w: 84,   h: 36,  name: '渔具筐' },
+    { kind: 'bloodpool', x: 40,  y: 140,  w: 240,  h: 76,  a: 0.7, name: '甲板上的血' },
+    { kind: 'mist',    x: -420, y: 60,   w: 1000, h: 160, tint: '214,224,230', a: 0.08, name: '贴海白雾' }
+  ];
+
   // 黄枫谷·下山岔道：林密路窄，陈巧倩倒在草里，陆师兄正在解储物袋。
   // 开场八句与收尾六句都直接读 MAP_STORIES.luxiong / luxiong_out，不另写台词。
   var LX_ZONES = [
@@ -625,6 +636,34 @@
         { t: 'say', li: [3], label: '当年修那座古阵，你把命填进去了' },
         { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 1.1, label: '朝旧居方向一揖' },
         { t: 'say', li: [4], label: '今日还了' },
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '收场' }
+      ]
+    },
+    liulian_out: {
+      canon: '第四卷·第378~380章：六连殿雇散修出海捕六级妖兽婴鲤兽；六名筑基后期修士各执两丈蓝旗，'
+        + '脚踩法器漂在海面围成六遁水波大阵；白雾贴水、婴儿啼哭。古长老与混元钵为游戏增补的收束。',
+      title: '乱星海 · 外海甲板',
+      opaque: '#101d26',
+      tone: 'night',
+      zones: LL_ZONES,
+      actors: [
+        { id: 'hanli', x: -80, y: 110, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        { id: 'gu',    x: 120, y: 150, dir: -1, spr: 'mo', scale: 2.50, show: true, rot: 1.50 }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '外海 · 浪未平' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '白雾贴着海面' },
+        { t: 'say', li: [0], label: '古长老倒在浪里，混元钵浮上来' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立立在甲板边' },
+        { t: 'walk', who: 'hanli', to: [30, 110], speed: 58, dur: 1.5, label: '走到古长老尸身旁' },
+        { t: 'prop', x: 50, y: 108, n: 'bowl', s: 2.0, label: '混元钵滚在甲板上' },
+        { t: 'say', li: [1], label: '结丹初期。今日死的是我' },
+        { t: 'act', who: 'hanli', anim: 'pickup', dir: 1, dur: 0.8, label: '拾起混元钵' },
+        { t: 'prop', who: 'hanli', n: 'bowl', hand: 1, s: 1.5, label: '混元钵入手' },
+        { t: 'say', li: [2], label: '降尘丹、混元钵，还有几页手记' },
+        { t: 'act', who: 'hanli', anim: 'read', dir: 1, dur: 1.0, label: '翻看袖里手记' },
+        { t: 'say', li: [3], label: '这趟出海，本是为了一枚妖丹' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.8, label: '把钵收进储物袋' },
         { t: 'fade', from: 0, to: 1, dur: 0.5, label: '收场' }
       ]
     },
