@@ -16,6 +16,23 @@
 (function () {
   'use strict';
 
+  // 支线·后山废弃矿洞：剧情层与战斗层共用这一套矿口地形（mkuang / mkuang_out 两个 stage）。
+  var MK_ZONES = [
+    { kind: 'ground',  x: -340, y: -40,  w: 680, h: 900, speed: 0.94, name: '矿口土坡' },
+    { kind: 'rockfloor', x: -340, y: 80, w: 680, h: 520, speed: 0.96, name: '矿道石地' },
+    { kind: 'mist',    x: -340, y: -120, w: 680, h: 110, tint: '138,124,102', a: 0.16, name: '矿洞浮尘' },
+    { kind: 'ruin',    x: 40,   y: -240, w: 300, h: 230, block: true, name: '坍塌矿口' },
+    { kind: 'skylight', x: 90,  y: -250, w: 200, h: 240, a: 0.22, name: '塌口天光' },
+    { kind: 'barricade', x: 70, y: -100, w: 16,  h: 120, block: true, name: '矿口木撑·左' },
+    { kind: 'barricade', x: 290, y: -100, w: 16, h: 120, block: true, name: '矿口木撑·右' },
+    { kind: 'boulder', x: -260, y: 90,   w: 120, h: 66,  seed: 4, name: '铁矿碎石' },
+    { kind: 'boulder', x: 230,  y: 160,  w: 110, h: 62,  seed: 8, name: '矿渣堆' },
+    { kind: 'stonelamp', x: 40, y: -60,  w: 36,  h: 72,  name: '矿口石灯' },
+    { kind: 'stonelamp', x: 300, y: -60, w: 36,  h: 72,  name: '矿口石灯·右' },
+    { kind: 'pine',    x: -430, y: -340, w: 220, h: 280, one: true, name: '矿口枯松' },
+    { kind: 'reeds',   x: -340, y: 230,  w: 680, h: 90,  a: 0.18, name: '矿口荒草' }
+  ];
+
   var STAGES = {
     qixuan: {
       canon: '第一卷·七玄门（第1~8章：五里沟少年入山、彩霞山落日、竹林—岩壁—炼骨崖入门试、'
@@ -383,6 +400,45 @@
         { t: 'say', li: [16], label: '我厉飞雨欠你一个人情' },
         { t: 'say', li: [17], label: '明天午时，谷口等我' },
         { t: 'cam', dx: 0, dy: 0, dur: 0.8, label: '镜头拉回' },
+        { t: 'fade', from: 0, to: 1, dur: 0.35, label: '收场' }
+      ]
+    },
+    mkuang: {
+      canon: '支线·后山废弃矿洞（地图设定，非原著主线：山塌半边、铁矿石外露、石甲兽把矿道当成窝；与地图 desc / clearDesc 同源）',
+      title: '七玄门 · 后山废弃矿洞',
+      opaque: '#17130e',
+      tone: 'indoor',
+      battleScenery: true,
+      zones: MK_ZONES,
+      actors: [
+        { id: 'hanli',  x: -60, y: 20,  dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'shigui', x: 150, y: -10, dir: -1, spr: 'shigui', scale: 2.80, show: false }
+      ],
+      steps: [
+        { t: 'weather', kind: 'mist', speed: 0.90, label: '矿洞浮尘' },
+        { t: 'say', li: [0], label: '山塌了半边' },
+        { t: 'walk', who: 'hanli', to: [-10, 20], speed: 60, dur: 1.4, label: '走到矿口' },
+        { t: 'say', li: [1], label: '矿道深处的爪子声' },
+        { t: 'actor', who: 'shigui', show: true, x: 150, y: -10, dir: -1, label: '石甲兽堵在矿口' },
+        { t: 'act', who: 'shigui', anim: 'threaten', dir: -1, dur: 1.0, label: '石甲兽低吼' },
+        { t: 'say', li: [2], label: '铁矿石够打两件好器' },
+        { t: 'actor', who: 'shigui', show: false, label: '石甲兽退进矿道' },
+        { t: 'fade', from: 0, to: 1, dur: 0.35, label: '进矿洞' }
+      ]
+    },
+    mkuang_out: {
+      canon: '支线·后山废弃矿洞收尾（矿道已清，碎石堆里的铁够打两件好器；与 clearDesc 同源）',
+      title: '七玄门 · 后山废弃矿洞',
+      opaque: '#17130e',
+      tone: 'indoor',
+      zones: MK_ZONES,
+      actors: [
+        { id: 'hanli', x: -40, y: 20, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'weather', kind: 'clear', speed: 1, label: '矿洞尘埃落定' },
+        { t: 'say', li: [0], label: '矿道通了' },
+        { t: 'act', who: 'hanli', anim: 'wipe', dir: 1, dur: 0.9, label: '拍掉身上的矿灰' },
         { t: 'fade', from: 0, to: 1, dur: 0.35, label: '收场' }
       ]
     },
