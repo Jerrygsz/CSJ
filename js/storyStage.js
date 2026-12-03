@@ -1004,50 +1004,57 @@
     },
     zhangtie: {
       canon: '第一卷·七玄门（第1~8章与张铁同入七玄门；第43~57章张铁为墨居仁所害、尸身被炼作傀儡，第64章韩立收其躯壳为曲魂）。'
-        + '本段是补写的一场：韩立回后山收旧物、拾铁牌 —— 练功石与铁牌细节非原著原文，张铁被害、尸身成曲魂为原著口径',
+        + '本段是补写的一场：韩立回后山收旧物、拾铁牌 —— 练功石与铁牌细节非原著原文，张铁被害、尸身成曲魂为原著口径。'
+        + '张铁本人不出场，只以旧物与韩立的独白交代，避免把尸傀当成活人。',
       title: '彩霞山北麓 · 张铁的练功石',
+      opaque: '#b9b2a1',
       tone: 'dusk',
       zones: [
-        // 主角起点 x=120 → 机位底线在 x=-120，屏幕位 ≈ 世界 x + 120。
-        // 石室压在中左（screen 40~300），练功石压在画面正中下方，松林补右上角，
-        // 三样都不出画、也不把中间那块空地空成一片。
-        // 支线图是单屏，机位死在 cam.x=-240，屏幕位 = 世界 x + 240（实测）。
-        // 石室压在中左（screen 70~270），练功石压在中（180~260），人站石右侧，
-        // 松林左右各一丛收到墙脚线上 —— 谁都不出画，中间也不剩一片空地。
-        { kind: 'ground',     x: -300, y: -640, w: 900, h: 1240, name: '松林土坡' },
-        { kind: 'ruin',       x: -170, y: -264, w: 200, h: 160, block: true, name: '半塌石室' },
-        { kind: 'stair',      x: -112, y: -118, w: 124, h: 32,  speed: 0.86, name: '阶前石阶' },
-        { kind: 'stoneblock', x: -60,  y: -30,  w: 80,  h: 32,  block: true, name: '练功石' },
-        { kind: 'pine',       x: -380, y: -354, w: 200, h: 250, name: '石室后松林' },
-        { kind: 'pine',       x: 92,   y: -334, w: 150, h: 230, name: '林口孤松' }
+        { kind: 'inkbg', x: -420, y: -378, w: 1000, h: 380, mode: 'dusk', moonX: 0.30, moonY: 0.55, blend: '120,96,70', name: '后山暮色' },
+        { kind: 'ground', x: -420, y: -40, w: 1000, h: 900, speed: 0.97, name: '松林土坡' },
+        { kind: 'mist', x: -240, y: -260, w: 400, h: 240, tint: '200,170,120', a: 0.18, name: '石室后的天光' },
+        { kind: 'ruin', x: -180, y: -240, w: 260, h: 220, block: true, name: '半塌石室' },
+        { kind: 'stoneblock', x: -80, y: -30, w: 200, h: 45, name: '石室阶前平台' },
+        { kind: 'stair', x: -60, y: -40, w: 170, h: 40, speed: 0.86, name: '阶前石阶' },
+        { kind: 'stoneblock', x: -20, y: 110, w: 120, h: 50, block: true, name: '练功石' },
+        { kind: 'boulder', x: -300, y: 160, w: 110, h: 66, seed: 3, name: '坡边卧石' },
+        { kind: 'boulder', x: 170, y: 190, w: 110, h: 60, seed: 5, name: '阶下卧石' },
+        { kind: 'stoneblock', x: 300, y: 180, w: 110, h: 55, name: '林口碎石' },
+        { kind: 'pine', x: -420, y: -360, w: 220, h: 280, one: true, name: '石室后松' },
+        { kind: 'pine', x: 300, y: -340, w: 180, h: 260, one: true, name: '林口孤松' },
+        { kind: 'reeds', x: -420, y: 240, w: 1000, h: 100, a: 0.22, name: '坡前荒草' },
+        { kind: 'mist', x: -180, y: 0, w: 500, h: 140, tint: '200,162,112', a: 0.14, name: '阶前暮霭' },
+        { kind: 'mist', x: -420, y: -80, w: 1000, h: 90, tint: '184,168,140', a: 0.18, name: '林间薄雾' },
+        { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 900, a: 0.10, top: '70,52,36', bot: '14,10,8', name: '暮色压地' }
       ],
       actors: [
-        { id: 'hanli', x: 130, y: -6, dir: -1, spr: 'hanli', scale: 1.7, show: true }
+        { id: 'hanli', x: -80, y: 110, dir: 1, spr: 'hanli', scale: 2.30, show: true }
       ],
       steps: [
-        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '后山，松林边上' },
-        { t: 'prop', x: -76, y: -26, n: 'sword', s: 1.7, label: '旧木剑靠在石旁' },
-        { t: 'prop', x: -26, y: -40, n: 'token7', s: 2.0, flat: true, label: '铁牌压在石面上' },
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '后山，松林边上' },
+        { t: 'weather', kind: 'mist', speed: 0.92, label: '林间起了一层薄雾' },
+        { t: 'prop', x: -180, y: 120, n: 'sword', s: 2.2, label: '旧木剑靠在石室墙根' },
+        { t: 'prop', x: 20, y: 108, n: 'token7', s: 2.6, flat: true, label: '铁牌压在练功石上' },
         { t: 'say', li: [0], label: '半塌的石室，阶前一块练功石' },
-        { t: 'walk', who: 'hanli', to: [56, -4], speed: 55, dur: 1.4, label: '韩立从林子里走出来' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 1.2, label: '韩立站在阶前' },
         { t: 'say', li: [1], label: '张铁每日去赤水峰瀑布下顶水' },
-        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 1.0, label: '望着石门' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: -1, dur: 1.0, label: '朝石室欠身' },
         { t: 'say', li: [2], label: '「他说皮肉练得像铁，就替我把剑练出来」' },
-        { t: 'walk', who: 'hanli', to: [50, 2], speed: 26, dur: 1.0, label: '走到练功石前' },
-        { t: 'act', who: 'hanli', anim: 'kneel', dir: -1, dur: 1.4, label: '单膝点地蹲下' },
-        { t: 'cam', dx: 8, dy: 12, dur: 0.9, label: '镜头推近石面' },
+        { t: 'walk', who: 'hanli', to: [-40, 110], speed: 28, dur: 1.0, label: '走到练功石前' },
+        { t: 'act', who: 'hanli', anim: 'kneel', dir: 1, dur: 1.4, label: '单膝点地蹲下' },
+        { t: 'cam', dx: 8, dy: 8, dur: 0.9, label: '镜头压到石面' },
         { t: 'say', li: [3], label: '铁牌压在石台上，边角磨得发亮' },
-        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 1.1, label: '盯着那块牌子' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 1.2, label: '盯着那块牌子' },
         { t: 'say', li: [4], label: '「墨居仁要一具尸傀，就把他拿走了」' },
         { t: 'act', who: 'hanli', anim: 'pickup', dir: -1, dur: 1.1, label: '探手把铁牌拾起来' },
         { t: 'prop', clear: true, label: '石面上空了' },
-        { t: 'prop', x: -76, y: -26, n: 'sword', s: 1.7, label: '旧木剑还在原处' },
+        { t: 'prop', x: -180, y: 120, n: 'sword', s: 2.2, label: '旧木剑还在原处' },
         { t: 'prop', who: 'hanli', n: 'token7', hand: 1, s: 1.1, label: '铁牌捏在指间，翻过来' },
         { t: 'say', li: [5], label: '背面刻着一个「铁」字' },
         { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 1.0, label: '把牌子收进掌心' },
         { t: 'say', li: [6], label: '「这牌子我收着」' },
         { t: 'prop', who: 'hanli', n: null, label: '铁牌收进怀里' },
-        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '收场' }
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '收场' }
       ]
     },
     heixiang: {
