@@ -47,6 +47,24 @@
     { kind: 'boulder', x: 230,  y: 80,   w: 100, h: 56,  seed: 5, name: '路旁卧石·右' }
   ];
 
+  // 百药园西北角：一片园子分三段机位（园口 / 绿液畦 / 晨光与夜雾），
+  // 开场十二句与收尾五句都直接读 MAP_STORIES.yaopu / yaopu_out。
+  var YP_ZONES = [
+    { kind: 'ground',  x: -420, y: -60,  w: 940,  h: 980, speed: 0.93, name: '百药园夯土' },
+    { kind: 'hut',     x: -300, y: -260, w: 190,  h: 170, block: true, name: '园中茅屋' },
+    { kind: 'pine',    x: -400, y: -430, w: 230,  h: 310, one: true, name: '园西老松' },
+    { kind: 'bamboo',  x: -370, y: -220, w: 80,   h: 300, speed: 0.82, name: '园西竹丛' },
+    { kind: 'herb',    x: -300, y: -100, w: 150,  h: 120, name: '园口老畦' },
+    { kind: 'herb',    x: -120, y: -90,  w: 160,  h: 120, name: '绿液区这一畦' },
+    { kind: 'herb',    x: 40,   y: -80,  w: 160,  h: 120, name: '东头新畦' },
+    { kind: 'herb',    x: 200,  y: -70,  w: 160,  h: 110, name: '夜雾西畦' },
+    { kind: 'table',   x: -90,  y: 50,   w: 100,  h: 34,  block: true, name: '畦边药案' },
+    { kind: 'boulder', x: 20,   y: 40,   w: 70,   h: 40,  seed: 3, name: '药篓石台' },
+    { kind: 'pine',    x: 480,  y: -420, w: 220,  h: 300, one: true, name: '园东老松' },
+    { kind: 'mist',    x: -420, y: -80,  w: 940,  h: 120, tint: '120,150,130', a: 0.16, name: '园中白雾' },
+    { kind: 'reeds',   x: -420, y: 170,  w: 940,  h: 100, a: 0.16, name: '园边荒草' }
+  ];
+
   var STAGES = {
     qixuan: {
       canon: '第一卷·七玄门（第1~8章：五里沟少年入山、彩霞山落日、竹林—岩壁—炼骨崖入门试、'
@@ -962,50 +980,29 @@
         + '补写演绎两处：本图把玉髓芝、紫猴花、天灵果三株主药苗栽进西北角这一畦、以及灵猿摸进来扒土 —— '
         + '原著没有这两笔，灵猿是本图 boss，栽苗是照「主药一株都没有」做的推演，均非原著原文',
       title: '青石岭 · 百药园西北角',
-      opaque: true,
-      zones: [
-        // 支线图是单屏：机位死在 cam.x=-240，屏幕位 ≈ 世界 x + 240（实测，y 近似 1:1）。
-        // 全幅可用的世界 x 只有 -240~240，东西一律按「屏幕位」反推摆。
-        // 一版实拍教训：只铺三畦、屋脚又抬得太高，画面下半整块空着、茅屋像悬空的凉棚。
-        // 现在四畦铺满上下两层（畦1/2 在上、畦3/4 压在下缘），药案挪到左下前景把空角补掉。
-        { kind: 'ground', x: -300, y: -640, w: 900,  h: 1240, name: '药园夯土' },
-        // 竹林在单屏里只剩几根竖竿，读出来像一道木栅栏；东边这一角改用松树压住上缘。
-        // 松树的树干从 y+h 往上量，h 一高就甩出两根几十像素的枯竿挂在树冠下面，所以只留树冠。
-        // 西边不放树：hut 的墙身只有三成暗色（半透明），树在墙后仍会透出来，像长在屋顶上。
-        { kind: 'pine',   x: 200,  y: -300, w: 150,  h: 180,  name: '园东老松' },
-        // 茅屋用 hut 不用 shed：shed 只画一片檐 + 两根细柱，撑到 190 宽就成了一把大凉伞。
-        // 屋脚收到 y=-96（与绿液区那一畦的上沿齐），下缘被畦挡住，才不像一块悬在半空的灰板。
-        { kind: 'hut',    x: -250, y: -266, w: 190,  h: 170,  block: true, name: '园中茅屋' },
-        { kind: 'herb',   x: -190, y: -96,  w: 180,  h: 190,  name: '绿液区这一畦' },
-        { kind: 'herb',   x: 20,   y: -90,  w: 190,  h: 180,  name: '隔壁老畦' },
-        { kind: 'herb',   x: -170, y: 110,  w: 210,  h: 150,  speed: 0.88, name: '畦前矮药' },
-        { kind: 'herb',   x: 60,   y: 100,  w: 170,  h: 160,  name: '东头新畦' },
-        { kind: 'table',  x: -230, y: 42,   w: 90,   h: 32,   name: '畦边药案' }
-      ],
+      opaque: '#24382c',
+      battleScenery: true,
+      zones: YP_ZONES,
       actors: [
-        { id: 'hanli', x: 200,  y: 12, dir: -1, spr: 'hanli',  scale: 1.70, show: true },
-        { id: 'mashi', x: -168, y: -2, dir: 1,  spr: 'mashibo', scale: 1.66, show: false },
-        { id: 'ape',   x: 252,  y: 8,  dir: -1, spr: 'ape',     scale: 2.80, show: false }
+        { id: 'hanli', x: -20, y: 20, dir: 1,  spr: 'hanli',   scale: 2.30, show: true },
+        { id: 'mashi', x: -160, y: 0, dir: 1,  spr: 'mashibo', scale: 2.25, show: true },
+        { id: 'ape',   x: 250,  y: 10, dir: -1, spr: 'ape',     scale: 2.80, show: false }
       ],
       steps: [
-        { t: 'weather', kind: 'clear', speed: 1, label: '禁地回来的第二日' },
-        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '白雾重新围拢' },
-        { t: 'actor', who: 'mashi', show: true, label: '马师伯在茅屋前等着' },
-        { t: 'prop', x: -206, y: 22, n: 'basket', s: 1.3, label: '药篓搁在畦边' },
-        { t: 'walk', who: 'hanli', to: [-30, 12], speed: 145, dur: 1.6, label: '沿畦间小路进来' },
+        { t: 'weather', kind: 'mist', speed: 0.90, label: '禁地回来的第二日' },
+        { t: 'fade', from: 1, to: 0, dur: 0.5, label: '白雾重新围拢' },
         { t: 'say', li: [0], label: '禁地回来第二日，马师伯等在园里' },
-        { t: 'act', who: 'mashi', anim: 'point', dir: 1, dur: 1.3, label: '枯手指着他，瞪眼' },
+        { t: 'act', who: 'mashi', anim: 'point', dir: 1, dur: 1.2, label: '枯手指着他，瞪眼' },
         { t: 'say', li: [1], label: '「你不但没死，还上交了二十多株灵药」' },
-        { t: 'act', who: 'hanli', anim: 'bow', dir: -1, dur: 1.0, label: '韩立拱手' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 1.0, label: '韩立拱手' },
         { t: 'say', li: [2], label: '「弟子只是运气好」' },
         { t: 'act', who: 'mashi', anim: 'throw', dir: 1, dur: 0.9, label: '把禁制令牌扔回来' },
-        { t: 'act', who: 'hanli', anim: 'pickup', dir: -1, dur: 0.8, label: '伸手接住' },
+        { t: 'act', who: 'hanli', anim: 'pickup', dir: 1, dur: 0.8, label: '伸手接住' },
         { t: 'say', li: [3], label: '「园子还交给你，你自个儿看着办」' },
         { t: 'actor', who: 'mashi', show: false, label: '马师伯飞天而去' },
+        { t: 'cam', dx: 140, dy: 0, dur: 0.9, label: '镜头移到西北角' },
+        { t: 'walk', who: 'hanli', to: [70, 20], speed: 55, dur: 1.8, label: '走到绿液畦前' },
         { t: 'say', li: [4], label: '西北角那片土，草木比别处高出一头' },
-        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.1, label: '目光落到那一畦' },
-        { t: 'cam', dx: 10, dy: 8, dur: 0.9, label: '镜头压到畦边' },
-        { t: 'walk', who: 'hanli', to: [-118, 22], speed: 55, dur: 1.6, label: '走到畦前蹲下' },
         { t: 'say', li: [5], label: '「三味主药我一株都不敢露在外头」' },
         { t: 'act', who: 'hanli', anim: 'dig', dir: 1, dur: 1.3, label: '在畦边挖开三个小坑' },
         { t: 'prop', who: 'hanli', n: 'bottle', hand: 1, s: 1.0, label: '取出巴掌大的小瓶' },
@@ -1014,7 +1011,7 @@
         { t: 'prop', who: 'hanli', n: null, label: '瓶收回怀里' },
         { t: 'say', li: [7], label: '「这一畦要是成了，筑基丹就不必看人脸色」' },
         { t: 'fade', from: 0, to: 1, dur: 0.5, label: '一夜过去' },
-        { t: 'cam', dx: 14, dy: 2, dur: 0.6, label: '晨光挪了个角度' },
+        { t: 'cam', dx: -60, dy: 0, dur: 0.8, label: '镜头回到绿液畦' },
         { t: 'fade', from: 1, to: 0, dur: 0.6, label: '翌日清晨' },
         { t: 'say', li: [8], label: '黄龙草泛紫、苦莲花九瓣、忘忧果皮黑如墨' },
         { t: 'act', who: 'hanli', anim: 'herb', dir: 1, dur: 1.2, label: '蹲下去拨开草叶' },
@@ -1023,82 +1020,37 @@
         { t: 'weather', kind: 'mist', speed: 1, label: '夜雾漫进园子' },
         { t: 'fade', from: 1, to: 0, dur: 0.6, label: '当夜' },
         { t: 'say', li: [10], label: '那一角的土是松的' },
-        { t: 'actor', who: 'ape', show: true, label: '林子里摸进来一团影子' },
-        { t: 'walk', who: 'ape', to: [-40, 26], speed: 180, dur: 1.6, label: '蹲到畦边' },
+        { t: 'actor', who: 'ape', show: true, x: 250, y: 10, dir: -1, label: '林子里摸进来一团影子' },
+        { t: 'walk', who: 'ape', to: [180, 10], speed: 180, dur: 1.6, label: '蹲到畦边' },
         { t: 'act', who: 'ape', anim: 'dig', dir: -1, dur: 1.5, label: '爪子插进土里' },
         { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立回头' },
         { t: 'say', li: [11], label: '「灵猿。它知道这底下有什么」' },
         { t: 'fade', from: 0, to: 1, dur: 0.55, label: '收场' }
       ]
     },
-    luxiong: {
-      canon: '第二卷·黄枫谷支线（下山岔道救陈巧倩：陆师兄在林中劫财下药，韩立出手；地图 desc / clearDesc 与 MAP_STORIES 同源，属地图支线演绎，非原著逐字）',
-      title: '黄枫谷 · 下山岔道',
-      opaque: '#1b2118',
-      tone: 'dusk',
-      battleScenery: true,
-      zones: LX_ZONES,
+    yaopu_out: {
+      canon: '第二卷·黄枫谷·百药园支线收尾（补写演绎：灵猿退走、三株主药苗未伤、重新培土压残片；原著无此收尾，按本图设定收束）',
+      title: '青石岭 · 百药园西北角',
+      opaque: '#24382c',
+      zones: YP_ZONES,
       actors: [
-        { id: 'hanli', x: 0,   y: 20,  dir: 1,  spr: 'hanli',     scale: 2.30, show: true },
-        { id: 'chen',  x: 65,  y: 20,  dir: 1,  spr: 'chenruyan', scale: 2.10, show: false },
-        { id: 'luxiong', x: 175, y: 10, dir: -1, spr: 'luxiong', scale: 2.50, show: false }
+        { id: 'hanli', x: 70, y: 20, dir: 1, spr: 'hanli', scale: 2.30, show: true }
       ],
       steps: [
-        { t: 'weather', kind: 'mist', speed: 0.85, label: '林间暮霭' },
-        { t: 'fade', from: 1, to: 0, dur: 0.5, label: '入林' },
-        { t: 'say', li: [0], label: '林中一声闷响' },
-        { t: 'actor', who: 'chen', show: true, x: 65, y: 20, dir: 1, label: '陈巧倩倒在草里' },
-        { t: 'act', who: 'chen', anim: 'fall', dir: 1, dur: 0.9, label: '人已经软了' },
-        { t: 'say', li: [1], label: '内门弟子在解储物袋' },
-        { t: 'actor', who: 'luxiong', show: true, x: 175, y: 10, dir: -1, label: '陆师兄俯身' },
-        { t: 'act', who: 'luxiong', anim: 'pickup', dir: -1, dur: 0.9, label: '手停在储物袋上' },
-        { t: 'say', li: [2], label: '「谁？」' },
-        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.8, label: '韩立看清了人' },
-        { t: 'cam', dx: 80, dy: 0, dur: 0.9, label: '镜头推近' },
-        { t: 'say', li: [3], label: '陈巧倩，脸上泛红' },
-        { t: 'say', li: [4], label: '催情迷药' },
-        { t: 'act', who: 'luxiong', anim: 'threaten', dir: -1, dur: 0.9, label: '陆师兄抬眼' },
-        { t: 'say', li: [5], label: '「你一个药农，也敢管我的事？」' },
-        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.9, label: '韩立握紧剑柄' },
-        { t: 'say', li: [6], label: '这一次不能忍' },
-        { t: 'act', who: 'luxiong', anim: 'slash', dir: -1, dur: 0.9, label: '陆师兄拔剑' },
-        { t: 'prop', x: 190, y: 0, n: 'blade', s: 1.4, label: '新剑，鞘上挂着丹房牌子' },
-        { t: 'say', li: [7], label: '剑是新的，牌子还在' },
-        { t: 'fade', from: 0, to: 1, dur: 0.35, label: '动手' }
-      ]
-    },
-    luxiong_out: {
-      canon: '第二卷·黄枫谷支线收尾（陆师兄伏诛、储物袋散落、陈巧倩被喂药睡去、埋人收剑；与 clearDesc 同源）',
-      title: '黄枫谷 · 下山岔道',
-      opaque: '#1b2118',
-      tone: 'dusk',
-      zones: LX_ZONES,
-      actors: [
-        { id: 'hanli', x: 0,   y: 20,  dir: 1,  spr: 'hanli',     scale: 2.30, show: true },
-        { id: 'chen',  x: 65,  y: 20,  dir: 1,  spr: 'chenruyan', scale: 2.10, show: false },
-        { id: 'luxiong', x: 175, y: 10, dir: -1, spr: 'luxiong', scale: 2.50, show: false }
-      ],
-      steps: [
-        { t: 'weather', kind: 'clear', speed: 1, label: '岔道已静' },
-        { t: 'fade', from: 1, to: 0, dur: 0.5, label: '收剑' },
-        { t: 'actor', who: 'luxiong', show: true, x: 175, y: 10, dir: -1, label: '陆师兄倒在草里' },
-        { t: 'act', who: 'luxiong', anim: 'fall', dir: -1, dur: 0.9, label: '人已经没气了' },
-        { t: 'say', li: [0], label: '储物袋散开，灵药滚出来' },
-        { t: 'say', li: [1], label: '紫猴花、天灵果、玉髓芝' },
-        { t: 'actor', who: 'chen', show: true, x: 65, y: 20, dir: 1, label: '陈巧倩醒来' },
-        { t: 'act', who: 'chen', anim: 'sit', dir: 1, dur: 0.9, label: '眼神是散的' },
-        { t: 'act', who: 'hanli', anim: 'give', dir: 1, dur: 0.9, label: '喂下一粒丹药' },
-        { t: 'say', li: [2], label: '她睡过去' },
-        { t: 'say', li: [3], label: '这一夜的事，她不必记得' },
-        { t: 'act', who: 'hanli', anim: 'dig', dir: 1, dur: 1.0, label: '把人埋进岔道边的土里' },
-        { t: 'prop', x: 190, y: 0, n: 'blade', s: 1.4, label: '剑收进储物袋' },
-        { t: 'prop', x: 205, y: -4, n: 'token', s: 1.1, label: '丹房牌子摘下来' },
-        { t: 'say', li: [4], label: '人埋了，剑收了，牌子扔了' },
-        { t: 'prop', clear: true, label: '地上清空' },
-        { t: 'say', li: [5], label: '谷里少一个内门弟子' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '灵猿退走' },
+        { t: 'fade', from: 1, to: 0, dur: 0.5, label: '园子静下来' },
+        { t: 'say', li: [0], label: '那一畦药苗还在' },
+        { t: 'say', li: [1], label: '它要的不是草，是土里的绿液' },
+        { t: 'act', who: 'hanli', anim: 'herb', dir: 1, dur: 1.0, label: '蹲下查看根须' },
+        { t: 'say', li: [2], label: '重新培土，压下法宝残片' },
+        { t: 'act', who: 'hanli', anim: 'dig', dir: 1, dur: 1.1, label: '把土重新培好' },
+        { t: 'say', li: [3], label: '百药园的差事还得做' },
+        { t: 'weather', kind: 'mist', speed: 1, label: '雾重新合拢' },
+        { t: 'say', li: [4], label: '园子里只剩药叶上的水声' },
         { t: 'fade', from: 0, to: 1, dur: 0.35, label: '收场' }
       ]
     },
+
     huangfeng: {
       canon: '第二卷·入黄枫谷（第144~145章原著：王师弟引见叶姓老者——黄枫谷实权筑基修士，掌门钟灵道'
         + '让出一粒筑基丹，叶师叔以灵石法器换丹、许韩立自择一门差事，韩立挑了人人躲着走的青石岭'
