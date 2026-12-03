@@ -2290,6 +2290,33 @@
       '..KQQQQQQK..', '...KQQQQK...', '..KBBBBBBK..', '.KBHWHHWHBK.',
       '.KBHHWWHHBK.', '.KBHWHHWHBK.', '..KBBBBBBK..', '..KSSKKSSK..',
       '..KSK..KSK..', '..KSK..KSK..', '..KSK..KSK..', '..KKK..KKK..'
+    ] },
+    // 乐上师（五卷 ch774~776「九盏元明灯」召圣禽青孔雀的慕兰上师）。
+    // 与乐上师分开画，是因为场四他站在灯架后面，若拿女修顶，读者会把召圣禽的人认成陆夫人。
+    // 白须白发（H 亮到近白）+ 深紫袍（G）+ 金腰（B），人群里一眼是「主持法事的老上师」。
+    { name: 'leshanshi', label: '乐上师·慕兰法士上师', pal: { K, H: '#d8d8d0', S: '#dcb894', G: '#3f3a5a', g: '#2a2740', B: '#c8a44a' }, rows: [
+      '....KKKK....', '...KHHHHK...', '..KHHHHHHK..', '..KSSSSSSK..',
+      '..KSKSSKSK..', '...KSSSSK...', '..KGGGGGGK..', '.KGGGGBGGGK.',
+      '.KGgGGGGgGK.', '..KgGGGGgK..', '..KGGKKGGK..', '..KGK..KGK..',
+      '..KGK..KGK..', '..KKK..KKK..'
+    ] },
+    // 铜甲炼尸（五卷 ch774~776 陆夫人放出的两具铜甲炼尸）。
+    // 与 ghoul（青灰尸）分开：青铜甲（B）压身、甲缘暗铜（b）、脸上是发绿的死皮（S）。
+    // 肩比人宽一格，站着像一具立起来的铜甲，不是又一个瘦尸。
+    { name: 'tongjia', label: '铜甲炼尸·陆夫人座下', pal: { K: '#141210', B: '#a8823c', b: '#7a5c26', S: '#8a9a78' }, rows: [
+      '...KKKKKK...', '..KBBBBBBK..', '.KBBBBBBBBK.', '.KBBSSSSBBK.',
+      '.KBSKSSKSBK.', '.KBSSSSSSBK.', '.KBBBBBBBBK.', 'KBBbBBBBbBBK',
+      'KBBbBBBBbBBK', '.KBBBBBBBBK.', '..KBBKKBBK..', '..KBK..KBK..',
+      '..KBK..KBK..', '..KKK..KKK..'
+    ] },
+    // 圣禽·青孔雀（五卷 ch775「乐上师燃九盏元明灯，召圣禽青孔雀」）。
+    // 远景剪影：只给青绿羽（C/c）与一对金眼（E），不画细羽 ——
+    // 它落在半空（y 为负），画细了反而像一只贴在天上的鸟贴纸。
+    { name: 'shengqin', label: '圣禽·青孔雀', pal: { K: '#0e1a18', C: '#2f8a7a', c: '#1e5f56', E: '#e0c040' }, rows: [
+      '....K..K..K.....', '...KCCCCCCCK....', '...KCECCCECK....', '....KCCCCCK.....',
+      '...KCCCCCCCK....', '..KCCCCCCCCCK...', '..KCcCCCCCcCK...', '..KCCCCCCCCCK...',
+      '...KCCCCCCCK....', '....KCCCCCK.....', '...KCCCCCCCK....', '..KCCcCCcCCCK...',
+      '..KCCCCCCCCCK...', '..KCcCCCCCcCK...', '...KKKKKKKKK....', '....K.....K.....'
     ] }
   ];
   // 只登记进 DEFS：map 的统一生成在下面，这里不能提前碰 map（TDZ）。

@@ -2886,6 +2886,156 @@
         { t: 'say', li: [69], label: '袖口里那只小瓶一直扣在掌心' },
         { t: 'fade', from: 0, to: 1, dur: 0.85, label: '收场，接毒蛟战' }
       ]
+    },
+    bianjie: {
+      canon: '原著第五卷·慕兰边界大战。第758章（慕兰下挑战书、七日后决战）'
+        + ' + 第759章（十场生死赌战同时开、每场押百余名俘虏、至阳与魏无涯各出一块庚精参战）'
+        + ' + 第767章（天南钟声、修士化惊虹、杀气先起）'
+        + ' + 第768~769章（场中先起白罩；阴罗宗房宗主放十名血尸自爆，血沫爬壁成血罗罩，只困不伤、可困十元婴半日）'
+        + ' + 第770~772章（禁制珠 / 飞剑 / 千重峰 / 乾蓝冰焰 / 紫罗天火全无效，青色灯焰炼的雷珠破罩）'
+        + ' + 第774~776章（乐上师燃九盏元明灯召圣禽青孔雀、陆夫人放铜甲炼尸）。考据锚：'
+        + 'ch758 慕兰法士下书、约七日后再战；ch759 十场赌战同时开、各押百余名俘虏、'
+        + '韩立因至阳上人与魏无涯各出一块庚精而参战；ch767 天南钟声一响、十道惊虹掠出、杀气先至；'
+        + 'ch768 白罩先落、血尸自爆后血沫沿罩壁往上爬；ch769 血罗罩成形、阴罗宗房宗主所为、'
+        + '十名血尸、只困不伤、可困元婴半日；ch770~772 诸般法宝与乾蓝冰焰、紫罗天火皆破不得，'
+        + '唯青色灯焰所炼雷珠可破；ch774~776 乐上师燃九盏元明灯、圣禽青孔雀自灯焰升起、'
+        + '陆夫人放出铜甲炼尸。抢灯与圣禽溃散（ch781~783）留给 outro（bianjie_out），'
+        + 'intro 收在「先杀陆夫人、再抢灯」这个钩子上。本段为实时场景演绎，跨四处地界连播。',
+      title: '天南 · 慕兰草原边界',
+      // 四条 band，cam 依次 0 / 800 / 1600 / 2400
+      // （屏幕位 ≈ 世界 x + 240 − cam.dx，每场取景带 [dx−240, dx+240]）。
+      // 竖向口径同 waihai：站立的人 y≈110，脚落在 sy≈505，对白框顶在 sy≈575。
+      opaque: '#1c2418',
+      tone: 'none',
+      zones: [
+        // ── 场一：天南大营 ──
+        { kind: 'ground', x: -420, y: -378, w: 1000, h: 900, lit: 1, speed: 0.98, grass: true, name: '草原大营地面' },
+        { kind: 'house', x: -170, y: -132, w: 210, h: 100, fill: '#6e5a3f', roof: '#4a3c2a', block: true, name: '中军帐' },
+        { kind: 'banner', x: -280, y: -196, w: 56, h: 168, red: true, name: '天南军旗' },
+        { kind: 'crate', x: -360, y: 44, w: 130, h: 36, name: '军械筐' },
+
+        // ── 场二：阵前 · 白罩与血变 ──
+        { kind: 'ground', x: 560, y: -378, w: 1000, h: 900, lit: 1, speed: 0.97, grass: true, name: '阵前草地' },
+        { kind: 'stele', x: 700, y: 20, w: 30, h: 92, block: true, name: '两军分界石碑' },
+        { kind: 'banner', x: 620, y: -200, w: 52, h: 160, red: true, name: '天南阵旗' },
+        { kind: 'banner', x: 1260, y: -196, w: 54, h: 166, dark: true, name: '慕兰黑旗' },
+        { kind: 'blooddome', x: 690, y: -150, w: 360, h: 340, hidden: true, a: 0, hole: 0, name: '血罗罩·阵前' },
+
+        // ── 场三：血罗罩内 ──
+        { kind: 'ground', x: 1360, y: -378, w: 1000, h: 900, lit: 1, speed: 0.96, grass: true, blood: true, name: '罩内草地' },
+        { kind: 'blooddome', x: 1370, y: -190, w: 620, h: 460, hidden: true, a: 1, hole: 0, name: '血罗罩·罩内' },
+        { kind: 'banner', x: 2200, y: -150, w: 56, h: 160, broken: true, name: '折断的天南阵旗' },
+        { kind: 'boulder', x: 2280, y: 40, w: 120, h: 90, block: true, seed: 4, name: '草原巨石' },
+
+        // ── 场四：陆夫人 · 九盏元明灯 ──
+        { kind: 'ground', x: 2160, y: -378, w: 1000, h: 900, lit: 1, speed: 0.95, grass: true, blood: true, name: '灯下草地' },
+        { kind: 'lamprack', x: 2390, y: -200, w: 250, h: 300, name: '九盏元明灯' },
+        { kind: 'banner', x: 2600, y: -200, w: 60, h: 180, dark: true, name: '慕兰法旗' },
+        { kind: 'boulder', x: 2700, y: 60, w: 140, h: 100, block: true, seed: 7, name: '灯下黑石' }
+      ],
+      actors: [
+        { id: 'hanli', x: -40, y: 112, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        { id: 'zhiyang', x: -150, y: 110, dir: 1, spr: 'zhiyang', scale: 2.55, show: true },
+        { id: 'guard', x: 60, y: 112, dir: -1, spr: 'guard', scale: 2.20, show: true },
+        { id: 'mo2', x: 930, y: 110, dir: -1, spr: 'mo2', scale: 2.50, show: false },
+        { id: 'guixiu', x: 1740, y: 110, dir: -1, spr: 'guixiu', scale: 2.40, show: false },
+        { id: 'lufuren', x: 2280, y: 110, dir: -1, spr: 'lufuren', scale: 2.60, show: false },
+        { id: 'tongjia1', x: 2360, y: 110, dir: -1, spr: 'tongjia', scale: 2.70, show: false },
+        { id: 'tongjia2', x: 2400, y: 108, dir: -1, spr: 'tongjia', scale: 2.70, show: false },
+        { id: 'leshanshi', x: 2520, y: 110, dir: 1, spr: 'leshanshi', scale: 2.50, show: false },
+        { id: 'shengqin', x: 2470, y: -190, dir: 1, spr: 'shengqin', scale: 3.20, show: false }
+      ],
+      steps: [
+        // ── 场一：大营 · 挑战书 ──
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '慕兰草原边界 · 天南大营' },
+        { t: 'weather', kind: 'mist', speed: 0.90, label: '草原上起了薄雾' },
+        { t: 'say', li: [0], label: '枯河两岸扎着天南各派的大营' },
+        { t: 'say', li: [1], label: '七日前慕兰的挑战书送到' },
+        { t: 'act', who: 'zhiyang', anim: 'point', dur: 1.0, dir: 1, label: '至阳上人指案上战书' },
+        { t: 'say', li: [2], label: '十场，每场押百余名俘虏' },
+        { t: 'say', li: [3], label: '你替我压阵，庚精我出' },
+        { t: 'act', who: 'hanli', anim: 'bow', dur: 1.0, dir: 1, label: '韩立应下' },
+        { t: 'walk', who: 'hanli', to: [20, 112], speed: 70, dur: 1.6, label: '韩立上前一步' },
+        { t: 'say', li: [4], label: '晚辈明白' },
+        { t: 'prop', x: -50, y: 104, n: 'jade', s: 1.1, label: '案上摊着挑战书' },
+        { t: 'say', li: [5], label: '十名元婴，两块庚精' },
+        { t: 'act', who: 'zhiyang', anim: 'seal', dur: 1.1, dir: 1, label: '至阳抬手压住案角' },
+        { t: 'say', li: [6], label: '钟声一响，十场同时开' },
+        { t: 'prop', clear: true, label: '战书收起' },
+        { t: 'say', li: [7], label: '袖里飞剑先按住' },
+
+        // ── 场二：阵前 · 白罩 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '次日晌午' },
+        { t: 'cam', dx: 800, dy: 0, dur: 0.2, label: '镜头交到阵前' },
+        { t: 'actor', who: 'hanli', x: 790, y: 112, dir: 1, act: '', label: '韩立站到阵前' },
+        { t: 'actor', who: 'zhiyang', x: 1010, y: 110, dir: 1, label: '至阳在罩外压阵' },
+        { t: 'actor', who: 'mo2', show: true, label: '对面一名黑袍法士' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '杀气先到，雾往两边退' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '天南钟声一响' },
+        { t: 'say', li: [8], label: '十道惊虹从两侧同时掠出' },
+        { t: 'zone', name: '血罗罩·阵前', show: true, label: '场子中央先起一层白罩' },
+        { t: 'say', li: [9], label: '白罩罩下来，壁上如有如无' },
+        { t: 'say', li: [10], label: '先困人，不动手' },
+        { t: 'walk', who: 'hanli', to: [830, 112], speed: 68, dur: 1.6, label: '韩立踏进罩里' },
+        { t: 'act', who: 'mo2', anim: 'throw', dur: 1.1, dir: -1, label: '黑袍法士袖口一抖' },
+        { t: 'say', li: [11], label: '袖里飞出十几只储物袋' },
+        { t: 'prop', x: 930, y: 96, n: 'pouch', s: 1.1, label: '储物袋落在地上' },
+        { t: 'say', li: [12], label: '袋里是血尸' },
+        { t: 'zone', name: '血罗罩·阵前', a: 1, label: '血尸自爆，血沫爬满罩壁' },
+        { t: 'say', li: [13], label: '白罩一寸寸染成血色' },
+        { t: 'prop', clear: true, label: '地上空袋被血水冲开' },
+        { t: 'say', li: [14], label: '血罗罩，只困不伤' },
+        { t: 'act', who: 'hanli', anim: 'palm', dur: 0.9, dir: 1, label: '韩立一掌拍上罩壁' },
+        { t: 'say', li: [15], label: '十场赌战同时封死' },
+
+        // ── 场三：血罗罩内 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '罩里罩外只剩血色' },
+        { t: 'cam', dx: 1600, dy: 0, dur: 0.2, label: '镜头交到罩内' },
+        { t: 'actor', who: 'hanli', x: 1580, y: 112, dir: 1, act: '', label: '韩立退到罩心' },
+        { t: 'actor', who: 'guard', x: 1790, y: 112, dir: -1, label: '天南传令被血水逼到角落' },
+        { t: 'actor', who: 'guixiu', show: true, label: '一名慕兰法士追进来' },
+        { t: 'zone', name: '血罗罩·阵前', show: false, label: '场外那层收了' },
+        { t: 'zone', name: '血罗罩·罩内', show: true, label: '四面都是血壁' },
+        { t: 'weather', kind: 'mist', speed: 0.88, label: '罩里起了一层血雾' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '禁制一件件砸上去' },
+        { t: 'say', li: [16], label: '禁制珠飞剑千重峰轮着上' },
+        { t: 'act', who: 'hanli', anim: 'flame', dur: 1.2, dir: 1, label: '紫罗天火贴住罩壁' },
+        { t: 'say', li: [17], label: '紫罗天火也不行' },
+        { t: 'prop', who: 'hanli', n: 'thunderball', hand: 1, s: 1, label: '掌心扣着一枚雷珠' },
+        { t: 'say', li: [18], label: '青色灯焰炼过的雷珠' },
+        { t: 'say', li: [19], label: '破不了罩，就先破它的眼' },
+        { t: 'act', who: 'hanli', anim: 'throw', dur: 1.1, dir: 1, label: '雷珠按上罩壁' },
+        { t: 'zone', name: '血罗罩·罩内', hole: 1, label: '雷珠炸开一道裂口' },
+        { t: 'say', li: [20], label: '血罗罩裂开一道口子' },
+        { t: 'say', li: [21], label: '罩破了，人才出得去' },
+        { t: 'act', who: 'guard', anim: 'writhe', dur: 1.0, dir: -1, label: '传令倒在血水里' },
+        { t: 'say', li: [22], label: '天南已倒了两个' },
+        { t: 'say', li: [23], label: '十场里，我这一场先破' },
+
+        // ── 场四：陆夫人 · 九盏元明灯 ──
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '裂口外又亮起一片青光' },
+        { t: 'cam', dx: 2400, dy: 0, dur: 0.2, label: '镜头交到灯下' },
+        { t: 'actor', who: 'hanli', x: 2210, y: 112, dir: 1, act: '', label: '韩立提剑走出裂口' },
+        { t: 'actor', who: 'lufuren', show: true, label: '陆夫人立在灯前' },
+        { t: 'actor', who: 'tongjia1', show: true, label: '一具铜甲炼尸踏血而来' },
+        { t: 'actor', who: 'tongjia2', show: true, label: '另一具跟在侧后' },
+        { t: 'actor', who: 'leshanshi', show: true, label: '乐上师立在灯架之后' },
+        { t: 'weather', kind: 'mist', speed: 0.92, label: '血雾里混进青焰的冷光' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '九盏青灯同时燃起' },
+        { t: 'say', li: [24], label: '草原那头亮起九盏青灯' },
+        { t: 'say', li: [25], label: '元明灯，乐上师在召圣禽' },
+        { t: 'act', who: 'lufuren', anim: 'point', dur: 1.0, dir: -1, label: '陆夫人抬手一指' },
+        { t: 'say', li: [26], label: '两具铜甲炼尸挡在灯前' },
+        { t: 'say', li: [27], label: '天南的小辈，也配站在这里' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dur: 1.0, dir: -1, label: '韩立看清她的袍色' },
+        { t: 'say', li: [28], label: '阴罗宗的人，不是慕兰法士' },
+        { t: 'actor', who: 'shengqin', show: true, label: '青孔雀的影子从灯焰升起' },
+        { t: 'say', li: [29], label: '半片天都被那道影子压暗' },
+        { t: 'act', who: 'hanli', anim: 'clench', dur: 0.9, dir: 1, label: '韩立握紧剑柄' },
+        { t: 'say', li: [30], label: '先杀陆夫人，再抢灯' },
+        { t: 'say', li: [31], label: '血水漫到脚边，九盏青灯一暗' },
+        { t: 'fade', from: 0, to: 1, dur: 0.85, label: '收场，接陆夫人战' }
+      ]
     }
   };
 
@@ -3206,6 +3356,7 @@
         if (s.glow != null) zn.glow = s.glow;
         if (s.a != null) zn.a = s.a;
         if (s.broken != null) zn.broken = s.broken;
+        if (s.hole != null) zn.hole = s.hole;
         if (s.show != null) zn.hidden = !s.show;
       }
       next();
@@ -3961,9 +4112,17 @@
       // 一层土色压下去才像「村口的地」，而不是「太南小会地图上贴了两个人」。
       c.globalAlpha = 1;
       var gg2 = c.createLinearGradient(0, y, 0, y + z.h);
-      gg2.addColorStop(0, 'rgba(150,144,120,1)');
-      gg2.addColorStop(0.55, 'rgba(138,132,108,1)');
-      gg2.addColorStop(1, 'rgba(120,114,94,1)');
+      // grass：慕兰草原的草皮（黄绿到枯黄）。不另起 kind —— 只是同一块「野外地面」
+      // 换一组色标，能少一份逐帧重复的斑驳 / 碎石代码。
+      if (z.grass) {
+        gg2.addColorStop(0, 'rgba(126,132,96,1)');
+        gg2.addColorStop(0.55, 'rgba(112,120,82,1)');
+        gg2.addColorStop(1, 'rgba(96,102,70,1)');
+      } else {
+        gg2.addColorStop(0, 'rgba(150,144,120,1)');
+        gg2.addColorStop(0.55, 'rgba(138,132,108,1)');
+        gg2.addColorStop(1, 'rgba(120,114,94,1)');
+      }
       c.fillStyle = gg2;
       c.fillRect(x, y, z.w, z.h);
       // 土色斑驳：固定伪随机（同一 zone 每帧一致，不会闪）。密度得跟着面积走 ——
@@ -3983,6 +4142,18 @@
         var gsx = x + ((gi * 211 + 53) % Math.max(Math.round(z.w), 1));
         var gsy = y + ((gi * 89 + 31) % Math.max(Math.round(z.h), 1));
         c.beginPath(); c.ellipse(gsx, gsy, 1.6 + (gi % 3), 1.3, 0, 0, 6.283); c.fill();
+      }
+      // blood：赌战打完的地面。几摊暗红压进土里，边沿晕开 ——
+      // 不画这一层，场三说「血水顺着草根流」就只剩台词。
+      if (z.blood) {
+        var bn2 = Math.max(3, Math.round(z.w / 190));
+        c.globalAlpha = 0.34;
+        c.fillStyle = 'rgba(96,22,20,.95)';
+        for (var bi2 = 0; bi2 < bn2; bi2++) {
+          var blx = x + ((bi2 * 233 + 71) % Math.max(Math.round(z.w), 1));
+          var bly = y + z.h * (0.58 + (bi2 % 4) * 0.09);
+          c.beginPath(); c.ellipse(blx, bly, 34 + (bi2 % 3) * 14, 7 + (bi2 % 2) * 3, 0, 0, 6.283); c.fill();
+        }
       }
     } else if (z.kind === 'lane') {
       // 城中小巷的地面（黑水巷 ch101）。夯土压实 + 几块半埋的石头 + 墙根潮气。
@@ -4846,6 +5017,102 @@
       c.beginPath(); c.ellipse(wdX, wdY + wdRy * 0.98, wdRx * 0.80, wdRy * 0.14, 0, 0, 6.283); c.fill();
       c.globalAlpha = 0.14 * wdP;
       c.beginPath(); c.ellipse(wdX, wdY + wdRy * 0.98, wdRx * 1.02, wdRy * 0.20, 0, 0, 6.283); c.fill();
+    } else if (z.kind === 'blooddome') {
+      // 血罗罩（五卷 ch768~772）：开场是一层白罩；血尸自爆、血沫爬上罩壁后才染成血色。
+      // z.a 0→1 就是「白罩 → 血罩」，z.hole 0→1 是雷珠炸开的那道裂口。
+      // 只困不伤是原著的要点，所以罩面始终留一层透光，不能画成实心红墙。
+      var bdX = x + z.w * 0.5, bdY = y + z.h * 0.58;
+      var bdRx = z.w * 0.5, bdRy = z.h * 0.46;
+      var bdA = clamp(z.a == null ? 0 : +z.a, 0, 1);
+      var bdP = 0.88 + Math.sin((P.clock || 0) * 1.5) * 0.12;
+      var bdG = c.createRadialGradient(bdX, bdY - bdRy * 0.28, 4, bdX, bdY, bdRx);
+      if (bdA < 0.5) {
+        bdG.addColorStop(0, 'rgba(232,238,240,1)');
+        bdG.addColorStop(0.68, 'rgba(206,218,224,.52)');
+        bdG.addColorStop(1, 'rgba(186,200,210,.12)');
+      } else {
+        bdG.addColorStop(0, 'rgba(150,36,34,1)');
+        bdG.addColorStop(0.62, 'rgba(120,24,24,.62)');
+        bdG.addColorStop(1, 'rgba(78,16,18,.16)');
+      }
+      c.globalAlpha = (0.16 + bdA * 0.18) * bdP;
+      c.fillStyle = bdG;
+      c.beginPath(); c.ellipse(bdX, bdY, bdRx, bdRy, 0, 0, 6.283); c.fill();
+      c.globalAlpha = 0.62 * bdP;
+      c.strokeStyle = bdA < 0.5 ? 'rgba(238,246,250,.9)' : 'rgba(178,54,48,.92)';
+      c.lineWidth = 2.2;
+      c.beginPath(); c.ellipse(bdX, bdY, bdRx, bdRy, 0, Math.PI * 1.02, Math.PI * 1.98); c.stroke();
+      // 血纹：只染血之后才从罩壁往下爬
+      if (bdA >= 0.5) {
+        c.globalAlpha = 0.28 * bdP;
+        var brN = Math.max(5, Math.round(z.w / 48));
+        for (var brI = 0; brI < brN; brI++) {
+          var brA = Math.PI * (1.04 + brI * 0.94 / brN);
+          var brX = bdX + Math.cos(brA) * bdRx * 0.92;
+          var brY = bdY + Math.sin(brA) * bdRy * 0.92;
+          c.beginPath();
+          c.moveTo(brX, brY);
+          c.lineTo(brX + Math.sin(brA) * 8, brY + 16 + (brI % 3) * 9);
+          c.stroke();
+        }
+      }
+      // 裂口：雷珠炸开的一道光缝，hole 越大越开
+      var bdH = clamp(z.hole == null ? 0 : +z.hole, 0, 1);
+      if (bdH > 0.01) {
+        var bdCy = bdY + bdRy * 0.42;
+        c.globalAlpha = 0.30 + bdH * 0.45;
+        c.strokeStyle = 'rgba(238,246,252,.96)';
+        c.lineWidth = 2 + bdH * 3;
+        c.beginPath();
+        c.moveTo(bdX - bdRx * 0.30, bdCy - 26);
+        c.lineTo(bdX - bdRx * 0.10, bdCy - 4);
+        c.lineTo(bdX + bdRx * 0.06, bdCy - 18);
+        c.lineTo(bdX + bdRx * 0.26, bdCy + 10);
+        c.stroke();
+        c.globalAlpha = 0.14 + bdH * 0.18;
+        c.fillStyle = 'rgba(198,236,244,.95)';
+        c.beginPath(); c.ellipse(bdX, bdCy, bdRx * (0.16 + bdH * 0.14), bdRy * 0.10, 0, 0, 6.283); c.fill();
+      }
+    } else if (z.kind === 'lamprack') {
+      // 九盏元明灯（五卷 ch774~776）：三三成阵的灯架，九点青焰同时燃。
+      // 灯焰是召圣禽的引子，所以只给青光不给暖黄 —— 暖黄会读成普通烛台。
+      var lrN = 3, lrClock = (P.clock || 0);
+      c.globalAlpha = 0.86;
+      c.strokeStyle = 'rgba(58,46,36,.95)';
+      c.lineWidth = 2.2;
+      c.beginPath();
+      c.moveTo(x + z.w * 0.10, y + z.h);
+      c.lineTo(x + z.w * 0.50, y + z.h * 0.34);
+      c.lineTo(x + z.w * 0.90, y + z.h);
+      c.stroke();
+      c.lineWidth = 1.4;
+      c.beginPath();
+      c.moveTo(x + z.w * 0.10, y + z.h * 0.62);
+      c.lineTo(x + z.w * 0.90, y + z.h * 0.62);
+      c.stroke();
+      for (var lrY = 0; lrY < lrN; lrY++) {
+        for (var lrX = 0; lrX < lrN; lrX++) {
+          var lcx = x + z.w * (0.22 + lrX * 0.28);
+          var lcy = y + z.h * (0.40 + lrY * 0.20);
+          var lf = 0.72 + Math.abs(Math.sin(lrClock * 1.9 + lrX * 1.3 + lrY * 0.7)) * 0.28;
+          c.globalAlpha = 0.82;
+          c.fillStyle = 'rgba(44,38,30,.96)';
+          c.beginPath(); c.ellipse(lcx, lcy + 2.5, 4.6, 1.7, 0, 0, 6.283); c.fill();
+          c.globalAlpha = 0.34 * lf;
+          c.fillStyle = 'rgba(110,226,214,.95)';
+          c.beginPath(); c.ellipse(lcx, lcy - 7, 7.5, 11, 0, 0, 6.283); c.fill();
+          c.globalAlpha = 0.92 * lf;
+          c.fillStyle = 'rgba(176,248,238,.98)';
+          c.beginPath();
+          c.moveTo(lcx, lcy - 15);
+          c.quadraticCurveTo(lcx + 3.4, lcy - 8, lcx, lcy - 2.4);
+          c.quadraticCurveTo(lcx - 3.4, lcy - 8, lcx, lcy - 15);
+          c.fill();
+        }
+      }
+      c.globalAlpha = 0.16;
+      c.fillStyle = 'rgba(112,222,210,.9)';
+      c.beginPath(); c.ellipse(x + z.w * 0.5, y + z.h * 0.60, z.w * 0.30, z.h * 0.16, 0, 0, 6.283); c.fill();
     } else if (z.kind === 'cavern') {
       // 洞窟岩腔（ch268「四通八达的钟乳洞」／ch271「巨大洞穴」）：古传送阵那一整场的底子。
       // 之前所有室内戏都有墙（坞石壁 / 砖墙），洞窟没有墙 —— 它不是「围起来」的，
@@ -8183,6 +8450,24 @@
       ctx.globalAlpha *= g2;
       ctx.strokeStyle = bl ? 'rgba(150,200,230,.9)' : 'rgba(232,204,132,.9)';
       ctx.beginPath(); ctx.arc(0, -6, 13 + g2 * 8, 0, 6.283); ctx.stroke();
+    },
+    thunderball: function (t) {     // 雷珠：青焰炼过的破罩雷珠，珠面有电纹
+      var g2 = 0.5 + Math.abs(Math.sin(t * 3.1)) * 0.5;
+      ctx.fillStyle = 'rgba(70,150,180,.42)';
+      ctx.strokeStyle = 'rgba(190,236,244,.98)';
+      ctx.beginPath(); ctx.arc(0, -7, 4.4, 0, 6.283); ctx.fill(); ctx.stroke();
+      ctx.lineWidth = 1.1;
+      ctx.strokeStyle = 'rgba(226,250,255,.95)';
+      for (var i = 0; i < 3; i++) {
+        var a = t * 2.6 + i * 2.09;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * 4.4, -7 + Math.sin(a) * 4.4);
+        ctx.lineTo(Math.cos(a) * 8.6, -7 + Math.sin(a) * 8.6);
+        ctx.stroke();
+      }
+      ctx.globalAlpha *= g2;
+      ctx.strokeStyle = 'rgba(150,220,238,.9)';
+      ctx.beginPath(); ctx.arc(0, -7, 9 + g2 * 5, 0, 6.283); ctx.stroke();
     },
     sword: function () {            // 长剑：细长剑身 + 护手
       ctx.strokeStyle = 'rgba(62,78,92,.95)';

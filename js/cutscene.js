@@ -720,6 +720,27 @@
         { id:6, t:19.0, dur:3.8, scene:'cave', actors:[['hanli','L'],['fengxi','R'],['wujiao','R']], fx:'roll', li: 59,
           cam:{ z:[1.18,1.24], x:[-2,-6], y:[-1,-3] } }
       ]
+    },
+    // 7 拍，台词索引对齐 MAP_STORIES.bianjie（32 句）；草原边界整段用 hill 底景。
+    // 这只是「主画布剧情层不可用时」的旧插画兜底，正常玩家走 StoryStage 的 bianjie 段。
+    bianjie: {
+      title: '卷五 · 慕兰边界', sub: '草原赌战 · 血罗罩 · 元明灯', seal: '夺灯',
+      shots: [
+        { id:0, t:0,    dur:2.6, kind:'chapter', scene:'hill', fx:'unroll',
+          cam:{ z:[1.00,1.04], x:[0,-4], y:[0,0] }, label:'卷五 · 慕兰边界大战' },
+        { id:1, t:2.6,  dur:3.2, scene:'hill', actors:[['hanli','L'],['zhiyang','R']], fx:'ink', li: 2,
+          cam:{ z:[1.04,1.08], x:[-4,-8], y:[0,-3] } },
+        { id:2, t:5.8,  dur:3.2, scene:'hill', actors:[['hanli','L'],['mo2','R']], fx:'dim', li: 8,
+          cam:{ z:[1.08,1.12], x:[-8,-4], y:[-3,-5] } },
+        { id:3, t:9.0,  dur:3.2, scene:'hill', actors:[['hanli','L'],['guixiu','R']], fx:'ink', li: 13,
+          cam:{ z:[1.12,1.16], x:[-4,0], y:[-5,-2] } },
+        { id:4, t:12.2, dur:3.2, scene:'hill', actors:[['hanli','L']], fx:'glow', li: 20,
+          cam:{ z:[1.16,1.20], x:[0,4], y:[-2,-4] } },
+        { id:5, t:15.4, dur:3.4, scene:'hill', actors:[['lufuren','R'],['hanli','L'],['tongjia','R']], fx:'dim', li: 27,
+          cam:{ z:[1.20,1.16], x:[4,-2], y:[-4,-1] } },
+        { id:6, t:18.8, dur:3.8, scene:'hill', actors:[['hanli','L'],['shengqin','R'],['leshanshi','R']], fx:'roll', li: 30,
+          cam:{ z:[1.16,1.22], x:[-2,-6], y:[-1,-3] } }
+      ]
     }
   };
   var curMap = 'qixuan', SHOTS = CUTSCENES.qixuan.shots;

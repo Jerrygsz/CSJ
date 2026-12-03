@@ -70,26 +70,30 @@ vm.runInNewContext(fs.readFileSync(join(root, 'js', 'maps.js'), 'utf8'), sandbox
 // 运行时的 IIFE，在 Node 里整体执行等于要造一个假引擎 —— 这里只从源码里把需要的数组
 // 字面量原样切出来求值，取到的那一份就是线上跑的那一份，不做任何转写。
 {
-  const lateSrc = fs.readFileSync(join(root, 'js', 'late.js'), 'utf8');
-  // 从 late.js 里按 [ ] 配平切出数组字面量（跳过单引号字符串里的括号）。
+  // 从 late.js / late2.js 里按 [ ] 配平切出数组字面量（跳过单引号字符串里的括号）。
   // 每加一段后期台词就把它加到这个清单里 —— 漏一个，对应的段在沙箱里就是空的，
   // 断言会报「stories.xxx 为空」，看起来像台词没写。
-  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai'];
-  for (const key of CUT_KEYS) {
-    const KEY = '    ' + key + ': [';
-    const at = lateSrc.indexOf(KEY);
-    if (at < 0) continue;
-    let i = at + KEY.length - 1, depth = 0, quote = false, end = -1;
-    for (let j = i; j < lateSrc.length; j++) {
-      const ch = lateSrc[j];
-      if (quote) { if (ch === "'" && lateSrc[j - 1] !== '\\') quote = false; continue; }
-      if (ch === "'") { quote = true; continue; }
-      if (ch === '[') depth++;
-      else if (ch === ']') { depth--; if (depth === 0) { end = j; break; } }
-    }
-    if (end > i) {
-      const arr = vm.runInNewContext('(' + lateSrc.slice(i, end + 1) + ')', {});
-      sandbox.window.MAP_STORIES[key] = arr;
+  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'bianjie', 'bianjie_out'];
+  const CUT_SRC = [join(root, 'js', 'late.js'), join(root, 'js', 'late2.js')];
+  for (const file of CUT_SRC) {
+    const src = fs.readFileSync(file, 'utf8');
+    for (const key of CUT_KEYS) {
+      if (sandbox.window.MAP_STORIES[key]) continue;
+      const KEY = '    ' + key + ': [';
+      const at = src.indexOf(KEY);
+      if (at < 0) continue;
+      let i = at + KEY.length - 1, depth = 0, quote = false, end = -1;
+      for (let j = i; j < src.length; j++) {
+        const ch = src[j];
+        if (quote) { if (ch === "'" && src[j - 1] !== '\\') quote = false; continue; }
+        if (ch === "'") { quote = true; continue; }
+        if (ch === '[') depth++;
+        else if (ch === ']') { depth--; if (depth === 0) { end = j; break; } }
+      }
+      if (end > i) {
+        const arr = vm.runInNewContext('(' + src.slice(i, end + 1) + ')', {});
+        sandbox.window.MAP_STORIES[key] = arr;
+      }
     }
   }
 }
@@ -98,7 +102,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'bianjie']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -1040,6 +1044,48 @@ for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', '
       ok(/巨大灵石/.test(whTxt) && /光罩|罩子/.test(whTxt),
          '收口停在「只是被当成一块巨大灵石在用」，翅还在天上 —— 留钩子给 boss 战', null);
     }
+  } else if (id === 'bianjie') {
+    // 主线第十九图：慕兰边界大战（五卷 ch758~776）。四条 band + 血罗罩 + 九盏元明灯。
+    ok(['ground', 'house', 'stele', 'banner', 'blooddome', 'lamprack', 'boulder'].every(k => kinds.includes(k)),
+       '大营 ground/house/banner + 分界 stele + 血罗罩 blooddome + 九盏元明灯 lamprack + 巨石 boulder 都有', kinds);
+    const bjDome = st.zones.filter(z => z.kind === 'blooddome');
+    ok(bjDome.length === 2 && bjDome.every(z => z.hidden === true)
+       && st.steps.some(s => s.t === 'zone' && s.name === '血罗罩·阵前' && s.a === 1)
+       && st.steps.some(s => s.t === 'zone' && s.name === '血罗罩·罩内' && s.hole === 1),
+       '血罗罩两场（阵前白→血 a=1、罩内雷珠破罩 hole=1）都从藏到显', bjDome.map(z => z.name));
+    const bjLamp = st.zones.filter(z => z.kind === 'lamprack');
+    ok(bjLamp.length === 1, '九盏元明灯用独立 lamprack，不用普通 lamp 顶', bjLamp.map(z => z.name));
+    const bjSpr = st.actors.map(a => a.spr).filter(Boolean);
+    ok(['hanli', 'zhiyang', 'lufuren', 'tongjia', 'leshanshi', 'shengqin'].every(x => bjSpr.includes(x)),
+       '至阳 / 陆夫人 / 铜甲炼尸 / 乐上师 / 青孔雀五张新老精灵加韩立全部上场', bjSpr);
+    const bjCams = st.steps.filter(s => s.t === 'cam' && s.dx > 0).map(s => s.dx);
+    ok(bjCams.length >= 3 && bjCams.every((v, i) => i === 0 || v > bjCams[i - 1]) && bjCams[0] >= 700,
+       '四条 band 靠 cam dx 逐段推进（0 → 阵前 → 罩内 → 灯下）', bjCams);
+    ok(st.steps.some(s => s.t === 'prop' && s.n === 'thunderball'),
+       '雷珠破罩有道具（不是只有一句台词）', null);
+    ok(st.steps.some(s => s.t === 'zone' && s.name === '九盏元明灯' && s.show === false) === false
+       && st.zones.some(z => z.name === '九盏元明灯' && !z.hidden),
+       '九盏元明灯开场就燃着，不靠中途开关', null);
+    {
+      const bjTxt = (stories.bianjie || []).map(l => l[1]).join('');
+      ok(/十场/.test(bjTxt) && /庚精/.test(bjTxt) && /俘虏/.test(bjTxt),
+         '赌战按原著：十场同时开 / 每场押百余名俘虏 / 至阳与魏无涯各出庚精', bjTxt.slice(0, 40));
+      ok(/白罩/.test(bjTxt) && /血尸/.test(bjTxt) && /血罗罩/.test(bjTxt) && /只困不伤/.test(bjTxt),
+         '白罩 → 血尸自爆 → 血罗罩，且写明「只困不伤」', null);
+      ok(/雷珠/.test(bjTxt) && /紫罗天火/.test(bjTxt) && /禁制珠/.test(bjTxt),
+         '禁制珠 / 紫罗天火皆无效、青色灯焰炼的雷珠破罩', null);
+      ok(/九盏/.test(bjTxt) && /元明灯/.test(bjTxt) && /圣禽/.test(bjTxt) && /铜甲炼尸/.test(bjTxt),
+         '九盏元明灯 / 圣禽 / 铜甲炼尸三件按 ch774~776 写全', null);
+      ok(/阴罗宗/.test(bjTxt) && /陆夫人/.test(bjTxt),
+         '陆夫人标明是阴罗宗的人，不是慕兰法士', null);
+      ok(!/各出三人|三场定输赢/.test(bjTxt),
+         '不写旧版的「各出三人，三场定输赢」——原著是十场', null);
+      ok(!/圣禽溃散|突兀人/.test(bjTxt),
+         'intro 不写圣禽溃散 / 突兀人抄后路 —— 那段留给 outro', null);
+    }
+    const bjOut = (stories.bianjie_out || []).map(l => l[1]).join('');
+    ok(/元明灯/.test(bjOut) && /圣禽/.test(bjOut) && /突兀人/.test(bjOut),
+       'outro 才写抢灯、圣禽散、突兀人抄后路', bjOut.slice(0, 40));
   }
 }
 
@@ -1079,7 +1125,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'bianjie']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }
