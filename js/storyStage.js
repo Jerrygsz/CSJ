@@ -98,6 +98,23 @@
     { kind: 'mist',    x: -420, y: 60,   w: 1000, h: 160, tint: '214,224,230', a: 0.08, name: '贴海白雾' }
   ];
 
+  // 乱星海·凝翠岛外海：红瑚岛环心孤礁，霓裳草催到百年展叶，妖丹堆在石台上。
+  // 收尾四句直接读 MAP_STORIES.ningcui_out。
+  var NC_ZONES = [
+    { kind: 'sea',     x: -420, y: -378, w: 1000, h: 1060, horizon: 0.30, lit: 1, name: '凝翠岛外海' },
+    { kind: 'ground',  x: -420, y: 50,   w: 1000, h: 820, speed: 0.95, lit: 0.95, name: '红瑚岛暗红沙地' },
+    { kind: 'boulder', x: -330, y: 90,   w: 140,  h: 76,  seed: 5,  name: '珊瑚礁·左' },
+    { kind: 'boulder', x: 200,  y: 120,  w: 150,  h: 80,  seed: 10, name: '珊瑚礁·右' },
+    { kind: 'boulder', x: 50,   y: 20,   w: 120,  h: 70,  seed: 7,  name: '环心孤礁' },
+    { kind: 'reeds',   x: 20,   y: 50,   w: 60,   h: 60,  a: 0.9, col: 'rgba(214,232,220,.85)', name: '十三叶霓裳草' },
+    { kind: 'banner',  x: -220, y: -120, w: 52,   h: 180, dark: true, name: '颠倒五行阵阵旗' },
+    { kind: 'banner',  x: 180,  y: -130, w: 52,   h: 180, dark: true, name: '天风狂烈阵阵旗' },
+    { kind: 'table',   x: -90,  y: 80,   w: 110,  h: 36,  block: true, name: '堆妖丹的石台' },
+    { kind: 'bloodpool', x: 120, y: 150, w: 180,  h: 60,  a: 0.45, name: '妖血' },
+    { kind: 'mist',    x: -420, y: 60,   w: 1000, h: 160, tint: '150,80,70', a: 0.16, name: '暗红沙尘' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.26, top: '160,88,58', bot: '38,26,22', name: '暮色压海' }
+  ];
+
   // 黄枫谷·下山岔道：林密路窄，陈巧倩倒在草里，陆师兄正在解储物袋。
   // 开场八句与收尾六句都直接读 MAP_STORIES.luxiong / luxiong_out，不另写台词。
   var LX_ZONES = [
@@ -664,6 +681,35 @@
         { t: 'act', who: 'hanli', anim: 'read', dir: 1, dur: 1.0, label: '翻看袖里手记' },
         { t: 'say', li: [3], label: '这趟出海，本是为了一枚妖丹' },
         { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.8, label: '把钵收进储物袋' },
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '收场' }
+      ]
+    },
+    ningcui_out: {
+      canon: '第四卷·第393/395章：天星城星空殿传送阵通往妖兽岛；红瑚岛为不规则环形珊瑚礁，暗红沙粒铺地；'
+        + '环心孤礁移栽单茎十三叶霓裳草，滴绿液催百年展叶散味，三座大阵堵路，等妖兽自投。'
+        + '妖丹数量与「五年」为游戏补写。',
+      title: '乱星海 · 凝翠岛外海',
+      opaque: '#12201f',
+      tone: 'dusk',
+      zones: NC_ZONES,
+      actors: [
+        { id: 'hanli', x: -140, y: 110, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        { id: 'beast', x: 170, y: 150, dir: -1, spr: 'haishou', scale: 2.80, show: true, rot: 1.50 }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '红瑚岛 · 潮声' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '海面空得发慌' },
+        { t: 'say', li: [0], label: '妖丹堆在石台上，够炼三十炉' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立看着石台' },
+        { t: 'walk', who: 'hanli', to: [-40, 110], speed: 58, dur: 1.3, label: '走到石台前' },
+        { t: 'prop', x: -70, y: 72, n: 'jade', s: 1.6, label: '石台上堆着妖丹' },
+        { t: 'say', li: [1], label: '杀妖取丹，五年' },
+        { t: 'act', who: 'hanli', anim: 'pickup', dir: 1, dur: 0.8, label: '拈起一枚妖丹' },
+        { t: 'prop', who: 'hanli', n: 'jade', hand: 1, s: 1.6, label: '妖丹在掌心发亮' },
+        { t: 'say', li: [2], label: '可妖丹只是料' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '望向霓裳草' },
+        { t: 'say', li: [3], label: '降尘丹洗髓，颠倒五行阵护法' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.8, label: '该走了' },
         { t: 'fade', from: 0, to: 1, dur: 0.5, label: '收场' }
       ]
     },
