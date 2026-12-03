@@ -18,59 +18,128 @@
 
   var STAGES = {
     qixuan: {
-      canon: '第一卷·七玄门（第1~8章：彩霞山入门试、炼骨崖结绳、墨大夫带入神手谷药庐，授无名口诀〈后称长春功〉）',
-      title: '彩霞山 · 炼骨崖',
-      // 剧情演完接着教学战（山道山兽挡路）：战斗沿用这片布景 —— 按原著就是
-      // 彩霞山山道上的小范围遭遇，小地图口径，不另起大战场。
+      canon: '第一卷·七玄门（第1~8章：五里沟少年入山、彩霞山落日、竹林—岩壁—炼骨崖入门试、'
+        + '正午前登顶者入内门、韩立与张铁收作记名弟子、墨大夫带入神手谷药庐，授无名口诀〈后称长春功〉；'
+        + '张铁另练象甲功）。考据锚：ch2 青牛镇；ch3 彩霞山原名落凤山，落日如彩霞，主峰落日峰奇高陡峭，'
+        + '山底到峰顶只有一条路，沿路十三处明暗哨卡；ch4 入门考核自竹林小路起，经岩壁地带登炼骨崖；'
+        + 'ch5~10 神手谷田园、半年把脉、赤水峰瀑布顶水、小绿瓶。',
+      title: '越国 · 彩霞山',
+      opaque: '#1a1510',
+      tone: 'dusk',
+      // 四条 cam 带：五里沟 / 山门石阶 / 炼骨崖 / 神手谷
+      // 屏幕位 ≈ 世界 x + 240 − cam.dx；站立的人 y≈112，脚落在 sy≈505。
       battleScenery: true,
       zones: [
-        { kind: 'house',  x: -300, y: -120, w: 100, h: 70,  block: true,  name: '五里沟旧屋' },
-        { kind: 'house',  x: -190, y: -95,  w: 80,  h: 60,  block: true,  name: '青牛镇客舍' },
-        { kind: 'bamboo', x: -30,  y: -70,  w: 70,  h: 140, speed: 0.80, name: '竹林陡坡' },
-        { kind: 'wall',   x: 35,   y: -200, w: 22,  h: 150, block: true,  name: '山门左墙' },
-        { kind: 'wall',   x: 35,   y: 45,   w: 22,  h: 150, block: true,  name: '山门右墙' },
-        { kind: 'gate',   x: 25,   y: -55,  w: 42,  h: 100, name: '彩霞山石阶口' },
-        { kind: 'stair',  x: 58,   y: -105, w: 105, h: 210, speed: 0.74, name: '上山石阶' },
-        { kind: 'cliff',  x: 168,  y: -100, w: 96,  h: 190, speed: 0.70, name: '炼骨崖岩壁' },
-        { kind: 'rope',   x: 207,  y: -92,  w: 8,   h: 120, name: '打结麻绳' },
-        { kind: 'pillar', x: 252,  y: -20,  w: 18,  h: 18,  block: true,  name: '崖顶石锁' },
-        { kind: 'hut',    x: 300,  y: -85,  w: 85,  h: 62,  block: true,  name: '神手谷房舍' }
+        // ── 场一：五里沟村口 ──
+        { kind: 'ground', x: -420, y: -378, w: 1000, h: 900, lit: 0.96, speed: 0.98, grass: true, name: '五里沟村口' },
+        { kind: 'inkbg', x: -420, y: -378, w: 1000, h: 380, mode: 'dusk', moonX: 0.20, moonY: 0.52, blend: '132,108,76', name: '五里沟暮色' },
+        { kind: 'house', x: -280, y: -80, w: 150, h: 130, block: true, name: '五里沟旧屋' },
+        { kind: 'house', x: -100, y: -100, w: 120, h: 110, block: true, name: '邻家土房' },
+        { kind: 'bamboo', x: 120, y: -140, w: 100, h: 220, speed: 0.82, name: '村口竹林' },
+        { kind: 'boulder', x: -330, y: 60, w: 90, h: 80, block: true, seed: 3, name: '村口卧石' },
+        { kind: 'reeds', x: -420, y: 250, w: 1000, h: 115, a: 0.50, name: '村前荒草' },
+        { kind: 'mist', x: -420, y: 100, w: 1000, h: 90, tint: '150,140,110', a: 0.18, name: '晨雾' },
+
+        // ── 场二：彩霞山山门 · 石阶 ──
+        { kind: 'ground', x: 560, y: -378, w: 1000, h: 900, lit: 1, speed: 0.97, name: '山门石地' },
+        { kind: 'inkbg', x: 560, y: -378, w: 1000, h: 380, mode: 'dusk', moonX: 0.70, moonY: 0.52, blend: '145,112,76', name: '彩霞落日' },
+        { kind: 'cliff', x: 560, y: -140, w: 120, h: 300, block: true, name: '山门左崖' },
+        { kind: 'cliff', x: 900, y: -140, w: 120, h: 300, block: true, name: '山门右崖' },
+        { kind: 'gate', x: 760, y: -80, w: 100, h: 150, name: '彩霞山山门' },
+        { kind: 'stair', x: 780, y: -110, w: 120, h: 240, speed: 0.72, name: '上山石阶' },
+        { kind: 'bamboo', x: 600, y: -150, w: 110, h: 240, speed: 0.80, name: '竹林小路' },
+        { kind: 'bamboo', x: 1000, y: -130, w: 100, h: 220, speed: 0.80, name: '坡上长竹' },
+        { kind: 'banner', x: 880, y: -200, w: 52, h: 170, dark: true, name: '七玄门旗' },
+        { kind: 'pillar', x: 720, y: -40, w: 22, h: 90, block: true, name: '哨卡石柱·左' },
+        { kind: 'mist', x: 560, y: 100, w: 1000, h: 80, tint: '150,140,110', a: 0.16, name: '山道薄雾' },
+
+        // ── 场三：炼骨崖 ──
+        { kind: 'ground', x: 1360, y: -378, w: 1000, h: 900, lit: 0.98, speed: 0.95, name: '炼骨崖下' },
+        { kind: 'inkbg', x: 1360, y: -378, w: 1000, h: 380, mode: 'dusk', moonX: 0.30, moonY: 0.52, blend: '124,100,72', name: '崖上暮色' },
+        { kind: 'bamboo', x: 1400, y: -140, w: 100, h: 230, speed: 0.80, name: '崖下竹林' },
+        { kind: 'cliff', x: 1560, y: -100, w: 100, h: 220, speed: 0.70, name: '岩壁地带' },
+        { kind: 'cliff', x: 1660, y: -60, w: 220, h: 240, speed: 0.70, name: '炼骨崖' },
+        { kind: 'rope', x: 1720, y: -60, w: 8, h: 180, name: '打结麻绳' },
+        { kind: 'boulder', x: 1780, y: -70, w: 40, h: 30, block: true, seed: 2, name: '崖顶石锁' },
+        { kind: 'boulder', x: 1600, y: 150, w: 110, h: 80, block: true, seed: 9, name: '崖脚乱石' },
+        { kind: 'mist', x: 1360, y: 120, w: 1000, h: 90, tint: '150,140,110', a: 0.20, name: '崖下薄雾' },
+
+        // ── 场四：神手谷药庐 ──
+        { kind: 'ground', x: 2160, y: -378, w: 1000, h: 900, lit: 0.95, speed: 0.98, grass: true, name: '神手谷药田' },
+        { kind: 'inkbg', x: 2160, y: -378, w: 1000, h: 380, mode: 'dusk', moonX: 0.70, moonY: 0.52, blend: '112,100,74', name: '神手谷暮色' },
+        { kind: 'hut', x: 2300, y: -100, w: 160, h: 110, block: true, name: '药庐草舍' },
+        { kind: 'herb', x: 2220, y: 50, w: 180, h: 55, speed: 0.60, name: '药圃' },
+        { kind: 'herb', x: 2400, y: 60, w: 160, h: 55, speed: 0.60, name: '药圃·右' },
+        { kind: 'bamboo', x: 2180, y: -140, w: 100, h: 230, speed: 0.82, name: '谷口竹丛' },
+        { kind: 'bamboo', x: 2500, y: -130, w: 100, h: 220, speed: 0.82, name: '药庐后竹' },
+        { kind: 'boulder', x: 2580, y: 60, w: 110, h: 80, block: true, seed: 11, name: '谷中卧石' },
+        { kind: 'reeds', x: 2160, y: 250, w: 1000, h: 115, a: 0.50, name: '谷口荒草' },
+        { kind: 'mist', x: 2160, y: 100, w: 1000, h: 80, tint: '140,150,110', a: 0.14, name: '药田水汽' },
+
+        // 晚霞 / 暮色（横跨四带）
+        { kind: 'duskmask', x: -420, y: -378, w: 3400, h: 300, a: 0.30, top: '150,85,45', bot: '90,55,35', name: '五彩晚霞' },
+        { kind: 'duskmask', x: -420, y: -40, w: 3400, h: 560, a: 0.20, top: '60,46,32', bot: '18,14,10', name: '暮色压地' }
       ],
       actors: [
-        { id: 'hanli',    x: 0,   y: 0,   dir: 1,  spr: 'hanli',    scale: 1.7, show: true,
+        { id: 'hanli', x: -60, y: 112, dir: 1, spr: 'hanli', scale: 2.30, show: true,
           prop: { n: 'basket', hand: -1, s: 0.9 } },
-        { id: 'zhangtie', x: 44,  y: 16,  dir: 1,  spr: 'zhangtie', scale: 1.6, show: true },
-        { id: 'wuyan',    x: 215, y: -72, dir: -1, spr: 'wuyan',   scale: 1.5, show: false },
-        { id: 'mo',       x: 310, y: -30, dir: -1, spr: 'mo',       scale: 1.8, show: false }
+        { id: 'zhangtie', x: 0, y: 112, dir: 1, spr: 'zhangtie', scale: 2.20, show: true },
+        { id: 'wuyan', x: 1770, y: -40, dir: -1, spr: 'wuyan', scale: 2.10, show: false },
+        { id: 'mo', x: 1800, y: -30, dir: -1, spr: 'mo', scale: 2.50, show: false }
       ],
       steps: [
-        { t: 'weather', kind: 'mist', speed: 0.90, label: '彩霞山 · 晨雾' },
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '五里沟 · 晨' },
+        { t: 'weather', kind: 'mist', speed: 0.90, label: '山边晨雾' },
         { t: 'say', li: [0], label: '五里沟' },
-        { t: 'walk', who: 'hanli', to: [-70, 20], speed: 72, dur: 2.6, label: '韩立随三叔上路' },
+        { t: 'walk', who: 'hanli', to: [-110, 112], speed: 70, dur: 1.4, label: '韩立背篓上路' },
+        { t: 'walk', who: 'zhangtie', to: [-40, 112], speed: 70, dur: 1.4, label: '张铁并肩' },
         { t: 'say', li: [1], label: '三叔捎话' },
-        { t: 'walk', who: 'zhangtie', to: [-42, 26], speed: 72, dur: 1.5, label: '张铁并肩' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立望向山外' },
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '五日后 · 彩霞山' },
+        { t: 'cam', dx: 800, dy: 0, dur: 0.2, label: '镜头交到山门' },
+        { t: 'actor', who: 'hanli', x: 700, y: 112, act: '', label: '韩立到山门' },
+        { t: 'actor', who: 'zhangtie', x: 750, y: 112, act: '', label: '张铁到山门' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '彩霞山落日' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '落日峰下' },
         { t: 'say', li: [2], label: '彩霞山入门试' },
-        { t: 'cam', dx: 110, dy: 0, dur: 1.1, label: '镜头移向石阶' },
-        { t: 'walk', who: 'hanli', to: [92, 4], speed: 82, dur: 3.0, label: '踏上上山石阶' },
-        { t: 'walk', who: 'zhangtie', to: [62, 12], speed: 82, dur: 3.0, label: '张铁跟进' },
+        { t: 'walk', who: 'hanli', to: [800, 112], speed: 64, dur: 1.4, label: '穿过山门' },
+        { t: 'walk', who: 'zhangtie', to: [840, 112], speed: 64, dur: 1.4, label: '张铁跟进' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 0.9, label: '入门行礼' },
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '竹林 · 岩壁 · 炼骨崖' },
+        { t: 'cam', dx: 1600, dy: 0, dur: 0.2, label: '镜头交到炼骨崖' },
+        { t: 'actor', who: 'hanli', x: 1500, y: 112, act: '', label: '韩立到崖下' },
+        { t: 'actor', who: 'zhangtie', x: 1560, y: 130, act: '', label: '张铁在崖下护着' },
+        { t: 'actor', who: 'wuyan', show: true, x: 1770, y: -40, dir: -1, label: '舞岩先到崖顶' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '炼骨崖' },
         { t: 'say', li: [3], label: '炼骨崖 · 结绳攀崖' },
-        { t: 'actor', who: 'wuyan', show: true, x: 215, y: -72, dir: -1, label: '舞岩先到崖顶' },
-        { t: 'act', who: 'wuyan', anim: 'taunt', dir: -1, dur: 0.8, label: '小拇指轻慢' },
-        { t: 'cam', dx: 215, dy: 0, dur: 0.9, label: '镜头移向炼骨崖' },
-        { t: 'walk', who: 'hanli', to: [186, -8], speed: 76, dur: 2.8, label: '竹林 · 岩壁' },
-        { t: 'act', who: 'hanli', anim: 'climb', dir: 1, dur: 1.2, label: '抓结绳攀崖' },
+        { t: 'act', who: 'wuyan', anim: 'taunt', dir: -1, dur: 0.8, label: '舞岩伸出小拇指' },
+        { t: 'walk', who: 'hanli', to: [1660, 110], speed: 76, dur: 1.6, label: '韩立走到崖脚' },
+        { t: 'act', who: 'zhangtie', anim: 'lift', dir: 1, hold: true, label: '张铁在崖下张手护着' },
+        { t: 'act', who: 'hanli', anim: 'climb', dir: 1, dur: 1.2, label: '抓住麻绳' },
+        { t: 'walk', who: 'hanli', to: [1740, -40], speed: 46, dur: 2.6, label: '攀上炼骨崖' },
         { t: 'actor', who: 'wuyan', show: false, label: '舞岩下山' },
-        { t: 'walk', who: 'hanli', to: [228, -12], speed: 66, dur: 2.2, label: '正午前登顶' },
         { t: 'say', li: [4], label: '只做记名弟子' },
-        { t: 'actor', who: 'mo', show: true, x: 270, y: -25, dir: -1, label: '墨大夫开口' },
+        { t: 'actor', who: 'zhangtie', x: 1560, y: 130, act: '', label: '张铁落下手' },
+        { t: 'walk', who: 'zhangtie', to: [1700, -30], speed: 50, dur: 2.2, label: '张铁也攀上崖顶' },
+        { t: 'actor', who: 'mo', show: true, x: 1800, y: -30, dir: -1, label: '墨大夫开口' },
         { t: 'prop', who: 'mo', n: 'chest', hand: 1, s: 1, label: '墨大夫手边一只旧药箱' },
         { t: 'say', li: [5], label: '留下罢' },
         { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 0.9, label: '韩立行礼' },
-        { t: 'walk', who: 'hanli', to: [285, -12], speed: 78, dur: 1.8, label: '随墨大夫进谷' },
+        { t: 'act', who: 'zhangtie', anim: 'nod', dir: 1, dur: 0.8, label: '张铁咧嘴' },
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '神手谷' },
+        { t: 'cam', dx: 2400, dy: 0, dur: 0.2, label: '镜头交到药庐' },
+        { t: 'actor', who: 'hanli', x: 2260, y: 112, act: '', label: '韩立进神手谷' },
+        { t: 'actor', who: 'zhangtie', x: 2310, y: 112, act: '', label: '张铁跟进' },
+        { t: 'actor', who: 'mo', x: 2420, y: 110, label: '墨大夫在药庐前' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '谷中雾散' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '神手谷药庐' },
         { t: 'say', li: [6], label: '神手谷' },
-        { t: 'weather', kind: 'clear', speed: 1, label: '雾散' },
+        { t: 'walk', who: 'hanli', to: [2360, 112], speed: 64, dur: 1.4, label: '走到药庐前' },
+        { t: 'walk', who: 'zhangtie', to: [2390, 112], speed: 64, dur: 1.4, label: '张铁跟着' },
+        { t: 'act', who: 'mo', anim: 'point', dir: -1, dur: 1.0, label: '墨大夫指药圃' },
         { t: 'say', li: [7], label: '无名口诀 / 象甲功' },
-        { t: 'fade', from: 0, to: 1, dur: 0.35, label: '收场' }
+        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 1.0, label: '韩立拜入药庐' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
       ]
     },
     houshan: {
@@ -3288,6 +3357,552 @@
         { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
       ]
     },
+    // 落云宗外山（ch784~792）：南宫婉被阴罗宗封魂咒所困，以秘术自封于冰中；
+    // 下咒的长老在沼泽边缘的石碑上留了话，约他单独赴约。
+    // 原著是「石碑留言」，本作用「战书」作可拿在手里的同一件事：
+    // 画面里石碑立在沼泽边，老者手里另卷着一封战书，台词仍只念 MAP_STORIES.yinluo。
+    // 竖向口径同 bianjie：站立的人 y≈110，脚落 sy≈505，对白框顶 sy≈575。
+    yinluo: {
+      canon: '原著第五卷·落云宗外山。第784章（南宫婉化作七八岁女童、被封在冒寒气的冰壁内，'
+        + '中了阴罗宗封魂咒，只能以秘术自封） + 第787章（黑袍青年在沼泽边缘的石碑上留言，'
+        + '约韩立单独赴约；此地淤泥水坑、潮湿异常，不远处矮树林与湖波）'
+        + ' + 第790章（韩立斩下长老，只从神识里得知解咒法诀在宗主与大长老手中）。'
+        + '本段为实时场景演绎：潮雾、淤泥水洼、矮树林与石碑都在场上，收在「书我接了」后的第一次换手。',
+      title: '落云宗 · 外山沼泽',
+      opaque: '#0b0f0e',
+      tone: 'night',
+      zones: [
+        { kind: 'ground', x: -420, y: -378, w: 1000, h: 900, lit: 0.72, speed: 0.92, name: '沼泽淤泥地' },
+        { kind: 'inkbg', x: -420, y: -378, w: 1000, h: 400, mode: 'night', moonX: 0.74, moonY: 0.18, blend: '42,52,48', name: '外山夜色' },
+        { kind: 'duskmask', x: -420, y: -20, w: 1000, h: 560, a: 0.38, top: '10,14,18', bot: '6,8,7', name: '夜色压地' },
+        { kind: 'mist', x: -420, y: -40, w: 1000, h: 96, tint: '74,88,84', a: 0.32, name: '沼泽潮雾' },
+        { kind: 'mist', x: -420, y: 214, w: 1000, h: 90, tint: '66,80,74', a: 0.20, name: '贴地水气' },
+        { kind: 'stream', x: -268, y: 256, w: 168, h: 64, name: '淤泥水洼·左' },
+        { kind: 'stream', x: -38, y: 336, w: 196, h: 70, name: '淤泥水洼·中' },
+        { kind: 'stream', x: 176, y: 238, w: 136, h: 58, name: '淤泥水洼·右' },
+        { kind: 'stele', x: 34, y: -44, w: 28, h: 96, block: true, name: '沼泽边石碑留言' },
+        { kind: 'boulder', x: 106, y: -24, w: 118, h: 90, block: true, seed: 12, name: '老者立身的黑石' },
+        { kind: 'pine', x: -408, y: -150, w: 116, h: 206, name: '矮树林·左' },
+        { kind: 'pine', x: 306, y: -164, w: 104, h: 196, name: '矮树林·右' },
+        { kind: 'mist', x: 120, y: -30, w: 320, h: 190, tint: '92,74,116', a: 0, hidden: true, name: '袖口鬼气' },
+        { kind: 'reeds', x: -420, y: 302, w: 1000, h: 108, a: 0.82, name: '前景芦苇' }
+      ],
+      actors: [
+        { id: 'hanli', x: -110, y: 112, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        { id: 'yinluo4', x: 165, y: -20, dir: -1, spr: 'mo', scale: 2.55, show: true,
+          prop: { n: 'jade', hand: 1, s: 1 } },
+        { id: 'guixiu1', x: 224, y: 62, dir: -1, spr: 'guixiu', scale: 2.35, show: false, ghost: true },
+        { id: 'guixiu2', x: 206, y: 150, dir: -1, spr: 'guixiu', scale: 2.25, show: false, ghost: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '夜 · 落云宗外山沼泽' },
+        { t: 'weather', kind: 'mist', speed: 0.88, label: '潮雾从水洼上浮起来' },
+        { t: 'say', li: [0], label: '黑袍老者站在石上，手里一卷战书' },
+        { t: 'cam', dx: 38, dy: 0, dur: 1.1, label: '镜头略推近石碑' },
+        { t: 'act', who: 'yinluo4', anim: 'gaze', dir: -1, dur: 1.0, label: '老者低头看韩立' },
+        { t: 'say', li: [1], label: '封魂咒是我下的' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 1.1, label: '韩立袖里的手攥紧' },
+        { t: 'say', li: [2], label: '南宫婉自封在冰里，一百年' },
+        { t: 'act', who: 'hanli', anim: 'fist', dir: 1, dur: 0.9, label: '韩立抱拳应下' },
+        { t: 'say', li: [3], label: '书我接了' },
+        { t: 'say', li: [4], label: '老者的黑袍鼓起来，鬼气从袖口往外涌' },
+        { t: 'zone', name: '袖口鬼气', show: true, a: 0.52, label: '紫黑鬼气漫出袖口' },
+        { t: 'actor', who: 'guixiu1', show: true, x: 224, y: 62, dir: -1, label: '第一只鬼物从鬼气里探身' },
+        { t: 'actor', who: 'guixiu2', show: true, x: 206, y: 150, dir: -1, label: '第二只鬼物贴地爬出' },
+        // 沼泽换手：石碑与黑石真挡路，水洼降低移速；韩立木属性剑气对长老与两只鬼物。
+        // 只是开场第一次交手，不演胜负 —— 收在这里，正好接本图的战斗。
+        { t: 'duel', dur: 6.4, phase: 'ground', label: '沼泽 · 战书第一次换手',
+          bounds: { x0: -230, x1: 230, y0: 30, y1: 240 },
+          units: [
+            { who: 'hanli', r: 16, spd: 210, side: 'a', aura: 'wood', scale: 3.00,
+              keys: [{ t: 0, x: -110, y: 112 }, { t: 1.2, x: -158, y: 152 }, { t: 2.4, x: -58, y: 120 },
+                     { t: 3.8, x: -150, y: 92 }, { t: 5.2, x: -72, y: 172 }, { t: 6.2, x: -120, y: 132 }],
+              atk: [{ t: 2.6, dir: 1 }, { t: 4.6, dir: 1 }] },
+            { who: 'yinluo4', r: 17, spd: 192, side: 'b', aura: 'demon', scale: 2.95,
+              keys: [{ t: 0, x: 165, y: -20 }, { t: 0.9, x: 112, y: 82 }, { t: 2.1, x: 40, y: 142 },
+                     { t: 3.3, x: -18, y: 82 }, { t: 4.5, x: 52, y: 162 }, { t: 6.0, x: 0, y: 112 }],
+              atk: [{ t: 2.1, dir: -1 }, { t: 5.0, dir: -1 }] },
+            { who: 'guixiu1', r: 14, spd: 176, side: 'b', aura: 'demon', scale: 2.55,
+              keys: [{ t: 0, x: 224, y: 62 }, { t: 1.5, x: 82, y: 150 }, { t: 3.0, x: -58, y: 172 },
+                     { t: 4.6, x: 62, y: 202 }, { t: 6.1, x: 2, y: 150 }],
+              atk: [{ t: 3.0, dir: -1 }, { t: 5.4, dir: -1 }] },
+            { who: 'guixiu2', r: 14, spd: 168, side: 'b', aura: 'demon', scale: 2.45,
+              keys: [{ t: 0, x: 206, y: 150 }, { t: 1.8, x: 102, y: 92 }, { t: 3.4, x: -40, y: 70 },
+                     { t: 4.8, x: 82, y: 122 }, { t: 6.2, x: 22, y: 92 }],
+              atk: [{ t: 3.4, dir: -1 }, { t: 5.6, dir: -1 }] }
+          ],
+          shots: [
+            { t: 0.7, x: 112, y: 82, ang: 2.94, spd: 300, r: 4, color: '#9A86C8', side: 'b' },
+            { t: 1.8, x: -158, y: 152, ang: -0.35, spd: 310, r: 4, color: '#7ECE96', side: 'a' },
+            { t: 2.9, x: 82, y: 150, ang: 3.02, spd: 290, r: 4, color: '#6E5C92', side: 'b' },
+            { t: 4.2, x: -18, y: 82, ang: 0.12, spd: 300, r: 4, color: '#9A86C8', side: 'b' },
+            { t: 5.3, x: 102, y: 202, ang: -2.95, spd: 300, r: 4, color: '#7ECE96', side: 'a' }
+          ],
+          fx: [
+            { t: 0.9, type: 'dust', x: 120, y: 62, life: 0.7 },
+            { t: 1.2, type: 'slash', x: -152, y: 146, dir: 1, color: '#7ECE96' },
+            { t: 2.1, type: 'slash', x: 46, y: 134, dir: -1, color: '#9A86C8' },
+            { t: 2.9, type: 'spark', x: 76, y: 144, color: '#9A86C8' },
+            { t: 4.0, type: 'slash', x: -12, y: 76, dir: -1, color: '#9A86C8' },
+            { t: 5.2, type: 'slash', x: 108, y: 196, dir: 1, color: '#7ECE96' }
+          ] },
+        { t: 'actor', who: 'guixiu1', show: false, label: '鬼物退回鬼气里' },
+        { t: 'actor', who: 'guixiu2', show: false, label: '第二只鬼物也散了' },
+        { t: 'zone', name: '袖口鬼气', a: 0.26, label: '鬼气只剩薄薄一层' },
+        { t: 'fade', from: 0, to: 1, dur: 0.85, label: '收场，接阴罗宗四长老战' }
+      ]
+    },
+
+    // 战后收场（ch784 / ch862）：回到落云宗禁地密室。
+    // 南宫婉化作七八岁女童，被封在冒寒气的冰壁里；屋顶嵌着月光石，屋内一尘不染。
+    // 韩立把鬼罗幡、阴罗蟠丢在脚边，回头看一眼落云宗的方向 —— 解咒的法门在大晋。
+    yinluo_out: {
+      canon: '原著第五卷·落云宗禁地密室。第784章（南宫婉化作七八岁女童，被封在一面冒着丝丝寒气的'
+        + '冰壁内，双目紧闭） + 第790章（韩立斩下下咒长老，只从其神识得知解咒法诀在阴罗宗宗主与'
+        + '大长老手中） + 第六卷第862章（密室屋顶嵌月光石，并不昏暗；因禁制所在，屋内始终洁净如初）。'
+        + '本段为实时场景演绎：冰壁、石门、月光石灯与脚边两件阴罗宗遗物都在场上。',
+      title: '落云宗 · 禁地密室',
+      opaque: '#0a0c10',
+      tone: 'cave',
+      zones: [
+        { kind: 'floor', x: -300, y: -480, w: 600, h: 960, speed: 0.98, name: '密室石地' },
+        { kind: 'wall', x: -300, y: -480, w: 600, h: 40, block: true, name: '密室后壁' },
+        { kind: 'wall', x: -300, y: -480, w: 46, h: 960, block: true, name: '密室左壁' },
+        { kind: 'wall', x: 254, y: -480, w: 46, h: 960, block: true, name: '密室右壁' },
+        { kind: 'stoneDoor', x: 170, y: -26, w: 56, h: 66, block: true, name: '禁地石门' },
+        { kind: 'duskmask', x: -300, y: -480, w: 600, h: 960, a: 0.18, top: '20,30,44', bot: '8,12,20', name: '密室冷光' },
+        { kind: 'icestatue', x: -158, y: -200, w: 176, h: 246, a: 0.95, name: '南宫婉·冰壁' },
+        { kind: 'stonelamp', x: -264, y: 40, w: 82, h: 62, name: '月光石灯·左' },
+        { kind: 'stonelamp', x: 150, y: 40, w: 82, h: 62, name: '月光石灯·右' },
+        { kind: 'mist', x: -300, y: 54, w: 600, h: 136, tint: '154,198,216', a: 0.16, name: '冰壁寒气' },
+        { kind: 'banner', x: -216, y: -52, w: 48, h: 152, dark: true, broken: true, name: '倒地的鬼罗幡' }
+      ],
+      actors: [
+        { id: 'hanli', x: 54, y: 104, dir: -1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '落云宗禁地 · 冰壁前' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '密室无风，只有冰壁的寒气' },
+        { t: 'say', li: [0], label: '四长老倒在自己的鬼气里，两件遗物落在地上' },
+        { t: 'prop', x: -8, y: 116, n: 'jade', s: 0.95, label: '阴罗蟠落在脚边' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 1.2, label: '韩立看着地上的幡与蟠' },
+        { t: 'say', li: [1], label: '幡下养着鬼，蟠上缠着魂' },
+        { t: 'cam', dx: -30, dy: -4, dur: 1.1, label: '镜头移向冰壁' },
+        { t: 'say', li: [2], label: '咒解不了，解咒的法门在大晋' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: -1, dur: 1.0, label: '韩立攥了一下拳' },
+        { t: 'walk', who: 'hanli', to: [24, 104], speed: 42, dur: 1.2, label: '韩立走到冰壁前' },
+        { t: 'say', li: [3], label: '他回头看了一眼落云宗的方向' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.1, label: '韩立回头望向落云宗' },
+        { t: 'say', li: [4], label: '大晋' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+
+    // 极西之地（ch792 / ch798~799 / ch968）：穿越万里大沙漠，到千竹教故地。
+    // 考据场景是「半埋石柱、断墙门洞、沙丘残石、几无草木」——不画绿竹，
+    // 千竹教的名字留在门洞与断柱上。大衍神君以通灵傀儡现身，补全《大衍诀》后三层，
+    // 再把一具傀儡交给他；一万年的神念，最后全填进了这具傀儡。
+    jixi: {
+      canon: '原著第五卷·第七百九十二章《极西之地》（先过正道盟诸国，再穿万里大沙漠）'
+        + ' + 第六卷·第七百九十八章《大衍神君》 + 第七百九十九章《寄神术》'
+        + '（大衍神君自创《大衍诀》、一手创立千竹教，以寄神术把神念寄在尺许长黄竹筒里）'
+        + ' + 第九百六十八章《傀儡大成》（银色人形傀儡炼成）。'
+        + '场景取考据的「半埋石柱、断墙门洞、沙丘残石」，殿基只剩残石，四野无草木。',
+      title: '极西之地 · 千竹教故地',
+      opaque: '#1a1611',
+      tone: 'dusk',
+      zones: [
+        { kind: 'ground', x: -420, y: -378, w: 1000, h: 900, lit: 0.90, speed: 0.90, name: '黄沙与残石' },
+        { kind: 'inkbg', x: -420, y: -378, w: 1000, h: 300, mode: 'dusk', blend: '112,84,54', name: '沙尘天光' },
+        { kind: 'duskmask', x: -420, y: -40, w: 1000, h: 560, a: 0.22, top: '64,48,30', bot: '28,22,16', name: '落日压沙' },
+        { kind: 'mist', x: -420, y: -20, w: 1000, h: 120, tint: '168,138,96', a: 0.30, name: '风沙·上层' },
+        { kind: 'mist', x: -420, y: 230, w: 1000, h: 110, tint: '150,120,82', a: 0.20, name: '风沙·贴地' },
+        { kind: 'wall', x: -320, y: -70, w: 230, h: 150, block: true, name: '断墙·左' },
+        { kind: 'wall', x: 120, y: -70, w: 230, h: 150, block: true, name: '断墙·右' },
+        { kind: 'ruin', x: -300, y: 20, w: 140, h: 92, block: true, name: '殿前残墙' },
+        { kind: 'ruin', x: 150, y: 10, w: 130, h: 102, block: true, name: '殿前残墙·右' },
+        { kind: 'stele', x: -210, y: -20, w: 26, h: 120, block: true, name: '半埋石柱' },
+        { kind: 'pillar', x: 200, y: -40, w: 28, h: 130, block: true, name: '断柱' }
+      ],
+      actors: [
+        { id: 'hanli', x: -170, y: 112, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        { id: 'dayan', x: -30, y: 52, dir: -1, spr: 'kui', scale: 3.05, show: true },
+        { id: 'kui2', x: 70, y: 38, dir: -1, spr: 'kui', scale: 2.55, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '极西之地 · 千竹教故地' },
+        { t: 'weather', kind: 'mist', speed: 0.88, label: '风沙从断墙间穿过' },
+        { t: 'say', li: [0], label: '走了三个月才看见千竹教的废墟' },
+        { t: 'cam', dx: 34, dy: 0, dur: 1.1, label: '镜头推向殿中' },
+        { t: 'say', li: [1], label: '一具通灵傀儡坐在殿中' },
+        { t: 'act', who: 'dayan', anim: 'sit', dir: -1, hold: true, label: '傀儡在残石上坐定' },
+        { t: 'say', li: [2], label: '一个元婴小辈，敢闯到这里' },
+        { t: 'say', li: [3], label: '大衍神君。前四层在我身上' },
+        { t: 'say', li: [4], label: '前四层。你练到第几层了' },
+        { t: 'act', who: 'hanli', anim: 'fist', dir: 1, dur: 0.8, label: '韩立答得干脆' },
+        { t: 'say', li: [5], label: '第四层' },
+        { t: 'say', li: [6], label: '你这身子骨，倒比我想的结实' },
+        { t: 'act', who: 'dayan', anim: 'lift', dir: -1, dur: 1.0, label: '傀儡抬手一招' },
+        { t: 'act', who: 'dayan', anim: 'sit', dir: -1, hold: true, label: '又坐回残石上' },
+        { t: 'actor', who: 'kui2', show: true, x: 70, y: 38, dir: -1, label: '殿后走出一具傀儡' },
+        { t: 'walk', who: 'kui2', to: [-130, 142], speed: 62, dur: 2.4, label: '傀儡停到韩立面前' },
+        { t: 'say', li: [7], label: '一具傀儡从殿后走出来，停在他面前，低下了头' },
+        { t: 'act', who: 'kui2', anim: 'bow', dir: -1, dur: 1.2, label: '傀儡低头' },
+        { t: 'say', li: [8], label: '后三层给你。它也跟着你' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.1, label: '韩立看向那具傀儡' },
+        { t: 'say', li: [9], label: '一万年。他把最后一点神念，全填在这具傀儡里了' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+
+    // 坠魔谷（ch796 / ch807 / ch816）：万岭山脉瘴气封山，谷口血雾外流。
+    // 开场只演到「古魔主魂在雾里成形」——真正的打斗交给本图战斗层；
+    // 收尾演「裂缝撕开、韩立被吸走、剑留在石缝里」，灵草甸留给下一图灵渺园。
+    zhuimo: {
+      canon: '原著第六卷·第七百九十六章《坠魔之地》（万岭山脉长年被五色瘴气封锁，坠魔谷为天南第一凶地）'
+        + ' + 第八百零七章《入谷》 + 第八百一十六章《内谷之地》（内谷山岭、山崖洞口、空间裂缝密布）。'
+        + '本段取谷口：血雾外流、封印破开、古魔主魂在雾里成形。',
+      title: '天南 · 坠魔谷',
+      opaque: '#120b0c',
+      tone: 'dusk',
+      zones: [
+        { kind: 'ground', x: -420, y: -378, w: 1000, h: 900, lit: 0.94, speed: 0.88, blood: true, name: '谷口碎石' },
+        { kind: 'inkbg', x: -420, y: -378, w: 1000, h: 340, mode: 'dusk', moonX: 0.70, moonY: 0.16, blend: '130,64,52', name: '瘴气封山' },
+        { kind: 'duskmask', x: -420, y: -40, w: 1000, h: 560, a: 0.24, top: '90,34,28', bot: '22,9,9', name: '血腥暮色' },
+        { kind: 'mist', x: -420, y: -20, w: 1000, h: 120, tint: '150,64,60', a: 0.26, name: '瘴气·上层' },
+        { kind: 'mist', x: -160, y: 96, w: 400, h: 64, tint: '190,68,60', a: 0.38, name: '谷口血雾' },
+        { kind: 'cliff', x: -340, y: -120, w: 200, h: 300, block: true, name: '谷口崖壁·左' },
+        { kind: 'cliff', x: 180, y: -140, w: 200, h: 320, block: true, name: '谷口崖壁·右' },
+        { kind: 'pine', x: -300, y: -30, w: 140, h: 190, one: true, name: '崖上枯松' },
+        { kind: 'pine', x: 230, y: -50, w: 140, h: 200, one: true, name: '崖上枯松·右' },
+        { kind: 'boulder', x: -270, y: 130, w: 100, h: 85, block: true, seed: 4, name: '谷口乱石' },
+        { kind: 'boulder', x: 180, y: 120, w: 120, h: 90, block: true, seed: 9, name: '谷口乱石·右' }
+      ],
+      actors: [
+        { id: 'hanli', x: -150, y: 120, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        { id: 'mo', x: 20, y: 80, dir: -1, spr: 'mo', scale: 7.4, show: false, ghost: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '坠魔谷 · 谷口' },
+        { t: 'weather', kind: 'mist', speed: 0.90, label: '血雾从谷口往外流' },
+        { t: 'say', li: [0], label: '血雾像一条活的河' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立望向内谷' },
+        { t: 'say', li: [1], label: '说好半个时辰会合' },
+        { t: 'cam', dx: 18, dy: 0, dur: 1.2, label: '镜头压向谷内' },
+        { t: 'say', li: [2], label: '谷里传来一声闷响' },
+        { t: 'act', who: 'hanli', anim: 'fist', dir: 1, dur: 0.8, label: '韩立身形一紧' },
+        { t: 'say', li: [3], label: '封印破了' },
+        { t: 'zone', name: '谷口血雾', a: 0.66, label: '血雾翻涌' },
+        { t: 'zone', name: '瘴气·上层', a: 0.34, label: '瘴气压下来' },
+        { t: 'cam', dx: -20, dy: -8, dur: 1.0, label: '镜头仰起' },
+        { t: 'actor', who: 'mo', show: true, x: 20, y: 80, dir: -1, label: '古魔主魂在雾里成形' },
+        { t: 'say', li: [4], label: '一道人影比山还高' },
+        { t: 'cam', dx: 0, dy: 0, dur: 1.2, label: '镜头回落' },
+        { t: 'say', li: [5], label: '韩立认得它' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 1.0, label: '韩立握紧剑' },
+        { t: 'say', li: [6], label: '它挡在出去的路上' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+
+    // 收尾：古魔主魂退去，空间裂缝撕开。白光是整屏 duskmask，韩立在同一拍隐去；
+    // 剑落在石缝里，最后两句内心独白压到黑场，接下一图灵渺园。
+    zhuimo_out: {
+      canon: '原著第六卷·第八三八至八五八章「双魔会」之后：古魔主魂退去，空间裂缝撕开，韩立被吸进灵渺园。'
+        + '灵渺园是上古修士种灵草的芥子空间，下一图展开。',
+      title: '天南 · 坠魔谷 谷口',
+      opaque: '#100a0b',
+      tone: 'dusk',
+      zones: [
+        { kind: 'ground', x: -420, y: -378, w: 1000, h: 900, lit: 0.90, speed: 0.90, blood: true, name: '谷口碎石' },
+        { kind: 'inkbg', x: -420, y: -378, w: 1000, h: 340, mode: 'dusk', moonX: 0.70, moonY: 0.16, blend: '120,56,48', name: '瘴气封山' },
+        { kind: 'duskmask', x: -420, y: -40, w: 1000, h: 560, a: 0.28, top: '80,30,26', bot: '18,8,8', name: '血腥暮色' },
+        { kind: 'mist', x: -420, y: -20, w: 1000, h: 110, tint: '130,56,54', a: 0.14, name: '残雾' },
+        { kind: 'mist', x: -160, y: 96, w: 400, h: 64, tint: '150,54,50', a: 0.16, name: '退去的血雾' },
+        { kind: 'mist', x: 14, y: -180, w: 26, h: 300, tint: '190,218,230', a: 0.34, name: '空间裂缝' },
+        { kind: 'mist', x: 24, y: -200, w: 8, h: 330, tint: '230,244,250', a: 0.22, name: '裂缝白芯' },
+        { kind: 'cliff', x: -340, y: -120, w: 200, h: 300, block: true, name: '谷口崖壁·左' },
+        { kind: 'cliff', x: 180, y: -140, w: 200, h: 320, block: true, name: '谷口崖壁·右' },
+        { kind: 'pine', x: -300, y: -30, w: 140, h: 190, one: true, name: '崖上枯松' },
+        { kind: 'pine', x: 230, y: -50, w: 140, h: 200, one: true, name: '崖上枯松·右' },
+        { kind: 'boulder', x: -130, y: 130, w: 110, h: 90, block: true, seed: 6, name: '裂石' },
+        { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 900, a: 0, hidden: true, top: '255,255,255', bot: '255,255,255', name: '白光' }
+      ],
+      actors: [
+        { id: 'hanli', x: -170, y: 120, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '坠魔谷 · 谷口' },
+        { t: 'weather', kind: 'mist', speed: 0.92, label: '血雾退去，裂缝还在' },
+        { t: 'say', li: [0], label: '空间被撕开一道口子' },
+        { t: 'cam', dx: 28, dy: 0, dur: 1.0, label: '镜头推向裂缝' },
+        { t: 'say', li: [1], label: '吸力太大' },
+        { t: 'act', who: 'hanli', anim: 'fall', dir: 1, dur: 0.6, label: '吸力把他扯离地面' },
+        { t: 'zone', name: '白光', show: true, a: 0.94, label: '白光炸开' },
+        { t: 'actor', who: 'hanli', show: false, label: '人没了' },
+        { t: 'wait', dur: 0.22, label: '白' },
+        { t: 'zone', name: '白光', a: 0, label: '白光散去' },
+        { t: 'prop', x: -72, y: 132, n: 'sword', s: 2.2, label: '剑插在石缝里' },
+        { t: 'wait', dur: 0.15, label: '谷口空了' },
+        { t: 'say', li: [2], label: '谷口只剩一柄剑' },
+        { t: 'cam', dx: -18, dy: 8, dur: 1.1, label: '镜头落到剑上' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '眼前一白' },
+        { t: 'say', li: [3], label: '一望无际的灵草' },
+        { t: 'say', li: [4], label: '出不去了，那就修' }
+      ]
+    },
+
+    // ── 收尾补全：燕家堡（ch253《鬼灵门》之后）──────────────
+    // 血灵阵破角 → 王蝉问名 → 厉飞雨 → 七十余张符箓 → 墨蛟丹毒 → 金骷髅符宝。
+    // 王蝉不是被打退的，是被毒逼退的；符宝是白捡的，这两层都留在画面上。
+    yanjia_out: {
+      canon: '承第253章《鬼灵门》燕家堡之变：血灵阵破了一角，韩立拽着董萱儿从缺口退出；'
+        + '王蝉问名，韩立报「黄枫谷，厉飞雨」；王蝉踩巨叉追上，七十余张符箓在血云里炸开一条缝；'
+        + '护身毒雾掺了血色禁地墨蛟的丹毒，王蝉运功反把毒吸回体内；金骷髅符宝咬住黄芒，'
+        + '王蝉连符宝都顾不上收，裹着血云倒飞而走。',
+      title: '燕翎堡 · 血灵阵缺口',
+      opaque: '#2a1c1a',
+      tone: 'dusk',
+      zones: [
+        { kind: 'ground', x: -420, y: -40, w: 1000, h: 900, speed: 0.98, name: '竞武场石地' },
+        { kind: 'wall', x: -420, y: -370, w: 340, h: 300, block: true, name: '血灵阵残墙·左' },
+        { kind: 'wall', x: 80, y: -370, w: 340, h: 300, block: true, name: '血灵阵残墙·右' },
+        { kind: 'stoneblock', x: -190, y: 170, w: 130, h: 70, name: '塌下的砖石·左' },
+        { kind: 'stoneblock', x: 150, y: 210, w: 150, h: 80, name: '塌下的砖石·右' },
+        { kind: 'banner', x: 150, y: -200, w: 60, h: 180, broken: true, red: true, name: '烧断的堡旗' },
+        { kind: 'banner', x: -240, y: -190, w: 54, h: 166, dark: true, name: '鬼灵门黑旗' },
+        { kind: 'mist', x: -70, y: -220, w: 140, h: 300, tint: '80,32,30', a: 0.30, name: '缺口血烟' },
+        { kind: 'mist', x: -200, y: 60, w: 400, h: 180, tint: '126,38,36', a: 0.26, name: '血灵阵残雾' },
+        { kind: 'mist', x: -420, y: -120, w: 1000, h: 140, tint: '56,40,36', a: 0.20, name: '残烟' },
+        { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 900, a: 0.20, top: '70,30,26', bot: '12,8,8', name: '火光压暗' }
+      ],
+      actors: [
+        { id: 'hanli', x: -40, y: 110, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        { id: 'dong', x: -52, y: 114, dir: 1, spr: 'dongxuaner', scale: 2.20, show: true },
+        { id: 'wangchan', x: 250, y: 100, dir: -1, spr: 'wangchan', scale: 2.40, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '血灵阵破了一角' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '火起，血雾从地缝里冒出来' },
+        { t: 'say', li: [0], label: '从缺口退出去' },
+        { t: 'actor', who: 'wangchan', show: true, label: '王蝉踩着巨叉追上来' },
+        { t: 'act', who: 'wangchan', anim: 'gaze', dir: -1, dur: 1.0, label: '王蝉站住' },
+        { t: 'say', li: [1], label: '站住。报个名字。' },
+        { t: 'say', li: [2], label: '他问名字，是打算记着' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '韩立回头' },
+        { t: 'say', li: [3], label: '在下黄枫谷，厉飞雨' },
+        { t: 'act', who: 'wangchan', anim: 'beckon', dir: -1, dur: 0.9, label: '王蝉记下这个名字' },
+        { t: 'say', li: [4], label: '厉飞雨。好。' },
+        { t: 'walk', who: 'wangchan', to: [170, 100], speed: 64, dur: 1.0, label: '王蝉压上来' },
+        { t: 'act', who: 'hanli', anim: 'palm', dir: 1, dur: 0.9, label: '韩立甩出七十余张符箓' },
+        { t: 'prop', x: 30, y: 64, n: 'talisman', s: 1.8, label: '符箓在血云里炸开' },
+        { t: 'zone', name: '血灵阵残雾', a: 0.42, label: '血云翻涌' },
+        { t: 'say', li: [5], label: '符箓炸开一条缝' },
+        { t: 'say', li: [6], label: '护身毒雾里掺了墨蛟丹毒' },
+        { t: 'act', who: 'wangchan', anim: 'block', dir: -1, dur: 0.8, label: '王蝉把毒吸回体内' },
+        { t: 'say', li: [7], label: '……你！' },
+        { t: 'act', who: 'wangchan', anim: 'fall', dir: -1, dur: 0.7, label: '王蝉连符宝都顾不上收' },
+        { t: 'walk', who: 'wangchan', to: [360, 100], speed: 120, dur: 0.8, label: '裹着血云倒飞而走' },
+        { t: 'actor', who: 'wangchan', show: false, label: '血云远去' },
+        { t: 'say', li: [8], label: '金骷髅符宝咬住黄芒' },
+        { t: 'say', li: [9], label: '毒不致命，但够他记很多年' },
+        { t: 'prop', x: -20, y: 132, n: 'gold', s: 2.2, label: '白捡一件符宝' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立收起金骷髅' },
+        { t: 'say', li: [10], label: '金骷髅。白捡一件符宝。' },
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '收场' }
+      ]
+    },
+
+    // ── 收尾补全：金鼓原（ch272《一年》战后）──────────────
+    // 阵列尽没，断旗插在焦土里；韩立撕下袖口染血的谷徽埋掉，从今日起不再是黄枫谷的人。
+    jingu_out: {
+      canon: '承第272章《一年》金鼓原战后：阵列没了，只剩尸身与断旗；黄枫谷高层先走，'
+        + '留下的都是没人要的；七派散了，越国也就没了。谷徽埋土、脱离黄枫谷为本段收束。',
+      title: '金鼓原 · 战后',
+      opaque: '#8a7a5e',
+      tone: 'dusk',
+      zones: [
+        { kind: 'ground', x: -420, y: -40, w: 1000, h: 900, speed: 0.99, name: '金鼓原焦土' },
+        { kind: 'stoneblock', x: -220, y: 40, w: 120, h: 66, block: true, name: '乱石' },
+        { kind: 'stoneblock', x: 180, y: 120, w: 150, h: 80, block: true, name: '乱石' },
+        { kind: 'stoneblock', x: 40, y: 220, w: 160, h: 74, name: '尸身旁的碎石' },
+        { kind: 'boulder', x: 270, y: 180, w: 110, h: 80, seed: 4, name: '焦土孤石' },
+        { kind: 'banner', x: -160, y: -190, w: 50, h: 160, broken: true, red: true, name: '折断的七派阵旗' },
+        { kind: 'banner', x: -90, y: -180, w: 44, h: 150, dark: true, name: '六宗黑旗' },
+        { kind: 'banner', x: 200, y: -180, w: 54, h: 150, dark: true, name: '六宗黑旗·右' },
+        { kind: 'mist', x: -420, y: 20, w: 1000, h: 110, tint: '150,132,100', a: 0.18, name: '焦土低尘' },
+        { kind: 'mist', x: -420, y: -60, w: 1000, h: 120, tint: '168,148,110', a: 0.22, name: '焦土薄尘' },
+        { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 900, a: 0.18, top: '60,42,30', bot: '14,10,8', name: '暮色压地' }
+      ],
+      actors: [
+        { id: 'hanli', x: 0, y: 110, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '金鼓原 · 战后' },
+        { t: 'weather', kind: 'mist', speed: 0.95, label: '焦土上的风' },
+        { t: 'say', li: [0], label: '阵列没了，只剩尸身与断旗' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.1, label: '韩立站在断旗间' },
+        { t: 'say', li: [1], label: '黄枫谷的高层早走了' },
+        { t: 'say', li: [2], label: '七派散了，越国也就没了' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 1.2, label: '撕下袖口染血的谷徽，埋进土里' },
+        { t: 'say', li: [3], label: '谷徽埋进土里' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.2, label: '韩立直起身' },
+        { t: 'say', li: [4], label: '从今日起，我不再是黄枫谷的人' },
+        { t: 'walk', who: 'hanli', to: [180, 110], speed: 46, dur: 1.4, label: '韩立往灵石矿方向走' },
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '收场' }
+      ]
+    },
+
+    // ── 收尾补全：古修遗址（ch423 骸骨异动之后）──────────────
+    // 玄骨残魂没有扑向韩立，扑向曲魂；曲魂走进石壁，石台上只剩一件洪荒古宝。
+    guxiu_out: {
+      canon: '承第423章 骸骨异动：枯骨支起，玄骨残魂（绿影）扑向曲魂，夺舍后带走了韩立半个底牌；'
+        + '石台上只剩一件洪荒古宝；虚天殿三百年一开，肋骨里的锦帕残图少了一角，留给后文。',
+      title: '古修遗址 · 地洞大厅',
+      opaque: '#07090b',
+      tone: 'cave',
+      zones: [
+        { kind: 'cavern', x: -420, y: -378, w: 1000, h: 900, ceil: 360, seed: 7, name: '地洞大厅' },
+        { kind: 'cavefloor', x: -420, y: 22, w: 1000, h: 820, speed: 0.97, name: '大厅湿黑岩' },
+        { kind: 'stalactite', x: -300, y: -430, w: 40, h: 230, name: '洞顶钟乳' },
+        { kind: 'stalactite', x: 280, y: -440, w: 44, h: 250, name: '洞顶钟乳' },
+        { kind: 'lamp', x: -160, y: -330, w: 190, h: 86, name: '夜明珠·乳白' },
+        { kind: 'lamp', x: -20, y: -320, w: 280, h: 110, name: '夜明珠·顶光' },
+        { kind: 'lamp', x: 220, y: -330, w: 200, h: 90, name: '夜明珠·右' },
+        { kind: 'qixialian', x: -180, y: 30, w: 66, h: 72, name: '七霞莲' },
+        { kind: 'skeleton', x: 70, y: 24, w: 120, h: 78, lit: 1, name: '洁白骸骨' },
+        { kind: 'mist', x: -420, y: 100, w: 1000, h: 140, tint: '96,112,124', a: 0.08, name: '洞底薄雾' }
+      ],
+      actors: [
+        { id: 'hanli', x: -80, y: 110, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        { id: 'quhun', x: 0, y: 112, dir: 1, spr: 'quhun', scale: 2.10, show: true },
+        { id: 'xuangu', x: 70, y: 98, dir: -1, spr: 'xuangu', scale: 2.20, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '地洞大厅' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '夜明珠照着乳白' },
+        { t: 'say', li: [0], label: '枯骨支起身子' },
+        { t: 'actor', who: 'xuangu', show: true, label: '绿影从骸骨里窜出' },
+        { t: 'act', who: 'xuangu', anim: 'gaze', dir: -1, dur: 1.0, label: '颌骨开合' },
+        { t: 'say', li: [1], label: '三百年了。多谢小友。' },
+        { t: 'say', li: [2], label: '残魂比整座遗址都沉' },
+        { t: 'walk', who: 'xuangu', to: [0, 98], speed: 54, dur: 0.9, label: '残魂扑向曲魂' },
+        { t: 'act', who: 'quhun', anim: 'block', dir: 1, dur: 0.7, label: '曲魂被缠住' },
+        { t: 'say', li: [3], label: '残魂没有扑向韩立' },
+        { t: 'act', who: 'hanli', anim: 'palm', dir: 1, dur: 0.8, label: '韩立出手不及' },
+        { t: 'say', li: [4], label: '曲魂！' },
+        { t: 'act', who: 'xuangu', anim: 'seal', dir: -1, dur: 1.1, label: '玄骨夺舍' },
+        { t: 'say', li: [5], label: '这具身子，比你合用。' },
+        { t: 'zone', name: '洁白骸骨', show: false, label: '骸骨散了' },
+        { t: 'actor', who: 'quhun', rot: 0.18, label: '曲魂的眼窝亮了一下' },
+        { t: 'act', who: 'quhun', anim: 'gaze', dir: 1, dur: 0.9, label: '曲魂站直' },
+        { t: 'say', li: [6], label: '曲魂转身走进石壁' },
+        { t: 'walk', who: 'quhun', to: [360, 112], speed: 52, dur: 1.2, label: '走进石壁' },
+        { t: 'actor', who: 'quhun', show: false, label: '曲魂没入石壁' },
+        { t: 'prop', x: 0, y: 84, n: 'jade', s: 2.0, label: '石台上只剩一件洪荒古宝' },
+        { t: 'say', li: [7], label: '它带走了我半个底牌' },
+        { t: 'say', li: [8], label: '虚天殿三百年一开' },
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '收场' }
+      ]
+    },
+
+    // ── 收尾补全：虚天殿（ch435~436 夺鼎之后）──────────────
+    // 玄骨散，乾蓝冰焰裹虚天鼎落在石台；四家旗动；镜头转到二层偏殿，遇元瑶。
+    // 元瑶暂无独立立绘，借素衣女修的通用身位代位，台词与站位按原文。
+    xutian_out: {
+      canon: '承第435~436章 虚天殿：玄骨散，乾蓝冰焰裹着虚天鼎落在石台上；补天丹、《玄阴经》、'
+        + '九曲灵参入袋；殿外极阴祖师、妙鹤真人、万法门与星宫的旗子同时动了；'
+        + '二层偏殿里遇元瑶，她怀里抱着木匣（万年灵乳、养魂木）。',
+      title: '虚天殿 · 石台与二层偏殿',
+      opaque: '#8496a8',
+      tone: 'none',
+      zones: [
+        // 场一：石台（鼎落处）
+        { kind: 'jadehall', x: -420, y: -378, w: 1000, h: 900, cols: 4, lit: 1, speed: 0.96, name: '虚天殿·石台' },
+        { kind: 'stoneblock', x: -60, y: 150, w: 220, h: 60, name: '落鼎石台' },
+        { kind: 'banner', x: -260, y: -210, w: 54, h: 180, red: true, name: '极阴一脉的旗' },
+        { kind: 'banner', x: -190, y: -200, w: 50, h: 170, dark: true, name: '万法门的旗' },
+        { kind: 'banner', x: 190, y: -210, w: 54, h: 180, dark: true, name: '星宫的旗' },
+        { kind: 'banner', x: 260, y: -198, w: 50, h: 168, red: true, name: '妙鹤真人的旗' },
+        { kind: 'mist', x: -20, y: 40, w: 280, h: 150, tint: '116,176,214', a: 0.36, name: '乾蓝冰焰' },
+
+        // 场二：二层偏殿（元瑶）
+        { kind: 'jadehall', x: 560, y: -378, w: 1000, h: 900, cols: 3, lit: 1, speed: 0.96, name: '二层偏殿' },
+        { kind: 'jadedoor', x: 940, y: -152, w: 124, h: 242, lit: 1, name: '偏殿石门' },
+        { kind: 'stoneblock', x: 780, y: 150, w: 120, h: 60, name: '偏殿石凳' },
+        { kind: 'lamp', x: 660, y: -220, w: 210, h: 100, name: '偏殿长明灯' }
+      ],
+      actors: [
+        { id: 'hanli', x: -80, y: 110, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        { id: 'yuan', x: 720, y: 112, dir: -1, spr: 'yanruyan', scale: 2.20, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '虚天殿 · 石台' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '殿内无风' },
+        { t: 'prop', x: 30, y: 150, n: 'cauldron', s: 5.0, label: '乾蓝冰焰裹着虚天鼎' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立看着石台上的鼎' },
+        { t: 'say', li: [0], label: '玄骨散了，鼎落在石台上' },
+        { t: 'say', li: [1], label: '补天丹、玄阴经、九曲灵参' },
+        { t: 'say', li: [2], label: '殿外四家的旗子同时动了' },
+        { t: 'act', who: 'hanli', anim: 'seal', dir: 1, dur: 1.0, label: '韩立按住鼎' },
+        { t: 'say', li: [3], label: '四家都要这口鼎' },
+
+        // 转二层偏殿
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '转去二层偏殿' },
+        { t: 'cam', dx: 560, dy: 0, dur: 0.22, label: '镜头交到偏殿' },
+        { t: 'actor', who: 'hanli', x: 640, y: 112, dir: 1, label: '韩立走进偏殿' },
+        { t: 'actor', who: 'yuan', show: true, label: '女修靠着石壁喘气' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '二层偏殿' },
+        { t: 'say', li: [4], label: '一个女修抱着木匣' },
+        { t: 'act', who: 'yuan', anim: 'lift', dir: -1, dur: 0.9, label: '元瑶抬起头' },
+        { t: 'say', li: [5], label: '道友也是被追进来的？' },
+        { t: 'say', li: [6], label: '万年灵乳，养魂木' },
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '收场' }
+      ]
+    },
+
+    // ── 收尾补全：外星海（ch547~551 夺翅之后）──────────────
+    // 毒蛟沉海、龟妖背裂；半成品风雷翅带韩立冲出水面；风希追一万里，到内海边上才收住。
+    waihai_out: {
+      canon: '承第547~551章 风雷翅：毒蛟尸身沉海，龟妖背上裂开一道口子，血染红半片海；'
+        + '半成品的风雷翅张开，带着韩立冲出水面；风希追了他一万里，追到内海边上才收住；'
+        + '韩立决定回内星海，走妙音门那条传送阵。',
+      title: '外星海 · 海面',
+      opaque: '#1a2430',
+      tone: 'none',
+      zones: [
+        { kind: 'reef', x: -420, y: -378, w: 1000, h: 900, horizon: 0.33, shore: 0.545, lit: 1, name: '外星海·海面' },
+        { kind: 'bones', x: -180, y: -250, w: 360, h: 330, lit: 1, hidden: true, name: '半成品风雷翅' },
+        { kind: 'mist', x: -420, y: 150, w: 1000, h: 110, tint: '120,38,36', a: 0.20, name: '海面血雾' },
+        { kind: 'mist', x: -200, y: 230, w: 400, h: 80, tint: '90,28,28', a: 0.16, name: '近处血水' },
+        { kind: 'mist', x: -220, y: 60, w: 440, h: 110, tint: '210,226,232', a: 0.18, name: '出水浪沫' },
+        { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 900, a: 0.16, top: '28,40,52', bot: '8,12,16', name: '海天压暗' }
+      ],
+      actors: [
+        { id: 'hanli', x: 0, y: 110, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        { id: 'fengxi', x: 180, y: 100, dir: -1, spr: 'fengxi', scale: 2.55, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '外星海 · 海面' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '海上血雾未散' },
+        { t: 'say', li: [0], label: '毒蛟沉下去，龟妖背上裂开一道口子' },
+        { t: 'zone', name: '半成品风雷翅', show: true, label: '风雷翅张开' },
+        { t: 'actor', who: 'hanli', y: 40, label: '韩立被带出水面' },
+        { t: 'act', who: 'hanli', anim: 'seal', dir: 1, dur: 1.0, label: '韩立稳住身形' },
+        { t: 'say', li: [1], label: '半成品的风雷翅，带他冲出水面' },
+        { t: 'actor', who: 'fengxi', show: true, label: '风希追到海面' },
+        { t: 'act', who: 'fengxi', anim: 'gaze', dir: -1, dur: 1.0, label: '风希立在浪尖' },
+        { t: 'say', li: [2], label: '……你跑不掉。' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 1.0, label: '韩立回头' },
+        { t: 'say', li: [3], label: '翅是残的。风是它的。' },
+        { t: 'say', li: [4], label: '风希追了他一万里' },
+        { t: 'walk', who: 'fengxi', to: [340, 100], speed: 80, dur: 1.0, label: '风希追到内海边上' },
+        { t: 'act', who: 'hanli', anim: 'seal', dir: 1, dur: 1.1, label: '韩立往内星海去' },
+        { t: 'say', li: [5], label: '外星海待不下去了' },
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '收场' }
+      ]
+    },
+
     // ── 战斗原型（非正式剧情）───────────────────────────────
     // 目的：先让「打斗」在剧情层里成立，再谈接 bianjie。
     //   · 地面带（cam 0）：草场 + 两块真挡路的巨石。人按关键帧走位，
@@ -3523,7 +4138,8 @@
         'body.story-stage-on #topbar,body.story-stage-on #quickbar,' +
         'body.story-stage-on #parryBtn,body.story-stage-on #chatBtn,' +
         'body.story-stage-on #skillrow,body.story-stage-on #banner,' +
-        'body.story-stage-on #fsHint,body.story-stage-on #ver' +
+        'body.story-stage-on #combo,body.story-stage-on #fsHint,body.story-stage-on #ver,' +
+        'body.story-stage-on #bosswrap,body.story-stage-on #bossArt' +
         '{opacity:0 !important;pointer-events:none !important;}';
       // 构图：对话框压扁、走到下半部中间（不贴底），画面让给剧情主体。
       // 样式本体在 css/style.css 全局生效（战斗图对白与剧情对白同一套）；

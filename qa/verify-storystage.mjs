@@ -1149,9 +1149,9 @@ ok(!/摸骨|举石锁|同村|按月查问|山贼脚印|药篓/.test(twoStories),
 ok(/炼骨崖/.test(stories.qixuan[2][1]) && /麻绳/.test(stories.qixuan[3][1])
    && /赤水峰/.test(stories.houshan[4][1]) && /小绿瓶/.test(stories.houshan[7][1]),
    '炼骨崖 / 结绳 / 赤水峰 / 小绿瓶四个原著锚点进入台词', null);
-ok(sandbox.window.StoryStage.blockedAt('qixuan', 45, -100) === true
-   && sandbox.window.StoryStage.blockedAt('qixuan', 45, 0) === false,
-   '山门石墙挡路，门洞留得出通道', null);
+ok(sandbox.window.StoryStage.blockedAt('qixuan', 600, -100) === true
+   && sandbox.window.StoryStage.blockedAt('qixuan', 800, 0) === false,
+   '山门左崖挡路，门洞留得出通道', null);
 ok(sandbox.window.StoryStage.blockedAt('houshan', 96, -120) === true
    && sandbox.window.StoryStage.blockedAt('houshan', 245, 20) === false,
    '山径石壁挡路，山涧可走', null);
@@ -1187,7 +1187,11 @@ await page.evaluate(() => {
   F.storyStageForce(true);
   F.enterMap('qixuan');   // 真进图才有主角落点；force 让自动化也走新层
 });
-await page.waitForTimeout(120);
+await page.waitForFunction(() => {
+  const s = window.__FR.storyStage();
+  const t = document.getElementById('dialogText');
+  return s && s.active && t && t.textContent.trim().length > 1;
+}, null, { timeout: 10000 });
 const Q0 = await page.evaluate(() => ({
   s: window.__FR.storyStage(),
   dialog: document.getElementById('dialogSpeaker').textContent + '|' + document.getElementById('dialogText').textContent,
@@ -1217,13 +1221,13 @@ const Q2 = await page.evaluate(async () => {
   for (let i = 0; i < 320; i++) {
     const s = F.storyStage();
     if (i % 20 === 0) trace.push({ i, kind: s.kind, step: s.step, t: s.stepT, x: s.hero && s.hero.x, z: s.zhangtie });
-    if (!s || !s.active || s.hero.x > 60) break;
+    if (!s || !s.active || s.hero.x >= 795) break;
     if (s.kind === 'say') { F.advanceDialog(); await new Promise(r => setTimeout(r, 0)); }
     else { F.storyStageTick(0.05); await new Promise(r => setTimeout(r, 0)); }
   }
-  return { s: F.storyStage(), stairSpeed: window.StoryStage.speedAtRel(100, 0), trace };
+  return { s: F.storyStage(), stairSpeed: window.StoryStage.speedAtRel(830, 0), trace };
 });
-ok(Q2.s.hero.x > 60 && Q2.s.hero.x < 170, '穿过山门门洞到石阶（没被两侧石墙卡住）', Q2.trace);
+ok(Q2.s.hero.x >= 795 && Q2.s.hero.x <= 860, '穿过山门门洞到石阶（没被两侧崖壁卡住）', Q2.trace);
 ok(Q2.stairSpeed > 0.6 && Q2.stairSpeed < 0.75, '石阶 + 晨雾确实减速', Q2.stairSpeed);
 await page.screenshot({ path: join(here, 'shots', 'story-stage-390.png') });
 
@@ -1315,7 +1319,14 @@ await page.evaluate(() => {
   F.caveTab('story');
   document.querySelector('#caveBody button[data-story="qixuan"]').click();
 });
-await page.waitForTimeout(120);
+await page.waitForFunction(() => {
+  const s = window.__FR.storyStage();
+  const sp = document.getElementById('dialogSpeaker');
+  const tx = document.getElementById('dialogText');
+  const want = window.MAP_STORIES.qixuan[0];
+  return s && s.active && s.replay === true && sp && tx &&
+    sp.textContent === want[0] && tx.textContent === want[1];
+}, null, { timeout: 10000 });
 const R0 = await page.evaluate(() => {
   const F = window.__FR;
   const s = F.storyStage();
