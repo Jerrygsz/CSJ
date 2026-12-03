@@ -473,6 +473,7 @@
     mats: ['m_yusui', 'm_hantie', 'm_lingmo', 'm_fuzhi'],
     boss: { kind: 'mo', name: '同门 陆师兄', hp: 2800, spd: 56, dmg: 17, r: 18, spr: 'luxiong', scale: 5.6 },
     reward: { stones: 260, mats: [['m_yusui', 2], ['m_hantie', 2], ['m_lingmo', 2]] },
+    intro: 'luxiong',
     outro: 'luxiong_out',
     clearTitle: '岔道已静',
     clearDesc: '人埋在岔道边的土里，剑收进储物袋。陈师姐醒来，什么都不记得。'

@@ -33,6 +33,20 @@
     { kind: 'reeds',   x: -340, y: 230,  w: 680, h: 90,  a: 0.18, name: '矿口荒草' }
   ];
 
+  // 黄枫谷·下山岔道：林密路窄，陈巧倩倒在草里，陆师兄正在解储物袋。
+  // 开场八句与收尾六句都直接读 MAP_STORIES.luxiong / luxiong_out，不另写台词。
+  var LX_ZONES = [
+    { kind: 'ground',  x: -340, y: -40,  w: 680, h: 900, speed: 0.94, name: '岔道土路' },
+    { kind: 'mist',    x: -340, y: -120, w: 680, h: 120, tint: '110,124,100', a: 0.18, name: '林间暮霭' },
+    { kind: 'bamboo',  x: -340, y: -300, w: 130, h: 400, speed: 0.80, name: '岔道密林·左' },
+    { kind: 'pine',    x: -300, y: -340, w: 190, h: 280, one: true, name: '岔道老松·左' },
+    { kind: 'pine',    x: 200,  y: -320, w: 180, h: 260, one: true, name: '岔道老松·右' },
+    { kind: 'bamboo',  x: 250,  y: -260, w: 120, h: 340, speed: 0.80, name: '岔道密林·右' },
+    { kind: 'reeds',   x: -340, y: 120,  w: 680, h: 90,  a: 0.18, name: '路旁荒草' },
+    { kind: 'boulder', x: -230, y: 70,   w: 110, h: 60,  seed: 2, name: '路旁卧石·左' },
+    { kind: 'boulder', x: 230,  y: 80,   w: 100, h: 56,  seed: 5, name: '路旁卧石·右' }
+  ];
+
   var STAGES = {
     qixuan: {
       canon: '第一卷·七玄门（第1~8章：五里沟少年入山、彩霞山落日、竹林—岩壁—炼骨崖入门试、'
@@ -1015,6 +1029,74 @@
         { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立回头' },
         { t: 'say', li: [11], label: '「灵猿。它知道这底下有什么」' },
         { t: 'fade', from: 0, to: 1, dur: 0.55, label: '收场' }
+      ]
+    },
+    luxiong: {
+      canon: '第二卷·黄枫谷支线（下山岔道救陈巧倩：陆师兄在林中劫财下药，韩立出手；地图 desc / clearDesc 与 MAP_STORIES 同源，属地图支线演绎，非原著逐字）',
+      title: '黄枫谷 · 下山岔道',
+      opaque: '#1b2118',
+      tone: 'dusk',
+      battleScenery: true,
+      zones: LX_ZONES,
+      actors: [
+        { id: 'hanli', x: 0,   y: 20,  dir: 1,  spr: 'hanli',     scale: 2.30, show: true },
+        { id: 'chen',  x: 65,  y: 20,  dir: 1,  spr: 'chenruyan', scale: 2.10, show: false },
+        { id: 'luxiong', x: 175, y: 10, dir: -1, spr: 'luxiong', scale: 2.50, show: false }
+      ],
+      steps: [
+        { t: 'weather', kind: 'mist', speed: 0.85, label: '林间暮霭' },
+        { t: 'fade', from: 1, to: 0, dur: 0.5, label: '入林' },
+        { t: 'say', li: [0], label: '林中一声闷响' },
+        { t: 'actor', who: 'chen', show: true, x: 65, y: 20, dir: 1, label: '陈巧倩倒在草里' },
+        { t: 'act', who: 'chen', anim: 'fall', dir: 1, dur: 0.9, label: '人已经软了' },
+        { t: 'say', li: [1], label: '内门弟子在解储物袋' },
+        { t: 'actor', who: 'luxiong', show: true, x: 175, y: 10, dir: -1, label: '陆师兄俯身' },
+        { t: 'act', who: 'luxiong', anim: 'pickup', dir: -1, dur: 0.9, label: '手停在储物袋上' },
+        { t: 'say', li: [2], label: '「谁？」' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.8, label: '韩立看清了人' },
+        { t: 'cam', dx: 80, dy: 0, dur: 0.9, label: '镜头推近' },
+        { t: 'say', li: [3], label: '陈巧倩，脸上泛红' },
+        { t: 'say', li: [4], label: '催情迷药' },
+        { t: 'act', who: 'luxiong', anim: 'threaten', dir: -1, dur: 0.9, label: '陆师兄抬眼' },
+        { t: 'say', li: [5], label: '「你一个药农，也敢管我的事？」' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.9, label: '韩立握紧剑柄' },
+        { t: 'say', li: [6], label: '这一次不能忍' },
+        { t: 'act', who: 'luxiong', anim: 'slash', dir: -1, dur: 0.9, label: '陆师兄拔剑' },
+        { t: 'prop', x: 190, y: 0, n: 'blade', s: 1.4, label: '新剑，鞘上挂着丹房牌子' },
+        { t: 'say', li: [7], label: '剑是新的，牌子还在' },
+        { t: 'fade', from: 0, to: 1, dur: 0.35, label: '动手' }
+      ]
+    },
+    luxiong_out: {
+      canon: '第二卷·黄枫谷支线收尾（陆师兄伏诛、储物袋散落、陈巧倩被喂药睡去、埋人收剑；与 clearDesc 同源）',
+      title: '黄枫谷 · 下山岔道',
+      opaque: '#1b2118',
+      tone: 'dusk',
+      zones: LX_ZONES,
+      actors: [
+        { id: 'hanli', x: 0,   y: 20,  dir: 1,  spr: 'hanli',     scale: 2.30, show: true },
+        { id: 'chen',  x: 65,  y: 20,  dir: 1,  spr: 'chenruyan', scale: 2.10, show: false },
+        { id: 'luxiong', x: 175, y: 10, dir: -1, spr: 'luxiong', scale: 2.50, show: false }
+      ],
+      steps: [
+        { t: 'weather', kind: 'clear', speed: 1, label: '岔道已静' },
+        { t: 'fade', from: 1, to: 0, dur: 0.5, label: '收剑' },
+        { t: 'actor', who: 'luxiong', show: true, x: 175, y: 10, dir: -1, label: '陆师兄倒在草里' },
+        { t: 'act', who: 'luxiong', anim: 'fall', dir: -1, dur: 0.9, label: '人已经没气了' },
+        { t: 'say', li: [0], label: '储物袋散开，灵药滚出来' },
+        { t: 'say', li: [1], label: '紫猴花、天灵果、玉髓芝' },
+        { t: 'actor', who: 'chen', show: true, x: 65, y: 20, dir: 1, label: '陈巧倩醒来' },
+        { t: 'act', who: 'chen', anim: 'sit', dir: 1, dur: 0.9, label: '眼神是散的' },
+        { t: 'act', who: 'hanli', anim: 'give', dir: 1, dur: 0.9, label: '喂下一粒丹药' },
+        { t: 'say', li: [2], label: '她睡过去' },
+        { t: 'say', li: [3], label: '这一夜的事，她不必记得' },
+        { t: 'act', who: 'hanli', anim: 'dig', dir: 1, dur: 1.0, label: '把人埋进岔道边的土里' },
+        { t: 'prop', x: 190, y: 0, n: 'blade', s: 1.4, label: '剑收进储物袋' },
+        { t: 'prop', x: 205, y: -4, n: 'token', s: 1.1, label: '丹房牌子摘下来' },
+        { t: 'say', li: [4], label: '人埋了，剑收了，牌子扔了' },
+        { t: 'prop', clear: true, label: '地上清空' },
+        { t: 'say', li: [5], label: '谷里少一个内门弟子' },
+        { t: 'fade', from: 0, to: 1, dur: 0.35, label: '收场' }
       ]
     },
     huangfeng: {
