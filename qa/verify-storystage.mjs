@@ -1152,8 +1152,8 @@ ok(/炼骨崖/.test(stories.qixuan[2][1]) && /麻绳/.test(stories.qixuan[3][1])
 ok(sandbox.window.StoryStage.blockedAt('qixuan', 600, -100) === true
    && sandbox.window.StoryStage.blockedAt('qixuan', 800, 0) === false,
    '山门左崖挡路，门洞留得出通道', null);
-ok(sandbox.window.StoryStage.blockedAt('houshan', 96, -120) === true
-   && sandbox.window.StoryStage.blockedAt('houshan', 245, 20) === false,
+ok(sandbox.window.StoryStage.blockedAt('houshan', 200, -120) === true
+   && sandbox.window.StoryStage.blockedAt('houshan', 170, 60) === false,
    '山径石壁挡路，山涧可走', null);
 
 // ---- 实机 ----
@@ -1243,9 +1243,9 @@ const H0 = await page.evaluate(() => {
   window.__FR.storyStageStart('houshan');
   return {
     s: window.__FR.storyStage(),
-    stream: window.StoryStage.speedAtRel(260, 20),
-    herb: window.StoryStage.speedAtRel(40, 50),
-    wall: window.StoryStage.blockedAt('houshan', 96, -120)
+    stream: window.StoryStage.speedAtRel(170, 60),
+    herb: window.StoryStage.speedAtRel(-100, 36),
+    wall: window.StoryStage.blockedAt('houshan', 200, -120)
   };
 });
 ok(H0.s && H0.s.active && H0.s.mapId === 'houshan' && H0.s.zones >= 7, '后山段落点与原著药庐 / 北麓区一致', H0.s);
