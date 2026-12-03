@@ -53,6 +53,25 @@
     { kind: 'mist',     x: -420, y: 60,  w: 1000, h: 170, tint: '132,124,110', a: 0.12, name: '矿尘' }
   ];
 
+  // 支线·越国京城皇宫：皇城底下的地宫，黑煞教在此血祭，教主就是越皇。
+  // 收尾七句直接读 MAP_STORIES.heisha_out；原著决战在皇城小竹林，本图按地图设定落在地宫。
+  var HE_ZONES = [
+    { kind: 'wall',      x: -420, y: -378, w: 1000, h: 470, name: '地宫石壁' },
+    { kind: 'floor',     x: -420, y: 60,   w: 1000, h: 800, speed: 0.96, name: '地宫石砖' },
+    { kind: 'ruin',      x: -420, y: -280, w: 250,  h: 260, block: true, name: '塌了半边的宫墙' },
+    { kind: 'post',      x: -210, y: -90,  w: 26,   h: 150, name: '盘龙柱·左' },
+    { kind: 'post',      x: 180,  y: -90,  w: 26,   h: 150, name: '盘龙柱·右' },
+    { kind: 'banner',    x: -160, y: -210, w: 50,   h: 190, red: true, name: '血幡·左' },
+    { kind: 'banner',    x: 150,  y: -210, w: 50,   h: 190, red: true, name: '血幡·右' },
+    { kind: 'bloodpool', x: -220, y: 100,  w: 440,  h: 130, a: 0.9,  name: '阵眼血水' },
+    { kind: 'blooddome', x: -180, y: -70,  w: 340,  h: 240, a: 0.85, name: '颠倒五行阵·血罩' },
+    { kind: 'candle',    x: -260, y: 62,   w: 100,  h: 30,  name: '白烛·左' },
+    { kind: 'candle',    x: 120,  y: 62,   w: 90,   h: 28,  name: '白烛·右' },
+    { kind: 'boulder',   x: -350, y: 180,  w: 110,  h: 60,  seed: 7,  name: '断石·左' },
+    { kind: 'boulder',   x: 150,  y: 190,  w: 120,  h: 66,  seed: 12, name: '断石·右' },
+    { kind: 'mist',      x: -420, y: 60,   w: 1000, h: 180, tint: '120,40,40', a: 0.10, name: '血气' }
+  ];
+
   // 黄枫谷·下山岔道：林密路窄，陈巧倩倒在草里，陆师兄正在解储物袋。
   // 开场八句与收尾六句都直接读 MAP_STORIES.luxiong / luxiong_out，不另写台词。
   var LX_ZONES = [
@@ -522,6 +541,45 @@
         { t: 'prop', who: 'hanli', n: null, label: '令牌收进储物袋' },
         { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.9, label: '把那只卵也收好' },
         { t: 'say', li: [4], label: '今日还不知有什么用。收着' },
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '收场' }
+      ]
+    },
+    heisha_out: {
+      canon: '第三卷·京城黑煞教（第324~327章：教主实为越皇，筑基后期；血光罩住皇城竹林，青白光幕托阵）。'
+        + '原著决战在皇城小竹林上空，本图按「皇宫地宫」地图设定收束；龙袍泡血、刘靖战死、钟卫娘拾符宝补击、'
+        + '虚天残图为游戏把后期道具归并到本关。',
+      title: '越国京城 · 皇宫地宫',
+      opaque: '#170d0e',
+      tone: 'night',
+      zones: HE_ZONES,
+      actors: [
+        { id: 'hanli',  x: -80, y: 110, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'zhong',  x: 130, y: 110, dir: -1, spr: 'nvxiu',  scale: 2.20, show: false },
+        { id: 'liujing', x: 85, y: 150, dir: 1,  spr: 'liujing', scale: 2.15, show: true, rot: -1.50 },
+        { id: 'yuehuang', x: -10, y: 150, dir: -1, spr: 'yuehuang', scale: 2.55, show: true, rot: 1.50 }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '地宫 · 血光未散' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '阵旗倒了一地' },
+        { t: 'say', li: [0], label: '地宫塌了半边，越皇尸身压在阵眼上' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立看着阵眼' },
+        { t: 'say', li: [1], label: '颠倒五行阵，绕着洞府' },
+        { t: 'actor', who: 'zhong', show: true, x: 130, y: 110, dir: -1, label: '钟卫娘从断墙后出来' },
+        { t: 'walk', who: 'zhong', to: [70, 110], speed: 54, dur: 1.2, label: '走到刘靖尸身旁' },
+        { t: 'act', who: 'zhong', anim: 'kneel', dir: -1, dur: 0.9, label: '蹲下去拾符宝' },
+        { t: 'say', li: [2], label: '刘靖被从背后穿了心' },
+        { t: 'prop', who: 'zhong', n: 'talisman', hand: 1, s: 1.7, label: '钟卫娘拾起刘靖遗下的符宝' },
+        { t: 'say', li: [3], label: '钟卫娘补上最后一击' },
+        { t: 'act', who: 'zhong', anim: 'slash', dir: -1, dur: 1.0, label: '符宝朝教主一斩' },
+        { t: 'say', li: [4], label: '刘靖。你这人一辈子不肯退' },
+        { t: 'prop', who: 'zhong', n: null, label: '符宝碎在血水里' },
+        { t: 'walk', who: 'hanli', to: [-20, 110], speed: 56, dur: 1.2, label: '走到越皇尸身旁' },
+        { t: 'act', who: 'hanli', anim: 'pickup', dir: 1, dur: 0.9, label: '翻出越皇的储物袋' },
+        { t: 'say', li: [5], label: '《玄阴经》残本，还有一角残图' },
+        { t: 'prop', x: 10, y: 96, n: 'map', s: 2.0, label: '一角酥了的残图摊在手里' },
+        { t: 'act', who: 'hanli', anim: 'read', dir: 1, dur: 1.0, label: '凑到烛火下辨认阵纹' },
+        { t: 'say', li: [6], label: '虚天残图，和古传送阵是一路' },
+        { t: 'prop', who: 'hanli', n: 'map', hand: 1, s: 1.6, label: '残图收进储物袋' },
         { t: 'fade', from: 0, to: 1, dur: 0.5, label: '收场' }
       ]
     },
