@@ -2893,14 +2893,17 @@
         + ' + 第767章（天南钟声、修士化惊虹、杀气先起）'
         + ' + 第768~769章（场中先起白罩；阴罗宗房宗主放十名血尸自爆，血沫爬壁成血罗罩，只困不伤、可困十元婴半日）'
         + ' + 第770~772章（禁制珠 / 飞剑 / 千重峰 / 乾蓝冰焰 / 紫罗天火全无效，青色灯焰炼的雷珠破罩）'
-        + ' + 第774~776章（乐上师燃九盏元明灯召圣禽青孔雀、陆夫人放铜甲炼尸）。考据锚：'
+        + ' + 第775章（乐上师以婴火点燃青铜古灯，九盏古灯排成品字，九朵灯焰汇成青焰，召出圣禽青孔雀）'
+        + ' + 第777~778章（陆夫人放数千铜甲炼尸，三具尸王已结丹；啼魂兽化巨猿吸尽尸气）'
+        + ' + 第779章（韩立以乾蓝冰焰与辟邪神雷灭杀陆夫人肉身与元婴）。考据锚：'
         + 'ch758 慕兰法士下书、约七日后再战；ch759 十场赌战同时开、各押百余名俘虏、'
         + '韩立因至阳上人与魏无涯各出一块庚精而参战；ch767 天南钟声一响、十道惊虹掠出、杀气先至；'
         + 'ch768 白罩先落、血尸自爆后血沫沿罩壁往上爬；ch769 血罗罩成形、阴罗宗房宗主所为、'
         + '十名血尸、只困不伤、可困元婴半日；ch770~772 诸般法宝与乾蓝冰焰、紫罗天火皆破不得，'
-        + '唯青色灯焰所炼雷珠可破；ch774~776 乐上师燃九盏元明灯、圣禽青孔雀自灯焰升起、'
-        + '陆夫人放出铜甲炼尸。抢灯与圣禽溃散（ch781~783）留给 outro（bianjie_out），'
-        + 'intro 收在「先杀陆夫人、再抢灯」这个钩子上。本段为实时场景演绎，跨四处地界连播。',
+        + '唯青色灯焰所炼雷珠可破；ch775 乐上师燃九盏元明灯、青孔雀自灯焰升起；'
+        + 'ch777~778 陆夫人放铜甲炼尸、啼魂兽吸尸气；ch779 韩立灭陆夫人。'
+        + '抢灯（ch780~781）与圣禽溃散、突兀人断后（ch781~783）留给 outro（bianjie_out），'
+        + 'intro 收在「先杀陆夫人、再动那盏灯」这个钩子上。本段为实时场景演绎，跨四处地界连播。',
       title: '天南 · 慕兰草原边界',
       // 四条 band，cam 依次 0 / 800 / 1600 / 2400
       // （屏幕位 ≈ 世界 x + 240 − cam.dx，每场取景带 [dx−240, dx+240]）。
@@ -3016,24 +3019,25 @@
         { t: 'fade', from: 0, to: 1, dur: 0.6, label: '裂口外又亮起一片青光' },
         { t: 'cam', dx: 2400, dy: 0, dur: 0.2, label: '镜头交到灯下' },
         { t: 'actor', who: 'hanli', x: 2210, y: 112, dir: 1, act: '', label: '韩立提剑走出裂口' },
-        { t: 'actor', who: 'lufuren', show: true, label: '陆夫人立在灯前' },
-        { t: 'actor', who: 'tongjia1', show: true, label: '一具铜甲炼尸踏血而来' },
-        { t: 'actor', who: 'tongjia2', show: true, label: '另一具跟在侧后' },
-        { t: 'actor', who: 'leshanshi', show: true, label: '乐上师立在灯架之后' },
+        { t: 'actor', who: 'leshanshi', show: true, label: '乐上师托着青铜古灯走到阵前' },
+        { t: 'actor', who: 'lufuren', show: true, label: '陆夫人立在法士阵后' },
         { t: 'weather', kind: 'mist', speed: 0.92, label: '血雾里混进青焰的冷光' },
-        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '九盏青灯同时燃起' },
-        { t: 'say', li: [24], label: '草原那头亮起九盏青灯' },
-        { t: 'say', li: [25], label: '元明灯，乐上师在召圣禽' },
-        { t: 'act', who: 'lufuren', anim: 'point', dur: 1.0, dir: -1, label: '陆夫人抬手一指' },
-        { t: 'say', li: [26], label: '两具铜甲炼尸挡在灯前' },
-        { t: 'say', li: [27], label: '天南的小辈，也配站在这里' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '九盏古灯同时燃起' },
+        { t: 'say', li: [24], label: '乐上师托起青铜古灯，九盏排成品字' },
+        { t: 'say', li: [25], label: '元明灯，慕兰的传承之宝' },
+        { t: 'actor', who: 'shengqin', show: true, label: '九朵灯焰汇成青焰，青孔雀在火里浮现' },
+        { t: 'say', li: [26], label: '青孔雀吸着火灵气现形' },
+        { t: 'act', who: 'leshanshi', anim: 'seal', dur: 1.1, dir: 1, label: '乐上师掐诀守住古灯' },
+        { t: 'say', li: [27], label: '圣禽被乐上师召来了' },
+        { t: 'actor', who: 'tongjia1', show: true, label: '一队铜甲炼尸从阵后踏出' },
+        { t: 'actor', who: 'tongjia2', show: true, label: '三具尸王走在最前' },
+        { t: 'act', who: 'lufuren', anim: 'point', dur: 1.0, dir: -1, label: '陆夫人抬手放出铜甲尸' },
+        { t: 'say', li: [28], label: '铜甲炼尸，为首三具尸王' },
         { t: 'act', who: 'hanli', anim: 'gaze', dur: 1.0, dir: -1, label: '韩立看清她的袍色' },
-        { t: 'say', li: [28], label: '阴罗宗的人，不是慕兰法士' },
-        { t: 'actor', who: 'shengqin', show: true, label: '青孔雀的影子从灯焰升起' },
-        { t: 'say', li: [29], label: '半片天都被那道影子压暗' },
+        { t: 'say', li: [29], label: '陆夫人，阴罗宗宗主的伴侣' },
+        { t: 'say', li: [30], label: '啼魂兽化巨猿吸尽尸气' },
         { t: 'act', who: 'hanli', anim: 'clench', dur: 0.9, dir: 1, label: '韩立握紧剑柄' },
-        { t: 'say', li: [30], label: '先杀陆夫人，再抢灯' },
-        { t: 'say', li: [31], label: '血水漫到脚边，九盏青灯一暗' },
+        { t: 'say', li: [31], label: '先杀陆夫人，再动那盏灯' },
         { t: 'fade', from: 0, to: 1, dur: 0.85, label: '收场，接陆夫人战' }
       ]
     }
