@@ -115,6 +115,20 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.26, top: '160,88,58', bot: '38,26,22', name: '暮色压海' }
   ];
 
+  // 乱星海·天星城：租来的洞府，颠倒五行阵护府，雪灵水与天火液备齐，闭死关。
+  // 开场四句直接读 MAP_STORIES.jiedan。
+  var JD_ZONES = [
+    { kind: 'cavern',   x: -420, y: -378, w: 1000, h: 900, ceil: 300, seed: 7, name: '租来的石室' },
+    { kind: 'rockfloor', x: -420, y: 20,  w: 1000, h: 820, speed: 0.96, name: '石室地面' },
+    { kind: 'stoneDoor', x: 120, y: -170, w: 160,  h: 250, pale: true, name: '石门' },
+    { kind: 'wardome',  x: -250, y: -120, w: 500,  h: 330, five: true, a: 0.9, name: '颠倒五行阵' },
+    { kind: 'stonelamp', x: -280, y: -40, w: 36,   h: 72,  name: '石灯·左' },
+    { kind: 'stonelamp', x: 260,  y: -40, w: 36,   h: 72,  name: '石灯·右' },
+    { kind: 'table',    x: -90,  y: 80,   w: 100,  h: 34,  block: true, name: '石桌' },
+    { kind: 'boulder',  x: -330, y: 110,  w: 120,  h: 64,  seed: 3, name: '石墩' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 150, tint: '120,140,120', a: 0.10, name: '石室寒气' }
+  ];
+
   // 黄枫谷·下山岔道：林密路窄，陈巧倩倒在草里，陆师兄正在解储物袋。
   // 开场八句与收尾六句都直接读 MAP_STORIES.luxiong / luxiong_out，不另写台词。
   var LX_ZONES = [
@@ -711,6 +725,33 @@
         { t: 'say', li: [3], label: '降尘丹洗髓，颠倒五行阵护法' },
         { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.8, label: '该走了' },
         { t: 'fade', from: 0, to: 1, dur: 0.5, label: '收场' }
+      ]
+    },
+    jiedan: {
+      canon: '第四卷·第376章「必须服用雪灵水与天火液，否则结丹率远低于百分之一」；第386章海猿岛坐四年一无所成；'
+        + '第363章颠倒五行阵五色光幕。闭府六十年与结丹成败交给破境判定，本场只演「石门落下之前」。',
+      title: '天星城 · 租来的洞府',
+      opaque: '#0f1110',
+      tone: 'cave',
+      zones: JD_ZONES,
+      actors: [
+        { id: 'hanli', x: -20, y: 110, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '石室 · 阵纹初亮' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '石室里没有昼夜' },
+        { t: 'say', li: [0], label: '天星城，租来的一间洞府' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立环视石室' },
+        { t: 'walk', who: 'hanli', to: [-60, 110], speed: 58, dur: 1.2, label: '走到石桌前' },
+        { t: 'prop', x: -115, y: 62, n: 'bottle', s: 1.7, label: '雪灵水，透明如水' },
+        { t: 'prop', x: -55,  y: 70, n: 'bottle', s: 1.7, label: '天火液，装在另一只瓶里' },
+        { t: 'say', li: [1], label: '雪灵水与天火液，各一份' },
+        { t: 'act', who: 'hanli', anim: 'pickup', dir: 1, dur: 0.8, label: '把两只瓶子摆正' },
+        { t: 'say', li: [2], label: '这回换条路走' },
+        { t: 'act', who: 'hanli', anim: 'sit', dir: 1, dur: 1.0, label: '在石桌前盘膝坐下' },
+        { t: 'say', li: [3], label: '石门落下，阵纹一亮即暗' },
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, dur: 1.2, label: '闭目' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '石门落下' }
       ]
     },
     wagang: {
