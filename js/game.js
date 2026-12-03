@@ -11811,6 +11811,16 @@
       const askBreak = (key === 'zhuji_out_ask');
       const outroKey = 'outro:' + key;
       if (!askBreak && storySeen(outroKey)) { finishMap(m); return; }
+      // 收场同样可以走主画布剧情层：只要 STAGES 里给这个 key 铺了布景
+      // （目前是 bianjie_out）。没铺段的图照旧 showLines，一遍对话进结算。
+      const stageOutro = window.StoryStage && window.StoryStage.canPlay(key)
+        && window.StoryStage.available()
+        && (window.StoryStage.force || !(window.__CSJ_QA__ || (typeof navigator !== 'undefined' && navigator.webdriver)))
+        && !G.storyMute;
+      if (stageOutro) {
+        window.StoryStage.start(key, lines, () => { storyMarkSeen(outroKey); finishMap(m); });
+        return;
+      }
       G.state = 'dialog';
       // 「已备齐破境之物」分支：播完询问对白后，让玩家自己选「进阶 / 暂不进阶」
       const onEnd = askBreak

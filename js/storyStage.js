@@ -2914,27 +2914,39 @@
         // ── 场一：天南大营 ──
         { kind: 'ground', x: -420, y: -378, w: 1000, h: 900, lit: 1, speed: 0.98, grass: true, name: '草原大营地面' },
         { kind: 'house', x: -170, y: -132, w: 210, h: 100, fill: '#6e5a3f', roof: '#4a3c2a', block: true, name: '中军帐' },
+        { kind: 'barricade', x: -30, y: 70, w: 120, h: 26, block: true, name: '营前拒马' },
         { kind: 'banner', x: -280, y: -196, w: 56, h: 168, red: true, name: '天南军旗' },
-        { kind: 'crate', x: -360, y: 44, w: 130, h: 36, name: '军械筐' },
+        { kind: 'crate', x: -360, y: 44, w: 130, h: 36, block: true, name: '军械筐' },
+        { kind: 'crate', x: 110, y: 150, w: 80, h: 40, block: true, name: '军械箱' },
 
         // ── 场二：阵前 · 白罩与血变 ──
         { kind: 'ground', x: 560, y: -378, w: 1000, h: 900, lit: 1, speed: 0.97, grass: true, name: '阵前草地' },
         { kind: 'stele', x: 700, y: 20, w: 30, h: 92, block: true, name: '两军分界石碑' },
+        { kind: 'barricade', x: 880, y: 130, w: 120, h: 26, block: true, name: '阵前拒马' },
         { kind: 'banner', x: 620, y: -200, w: 52, h: 160, red: true, name: '天南阵旗' },
         { kind: 'banner', x: 1260, y: -196, w: 54, h: 166, dark: true, name: '慕兰黑旗' },
         { kind: 'blooddome', x: 690, y: -150, w: 360, h: 340, hidden: true, a: 0, hole: 0, name: '血罗罩·阵前' },
 
         // ── 场三：血罗罩内 ──
         { kind: 'ground', x: 1360, y: -378, w: 1000, h: 900, lit: 1, speed: 0.96, grass: true, blood: true, name: '罩内草地' },
+        { kind: 'mist', x: 1360, y: 120, w: 620, h: 240, tint: '96,54,48', a: 0.34, name: '罩内血雾·下' },
         { kind: 'blooddome', x: 1370, y: -190, w: 620, h: 460, hidden: true, a: 1, hole: 0, name: '血罗罩·罩内' },
         { kind: 'banner', x: 2200, y: -150, w: 56, h: 160, broken: true, name: '折断的天南阵旗' },
         { kind: 'boulder', x: 2280, y: 40, w: 120, h: 90, block: true, seed: 4, name: '草原巨石' },
 
         // ── 场四：陆夫人 · 九盏元明灯 ──
-        { kind: 'ground', x: 2160, y: -378, w: 1000, h: 900, lit: 1, speed: 0.95, grass: true, blood: true, name: '灯下草地' },
-        { kind: 'lamprack', x: 2390, y: -200, w: 250, h: 300, name: '九盏元明灯' },
-        { kind: 'banner', x: 2600, y: -200, w: 60, h: 180, dark: true, name: '慕兰法旗' },
-        { kind: 'boulder', x: 2700, y: 60, w: 140, h: 100, block: true, seed: 7, name: '灯下黑石' }
+        // 布景顺序：草地 → 暮色天幕（盖住上半截）→ 地平线尘雾 → 血水 → 灯架 → 巨猿影
+        { kind: 'ground', x: 2050, y: -378, w: 1200, h: 900, lit: 0.9, speed: 0.95, grass: true, blood: true, name: '灯下草地' },
+        { kind: 'inkbg', x: 2050, y: -378, w: 1200, h: 390, mode: 'dusk', moonX: 0.18, moonY: 0.16, blend: '118,124,90', name: '暮色天幕' },
+        { kind: 'duskmask', x: 2050, y: -30, w: 1200, h: 570, a: 0.42, top: '18,24,26', bot: '10,12,9', name: '暮色压地' },
+        { kind: 'mist', x: 2050, y: -60, w: 1200, h: 90, tint: '122,106,86', a: 0.30, name: '地平线尘雾' },
+        { kind: 'bloodpool', x: 2150, y: 190, w: 470, h: 150, hazard: true, name: '灯下血水' },
+        { kind: 'lamprack', x: 2370, y: -210, w: 150, h: 290, block: true, hazard: true, name: '九盏元明灯' },
+        { kind: 'beastshadow', x: 2110, y: -40, w: 180, h: 230, a: 0, name: '啼魂兽·巨猿影' },
+        { kind: 'spiritburst', x: 2380, y: -270, w: 150, h: 150, a: 0, hidden: true, name: '青焰·圣禽现形' },
+        { kind: 'reeds', x: 2050, y: 250, w: 1200, h: 115, a: 0.88, name: '前景草丛' },
+        { kind: 'banner', x: 2175, y: -200, w: 60, h: 180, dark: true, name: '慕兰法旗' },
+        { kind: 'boulder', x: 2600, y: 60, w: 140, h: 100, block: true, seed: 7, name: '灯下黑石' }
       ],
       actors: [
         { id: 'hanli', x: -40, y: 112, dir: 1, spr: 'hanli', scale: 2.30, show: true },
@@ -2965,6 +2977,27 @@
         { t: 'act', who: 'zhiyang', anim: 'seal', dur: 1.1, dir: 1, label: '至阳抬手压住案角' },
         { t: 'say', li: [6], label: '钟声一响，十场同时开' },
         { t: 'prop', clear: true, label: '战书收起' },
+        // 大营试手：帐前拒马是硬阻挡，军械箱也挡；两人只走位过招，不放弹道。
+        // 起点用韩立/传令当前站位，避免入戏时瞬移；人物尺寸在 0.35 秒内缓到战斗尺寸。
+        { t: 'duel', dur: 6.0, phase: 'ground', label: '大营 · 帐前试手',
+          bounds: { x0: -210, x1: 210, y0: 10, y1: 240 },
+          units: [
+            { who: 'hanli', r: 16, spd: 210, side: 'a', aura: 'wood', scale: 3.00,
+              keys: [{ t: 0, x: 20, y: 112 }, { t: 1.4, x: -60, y: 150 }, { t: 2.6, x: -70, y: 100 },
+                     { t: 4.0, x: 30, y: 130 }, { t: 5.4, x: -40, y: 175 }],
+              atk: [{ t: 2.8, dir: 1 }, { t: 4.9, dir: 1 }] },
+            { who: 'guard', r: 15, spd: 190, side: 'a', aura: 'metal', scale: 2.80,
+              keys: [{ t: 0, x: 60, y: 112 }, { t: 1.4, x: 40, y: 80 }, { t: 2.8, x: -30, y: 130 },
+                     { t: 4.4, x: 60, y: 190 }, { t: 5.6, x: 130, y: 120 }],
+              atk: [{ t: 3.6, dir: -1 }, { t: 5.1, dir: -1 }] }
+          ],
+          fx: [
+            { t: 1.9, type: 'dust', x: 36, y: 86, life: 0.7 },
+            { t: 2.8, type: 'slash', x: -58, y: 90, dir: 1, color: '#7ECE96' },
+            { t: 3.6, type: 'slash', x: -74, y: 142, dir: -1, color: '#E2E8EE' },
+            { t: 4.9, type: 'slash', x: 34, y: 122, dir: 1, color: '#7ECE96' }
+          ] },
+        { t: 'actor', who: 'guard', show: false, label: '传令退到帐后' },
         { t: 'say', li: [7], label: '袖里飞剑先按住' },
 
         // ── 场二：阵前 · 白罩 ──
@@ -2979,6 +3012,9 @@
         { t: 'zone', name: '血罗罩·阵前', show: true, label: '场子中央先起一层白罩' },
         { t: 'say', li: [9], label: '白罩罩下来，壁上如有如无' },
         { t: 'say', li: [10], label: '先困人，不动手' },
+        // 传令从阵外跟进来，先站到分界石侧后；入罩后不突兀出现。
+        { t: 'actor', who: 'guard', show: true, x: 560, y: 112, dir: 1, label: '天南传令从阵外跟进' },
+        { t: 'walk', who: 'guard', to: [660, 112], speed: 82, dur: 1.2, label: '守在分界石侧后' },
         { t: 'walk', who: 'hanli', to: [830, 112], speed: 68, dur: 1.6, label: '韩立踏进罩里' },
         { t: 'act', who: 'mo2', anim: 'throw', dur: 1.1, dir: -1, label: '黑袍法士袖口一抖' },
         { t: 'say', li: [11], label: '袖里飞出十几只储物袋' },
@@ -2990,6 +3026,38 @@
         { t: 'say', li: [14], label: '血罗罩，只困不伤' },
         { t: 'act', who: 'hanli', anim: 'palm', dur: 0.9, dir: 1, label: '韩立一掌拍上罩壁' },
         { t: 'say', li: [15], label: '十场赌战同时封死' },
+        // 白罩内地面战：黑袍法士 mo2 对韩立，传令 guard 侧翼。
+        // 石碑与阵前拒马都是硬阻挡，弹道会被石碑吃掉。
+        { t: 'duel', dur: 7.0, phase: 'ground', label: '阵前 · 白罩内战',
+          bounds: { x0: 600, x1: 1020, y0: 30, y1: 220 },
+          units: [
+            { who: 'hanli', r: 16, spd: 220, side: 'a', aura: 'wood', scale: 2.90,
+              keys: [{ t: 0, x: 830, y: 112 }, { t: 1.2, x: 760, y: 110 }, { t: 2.2, x: 800, y: 130 },
+                     { t: 3.0, x: 850, y: 110 }, { t: 4.2, x: 820, y: 180 }, { t: 5.8, x: 760, y: 140 }],
+              atk: [{ t: 2.4, dir: 1 }, { t: 3.1, dir: 1 }, { t: 4.6, dir: 1 }] },
+            { who: 'mo2', r: 16, spd: 205, side: 'b', aura: 'demon', scale: 2.90,
+              keys: [{ t: 0, x: 930, y: 110 }, { t: 1.4, x: 860, y: 60 }, { t: 2.6, x: 700, y: 60 },
+                     { t: 3.2, x: 840, y: 100 }, { t: 4.2, x: 930, y: 160 }, { t: 6.0, x: 990, y: 110 }],
+              atk: [{ t: 2.8, dir: -1 }, { t: 3.5, dir: -1 }, { t: 5.2, dir: -1 }] },
+            { who: 'guard', r: 15, spd: 200, side: 'a', aura: 'metal', scale: 2.70,
+              keys: [{ t: 0, x: 660, y: 112 }, { t: 1.8, x: 740, y: 160 }, { t: 3.4, x: 860, y: 180 },
+                     { t: 5.2, x: 700, y: 140 }],
+              atk: [{ t: 4.2, dir: 1 }] }
+          ],
+          shots: [
+            { t: 0.8, x: 1000, y: 80, ang: 2.83, spd: 280, r: 4, color: '#807494', side: 'b' },
+            { t: 2.2, x: 780, y: 150, ang: -0.34, spd: 300, r: 3.5, color: '#7ECE96', side: 'a' },
+            { t: 4.0, x: 740, y: 60, ang: 0.98, spd: 270, r: 4, color: '#807494', side: 'b' },
+            { t: 5.0, x: 700, y: 140, ang: 0.10, spd: 300, r: 3.5, color: '#E2E8EE', side: 'a' }
+          ],
+          fx: [
+            { t: 2.0, type: 'dust', x: 744, y: 62, life: 0.75 },
+            { t: 2.4, type: 'slash', x: 794, y: 120, dir: 1, color: '#7ECE96' },
+            { t: 2.8, type: 'slash', x: 806, y: 84, dir: -1, color: '#807494' },
+            { t: 3.1, type: 'slash', x: 844, y: 100, dir: 1, color: '#7ECE96' },
+            { t: 4.6, type: 'slash', x: 816, y: 168, dir: 1, color: '#7ECE96' }
+          ] },
+        { t: 'actor', who: 'mo2', show: false, label: '黑袍法士退进血雾' },
 
         // ── 场三：血罗罩内 ──
         { t: 'fade', from: 0, to: 1, dur: 0.55, label: '罩里罩外只剩血色' },
@@ -3002,6 +3070,42 @@
         { t: 'weather', kind: 'mist', speed: 0.88, label: '罩里起了一层血雾' },
         { t: 'fade', from: 1, to: 0, dur: 0.7, label: '禁制一件件砸上去' },
         { t: 'say', li: [16], label: '禁制珠飞剑千重峰轮着上' },
+        // 罩内改空中战：血壁之内不限足下，韩立木、传令金、慕兰法士阴。
+        // 只保留外圈包围盒，不做地面阻挡；三层托浮在血雾里分色。
+        { t: 'duel', dur: 8.0, phase: 'air', label: '血罗罩内 · 御器缠斗',
+          bounds: { x0: 1400, x1: 1810, y0: -180, y1: 250 },
+          units: [
+            { who: 'hanli', r: 16, spd: 300, side: 'a', aura: 'wood', scale: 3.00,
+              keys: [{ t: 0, x: 1580, y: 112 }, { t: 1.8, x: 1560, y: 10 }, { t: 3.6, x: 1585, y: -85 },
+                     { t: 5.4, x: 1660, y: 20 }, { t: 7.2, x: 1560, y: 110 }],
+              atk: [{ t: 2.6, dir: 1 }, { t: 5.6, dir: 1 }] },
+            { who: 'guard', r: 15, spd: 235, side: 'a', aura: 'metal', scale: 2.80,
+              keys: [{ t: 0, x: 1790, y: 112 }, { t: 1.8, x: 1720, y: 40 }, { t: 3.6, x: 1620, y: -60 },
+                     { t: 5.4, x: 1500, y: 60 }, { t: 7.0, x: 1760, y: 100 }],
+              atk: [{ t: 3.8, dir: -1 }, { t: 6.2, dir: 1 }] },
+            { who: 'guixiu', r: 16, spd: 260, side: 'b', aura: 'demon', scale: 2.90,
+              keys: [{ t: 0, x: 1740, y: 110 }, { t: 1.8, x: 1700, y: -40 }, { t: 3.6, x: 1625, y: -75 },
+                     { t: 5.4, x: 1640, y: -40 }, { t: 7.2, x: 1740, y: 90 }],
+              atk: [{ t: 3.0, dir: -1 }, { t: 5.0, dir: -1 }, { t: 7.1, dir: -1 }] }
+          ],
+          shots: [
+            { t: 1.0, x: 1800, y: 40, ang: 2.85, spd: 300, r: 4, color: '#807494', side: 'b' },
+            { t: 2.4, x: 1500, y: 130, ang: -0.79, spd: 330, r: 3.5, color: '#7ECE96', side: 'a' },
+            { t: 3.8, x: 1620, y: -60, ang: -0.51, spd: 320, r: 3.5, color: '#E2E8EE', side: 'a' },
+            { t: 5.0, x: 1640, y: -40, ang: 2.52, spd: 300, r: 4, color: '#807494', side: 'b' },
+            { t: 6.4, x: 1660, y: 20, ang: 0.72, spd: 330, r: 3.5, color: '#7ECE96', side: 'a' }
+          ],
+          fx: [
+            { t: 1.4, type: 'wind', x: 1660, y: -10, dir: 1 },
+            { t: 3.0, type: 'slash', x: 1712, y: -52, dir: -1, color: '#807494' },
+            { t: 3.8, type: 'slash', x: 1626, y: -72, dir: 1, color: '#E2E8EE' },
+            { t: 5.0, type: 'slash', x: 1650, y: -28, dir: -1, color: '#807494' },
+            { t: 5.8, type: 'wind', x: 1580, y: 30, dir: -1 },
+            { t: 7.1, type: 'slash', x: 1740, y: 78, dir: -1, color: '#807494' }
+          ] },
+        { t: 'actor', who: 'hanli', x: 1580, y: 112, dir: 1, label: '韩立落回罩心' },
+        { t: 'actor', who: 'guard', x: 1790, y: 112, dir: -1, label: '传令退到角落' },
+        { t: 'actor', who: 'guixiu', x: 1740, y: 110, dir: -1, label: '法士退回罩壁' },
         { t: 'act', who: 'hanli', anim: 'flame', dur: 1.2, dir: 1, label: '紫罗天火贴住罩壁' },
         { t: 'say', li: [17], label: '紫罗天火也不行' },
         { t: 'prop', who: 'hanli', n: 'thunderball', hand: 1, s: 1, label: '掌心扣着一枚雷珠' },
@@ -3016,29 +3120,288 @@
         { t: 'say', li: [23], label: '十场里，我这一场先破' },
 
         // ── 场四：陆夫人 · 九盏元明灯 ──
-        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '裂口外又亮起一片青光' },
-        { t: 'cam', dx: 2400, dy: 0, dur: 0.2, label: '镜头交到灯下' },
-        { t: 'actor', who: 'hanli', x: 2210, y: 112, dir: 1, act: '', label: '韩立提剑走出裂口' },
-        { t: 'actor', who: 'leshanshi', show: true, label: '乐上师托着青铜古灯走到阵前' },
-        { t: 'actor', who: 'lufuren', show: true, label: '陆夫人立在法士阵后' },
-        { t: 'weather', kind: 'mist', speed: 0.92, label: '血雾里混进青焰的冷光' },
-        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '九盏古灯同时燃起' },
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '裂口外透进一片青光' },
+        { t: 'tone', v: 'dusk', label: '暮色压下来' },
+        { t: 'cam', dx: 2360, dy: 0, dur: 0.55, label: '镜头交到灯下' },
+        { t: 'actor', who: 'hanli', x: 2195, y: 112, dir: 1, act: '', label: '韩立提剑走出裂口' },
+        { t: 'actor', who: 'leshanshi', show: true, x: 2530, y: 110, dir: -1, label: '乐上师立在灯架前' },
+        { t: 'prop', who: 'leshanshi', n: 'bronzelamp', hand: 1, ho: 3, dy: 2, s: 1.7, label: '乐上师掌中托起青铜古灯' },
+        { t: 'weather', kind: 'mist', speed: 0.92, label: '血雾压着地面走' },
+        { t: 'fade', from: 1, to: 0, dur: 0.75, label: '九盏古灯同时燃起' },
         { t: 'say', li: [24], label: '乐上师托起青铜古灯，九盏排成品字' },
-        { t: 'say', li: [25], label: '元明灯，慕兰的传承之宝' },
-        { t: 'actor', who: 'shengqin', show: true, label: '九朵灯焰汇成青焰，青孔雀在火里浮现' },
+        { t: 'cam', dx: 2390, dy: 0, dur: 2.4, label: '镜头缓缓推过九盏灯' },
+        { t: 'say', li: [25], label: '元明灯，慕兰族的传承之宝' },
+        { t: 'zone', name: '青焰·圣禽现形', show: true, a: 1, label: '九朵灯焰汇成青焰' },
+        { t: 'actor', who: 'shengqin', show: true, x: 2445, y: -230, label: '青孔雀在火里浮现' },
+        { t: 'walk', who: 'shengqin', to: [2445, -282], speed: 26, dur: 1.6, label: '青孔雀自灯焰里升起' },
         { t: 'say', li: [26], label: '青孔雀吸着火灵气现形' },
-        { t: 'act', who: 'leshanshi', anim: 'seal', dur: 1.1, dir: 1, label: '乐上师掐诀守住古灯' },
+        { t: 'act', who: 'leshanshi', anim: 'seal', dur: 1.2, dir: -1, label: '乐上师掐诀守住古灯' },
         { t: 'say', li: [27], label: '圣禽被乐上师召来了' },
-        { t: 'actor', who: 'tongjia1', show: true, label: '一队铜甲炼尸从阵后踏出' },
-        { t: 'actor', who: 'tongjia2', show: true, label: '三具尸王走在最前' },
-        { t: 'act', who: 'lufuren', anim: 'point', dur: 1.0, dir: -1, label: '陆夫人抬手放出铜甲尸' },
+        { t: 'actor', who: 'lufuren', show: true, x: 2345, y: 110, dir: -1, label: '陆夫人从阵后走出' },
+        { t: 'actor', who: 'tongjia1', show: true, x: 2260, y: 110, dir: -1, label: '一队铜甲炼尸踏着血水' },
+        { t: 'actor', who: 'tongjia2', show: true, x: 2300, y: 108, dir: -1, label: '三具尸王走在最前' },
+        { t: 'act', who: 'lufuren', anim: 'point', dur: 1.1, dir: -1, label: '陆夫人抬手放出铜甲尸' },
         { t: 'say', li: [28], label: '铜甲炼尸，为首三具尸王' },
-        { t: 'act', who: 'hanli', anim: 'gaze', dur: 1.0, dir: -1, label: '韩立看清她的袍色' },
+        // 灯下守灯战：四拍「拉角 → 断势 → 破中 → 灯前合围」。
+        // 关键帧用「短促位移 + 同点停留」做出出招前的顿感，不再是全程匀速漂移；
+        // 尸王一具被血池拖住、一具从灯侧绕后，最后一拍才形成夹击。
+        // 灯楼是硬阻挡 + 灯焰危险区，血池是危险区（踏进去会被弹开、拖慢）。
+        { t: 'duel', dur: 8.0, phase: 'ground', label: '灯下 · 守灯',
+          bounds: { x0: 2150, x1: 2600, y0: 30, y1: 230 },
+          units: [
+            { who: 'hanli', r: 16, spd: 225, side: 'a', aura: 'wood', scale: 2.90,
+              keys: [{ t: 0, x: 2195, y: 112 }, { t: 1.2, x: 2228, y: 118 },
+                     { t: 2.2, x: 2265, y: 138 }, { t: 2.8, x: 2265, y: 138 },
+                     { t: 3.05, x: 2295, y: 165 }, { t: 3.8, x: 2295, y: 165 },
+                     { t: 4.25, x: 2340, y: 145 }, { t: 5.2, x: 2340, y: 145 },
+                     { t: 5.7, x: 2385, y: 145 }, { t: 6.8, x: 2385, y: 145 },
+                     { t: 7.05, x: 2395, y: 150 }, { t: 8.0, x: 2395, y: 150 }],
+              atk: [{ t: 3.65, dir: 1, color: '#7ECE96' }, { t: 5.0, dir: 1, color: '#7ECE96' },
+                    { t: 7.2, dir: 1, color: '#7ECE96' }] },
+            { who: 'lufuren', r: 16, spd: 210, side: 'b', aura: 'demon', scale: 2.90,
+              keys: [{ t: 0, x: 2345, y: 110 }, { t: 1.2, x: 2360, y: 145 },
+                     { t: 3.2, x: 2360, y: 145 }, { t: 3.9, x: 2405, y: 135 },
+                     { t: 4.8, x: 2415, y: 130 }, { t: 6.2, x: 2430, y: 120 },
+                     { t: 8.0, x: 2430, y: 120 }],
+              atk: [{ t: 1.6, dir: -1, color: '#807494' }, { t: 5.9, dir: -1, color: '#807494' }] },
+            { who: 'tongjia1', r: 15, spd: 190, side: 'b', aura: 'earth', scale: 2.70,
+              keys: [{ t: 0, x: 2260, y: 110 }, { t: 1.35, x: 2295, y: 130 },
+                     { t: 1.85, x: 2295, y: 130 }, { t: 2.55, x: 2315, y: 160 },
+                     { t: 3.1, x: 2315, y: 160 }, { t: 3.45, x: 2335, y: 196 },
+                     { t: 4.9, x: 2335, y: 196 }, { t: 5.4, x: 2355, y: 175 },
+                     { t: 6.4, x: 2350, y: 170 }, { t: 8.0, x: 2350, y: 170 }],
+              atk: [{ t: 1.9, dir: -1, color: '#C6AA70' }, { t: 6.6, dir: 1, color: '#C6AA70' }] },
+            { who: 'tongjia2', r: 15, spd: 185, side: 'b', aura: 'earth', scale: 2.70,
+              keys: [{ t: 0, x: 2300, y: 108 }, { t: 1.2, x: 2230, y: 165 },
+                     { t: 2.6, x: 2230, y: 165 }, { t: 2.9, x: 2245, y: 170 },
+                     { t: 3.4, x: 2245, y: 205 }, { t: 4.4, x: 2335, y: 228 },
+                     { t: 5.2, x: 2390, y: 215 }, { t: 6.3, x: 2410, y: 200 }, { t: 6.7, x: 2425, y: 168 },
+                     { t: 8.0, x: 2440, y: 180 }],
+              atk: [{ t: 3.2, dir: 1, color: '#C6AA70' }, { t: 7.0, dir: -1, color: '#C6AA70' }] }
+          ],
+          shots: [
+            { t: 1.4, x: 2360, y: 145, ang: -3.00, spd: 300, r: 4, color: '#807494', side: 'b' },
+            { t: 4.9, x: 2342, y: 148, ang: -0.24, spd: 330, r: 3.5, color: '#7ECE96', side: 'a' },
+            { t: 5.4, x: 2420, y: 126, ang: 2.86, spd: 290, r: 4, color: '#807494', side: 'b' }
+          ],
+          fx: [
+            { t: 1.9, type: 'slash', x: 2280, y: 140, dir: -1, color: '#C6AA70' },
+            { t: 3.65, type: 'slash', x: 2320, y: 178, dir: 1, color: '#7ECE96' },
+            { t: 4.25, type: 'wind', x: 2332, y: 148, dir: 1 },
+            { t: 5.0, type: 'slash', x: 2360, y: 142, dir: 1, color: '#7ECE96' },
+            { t: 6.3, type: 'slash', x: 2410, y: 132, dir: 1, color: '#807494' },
+            { t: 7.0, type: 'slash', x: 2420, y: 166, dir: -1, color: '#C6AA70' }
+          ] },
+        { t: 'act', who: 'hanli', anim: 'gaze', dur: 1.0, dir: 1, label: '韩立看清她的袍色' },
         { t: 'say', li: [29], label: '陆夫人，阴罗宗宗主的伴侣' },
+        { t: 'zone', name: '啼魂兽·巨猿影', show: true, a: 0.42, label: '啼魂兽化出黑色巨猿' },
         { t: 'say', li: [30], label: '啼魂兽化巨猿吸尽尸气' },
         { t: 'act', who: 'hanli', anim: 'clench', dur: 0.9, dir: 1, label: '韩立握紧剑柄' },
         { t: 'say', li: [31], label: '先杀陆夫人，再动那盏灯' },
         { t: 'fade', from: 0, to: 1, dur: 0.85, label: '收场，接陆夫人战' }
+      ]
+    },
+
+    // 战后收场（ch779~783）：陆夫人化冰 → 傀儡人引开乐上师 → 黑红大手抢灯 →
+    // 九灯灭 → 圣禽溃散 → 突兀人断后。这一段的画面以前只是压在战斗地图上的对白，
+    // 现在是独立的一镜夜戏：血色草地、九盏将灭的青灯、远山与骑队。
+    // 坐标取一段 480 宽的 band（cam 0），与 bianjie 场四同一套竖向口径。
+    bianjie_out: {
+      canon: '原著第五卷·慕兰边界。第779章（陆夫人肉身化冰、元婴灭于辟邪神雷）'
+        + ' + 第780~781章（太真七修不支、韩立以傀儡人与变异噬金虫引开乐上师、'
+        + '黑红大手抢走元明灯主灯、九灯全灭、圣禽灵力流失后被阴阳双魔扑至自爆）'
+        + ' + 第782~783章（阴罗宗宗主怒吼、突兀人断慕兰后路、双方罢战）。'
+        + '本段为实时场景演绎：intro 收在「先杀陆夫人、再动那盏灯」，抢灯与断后全部落在这一镜。',
+      title: '慕兰草原 · 战后',
+      opaque: '#0d1117',
+      tone: 'night',
+      zones: [
+        { kind: 'ground', x: -420, y: -378, w: 1000, h: 900, lit: 0.8, speed: 0.95, grass: true, blood: true, name: '灯下草地' },
+        { kind: 'inkbg', x: -420, y: -378, w: 1000, h: 400, mode: 'night', moonX: 0.30, moonY: 0.18, blend: '50,56,44', name: '夜色天幕' },
+        { kind: 'duskmask', x: -420, y: -30, w: 1000, h: 560, a: 0.30, top: '12,18,24', bot: '8,10,8', name: '夜色压地' },
+        { kind: 'mist', x: -420, y: -60, w: 1000, h: 90, tint: '58,68,78', a: 0.34, name: '地平线夜雾' },
+        { kind: 'bloodpool', x: -260, y: 190, w: 470, h: 150, hazard: true, name: '灯下血水' },
+        { kind: 'lamprack', x: -10, y: -210, w: 170, h: 290, block: true, hazard: true, name: '九盏元明灯' },
+        { kind: 'icestatue', x: -150, y: -70, w: 90, h: 180, a: 0.9, name: '陆夫人·冰像' },
+        { kind: 'demonhand', x: -30, y: -390, w: 240, h: 330, a: 0, hidden: true, name: '黑红大手' },
+        { kind: 'spiritburst', x: 20, y: -300, w: 180, h: 160, a: 0, hidden: true, name: '青焰·圣禽溃散' },
+        { kind: 'cavalry', x: 60, y: -40, w: 330, h: 120, a: 0, hidden: true, name: '突兀人骑队' },
+        { kind: 'reeds', x: -420, y: 300, w: 1000, h: 100, a: 0.85, name: '前景草丛' },
+        { kind: 'banner', x: 185, y: -200, w: 60, h: 180, dark: true, name: '慕兰法旗' },
+        { kind: 'boulder', x: -250, y: 70, w: 140, h: 100, block: true, seed: 7, name: '灯下黑石' }
+      ],
+      actors: [
+        { id: 'hanli', x: -190, y: 112, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        { id: 'leshanshi', x: 90, y: 110, dir: -1, spr: 'leshanshi', scale: 2.50, show: true },
+        { id: 'shengqin', x: 100, y: -250, dir: 1, spr: 'shengqin', scale: 3.20, show: false },
+        { id: 'mo2', x: -230, y: 110, dir: 1, spr: 'mo2', scale: 2.40, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '战后 · 血水未干' },
+        { t: 'weather', kind: 'mist', speed: 0.86, label: '夜雾压着灯焰' },
+        { t: 'say', li: [0], label: '陆夫人的肉身化成冰像' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dur: 1.1, dir: -1, label: '韩立看着灯下的冰像' },
+        { t: 'say', li: [1], label: '太真七修撑不住了，灯得我来动' },
+        { t: 'actor', who: 'mo2', show: true, x: -230, y: 110, dir: 1, label: '一道傀儡人影子从暗处抢出' },
+        { t: 'walk', who: 'mo2', to: [-60, 110], speed: 220, dur: 0.9, label: '傀儡人扑向灯架' },
+        { t: 'walk', who: 'leshanshi', to: [165, 110], speed: 110, dur: 1.4, label: '乐上师被引开' },
+        // 守灯战：傀儡人 mo2 与乐上师在灯架前短促换手。
+        // 灯楼硬挡、灯焰与脚下血水都是危险区，抢灯路线会被逼着绕开。
+        { t: 'duel', dur: 6.0, phase: 'ground', label: '守灯 · 傀儡夺灯',
+          bounds: { x0: -220, x1: 220, y0: 30, y1: 230 },
+          units: [
+            { who: 'mo2', r: 15, spd: 210, side: 'b', aura: 'demon', scale: 2.70,
+              keys: [{ t: 0, x: -60, y: 110 }, { t: 1.4, x: 20, y: 60 }, { t: 2.8, x: 60, y: 140 },
+                     { t: 4.2, x: -40, y: 150 }, { t: 5.4, x: 20, y: 100 }],
+              atk: [{ t: 2.2, dir: 1 }, { t: 4.6, dir: -1 }] },
+            { who: 'leshanshi', r: 16, spd: 195, side: 'a', aura: 'fire', scale: 2.80,
+              keys: [{ t: 0, x: 165, y: 110 }, { t: 1.6, x: 120, y: 60 }, { t: 3.0, x: 60, y: 130 },
+                     { t: 4.4, x: 150, y: 160 }, { t: 5.6, x: 100, y: 120 }],
+              atk: [{ t: 1.6, dir: -1 }, { t: 3.8, dir: -1 }] }
+          ],
+          shots: [
+            { t: 0.8, x: 165, y: 110, ang: 3.14, spd: 300, r: 4, color: '#E07E5C', side: 'a' },
+            { t: 2.0, x: 20, y: 60, ang: 0.00, spd: 290, r: 4, color: '#807494', side: 'b' },
+            { t: 3.6, x: 60, y: 130, ang: 2.94, spd: 300, r: 4, color: '#E07E5C', side: 'a' },
+            { t: 4.8, x: -40, y: 150, ang: 0.05, spd: 280, r: 4, color: '#807494', side: 'b' }
+          ],
+          fx: [
+            { t: 1.2, type: 'dust', x: 30, y: 92, life: 0.7 },
+            { t: 1.6, type: 'slash', x: 118, y: 48, dir: -1, color: '#E07E5C' },
+            { t: 2.2, type: 'slash', x: 32, y: 72, dir: 1, color: '#807494' },
+            { t: 3.8, type: 'slash', x: 72, y: 120, dir: -1, color: '#E07E5C' }
+          ] },
+        { t: 'zone', name: '黑红大手', show: true, a: 0.96, label: '黑红大手从雷光里探下' },
+        { t: 'zone', name: '九盏元明灯', out: 1, label: '主灯被一把捞走' },
+        { t: 'say', li: [2], label: '傀儡人引开乐上师，黑红大手抢走主灯' },
+        { t: 'zone', name: '九盏元明灯', out: 9, lit: 0.35, label: '九盏灯焰同时熄灭' },
+        { t: 'say', li: [3], label: '灯一离手，九盏灯焰全灭' },
+        { t: 'zone', name: '黑红大手', a: 0.22, label: '黑红大手没入雷光' },
+        { t: 'actor', who: 'shengqin', show: true, x: 100, y: -250, label: '青孔雀在灯焰里现形' },
+        { t: 'zone', name: '青焰·圣禽溃散', show: true, a: 1, label: '圣禽的灵力炸成青光' },
+        { t: 'say', li: [4], label: '圣禽溃散' },
+        { t: 'actor', who: 'shengqin', show: false, label: '青孔雀在青光里散了' },
+        { t: 'zone', name: '青焰·圣禽溃散', a: 0.16, label: '青光散尽' },
+        { t: 'cam', dx: 110, dy: 0, dur: 1.8, label: '镜头转向草原尽头' },
+        { t: 'zone', name: '突兀人骑队', show: true, a: 0.92, label: '突兀人的骑队抄到后路' },
+        { t: 'say', li: [5], label: '突兀人断了慕兰后路' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    // ── 战斗原型（非正式剧情）───────────────────────────────
+    // 目的：先让「打斗」在剧情层里成立，再谈接 bianjie。
+    //   · 地面带（cam 0）：草场 + 两块真挡路的巨石。人按关键帧走位，
+    //     每帧做「圆 vs 阻挡矩形」推出与「圆 vs 圆」分离 —— 石头会真的把人挡住，
+    //     两个敌人也不会叠在主角身上。
+    //   · 空中带（cam 820）：云上天幕，无阻挡，四人自由穿插，靠分离约束不穿模。
+    // 入口由文件末尾的 ?demo=combat 临时挂载，不进任何正式场次。
+    combat_demo: {
+      canon: '战斗原型（非正式剧情）：地面借石走位 / 空中自由机动；确认后再接入 bianjie。',
+      title: '战斗原型 · 地面 / 空中',
+      opaque: '#0b0e12',
+      tone: 'dusk',
+      zones: [
+        // 地面带：暮色草场
+        { kind: 'ground', x: -280, y: -230, w: 620, h: 900, grass: true, name: '草场地面' },
+        { kind: 'inkbg', x: -280, y: -430, w: 620, h: 320, mode: 'dusk', moonX: 0.28, moonY: 0.20, blend: '62,66,52', name: '暮色天幕' },
+        { kind: 'mist', x: -280, y: -96, w: 620, h: 84, tint: '64,72,60', a: 0.30, name: '地平线薄雾' },
+        { kind: 'boulder', x: -74, y: -14, w: 148, h: 110, block: true, seed: 5, name: '挡路巨石' },
+        { kind: 'boulder', x: 148, y: 116, w: 104, h: 82, block: true, seed: 11, name: '半埋石' },
+        { kind: 'banner', x: -242, y: -176, w: 54, h: 158, dark: true, name: '断旗' },
+        { kind: 'reeds', x: -280, y: 286, w: 620, h: 92, a: 0.80, name: '前景草丛' },
+        // 空中带：第二 band（cam 820），云海 + 夜色，不放任何 block
+        { kind: 'inkbg', x: 552, y: -500, w: 620, h: 640, mode: 'night', moonX: 0.24, moonY: 0.16, moonR: 0.05, blend: '52,58,66', name: '云上天幕' },
+        { kind: 'mist', x: 552, y: -190, w: 620, h: 500, tint: '76,90,104', a: 0.72, name: '云海' },
+        { kind: 'mist', x: 552, y: -260, w: 620, h: 110, tint: '64,78,92', a: 0.30, name: '高云' },
+        { kind: 'mist', x: 552, y: 180, w: 620, h: 900, tint: '44,54,66', a: 0.88, name: '下层云海' }
+      ],
+      actors: [
+        { id: 'hanli', x: -150, y: 118, dir: 1, spr: 'hanli', scale: 3.00, show: true },
+        { id: 'g1', x: 152, y: 58, dir: -1, spr: 'bandit', scale: 2.75, show: true },
+        { id: 'g2', x: 108, y: 222, dir: -1, spr: 'bandit', scale: 2.70, show: true },
+        // 空中四人（x 已落在第二 band 内，地面镜头下在画面外）
+        { id: 'a1', x: 910, y: -106, dir: -1, spr: 'assassin', scale: 2.85, show: true },
+        { id: 'a2', x: 946, y: 170, dir: -1, spr: 'blacklord', scale: 2.90, show: true },
+        { id: 'a3', x: 812, y: -252, dir: -1, spr: 'disciple', scale: 2.80, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '原型 · 地面' },
+        { t: 'weather', kind: 'mist', speed: 0.90, label: '暮色草场，两块巨石' },
+        { t: 'wait', dur: 0.5, label: '起手' },
+        // 地面：g1 直线冲主角，路线穿过巨石 → 被右缘挡住并沿石面下滑；
+        // g2 从右下抄近身，靠分离约束不叠到主角身上；弹道一发打石、一发擦过。
+        { t: 'duel', dur: 9.2, phase: 'ground',
+          units: [
+            { who: 'hanli', r: 15, spd: 235, side: 'a',
+              keys: [{ t: 0, x: -150, y: 118 }, { t: 1.8, x: -118, y: 62 }, { t: 3.2, x: -136, y: 150 },
+                     { t: 4.6, x: -56, y: 164 }, { t: 6.2, x: -118, y: 118 }, { t: 8.0, x: -168, y: 150 }],
+              atk: [{ t: 3.7, dir: 1 }, { t: 6.5, dir: 1 }] },
+            { who: 'g1', r: 14, spd: 200, side: 'b',
+              keys: [{ t: 0, x: 152, y: 58 }, { t: 1.6, x: 0, y: 42 }, { t: 3.4, x: -110, y: 152 },
+                     { t: 5.2, x: -74, y: 120 }, { t: 7.0, x: -126, y: 158 }],
+              atk: [{ t: 4.4, dir: -1 }, { t: 7.2, dir: -1 }] },
+            { who: 'g2', r: 14, spd: 190, side: 'b',
+              keys: [{ t: 0, x: 108, y: 222 }, { t: 1.8, x: 6, y: 206 }, { t: 3.6, x: -86, y: 150 },
+                     { t: 5.4, x: -142, y: 112 }, { t: 7.4, x: -96, y: 176 }],
+              atk: [{ t: 5.6, dir: -1 }] }
+          ],
+          shots: [
+            { t: 0.9, x: 150, y: 58, ang: 3.02, spd: 250, r: 4, color: '#e0a050', side: 'b' },   // 打向主角，先撞巨石
+            { t: 2.6, x: 20, y: 206, ang: 3.93, spd: 230, r: 4, color: '#e0a050', side: 'b' },   // 从石下掠过
+            { t: 5.9, x: -80, y: 128, ang: -2.88, spd: 260, r: 4, color: '#e0a050', side: 'b' }
+          ],
+          fx: [
+            { t: 1.42, type: 'ring', x: 88, y: 58, color: '#e0a050', life: 0.80 },
+            { t: 1.42, type: 'spark', x: 88, y: 58, color: '#e0a050', life: 0.55 },
+            { t: 1.45, type: 'dust', x: 88, y: 58, life: 1.00 },                       // 撞上石面的一脚
+            { t: 1.70, type: 'dust', x: 86, y: 62, life: 0.90 },
+            { t: 3.75, type: 'slash', x: -118, y: 128, dir: 1, color: '#bfe9ff' },
+            { t: 4.45, type: 'slash', x: -95, y: 125, dir: -1, color: '#ffb060' },
+            { t: 5.6, type: 'slash', x: -132, y: 120, dir: -1, color: '#ffb060' },
+            { t: 6.5, type: 'slash', x: -100, y: 130, dir: 1, color: '#bfe9ff' }
+          ] },
+        { t: 'cam', dx: 820, dy: -20, dur: 1.6, label: '镜头摇向空中' },
+        { t: 'tone', v: 'night', label: '入夜 · 云上' },
+        { t: 'weather', kind: 'mist', speed: 0.86, label: '云海翻涌' },
+        // 空中：无阻挡，四人按大跨度关键帧自由穿插；分离约束保证两两不穿模。
+        { t: 'duel', dur: 9.6, phase: 'air', bounds: { x0: 600, x1: 1040, y0: -340, y1: 300 },
+          units: [
+            { who: 'hanli', r: 14, spd: 300, side: 'a', aura: 'wood',
+              keys: [{ t: 0, x: 760, y: 90 }, { t: 1.8, x: 862, y: -46 }, { t: 3.4, x: 772, y: -178 },
+                     { t: 5.2, x: 922, y: -38 }, { t: 7.0, x: 838, y: 126 }, { t: 8.8, x: 968, y: -104 }],
+              atk: [{ t: 3.6, dir: 1 }, { t: 7.1, dir: 1 }] },
+            { who: 'a1', r: 14, spd: 235, side: 'b', aura: 'demon',
+              keys: [{ t: 0, x: 910, y: -106 }, { t: 1.6, x: 792, y: -146 }, { t: 3.2, x: 708, y: -58 },
+                     { t: 4.8, x: 858, y: 44 }, { t: 6.6, x: 962, y: -62 }, { t: 8.4, x: 780, y: -132 }],
+              atk: [{ t: 3.0, dir: -1 }, { t: 6.4, dir: -1 }] },
+            { who: 'a2', r: 14, spd: 215, side: 'b', aura: 'fire',
+              keys: [{ t: 0, x: 946, y: 170 }, { t: 1.8, x: 860, y: 114 }, { t: 3.4, x: 926, y: -16 },
+                     { t: 5.0, x: 790, y: 58 }, { t: 7.2, x: 716, y: 168 }, { t: 9.0, x: 916, y: 128 }],
+              atk: [{ t: 5.0, dir: -1 }] },
+            { who: 'a3', r: 13, spd: 250, side: 'b', aura: 'metal',
+              keys: [{ t: 0, x: 812, y: -252 }, { t: 1.8, x: 932, y: -196 }, { t: 3.6, x: 1010, y: -118 },
+                     { t: 5.4, x: 940, y: -36 }, { t: 7.4, x: 808, y: -96 }, { t: 9.2, x: 966, y: -212 }],
+              atk: [{ t: 7.5, dir: -1 }] }
+          ],
+          shots: [
+            { t: 1.0, x: 910, y: -106, ang: 2.55, spd: 300, r: 4, color: '#9ad8ff', side: 'b' },
+            { t: 2.2, x: 946, y: 170, ang: -2.40, spd: 310, r: 4, color: '#9ad8ff', side: 'b' },
+            { t: 3.1, x: 812, y: -252, ang: 1.90, spd: 290, r: 4, color: '#9ad8ff', side: 'b' },
+            { t: 4.2, x: 830, y: -40, ang: 0.10, spd: 360, r: 3.5, color: '#ffffff', side: 'a' },
+            { t: 5.6, x: 900, y: 0, ang: 2.60, spd: 300, r: 4, color: '#9ad8ff', side: 'b' },
+            { t: 6.6, x: 850, y: 110, ang: 0.15, spd: 360, r: 3.5, color: '#ffffff', side: 'a' },
+            { t: 7.8, x: 960, y: -120, ang: 2.90, spd: 320, r: 4, color: '#9ad8ff', side: 'b' }
+          ],
+          fx: [
+            { t: 1.5, type: 'wind', x: 860, y: -20, dir: -1 },
+            { t: 3.0, type: 'slash', x: 792, y: -158, dir: -1, color: '#9ad8ff' },
+            { t: 3.6, type: 'slash', x: 790, y: -170, dir: 1, color: '#ffffff' },
+            { t: 5.0, type: 'slash', x: 810, y: 50, dir: -1, color: '#9ad8ff' },
+            { t: 5.8, type: 'wind', x: 900, y: 10, dir: 1 },
+            { t: 7.1, type: 'slash', x: 850, y: 115, dir: 1, color: '#ffffff' },
+            { t: 7.5, type: 'slash', x: 810, y: -96, dir: -1, color: '#ffb060' }
+          ] },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '原型收场' }
       ]
     }
   };
@@ -3072,6 +3435,9 @@
     skip: skip,
     tick: tick,
     state: state,
+    duel: duelProbe,
+    // 灵气托浮配色表（属性 key → 主色/亮核/说明），接 bianjie 时直接取用
+    auras: function () { return JSON.parse(JSON.stringify(DUEL_AURA)); },
     // 剧情布景战斗背板：把 zones 直接画进主画布（世界坐标系，主画布已 translate 到世界）。
     // 用于「剧情演完紧接着战斗」的图（battleScenery: true）：战斗不再打在地图原生地形上，
     // 而是沿用剧情动画里的同一片布景 —— 该小范围战斗的就小地图，按原著口径。
@@ -3284,6 +3650,458 @@
     f.showLines(lines, function () { next(); }, 'stage:' + P.mapId + ':' + i);
   }
 
+  // ── duel：剧情层里的「真打斗」原型 ─────────────────────────
+  // 只给 combat_demo 用；正式场次不动。每个单位按 keys 关键帧走位，
+  // 每帧做「圆 vs 阻挡矩形」推出 + 「圆 vs 圆」分离，再写回舞台演员。
+
+  // 灵气托浮配色表：属性 key → 主色 / 亮核 / 对应功法与 bianjie 用法。
+  // 只用于空中战的脚下托浮；地面战不画灵光，只留落地影。
+  // 后面接 bianjie 时，角色/单位只写 aura:'wood' 这样的 key，颜色统一从这里取。
+  var DUEL_AURA = {
+    wood:    { name: '木',    rgb: '126,206,150', core: '216,246,218', hex: '#7ECE96', note: '长春功 · 木灵根 / 草木生气' },
+    fire:    { name: '火',    rgb: '224,126,92',  core: '255,216,182', hex: '#E07E5C', note: '火系法术 · 魔焰 / 慕兰火法' },
+    metal:   { name: '金',    rgb: '226,232,238', core: '255,255,255', hex: '#E2E8EE', note: '剑修 · 金刃 / 太白剑气' },
+    water:   { name: '水',    rgb: '118,176,214', core: '208,238,250', hex: '#76B0D6', note: '水遁 · 寒焰 / 冰属性法术' },
+    earth:   { name: '土',    rgb: '198,170,112', core: '242,226,186', hex: '#C6AA70', note: '土遁 · 御土 / 突兀人萨满' },
+    demon:   { name: '魔/阴', rgb: '128,116,148', core: '200,188,220', hex: '#807494', note: '魔道 · 阴罗宗 / 幽冥鬼气' },
+    thunder: { name: '雷',    rgb: '168,142,222', core: '232,218,255', hex: '#A88EDE', note: '雷法 · 辟邪神雷 / 天雷子' },
+    wind:    { name: '风',    rgb: '150,204,196', core: '222,246,240', hex: '#96CCC4', note: '风遁 · 罗烟步 / 御风术' }
+  };
+
+  function duelTarget(u, t) {
+    var ks = u.keys;
+    if (!ks || !ks.length) return { x: u.x, y: u.y };
+    if (t <= ks[0].t) return ks[0];
+    for (var i = 1; i < ks.length; i++) {
+      if (t <= ks[i].t) {
+        var a = ks[i - 1], b = ks[i];
+        var k = (t - a.t) / Math.max(0.001, b.t - a.t);
+        return { x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k) };
+      }
+    }
+    return ks[ks.length - 1];
+  }
+
+  function duelPushOut(u) {
+    if (!P) return;
+    for (var i = 0; i < P.zones.length; i++) {
+      var z = P.zones[i];
+      if (z.block) {
+        var nx = clamp(u.x, z.x, z.x + z.w);
+        var ny = clamp(u.y, z.y, z.y + z.h);
+        var dx = u.x - nx, dy = u.y - ny;
+        var d2 = dx * dx + dy * dy;
+        if (d2 < u.r * u.r) {
+          if (d2 > 0.0001) {
+            var d = Math.sqrt(d2);
+            u.x = nx + dx / d * (u.r + 0.01);
+            u.y = ny + dy / d * (u.r + 0.01);
+          } else {
+            // 圆心已在矩形内：朝最近的一条边推出去
+            var l = u.x - z.x, rr = z.x + z.w - u.x, tp = u.y - z.y, bt = z.y + z.h - u.y;
+            var m = Math.min(l, rr, tp, bt);
+            if (m === l) u.x = z.x - u.r;
+            else if (m === rr) u.x = z.x + z.w + u.r;
+            else if (m === tp) u.y = z.y - u.r;
+            else u.y = z.y + z.h + u.r;
+          }
+        }
+      }
+      // 危险区（血水 / 灯焰）：不做硬推，免得把人从另一侧推回同伴身上；
+      // 只拖慢半拍 + 出灼烧/血纹，身体仍由圆与圆分离约束，不穿模。
+      if (z.hazard) {
+        var hx = clamp(u.x, z.x, z.x + z.w);
+        var hy = clamp(u.y, z.y, z.y + z.h);
+        var hdx = u.x - hx, hdy = u.y - hy;
+        var hd2 = hdx * hdx + hdy * hdy;
+        var mar = u.r + 5;
+        if (hd2 < mar * mar) {
+          u.slowT = Math.max(u.slowT || 0, 0.55);
+          var D = P.duel;
+          u.haz = u.haz || {};
+          if (D && (!u.haz[i] || D.t - u.haz[i] > 0.9)) {
+            u.haz[i] = D.t;
+            var hc = z.hazColor || (z.kind === 'bloodpool' ? '#e07060' : '#8fd8e0');
+            D.fx.push({ type: 'ring', x: u.x, y: u.y + 8, color: hc, life: 0.55, maxlife: 0.55 });
+            D.fx.push({ type: 'spark', x: u.x, y: u.y + 6, color: hc, life: 0.3, maxlife: 0.3 });
+          }
+        }
+      }
+    }
+  }
+
+  function duelSeparate(list) {
+    // 多推几轮：贴在同一块石头 / 危险区边上的两个人，会被墙推回彼此身上，
+    // 两轮不够（实测还差 0.6px）。六轮能把这种夹缝收敛到零重叠。
+    for (var pass = 0; pass < 6; pass++) {
+      for (var i = 0; i < list.length; i++) {
+        for (var j = i + 1; j < list.length; j++) {
+          var a = list[i], b = list[j];
+          var dx = b.x - a.x, dy = b.y - a.y;
+          var rr = a.r + b.r, d2 = dx * dx + dy * dy;
+          if (d2 >= rr * rr) continue;
+          var d = Math.sqrt(d2), push = (rr - d) * 0.5 + 0.08;
+          if (d < 0.001) { dx = 1; dy = 0; d = 1; push = rr * 0.5; }
+          dx /= d; dy /= d;
+          a.x -= dx * push; a.y -= dy * push;
+          b.x += dx * push; b.y += dy * push;
+        }
+      }
+      for (var k = 0; k < list.length; k++) duelPushOut(list[k]);
+    }
+  }
+
+  function duelStart(s) {
+    if (!P) return;
+    var D = { s: s, t: 0, phase: s.phase || 'ground', units: [], shots: [], fx: [], fired: {}, zapped: 0,
+      auraA: 0, recovering: false, recoverT: 0 };
+    for (var i = 0; i < (s.units || []).length; i++) {
+      var ud = s.units[i], a = actor(ud.who);
+      if (!a) continue;
+      var k0 = (ud.keys && ud.keys[0]) || { x: a.x, y: a.y };
+      var u = {
+        who: ud.who, r: ud.r || 10, spd: ud.spd || 210, side: ud.side || 'b',
+        aura: ud.aura || null,
+        scale0: a.scale || 1.6, scale: ud.scale || a.scale || 1.6, scaleA: 0,
+        keys: ud.keys || [], atk: ud.atk || [],
+        x: k0.x, y: k0.y, px: k0.x, py: k0.y,
+        dir: (function () {
+          var k1 = ud.keys && ud.keys[1];
+          if (!k1) return a.dir || 1;
+          return k1.x < k0.x ? -1 : 1;
+        })(), moving: false, acted: {}, slowT: 0, haz: {}
+      };
+      // 碰撞半径跟精灵实际宽度走：mo2 这类宽袍精灵比韩立宽一截，
+      // 仍用固定 16 会在近身时露出像素边缘互相压住。
+      var sp = (window.Sprites || {})[a.spr || ud.who];
+      if (sp && sp.width) u.r = Math.max(u.r, Math.min(24, sp.width * u.scale * 0.5));
+      // 不从目标尺寸硬切：先保持原尺寸，入戏 0.35 秒内缓到战斗尺寸，收尾再缓回去。
+      a.show = true; a.scale = u.scale0; a.x = u.x; a.y = u.y;
+      a.dir = ud.dir || u.dir; a.moving = false; a.act = ''; a.actT = 0;
+      D.units.push(u);
+    }
+    P.duel = D;
+  }
+
+  function duelAdvance(s, dt) {
+    var D = P && P.duel;
+    if (!D) return true;
+    D.t += dt;
+    var t = D.t, i, u;
+    // 收尾：不把放大的人一寸切回原尺寸，用 0.38 秒缓落；灵气同步收干净。
+    if (D.recovering) {
+      D.recoverT += dt;
+      var rk = ease(Math.min(1, D.recoverT / 0.38));
+      D.auraA = Math.max(0, 1 - rk);
+      for (i = 0; i < D.units.length; i++) {
+        var ru = D.units[i], ra = actor(ru.who);
+        if (ra) { ra.scale = lerp(ru.scale, ru.scale0, rk); ra.moving = false; }
+      }
+      if (D.recoverT >= 0.38) { duelRestore(); return true; }
+      return false;
+    }
+    D.auraA = Math.min(1, D.auraA + dt / 0.4);
+    for (i = 0; i < D.units.length; i++) {
+      u = D.units[i];
+      u.px = u.x; u.py = u.y;
+      var tg = duelTarget(u, t);
+      var dx = tg.x - u.x, dy = tg.y - u.y, d = Math.hypot(dx, dy);
+      if (u.slowT > 0) u.slowT = Math.max(0, u.slowT - dt);
+      if (d > 1.2) {
+        var step = Math.min(d, u.spd * (u.slowT > 0 ? 0.55 : 1) * dt);
+        u.x += dx / d * step; u.y += dy / d * step;
+        if (Math.abs(dx) > 0.5) u.dir = dx < 0 ? -1 : 1;
+        u.moving = step > 0.35;
+      } else u.moving = false;
+      if (D.phase === 'air' && s.bounds) {
+        u.x = clamp(u.x, s.bounds.x0, s.bounds.x1);
+        u.y = clamp(u.y, s.bounds.y0, s.bounds.y1);
+      }
+      duelPushOut(u);
+    }
+    duelSeparate(D.units);
+    for (i = 0; i < D.units.length; i++) {
+      u = D.units[i];
+      var a = actor(u.who);
+      if (!a) continue;
+      var bob = (D.phase === 'air') ? Math.sin((P.clock || 0) * 2.3 + i * 1.7) * 3.5 : 0;
+      u.scaleA = Math.min(1, u.scaleA + dt / 0.35);
+      a.scale = lerp(u.scale0, u.scale, ease(u.scaleA));
+      a.x = u.x; a.y = u.y + bob; a.dir = u.dir; a.moving = u.moving;
+      if (u.moving) a.gait = (a.gait || 0) + dt * 9.5;
+    }
+    // 出招：到点就在身前补一道刀光，不等到命中才给反馈
+    for (i = 0; i < D.units.length; i++) {
+      u = D.units[i];
+      for (var ai = 0; ai < u.atk.length; ai++) {
+        var at = u.atk[ai];
+        if (t < at.t || u.acted[ai]) continue;
+        u.acted[ai] = 1;
+        var dir = at.dir || u.dir;
+        D.fx.push({ type: 'slash', x: u.x + dir * 9, y: u.y - 12, dir: dir,
+          color: at.color || (D.phase === 'air' ? '#bfe9ff' : '#ffd9a0'), life: 0.24, maxlife: 0.24 });
+      }
+    }
+    for (var si = 0; si < (s.shots || []).length; si++) {
+      var sd = s.shots[si], sk = 's' + si;
+      if (t < sd.t || D.fired[sk]) continue;
+      D.fired[sk] = 1;
+      D.shots.push({ x: sd.x, y: sd.y,
+        vx: Math.cos(sd.ang) * (sd.spd || 240), vy: Math.sin(sd.ang) * (sd.spd || 240),
+        r: sd.r || 4, life: sd.life || 3, color: sd.color || '#ffb060', side: sd.side || 'b' });
+    }
+    for (var fi = 0; fi < (s.fx || []).length; fi++) {
+      var fd = s.fx[fi], fk = 'f' + fi;
+      if (t < fd.t || D.fired[fk]) continue;
+      D.fired[fk] = 1;
+      D.fx.push({ type: fd.type || 'spark', x: fd.x, y: fd.y, dir: fd.dir || 1,
+        color: fd.color || '#cfd8ff', life: fd.life || 0.5, maxlife: fd.life || 0.5 });
+    }
+    // 弹道：撞石先炸，再判人；两侧都吃分离，不会穿模
+    for (i = D.shots.length - 1; i >= 0; i--) {
+      var b = D.shots[i];
+      b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
+      var hit = false;
+      for (var zi = 0; zi < P.zones.length; zi++) {
+        var z = P.zones[zi];
+        if (z.block && hitRect(b.x, b.y, b.r, z)) { hit = true; break; }
+      }
+      if (hit) {
+        D.zapped++;
+        D.fx.push({ type: 'spark', x: b.x, y: b.y, color: b.color, life: 0.26, maxlife: 0.26 });
+        D.shots.splice(i, 1); continue;
+      }
+      for (var ui = 0; ui < D.units.length; ui++) {
+        var tu = D.units[ui];
+        if (tu.side === b.side) continue;
+        if (Math.hypot(tu.x - b.x, tu.y - b.y) < tu.r + b.r) {
+          D.fx.push({ type: 'hit', x: b.x, y: b.y, color: b.color, life: 0.3, maxlife: 0.3 });
+          D.shots.splice(i, 1); hit = true; break;
+        }
+      }
+      if (hit) continue;
+      if (b.life <= 0 || b.x < -400 || b.x > 1400 || b.y < -700 || b.y > 700) D.shots.splice(i, 1);
+    }
+    for (i = D.fx.length - 1; i >= 0; i--) {
+      D.fx[i].life -= dt;
+      if (D.fx[i].life <= 0) D.fx.splice(i, 1);
+    }
+    if (t >= (s.dur || 6)) {
+      D.recovering = true; D.recoverT = 0;
+      for (i = 0; i < D.units.length; i++) {
+        var ea = actor(D.units[i].who);
+        if (ea) ea.moving = false;
+      }
+      return false;
+    }
+    return false;
+  }
+
+  function duelRestore() {
+    var D = P && P.duel;
+    if (!D) return;
+    for (var i = 0; i < D.units.length; i++) {
+      var a = actor(D.units[i].who);
+      if (a && D.units[i].scale0) a.scale = D.units[i].scale0;
+      if (a) { a.moving = false; a.x = D.units[i].x; a.y = D.units[i].y; }
+    }
+  }
+
+  // 空中托浮：一层极淡椭圆 + 两道慢转细弧 + 三点缓移灵屑。
+  // 刻意不做大光晕：中心低 alpha、边缘收干净，靠细线与慢动读“灵气在流”。
+  function duelDrawAuras(g) {
+    var D = P && P.duel;
+    if (!D) return;
+    var A = D.auraA == null ? 1 : D.auraA;
+    if (A <= 0.01) return;
+    var clock = P.clock || 0;
+    for (var i = 0; i < D.units.length; i++) {
+      var u = D.units[i];
+      if (!u.aura) continue;
+      var a = actor(u.who);
+      if (!a || !a.show) continue;
+      var c = (window.Sprites || {})[a.spr || u.who];
+      var sc = a.scale || 1.6, ch = (c ? c.height : 14) * sc;
+      var x = sx(u.x, g), y = sy(u.y, g) + ch * 0.5 + 2;
+      if (x < -70 || x > P.view.w + 70 || y < -60 || y > P.view.h + 80) continue;
+      var pal = DUEL_AURA[u.aura] || DUEL_AURA.wood;
+      var ph = clock * 0.55 + i * 1.9;
+      var rx = ch * 0.40 + Math.sin(ph * 0.7) * 1.3, ry = rx * 0.32;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(1, 0.36);
+      var grd = ctx.createRadialGradient(0, 0, rx * 0.12, 0, 0, rx);
+      grd.addColorStop(0, 'rgba(' + pal.rgb + ',' + (0.28 * A).toFixed(3) + ')');
+      grd.addColorStop(0.58, 'rgba(' + pal.rgb + ',' + (0.13 * A).toFixed(3) + ')');
+      grd.addColorStop(1, 'rgba(' + pal.rgb + ',0)');
+      ctx.fillStyle = grd;
+      ctx.beginPath(); ctx.arc(0, 0, rx, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = 0.48 * A;
+      ctx.strokeStyle = 'rgba(' + pal.rgb + ',.95)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(0, 0, rx * 0.76, ph, ph + 1.45); ctx.stroke();
+      ctx.globalAlpha = 0.24 * A;
+      ctx.beginPath(); ctx.arc(0, 0, rx * 0.94, -ph * 1.25, -ph * 1.25 + 1.05); ctx.stroke();
+      ctx.restore();
+      for (var j = 0; j < 3; j++) {
+        var ang = ph * 0.75 + j * 2.094;
+        var mx = x + Math.cos(ang) * rx * 0.82;
+        var my = y + Math.sin(ang) * ry * 0.82 - 1.4 - Math.sin(ph * 1.5 + j) * 1.1;
+        ctx.save();
+        ctx.globalAlpha = (0.30 + 0.20 * Math.sin(ph * 1.2 + j * 1.7)) * A;
+        ctx.fillStyle = 'rgba(' + pal.core + ',.95)';
+        ctx.beginPath(); ctx.arc(mx, my, 1.3, 0, 6.283); ctx.fill();
+        ctx.restore();
+      }
+    }
+  }
+
+  function duelDrawShadows(g) {
+    var D = P && P.duel;
+    if (!D) return;
+    if (D.phase === 'air') { duelDrawAuras(g); return; }
+    for (var i = 0; i < D.units.length; i++) {
+      var u = D.units[i], a = actor(u.who);
+      if (!a || !a.show) continue;
+      var c = (window.Sprites || {})[a.spr || u.who];
+      var sc = a.scale || 1.6, ch = (c ? c.height : 14) * sc;
+      var x = sx(u.x, g), y = sy(u.y, g) + ch * 0.5;
+      if (x < -60 || x > P.view.w + 60) continue;
+      ctx.save();
+      ctx.globalAlpha = 0.26;
+      ctx.fillStyle = 'rgba(6,8,10,.95)';
+      ctx.beginPath(); ctx.ellipse(x, y, ch * 0.30, ch * 0.09, 0, 0, 6.283); ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function duelDrawFx(g) {
+    var D = P && P.duel;
+    if (!D) return;
+    var i, j;
+    // 空中：身后的风线 —— 看得出人在飞，而不是站在空气里
+    if (D.phase === 'air') {
+      ctx.save();
+      ctx.lineCap = 'round';
+      for (i = 0; i < D.units.length; i++) {
+        var u = D.units[i];
+        var mx = u.x - u.px, my = u.y - u.py;
+        if (mx * mx + my * my < 1.2) continue;
+        var ax = sx(u.x, g), ay = sy(u.y, g);
+        var bx = sx(u.px, g), by = sy(u.py, g);
+        ctx.globalAlpha = 0.22;
+        ctx.strokeStyle = 'rgba(170,206,226,.95)';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(bx, by - 10); ctx.lineTo(ax, ay - 10); ctx.stroke();
+        ctx.globalAlpha = 0.12;
+        ctx.beginPath(); ctx.moveTo(bx, by + 8); ctx.lineTo(ax, ay + 8); ctx.stroke();
+      }
+      ctx.restore();
+    }
+    ctx.save();
+    ctx.lineCap = 'round';
+    for (i = 0; i < D.shots.length; i++) {
+      var b = D.shots[i];
+      var x = sx(b.x, g), y = sy(b.y, g);
+      var tx = sx(b.x - b.vx * 0.05, g), ty = sy(b.y - b.vy * 0.05, g);
+      ctx.globalAlpha = 0.5;
+      ctx.strokeStyle = b.color;
+      ctx.lineWidth = b.r * 1.1;
+      ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(x, y); ctx.stroke();
+      ctx.globalAlpha = 0.20;
+      ctx.fillStyle = b.color;
+      ctx.beginPath(); ctx.arc(x, y, b.r * 2.4, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = 0.95;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(x, y, b.r * 0.55, 0, 6.283); ctx.fill();
+    }
+    ctx.restore();
+    for (i = 0; i < D.fx.length; i++) {
+      var f = D.fx[i];
+      var k = clamp(f.life / (f.maxlife || 0.4), 0, 1);
+      var fx0 = sx(f.x, g), fy0 = sy(f.y, g);
+      ctx.save();
+      if (f.type === 'slash') {
+        ctx.globalAlpha = k;
+        ctx.strokeStyle = f.color;
+        ctx.lineWidth = 2.6;
+        ctx.translate(fx0, fy0);
+        ctx.scale(f.dir < 0 ? -1 : 1, 1);
+        ctx.beginPath(); ctx.arc(0, 0, 17, -1.15, 0.85); ctx.stroke();
+        ctx.globalAlpha = k * 0.5;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath(); ctx.arc(0, 0, 10, -1.0, 0.7); ctx.stroke();
+      } else if (f.type === 'spark') {
+        ctx.globalAlpha = k;
+        ctx.strokeStyle = f.color;
+        ctx.lineWidth = 1.6;
+        for (j = 0; j < 6; j++) {
+          var a0 = j / 6 * 6.283 + (Math.abs(f.x) % 1);
+          var r0 = 3, r1 = 3 + 12 * (1 - k);
+          ctx.beginPath();
+          ctx.moveTo(fx0 + Math.cos(a0) * r0, fy0 + Math.sin(a0) * r0);
+          ctx.lineTo(fx0 + Math.cos(a0) * r1, fy0 + Math.sin(a0) * r1);
+          ctx.stroke();
+        }
+      } else if (f.type === 'hit') {
+        ctx.globalAlpha = k;
+        ctx.strokeStyle = f.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(fx0, fy0, 4 + 14 * (1 - k), 0, 6.283); ctx.stroke();
+        ctx.globalAlpha = k * 0.8;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(fx0, fy0, 2.4 * k + 1, 0, 6.283); ctx.fill();
+      } else if (f.type === 'dust') {
+        var p = 1 - k;
+        ctx.globalAlpha = k * 0.5;
+        ctx.strokeStyle = 'rgba(206,196,170,.95)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.ellipse(fx0, fy0, 8 + p * 26, (8 + p * 26) * 0.32, 0, 0, 6.283); ctx.stroke();
+        ctx.globalAlpha = k * 0.22;
+        ctx.fillStyle = 'rgba(196,184,150,.95)';
+        ctx.beginPath(); ctx.ellipse(fx0, fy0 - 2, 10 + p * 18, (10 + p * 18) * 0.24, 0, 0, 6.283); ctx.fill();
+      } else if (f.type === 'wind') {
+        ctx.globalAlpha = k * 0.45;
+        ctx.strokeStyle = 'rgba(186,214,232,.95)';
+        ctx.lineWidth = 1.4;
+        for (j = 0; j < 3; j++) {
+          var wy = fy0 + (j - 1) * 9;
+          ctx.beginPath();
+          ctx.moveTo(fx0 - f.dir * 6, wy);
+          ctx.lineTo(fx0 + f.dir * (24 + j * 8), wy);
+          ctx.stroke();
+        }
+      } else if (f.type === 'ring') {
+        ctx.globalAlpha = k * 0.6;
+        ctx.strokeStyle = f.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(fx0, fy0, 6 + (1 - k) * 42, 0, 6.283); ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
+  function duelProbe() {
+    if (!P || !P.duel) return null;
+    var D = P.duel, units = [], minGap = 999, blocked = 0;
+    for (var i = 0; i < D.units.length; i++) {
+      var u = D.units[i];
+      units.push({ who: u.who, x: +u.x.toFixed(1), y: +u.y.toFixed(1), r: u.r, aura: u.aura || null,
+        slow: +(u.slowT || 0).toFixed(2), haz: Object.keys(u.haz || {}).length });
+      for (var zi = 0; zi < P.zones.length; zi++) {
+        var z = P.zones[zi];
+        if (z.block && hitRect(u.x, u.y, u.r - 0.5, z)) blocked++;
+      }
+      for (var j = i + 1; j < D.units.length; j++) {
+        var v = D.units[j];
+        var gap = Math.hypot(u.x - v.x, u.y - v.y) - (u.r + v.r);
+        if (gap < minGap) minGap = gap;
+      }
+    }
+    return { phase: D.phase, t: +D.t.toFixed(2), units: units,
+      minGap: +minGap.toFixed(2), blocked: blocked, shots: D.shots.length, fx: D.fx.length };
+  }
+
   function enterStep(i) {
     if (!P || !P.active || P.finished) return;
     if (i >= P.steps.length) { finish('normal'); return; }
@@ -3332,7 +4150,7 @@
       if (s.who) {
         var pa = actor(s.who);
         if (pa) {
-          pa.prop = s.n ? { n: s.n, hand: s.hand == null ? 1 : s.hand, s: s.s == null ? 1 : s.s, tint: s.tint || null } : null;
+          pa.prop = s.n ? { n: s.n, hand: s.hand == null ? 1 : s.hand, ho: s.ho == null ? 1 : s.ho, dy: s.dy == null ? 0 : s.dy, s: s.s == null ? 1 : s.s, tint: s.tint || null } : null;
         }
       } else if (s.n) {
         P.props.push({ x: s.x || 0, y: s.y || 0, n: s.n, s: s.s == null ? 1 : s.s, t: 0, tint: s.tint || null, flat: !!s.flat });
@@ -3351,12 +4169,13 @@
       // 改场上某一块东西的参数（按 zone 的 name 找）。
       // 没有这一条，「低阶灵石闪一下就灭 → 换中阶灵石 → 黄芒冲顶」只能靠
       // 两座阵叠着演（会同时亮）或黑场硬切（因果就断了）。
-      // 目前只放五个开关：lit（亮度）/ show（显不显示）/ a（浓度）/ broken（阵缺角多大）
-      // / glow（霞光强度，tribulation 结丹天劫收尾的五色霞光用）。
+      // 目前只放六个开关：lit（亮度）/ show（显不显示）/ a（浓度）/ broken（阵缺角多大）
+      // / glow（霞光强度，tribulation 结丹天劫收尾的五色霞光用）/ out（九盏灯灭了几盏）。
       for (var zi = 0; zi < P.zones.length; zi++) {
         var zn = P.zones[zi];
         if (!s.name || zn.name !== s.name) continue;
         if (s.lit != null) zn.lit = s.lit;
+        if (s.out != null) zn.out = s.out;
         if (s.glow != null) zn.glow = s.glow;
         if (s.a != null) zn.a = s.a;
         if (s.broken != null) zn.broken = s.broken;
@@ -3364,6 +4183,8 @@
         if (s.show != null) zn.hidden = !s.show;
       }
       next();
+    } else if (s.t === 'duel') {
+      duelStart(s);
     } else if (s.t === 'tone') {
       // 中途换场调。kuixing 一条带子里走完「山洞 → 石阶 → 崖顶 → 海上」，
       // 场调要是钉死在 stage 上，出了洞口整屏还是洞里的冷黑，白昼的骄阳就白给了。
@@ -3410,6 +4231,9 @@
       done = P.stepT >= (s.dur || 0.4);
     } else if (s.t === 'wait') {
       done = P.stepT >= (s.dur || 0.5);
+    } else if (s.t === 'duel') {
+      done = duelAdvance(s, dt);
+      if (done) P.duel = null;
     }
     if (done) next();
   }
@@ -3543,7 +4367,9 @@
     // 剪影不被压暗，台上一眼还看得清谁在说话。
     drawTone(w, h);
     drawProps(g);
+    duelDrawShadows(g);
     drawActors(g);
+    duelDrawFx(g);
     drawPropLight(g);
     drawWeather(Math.min(w, h));
     if (P.fade > 0.001) {
@@ -3598,6 +4424,26 @@
     }
     ctx.restore();
     ctx.globalCompositeOperation = prev;
+  }
+
+  // 水墨远山：一条由正弦叠加出来的山脊，填到 zone 底。
+  // 单画一层是「一排锯齿」，三层错开、越远越淡，才有纵深。
+  function inkRange(c, x, y, w, h, baseFrac, ampFrac, alpha, col, seed) {
+    var baseY = y + h * baseFrac;
+    c.globalAlpha = alpha;
+    c.fillStyle = col;
+    c.beginPath();
+    c.moveTo(x - 2, y + h + 2);
+    c.lineTo(x - 2, baseY);
+    var seg = 14;
+    for (var i = 0; i <= seg; i++) {
+      var rx = x + (w * i) / seg;
+      var rh = Math.sin(i * 0.9 + seed) * 0.5 + Math.sin(i * 2.3 + seed * 1.7) * 0.3 + Math.sin(i * 4.1 + seed * 0.6) * 0.2;
+      c.lineTo(rx, baseY - h * ampFrac * (0.35 + rh * 0.65));
+    }
+    c.lineTo(x + w + 2, y + h + 2);
+    c.closePath();
+    c.fill();
   }
 
   function drawZone(z, x, y) {
@@ -4111,6 +4957,401 @@
           c.beginPath(); c.moveTo(x + fx, y + fy); c.lineTo(x + fx, y + fy + 22); c.stroke();
         }
       }
+    } else if (z.kind === 'inkbg') {
+      // 水墨天幕（bianjie 场四 / outro）：暮色或夜色 + 三层远山 + 薄云 + 月。
+      // 没有它，草原就是一块平涂的绿板子 —— 「氛围」全靠天幕与雾把纵深拉开。
+      var inkNight = z.mode === 'night';
+      var pclock0 = P.clock || 0;
+      c.globalAlpha = 1;
+      var ikg = c.createLinearGradient(0, y, 0, y + z.h);
+      if (inkNight) {
+        ikg.addColorStop(0, 'rgba(9,12,19,1)');
+        ikg.addColorStop(0.42, 'rgba(16,23,34,1)');
+        ikg.addColorStop(0.74, 'rgba(30,38,48,1)');
+        ikg.addColorStop(1, 'rgba(48,52,56,1)');
+      } else {
+        ikg.addColorStop(0, 'rgba(35,45,55,1)');
+        ikg.addColorStop(0.40, 'rgba(57,66,71,1)');
+        ikg.addColorStop(0.70, 'rgba(102,94,80,1)');
+        ikg.addColorStop(1, 'rgba(144,120,90,1)');
+      }
+      c.fillStyle = ikg;
+      c.fillRect(x, y, z.w, z.h);
+      // 星：只在夜里点几粒，别铺成噪点
+      if (inkNight) {
+        c.globalAlpha = 0.42;
+        c.fillStyle = 'rgba(226,236,240,.95)';
+        for (var sk = 0; sk < 24; sk++) {
+          var stx = x + ((sk * 137 + 31) % Math.max(1, Math.round(z.w)));
+          var sty = y + ((sk * 61 + 17) % Math.max(1, Math.round(z.h * 0.50)));
+          c.fillRect(stx, sty, 1.3, 1.3);
+        }
+      }
+      // 月：一层大晕 + 一枚淡月，压在山脊后头
+      var mkx = x + z.w * (z.moonX == null ? 0.72 : z.moonX);
+      var mky = y + z.h * (z.moonY == null ? 0.22 : z.moonY);
+      var mkr = (z.moonR == null ? 0.055 : z.moonR) * z.w;
+      var mkg = c.createRadialGradient(mkx, mky, mkr * 0.2, mkx, mky, mkr * 4.6);
+      mkg.addColorStop(0, inkNight ? 'rgba(206,222,226,.45)' : 'rgba(244,222,188,.34)');
+      mkg.addColorStop(0.34, inkNight ? 'rgba(176,196,204,.20)' : 'rgba(238,202,156,.13)');
+      mkg.addColorStop(1, 'rgba(220,200,170,0)');
+      c.globalAlpha = 1;
+      c.fillStyle = mkg;
+      c.beginPath(); c.arc(mkx, mky, mkr * 4.6, 0, 6.283); c.fill();
+      c.fillStyle = inkNight ? 'rgba(222,232,228,.84)' : 'rgba(248,232,202,.90)';
+      c.beginPath(); c.arc(mkx, mky, mkr, 0, 6.283); c.fill();
+      // 薄云：横着几条淡带，压住月的下缘
+      c.globalAlpha = inkNight ? 0.16 : 0.22;
+      c.fillStyle = inkNight ? 'rgba(116,132,142,.95)' : 'rgba(228,206,176,.95)';
+      for (var ck = 0; ck < 3; ck++) {
+        c.beginPath();
+        c.ellipse(x + z.w * (0.20 + ck * 0.29), y + z.h * (0.28 + ck * 0.10),
+          z.w * (0.20 - ck * 0.03), z.h * 0.013, 0, 0, 6.283);
+        c.fill();
+      }
+      // 暮色：贴地平线留一道暖光，别让天一路灰到地上
+      if (!inkNight) {
+        var ikw = c.createLinearGradient(0, y + z.h * 0.42, 0, y + z.h * 0.74);
+        ikw.addColorStop(0, 'rgba(206,150,96,0)');
+        ikw.addColorStop(0.55, 'rgba(206,150,96,.20)');
+        ikw.addColorStop(1, 'rgba(196,132,78,0)');
+        c.globalAlpha = 1;
+        c.fillStyle = ikw;
+        c.fillRect(x, y + z.h * 0.42, z.w, z.h * 0.32);
+      }
+      // 远山三层：越远越淡、越高
+      inkRange(c, x, y, z.w, z.h, 0.56, 0.17, 0.34, 'rgba(52,58,62,.95)', 1.7);
+      inkRange(c, x, y, z.w, z.h, 0.64, 0.14, 0.52, 'rgba(38,44,48,.95)', 4.2);
+      inkRange(c, x, y, z.w, z.h, 0.72, 0.11, 0.74, 'rgba(25,30,34,.96)', 7.9);
+      // 地平线雾气：把山脚化开，接上草地
+      var ikh = c.createLinearGradient(0, y + z.h * 0.62, 0, y + z.h);
+      ikh.addColorStop(0, inkNight ? 'rgba(44,54,62,0)' : 'rgba(160,140,112,0)');
+      ikh.addColorStop(0.55, inkNight ? 'rgba(44,54,62,.30)' : 'rgba(160,140,112,.26)');
+      ikh.addColorStop(1, 'rgba(160,140,112,0)');
+      c.globalAlpha = 1;
+      c.fillStyle = ikh;
+      c.fillRect(x, y + z.h * 0.62, z.w, z.h * 0.38);
+      // 底部融进草地：不融这一道，天幕就是一块贴上去的方板（左/右/下三条硬边）
+      var ikBlend = z.blend || (inkNight ? '44,50,40' : '108,114,82');
+      var ikb = c.createLinearGradient(0, y + z.h - 110, 0, y + z.h);
+      ikb.addColorStop(0, 'rgba(' + ikBlend + ',0)');
+      ikb.addColorStop(0.62, 'rgba(' + ikBlend + ',.72)');
+      ikb.addColorStop(1, 'rgba(' + ikBlend + ',.99)');
+      c.globalAlpha = 1;
+      c.fillStyle = ikb;
+      c.fillRect(x, y + z.h - 110, z.w, 110);
+    } else if (z.kind === 'bloodpool') {
+      // 血水洼（ch781「地面已经被血水淹没」）：暗红水面 + 灯焰的青色倒影。
+      var bpA = z.a == null ? 1 : clamp(+z.a, 0, 1);
+      var bpc = P.clock || 0;
+      c.globalAlpha = 0.82 * bpA;
+      var bpG = c.createLinearGradient(0, y, 0, y + z.h);
+      bpG.addColorStop(0, 'rgba(58,16,18,.94)');
+      bpG.addColorStop(1, 'rgba(24,9,11,.97)');
+      c.fillStyle = bpG;
+      c.beginPath();
+      c.ellipse(x + z.w * 0.5, y + z.h * 0.55, z.w * 0.46, z.h * 0.36, 0, 0, 6.283);
+      c.fill();
+      // 边沿：几团暗红，把「一摊规整的椭圆」打碎
+      c.globalAlpha = 0.48 * bpA;
+      c.fillStyle = 'rgba(96,20,20,.92)';
+      for (var bpk = 0; bpk < 5; bpk++) {
+        c.beginPath();
+        c.ellipse(x + z.w * (0.12 + bpk * 0.19), y + z.h * (0.40 + (bpk % 2) * 0.20),
+          z.w * 0.075, z.h * 0.11, 0, 0, 6.283);
+        c.fill();
+      }
+      // 灯焰倒影：三道竖条，加色叠加，随灯焰轻晃
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      for (var rf = 0; rf < 3; rf++) {
+        var rx2 = x + z.w * (0.30 + rf * 0.20);
+        var rfl = 0.7 + Math.abs(Math.sin(bpc * 1.7 + rf)) * 0.3;
+        var rg = c.createLinearGradient(0, y + z.h * 0.22, 0, y + z.h * 0.90);
+        rg.addColorStop(0, 'rgba(120,226,214,0)');
+        rg.addColorStop(0.48, 'rgba(120,226,214,' + (0.22 * rfl * bpA) + ')');
+        rg.addColorStop(1, 'rgba(120,226,214,0)');
+        c.fillStyle = rg;
+        c.fillRect(rx2 - z.w * 0.018, y + z.h * 0.22, z.w * 0.036, z.h * 0.68);
+      }
+      c.restore();
+      // 水面高光：两道横向的碎光
+      c.globalAlpha = 0.26 * bpA;
+      c.strokeStyle = 'rgba(212,192,172,.85)';
+      c.lineWidth = 1;
+      c.beginPath();
+      c.moveTo(x + z.w * 0.22, y + z.h * 0.52); c.lineTo(x + z.w * 0.46, y + z.h * 0.50);
+      c.moveTo(x + z.w * 0.58, y + z.h * 0.62); c.lineTo(x + z.w * 0.78, y + z.h * 0.60);
+      c.stroke();
+    } else if (z.kind === 'spiritburst') {
+      // 九朵灯焰汇成的一团青焰 / 圣禽溃散的青光：加色光晕 + 放射光丝。
+      var sbA0 = z.a == null ? 0 : clamp(+z.a, 0, 1);
+      if (sbA0 > 0.01) {
+        var sbc = P.clock || 0;
+        var sbA = sbA0 * (0.66 + Math.abs(Math.sin(sbc * 2.1)) * 0.34);
+        c.save();
+        c.globalCompositeOperation = 'lighter';
+        var bcx = x + z.w * 0.5, bcy = y + z.h * 0.5;
+        var bgr = c.createRadialGradient(bcx, bcy, 2, bcx, bcy, Math.max(z.w, z.h) * 0.55);
+        bgr.addColorStop(0, 'rgba(170,244,232,' + (0.34 * sbA) + ')');
+        bgr.addColorStop(0.42, 'rgba(90,206,196,' + (0.14 * sbA) + ')');
+        bgr.addColorStop(1, 'rgba(60,150,150,0)');
+        c.fillStyle = bgr;
+        c.beginPath(); c.arc(bcx, bcy, Math.max(z.w, z.h) * 0.55, 0, 6.283); c.fill();
+        c.strokeStyle = 'rgba(186,248,238,' + (0.30 * sbA) + ')';
+        c.lineWidth = 1.1;
+        for (var sb = 0; sb < 12; sb++) {
+          var ang = (sb / 12) * 6.283 + sbc * 0.22;
+          var r1 = Math.min(z.w, z.h) * 0.16;
+          var r2 = Math.max(z.w, z.h) * (0.30 + (sb % 3) * 0.07);
+          c.beginPath();
+          c.moveTo(bcx + Math.cos(ang) * r1, bcy + Math.sin(ang) * r1 * 0.7);
+          c.lineTo(bcx + Math.cos(ang) * r2, bcy + Math.sin(ang) * r2 * 0.7);
+          c.stroke();
+        }
+        c.restore();
+      }
+    } else if (z.kind === 'beastshadow') {
+      // 啼魂兽化出的黑色巨猿（ch778）：弓背、前探的头、垂到地面的长臂。
+      // 只给剪影与两点暗金眼；背脊加一圈冷边光，才不会读成一团黑雾。
+      var bsA = z.a == null ? 0 : clamp(+z.a, 0, 1);
+      if (bsA > 0.01) {
+        var bx0 = x + z.w * 0.50, by0 = y + z.h;
+        var bw = z.w, bh = z.h;
+        c.globalAlpha = bsA;
+        var bsg = c.createLinearGradient(0, by0 - bh, 0, by0);
+        bsg.addColorStop(0, 'rgba(12,14,16,.96)');
+        bsg.addColorStop(1, 'rgba(6,8,9,.98)');
+        c.fillStyle = bsg;
+        // 躯干：背脊先拱起，腰再收
+        c.beginPath();
+        c.moveTo(bx0 - bw * 0.22, by0);
+        c.quadraticCurveTo(bx0 - bw * 0.34, by0 - bh * 0.40, bx0 - bw * 0.24, by0 - bh * 0.62);
+        c.quadraticCurveTo(bx0 - bw * 0.16, by0 - bh * 0.78, bx0 - bw * 0.02, by0 - bh * 0.78);
+        c.quadraticCurveTo(bx0 + bw * 0.16, by0 - bh * 0.76, bx0 + bw * 0.24, by0 - bh * 0.56);
+        c.quadraticCurveTo(bx0 + bw * 0.32, by0 - bh * 0.34, bx0 + bw * 0.24, by0);
+        c.closePath();
+        c.fill();
+        // 头：前探、压着眉脊
+        c.beginPath();
+        c.ellipse(bx0 - bw * 0.02, by0 - bh * 0.66, bw * 0.12, bh * 0.10, -0.12, 0, 6.283);
+        c.fill();
+        // 背脊毛刺
+        c.strokeStyle = 'rgba(10,12,14,.95)';
+        c.lineWidth = Math.max(2, bw * 0.018);
+        for (var bf = 0; bf < 9; bf++) {
+          var bang = -2.5 + bf * 0.20;
+          var brx = bx0 + Math.cos(bang) * bw * 0.21;
+          var bry = by0 - bh * 0.58 + Math.sin(bang) * bh * 0.17;
+          c.beginPath();
+          c.moveTo(brx, bry);
+          c.lineTo(brx - bw * 0.05, bry - bh * 0.05);
+          c.stroke();
+        }
+        // 双臂：肘部外撑，手撑到地面
+        c.lineWidth = Math.max(7, bw * 0.075);
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(bx0 - bw * 0.20, by0 - bh * 0.56);
+        c.quadraticCurveTo(bx0 - bw * 0.35, by0 - bh * 0.30, bx0 - bw * 0.26, by0 - bh * 0.05);
+        c.moveTo(bx0 + bw * 0.20, by0 - bh * 0.54);
+        c.quadraticCurveTo(bx0 + bw * 0.35, by0 - bh * 0.28, bx0 + bw * 0.27, by0 - bh * 0.05);
+        c.stroke();
+        // 背脊冷边光
+        c.strokeStyle = 'rgba(104,124,120,.30)';
+        c.lineWidth = 1.3;
+        c.beginPath();
+        c.moveTo(bx0 - bw * 0.21, by0 - bh * 0.20);
+        c.quadraticCurveTo(bx0 - bw * 0.31, by0 - bh * 0.46, bx0 - bw * 0.20, by0 - bh * 0.64);
+        c.stroke();
+        // 眼
+        c.save();
+        c.globalCompositeOperation = 'lighter';
+        c.fillStyle = 'rgba(196,150,72,.9)';
+        c.beginPath(); c.arc(bx0 - bw * 0.035, by0 - bh * 0.70, 2.0, 0, 6.283); c.fill();
+        c.beginPath(); c.arc(bx0 + bw * 0.045, by0 - bh * 0.70, 2.0, 0, 6.283); c.fill();
+        c.restore();
+      }
+    } else if (z.kind === 'demonhand') {
+      // 黑红大手（ch781）：从雷光里探下来，五指扣向主灯。剪影 + 一道暗红边光。
+      var dhA = z.a == null ? 0 : clamp(+z.a, 0, 1);
+      if (dhA > 0.01) {
+        var dhx = x + z.w * 0.5;
+        c.save();
+        c.globalAlpha = dhA;
+        c.fillStyle = 'rgba(18,10,12,.97)';
+        // 腕：从画面上方压下来的一团黑
+        c.beginPath();
+        c.moveTo(dhx - z.w * 0.22, y - z.h * 0.4);
+        c.quadraticCurveTo(dhx - z.w * 0.27, y + z.h * 0.12, dhx - z.w * 0.16, y + z.h * 0.26);
+        c.lineTo(dhx + z.w * 0.16, y + z.h * 0.26);
+        c.quadraticCurveTo(dhx + z.w * 0.27, y + z.h * 0.10, dhx + z.w * 0.22, y - z.h * 0.4);
+        c.closePath();
+        c.fill();
+        // 掌
+        c.beginPath();
+        c.ellipse(dhx, y + z.h * 0.34, z.w * 0.22, z.h * 0.12, 0, 0, 6.283);
+        c.fill();
+        // 五指：两节，指尖向灯心收拢，才像「扣住」而不是五根平行棍
+        c.strokeStyle = 'rgba(20,10,12,.98)';
+        c.fillStyle = 'rgba(20,10,12,.98)';
+        c.lineCap = 'round';
+        for (var df = 0; df < 4; df++) {
+          var fx0 = dhx + z.w * (-0.17 + df * 0.105);
+          var tipX = dhx + z.w * (-0.10 + df * 0.06);
+          var tipY = y + z.h * (0.64 + (df === 1 || df === 2 ? 0.06 : 0));
+          c.lineWidth = z.w * 0.034;
+          c.beginPath();
+          c.moveTo(fx0, y + z.h * 0.44);
+          c.quadraticCurveTo(fx0 + z.w * 0.02, y + z.h * 0.54, tipX, tipY);
+          c.stroke();
+          c.beginPath(); c.arc(tipX, tipY, z.w * 0.018, 0, 6.283); c.fill();
+        }
+        // 拇指：从掌左缘斜扣下来
+        c.lineWidth = z.w * 0.038;
+        c.beginPath();
+        c.moveTo(dhx - z.w * 0.19, y + z.h * 0.34);
+        c.quadraticCurveTo(dhx - z.w * 0.30, y + z.h * 0.46, dhx - z.w * 0.22, y + z.h * 0.60);
+        c.stroke();
+        // 指尖一点暗红：黑手在夜里也要看得出「扣住了」
+        c.globalCompositeOperation = 'lighter';
+        c.fillStyle = 'rgba(170,44,38,.42)';
+        for (var dg = 0; dg < 4; dg++) {
+          var gx2 = dhx + z.w * (-0.10 + dg * 0.06);
+          var gy2 = y + z.h * (0.64 + (dg === 1 || dg === 2 ? 0.06 : 0));
+          c.beginPath(); c.arc(gx2, gy2, z.w * 0.020, 0, 6.283); c.fill();
+        }
+        // 掌缘暗红边光
+        c.globalCompositeOperation = 'lighter';
+        c.strokeStyle = 'rgba(158,40,36,.38)';
+        c.lineWidth = 1.8;
+        c.beginPath();
+        c.ellipse(dhx, y + z.h * 0.36, z.w * 0.235, z.h * 0.135, 0, 0.18, 3.10);
+        c.stroke();
+        // 暗红边光
+        c.globalAlpha = dhA * 0.55;
+        c.globalCompositeOperation = 'lighter';
+        var rgg = c.createRadialGradient(dhx, y + z.h * 0.30, 4, dhx, y + z.h * 0.30, z.w * 0.58);
+        rgg.addColorStop(0, 'rgba(150,32,32,.22)');
+        rgg.addColorStop(1, 'rgba(120,20,20,0)');
+        c.fillStyle = rgg;
+        c.beginPath(); c.arc(dhx, y + z.h * 0.30, z.w * 0.58, 0, 6.283); c.fill();
+        c.restore();
+      }
+    } else if (z.kind === 'cavalry') {
+      // 突兀人断后（ch782~783）：地平线上的骑队剪影 + 一道扬尘。
+      var cvA = z.a == null ? 0 : clamp(+z.a, 0, 1);
+      if (cvA > 0.01) {
+        c.globalAlpha = cvA;
+        for (var ch2 = 0; ch2 < 5; ch2++) {
+          var hx = x + z.w * (0.10 + ch2 * 0.19);
+          var hy = y + z.h * (0.70 + (ch2 % 2) * 0.06);
+          var hs = 0.72 + (ch2 % 3) * 0.14;
+          c.fillStyle = 'rgba(32,28,28,.94)';
+          c.strokeStyle = 'rgba(32,28,28,.94)';
+          c.beginPath();
+          c.ellipse(hx, hy, 13 * hs, 5 * hs, 0, 0, 6.283);
+          c.fill();
+          c.lineWidth = 2 * hs;
+          c.beginPath();
+          c.moveTo(hx - 8 * hs, hy + 3 * hs); c.lineTo(hx - 10 * hs, hy + 13 * hs);
+          c.moveTo(hx - 3 * hs, hy + 4 * hs); c.lineTo(hx - 2 * hs, hy + 14 * hs);
+          c.moveTo(hx + 4 * hs, hy + 4 * hs); c.lineTo(hx + 5 * hs, hy + 14 * hs);
+          c.moveTo(hx + 9 * hs, hy + 3 * hs); c.lineTo(hx + 12 * hs, hy + 13 * hs);
+          c.stroke();
+          c.beginPath();
+          c.moveTo(hx + 10 * hs, hy - 1 * hs);
+          c.quadraticCurveTo(hx + 17 * hs, hy - 9 * hs, hx + 19 * hs, hy - 14 * hs);
+          c.lineTo(hx + 23 * hs, hy - 12 * hs);
+          c.lineTo(hx + 18 * hs, hy - 6 * hs);
+          c.closePath();
+          c.fill();
+          c.beginPath();
+          c.ellipse(hx + 2 * hs, hy - 9 * hs, 3.4 * hs, 5 * hs, 0, 0, 6.283);
+          c.fill();
+          c.beginPath(); c.arc(hx + 2 * hs, hy - 15 * hs, 2.6 * hs, 0, 6.283); c.fill();
+          c.lineWidth = 1.4 * hs;
+          c.beginPath();
+          c.moveTo(hx + 4 * hs, hy - 14 * hs); c.lineTo(hx + 20 * hs, hy - 24 * hs);
+          c.stroke();
+        }
+        c.globalAlpha = cvA * 0.34;
+        c.fillStyle = 'rgba(150,132,108,.95)';
+        for (var du = 0; du < 7; du++) {
+          c.beginPath();
+          c.ellipse(x + z.w * (0.06 + du * 0.14), y + z.h * (0.84 + (du % 2) * 0.04),
+            z.w * 0.09, z.h * 0.035, 0, 0, 6.283);
+          c.fill();
+        }
+      }
+    } else if (z.kind === 'icestatue') {
+      // 陆夫人肉身化的冰像（ch779「整个人化为了一座冰雕」）：一块薄透的冰棱。
+      var isA = z.a == null ? 0 : clamp(+z.a, 0, 1);
+      if (isA > 0.01) {
+        var icx = x + z.w * 0.5, iby = y + z.h;
+        c.globalAlpha = isA;
+        var icg = c.createLinearGradient(0, y, 0, iby);
+        icg.addColorStop(0, 'rgba(198,234,242,.74)');
+        icg.addColorStop(0.55, 'rgba(150,204,220,.62)');
+        icg.addColorStop(1, 'rgba(108,158,178,.52)');
+        c.fillStyle = icg;
+        c.beginPath();
+        c.moveTo(icx - z.w * 0.18, iby);
+        c.lineTo(icx - z.w * 0.22, iby - z.h * 0.42);
+        c.lineTo(icx - z.w * 0.10, iby - z.h * 0.78);
+        c.lineTo(icx + z.w * 0.02, iby - z.h * 0.96);
+        c.lineTo(icx + z.w * 0.16, iby - z.h * 0.70);
+        c.lineTo(icx + z.w * 0.22, iby - z.h * 0.34);
+        c.lineTo(icx + z.w * 0.12, iby);
+        c.closePath();
+        c.fill();
+        c.strokeStyle = 'rgba(226,248,252,.8)';
+        c.lineWidth = 1;
+        c.stroke();
+        c.globalAlpha = isA * 0.5;
+        c.beginPath();
+        c.moveTo(icx - z.w * 0.02, iby - z.h * 0.86);
+        c.lineTo(icx + z.w * 0.05, iby - z.h * 0.30);
+        c.stroke();
+      }
+    } else if (z.kind === 'duskmask') {
+      // 暮色/夜色压地：天幕与地面之间要有一层过渡，否则草地亮得像白天。
+      // 只压中下部，顶部透明 —— 远山不能再被压黑一层。
+      var dmA = z.a == null ? 0.4 : clamp(+z.a, 0, 1);
+      var dmTop = z.top || '20,26,28';
+      var dmBot = z.bot || '12,14,10';
+      var dmg = c.createLinearGradient(0, y, 0, y + z.h);
+      dmg.addColorStop(0, 'rgba(' + dmTop + ',0)');
+      dmg.addColorStop(0.30, 'rgba(' + dmTop + ',' + (0.50 * dmA).toFixed(3) + ')');
+      dmg.addColorStop(1, 'rgba(' + dmBot + ',' + (0.90 * dmA).toFixed(3) + ')');
+      c.globalAlpha = 1;
+      c.fillStyle = dmg;
+      c.fillRect(x, y, z.w, z.h);
+    } else if (z.kind === 'reeds') {
+      // 前景芦苇剪影：给平铺的草地一道近景，人物与地面才分得开。
+      // 只放在脚线以下（不会盖到人），穗头高低错落。
+      var rdA = z.a == null ? 0.9 : clamp(+z.a, 0, 1);
+      var rdN = Math.max(10, Math.round(z.w / 18));
+      var rdCol = z.col || 'rgba(16,20,14,.92)';
+      c.globalAlpha = rdA;
+      c.strokeStyle = rdCol;
+      c.lineWidth = 1.6;
+      c.lineCap = 'round';
+      for (var ri = 0; ri < rdN; ri++) {
+        var rrx = x + z.w * (ri + 0.5) / rdN + Math.sin(ri * 2.1) * 6;
+        var rrh = z.h * (0.35 + ((ri * 37) % 60) / 100);
+        var rrb = y + z.h;
+        c.beginPath();
+        c.moveTo(rrx, rrb);
+        c.quadraticCurveTo(rrx + Math.sin(ri) * 10, rrb - rrh * 0.6, rrx + Math.sin(ri * 1.7) * 18, rrb - rrh);
+        c.stroke();
+        if (ri % 3 === 0) {
+          c.fillStyle = rdCol;
+          c.beginPath();
+          c.ellipse(rrx + Math.sin(ri * 1.7) * 18, rrb - rrh, 1.8, 4.5, 0.2, 0, 6.283);
+          c.fill();
+        }
+      }
     } else if (z.kind === 'ground') {
       // 野外实色地面：谷外戏是铺在别的地图上的，地上会透出那张图的枯树 / 山丘 / 战斗圈，
       // 一层土色压下去才像「村口的地」，而不是「太南小会地图上贴了两个人」。
@@ -4576,6 +5817,29 @@
       c.moveTo(x + 12, eave + 7); c.lineTo(x + z.w * 0.54, eave + 7);
       c.lineTo(x + z.w * 0.48, eave + 27); c.lineTo(x + 14, eave + 23);
       c.closePath(); c.fill();
+    } else if (z.kind === 'barricade') {
+      // 拒马：三组交叉木桩撑一道横杆。只留暗木轮廓与一点受光，夜里不抢人。
+      var bqy = y + z.h;
+      c.save();
+      c.globalAlpha = 0.92;
+      c.strokeStyle = 'rgba(58,44,30,.95)';
+      c.lineWidth = 3.2;
+      c.beginPath(); c.moveTo(x + 2, bqy - z.h * 0.55); c.lineTo(x + z.w - 2, bqy - z.h * 0.66); c.stroke();
+      for (var bqi = 0; bqi < 3; bqi++) {
+        var bpx = x + z.w * (0.18 + bqi * 0.32);
+        c.lineWidth = 3.2;
+        c.beginPath(); c.moveTo(bpx - 7, bqy); c.lineTo(bpx + 7, bqy - z.h); c.stroke();
+        c.lineWidth = 2.4;
+        c.beginPath(); c.moveTo(bpx + 7, bqy); c.lineTo(bpx - 7, bqy - z.h); c.stroke();
+        // 受光的一小段木棱：把拒马从夜色里挑出来
+        c.globalAlpha = 0.40;
+        c.strokeStyle = 'rgba(198,178,142,.9)';
+        c.lineWidth = 1.2;
+        c.beginPath(); c.moveTo(bpx - 7, bqy); c.lineTo(bpx - 3, bqy - z.h * 0.72); c.stroke();
+        c.globalAlpha = 0.92;
+        c.strokeStyle = 'rgba(58,44,30,.95)';
+      }
+      c.restore();
     } else if (z.kind === 'crate') {
       // 烂筐破袋：ch100「东一处西一角的堆得到处是烂筐、破袋子」。
       // 只描一个椭圆边框就是水洼：必须有实底、有敞口的暗、有一道亮起来的筐沿。
@@ -5078,45 +6342,142 @@
         c.beginPath(); c.ellipse(bdX, bdCy, bdRx * (0.16 + bdH * 0.14), bdRy * 0.10, 0, 0, 6.283); c.fill();
       }
     } else if (z.kind === 'lamprack') {
-      // 九盏元明灯（五卷 ch774~776）：三三成阵的灯架，九点青焰同时燃。
-      // 灯焰是召圣禽的引子，所以只给青光不给暖黄 —— 暖黄会读成普通烛台。
-      var lrN = 3, lrClock = (P.clock || 0);
-      c.globalAlpha = 0.86;
-      c.strokeStyle = 'rgba(58,46,36,.95)';
+      // 九盏元明灯（ch775）：青铜灯架 + 三三成阵的九点青焰。
+      // 旧版只有一个三角架子 + 九个绿点，读成「九个萤火虫悬在半空」。
+      // 这一版分四层：① 架下血水里的青光池；② 青铜架（立柱 / 三道横梁 / 架脚）；
+      // ③ 九盏灯（未点的也画盏，才数得出九盏）；④ 每盏灯在血水里的倒影。
+      var lrN = 3;
+      var lrClock = P.clock || 0;
+      var lrLit = z.lit == null ? 1 : clamp(+z.lit, 0, 1);
+      var lrA = z.a == null ? 1 : clamp(+z.a, 0, 1);
+      var lrOut = clamp(z.out == null ? 0 : +z.out, 0, 9);
+      var lrX = function (fx) { return x + z.w * fx; };
+      var lrY = function (fy) { return y + z.h * fy; };
+
+      // ① 地面光池
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      var lrPool = c.createRadialGradient(lrX(0.5), lrY(0.99), 6, lrX(0.5), lrY(0.99), z.w * 0.66);
+      lrPool.addColorStop(0, 'rgba(126,226,214,' + (0.24 * lrLit * lrA) + ')');
+      lrPool.addColorStop(0.46, 'rgba(76,166,166,' + (0.10 * lrLit * lrA) + ')');
+      lrPool.addColorStop(1, 'rgba(40,96,104,0)');
+      c.fillStyle = lrPool;
+      c.beginPath(); c.ellipse(lrX(0.5), lrY(0.99), z.w * 0.66, z.h * 0.13, 0, 0, 6.283); c.fill();
+      c.restore();
+
+      // 架底投影：没有这一道，灯架像浮在草地上
+      c.globalAlpha = 0.38 * lrA;
+      c.fillStyle = 'rgba(8,10,8,.9)';
+      c.beginPath(); c.ellipse(lrX(0.5), lrY(1.005), z.w * 0.50, 5.5, 0, 0, 6.283); c.fill();
+      // 底座石台
+      c.globalAlpha = 0.92 * lrA;
+      c.fillStyle = 'rgba(50,42,34,.96)';
+      c.beginPath(); c.ellipse(lrX(0.5), lrY(1.0), z.w * 0.50, 4.2, 0, 0, 6.283); c.fill();
+
+      // ② 青铜架
+      c.globalAlpha = 0.95 * lrA;
+      // 架顶：一片上翘的檐 + 顶珠，读成「灯楼」而不是货架
+      c.fillStyle = 'rgba(56,44,32,.98)';
+      c.strokeStyle = 'rgba(198,158,96,.62)';
+      c.lineWidth = 1.2;
+      c.beginPath();
+      c.moveTo(lrX(-0.06), lrY(0.12));
+      c.quadraticCurveTo(lrX(0.50), lrY(-0.04), lrX(1.06), lrY(0.12));
+      c.lineTo(lrX(0.94), lrY(0.20));
+      c.quadraticCurveTo(lrX(0.50), lrY(0.09), lrX(0.06), lrY(0.20));
+      c.closePath();
+      c.fill();
+      c.stroke();
+      c.fillStyle = 'rgba(198,158,96,.92)';
+      c.beginPath(); c.arc(lrX(0.5), lrY(0.005), 3.4, 0, 6.283); c.fill();
+      // 立柱
+      c.strokeStyle = 'rgba(64,52,38,.98)';
+      c.lineWidth = 3.4;
+      c.beginPath();
+      c.moveTo(lrX(0.10), lrY(0.96)); c.lineTo(lrX(0.10), lrY(0.20));
+      c.moveTo(lrX(0.90), lrY(0.96)); c.lineTo(lrX(0.90), lrY(0.20));
+      c.stroke();
+      // 立柱受光侧：一道暖青铜高光，架子才不会是一排黑棍
+      c.strokeStyle = 'rgba(188,150,88,.62)';
+      c.lineWidth = 1.1;
+      c.beginPath();
+      c.moveTo(lrX(0.10) + 2, lrY(0.94)); c.lineTo(lrX(0.10) + 2, lrY(0.24));
+      c.moveTo(lrX(0.90) + 2, lrY(0.94)); c.lineTo(lrX(0.90) + 2, lrY(0.24));
+      c.stroke();
+      // 三道横梁（灯就坐在梁上）
+      for (var lrTier = 0; lrTier < 3; lrTier++) {
+        var ty = lrY(0.30 + lrTier * 0.22);
+        c.strokeStyle = 'rgba(72,58,42,.98)';
+        c.lineWidth = 2.6;
+        c.beginPath(); c.moveTo(lrX(0.08), ty); c.lineTo(lrX(0.92), ty); c.stroke();
+        c.strokeStyle = 'rgba(182,144,84,.5)';
+        c.lineWidth = 0.9;
+        c.beginPath(); c.moveTo(lrX(0.08), ty - 1.7); c.lineTo(lrX(0.92), ty - 1.7); c.stroke();
+      }
+      // 架脚：两道外撇的弧，落地才稳
+      c.strokeStyle = 'rgba(60,48,36,.95)';
       c.lineWidth = 2.2;
       c.beginPath();
-      c.moveTo(x + z.w * 0.10, y + z.h);
-      c.lineTo(x + z.w * 0.50, y + z.h * 0.34);
-      c.lineTo(x + z.w * 0.90, y + z.h);
+      c.moveTo(lrX(0.10), lrY(0.96)); c.quadraticCurveTo(lrX(0.05), lrY(0.99), lrX(0.02), lrY(1.01));
+      c.moveTo(lrX(0.90), lrY(0.96)); c.quadraticCurveTo(lrX(0.95), lrY(0.99), lrX(0.98), lrY(1.01));
       c.stroke();
-      c.lineWidth = 1.4;
-      c.beginPath();
-      c.moveTo(x + z.w * 0.10, y + z.h * 0.62);
-      c.lineTo(x + z.w * 0.90, y + z.h * 0.62);
-      c.stroke();
-      for (var lrY = 0; lrY < lrN; lrY++) {
-        for (var lrX = 0; lrX < lrN; lrX++) {
-          var lcx = x + z.w * (0.22 + lrX * 0.28);
-          var lcy = y + z.h * (0.40 + lrY * 0.20);
-          var lf = 0.72 + Math.abs(Math.sin(lrClock * 1.9 + lrX * 1.3 + lrY * 0.7)) * 0.28;
-          c.globalAlpha = 0.82;
-          c.fillStyle = 'rgba(44,38,30,.96)';
-          c.beginPath(); c.ellipse(lcx, lcy + 2.5, 4.6, 1.7, 0, 0, 6.283); c.fill();
-          c.globalAlpha = 0.34 * lf;
-          c.fillStyle = 'rgba(110,226,214,.95)';
-          c.beginPath(); c.ellipse(lcx, lcy - 7, 7.5, 11, 0, 0, 6.283); c.fill();
-          c.globalAlpha = 0.92 * lf;
-          c.fillStyle = 'rgba(176,248,238,.98)';
+
+      // ③ 九盏灯：3×3 品字
+      var lrIdx = 0;
+      for (var lrRow = 0; lrRow < lrN; lrRow++) {
+        for (var lrCol = 0; lrCol < lrN; lrCol++) {
+          var lcx = lrX(0.22 + lrCol * 0.28);
+          var lcy = lrY(0.30 + lrRow * 0.22) - 4;
+          var lrOn = lrIdx < 9 - lrOut ? 1 : 0;
+          lrIdx++;
+          // 灯盏：青铜小碗 + 三足。未点的也画，才数得出「九盏」
+          c.globalAlpha = 0.94 * lrA;
+          c.fillStyle = 'rgba(54,44,32,.98)';
+          c.strokeStyle = 'rgba(196,158,96,.78)';
+          c.lineWidth = 1;
+          c.beginPath(); c.ellipse(lcx, lcy + 3.2, 6.0, 2.0, 0, 0, 6.283); c.fill(); c.stroke();
           c.beginPath();
-          c.moveTo(lcx, lcy - 15);
-          c.quadraticCurveTo(lcx + 3.4, lcy - 8, lcx, lcy - 2.4);
-          c.quadraticCurveTo(lcx - 3.4, lcy - 8, lcx, lcy - 15);
+          c.moveTo(lcx - 2.4, lcy + 3.4); c.lineTo(lcx - 1.6, lcy + 7.6);
+          c.moveTo(lcx + 2.4, lcy + 3.4); c.lineTo(lcx + 1.6, lcy + 7.6);
+          c.stroke();
+          if (!lrOn || lrLit <= 0.02) continue;
+          var lf = (0.72 + Math.abs(Math.sin(lrClock * 1.9 + lrCol * 1.3 + lrRow * 0.7)) * 0.28) * lrLit;
+          // 外晕 + 焰心：加色叠，才有「照出来」的青光
+          c.save();
+          c.globalCompositeOperation = 'lighter';
+          var lrHalo = c.createRadialGradient(lcx, lcy - 8, 1, lcx, lcy - 8, 21);
+          lrHalo.addColorStop(0, 'rgba(150,240,228,' + (0.32 * lf * lrA) + ')');
+          lrHalo.addColorStop(0.5, 'rgba(86,196,188,' + (0.13 * lf * lrA) + ')');
+          lrHalo.addColorStop(1, 'rgba(60,150,150,0)');
+          c.fillStyle = lrHalo;
+          c.beginPath(); c.arc(lcx, lcy - 8, 21, 0, 6.283); c.fill();
+          c.fillStyle = 'rgba(200,252,244,' + (0.92 * lf) + ')';
+          c.beginPath();
+          c.moveTo(lcx, lcy - 19);
+          c.quadraticCurveTo(lcx + 3.2, lcy - 8, lcx, lcy - 2.0);
+          c.quadraticCurveTo(lcx - 3.2, lcy - 8, lcx, lcy - 19);
           c.fill();
+          c.restore();
+          // ④ 血水倒影：一盏灯一条竖晕
+          c.save();
+          c.globalCompositeOperation = 'lighter';
+          c.globalAlpha = 0.10 * lf * lrA;
+          c.fillStyle = 'rgba(150,240,228,.95)';
+          c.beginPath();
+          c.ellipse(lcx, lrY(0.995), 2.2, 10 + Math.abs(Math.sin(lrClock * 1.4 + lrCol)) * 6, 0, 0, 6.283);
+          c.fill();
+          c.restore();
         }
       }
-      c.globalAlpha = 0.16;
-      c.fillStyle = 'rgba(112,222,210,.9)';
-      c.beginPath(); c.ellipse(x + z.w * 0.5, y + z.h * 0.60, z.w * 0.30, z.h * 0.16, 0, 0, 6.283); c.fill();
+      // 整架一层极淡的青色泛光：把灯架从夜色里托出来
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      var lrGlow = c.createRadialGradient(lrX(0.5), lrY(0.52), 8, lrX(0.5), lrY(0.52), z.w * 0.54);
+      lrGlow.addColorStop(0, 'rgba(110,220,208,' + (0.10 * lrLit * lrA) + ')');
+      lrGlow.addColorStop(1, 'rgba(70,160,170,0)');
+      c.fillStyle = lrGlow;
+      c.beginPath(); c.arc(lrX(0.5), lrY(0.52), z.w * 0.54, 0, 6.283); c.fill();
+      c.restore();
     } else if (z.kind === 'cavern') {
       // 洞窟岩腔（ch268「四通八达的钟乳洞」／ch271「巨大洞穴」）：古传送阵那一整场的底子。
       // 之前所有室内戏都有墙（坞石壁 / 砖墙），洞窟没有墙 —— 它不是「围起来」的，
@@ -8368,8 +9729,8 @@
       // 手持道具挂在前侧手上；背篓另挂在肩后，才不会被身体遮没
       if (a.prop) {
         var pn = a.prop.n;
-        var px = x + dir * (a.prop.hand || 1) * 6 * K;
-        var py = footY - 12 * K;
+        var px = x + dir * (a.prop.hand || 1) * 6 * K * (a.prop.ho || 1);
+        var py = footY - 12 * K + (a.prop.dy || 0) * K;
         if (pn === 'basket') { px = x - dir * 6 * K; py = footY - 21 * K; }
         drawProp(pn, px, py, dir, (a.prop.s || 1) * K * 0.85, P.clock || 0, a.prop);
       }
@@ -8392,6 +9753,28 @@
       ctx.beginPath(); ctx.moveTo(-2, -11.6); ctx.lineTo(2, -11.6); ctx.stroke();
       ctx.globalAlpha *= g2;
       ctx.beginPath(); ctx.arc(0, -4, 8 + g2 * 6, 0, 6.283); ctx.stroke();
+    },
+    bronzelamp: function (t) {      // 青铜古灯：三足灯盏托一点青焰（bianjie 场四，ch775）
+      var lf2 = 0.78 + Math.abs(Math.sin(t * 2.6)) * 0.22;
+      ctx.fillStyle = 'rgba(92,74,50,.92)';
+      ctx.strokeStyle = 'rgba(176,142,84,.95)';
+      ctx.beginPath();
+      ctx.moveTo(-4.6, -7.2); ctx.lineTo(4.6, -7.2); ctx.lineTo(3.2, -2.6); ctx.lineTo(-3.2, -2.6);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-3.2, -2.6); ctx.lineTo(-4.8, 1.6);
+      ctx.moveTo(0, -2.6); ctx.lineTo(0, 1.2);
+      ctx.moveTo(3.2, -2.6); ctx.lineTo(4.8, 1.6);
+      ctx.stroke();
+      ctx.globalAlpha *= 0.32 * lf2;
+      ctx.fillStyle = 'rgba(122,232,220,.95)';
+      ctx.beginPath(); ctx.ellipse(0, -11, 6.4, 8.4, 0, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = 0.95 * lf2;
+      ctx.fillStyle = 'rgba(192,250,242,.98)';
+      ctx.beginPath();
+      ctx.moveTo(0, -19); ctx.quadraticCurveTo(3.2, -11, 0, -6.2);
+      ctx.quadraticCurveTo(-3.2, -11, 0, -19);
+      ctx.fill();
     },
     hoe: function () {              // 药锄：短柄斜持，锄头一弯
       ctx.beginPath(); ctx.moveTo(-1, -12); ctx.lineTo(5, 3); ctx.stroke();
@@ -9283,6 +10666,8 @@
     if (!P || !P.active || P.finished) return false;
     P.finished = kind || 'normal';
     P.active = false;
+    duelRestore();
+    P.duel = null;
     clearDialog();
     var g = G(), p = g && g.player;
     if (p) {
@@ -9301,6 +10686,8 @@
     if (!P || !P.active) return false;
     P.finished = 'stop';
     P.active = false;
+    duelRestore();
+    P.duel = null;
     clearDialog();
     var g = G(), p = g && g.player;
     if (p) { p.x = P.origin.x; p.y = P.origin.y; p.dir = P.heroDir || 1; p.moving = false; }
@@ -9354,6 +10741,7 @@
       i: 0, stepT: 0, active: true, finished: null,
       onDone: onDone || null,
       replay: !!opts.replay,
+      duel: null,
       view: null
     };
     // 剧情图接战：记下这局开演原点（同图重进会刷新），战斗背板用同一坐标系
@@ -9408,6 +10796,34 @@
   }
 
   window.addEventListener('resize', function () { if (P && P.active) resize(); });
+
+  // 临时验收入口：index.html?demo=combat
+  // 只在这条查询串下自动进图并播原型，不写进任何正式剧情链路。
+  (function () {
+    var q = null;
+    try { q = new URLSearchParams(location.search); } catch (e) {}
+    if (!q || q.get('demo') !== 'combat') return;
+    var tries = 0, entered = false;
+    function boot() {
+      var f = window.__FR, g = f && f.G;
+      // 标题页 G.player 可能还没立起来，不能拿它当就绪判据；先进图，再等人。
+      if (!f || typeof f.enterMap !== 'function') { if (tries++ < 120) setTimeout(boot, 100); return; }
+      if (!entered) {
+        entered = true;
+        // 自动化/预览环境下 navigator.webdriver 会把进图序章分流到 DOM 对白；
+        // 临时验收入口强制走剧情层，stop() 才能把序章一起收干净。
+        if (window.StoryStage) window.StoryStage.force = true;
+        f.enterMap('qixuan', 'easy');
+        setTimeout(boot, 450);
+        return;
+      }
+      if (!g || !g.player) { if (tries++ < 120) setTimeout(boot, 100); return; }
+      if (P && P.active) stop();
+      g.state = 'play';
+      start('combat_demo', [], null, {});
+    }
+    setTimeout(boot, 250);
+  })();
 
   window.StoryStage = API;
 })();
