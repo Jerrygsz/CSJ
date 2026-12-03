@@ -72,6 +72,21 @@
     { kind: 'mist',      x: -420, y: 60,   w: 1000, h: 180, tint: '120,40,40', a: 0.10, name: '血气' }
   ];
 
+  // 支线·元武国付家：辛如音临终托付的旧诺，付家嫡系灭门、外堡未动。
+  // 收尾五句直接读 MAP_STORIES.fujia_out。
+  var FJ_ZONES = [
+    { kind: 'rampart',  x: -420, y: -350, w: 1000, h: 400, name: '付家内堡墙' },
+    { kind: 'ground',   x: -420, y: 50,   w: 1000, h: 820, speed: 0.96, lit: 0.92, name: '内堡石地' },
+    { kind: 'ruin',     x: 120,  y: -250, w: 260,  h: 240, block: true, name: '烧塌的阁楼' },
+    { kind: 'pine',     x: -390, y: -280, w: 180,  h: 230, one: true, name: '堡后老树' },
+    { kind: 'banner',   x: -170, y: -200, w: 52,   h: 190, broken: true, red: true, name: '付家断旗' },
+    { kind: 'bloodpool', x: -230, y: 120, w: 260,  h: 85,  a: 0.6, name: '院内血迹·左' },
+    { kind: 'bloodpool', x: 40,   y: 150, w: 220,  h: 72,  a: 0.5, name: '院内血迹·右' },
+    { kind: 'table',    x: -70,  y: 50,   w: 100,  h: 36,  block: true, name: '石桌' },
+    { kind: 'boulder',  x: 250,  y: 170,  w: 110,  h: 56,  seed: 6, name: '塌下的砖石' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 180, tint: '96,88,80', a: 0.14, name: '余烟' }
+  ];
+
   // 黄枫谷·下山岔道：林密路窄，陈巧倩倒在草里，陆师兄正在解储物袋。
   // 开场八句与收尾六句都直接读 MAP_STORIES.luxiong / luxiong_out，不另写台词。
   var LX_ZONES = [
@@ -580,6 +595,36 @@
         { t: 'act', who: 'hanli', anim: 'read', dir: 1, dur: 1.0, label: '凑到烛火下辨认阵纹' },
         { t: 'say', li: [6], label: '虚天残图，和古传送阵是一路' },
         { t: 'prop', who: 'hanli', n: 'map', hand: 1, s: 1.6, label: '残图收进储物袋' },
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '收场' }
+      ]
+    },
+    fujia_out: {
+      canon: '第五卷·第655~656章：付家内堡「空空如也，除了地面上残留下的一滩滩血迹」；'
+        + '只灭嫡系，外堡凡人与外系弟子安然无恙；韩立把付家老祖首级装盒交差，了却辛如音旧诺。'
+        + '「烧了三天」为游戏补写。',
+      title: '元武国 · 付家内堡',
+      opaque: '#1a1614',
+      tone: 'dusk',
+      zones: FJ_ZONES,
+      actors: [
+        { id: 'hanli',  x: -140, y: 110, dir: 1, spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'fujia',  x: 60,  y: 150, dir: -1, spr: 'fujia',  scale: 2.50, show: true, rot: 1.50 },
+        { id: 'clan',   x: 150, y: 140, dir: 1,  spr: 'neimen', scale: 2.10, show: true, rot: -1.50 }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '内堡 · 余烟未散' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '烧了三日的余烟' },
+        { t: 'say', li: [0], label: '嫡系尸身摆在院里，一个没少' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立扫过院子' },
+        { t: 'say', li: [1], label: '辛如音，你托我的事办到了' },
+        { t: 'walk', who: 'hanli', to: [-90, 110], speed: 56, dur: 1.2, label: '走到石桌前' },
+        { t: 'act', who: 'hanli', anim: 'kneel', dir: 1, dur: 0.9, label: '把首级装进木盒' },
+        { t: 'prop', x: -60, y: 96, n: 'box', s: 2.3, label: '石桌上摆着檀木盒' },
+        { t: 'say', li: [2], label: '外堡的凡人和外系弟子安然无恙' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.8, label: '盒盖扣死' },
+        { t: 'say', li: [3], label: '当年修那座古阵，你把命填进去了' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 1.1, label: '朝旧居方向一揖' },
+        { t: 'say', li: [4], label: '今日还了' },
         { t: 'fade', from: 0, to: 1, dur: 0.5, label: '收场' }
       ]
     },
