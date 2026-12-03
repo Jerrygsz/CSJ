@@ -129,6 +129,24 @@
     { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 150, tint: '120,140,120', a: 0.10, name: '石室寒气' }
   ];
 
+  // 乱星海·妙音门内海水寨：紫灵推货单、极阴岛吞货、天雷竹作名义长老的聘礼。
+  // 开场九句直接读 MAP_STORIES.miaoyin。
+  var MY_ZONES = [
+    { kind: 'sea',     x: -420, y: -378, w: 1000, h: 1060, horizon: 0.28, lit: 1, name: '内海水面' },
+    { kind: 'dock',    x: -420, y: 60,   w: 1000, h: 820, speed: 0.96, name: '水寨木排' },
+    { kind: 'shed',    x: -260, y: -250, w: 230,  h: 240, block: true, name: '水寨木屋' },
+    { kind: 'bamboo',  x: 120,  y: -260, w: 100,  h: 320, speed: 0.82, name: '一截天雷竹' },
+    { kind: 'post',    x: -260, y: 80,   w: 26,   h: 120, name: '水寨木桩' },
+    { kind: 'stonelamp', x: -250, y: -40, w: 36,  h: 72,  name: '水寨石灯·左' },
+    { kind: 'stonelamp', x: 150,  y: -40, w: 36,  h: 72,  name: '水寨石灯·右' },
+    { kind: 'banner',  x: 60,   y: -200, w: 52,   h: 180, red: true, name: '妙音门旗' },
+    { kind: 'stall',   x: 120,  y: 150,  w: 90,   h: 56,  block: true, name: '货栈木架' },
+    { kind: 'table',   x: -90,  y: 80,   w: 110,  h: 36,  block: true, name: '货单木桌' },
+    { kind: 'crate',   x: -220, y: 70,   w: 80,   h: 34,  name: '没收的货箱' },
+    { kind: 'crate',   x: 210,  y: 100,  w: 80,   h: 34,  name: '待发的货箱' },
+    { kind: 'mist',    x: -420, y: 60,   w: 1000, h: 160, tint: '200,220,230', a: 0.08, name: '内海薄雾' }
+  ];
+
   // 黄枫谷·下山岔道：林密路窄，陈巧倩倒在草里，陆师兄正在解储物袋。
   // 开场八句与收尾六句都直接读 MAP_STORIES.luxiong / luxiong_out，不另写台词。
   var LX_ZONES = [
@@ -752,6 +770,41 @@
         { t: 'say', li: [3], label: '石门落下，阵纹一亮即暗' },
         { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, dur: 1.2, label: '闭目' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '石门落下' }
+      ]
+    },
+    miaoyin: {
+      canon: '第四卷结丹后：妙音门内海水寨，紫灵请韩立讨被极阴岛吞掉的货；极阴老祖亲至，去的人只回来四个。'
+        + '紫灵以一截天雷竹聘他做名义长老。天雷竹为三大神木之一，青竹蜂云剑的材料。台词全读 MAP_STORIES.miaoyin。',
+      title: '乱星海 · 妙音门内海水寨',
+      opaque: '#12202a',
+      tone: 'dusk',
+      zones: MY_ZONES,
+      actors: [
+        { id: 'hanli',  x: -150, y: 110, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'ziling', x: -10,  y: 110, dir: -1, spr: 'ziling', scale: 2.25, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '水寨 · 暮色' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '内海无风' },
+        { t: 'say', li: [0], label: '紫灵把货单推过来' },
+        { t: 'act', who: 'ziling', anim: 'point', dir: 1, dur: 0.9, label: '紫灵一根手指按在货单上' },
+        { t: 'prop', x: -80, y: 72, n: 'order', s: 1.8, label: '三十七件，被人吞了' },
+        { t: 'say', li: [1], label: '出手的是极阴岛的人' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立听着' },
+        { t: 'say', li: [2], label: '结丹之后头一桩差事' },
+        { t: 'act', who: 'ziling', anim: 'refuse', dir: -1, dur: 0.8, label: '紫灵别过脸' },
+        { t: 'say', li: [3], label: '货没讨回来，只回来四个' },
+        { t: 'act', who: 'ziling', anim: 'point', dir: 1, dur: 0.9, label: '指过去' },
+        { t: 'say', li: [4], label: '这一截天雷竹，压箱底的东西' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立看向竹子' },
+        { t: 'say', li: [5], label: '三大神木之一' },
+        { t: 'act', who: 'ziling', anim: 'beckon', dir: 1, dur: 0.9, label: '紫灵抬手' },
+        { t: 'say', li: [6], label: '缺个名义长老' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.8, label: '韩立掂量' },
+        { t: 'say', li: [7], label: '她要的是我这个人能替她挡什么' },
+        { t: 'say', li: [8], label: '竹子我收。门里的事，我不管' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 1.0, label: '一礼，算应下' },
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '收场' }
       ]
     },
     wagang: {
