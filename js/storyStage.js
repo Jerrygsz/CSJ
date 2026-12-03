@@ -33,6 +33,26 @@
     { kind: 'reeds',   x: -340, y: 230,  w: 680, h: 90,  a: 0.18, name: '矿口荒草' }
   ];
 
+  // 支线·灵石矿·魔道矿场：灵矿峡谷掏出的矿洞，正道突袭之后阵旗倒地、原矿成堆。
+  // 收尾五句直接读 MAP_STORIES.shiku_out，不另写台词。
+  var SH_ZONES = [
+    { kind: 'cavern',   x: -420, y: -378, w: 1000, h: 900, ceil: 360, seed: 5, name: '灵矿矿洞' },
+    { kind: 'cavefloor', x: -420, y: 22,  w: 1000, h: 820, speed: 0.95, name: '矿洞碎石地' },
+    { kind: 'stalactite', x: -300, y: -430, w: 40, h: 220, name: '洞顶钟乳·左' },
+    { kind: 'stalactite', x: -100, y: -452, w: 34, h: 180, name: '洞顶钟乳·中' },
+    { kind: 'stalactite', x: 240,  y: -440, w: 44, h: 250, name: '洞顶钟乳·右' },
+    { kind: 'ruin',     x: 60,   y: -220, w: 300, h: 230, block: true, name: '坍塌矿道' },
+    { kind: 'skylight', x: 100,  y: -230, w: 220, h: 230, a: 0.16, name: '塌口微光' },
+    { kind: 'stonelamp', x: -110, y: -40, w: 36, h: 72, name: '月光石灯·左' },
+    { kind: 'stonelamp', x: 150,  y: -50, w: 36, h: 72, name: '月光石灯·右' },
+    { kind: 'banner',   x: -190, y: -150, w: 56, h: 180, broken: true, dark: true, name: '倒下的魔道阵旗·左' },
+    { kind: 'banner',   x: 180,  y: -160, w: 54, h: 176, broken: true, dark: true, name: '折断的旗杆·右' },
+    { kind: 'boulder',  x: -250, y: 90,  w: 120, h: 66, seed: 4,  name: '原矿堆·左' },
+    { kind: 'boulder',  x: 120,  y: 150, w: 120, h: 66, seed: 8,  name: '原矿堆·右' },
+    { kind: 'crate',    x: -170, y: 60,  w: 86,  h: 36, name: '散落的矿石筐' },
+    { kind: 'mist',     x: -420, y: 60,  w: 1000, h: 170, tint: '132,124,110', a: 0.12, name: '矿尘' }
+  ];
+
   // 黄枫谷·下山岔道：林密路窄，陈巧倩倒在草里，陆师兄正在解储物袋。
   // 开场八句与收尾六句都直接读 MAP_STORIES.luxiong / luxiong_out，不另写台词。
   var LX_ZONES = [
@@ -472,6 +492,37 @@
         { t: 'say', li: [0], label: '矿道通了' },
         { t: 'act', who: 'hanli', anim: 'wipe', dir: 1, dur: 0.9, label: '拍掉身上的矿灰' },
         { t: 'fade', from: 0, to: 1, dur: 0.35, label: '收场' }
+      ]
+    },
+    shiku_out: {
+      canon: '第三卷·魔道入侵（第263章「去加强一个储量较大的灵石矿的警备」、第267章地下隧道地动、'
+        + '第268章塌方后爬进「四通八达的钟乳洞」托月光石照明；血玉蜘蛛虫卵见第268章白蜘蛛一段）。'
+        + '矿监的箱子、大挪移令为游戏增补，卵与原著相合。',
+      title: '越国边境 · 灵矿脉',
+      opaque: '#101011',
+      tone: 'cave',
+      zones: SH_ZONES,
+      actors: [
+        { id: 'hanli', x: -40, y: 110, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '矿洞 · 尘埃落定' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '喊杀声退到洞外' },
+        { t: 'say', li: [0], label: '阵旗倒了，原矿堆了半座山' },
+        { t: 'act', who: 'hanli', anim: 'wipe', dir: 1, dur: 0.9, label: '拍掉剑上的矿灰' },
+        { t: 'say', li: [1], label: '正道只管杀人，没人管矿' },
+        { t: 'walk', who: 'hanli', to: [-60, 110], speed: 58, dur: 1.4, label: '走到矿监的箱子前' },
+        { t: 'act', who: 'hanli', anim: 'kneel', dir: 1, dur: 0.9, label: '蹲下去掀开箱盖' },
+        { t: 'prop', x: -115, y: 96, n: 'box', s: 2.4, label: '箱盖开着，里头两样东西' },
+        { t: 'say', li: [2], label: '一枚令牌，一只封着血丝的卵' },
+        { t: 'act', who: 'hanli', anim: 'pickup', dir: 1, dur: 0.8, label: '先拿起令牌' },
+        { t: 'prop', who: 'hanli', n: 'jade', hand: 1, s: 1.8, label: '手里是一枚大挪移令' },
+        { t: 'act', who: 'hanli', anim: 'read', dir: 1, dur: 1.0, label: '凑到月光石下看清铭文' },
+        { t: 'say', li: [3], label: '大挪移令，古传送阵上用得着' },
+        { t: 'prop', who: 'hanli', n: null, label: '令牌收进储物袋' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.9, label: '把那只卵也收好' },
+        { t: 'say', li: [4], label: '今日还不知有什么用。收着' },
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '收场' }
       ]
     },
     wagang: {
