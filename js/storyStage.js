@@ -942,6 +942,41 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.18, top: '34,28,44', bot: '8,6,10', name: '魔云压光' }
   ];
 
+  // 灵界·倚天城：三十丈城墙下堆的不是尸首，是被抽干了血的壳子；烟尊者踏空而下，
+  // 阴刹与阳刹一前一后围上来。开场五句读 MAP_STORIES.yitian，收尾四句读 yitian_out。
+  var YT_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, speed: 0.95, name: '倚天城下荒场' },
+    { kind: 'rampart',  x: -420, y: -378, w: 1000, h: 380,  name: '倚天城墙' },
+    { kind: 'bloodpool', x: -300, y: 150, w: 500,  h: 100,  a: 0.55, name: '城下血泊' },
+    { kind: 'bones',    x: -420, y: 200,  w: 1000, h: 90,   a: 0.60, name: '抽干的壳子' },
+    { kind: 'banner',   x: -150, y: -300, w: 50,   h: 180,  dark: true, name: '魔族旗·左' },
+    { kind: 'banner',   x: 210,  y: -300, w: 50,   h: 180,  red: true,  name: '魔族旗·右' },
+    { kind: 'boulder',  x: -360, y: 120,  w: 150,  h: 76,   seed: 6,  block: true, name: '城下碎石·左' },
+    { kind: 'boulder',  x: 220,  y: 140,  w: 140,  h: 70,   seed: 9,  name: '城下碎石·右' },
+    { kind: 'ruin',     x: 40,   y: -260, w: 320,  h: 250,  hidden: true, name: '塌了的城墙' },
+    { kind: 'stonelamp', x: -260, y: -40, w: 36,  h: 76,   name: '城下石灯·左' },
+    { kind: 'stonelamp', x: 240,  y: -40, w: 36,  h: 76,   name: '城下石灯·右' },
+    { kind: 'spiritburst', x: 60, y: -60, w: 220, h: 180,  a: 0, hidden: true, name: '血光' },
+    { kind: 'mist',     x: -420, y: 40,   w: 1000, h: 180,  tint: '120,50,60', a: 0.16, name: '血气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.26, top: '60,34,40', bot: '12,8,10', name: '血云压光' }
+  ];
+
+  // 灵界·天渊城头：逃进蛮荒与雷云子摆下双重雷阵后回城，城头坐着穿得比谁都干净的青龙上人。
+  // 开场五句读 MAP_STORIES.tianzhan，收尾四句读 tianzhan_out。
+  var TZ_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, speed: 0.97, name: '天渊城头石坪' },
+    { kind: 'rampart',  x: -420, y: -378, w: 1000, h: 360,  name: '天渊城头' },
+    { kind: 'banner',   x: -150, y: -300, w: 50,   h: 180,  red: true,  name: '天渊城旗' },
+    { kind: 'banner',   x: 210,  y: -300, w: 50,   h: 180,  dark: true, name: '魔族旗' },
+    { kind: 'boulder',  x: -360, y: 140,  w: 150,  h: 76,   seed: 5,  block: true, name: '城头碎石·左' },
+    { kind: 'stonelamp', x: -240, y: -40, w: 36,  h: 76,   name: '城头石灯·左' },
+    { kind: 'stonelamp', x: 230,  y: -40, w: 36,  h: 76,   name: '城头石灯·右' },
+    { kind: 'bloodpool', x: -200, y: 170, w: 400,  h: 90,   a: 0.40, name: '城头血渍' },
+    { kind: 'spiritburst', x: 60, y: -50, w: 220, h: 170,  a: 0, hidden: true, name: '青龙法相' },
+    { kind: 'mist',     x: -420, y: 50,   w: 1000, h: 170,  tint: '110,120,140', a: 0.14, name: '城头云气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.20, top: '90,96,110', bot: '20,22,28', name: '夜战压光' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -4267,6 +4302,136 @@
         { t: 'say', li: [4], label: '车骑恭' },
         { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头收到黑锁上' },
         { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    yitian: {
+      canon: '原著灵界篇（倚天城的城墙有三十丈高，城下堆着的不是尸首，是被抽干了血的壳子；'
+        + '血光圣祖要的从来不是这座城，是城里这些人的血；烟尊者踏空而下，'
+        + '阴刹与阳刹一前一后围上来；先断阴刹——她最弱，也最缠人）。'
+        + '开场五句直接读 MAP_STORIES.yitian。',
+      title: '倚天城 · 城破',
+      opaque: '#3a2a2a',
+      tone: 'dusk',
+      zones: YT_ZONES,
+      actors: [
+        { id: 'hanli',   x: -160, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'yanzun',  x: 60,   y: 110, dir: -1, spr: 'yecha',  scale: 2.70, show: false },
+        { id: 'yincha',  x: 130,  y: 112, dir: -1, spr: 'nvxiu',  scale: 2.22, show: false },
+        { id: 'yangcha', x: 200,  y: 112, dir: -1, spr: 'yanyue', scale: 2.26, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '倚天城 · 城下' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '城下堆着抽干了血的壳子' },
+        { t: 'say', li: [0], label: '三十丈高的城墙' },
+        { t: 'cam', dx: 12, dy: -8, dur: 1.0, label: '镜头顺着城墙往上' },
+        { t: 'say', li: [1], label: '血光圣祖要的是城里这些人的血' },
+        { t: 'actor', who: 'yanzun', show: true, x: 60, y: 110, dir: -1, label: '烟尊者踏空而下' },
+        { t: 'actor', who: 'yincha', show: true, x: 130, y: 112, dir: -1, label: '阴刹从左围上来' },
+        { t: 'actor', who: 'yangcha', show: true, x: 200, y: 112, dir: -1, label: '阳刹从右堵住退路' },
+        { t: 'say', li: [2], label: '城头一声巨响，三尊合围' },
+        { t: 'act', who: 'yanzun', anim: 'point', dir: -1, dur: 0.9, label: '烟尊者抬手指向他' },
+        { t: 'say', li: [3], label: '先断阴刹' },
+        { t: 'act', who: 'hanli', anim: 'slash', dir: 1, dur: 0.8, label: '韩立一剑斩向阴刹' },
+        { t: 'act', who: 'yincha', anim: 'fall', dir: -1, dur: 0.8, hold: true, label: '阴刹的头颅落地' },
+        { t: 'actor', who: 'yincha', rot: 1.5, label: '阴刹倒下' },
+        { t: 'say', li: [4], label: '阳刹忽然笑了，不像她自己的声音' },
+        { t: 'act', who: 'yangcha', anim: 'taunt', dir: -1, dur: 1.0, label: '阳刹笑得不正常' },
+        { t: 'zone', name: '血光', show: true, a: 0.40, label: '阳刹身上透出血光' },
+        { t: 'zone', name: '血气', a: 0.26, label: '城下血气浓了一层' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头压向阳刹' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    yitian_out: {
+      canon: '原著灵界篇（血光从阳刹的身体里降下来，三十丈的城墙从他脚下一段一段塌；'
+        + '打不过，只能退；他退到城外三十里，回头看了一眼——倚天城塌了；'
+        + '灵界的第一场大败）。收尾四句直接读 MAP_STORIES.yitian_out。',
+      title: '倚天城 · 三十丈城墙塌了',
+      opaque: '#332526',
+      tone: 'dusk',
+      zones: YT_ZONES,
+      actors: [
+        { id: 'hanli',   x: -160, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'yangcha', x: 130,  y: 112, dir: -1, spr: 'yanyue', scale: 2.26, rot: 1.5, show: true },
+        { id: 'xueguang', x: 190, y: 108, dir: -1, spr: 'linmo',  scale: 3.10, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '倚天城 · 血光降世' },
+        { t: 'weather', kind: 'mist', speed: 0.86, label: '血云压到城头' },
+        { t: 'say', li: [0], label: '血光从阳刹的身体里降下来' },
+        { t: 'actor', who: 'xueguang', show: true, x: 190, y: 108, dir: -1, label: '血光圣祖借体降世' },
+        { t: 'zone', name: '血光', show: true, a: 0.85, label: '血光罩住整段城墙' },
+        { t: 'zone', name: '塌了的城墙', show: true, label: '三十丈城墙一段一段塌' },
+        { t: 'say', li: [1], label: '打不过。这一战，只能退' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: -1, dur: 0.9, label: '韩立且战且退' },
+        { t: 'say', li: [2], label: '退到城外三十里，回头看了一眼' },
+        { t: 'walk', who: 'hanli', to: [-230, 118], speed: 66, dur: 1.4, label: '退到城外三十里' },
+        { t: 'zone', name: '塌了的城墙', show: true, label: '倚天城塌了' },
+        { t: 'cam', dx: -14, dy: -6, dur: 1.2, label: '镜头退回城外' },
+        { t: 'say', li: [3], label: '灵界的第一场大败。记着' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    tianzhan: {
+      canon: '原著灵界篇（逃进蛮荒，撞上被宝花追杀的雷云子，两人一起摆下双重雷阵，'
+        + '才把那条路断掉；回到天渊城，城头坐着一个人，穿得比谁都干净——'
+        + '青龙上人：等你很久了，你死了，这城就好办了；内鬼，比城外的魔族更该先杀）。'
+        + '开场五句直接读 MAP_STORIES.tianzhan。',
+      title: '天渊城头 · 青龙上人',
+      opaque: '#2c3038',
+      tone: 'night',
+      zones: TZ_ZONES,
+      actors: [
+        { id: 'hanli',    x: -160, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'qinglong', x: 70,   y: 112, dir: -1, spr: 'hermit', scale: 2.26, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '天渊城头' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '城头云气很重' },
+        { t: 'say', li: [0], label: '逃进蛮荒，摆下双重雷阵' },
+        { t: 'cam', dx: 12, dy: -6, dur: 1.0, label: '镜头扫过城头' },
+        { t: 'say', li: [1], label: '玄天残刃落在宝花手里了' },
+        { t: 'actor', who: 'qinglong', show: true, x: 70, y: 112, dir: -1, label: '城头坐着一个人' },
+        { t: 'act', who: 'qinglong', anim: 'bow', dir: -1, dur: 1.0, label: '他穿得比谁都干净' },
+        { t: 'say', li: [2], label: '等你很久了' },
+        { t: 'say', li: [3], label: '你死了，这城就好办了' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 0.9, label: '韩立按住剑柄' },
+        { t: 'zone', name: '青龙法相', show: true, a: 0.40, label: '青龙上人身后浮起一道法相' },
+        { t: 'say', li: [4], label: '内鬼，比城外的魔族更该先杀' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头压向城头' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    tianzhan_out: {
+      canon: '原著灵界篇（青龙上人倒了；魔族总攻那一夜，他又斩了血光一具分身与第一魔尊；'
+        + '冰凤在洞府外守了半年，他出来时气息沉了一整层——合体后期；'
+        + '混沌二气在经脉里转，伪魔珠一入腹，连气息都变了）。'
+        + '收尾四句直接读 MAP_STORIES.tianzhan_out。',
+      title: '天渊城头 · 青龙已倒',
+      opaque: '#2a2e36',
+      tone: 'night',
+      zones: TZ_ZONES,
+      actors: [
+        { id: 'hanli',    x: -120, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'qinglong', x: 70,   y: 112, dir: -1, spr: 'hermit', scale: 2.26, rot: 1.5, show: true },
+        { id: 'bingfeng', x: 180,  y: 114, dir: -1, spr: 'yanyue', scale: 2.24, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '天渊城头 · 夜战' },
+        { t: 'weather', kind: 'mist', speed: 0.86, label: '魔气还没散' },
+        { t: 'say', li: [0], label: '青龙上人倒了' },
+        { t: 'zone', name: '青龙法相', a: 0.10, label: '法相散尽' },
+        { t: 'say', li: [1], label: '冰凤在洞府外守了半年' },
+        { t: 'actor', who: 'bingfeng', show: true, x: 180, y: 114, dir: -1, label: '冰凤在洞府外守着' },
+        { t: 'act', who: 'bingfeng', anim: 'gaze', dir: -1, dur: 0.9, label: '她没说话' },
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, dur: 1.4, hold: true, label: '他闭关半年' },
+        { t: 'say', li: [2], label: '合体后期。该去魔界了' },
+        { t: 'walk', who: 'hanli', to: [-60, 118], speed: 46, dur: 1.1, label: '他出关' },
+        { t: 'prop', who: 'hanli', n: 'thunderball', hand: 1, s: 1.2, label: '伪魔珠一入腹' },
+        { t: 'say', li: [3], label: '连气息都变了' },
+        { t: 'zone', name: '青龙法相', show: false, label: '城头的残余气息压住' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头收到城头' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
     wagang: {
