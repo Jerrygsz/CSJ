@@ -438,6 +438,20 @@
     { kind: 'mist',    x: -420, y: 60,   w: 1000, h: 180, tint: '206,190,156', a: 0.12, name: '贴地沙雾' }
   ];
 
+  // 灵界·天元境 安远城：黄土城墙，兽潮撞塌西墙；韩立法力未复，靠金刚诀炼体死守缺口。
+  // 开场十一句直接读 MAP_STORIES.anyuan。
+  var AY_ZONES = [
+    { kind: 'ground',  x: -420, y: -378, w: 1000, h: 1060, speed: 0.96, name: '安远城土街' },
+    { kind: 'rampart', x: -420, y: -378, w: 1000, h: 380, name: '黄土城墙' },
+    { kind: 'ruin',    x: -60,  y: -340, w: 300, h: 340, hidden: true, name: '塌了的西墙' },
+    { kind: 'banner',  x: -190, y: -230, w: 54, h: 190, red: true, hidden: true, name: '天东商号旗' },
+    { kind: 'boulder', x: -370, y: 120, w: 150, h: 76, seed: 5, name: '塌下的夯土·左' },
+    { kind: 'boulder', x: 200,  y: 150, w: 140, h: 70, seed: 9, name: '塌下的夯土·右' },
+    { kind: 'bloodpool', x: -40, y: 140, w: 240, h: 76, a: 0, name: '缺口处的血' },
+    { kind: 'mist',    x: -420, y: -160, w: 1000, h: 320, tint: '206,186,152', a: 0.22, name: '兽潮烟尘' },
+    { kind: 'mist',    x: -420, y: 80,   w: 1000, h: 170, tint: '198,180,150', a: 0.10, name: '街面浮土' }
+  ];
+
   // 天南·云梦山 落云宗山门：云台石地、山门石柱、护宗旗。
   // 两名元婴后期在此压宗，韩立只站了一场；开场五句与收尾六句都直接读
   // MAP_STORIES.luoyun2 / luoyun2_out，不另写台词。
@@ -2261,6 +2275,54 @@
         { t: 'act', who: 'guan', anim: 'throw', dir: -1, dur: 0.9, label: '半袋水扔过来' },
         { t: 'say', li: [7], label: '上车吧，捎你到安远城' },
         { t: 'cam', dx: -16, dy: -4, dur: 0.9, label: '镜头拉近两人' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    anyuan: {
+      canon: '原著灵界篇（随天东商号至安远城，遇兽潮城破；法力尽失，靠金刚诀炼体在西墙缺口死守半个时辰；'
+        + '从废墟梁下救出人族与黑凤族混血女童黛儿，背她出西门走三日，交黑凤族黑袍人带走，'
+        + '临走赠一方绘着南宫婉的手帕）。开场十一句直接读 MAP_STORIES.anyuan。',
+      title: '灵界 · 安远城兽潮',
+      opaque: '#6b5b46',
+      tone: 'day',
+      zones: AY_ZONES,
+      actors: [
+        { id: 'hanli',  x: -120, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        // 城中修士：喊完那句就上了城头
+        { id: 'xiushi', x: 150,  y: 112, dir: -1, spr: 'neimen', scale: 2.30, show: false },
+        // 黛儿：额上一道黑羽纹的半妖女童
+        { id: 'daier',  x: 60,   y: 128, dir: -1, spr: 'tongzi', scale: 1.90, show: false },
+        // 黑凤族黑袍人
+        { id: 'heipao1', x: 210, y: 112, dir: -1, spr: 'mo', scale: 2.20, show: false },
+        { id: 'heipao2', x: 260, y: 116, dir: -1, spr: 'mo', scale: 2.15, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '安远城 · 城门口' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '卸货卸了半日的午后' },
+        { t: 'say', li: [0], label: '街上忽然静了' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '韩立抬头' },
+        { t: 'say', li: [1], label: '城外有东西，很多' },
+        { t: 'zone', name: '兽潮烟尘', a: 0.34, label: '烟尘翻上城墙' },
+        { t: 'say', li: [2], label: '第一波撞上城墙' },
+        { t: 'zone', name: '塌了的西墙', show: true, label: '西墙塌了一段' },
+        { t: 'zone', name: '缺口处的血', a: 0.5, label: '缺口处见了血' },
+        { t: 'actor', who: 'xiushi', show: true, x: 160, y: 112, dir: -1, label: '城中修士上了城头' },
+        { t: 'say', li: [3], label: '散修都上城' },
+        { t: 'act', who: 'hanli', anim: 'fist', dir: 1, dur: 1.0, label: '韩立攥了攥拳' },
+        { t: 'say', li: [4], label: '法力没回来，金刚诀还在' },
+        { t: 'cam', dx: 16, dy: -6, dur: 1.0, label: '镜头压向城墙缺口' },
+        { t: 'say', li: [5], label: '站了半个时辰，城墙还是塌了' },
+        { t: 'say', li: [6], label: '废墟里压着一个小女孩' },
+        { t: 'actor', who: 'daier', show: true, x: 70, y: 128, dir: -1, label: '梁下的女童' },
+        { t: 'prop', who: 'hanli', n: 'jade', hand: 1, s: 0.8, label: '一块手帕' },
+        { t: 'say', li: [7], label: '我娘说，等黑凤族来接我' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 0.9, label: '韩立蹲下身' },
+        { t: 'say', li: [8], label: '半妖的孩子，这城里养不活' },
+        { t: 'say', li: [9], label: '背她出了西门，走了三日' },
+        { t: 'actor', who: 'heipao1', show: true, x: 200, y: 112, dir: -1, label: '荒岭上下来几个黑袍人' },
+        { t: 'actor', who: 'heipao2', show: true, x: 258, y: 116, dir: -1, label: '黑袍人接走孩子' },
+        { t: 'actor', who: 'daier', show: false, label: '孩子被抱走' },
+        { t: 'say', li: [10], label: '帕上的人，也许再也见不着了' },
         { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
       ]
     },
