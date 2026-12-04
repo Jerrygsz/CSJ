@@ -466,6 +466,52 @@
     { kind: 'tribulation', x: -420, y: -378, w: 1000, h: 430, lit: 0, hidden: true, name: '两色雷劫' }
   ];
 
+  // 灵界·虞阳城 城斗场：妖族城里的斗场，石砖被踩裂，彩头堆在石桌后。
+  // 开场四句读 MAP_STORIES.yuyang_dou，收尾三句读 yuyang_dou_out。
+  var YYD_ZONES = [
+    { kind: 'ground',  x: -420, y: -378, w: 1000, h: 1060, speed: 1, name: '斗场外场' },
+    { kind: 'rockfloor', x: -420, y: 30, w: 1000, h: 840, speed: 0.98, name: '斗场石砖' },
+    { kind: 'rampart', x: -420, y: -378, w: 1000, h: 360, name: '看台石墙' },
+    { kind: 'banner',  x: -240, y: -250, w: 54,  h: 200, red: true, name: '妖族斗场旗·左' },
+    { kind: 'banner',  x: 180,  y: -250, w: 54,  h: 200, red: true, name: '妖族斗场旗·右' },
+    { kind: 'stonelamp', x: -280, y: -60, w: 36, h: 74, name: '斗场石灯·左' },
+    { kind: 'stonelamp', x: 240,  y: -60, w: 36, h: 74, name: '斗场石灯·右' },
+    { kind: 'table',   x: 130,  y: 120, w: 120, h: 40, block: true, name: '押彩的石桌' },
+    { kind: 'crate',   x: 140,  y: 100, w: 90,  h: 36, name: '彩头木箱' },
+    { kind: 'boulder', x: -370, y: 150, w: 130, h: 66, seed: 6, name: '踩裂的碎石' },
+    { kind: 'bloodpool', x: -30, y: 170, w: 200, h: 60, a: 0.35, name: '场心旧血' },
+    { kind: 'mist',    x: -420, y: 60,  w: 1000, h: 200, tint: '200,186,160', a: 0.12, name: '场中浮尘' }
+  ];
+
+  // 灵界·落日城外 荒原古墓：半座墓塌在荒原上，墓口石缝里透出三千年没灭的火光。
+  // 开场六句读 MAP_STORIES.luori。
+  var LR_ZONES = [
+    { kind: 'ground',  x: -420, y: -378, w: 1000, h: 1060, speed: 0.95, name: '落日荒原' },
+    { kind: 'ruin',    x: -280, y: -240, w: 420, h: 250, name: '塌了半边的墓门' },
+    { kind: 'stoneDoor', x: -50, y: -230, w: 130, h: 190, pale: true, name: '墓门石缝' },
+    { kind: 'reeds',   x: -420, y: 60,  w: 1000, h: 90, a: 0.14, name: '墓前荒草' },
+    { kind: 'boulder', x: -390, y: 120, w: 160, h: 80, seed: 5, name: '墓前断石·左' },
+    { kind: 'boulder', x: 200,  y: 150, w: 140, h: 70, seed: 9, name: '墓前断石·右' },
+    { kind: 'pine',    x: 250,  y: -340, w: 190, h: 300, one: true, name: '荒原枯树' },
+    { kind: 'mist',    x: -90,  y: -220, w: 210, h: 220, tint: '232,150,70', a: 0.30, name: '墓口火光' },
+    { kind: 'mist',    x: -420, y: 80,  w: 1000, h: 190, tint: '190,178,158', a: 0.12, name: '荒原尘' }
+  ];
+
+  // 灵界·落日之墓 墓室深处：太阴真火与太阳精火在此合一，淬成一团青白。
+  // 收尾七句直接读 MAP_STORIES.luori_out。
+  var LRS_ZONES = [
+    { kind: 'cavern',   x: -420, y: -378, w: 1000, h: 1060, seed: 4, ceil: 0.2, name: '墓室穹顶' },
+    { kind: 'cavefloor', x: -420, y: 30, w: 1000, h: 840, speed: 0.96, name: '墓室石地' },
+    { kind: 'boulder',  x: -200, y: -30, w: 320, h: 120, seed: 10, name: '棺后石台' },
+    { kind: 'stele',    x: -300, y: 40,  w: 28,  h: 66, name: '守墓石碑' },
+    { kind: 'candle',   x: -120, y: 20,  w: 70,  h: 30, name: '墓前长明烛·左' },
+    { kind: 'candle',   x: 90,   y: 20,  w: 70,  h: 30, name: '墓前长明烛·右' },
+    { kind: 'boulder',  x: 210,  y: 140, w: 140, h: 70, seed: 7, name: '塌下的墓石' },
+    { kind: 'mist',     x: -140, y: -200, w: 300, h: 220, tint: '232,146,64', a: 0.30, name: '太阴真火' },
+    { kind: 'mist',     x: -90,  y: -190, w: 200, h: 190, tint: '214,238,236', a: 0, name: '噬灵天火' },
+    { kind: 'mist',     x: -420, y: 80,  w: 1000, h: 180, tint: '150,132,120', a: 0.10, name: '墓室烟' }
+  ];
+
   // 天南·云梦山 落云宗山门：云台石地、山门石柱、护宗旗。
   // 两名元婴后期在此压宗，韩立只站了一场；开场五句与收尾六句都直接读
   // MAP_STORIES.luoyun2 / luoyun2_out，不另写台词。
@@ -2376,6 +2422,124 @@
         { t: 'zone', name: '两色雷劫', show: false, label: '雷云散尽' },
         { t: 'say', li: [9], label: '两个青袍人上下打量他' },
         { t: 'say', li: [10], label: '跟我们回天渊城。那儿缺人' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    yuyang_dou: {
+      canon: '原著灵界篇（虞阳城妖族斗场：城斗规矩只有一条，下场的人输赢自己认；'
+        + '韩立法力未复，靠炼体硬接妖族拳脚，赢下押满石桌的彩头）。开场四句直接读 MAP_STORIES.yuyang_dou。',
+      title: '虞阳城 · 城斗场',
+      opaque: '#6a5f4e',
+      tone: 'day',
+      zones: YYD_ZONES,
+      actors: [
+        { id: 'hanli',  x: -140, y: 118, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        // 城斗魁首：赤膊妖族大汉，臂上两道兽筋
+        { id: 'dahan', x: 90,   y: 112, dir: -1, spr: 'bandit', scale: 2.60, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '虞阳城 · 斗场' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '场边一圈妖修' },
+        { t: 'say', li: [0], label: '斗场中央的妖族大汉' },
+        { t: 'actor', who: 'dahan', show: true, x: 90, y: 112, dir: -1, label: '大汉转过身来' },
+        { t: 'act', who: 'dahan', anim: 'fist', dir: -1, dur: 1.0, label: '兽筋缠紧' },
+        { t: 'say', li: [1], label: '外乡人，下场？' },
+        { t: 'walk', who: 'hanli', to: [-10, 118], speed: 52, dur: 1.6, label: '韩立走进场心' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '抬眼看了看石砖' },
+        { t: 'say', li: [2], label: '拳头比名帖好使' },
+        { t: 'cam', dx: 14, dy: -6, dur: 0.9, label: '镜头压近两人' },
+        { t: 'act', who: 'hanli', anim: 'fist', dir: 1, dur: 1.0, label: '韩立攥拳' },
+        { t: 'say', li: [3], label: '下' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
+      ]
+    },
+    yuyang_dou_out: {
+      canon: '原著灵界篇（虞阳城斗场收尾：一记重拳把魁首掀翻，围观妖族静一息即散，'
+        + '没人赖账也没人围上来；彩头归他，城西坊市的伴妖草气味顺风飘过来）。'
+        + '收尾三句直接读 MAP_STORIES.yuyang_dou_out。',
+      title: '虞阳城 · 彩头归他',
+      opaque: '#6a5f4e',
+      tone: 'day',
+      zones: YYD_ZONES,
+      actors: [
+        { id: 'hanli',  x: -10, y: 118, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        { id: 'dahan',  x: 80,  y: 126, dir: -1, spr: 'bandit', scale: 2.55, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '场心 · 一拳之后' },
+        { t: 'say', li: [0], label: '大汉被掀翻，半天没爬起来' },
+        { t: 'act', who: 'dahan', anim: 'writhe', dir: -1, dur: 1.2, label: '大汉倒在石砖上' },
+        { t: 'actor', who: 'dahan', show: false, label: '被人扶下场' },
+        { t: 'say', li: [1], label: '没人赖账，也没人围上来' },
+        { t: 'zone', name: '场中浮尘', a: 0.2, label: '尘土慢慢落下' },
+        { t: 'walk', who: 'hanli', to: [90, 118], speed: 50, dur: 1.4, label: '走到石桌后' },
+        { t: 'prop', x: 150, y: 116, n: 'stone', s: 1.1, label: '彩头灵石堆在桌上' },
+        { t: 'say', li: [2], label: '彩头归他，坊市的伴妖草味飘过来' },
+        { t: 'prop', x: 150, y: 116, n: null, label: '灵石收起' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 0.9, label: '回头看了眼场外' },
+        { t: 'cam', dx: -20, dy: -6, dur: 0.9, label: '镜头随他转身' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
+      ]
+    },
+    luori: {
+      canon: '原著灵界篇（青罗沙漠挖出储物袋，六翼霜蚣已互相吞食遁走；西行数年入落日城，'
+        + '以银芯石凑出灵具；出城半月见荒原半座古墓，墓口石缝透出三千年不灭的火光——太阴真火）。'
+        + '开场六句直接读 MAP_STORIES.luori。',
+      title: '落日之墓 · 荒原墓口',
+      opaque: '#5c5346',
+      tone: 'dusk',
+      zones: LR_ZONES,
+      actors: [
+        { id: 'hanli', x: -30, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '落日荒原 · 古墓' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '天光正往西落' },
+        { t: 'say', li: [0], label: '虫壳底下空了' },
+        { t: 'say', li: [1], label: '东西还在，就够了' },
+        { t: 'walk', who: 'hanli', to: [-70, 118], speed: 50, dur: 1.4, label: '往西走到墓前' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '看墓门石缝' },
+        { t: 'say', li: [2], label: '落日城·银芯石凑出一套灵具' },
+        { t: 'say', li: [3], label: '灵界炼器的手艺得学' },
+        { t: 'zone', name: '墓口火光', a: 0.4, label: '石缝里火光跳了一下' },
+        { t: 'say', li: [4], label: '出城半月，荒原上半座古墓' },
+        { t: 'say', li: [5], label: '太阴真火。人界养不出来' },
+        { t: 'cam', dx: 18, dy: -8, dur: 1.0, label: '镜头推向墓门' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    luori_out: {
+      canon: '原著灵界篇（落日之墓收尾：太阴真火吞太阳精火、再吞守墓灵族噬炎本源，'
+        + '烧成青白的噬灵天火；豹形小兽钻出绕脚两圈，棺后石台一滴金色灵族神血入瓶，'
+        + '墓外两道炼虚灵压压来，他抱兽退入荒山）。收尾七句直接读 MAP_STORIES.luori_out。',
+      title: '落日之墓 · 噬灵天火',
+      opaque: '#141210',
+      tone: 'cave',
+      zones: LRS_ZONES,
+      actors: [
+        { id: 'hanli', x: -20, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        // 豹麟兽：巴掌大的豹形小兽，认人比人界快
+        { id: 'bao',   x: 110, y: 126, dir: -1, spr: 'tihun', scale: 1.9, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '墓室深处' },
+        { t: 'say', li: [0], label: '双火合一，烧成一团青白' },
+        { t: 'zone', name: '太阴真火', a: 0.14, label: '赤火收进青白里' },
+        { t: 'zone', name: '噬灵天火', a: 0.34, label: '噬灵天火成形' },
+        { t: 'say', li: [1], label: '往后炼器、斗法，都靠它' },
+        { t: 'actor', who: 'bao', show: true, x: 110, y: 126, dir: -1, label: '石缝里钻出豹形小兽' },
+        { t: 'walk', who: 'bao', to: [20, 126], speed: 34, dur: 1.2, label: '绕着他的脚转了两圈' },
+        { t: 'say', li: [2], label: '巴掌大的小兽绕脚转圈' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 0.9, label: '低头看它' },
+        { t: 'say', li: [3], label: '豹麟兽。认人比人界快' },
+        { t: 'prop', x: -110, y: 96, n: 'jade', s: 1.1, label: '石台上一滴金色的血' },
+        { t: 'say', li: [4], label: '刚收进瓶里，墓外两道灵压压下来' },
+        { t: 'prop', x: -110, y: 96, n: null, label: '金血入瓶' },
+        { t: 'zone', name: '墓室烟', a: 0.2, label: '墓外灵压透进来' },
+        { t: 'say', li: [5], label: '两个炼虚' },
+        { t: 'walk', who: 'hanli', to: [-160, 118], speed: 54, dur: 1.4, label: '抱起小兽往墓后退' },
+        { t: 'say', li: [6], label: '身后的遁光，越来越近' },
+        { t: 'cam', dx: -26, dy: -6, dur: 1.0, label: '镜头追着背影' },
         { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
       ]
     },
