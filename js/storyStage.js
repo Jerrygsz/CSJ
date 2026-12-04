@@ -512,6 +512,54 @@
     { kind: 'mist',     x: -420, y: 80,  w: 1000, h: 180, tint: '150,132,120', a: 0.10, name: '墓室烟' }
   ];
 
+  // 灵界·天渊城 山腰灵地：药圃边埋着监视法阵，阵盘一响，脚印一直伸进山壁。
+  // 追进去是没有上下之分的灰白空间缝隙，金阙玉书外七十二页悬在风暴眼里。
+  // 开场九句直接读 MAP_STORIES.lingdi。
+  var LJG_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 860,  speed: 0.95, name: '灵地山坡' },
+    { kind: 'boulder',  x: -420, y: -240, w: 430,  h: 310,  seed: 3, name: '山壁·左' },
+    { kind: 'boulder',  x: -10,  y: -260, w: 450,  h: 330,  seed: 8, name: '山壁·右' },
+    { kind: 'boulder',  x: -170, y: -40,  w: 180,  h: 110,  seed: 6, name: '山壁脚下的碎石' },
+    { kind: 'herb',     x: -330, y: 40,   w: 190,  h: 100,  name: '药圃·西畦' },
+    { kind: 'herb',     x: -110, y: 60,   w: 190,  h: 100,  name: '药圃·中畦' },
+    { kind: 'herb',     x: 110,  y: 40,   w: 180,  h: 96,   name: '药圃·东畦' },
+    { kind: 'array',    x: -200, y: 120,  w: 120,  h: 80,   lit: 0.34, name: '监视法阵阵盘' },
+    { kind: 'stoneDoor', x: 0,   y: -200, w: 100,  h: 190,  hidden: true, name: '山壁裂口' },
+    { kind: 'boulder',  x: -380, y: 170,  w: 150,  h: 76,  seed: 5, name: '灵地断石·左' },
+    { kind: 'boulder',  x: 210,  y: 185,  w: 140,  h: 70,  seed: 9, name: '灵地断石·右' },
+    { kind: 'pine',     x: 250,  y: -300, w: 160,  h: 240, one: true, name: '灵地老松' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 190, tint: '196,212,196', a: 0.10, name: '灵地灵气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0, hidden: true, top: '228,230,228', bot: '198,202,204', name: '空间缝隙' },
+    { kind: 'mist',     x: -420, y: -378, w: 1000, h: 1060, tint: '238,242,242', a: 0, hidden: true, name: '空间白雾' },
+    { kind: 'spiritburst', x: -80, y: -110, w: 240, h: 220, a: 0, hidden: true, name: '风暴眼' },
+    { kind: 'boulder',  x: -230, y: -60,  w: 120,  h: 70,  seed: 3, hidden: true, name: '悬浮碎石·左' },
+    { kind: 'boulder',  x: 120,  y: 30,   w: 110,  h: 64,  seed: 8, hidden: true, name: '悬浮碎石·右' }
+  ];
+
+  // 灵界·蛮荒 木族领地：灵舟被云里的巨爪拍断，四人坠在山坳；
+  // 坳中一株芝龙果由变异巨蜥与未成年千目巨人守着，归途又撞上影族赤影与银阶木族。
+  // 开场十二句读 MAP_STORIES.muzu，收尾六句读 muzu_out。
+  var MUZ_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, speed: 0.95, name: '山坳坡地' },
+    { kind: 'boulder',  x: -400, y: -200, w: 300,  h: 220,  seed: 2,  name: '蛮荒古岩·左' },
+    { kind: 'boulder',  x: 150,  y: -220, w: 320,  h: 240,  seed: 11, name: '蛮荒古岩·右' },
+    { kind: 'pine',     x: -410, y: -250, w: 170,  h: 220,  one: true, name: '蛮荒古松·左' },
+    { kind: 'pine',     x: 290,  y: -240, w: 160,  h: 210,  one: true, name: '蛮荒古松·右' },
+    { kind: 'pine',     x: 30,   y: -190, w: 180,  h: 250,  one: true, name: '芝龙果树' },
+    { kind: 'mist',     x: 40,   y: -200, w: 170,  h: 200,  tint: '120,190,120', a: 0.18, name: '芝龙果灵气' },
+    { kind: 'reeds',    x: -420, y: 140,  w: 1000, h: 100,  a: 0.20, name: '山坳荒草' },
+    { kind: 'boulder',  x: -370, y: 150,  w: 150,  h: 76,   seed: 5, name: '巨兽踩出的坑·左' },
+    { kind: 'boulder',  x: 200,  y: 165,  w: 140,  h: 70,   seed: 9, name: '巨兽踩出的坑·右' },
+    { kind: 'crate',    x: -300, y: 80,   w: 84,   h: 36,   name: '断舟碎板·左' },
+    { kind: 'crate',    x: -190, y: 104,  w: 76,   h: 32,   name: '断舟碎板·右' },
+    { kind: 'banner',   x: -330, y: -170, w: 50,   h: 160,  red: true, broken: true, name: '断了的舟旗' },
+    { kind: 'bloodpool', x: -60, y: 170,  w: 220,  h: 70,   a: 0.35, name: '坠地血迹' },
+    { kind: 'beastshadow', x: -310, y: 20, w: 200, h: 190, a: 0, hidden: true, name: '变异巨蜥' },
+    { kind: 'beastshadow', x: 120,  y: -140, w: 280, h: 240, a: 0, hidden: true, name: '千目巨人' },
+    { kind: 'silverball', x: 100, y: -20, w: 110, h: 100, lit: 0, hidden: true, name: '噬金虫银光' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 190, tint: '190,180,150', a: 0.12, name: '山坳尘' }
+  ];
+
   // 天南·云梦山 落云宗山门：云台石地、山门石柱、护宗旗。
   // 两名元婴后期在此压宗，韩立只站了一场；开场五句与收尾六句都直接读
   // MAP_STORIES.luoyun2 / luoyun2_out，不另写台词。
@@ -2540,6 +2588,160 @@
         { t: 'walk', who: 'hanli', to: [-160, 118], speed: 54, dur: 1.4, label: '抱起小兽往墓后退' },
         { t: 'say', li: [6], label: '身后的遁光，越来越近' },
         { t: 'cam', dx: -26, dy: -6, dur: 1.0, label: '镜头追着背影' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    lingdi: {
+      canon: '原著灵界篇（天渊城玉阙阁分到山腰灵地，布下监视法阵；第三个月阵盘响，'
+        + '脚印一直伸进山壁。他追进空间缝隙，在空间风暴眼里得金阙玉书外七十二页，'
+        + '七十二页讲的只有一件事——把法宝炼进肉身，以肉身为炉；从中参出《百脉炼宝诀》，'
+        + '决意法体双修，修梵圣真魔功）。开场九句直接读 MAP_STORIES.lingdi。',
+      title: '灵地 · 金阙玉书',
+      opaque: '#7c8478',
+      tone: 'day',
+      zones: LJG_ZONES,
+      actors: [
+        { id: 'hanli', x: -120, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '灵地 · 药圃' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '山腰灵地' },
+        { t: 'say', li: [0], label: '阵盘响了' },
+        { t: 'zone', name: '监视法阵阵盘', lit: 0.8, label: '阵盘亮起来' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '看向药圃边上的脚印' },
+        { t: 'say', li: [1], label: '山壁后面还有路' },
+        { t: 'zone', name: '山壁裂口', show: true, label: '山壁上露出一道裂口' },
+        { t: 'walk', who: 'hanli', to: [20, 118], speed: 52, dur: 1.3, label: '追到山壁前' },
+        { t: 'say', li: [2], label: '脚下忽然一空' },
+        { t: 'zone', name: '空间缝隙', a: 0.45, label: '四周翻成灰白' },
+        { t: 'zone', name: '空间白雾', show: true, a: 0.30, label: '灰白里浮起白雾' },
+        { t: 'say', li: [3], label: '空间风暴' },
+        { t: 'zone', name: '空间缝隙', a: 0.96, label: '上下之分没了' },
+        { t: 'zone', name: '风暴眼', show: true, a: 0.5, label: '风暴眼里亮起来' },
+        { t: 'zone', name: '悬浮碎石·左', show: true, label: '碎石浮在半空' },
+        { t: 'zone', name: '悬浮碎石·右', show: true, label: '另一块碎石也浮着' },
+        { t: 'prop', x: -150, y: -20, n: 'jade', s: 1.1, label: '玉页·一' },
+        { t: 'prop', x: -40, y: 40, n: 'jade', s: 1.1, label: '玉页·二' },
+        { t: 'prop', x: 80, y: -10, n: 'jade', s: 1.1, label: '玉页·三' },
+        { t: 'prop', x: 180, y: 50, n: 'jade', s: 1.1, label: '玉页·四' },
+        { t: 'say', li: [4], label: '一叠玉页悬在风暴眼里' },
+        { t: 'cam', dx: 16, dy: -6, dur: 1.0, label: '镜头推向玉页' },
+        { t: 'say', li: [5], label: '金阙玉书外七十二页' },
+        { t: 'zone', name: '风暴眼', a: 0.24, label: '风暴慢下来' },
+        { t: 'say', li: [6], label: '七十二页拼起来' },
+        { t: 'say', li: [7], label: '百脉炼宝诀' },
+        { t: 'zone', name: '空间缝隙', a: 0, label: '灰白退去' },
+        { t: 'zone', name: '空间白雾', a: 0, label: '白雾散尽' },
+        { t: 'zone', name: '风暴眼', show: false, label: '风暴眼熄了' },
+        { t: 'zone', name: '悬浮碎石·左', show: false, label: '碎石落回山壁' },
+        { t: 'zone', name: '悬浮碎石·右', show: false, label: '另一块也落下' },
+        { t: 'prop', clear: true, label: '玉页收起' },
+        { t: 'prop', x: -60, y: 120, n: 'ore', s: 1.2, label: '拆开的青竹蜂云剑' },
+        { t: 'prop', x: 60, y: 130, n: 'ore', s: 1.1, label: '第二截剑身' },
+        { t: 'act', who: 'hanli', anim: 'refine', dir: 1, dur: 1.6, hold: true, label: '照着玉页往骨骼里炼' },
+        { t: 'say', li: [8], label: '出关那日' },
+        { t: 'cam', dx: -10, dy: -4, dur: 0.9, label: '镜头收到他身上' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    muzu: {
+      canon: '原著灵界篇（接天渊城任务往木族一行，同行真龙世家陇东、天凤世家叶颖、黑凤族筱虹；'
+        + '灵舟在蛮荒上空被变异巨蜥的爪子拍成两截，众人坠在山坳。坳中一株芝龙果'
+        + '由变异巨蜥与未成年千目巨人守着，他先让两头巨兽互斗，再借风雷翅从爪缝里摘下果子，'
+        + '四人各分一枚。归途撞见影族赤影与银阶木族，筱虹替叶颖挡了一击）。'
+        + '开场十二句直接读 MAP_STORIES.muzu。',
+      title: '木族领地 · 芝龙果',
+      opaque: '#5d6650',
+      tone: 'day',
+      zones: MUZ_ZONES,
+      actors: [
+        { id: 'hanli',   x: -180, y: 118, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        // 真龙世家陇东：青袍世家子，先看出打不了
+        { id: 'longdong', x: -60, y: 112, dir: 1,  spr: 'fengxi', scale: 2.28, show: true },
+        // 天凤世家叶颖：白袍女修，一眼认出芝龙果
+        { id: 'yeying',  x: 30,  y: 116, dir: 1,  spr: 'yanyue', scale: 2.24, show: true },
+        // 黑凤族筱虹：暗紫劲装，归途上没再起来
+        { id: 'xiaohong', x: 110, y: 120, dir: 1,  spr: 'linmo', scale: 2.22, show: true },
+        // 影族赤影：贴地掠过来的黑影
+        { id: 'chiying', x: -290, y: 112, dir: 1,  spr: 'assassin', scale: 2.20, show: false },
+        // 银阶木族：树皮一样的甲，boss 战就接在它身上
+        { id: 'muzuBoss', x: 250, y: 118, dir: -1, spr: 'woodling', scale: 2.55, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '灵舟 · 蛮荒' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '蛮荒上空的天' },
+        { t: 'say', li: [0], label: '任务牌上写着侦察木族' },
+        { t: 'say', li: [1], label: '三个世家子弟，一个散修' },
+        { t: 'zone', name: '变异巨蜥', show: true, a: 0.45, label: '云里伸下一只爪子' },
+        { t: 'zone', name: '千目巨人', show: true, a: 0.40, label: '坳里还有一头千目巨人' },
+        { t: 'act', who: 'hanli', anim: 'writhe', dir: 1, dur: 1.2, label: '坠在山坳里' },
+        { t: 'say', li: [2], label: '船脊被拍成两截' },
+        { t: 'say', li: [3], label: '坳中央一株果树' },
+        { t: 'act', who: 'yeying', anim: 'point', dir: -1, dur: 0.9, label: '叶颖指向果树' },
+        { t: 'say', li: [4], label: '芝龙果，三万年一结' },
+        { t: 'say', li: [5], label: '两头炼虚级的畜生' },
+        { t: 'act', who: 'longdong', anim: 'point', dir: -1, dur: 0.9, label: '陇东拦住众人' },
+        { t: 'say', li: [6], label: '得让它们自己先打起来' },
+        { t: 'say', li: [7], label: '互下禁制，这规矩我认' },
+        { t: 'cam', dx: 14, dy: -6, dur: 0.9, label: '镜头压向果树' },
+        { t: 'act', who: 'hanli', anim: 'sneak', dir: 1, dur: 1.0, label: '风雷翅一展' },
+        { t: 'prop', x: 40, y: -30, n: 'ore', s: 1.1, label: '墨绿的果子到手' },
+        { t: 'say', li: [8], label: '从两只巨兽的爪缝里摘下来' },
+        { t: 'zone', name: '变异巨蜥', a: 0.20, label: '巨蜥扑了个空' },
+        { t: 'zone', name: '千目巨人', a: 0.18, label: '千目巨人撞上它的背' },
+        { t: 'act', who: 'xiaohong', anim: 'gaze', dir: 1, dur: 0.9, label: '筱虹打量他一眼' },
+        { t: 'say', li: [9], label: '人族的身法，倒是不慢' },
+        { t: 'tone', v: 'dusk', label: '归途 · 天色沉下来' },
+        { t: 'zone', name: '变异巨蜥', show: false, label: '巨兽被甩在山坳里' },
+        { t: 'zone', name: '千目巨人', show: false, label: '千目巨人也远了' },
+        { t: 'actor', who: 'chiying', show: true, x: -290, y: 112, dir: 1, label: '影族赤影贴地掠来' },
+        { t: 'actor', who: 'muzuBoss', show: true, x: 250, y: 118, dir: -1, label: '银阶木族挡在归途上' },
+        { t: 'say', li: [10], label: '归途撞见赤影与银阶木族' },
+        { t: 'act', who: 'muzuBoss', anim: 'slash', dir: -1, dur: 1.0, label: '木族一爪扫向叶颖' },
+        { t: 'walk', who: 'muzuBoss', to: [150, 118], speed: 48, dur: 1.0, label: '扑到近前' },
+        { t: 'act', who: 'xiaohong', anim: 'fall', dir: -1, dur: 1.2, label: '筱虹替叶颖挡了一击' },
+        { t: 'act', who: 'yeying', anim: 'kneel', dir: -1, dur: 1.2, label: '叶颖跪下去扶她' },
+        { t: 'say', li: [11], label: '她的储物镯，我替她带回黑凤族' },
+        { t: 'cam', dx: -20, dy: -4, dur: 1.0, label: '镜头退开一步' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    muzu_out: {
+      canon: '原著灵界篇（木族领地收尾：银阶木族伏地，噬金虫从它的孔窍里钻出来，一片金光；'
+        + '他收了筱虹的储物镯，镯里有极品风属性灵石与三颗黑炎丹；芝龙果一枚、腾龙丹方一卷，'
+        + '炼虚那一步就在这枚果子上；回城的灵舟上，叶颖递来一根天凤之翎，谢他替筱虹收了尸）。'
+        + '收尾六句直接读 MAP_STORIES.muzu_out。',
+      title: '木族领地 · 噬金虫',
+      opaque: '#3c4038',
+      tone: 'dusk',
+      zones: MUZ_ZONES,
+      actors: [
+        { id: 'hanli',   x: -120, y: 118, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        { id: 'yeying',  x: 130,  y: 116, dir: -1, spr: 'yanyue', scale: 2.24, show: true },
+        // 银阶木族倒地：绕脚底转倒，横在山坳里
+        { id: 'muzuBoss', x: 60,  y: 126, dir: -1, spr: 'woodling', scale: 2.50, show: true, rot: -1.35 }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '山坳 · 战后' },
+        { t: 'say', li: [0], label: '银阶木族倒下' },
+        { t: 'zone', name: '噬金虫银光', show: true, lit: 0.85, label: '虫从孔窍里钻出来，一片金光' },
+        { t: 'say', li: [1], label: '这一战靠的是虫' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 0.9, label: '低头看那具尸身' },
+        { t: 'prop', x: 100, y: 130, n: 'ring', s: 1.3, label: '筱虹的储物镯' },
+        { t: 'say', li: [2], label: '镯里有风属性灵石与黑炎丹' },
+        { t: 'prop', clear: true, label: '镯子收进储物袋' },
+        { t: 'prop', x: -30, y: 120, n: 'ore', s: 1.1, label: '芝龙果一枚' },
+        { t: 'prop', x: 30, y: 130, n: 'map', s: 1.1, label: '腾龙丹方一卷' },
+        { t: 'say', li: [3], label: '炼虚那一步，就在这枚果子上' },
+        { t: 'prop', clear: true, label: '果子与丹方收起' },
+        { t: 'walk', who: 'yeying', to: [-60, 116], speed: 46, dur: 1.2, label: '叶颖走过来' },
+        { t: 'prop', who: 'yeying', n: 'feather', hand: 1, s: 1.1, label: '手里一根天凤之翎' },
+        { t: 'say', li: [4], label: '回城的灵舟上，她把翎递过来' },
+        { t: 'prop', who: 'yeying', n: null, label: '翎递到韩立手上' },
+        { t: 'prop', who: 'hanli', n: 'feather', hand: 1, s: 1.1, label: '韩立接过天凤之翎' },
+        { t: 'say', li: [5], label: '天凤之翎，鲲鹏之羽' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '看向自己的风雷翅' },
+        { t: 'cam', dx: 14, dy: -6, dur: 1.0, label: '镜头收到翎上' },
         { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
       ]
     },
