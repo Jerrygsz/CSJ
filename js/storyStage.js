@@ -331,6 +331,62 @@
     { kind: 'array',    x: -20,  y: 40,   w: 260,  h: 160, lit: 0, hidden: true, name: '浮起的地砖' }
   ];
 
+  // 坠魔谷·芥子空间：灵渺园炼成的一方芥子，一亩园土、一座石门、一株玄天仙藤、
+  // 一棵龙鳞果树，元磁山缩在园角等人炼化。开场六句直接读 MAP_STORIES.jiezi。
+  var JZ_ZONES = [
+    { kind: 'ground',  x: -420, y: -470, w: 1000, h: 1150, grass: true, name: '芥子远坡' },
+    { kind: 'ground',  x: -420, y: 30,   w: 1000, h: 850, speed: 0.95, name: '一亩园土' },
+    { kind: 'mist',    x: -420, y: -470, w: 1000, h: 390, tint: '200,218,198', a: 0.34, name: '芥子里的天光' },
+    { kind: 'mist',    x: -420, y: 30,   w: 1000, h: 150, tint: '206,222,206', a: 0.10, name: '园中灵雾' },
+    { kind: 'reeds',   x: -420, y: 180,  w: 1000, h: 110, a: 0.20, name: '园边莽草' },
+    { kind: 'herb',    x: -280, y: 40,   w: 160,  h: 100, name: '西头一畦' },
+    { kind: 'herb',    x: -100, y: 50,   w: 150,  h: 95,  name: '园心一畦' },
+    { kind: 'herb',    x: -260, y: 200,  w: 150,  h: 95,  name: '近前一畦' },
+    { kind: 'bamboo',  x: -240, y: -250, w: 120,  h: 360, speed: 0.84, name: '玄天仙藤' },
+    { kind: 'flowertree', x: 70, y: -80, w: 170,  h: 190, name: '龙鳞果树' },
+    { kind: 'stoneDoor', x: -100, y: -70, w: 100, h: 180, pale: true, hidden: true, name: '芥子石门' },
+    { kind: 'array',   x: -190, y: 30,   w: 260,  h: 150, lit: 0.18, name: '园心阵纹' },
+    { kind: 'table',   x: -250, y: 74,   w: 110,  h: 36,  block: true, name: '园中石案' },
+    { kind: 'stonelamp', x: -200, y: 32, w: 36,   h: 78,  name: '石灯·左' },
+    { kind: 'stonelamp', x: 170,  y: 32, w: 36,   h: 78,  name: '石灯·右' },
+    { kind: 'boulder', x: 60,   y: 150,  w: 190,  h: 120, seed: 7, name: '缩小的元磁山' },
+    { kind: 'duskmask', x: -420, y: -470, w: 1000, h: 1150, a: 0.10, top: '48,58,46', bot: '20,26,20', name: '岁月' }
+  ];
+
+  // 大晋·魔陀山魔宫：石殿、盘柱、魔旗、白烛；紫灵被困在殿中，呼老魔坐镇。
+  // 开场九句直接读 MAP_STORIES.zijian。
+  var ZJ_ZONES = [
+    { kind: 'wall',    x: -420, y: -470, w: 1000, h: 492, name: '魔宫后壁' },
+    { kind: 'floor',   x: -420, y: 20,   w: 1000, h: 820, speed: 0.97, name: '魔宫石地' },
+    { kind: 'lamp',    x: -200, y: -330, w: 330,  h: 110, name: '殿上灯烛·左' },
+    { kind: 'lamp',    x: 110,  y: -310, w: 300,  h: 100, name: '殿上灯烛·右' },
+    { kind: 'post',    x: -210, y: -190, w: 30,   h: 300, name: '盘魔柱·左' },
+    { kind: 'post',    x: 190,  y: -190, w: 30,   h: 300, name: '盘魔柱·右' },
+    { kind: 'banner',  x: -150, y: -230, w: 56,   h: 200, dark: true, name: '呼老魔的魔旗' },
+    { kind: 'banner',  x: 120,  y: -230, w: 52,   h: 190, red: true,  name: '魔宫血幡' },
+    { kind: 'screen',  x: 150,  y: 38,   w: 120,  h: 72,  name: '主位折屏' },
+    { kind: 'candle',  x: -250, y: 62,   w: 100,  h: 30,  name: '白烛·左' },
+    { kind: 'candle',  x: 90,   y: 62,   w: 90,   h: 28,  name: '白烛·右' },
+    { kind: 'stonelamp', x: -330, y: 30, w: 36,   h: 80,  name: '殿角石灯·左' },
+    { kind: 'stonelamp', x: 310,  y: 30, w: 36,   h: 80,  name: '殿角石灯·右' },
+    { kind: 'table',   x: -40,  y: -10,  w: 120,  h: 36,  block: true, name: '殿中石案' },
+    { kind: 'mist',    x: -420, y: 20,   w: 1000, h: 160, tint: '118,64,120', a: 0.10, name: '殿内魔气' },
+    { kind: 'duskmask', x: -420, y: -470, w: 1000, h: 1150, a: 0.22, top: '56,38,62', bot: '20,17,24', name: '魔宫阴色' }
+  ];
+
+  // 五龙海：海面上一座古阵，阵眼对着天；银月留下的空间节点就在这里。
+  // 开场八句直接读 MAP_STORIES.feisheng。
+  var FS_ZONES = [
+    { kind: 'sea',     x: -420, y: -470, w: 1000, h: 1150, horizon: 0.26, sun: 0.30, isles: [0.16, 0.74], glitter: 12, name: '五龙海' },
+    { kind: 'array',   x: -160, y: 20,   w: 320,  h: 180, lit: 0, broken: 0, name: '银月留下的古阵' },
+    { kind: 'boulder', x: -360, y: 120,  w: 170,  h: 90,  seed: 6, pale: true, shadowA: 0.30, name: '阵边礁石·左' },
+    { kind: 'boulder', x: 250,  y: 150,  w: 130,  h: 70,  seed: 9, pale: true, shadowA: 0.30, name: '阵边礁石·右' },
+    { kind: 'mist',    x: -420, y: -140, w: 1000, h: 150, tint: '238,242,246', a: 0.10, name: '海上薄云' },
+    { kind: 'mist',    x: -420, y: 60,   w: 1000, h: 160, tint: '214,224,230', a: 0.08, name: '贴海白雾' },
+    { kind: 'spiritburst', x: -60, y: -320, w: 240, h: 320, a: 0, name: '冲天白光' },
+    { kind: 'duskmask', x: -420, y: -470, w: 1000, h: 1150, a: 0.24, top: '40,52,72', bot: '12,16,22', name: '海上暮色' }
+  ];
+
   // 黄枫谷·下山岔道：林密路窄，陈巧倩倒在草里，陆师兄正在解储物袋。
   // 开场八句与收尾六句都直接读 MAP_STORIES.luxiong / luxiong_out，不另写台词。
   var LX_ZONES = [
@@ -1401,6 +1457,112 @@
         { t: 'act', who: 'ziling', anim: 'bow', dir: -1, dur: 0.9, label: '紫灵轻轻欠身' },
         { t: 'say', li: [5], label: '妙音门散了，她一个人撑着' },
         { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    jiezi: {
+      canon: '原著第七卷·人界之巅（化神）：坠魔谷的灵渺园炼成一方芥子空间，'
+        + '韩立携魔元丹、极品灵石、五色寒焰入内闭死关二百余年，将整座元磁山炼化入体、元磁神光大成，'
+        + '元婴推开石门，一步化神。台词全读 MAP_STORIES.jiezi。',
+      title: '坠魔谷 · 芥子空间',
+      opaque: '#121a12',
+      tone: 'day',
+      zones: JZ_ZONES,
+      actors: [
+        { id: 'hanli', x: -110, y: 110, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '坠魔谷 · 内谷' },
+        { t: 'weather', kind: 'mist', speed: 0.62, label: '芥子里没有风，雾自己浮着' },
+        { t: 'say', li: [0], label: '灵渺园被炼成了一方芥子' },
+        { t: 'walk', who: 'hanli', to: [-40, 110], speed: 46, dur: 2.0, label: '韩立踏进园心' },
+        { t: 'act', who: 'hanli', anim: 'seal', dir: 1, dur: 1.2, label: '韩立掐诀点阵' },
+        { t: 'say', li: [1], label: '「三样都齐了」' },
+        { t: 'zone', name: '芥子石门', show: true, label: '石门自园头落下来' },
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, dur: 1.6, label: '韩立盘坐园心' },
+        { t: 'say', li: [2], label: '石门落下，这一次闭关是二百多年' },
+        { t: 'cam', dx: 22, dy: -4, dur: 1.2, label: '镜头压向园角那座小山' },
+        { t: 'say', li: [3], label: '元磁神光要大成，得把整座元磁山炼化' },
+        { t: 'zone', name: '缩小的元磁山', show: false, label: '山一寸寸收进他体内' },
+        { t: 'zone', name: '岁月', a: 0.34, label: '一百年过去了' },
+        { t: 'say', li: [4], label: '山从外头被收进体内' },
+        { t: 'zone', name: '岁月', a: 0.16, label: '又一百年，园里还是这个样子' },
+        { t: 'zone', name: '园心阵纹', lit: 0.72, label: '阵纹亮了一层' },
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, dur: 1.6, label: '韩立睁开眼' },
+        { t: 'say', li: [5], label: '「外头已是三百年后了」' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    zijian: {
+      canon: '原著第七卷·大晋篇（魔陀山）：紫灵被呼老魔扣在魔宫，老魔索两件灵宝才肯放人；'
+        + '韩立以寒髓加硬接一击换她自由。紫灵不跟他走，转赴魔界，临走留下一枚玉简。'
+        + '台词全读 MAP_STORIES.zijian。',
+      title: '大晋 · 魔陀山魔宫',
+      opaque: '#161018',
+      tone: 'cave',
+      zones: ZJ_ZONES,
+      actors: [
+        { id: 'hanli', x: -120, y: 110, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'ziling', x: 40,  y: 110, dir: -1, spr: 'ziling', scale: 2.30, show: true },
+        { id: 'mohu',  x: 210,  y: 110, dir: -1, spr: 'mo2',    scale: 2.55, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '魔陀山 · 魔宫大殿' },
+        { t: 'weather', kind: 'mist', speed: 0.70, label: '殿里的魔气贴着地走' },
+        { t: 'say', li: [0], label: '紫灵被呼老魔留在身边' },
+        { t: 'say', li: [1], label: '衣裳旧了，人还是那个样子' },
+        { t: 'act', who: 'ziling', anim: 'gaze', dir: -1, dur: 1.1, label: '紫灵抬眼' },
+        { t: 'say', li: [2], label: '「我等的是有人来换」' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.9, label: '韩立握了握拳' },
+        { t: 'prop', who: 'hanli', n: 'bottle', hand: 1, s: 1.1, label: '掌心托出一瓶寒髓' },
+        { t: 'say', li: [3], label: '「寒髓加硬接一击，值」' },
+        { t: 'act', who: 'mohu', anim: 'point', dir: -1, dur: 1.1, label: '呼老魔抬手收了两件灵宝' },
+        { t: 'say', li: [4], label: '「既然来了，我该走了」' },
+        { t: 'walk', who: 'ziling', to: [150, 110], speed: 54, dur: 2.2, label: '紫灵转身往外走' },
+        { t: 'say', li: [5], label: '「去哪」' },
+        { t: 'act', who: 'ziling', anim: 'gaze', dir: -1, dur: 1.0, label: '紫灵回过头' },
+        { t: 'say', li: [6], label: '「魔界。有些路，只能自己走」' },
+        { t: 'prop', who: 'ziling', n: 'order', hand: 1, s: 0.9, label: '手里一枚玉简' },
+        { t: 'act', who: 'ziling', anim: 'give', dir: -1, dur: 1.0, label: '她把玉简放进他掌心' },
+        { t: 'say', li: [7], label: '玉简落在手里，人走出殿门' },
+        { t: 'walk', who: 'ziling', to: [400, 110], speed: 96, dur: 2.6, label: '那道影子出了殿' },
+        { t: 'actor', who: 'ziling', show: false, label: '殿门那头空了' },
+        { t: 'say', li: [8], label: '「很多年以后，还会再见」' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    feisheng: {
+      canon: '原著第七卷收尾（五龙海·飞升）：银月留下的空间节点在五龙海海面一座古阵上，'
+        + '韩立把该留的东西留下、该带走的带走，踏阵而起；人界再没有韩立这个人。'
+        + '台词全读 MAP_STORIES.feisheng。',
+      title: '五龙海 · 空间节点',
+      opaque: '#0b1018',
+      tone: 'dusk',
+      zones: FS_ZONES,
+      actors: [
+        { id: 'hanli', x: -190, y: 110, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '五龙海 · 海面古阵' },
+        { t: 'weather', kind: 'mist', speed: 0.66, label: '海上起了一层白雾' },
+        { t: 'say', li: [0], label: '海面上一座古阵，阵眼对着天' },
+        { t: 'walk', who: 'hanli', to: [-10, 110], speed: 76, dur: 2.8, label: '韩立走到阵眼上' },
+        { t: 'say', li: [1], label: '「银月留下的空间节点」' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.1, label: '韩立抬头看天' },
+        { t: 'prop', x: -190, y: 140, n: 'box', s: 1.4, label: '该留的东西留在礁石上' },
+        { t: 'say', li: [2], label: '留下的留下，带走的带走' },
+        { t: 'say', li: [3], label: '「落云宗、南宫婉、紫灵、银月、大衍神君……」' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 1.0, label: '韩立朝岸的方向拱手' },
+        { t: 'say', li: [4], label: '「都了了」' },
+        { t: 'zone', name: '银月留下的古阵', lit: 0.55, label: '阵纹一层层亮起来' },
+        { t: 'zone', name: '银月留下的古阵', lit: 1, label: '整座阵全亮' },
+        { t: 'act', who: 'hanli', anim: 'seal', dir: 1, dur: 1.3, label: '韩立掐诀催阵' },
+        { t: 'say', li: [5], label: '一道白光冲天而起' },
+        { t: 'zone', name: '冲天白光', a: 1, label: '白光炸满海面' },
+        { t: 'actor', who: 'hanli', show: false, label: '阵上已经没有人' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '海面重新静下来' },
+        { t: 'say', li: [6], label: '「我叫韩立」' },
+        { t: 'say', li: [7], label: '「这一走，就再没回来过」' },
+        { t: 'fade', from: 0, to: 1, dur: 1.2, label: '收场' }
       ]
     },
     wagang: {
