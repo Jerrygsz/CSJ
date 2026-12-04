@@ -168,6 +168,46 @@
     { kind: 'mist',    x: -420, y: 60,   w: 1000, h: 160,  tint: '150,140,120', a: 0.08, name: '街面浮尘' }
   ];
 
+  // 乱星海·外星海雾中岛：礁石底下凿三间石室，玄阴经、补天丹、噬金虫都在这一间屋里。
+  // 开场八句直接读 MAP_STORIES.wuzhong。
+  var WZ_ZONES = [
+    { kind: 'sea',      x: -420, y: -378, w: 1000, h: 1060, horizon: 0.30, lit: 0.95, name: '外星海' },
+    { kind: 'ground',   x: -420, y: 30,  w: 1000, h: 850,  speed: 0.96, lit: 0.88, name: '雾岛礁石滩' },
+    { kind: 'ruin',     x: -300, y: -290, w: 300,  h: 260,  block: true, name: '礁下石室口' },
+    { kind: 'boulder',  x: -340, y: 60,   w: 150,  h: 80,   seed: 5,  name: '礁岩·左' },
+    { kind: 'boulder',  x: 210,  y: 90,   w: 160,  h: 84,   seed: 9,  name: '礁岩·右' },
+    { kind: 'boulder',  x: 60,   y: -60,  w: 120,  h: 66,   seed: 3,  name: '堵门的礁石' },
+    { kind: 'table',    x: -80,  y: 70,   w: 120,  h: 38,   block: true, name: '石桌' },
+    { kind: 'crate',    x: 150,  y: 80,   w: 80,   h: 34,   name: '药箱' },
+    { kind: 'stonelamp', x: -260, y: -10, w: 36,  h: 72,   name: '石室灯·左' },
+    { kind: 'stonelamp', x: 220,  y: -10, w: 36,  h: 72,   name: '石室灯·右' },
+    { kind: 'beastshadow', x: 130, y: -220, w: 200, h: 230, a: 0.50, hidden: true, name: '雾中妖影' },
+    { kind: 'reeds',    x: -420, y: 230,  w: 1000, h: 100, a: 0.32, name: '礁上荒草' },
+    { kind: 'mist',     x: -420, y: -200, w: 1000, h: 320, tint: '205,214,214', a: 0.30, name: '岛外浓雾' },
+    { kind: 'mist',     x: -420, y: 80,   w: 1000, h: 140, tint: '196,206,208', a: 0.10, name: '贴地水汽' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.20, top: '172,182,184', bot: '46,54,54', name: '雾天压光' }
+  ];
+
+  // 乱星海·无名荒岛：元瑶布四十九盏阴灯，为死去三十年的师姐妍丽施还魂术；
+  // 第二夜温天仁寻来，斗法撞碎半边礁盘，海上起了一线鬼雾。
+  // 开场九句直接读 MAP_STORIES.yuanyao。
+  var YY_ZONES = [
+    { kind: 'sea',      x: -420, y: -378, w: 1000, h: 1060, horizon: 0.26, lit: 1, name: '荒岛外海' },
+    { kind: 'ground',   x: -420, y: 30,   w: 1000, h: 850,  speed: 0.96, lit: 0.92, name: '荒岛礁盘' },
+    { kind: 'boulder',  x: -360, y: 100,  w: 150,  h: 78,   seed: 7,  name: '礁盘·左' },
+    { kind: 'boulder',  x: 240,  y: 90,   w: 150,  h: 80,   seed: 11, name: '礁盘·右' },
+    { kind: 'boulder',  x: 40,   y: 10,   w: 120,  h: 70,   seed: 3,  name: '阵眼孤礁' },
+    { kind: 'table',    x: -110, y: 70,   w: 110,  h: 36,   block: true, name: '摆灯的石案' },
+    { kind: 'lamp',     x: -330, y: 60,   w: 660,  h: 22,   name: '阴灯一列' },
+    { kind: 'lamp',     x: -260, y: 95,   w: 520,  h: 22,   name: '阴灯二列' },
+    { kind: 'lamp',     x: -190, y: 130,  w: 380,  h: 22,   name: '阴灯三列' },
+    { kind: 'lamp',     x: -120, y: 165,  w: 240,  h: 22,   name: '阴灯四列' },
+    { kind: 'banner',   x: -250, y: -120, w: 46,   h: 170,  dark: true, name: '引魂阵旗·左' },
+    { kind: 'banner',   x: 180,  y: -130, w: 46,   h: 170,  dark: true, name: '引魂阵旗·右' },
+    { kind: 'mist',     x: -420, y: -160, w: 1000, h: 260,  tint: '198,210,218', a: 0.20, name: '海面薄雾' },
+    { kind: 'mist',     x: -420, y: -140, w: 1000, h: 190,  tint: '22,24,28', a: 0.55, hidden: true, name: '海上鬼雾' }
+  ];
+
   // 黄枫谷·下山岔道：林密路窄，陈巧倩倒在草里，陆师兄正在解储物袋。
   // 开场八句与收尾六句都直接读 MAP_STORIES.luxiong / luxiong_out，不另写台词。
   var LX_ZONES = [
@@ -867,6 +907,82 @@
         { t: 'say', li: [7], label: '青竹蜂云剑，七十二口' },
         { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.9, label: '韩立握了握拳' },
         { t: 'fade', from: 0, to: 1, dur: 0.7, label: '收场' }
+      ]
+    },
+    wuzhong: {
+      canon: '第四卷虚天殿后：星宫悬赏内海，韩立贿赂执事远遁外星海，在雾中岛凿石室闭关数十年；'
+        + '玄阴经练至第三层，以补天丹改灵根，噬金虫中出了三色；195 岁破结丹中期。'
+        + '岛外龟妖渡化形雷劫为一夜亲见。台词全读 MAP_STORIES.wuzhong。',
+      title: '外星海 · 雾中岛',
+      opaque: '#141d21',
+      tone: 'dusk',
+      zones: WZ_ZONES,
+      actors: [
+        { id: 'hanli', x: -120, y: 110, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '雾中岛 · 潮声闷在雾里' },
+        { t: 'weather', kind: 'mist', speed: 0.86, label: '雾贴在海面上' },
+        { t: 'say', li: [0], label: '悬赏贴遍内海，连夜出海' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立望着岛外' },
+        { t: 'say', li: [1], label: '雾里一座岛，连妖兽都不爱来' },
+        { t: 'walk', who: 'hanli', to: [-90, 110], speed: 52, dur: 1.2, label: '转身进石室' },
+        { t: 'say', li: [2], label: '三间石室，三样东西' },
+        { t: 'prop', x: -115, y: 60, n: 'jade', s: 1.5, label: '玄阴经玉简' },
+        { t: 'prop', x: -55,  y: 64, n: 'box',  s: 1.5, label: '檀木盒里的补天丹' },
+        { t: 'prop', x: 5,    y: 60, n: 'bowl', s: 1.4, label: '噬金虫的虫碗' },
+        { t: 'say', li: [3], label: '补天丹提灵根' },
+        { t: 'act', who: 'hanli', anim: 'read', dir: 1, dur: 1.2, label: '展开玄阴经' },
+        { t: 'say', li: [4], label: '几十年，虫子出了三色' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.9, label: '韩立合上玉简' },
+        { t: 'say', li: [5], label: '结丹中期，一层层堆上来的' },
+        { t: 'walk', who: 'hanli', to: [150, 110], speed: 58, dur: 1.3, label: '走到洞口看海' },
+        { t: 'cam', dx: 120, dy: -10, dur: 1.0, label: '镜头移向岛外' },
+        { t: 'weather', kind: 'rain', speed: 1.4, label: '雷雨压下来了' },
+        { t: 'zone', name: '雾中妖影', show: true, label: '雾里立起一只龟妖' },
+        { t: 'say', li: [6], label: '龟妖渡化形雷劫' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.1, label: '韩立躲在礁石后看' },
+        { t: 'say', li: [7], label: '妖兽的路和人不一样，尽头一样' },
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '收场' }
+      ]
+    },
+    yuanyao: {
+      canon: '第四卷：元瑶为死去三十年的师姐妍丽施还魂术，请韩立护法三日；法术惊动方圆千里，'
+        + '散修与结丹修士先后寻来，最后到的是六道极圣传人温天仁；斗法撞碎半边礁盘，海上起了一线鬼雾。'
+        + '台词全读 MAP_STORIES.yuanyao。',
+      title: '乱星海 · 无名荒岛',
+      opaque: '#131a1e',
+      tone: 'night',
+      zones: YY_ZONES,
+      actors: [
+        { id: 'hanli',      x: -150, y: 110, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'yuanyao',    x: -20,  y: 110, dir: -1, spr: 'yuanyao', scale: 2.30, show: true },
+        { id: 'wentianren', x: 170,  y: 110, dir: -1, spr: 'mo2',  scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '荒岛 · 四十九盏阴灯' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '海上没有风' },
+        { t: 'say', li: [0], label: '礁石上布了七七四十九盏灯' },
+        { t: 'act', who: 'yuanyao', anim: 'seal', dir: -1, dur: 1.2, label: '元瑶掐诀引灯' },
+        { t: 'prop', x: -120, y: 62, n: 'bowl',  s: 1.4, label: '石案上的引魂碗' },
+        { t: 'prop', x: -70,  y: 60, n: 'talisman', s: 1.4, label: '压阵的符纸' },
+        { t: 'say', li: [1], label: '师姐死了三十年' },
+        { t: 'say', li: [2], label: '逆天改命，千里都看得见' },
+        { t: 'act', who: 'yuanyao', anim: 'point', dir: -1, dur: 0.9, label: '元瑶指向阵心' },
+        { t: 'say', li: [3], label: '护法三日' },
+        { t: 'say', li: [4], label: '三日我守' },
+        { t: 'act', who: 'hanli', anim: 'fist', dir: 1, dur: 1.0, label: '韩立抱拳应下' },
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '第一夜过去' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '第二夜' },
+        { t: 'say', li: [5], label: '海上来了人' },
+        { t: 'actor', who: 'wentianren', show: true, x: 170, y: 110, dir: -1, label: '温天仁踏上海礁' },
+        { t: 'say', li: [6], label: '韩立。乱星海找你的人不少' },
+        { t: 'say', li: [7], label: '六道极圣的传人' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 1.0, label: '韩立横剑当胸' },
+        { t: 'act', who: 'wentianren', anim: 'slash', dir: -1, dur: 1.0, label: '温天仁先动手' },
+        { t: 'say', li: [8], label: '斗法撞碎半边礁盘' },
+        { t: 'zone', name: '海上鬼雾', show: true, label: '海上起了一线黑影' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
       ]
     },
     wagang: {
