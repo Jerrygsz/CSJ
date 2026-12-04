@@ -956,6 +956,10 @@
     { kind: 'ruin',     x: 40,   y: -260, w: 320,  h: 250,  hidden: true, name: '塌了的城墙' },
     { kind: 'stonelamp', x: -260, y: -40, w: 36,  h: 76,   name: '城下石灯·左' },
     { kind: 'stonelamp', x: 240,  y: -40, w: 36,  h: 76,   name: '城下石灯·右' },
+    // 城破之后：箭筐倒在血泊边上，甲士的尸身没人收
+    { kind: 'skeleton',  x: 54,   y: 148, w: 76,  h: 46,   lit: 0, name: '甲士遗骸' },
+    { kind: 'crate',     x: -150, y: 250, w: 120, h: 32,   name: '散落的箭筐' },
+    { kind: 'banner',   x: -330, y: -296, w: 46,  h: 150,  broken: true, dark: true, name: '折断的倚天门旗' },
     { kind: 'spiritburst', x: 60, y: -60, w: 220, h: 180,  a: 0, hidden: true, name: '血光' },
     { kind: 'mist',     x: -420, y: 40,   w: 1000, h: 180,  tint: '120,50,60', a: 0.16, name: '血气' },
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.26, top: '60,34,40', bot: '12,8,10', name: '血云压光' }
@@ -972,6 +976,9 @@
     { kind: 'stonelamp', x: -240, y: -40, w: 36,  h: 76,   name: '城头石灯·左' },
     { kind: 'stonelamp', x: 230,  y: -40, w: 36,  h: 76,   name: '城头石灯·右' },
     { kind: 'bloodpool', x: -200, y: 170, w: 400,  h: 90,   a: 0.40, name: '城头血渍' },
+    // 城头不是空坪：阵台还在，箭筐堆在墙根
+    { kind: 'array',    x: -90,  y: 40,   w: 270,  h: 130, lit: 0.10, broken: 0, name: '城头阵台' },
+    { kind: 'crate',    x: 278,  y: 150, w: 116, h: 32,   name: '守城箭筐' },
     { kind: 'spiritburst', x: 60, y: -50, w: 220, h: 170,  a: 0, hidden: true, name: '青龙法相' },
     { kind: 'mist',     x: -420, y: 50,   w: 1000, h: 170,  tint: '110,120,140', a: 0.14, name: '城头云气' },
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.20, top: '90,96,110', bot: '20,22,28', name: '夜战压光' }
@@ -984,11 +991,20 @@
     { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, speed: 0.96, name: '血鸦城土街' },
     { kind: 'paved',    x: -420, y: 40,   w: 1000, h: 820,  speed: 0.99, name: '血鸦城石街' },
     { kind: 'wall',     x: -420, y: -378, w: 1000, h: 360,  name: '魔界石墙' },
-    { kind: 'banner',   x: -150, y: -300, w: 50,   h: 180,  dark: true, name: '血鸦旗·左' },
-    { kind: 'banner',   x: 210,  y: -300, w: 50,   h: 180,  dark: true, name: '血鸦旗·右' },
+    // 街口两栋楼：一间客栈、一间赤红魔铺 —— 集市是挤在这些楼底下的一条窄街
+    { kind: 'house',    x: -312, y: -252, w: 152,  h: 172,  fill: '#5c3a3a', roof: '#2e1f22', block: true, name: '血鸦城客栈' },
+    { kind: 'house',    x: 178,  y: -244, w: 148,  h: 164,  fill: '#6a3330', roof: '#331d1c', name: '赤红魔铺' },
+    { kind: 'banner',   x: -150, y: -232, w: 50,   h: 156,  dark: true, name: '血鸦旗·左' },
+    { kind: 'banner',   x: 96,   y: -300, w: 50,   h: 180,  dark: true, name: '血鸦旗·右' },
+    { kind: 'banner',   x: -284, y: -60,  w: 34,   h: 108,  dark: true, name: '杂料摊幌子' },
+    { kind: 'banner',   x: 246,  y: -56,  w: 34,   h: 104,  red: true,  name: '魔铺幌子' },
     { kind: 'stall',    x: -200, y: 50,   w: 100,  h: 60,   block: true, name: '异魔金摊' },
     { kind: 'stall',    x: 120,  y: 40,   w: 100,  h: 60,   block: true, name: '剥皮摊' },
     { kind: 'rack',     x: 190,  y: 120,  w: 96,   h: 46,   block: true, name: '晾皮的架子' },
+    // 窄街两侧摊挤着摊：左边杂料，右边魔器，摊后还堆着没出手的血光晶
+    { kind: 'stall',    x: -352, y: 130,  w: 88,   h: 52,   block: true, name: '杂料摊' },
+    { kind: 'stall',    x: 292,  y: 118,  w: 88,   h: 52,   block: true, name: '魔器摊' },
+    { kind: 'crate',    x: 248,  y: 62,   w: 104,  h: 30,   name: '血光晶货箱' },
     { kind: 'bones',    x: -420, y: 200,  w: 1000, h: 90,   a: 0.55, name: '剥下来的骨与皮' },
     { kind: 'bloodpool', x: -260, y: 150, w: 320,  h: 80,   a: 0.40, name: '摊前的血' },
     { kind: 'crate',    x: -60,  y: 140,  w: 86,   h: 34,   name: '魔金货箱' },
@@ -996,6 +1012,8 @@
     { kind: 'beastshadow', x: 240,  y: 120, w: 150,  h: 140,  a: 0, hidden: true, name: '兽潮·右' },
     { kind: 'stonelamp', x: -240, y: -40, w: 36,  h: 76,   name: '街口魔灯·左' },
     { kind: 'stonelamp', x: 230,  y: -40, w: 36,  h: 76,   name: '街口魔灯·右' },
+    // 城就修在血光晶矿脉上：街底一层暗红，是矿脉透上来的光
+    { kind: 'mist',     x: -420, y: -60,  w: 1000, h: 170,  tint: '148,58,66', a: 0.10, name: '矿脉红光' },
     { kind: 'mist',     x: -420, y: 40,   w: 1000, h: 180,  tint: '96,70,90', a: 0.14, name: '城里的腥气' },
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.24, top: '56,34,48', bot: '12,8,12', name: '魔界压光' }
   ];
@@ -1006,6 +1024,10 @@
     { kind: 'ground',  x: -420, y: -378, w: 1000, h: 1060, speed: 0.94, name: '幻啸沙漠' },
     { kind: 'boulder', x: -360, y: 140,  w: 170,  h: 80,   seed: 6,  block: true, name: '风蚀石·左' },
     { kind: 'boulder', x: 190,  y: 160,  w: 160,  h: 76,   seed: 10, block: true, name: '风蚀石·右' },
+    // 禁地不是一片空沙：前石后石错着叠，沙面上散着一层旧骨
+    { kind: 'boulder', x: -330, y: 96,   w: 104,  h: 50,   seed: 4,  name: '风蚀石·后左' },
+    { kind: 'boulder', x: 296,  y: 92,   w: 100,  h: 48,   seed: 8,  name: '风蚀石·后右' },
+    { kind: 'bones',   x: -420, y: 96,   w: 1000, h: 66,   a: 0.32, name: '沙面散骨' },
     { kind: 'bones',   x: -420, y: 210,  w: 1000, h: 90,   a: 0.35, name: '沙下兽骨' },
     { kind: 'reeds',   x: -420, y: 190,  w: 1000, h: 100,  a: 0.10, name: '沙边枯草' },
     { kind: 'spiritburst', x: 0, y: 10,  w: 200, h: 160,  a: 0, hidden: true, name: '青鸾真血' },
