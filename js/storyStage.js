@@ -276,6 +276,25 @@
     { kind: 'mist',    x: -420, y: 60,   w: 1000, h: 200, tint: '204,214,212', a: 0.10, name: '贴地雾气' }
   ];
 
+  // 落云宗·云梦山洞府（银月认主）：石门落下，石室、石柱、石灯、拘灵阵；
+  // 雪云狐伏地褪毛，化作拖着狐尾的少妇。开场八句直接读 MAP_STORIES.yinyue。
+  var YY2_ZONES = [
+    { kind: 'cavern',   x: -420, y: -378, w: 1000, h: 1060, seed: 4, ceil: 0.24, name: '云梦山洞府' },
+    { kind: 'cavefloor', x: -420, y: 40,  w: 1000, h: 830, speed: 0.96, name: '石室地面' },
+    { kind: 'stoneDoor', x: -75, y: -150, w: 150,  h: 195, name: '落下的石门' },
+    { kind: 'pillar',   x: -200, y: -330, w: 46,   h: 380, name: '石柱·左' },
+    { kind: 'pillar',   x: 160,  y: -330, w: 46,   h: 380, name: '石柱·右' },
+    { kind: 'stalactite', x: -150, y: -376, w: 24, h: 92, name: '钟乳·一' },
+    { kind: 'stalactite', x: 150,  y: -376, w: 24, h: 92, name: '钟乳·二' },
+    { kind: 'stalactite', x: 10,   y: -376, w: 20, h: 70, name: '钟乳·三' },
+    { kind: 'stonelamp', x: -190, y: -20, w: 36,  h: 72,  name: '石灯·左' },
+    { kind: 'stonelamp', x: 150,  y: -20, w: 36,  h: 72,  name: '石灯·右' },
+    { kind: 'table',    x: -60,  y: 130,  w: 100,  h: 34,  block: true, name: '石桌' },
+    { kind: 'array',    x: -110, y: -10,  w: 300,  h: 210, lit: 0.18, name: '拘灵阵' },
+    { kind: 'mist',     x: -180, y: -80,  w: 440,  h: 280, tint: '128,102,64', a: 0.12, name: '灯下暖光' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 200, tint: '170,180,190', a: 0.10, name: '地气' }
+  ];
+
   // 天南·云梦山 落云宗山门：云台石地、山门石柱、护宗旗。
   // 两名元婴后期在此压宗，韩立只站了一场；开场五句与收尾六句都直接读
   // MAP_STORIES.luoyun2 / luoyun2_out，不另写台词。
@@ -385,6 +404,53 @@
     { kind: 'mist',    x: -420, y: 60,   w: 1000, h: 160, tint: '214,224,230', a: 0.08, name: '贴海白雾' },
     { kind: 'spiritburst', x: -60, y: -320, w: 240, h: 320, a: 0, name: '冲天白光' },
     { kind: 'duskmask', x: -420, y: -470, w: 1000, h: 1150, a: 0.24, top: '40,52,72', bot: '12,16,22', name: '海上暮色' }
+  ];
+
+  // 乱星海·虚天殿内殿：三百年一开的殿门落着，玉柱大厅里只剩长明灯。
+  // 韩立借小极宫的传送阵落回这里，前一百年补根基、中间磨剑阵、后一百年冲后期。
+  // 开场七句直接读 MAP_STORIES.xutian2。
+  var XT2_ZONES = [
+    { kind: 'jadehall', x: -420, y: -378, w: 1000, h: 900, cols: 5, lit: 1, speed: 0.96, name: '虚天殿·内殿' },
+    { kind: 'jadedoor', x: 150, y: -132, w: 124, h: 242, lit: 1, name: '殿门' },
+    { kind: 'array',    x: -200, y: 30,  w: 300,  h: 170, lit: 0.12, name: '大庚剑阵' },
+    { kind: 'array',    x: -270, y: -40, w: 210,  h: 130, lit: 0.10, name: '青竹蜂云剑' },
+    { kind: 'stoneblock', x: -120, y: 140, w: 200, h: 56, name: '打坐石台' },
+    { kind: 'lamp',     x: -250, y: -310, w: 280, h: 100, name: '长明灯·左' },
+    { kind: 'lamp',     x: 60,   y: -320, w: 260, h: 95,  name: '长明灯·右' },
+    { kind: 'stonelamp', x: -330, y: 30, w: 36,   h: 80,  name: '殿角石灯·左' },
+    { kind: 'stonelamp', x: 300,  y: 30, w: 36,   h: 80,  name: '殿角石灯·右' },
+    { kind: 'mist',     x: -420, y: 20,  w: 1000, h: 160, tint: '126,144,152', a: 0.08, name: '殿内寒气' },
+    { kind: 'duskmask', x: -420, y: -470, w: 1000, h: 1150, a: 0.12, top: '36,40,54', bot: '12,14,20', name: '三百年' }
+  ];
+
+  // 乱星海·星宫大殿：星宫新任宫主凌玉灵坐在主位，天星双圣已不在。
+  // 家父旧约只换三次出手，韩立要的不是客位，最后仍是一句「成交」。
+  // 开场六句直接读 MAP_STORIES.xinggong。
+  var XG_ZONES = [
+    { kind: 'wall',    x: -420, y: -470, w: 1000, h: 492, name: '星宫大殿壁' },
+    { kind: 'floor',   x: -420, y: 20,   w: 1000, h: 820, speed: 0.97, name: '星宫玉砖地' },
+    { kind: 'post',    x: -250, y: -170, w: 30,   h: 280, name: '殿柱·左' },
+    { kind: 'post',    x: 250,  y: -170, w: 30,   h: 280, name: '殿柱·右' },
+    { kind: 'screen',  x: 180,  y: 38,   w: 120,  h: 72,  name: '宫主主位折屏' },
+    { kind: 'lamp',    x: -240, y: -300, w: 280,  h: 100, name: '殿上宫灯·左' },
+    { kind: 'lamp',    x: 40,   y: -310, w: 260,  h: 95,  name: '殿上宫灯·右' },
+    { kind: 'banner',  x: -160, y: -230, w: 52,   h: 190, red: true, name: '星宫旗' },
+    { kind: 'stonelamp', x: -330, y: 30, w: 36,   h: 80,  name: '殿角石灯·左' },
+    { kind: 'stonelamp', x: 310,  y: 30, w: 36,   h: 80,  name: '殿角石灯·右' },
+    { kind: 'mist',    x: -420, y: 20,   w: 1000, h: 160, tint: '150,146,132', a: 0.08, name: '殿内香雾' },
+    { kind: 'duskmask', x: -420, y: -470, w: 1000, h: 1150, a: 0.18, top: '44,42,52', bot: '16,16,22', name: '殿内暗处' }
+  ];
+
+  // 乱星海·外星海：天黑云低，云端那道巨大妖影正要穿过界壁；一根灵羽从云缝落进海里。
+  // 开场五句直接读 MAP_STORIES.kunpeng。
+  var KP_ZONES = [
+    { kind: 'sea',     x: -420, y: -470, w: 1000, h: 1150, horizon: 0.30, isles: [0.14, 0.78], glitter: 8, lit: 0.62, name: '外星海' },
+    { kind: 'mist',    x: -420, y: -470, w: 1000, h: 250, tint: '56,70,94', a: 0.62, name: '压得很低的黑云' },
+    { kind: 'mist',    x: -420, y: -300, w: 1000, h: 150, tint: '40,52,74', a: 0.46, name: '云层下缘' },
+    { kind: 'mist',    x: 0,    y: 110,  w: 140,  h: 70,  tint: '214,230,238', a: 0, name: '落羽溅起的水' },
+    { kind: 'mist',    x: -420, y: 60,   w: 1000, h: 160, tint: '170,186,204', a: 0.10, name: '海面薄雾' },
+    { kind: 'duskmask', x: -420, y: -470, w: 1000, h: 1150, a: 0.40, top: '16,22,36', bot: '6,9,14', name: '外星海夜色' },
+    { kind: 'spiritburst', x: -50, y: -400, w: 220, h: 320, a: 0, name: '界壁裂光' }
   ];
 
   // 黄枫谷·下山岔道：林密路窄，陈巧倩倒在草里，陆师兄正在解储物袋。
@@ -1563,6 +1629,140 @@
         { t: 'say', li: [6], label: '「我叫韩立」' },
         { t: 'say', li: [7], label: '「这一走，就再没回来过」' },
         { t: 'fade', from: 0, to: 1, dur: 1.2, label: '收场' }
+      ]
+    },
+    xutian2: {
+      canon: '原著第三卷·虚天殿（第431~436章 三百年一开）之后：借小极宫的传送阵落回虚天殿，'
+        + '殿外三百年才浮出水面一次，他索性在殿里闭死关；前一百年补根基，中间一百年磨大庚剑阵'
+        + '（青竹蜂云剑七十二口，一口一雷），后一百年冲元婴后期；三百六十岁出关。'
+        + '台词全读 MAP_STORIES.xutian2。',
+      title: '乱星海 · 虚天殿内殿',
+      opaque: '#2a2434',
+      tone: 'none',
+      zones: XT2_ZONES,
+      actors: [
+        { id: 'hanli', x: -170, y: 110, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '虚天殿 · 内殿' },
+        { t: 'weather', kind: 'mist', speed: 0.52, label: '殿里没有风，只有长明灯' },
+        { t: 'say', li: [0], label: '传送阵把他送回虚天殿' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立抬头看殿顶' },
+        { t: 'say', li: [1], label: '「三百年。正好」' },
+        { t: 'walk', who: 'hanli', to: [-60, 110], speed: 40, dur: 1.8, label: '韩立走到石台前' },
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, dur: 1.6, label: '韩立盘坐石台' },
+        { t: 'zone', name: '三百年', a: 0.26, label: '头一个百年，补根基' },
+        { t: 'say', li: [2], label: '前一百年补根基，中间百年磨剑阵' },
+        { t: 'zone', name: '青竹蜂云剑', lit: 0.85, label: '七十二口飞剑铺开' },
+        { t: 'act', who: 'hanli', anim: 'seal', dir: 1, dur: 1.2, label: '韩立掐诀催剑' },
+        { t: 'zone', name: '大庚剑阵', lit: 0.62, label: '剑阵起了一层雷光' },
+        { t: 'say', li: [3], label: '「大庚剑阵成了」' },
+        { t: 'zone', name: '大庚剑阵', lit: 1, label: '剑阵满亮，一口一雷' },
+        { t: 'zone', name: '三百年', a: 0.10, label: '后一个百年，冲后期' },
+        { t: 'zone', name: '殿门', lit: 0.34, label: '第三百年，殿门开了一线' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.1, label: '韩立睁开眼' },
+        { t: 'say', li: [4], label: '殿门开了一线，外头是第三百年' },
+        { t: 'say', li: [5], label: '「元婴后期。三百六十岁」' },
+        { t: 'walk', who: 'hanli', to: [40, 110], speed: 44, dur: 1.6, label: '韩立起身往殿门走' },
+        { t: 'cam', dx: 26, dy: 0, dur: 1.0, label: '镜头压向那线门缝' },
+        { t: 'say', li: [6], label: '乱星海那边还有笔账' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    xinggong: {
+      canon: '原著第七卷·乱星海星宫：天星双圣已陨，凌玉灵继任宫主；她以家父旧约相请——'
+        + '道友替她出手一次，便算履过一次，旁的星宫不敢许；韩立清楚星宫要的是刀、不是客，'
+        + '仍应下这一句。台词全读 MAP_STORIES.xinggong。',
+      title: '乱星海 · 星宫大殿',
+      opaque: '#33302a',
+      tone: 'none',
+      zones: XG_ZONES,
+      actors: [
+        { id: 'hanli', x: -170, y: 110, dir: 1,  spr: 'hanli',     scale: 2.30, show: true },
+        { id: 'lingyuling', x: 120, y: 110, dir: -1, spr: 'lingyuling', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '星宫大殿' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '殿里点着宫灯' },
+        { t: 'say', li: [0], label: '主位上坐着新任宫主' },
+        { t: 'cam', dx: 0, dy: -6, dur: 1.0, label: '镜头抬向主位' },
+        { t: 'act', who: 'lingyuling', anim: 'gaze', dir: -1, dur: 1.0, label: '凌玉灵抬眼' },
+        { t: 'say', li: [1], label: '「家父订下的是三次出手」' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立看着她' },
+        { t: 'say', li: [2], label: '「我答应的是救你三次」' },
+        { t: 'act', who: 'lingyuling', anim: 'lift', dir: -1, dur: 0.9, label: '凌玉灵抬手按住案角' },
+        { t: 'say', li: [3], label: '「旁的，本宫不敢许」' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.9, label: '韩立手指收紧' },
+        { t: 'say', li: [4], label: '「星宫要的是刀，不是客」' },
+        { t: 'walk', who: 'hanli', to: [20, 110], speed: 46, dur: 2.0, label: '韩立上前两步' },
+        { t: 'act', who: 'hanli', anim: 'fist', dir: 1, dur: 1.0, label: '韩立抱拳' },
+        { t: 'say', li: [5], label: '「成交」' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    kunpeng: {
+      canon: '原著第七卷·外星海：天是黑的、云压得很低，云端那道巨大妖影正要穿过界壁；'
+        + '游天鲲鹏与罗睺是天生对头，这一次异动旁人插不上手；一根灵羽从云缝里落下来扎进海里，'
+        + '韩立拾羽，只想着炼化了能换一条命。台词全读 MAP_STORIES.kunpeng。',
+      title: '外星海 · 界壁异动',
+      opaque: '#131d28',
+      tone: 'none',
+      zones: KP_ZONES,
+      actors: [
+        { id: 'hanli', x: -170, y: 110, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '外星海 · 夜' },
+        { t: 'weather', kind: 'mist', speed: 0.8, label: '海面上起着一层白雾' },
+        { t: 'say', li: [0], label: '天黑云低，云端那道妖影要穿界壁' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.1, label: '韩立抬头看云缝' },
+        { t: 'zone', name: '界壁裂光', a: 0.42, label: '云缝里透出一道白光' },
+        { t: 'say', li: [1], label: '「游天鲲鹏。罗睺是它天生的死敌」' },
+        { t: 'zone', name: '界壁裂光', a: 0.86, label: '白光撑开，界壁在裂' },
+        { t: 'cam', dx: 20, dy: -10, dur: 1.1, label: '镜头跟着那道光往上去' },
+        { t: 'prop', x: 30, y: 96, n: 'feather', s: 2.6, label: '一根灵羽从云缝落下来' },
+        { t: 'zone', name: '落羽溅起的水', a: 0.34, label: '羽尖扎进海里，水溅起三丈' },
+        { t: 'say', li: [2], label: '一根灵羽落进海里' },
+        { t: 'zone', name: '界壁裂光', a: 0.20, label: '云缝慢慢合上' },
+        { t: 'walk', who: 'hanli', to: [20, 110], speed: 42, dur: 2.0, label: '韩立走到羽落处' },
+        { t: 'act', who: 'hanli', anim: 'pickup', dir: 1, dur: 1.0, label: '韩立俯身把灵羽捞起来' },
+        { t: 'prop', who: 'hanli', n: 'feather', hand: 1, s: 1.4, label: '灵羽托在掌心' },
+        { t: 'say', li: [3], label: '「一根羽毛。鲲鹏的」' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立捏着羽轴看' },
+        { t: 'say', li: [4], label: '「炼化了能换一条命」' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    yinyue: {
+      canon: '第五卷：云梦山洞府中，韩立从乱星海带回的雪云狐（四瞳灵狐）忽然褪去白毛，'
+        + '化作一个拖着狐尾的少妇——正是玉如意里的器灵，以灵魂吞噬夺舍了妖狐之身。'
+        + '她记不清前事，只记得是银月狼族一员；韩立为她取名银月。台词全读 MAP_STORIES.yinyue。',
+      title: '云梦山洞府 · 银月认主',
+      opaque: '#161a22',
+      tone: 'dusk',
+      zones: YY2_ZONES,
+      actors: [
+        { id: 'hanli',  x: -110, y: 110, dir: 1,  spr: 'hanli',      scale: 2.30, show: true },
+        { id: 'fox',    x: 40,   y: 122, dir: -1, spr: 'yinyuepet',  scale: 1.55, show: true },
+        { id: 'yinyue', x: 60,   y: 110, dir: -1, spr: 'nangongwan', scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '云梦山洞府 · 石门落下' },
+        { t: 'act', who: 'fox', anim: 'writhe', dir: -1, dur: 1.2, label: '雪云狐伏地褪去白毛' },
+        { t: 'say', li: [0], label: '雪云狐化作拖着狐尾的少妇' },
+        { t: 'actor', who: 'fox', show: false, label: '狐形散去' },
+        { t: 'actor', who: 'yinyue', show: true, x: 60, y: 110, dir: -1, label: '少妇现形' },
+        { t: 'say', li: [1], label: '我是你玉如意里的那道器灵' },
+        { t: 'say', li: [2], label: '玉如意的器灵，夺舍妖狐' },
+        { t: 'prop', who: 'hanli', n: 'jade', hand: 1, s: 1.2, label: '韩立握着玉如意' },
+        { t: 'say', li: [3], label: '你叫什么名字' },
+        { t: 'act', who: 'yinyue', anim: 'gaze', dir: -1, dur: 1.0, label: '银月抬眼' },
+        { t: 'say', li: [4], label: '只记得，是银月狼族的一员' },
+        { t: 'say', li: [5], label: '她扬了扬脸，名字是自己起的' },
+        { t: 'act', who: 'yinyue', anim: 'taunt', dir: -1, dur: 0.9, label: '银月扬了扬脸' },
+        { t: 'say', li: [6], label: '那就叫银月' },
+        { t: 'say', li: [7], label: '……随你' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
       ]
     },
     wagang: {
@@ -11846,6 +12046,32 @@
       ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.globalAlpha *= g2;
       ctx.beginPath(); ctx.arc(0, -5, 9 + g2 * 5, 0, 6.283); ctx.stroke();
+    },
+    feather: function (t) {         // 鲲鹏灵羽：一根过掌的翎羽，羽轴微弯，羽枝斜分（kunpeng）
+      // 羽面先铺一层薄青，再压羽轴与羽枝；末尾一点冷光是「灵羽」自己的亮，
+      // 不然在夜色里只是一条白线。
+      var sway = Math.sin(t * 1.6) * 0.8;
+      ctx.strokeStyle = 'rgba(226,238,244,.95)';
+      ctx.fillStyle = 'rgba(186,214,230,.30)';
+      ctx.beginPath();
+      ctx.moveTo(-3.4, 3.2);
+      ctx.quadraticCurveTo(2 + sway, -8, 9.2 + sway, -15);
+      ctx.quadraticCurveTo(2.4 + sway, -8.6, -3.4, 3.2);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-3.4, 3.2);
+      ctx.quadraticCurveTo(2 + sway, -8, 9.2 + sway, -15);
+      ctx.stroke();
+      ctx.globalAlpha *= 0.70;
+      for (var i = 1; i <= 5; i++) {
+        var k = i / 6;
+        var bx = -3.4 + (12.6 + sway) * k;
+        var by = 3.2 - 18.2 * k;
+        ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + 3.2, by - 1.8); ctx.stroke();
+      }
+      ctx.globalAlpha *= 0.62;
+      ctx.strokeStyle = 'rgba(158,212,236,.85)';
+      ctx.beginPath(); ctx.arc(3.6 + sway, -6, 8, 0, 6.283); ctx.stroke();
     },
     ore: function (t, o) {          // 玄铁 / 寒铁：几块压手的黑铁；o.cold = 那块寒铁
       // 散修摊上不许明着摆的东西。黑铁在暖褐的摊布上要压出「沉」的感觉：
