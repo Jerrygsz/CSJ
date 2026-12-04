@@ -882,6 +882,39 @@
     { kind: 'duskmask',  x: -420, y: -378, w: 1000, h: 1060, a: 0.22, top: '70,62,70', bot: '16,14,18', name: '大典压光' }
   ];
 
+  // 灵界·天渊城 议事厅：十个人族、灵族合体围着一张长案，桌上摊开魔界草图；
+  // 洗灵池在苦灵岛，池里一天抵外面一年，岛上有两位始祖镇守。开场六句读 MAP_STORIES.mojie。
+  var MJG_ZONES = [
+    { kind: 'wall',      x: -420, y: -378, w: 1000, h: 400,  name: '议事厅石壁' },
+    { kind: 'rockfloor', x: -420, y: 40,  w: 1000, h: 820,  speed: 0.97, name: '议事厅石地' },
+    { kind: 'table',     x: -60,  y: 90,  w: 360,  h: 50,   block: true, name: '议事长案' },
+    { kind: 'banner',    x: -330, y: -250, w: 50,  h: 180,  dark: true, name: '魔界旗·左' },
+    { kind: 'banner',    x: 250,  y: -250, w: 50,  h: 180,  red: true,  name: '魔界旗·右' },
+    { kind: 'stonelamp', x: -260, y: -40, w: 36,  h: 76,   name: '厅中石灯·左' },
+    { kind: 'stonelamp', x: 240,  y: -40, w: 36,  h: 76,   name: '厅中石灯·右' },
+    { kind: 'crate',     x: -300, y: 150, w: 86,  h: 34,   name: '卷宗箱' },
+    { kind: 'spiritburst', x: 60, y: 10, w: 200, h: 150,  a: 0, hidden: true, name: '草图幽光' },
+    { kind: 'mist',      x: -420, y: 60,  w: 1000, h: 160,  tint: '120,112,120', a: 0.10, name: '厅中烟气' },
+    { kind: 'duskmask',  x: -420, y: -378, w: 1000, h: 1060, a: 0.18, top: '60,54,64', bot: '14,12,16', name: '议事压光' }
+  ];
+
+  // 灵界·地渊 冥河河滩：河心洞府还亮着灯，河滩上伏着守了几百年的刑兽；
+  // 他把材料一样一样摆开。开场五句读 MAP_STORIES.diyuan2，收尾三句读 diyuan2_out。
+  var DY2_ZONES = [
+    { kind: 'ground',  x: -420, y: -378, w: 1000, h: 1060, speed: 0.94, name: '冥河河滩' },
+    { kind: 'stream',  x: -420, y: -220, w: 1000, h: 180,  name: '冥河' },
+    { kind: 'boulder', x: -360, y: 150,  w: 160,  h: 80,   seed: 5,  name: '礁石·左' },
+    { kind: 'boulder', x: 180,  y: 170,  w: 160,  h: 80,   seed: 9,  name: '礁石·右' },
+    { kind: 'reeds',   x: -420, y: 220,  w: 1000, h: 100,  a: 0.18, name: '河滩枯苇' },
+    { kind: 'beastshadow', x: 40, y: 60, w: 220, h: 190,  a: 0, hidden: true, name: '刑兽' },
+    { kind: 'table',   x: -120, y: 80,   w: 130,  h: 40,   block: true, name: '摊材料的石案' },
+    { kind: 'spiritburst', x: 20, y: -20, w: 200, h: 180,  a: 0, hidden: true, name: '冥河幽光' },
+    { kind: 'stonelamp', x: -240, y: -20, w: 36,  h: 76,   name: '河滩石灯·左' },
+    { kind: 'stonelamp', x: 130,  y: -20, w: 36,  h: 76,   name: '河滩石灯·右' },
+    { kind: 'mist',    x: -420, y: 40,   w: 1000, h: 160,  tint: '110,120,130', a: 0.16, name: '河雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.26, top: '40,44,56', bot: '10,11,14', name: '地渊压光' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -3998,6 +4031,107 @@
         { t: 'say', li: [3], label: '那台底下，埋着多少届的世家子弟' },
         { t: 'zone', name: '台上血气', a: 0.24, label: '台上血气更重了' },
         { t: 'cam', dx: -8, dy: -4, dur: 1.0, label: '镜头抬向高台' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    mojie: {
+      canon: '原著灵界篇（议事厅里坐满了人：人族的、灵族的，个个合体；桌上摊着一张魔界草图；'
+        + '十个人去魔界找洗灵池和净灵莲；洗灵池在苦灵岛，池里一天抵外面一年；'
+        + '草图角落写着苦灵岛，旁边一行小字——两位始祖镇守）。'
+        + '开场六句直接读 MAP_STORIES.mojie。',
+      title: '天渊城 · 魔界之约',
+      opaque: '#33303a',
+      tone: 'cave',
+      zones: MJG_ZONES,
+      actors: [
+        { id: 'hanli',   x: -150, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        // 陇家老祖：摊开草图的那一位
+        { id: 'ljlaozu', x: 120,  y: 112, dir: -1, spr: 'longjia', scale: 2.90, show: false },
+        // 与会的两位合体：人族一位、灵族一位，只坐着不说话
+        { id: 'zuo1',    x: 20,   y: 116, dir: 1,  spr: 'qingyi', scale: 2.20, show: true },
+        { id: 'zuo2',    x: 200,  y: 114, dir: -1, spr: 'hermit', scale: 2.22, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '天渊城 · 议事厅' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '长案上摊着一张魔界草图' },
+        { t: 'say', li: [0], label: '人族、灵族，个个合体' },
+        { t: 'cam', dx: 12, dy: -6, dur: 1.0, label: '镜头顺着长案扫过去' },
+        { t: 'say', li: [1], label: '十个人去魔界找洗灵池和净灵莲' },
+        { t: 'actor', who: 'ljlaozu', show: true, x: 120, y: 112, dir: -1, label: '陇家老祖开口' },
+        { t: 'say', li: [2], label: '洗灵池在苦灵岛，池里一天抵外面一年' },
+        { t: 'act', who: 'ljlaozu', anim: 'point', dir: -1, dur: 0.9, label: '他指了指草图角落' },
+        { t: 'say', li: [3], label: '我要的就是这池子' },
+        { t: 'prop', x: 40, y: 60, n: 'map', s: 1.5, label: '桌上摊开魔界草图' },
+        { t: 'say', li: [4], label: '苦灵岛，旁边一行小字——两位始祖镇守' },
+        { t: 'zone', name: '草图幽光', show: true, a: 0.40, label: '草图角落亮起一点幽光' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '韩立盯着那三个字' },
+        { t: 'say', li: [5], label: '十个人进，能有几个出来' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头收到草图上' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    diyuan2: {
+      canon: '原著灵界篇（再回天鹏圣城，再下地渊；冥河还是那条河，河心的洞府还亮着灯；'
+        + '河滩上伏着一头刑兽，鳞甲上全是旧伤，见人便起；'
+        + '韩立把带来的材料摊在河滩上，一样一样摆开）。开场五句直接读 MAP_STORIES.diyuan2。',
+      title: '地渊 · 冥河河滩',
+      opaque: '#282c38',
+      tone: 'cave',
+      zones: DY2_ZONES,
+      actors: [
+        { id: 'hanli',    x: -160, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        // 青元子：洞府里的那个人，隔着冥河
+        { id: 'qingyuan', x: 205,  y: 112, dir: -1, spr: 'hermit', scale: 2.26, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '地渊 · 冥河' },
+        { t: 'weather', kind: 'mist', speed: 0.88, label: '河心的洞府还亮着灯' },
+        { t: 'say', li: [0], label: '冥河还是那条河' },
+        { t: 'cam', dx: 12, dy: -6, dur: 1.0, label: '镜头往河心推' },
+        { t: 'say', li: [1], label: '几十年前欠下的那笔交易' },
+        { t: 'zone', name: '刑兽', show: true, a: 0.88, label: '河滩上伏着一头刑兽' },
+        { t: 'say', li: [2], label: '鳞甲上全是旧伤，见人便起' },
+        { t: 'zone', name: '冥河幽光', show: true, a: 0.35, label: '洞府的灯映在河面上' },
+        { t: 'say', li: [3], label: '守了几百年，就为替主人挡这一下' },
+        { t: 'walk', who: 'hanli', to: [-90, 118], speed: 48, dur: 1.2, label: '他走到河滩边' },
+        { t: 'act', who: 'hanli', anim: 'lift', dir: 1, dur: 0.9, label: '他把材料摊开' },
+        { t: 'prop', x: -100, y: 70, n: 'ore', s: 1.5, label: '材料·一' },
+        { t: 'prop', x: -60,  y: 100, n: 'box', s: 1.2, label: '材料·二' },
+        { t: 'prop', x: -30,  y: 70, n: 'herb', s: 1.2, label: '材料·三' },
+        { t: 'say', li: [4], label: '一样一样摆开' },
+        { t: 'cam', dx: 6, dy: -4, dur: 1.0, label: '镜头收到河滩上' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    diyuan2_out: {
+      canon: '原著灵界篇（刑兽伏在河边不动了；洞府里那个人收下材料，'
+        + '把冥河神乳和一册育虫王之法推过来——噬金虫王，原来真能育出来）。'
+        + '收尾四句直接读 MAP_STORIES.diyuan2_out。',
+      title: '地渊 · 冥河神乳',
+      opaque: '#262a34',
+      tone: 'cave',
+      zones: DY2_ZONES,
+      actors: [
+        { id: 'hanli',    x: -90,  y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'qingyuan', x: 205,  y: 112, dir: -1, spr: 'hermit', scale: 2.26, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '冥河河滩' },
+        { t: 'weather', kind: 'mist', speed: 0.86, label: '河雾贴着水面' },
+        { t: 'say', li: [0], label: '刑兽伏在河边不动了' },
+        { t: 'zone', name: '刑兽', show: true, a: 0.30, label: '刑兽伏下不动' },
+        { t: 'prop', clear: true, label: '材料都收了过去' },
+        { t: 'prop', x: -70, y: 60, n: 'pill', s: 1.4, label: '一瓶冥河神乳' },
+        { t: 'prop', x: -40, y: 90, n: 'box',  s: 1.2, label: '一册育虫王之法' },
+        { t: 'act', who: 'qingyuan', anim: 'point', dir: -1, dur: 0.9, label: '青元子把两样东西推过来' },
+        { t: 'say', li: [1], label: '冥河神乳。还有一册育虫王之法' },
+        { t: 'act', who: 'hanli', anim: 'lift', dir: 1, dur: 0.9, label: '韩立接过玉瓶与玉册' },
+        { t: 'say', li: [2], label: '噬金虫王，原来真能育出来' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 0.9, label: '他往上游看了一眼' },
+        { t: 'zone', name: '河雾', a: 0.30, label: '上游的雾里有人影一晃而过' },
+        { t: 'say', li: [3], label: '气息比他见过的任何合体都深' },
+        { t: 'zone', name: '冥河幽光', a: 0.50, label: '洞府的灯又亮了一分' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头收到玉瓶上' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
