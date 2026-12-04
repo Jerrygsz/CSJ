@@ -1035,6 +1035,45 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.14, top: '176,150,108', bot: '64,50,34', name: '沙暴压光' }
   ];
 
+  // 魔界·魔源海 雷海之禁：雷不是从天上落，是从海里往上冒；雷海尽头趴着一座「山」，
+  // 走近了才看清是只黄金壳的大螃蟹，真灵一级。开场六句读 MAP_STORIES.moyuan。
+  var MH_ZONES = [
+    { kind: 'sea',     x: -420, y: -378, w: 1000, h: 1060, horizon: 0.30, lit: 1, sun: 0.72, isles: [0.68, 0.78], name: '魔源海雷海' },
+    { kind: 'boulder', x: -390, y: 130,  w: 170,  h: 84,  seed: 6,  block: true, name: '雷海礁石·左' },
+    { kind: 'boulder', x: 230,  y: 160,  w: 150,  h: 76,  seed: 11, name: '雷海礁石·右' },
+    { kind: 'boulder', x: -170, y: 118,  w: 110,  h: 54,  seed: 4,  name: '礁石碎块' },
+    // 雷柱：从海面往上顶的电光，不画成从天而降
+    { kind: 'spiritburst', x: -330, y: -90, w: 80,  h: 210, a: 0.55, name: '海上雷柱·左' },
+    { kind: 'spiritburst', x: 140,  y: -70, w: 100, h: 230, a: 0.50, name: '海上雷柱·右' },
+    { kind: 'spiritburst', x: -60,  y: -80, w: 70,  h: 180, a: 0.34, name: '远处雷柱' },
+    { kind: 'giantcrab', x: 10, y: -110, w: 400, h: 250, a: 1, hidden: true, name: '雷海巨蟹' },
+    { kind: 'mist',    x: -420, y: -70,  w: 1000, h: 150, tint: '150,190,208', a: 0.12, name: '雷海电雾' },
+    { kind: 'mist',    x: -420, y: 40,   w: 1000, h: 180, tint: '70,96,112',   a: 0.14, name: '海面寒气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.40, top: '30,44,58', bot: '5,8,12', name: '雷云压海' }
+  ];
+
+  // 魔界·苦灵岛：雾是灰的，岛上没有草木，只有一座石阵；洗灵池在阵底下，
+  // 阵外站着两位始祖，同队十人已倒下七个。开场九句读 MAP_STORIES.modajie，
+  // 收尾四句读 modajie_out。
+  var KL_ZONES = [
+    { kind: 'sea',      x: -420, y: -378, w: 1000, h: 1060, horizon: 0.28, lit: 0.8, isles: [0.22, 0.86], name: '苦灵岛灰海' },
+    { kind: 'ground',   x: -420, y: 40,   w: 1000, h: 840,  speed: 0.94, name: '苦灵岛灰石地' },
+    { kind: 'boulder',  x: -380, y: 120,  w: 160,  h: 80,   seed: 6,  block: true, name: '岛边礁石·左' },
+    { kind: 'boulder',  x: 220,  y: 150,  w: 150,  h: 76,   seed: 10, name: '岛边礁石·右' },
+    { kind: 'array',    x: -190, y: 40,   w: 360,  h: 180,  lit: 0.18, name: '洗灵池石阵' },
+    { kind: 'spiritpool', x: -130, y: 88, w: 210,  h: 84,   a: 1, name: '洗灵池' },
+    { kind: 'stonelamp', x: -300, y: -40, w: 36,   h: 76,   name: '岛上石灯·左' },
+    { kind: 'stonelamp', x: 270,  y: -40, w: 36,   h: 76,   name: '岛上石灯·右' },
+    { kind: 'bones',    x: -420, y: 190,  w: 1000, h: 80,   a: 0.50, name: '岛上尸骨' },
+    { kind: 'skeleton', x: -270, y: 150,  w: 70,   h: 44,   lit: 0, name: '倒下的同队修士·左' },
+    { kind: 'skeleton', x: 168,  y: 168,  w: 70,   h: 44,   lit: 0, name: '倒下的同队修士·右' },
+    { kind: 'giantcrab', x: 90, y: -60, w: 320, h: 200, a: 1, hidden: true, name: '雷海巨蟹' },
+    { kind: 'spiritburst', x: -130, y: 30, w: 220, h: 190, a: 0, hidden: true, name: '洗灵池青光' },
+    { kind: 'mist',     x: -420, y: -378, w: 1000, h: 430,  tint: '150,158,160', a: 0.30, name: '苦灵岛灰雾天' },
+    { kind: 'mist',     x: -420, y: -40,  w: 1000, h: 160,  tint: '176,186,190', a: 0.16, name: '苦灵岛灰雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.42, top: '58,64,70', bot: '14,16,18', name: '灰雾压光' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -4582,6 +4621,108 @@
         { t: 'zone', name: '幻啸风沙', a: 0.26, label: '风把沙吹向远处的海' },
         { t: 'prop', clear: true, label: '真血已炼入经脉' },
         { t: 'cam', dx: 10, dy: -4, dur: 1.1, label: '镜头推向沙海尽头' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    moyuan: {
+      canon: '原著灵界篇（V10C1901–C1910：魔源海外围一圈雷海，雷从海里往上冒；'
+        + '雷海尽头趴着一座山，走近了才看清是一只黄金壳的大螃蟹，真灵一级；'
+        + '打是打不过的，只能谈——「我要进苦灵岛，你去不去？」螃蟹抬了一下钳子，雷海就静了）。'
+        + '开场六句直接读 MAP_STORIES.moyuan。',
+      title: '魔源海 · 雷海之禁',
+      opaque: '#0d141a',
+      tone: 'night',
+      zones: MH_ZONES,
+      actors: [
+        { id: 'hanli',  x: -160, y: 118, dir: 1,  spr: 'hanli',     scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '魔源海 · 雷海' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '雷从海里往上冒' },
+        { t: 'say', li: [0], label: '一圈雷海，雷从海上顶上来' },
+        { t: 'cam', dx: 12, dy: -8, dur: 1.0, label: '镜头扫过海面' },
+        { t: 'zone', name: '海上雷柱·右', show: true, a: 0.55, label: '一道雷柱从海面顶上来' },
+        { t: 'say', li: [1], label: '洗灵池在苦灵岛，苦灵岛在雷海尽头' },
+        { t: 'cam', dx: 10, dy: -4, dur: 1.0, label: '镜头推向海尽头' },
+        { t: 'zone', name: '雷海巨蟹', show: true, label: '雷海尽头趴着一座山' },
+        { t: 'say', li: [2], label: '走近了才看清，那是只螃蟹' },
+        { t: 'cam', dx: 8, dy: -2, dur: 0.9, label: '镜头压到蟹壳上' },
+        { t: 'say', li: [3], label: '真灵一级。打是打不过的' },
+        { t: 'walk', who: 'hanli', to: [-70, 118], speed: 48, dur: 1.2, label: '他朝那团山影走过去' },
+        { t: 'say', li: [4], label: '我要进苦灵岛。你去不去？' },
+        { t: 'zone', name: '雷海巨蟹', a: 0.72, label: '大螃蟹抬了一下钳子' },
+        { t: 'zone', name: '海上雷柱·左', a: 0.16, label: '雷海静了' },
+        { t: 'say', li: [5], label: '雷海就静了' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头收到蟹壳上' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    modajie: {
+      canon: '原著灵界篇（V10C1911–C1930：苦灵岛在魔源海最深处，雾是灰的，岛上只有一座石阵；'
+        + '洗灵池在阵底下，阵外站着元魇与宝花两位始祖；同队十人已倒下七个；'
+        + '硬拼是死路，只能谈——两株广寒界的灵药换洗灵池三日，「十分之一的机会，你赌得起？」「赌得起」）。'
+        + '开场九句直接读 MAP_STORIES.modajie。',
+      title: '苦灵岛 · 洗灵池',
+      opaque: '#20262a',
+      tone: 'dusk',
+      zones: KL_ZONES,
+      actors: [
+        { id: 'hanli',   x: -170, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'yuanyan', x: 70,   y: 112, dir: -1, spr: 'yuanyan', scale: 3.00, show: false },
+        { id: 'baohua',  x: 180,  y: 114, dir: -1, spr: 'baohua',  scale: 2.55, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '苦灵岛 · 灰雾' },
+        { t: 'weather', kind: 'mist', speed: 0.88, label: '雾是灰的' },
+        { t: 'say', li: [0], label: '岛上没有草木，只有一座石阵' },
+        { t: 'cam', dx: 12, dy: -6, dur: 1.0, label: '镜头扫过石阵' },
+        { t: 'say', li: [1], label: '洗灵池在阵底下' },
+        { t: 'actor', who: 'yuanyan', show: true, x: 70, y: 112, dir: -1, label: '阵外站着黑袍青年' },
+        { t: 'actor', who: 'baohua', show: true, x: 180, y: 114, dir: -1, label: '白衣女子始终在笑' },
+        { t: 'say', li: [2], label: '同队的十个人，已经倒下七个' },
+        { t: 'zone', name: '岛上尸骨', a: 0.55, label: '阵外的尸骨还没人收' },
+        { t: 'say', li: [3], label: '灵界的合体修士，也敢闯苦灵岛' },
+        { t: 'act', who: 'baohua', anim: 'gaze', dir: -1, dur: 1.0, label: '宝花始终在笑' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 0.9, label: '韩立按住气息' },
+        { t: 'say', li: [4], label: '硬拼是死路。只能谈' },
+        { t: 'say', li: [5], label: '他身上有两株广寒界的灵药' },
+        { t: 'say', li: [6], label: '两株都给你。我要洗灵池三日' },
+        { t: 'act', who: 'yuanyan', anim: 'point', dir: -1, dur: 0.9, label: '元魇抬起手' },
+        { t: 'say', li: [7], label: '十分之一的机会。你赌得起？' },
+        { t: 'say', li: [8], label: '赌得起' },
+        { t: 'zone', name: '洗灵池青光', show: true, a: 0.40, label: '阵底透出一点青光' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头压向阵心' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    modajie_out: {
+      canon: '原著灵界篇（池里三日，抵外面三年；净灵莲入腹，洗髓易骨，合体后期那一道关松了；'
+        + '出岛时涅槃圣祖的化身拦在海面上，那只大螃蟹一钳子夹下去，海面塌了一块——'
+        + '这笔买卖原来还附了一头蟹）。收尾四句直接读 MAP_STORIES.modajie_out。',
+      title: '苦灵岛 · 出岛',
+      opaque: '#1e2428',
+      tone: 'dusk',
+      zones: KL_ZONES,
+      actors: [
+        { id: 'hanli',  x: -150, y: 118, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        { id: 'niepan', x: 80,   y: 110, dir: -1, spr: 'linmo', scale: 2.90, rot: 1.5, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '苦灵岛 · 三日之后' },
+        { t: 'weather', kind: 'mist', speed: 0.86, label: '池上的青光还没散' },
+        { t: 'say', li: [0], label: '池里三日，抵外面三年' },
+        { t: 'zone', name: '洗灵池青光', show: true, a: 0.75, label: '净灵莲入腹，骨头缝里都在响' },
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, dur: 1.4, hold: true, label: '他坐在池边洗髓易骨' },
+        { t: 'say', li: [1], label: '合体后期那一道关，松了' },
+        { t: 'zone', name: '雷海巨蟹', show: true, label: '那只大螃蟹守在岛外' },
+        { t: 'actor', who: 'niepan', show: true, x: 80, y: 110, dir: -1, label: '涅槃圣祖的化身拦在海面上' },
+        { t: 'say', li: [2], label: '出岛时，化身拦在海面上' },
+        { t: 'zone', name: '雷海巨蟹', a: 0.85, label: '大螃蟹一钳子夹下去' },
+        { t: 'act', who: 'niepan', anim: 'fall', dir: -1, dur: 0.8, hold: true, label: '化身被夹碎' },
+        { t: 'actor', who: 'niepan', rot: 1.5, label: '海面塌了一块' },
+        { t: 'zone', name: '洗灵池青光', a: 0.30, label: '青光收回池底' },
+        { t: 'say', li: [3], label: '这笔买卖，原来还附了一头蟹' },
+        { t: 'cam', dx: 10, dy: -4, dur: 1.1, label: '镜头收到岛外海面' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
@@ -9800,6 +9941,58 @@
         c.bezierCurveTo(x + z.w * 0.3, y + sy2 - 11, x + z.w * 0.7, y + sy2 + 11, x + z.w - 3, y + sy2);
         c.stroke();
       }
+    } else if (z.kind === 'spiritpool') {
+      // 洗灵池（V10C1911–C1930）：石阵底下一泓青碧色的池水，水心浮着净灵莲。
+      // 池沿压一圈石，水面由青转深，再叠几道淡波纹与一点自下而上的青光 ——
+      // 只铺一块青矩形会读成「地上刷了块绿漆」。
+      var spA = z.a == null ? 1 : clamp(+z.a, 0, 1);
+      var pcx = x + z.w * 0.5, pcy = y + z.h * 0.52;
+      c.save();
+      c.globalAlpha = spA;
+      // 池沿
+      c.fillStyle = 'rgba(82,84,78,.95)';
+      c.beginPath(); c.ellipse(pcx, pcy, z.w * 0.50, z.h * 0.50, 0, 0, 6.283); c.fill();
+      c.fillStyle = 'rgba(56,58,54,.98)';
+      c.beginPath(); c.ellipse(pcx, pcy + 2, z.w * 0.46, z.h * 0.44, 0, 0, 6.283); c.fill();
+      // 水面
+      var spg = c.createRadialGradient(pcx, pcy - z.h * 0.10, 2, pcx, pcy, z.w * 0.44);
+      spg.addColorStop(0, 'rgba(104,186,176,.98)');
+      spg.addColorStop(0.50, 'rgba(40,106,106,.98)');
+      spg.addColorStop(1, 'rgba(16,48,52,.99)');
+      c.fillStyle = spg;
+      c.beginPath(); c.ellipse(pcx, pcy, z.w * 0.42, z.h * 0.38, 0, 0, 6.283); c.fill();
+      // 波纹
+      c.globalAlpha = 0.30 * spA;
+      c.strokeStyle = 'rgba(178,236,226,.9)';
+      c.lineWidth = 1;
+      for (var spi = 0; spi < 3; spi++) {
+        var spr = 0.22 + spi * 0.12;
+        c.beginPath();
+        c.ellipse(pcx, pcy, z.w * 0.42 * spr, z.h * 0.38 * spr, 0, 0, 6.283);
+        c.stroke();
+      }
+      // 净灵莲：三朵小白莲浮在水心
+      c.globalAlpha = 0.92 * spA;
+      c.fillStyle = 'rgba(230,242,234,.96)';
+      for (var spl = 0; spl < 3; spl++) {
+        var llx = pcx + (spl - 1) * z.w * 0.17;
+        var lly = pcy - z.h * 0.04 + (spl % 2) * z.h * 0.10;
+        for (var spe = 0; spe < 5; spe++) {
+          var spa2 = -Math.PI / 2 + (spe - 2) * 0.44;
+          c.beginPath();
+          c.ellipse(llx + Math.cos(spa2) * 5, lly + Math.sin(spa2) * 3.4,
+            3.2, 1.6, spa2 + Math.PI / 2, 0, 6.283);
+          c.fill();
+        }
+      }
+      // 池底透上来的青光
+      c.globalCompositeOperation = 'lighter';
+      var spgl = c.createRadialGradient(pcx, pcy, 2, pcx, pcy, z.w * 0.30);
+      spgl.addColorStop(0, 'rgba(168,244,232,' + (0.20 * spA) + ')');
+      spgl.addColorStop(1, 'rgba(80,180,170,0)');
+      c.fillStyle = spgl;
+      c.beginPath(); c.arc(pcx, pcy, z.w * 0.30, 0, 6.283); c.fill();
+      c.restore();
     } else if (z.kind === 'waterfall') {
       c.globalAlpha = 0.38;
       c.strokeStyle = 'rgba(202,220,226,.95)';
@@ -10121,6 +10314,96 @@
         c.fillStyle = 'rgba(196,150,72,.9)';
         c.beginPath(); c.arc(bx0 - bw * 0.035, by0 - bh * 0.70, 2.0, 0, 6.283); c.fill();
         c.beginPath(); c.arc(bx0 + bw * 0.045, by0 - bh * 0.70, 2.0, 0, 6.283); c.fill();
+        c.restore();
+      }
+    } else if (z.kind === 'giantcrab') {
+      // 魔源海尽头那只「山一样的螃蟹」（V10C1901–C1910）：黄金壳、宽扁的背甲、
+      // 一对举起来比船还大的钳子，六条腿踩进海里。只画侧影与壳面亮边，
+      // 放在海平线上读作「远处趴着的一座山」，走近了才认出是蟹。
+      var gcA = z.a == null ? 1 : clamp(+z.a, 0, 1);
+      if (gcA > 0.01) {
+        var gx = x + z.w * 0.62, gy = y + z.h;
+        var gw = z.w, gh = z.h;
+        c.save();
+        c.globalAlpha = gcA;
+        // 腿：壳两侧各三条，折角踩进海里
+        c.strokeStyle = 'rgba(54,44,24,.98)';
+        c.lineWidth = Math.max(4, gw * 0.026);
+        c.lineCap = 'round';
+        for (var gl = 0; gl < 3; gl++) {
+          var gly = gy - gh * (0.30 - gl * 0.09);
+          c.beginPath();
+          c.moveTo(gx - gw * 0.28, gly);
+          c.lineTo(gx - gw * (0.44 + gl * 0.03), gly - gh * 0.06);
+          c.lineTo(gx - gw * (0.50 + gl * 0.04), gy - gh * 0.02);
+          c.stroke();
+          c.beginPath();
+          c.moveTo(gx + gw * 0.24, gly);
+          c.lineTo(gx + gw * (0.40 + gl * 0.03), gly - gh * 0.06);
+          c.lineTo(gx + gw * (0.46 + gl * 0.04), gy - gh * 0.02);
+          c.stroke();
+        }
+        // 背甲：宽扁的圆拱，上亮下暗
+        var gcg = c.createLinearGradient(0, gy - gh * 0.70, 0, gy - gh * 0.02);
+        gcg.addColorStop(0, 'rgba(156,122,58,.98)');
+        gcg.addColorStop(0.55, 'rgba(112,86,40,.98)');
+        gcg.addColorStop(1, 'rgba(62,48,24,.99)');
+        c.fillStyle = gcg;
+        c.beginPath();
+        c.moveTo(gx - gw * 0.34, gy - gh * 0.05);
+        c.quadraticCurveTo(gx - gw * 0.40, gy - gh * 0.56, gx - gw * 0.04, gy - gh * 0.64);
+        c.quadraticCurveTo(gx + gw * 0.34, gy - gh * 0.58, gx + gw * 0.32, gy - gh * 0.05);
+        c.closePath(); c.fill();
+        // 壳面两道横纹 + 背脊亮边
+        c.strokeStyle = 'rgba(196,158,88,.30)';
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.moveTo(gx - gw * 0.28, gy - gh * 0.22);
+        c.quadraticCurveTo(gx, gy - gh * 0.30, gx + gw * 0.27, gy - gh * 0.22);
+        c.moveTo(gx - gw * 0.24, gy - gh * 0.38);
+        c.quadraticCurveTo(gx, gy - gh * 0.44, gx + gw * 0.23, gy - gh * 0.38);
+        c.stroke();
+        c.strokeStyle = 'rgba(232,200,132,.38)';
+        c.lineWidth = 1.8;
+        c.beginPath();
+        c.moveTo(gx - gw * 0.30, gy - gh * 0.40);
+        c.quadraticCurveTo(gx - gw * 0.36, gy - gh * 0.55, gx - gw * 0.06, gy - gh * 0.62);
+        c.stroke();
+        // 眼柄：两根细柱顶出壳外
+        c.strokeStyle = 'rgba(74,60,32,.98)';
+        c.lineWidth = Math.max(2, gw * 0.012);
+        for (var ge = 0; ge < 2; ge++) {
+          var gex = gx - gw * (0.12 + ge * 0.10);
+          c.beginPath();
+          c.moveTo(gex, gy - gh * 0.58);
+          c.lineTo(gex - gw * 0.02, gy - gh * 0.74);
+          c.stroke();
+          c.fillStyle = 'rgba(198,226,224,.92)';
+          c.beginPath();
+          c.arc(gex - gw * 0.02, gy - gh * 0.76, Math.max(2, gw * 0.013), 0, 6.283);
+          c.fill();
+        }
+        // 双钳：左钳举起，右钳垂在壳边
+        c.fillStyle = 'rgba(128,98,46,.98)';
+        c.beginPath();
+        c.ellipse(gx - gw * 0.43, gy - gh * 0.48, gw * 0.11, gh * 0.06, -0.55, 0, 6.283);
+        c.fill();
+        c.fillStyle = 'rgba(72,56,26,.98)';
+        c.beginPath();
+        c.moveTo(gx - gw * 0.50, gy - gh * 0.55);
+        c.lineTo(gx - gw * 0.58, gy - gh * 0.44);
+        c.lineTo(gx - gw * 0.46, gy - gh * 0.45);
+        c.closePath(); c.fill();
+        c.fillStyle = 'rgba(128,98,46,.98)';
+        c.beginPath();
+        c.ellipse(gx + gw * 0.37, gy - gh * 0.30, gw * 0.09, gh * 0.05, 0.45, 0, 6.283);
+        c.fill();
+        c.fillStyle = 'rgba(72,56,26,.98)';
+        c.beginPath();
+        c.moveTo(gx + gw * 0.43, gy - gh * 0.36);
+        c.lineTo(gx + gw * 0.50, gy - gh * 0.27);
+        c.lineTo(gx + gw * 0.38, gy - gh * 0.26);
+        c.closePath(); c.fill();
         c.restore();
       }
     } else if (z.kind === 'demonhand') {
