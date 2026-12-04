@@ -452,6 +452,20 @@
     { kind: 'mist',    x: -420, y: 80,   w: 1000, h: 170, tint: '198,180,150', a: 0.10, name: '街面浮土' }
   ];
 
+  // 灵界·荒山 山腹：天然石腹封口闭关，一百余年元婴重凝，引来两色雷劫，天渊卫自雷云中现身。
+  // 开场十一句直接读 MAP_STORIES.shanku。
+  var SK_ZONES = [
+    { kind: 'cavern',    x: -420, y: -378, w: 1000, h: 1060, seed: 8, ceil: 0.24, name: '荒山石腹' },
+    { kind: 'cavefloor', x: -420, y: 30,  w: 1000, h: 840, speed: 0.96, name: '石腹地面' },
+    { kind: 'stalactite', x: -260, y: -376, w: 28, h: 120, name: '钟乳·左' },
+    { kind: 'stalactite', x: 200,  y: -376, w: 24, h: 96,  name: '钟乳·右' },
+    { kind: 'stoneblock', x: -300, y: 60, w: 130, h: 110, name: '封住的石口' },
+    { kind: 'boulder',   x: -360, y: 120, w: 140, h: 70, seed: 4, name: '碎石·左' },
+    { kind: 'boulder',   x: 190,  y: 150, w: 130, h: 66, seed: 7, name: '碎石·右' },
+    { kind: 'mist',      x: -420, y: -120, w: 1000, h: 320, tint: '180,172,160', a: 0.12, name: '石腹尘气' },
+    { kind: 'tribulation', x: -420, y: -378, w: 1000, h: 430, lit: 0, hidden: true, name: '两色雷劫' }
+  ];
+
   // 天南·云梦山 落云宗山门：云台石地、山门石柱、护宗旗。
   // 两名元婴后期在此压宗，韩立只站了一场；开场五句与收尾六句都直接读
   // MAP_STORIES.luoyun2 / luoyun2_out，不另写台词。
@@ -2323,6 +2337,45 @@
         { t: 'actor', who: 'heipao2', show: true, x: 258, y: 116, dir: -1, label: '黑袍人接走孩子' },
         { t: 'actor', who: 'daier', show: false, label: '孩子被抱走' },
         { t: 'say', li: [10], label: '帕上的人，也许再也见不着了' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    shanku: {
+      canon: '原著灵界篇（荒山山腹闭关：金刚诀/明王诀续炼，一百余年后散入肉身的元婴重新凝形，'
+        + '引来两色雷劫；天渊卫赵无归自雷云中现身，渡劫之后招他回天渊城）。'
+        + '开场十一句直接读 MAP_STORIES.shanku。',
+      title: '荒山 · 山腹闭关',
+      opaque: '#131313',
+      tone: 'cave',
+      zones: SK_ZONES,
+      actors: [
+        { id: 'hanli', x: 0, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        // 天渊卫：两名青袍，雷散之后才落地
+        { id: 'zhao',  x: 120, y: 112, dir: -1, spr: 'qingyi', scale: 2.30, show: false },
+        { id: 'wei2',  x: 180, y: 116, dir: -1, spr: 'qingyi', scale: 2.25, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '荒山石腹 · 封口' },
+        { t: 'say', li: [0], label: '石口封了，只留一线透气' },
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, hold: true, label: '盘坐炼体' },
+        { t: 'say', li: [1], label: '法力可以慢慢养，肉身不能等' },
+        { t: 'say', li: [2], label: '一年，十年，五十年' },
+        { t: 'zone', name: '石腹尘气', a: 0.2, label: '石壁上刻痕一道道压着' },
+        { t: 'say', li: [3], label: '明王诀第七层' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '元婴在丹田里重新凝形' },
+        { t: 'say', li: [4], label: '凝成的那一刻，天顶压下一片雷云' },
+        { t: 'zone', name: '两色雷劫', show: true, lit: 0.55, label: '雷云压下来' },
+        { t: 'say', li: [5], label: '灵界连天劫都比人界多一色' },
+        { t: 'zone', name: '两色雷劫', lit: 1.0, label: '雷光劈开石腹' },
+        { t: 'say', li: [6], label: '硬接了三道' },
+        { t: 'actor', who: 'zhao', show: true, x: 120, y: 112, dir: -1, label: '两道青袍身影穿出雷云' },
+        { t: 'actor', who: 'wei2', show: true, x: 180, y: 116, dir: -1, label: '另一名天渊卫' },
+        { t: 'say', li: [7], label: '散修渡劫，倒是少见' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 0.9, label: '韩立起身看向青袍' },
+        { t: 'say', li: [8], label: '天渊卫。人界传说里的东西' },
+        { t: 'zone', name: '两色雷劫', show: false, label: '雷云散尽' },
+        { t: 'say', li: [9], label: '两个青袍人上下打量他' },
+        { t: 'say', li: [10], label: '跟我们回天渊城。那儿缺人' },
         { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
       ]
     },
