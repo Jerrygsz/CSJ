@@ -915,6 +915,33 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.26, top: '40,44,56', bot: '10,11,14', name: '地渊压光' }
   ];
 
+  // 灵界·天渊城外荒原：出城三日，天上裂出一块黑斑，不散也不动，像贴在天空上的疤；
+  // 海大少、白果儿、器灵子都在，黑斑正悬在倚天城方向。开场九句读 MAP_STORIES.moban。
+  var MB_ZONES = [
+    { kind: 'ground',  x: -420, y: -378, w: 1000, h: 1060, speed: 0.96, name: '天渊城外荒原' },
+    { kind: 'boulder', x: -360, y: 150,  w: 160,  h: 80,   seed: 6,  block: true, name: '荒原石·左' },
+    { kind: 'boulder', x: 200,  y: 170,  w: 150,  h: 76,   seed: 10, block: true, name: '荒原石·右' },
+    { kind: 'reeds',   x: -420, y: 210,  w: 1000, h: 110,  a: 0.18, name: '荒原枯草' },
+    { kind: 'beastshadow', x: 40, y: -310, w: 190, h: 180, a: 0, hidden: true, name: '魔斑' },
+    { kind: 'spiritburst', x: 130, y: -320, w: 140, h: 190, a: 0, hidden: true, name: '魔斑幽光' },
+    { kind: 'mist',    x: -420, y: 60,   w: 1000, h: 170,  tint: '176,166,146', a: 0.10, name: '荒原尘雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.10, top: '170,160,140', bot: '60,54,44', name: '天光压暗' }
+  ];
+
+  // 灵界·去倚天城的路上：三头魔尊从云里压下来，为首的力尊者提着一把黑锁；
+  // 锁里传出一个很轻的声音。开场五句读 MAP_STORIES.huangquan，收尾五句读 huangquan_out。
+  var HQ_ZONES = [
+    { kind: 'ground',  x: -420, y: -378, w: 1000, h: 1060, speed: 0.95, name: '魔云下的荒路' },
+    { kind: 'boulder', x: -420, y: -280, w: 340,  h: 300,  seed: 4,  block: true, name: '云下石崖·左' },
+    { kind: 'boulder', x: 80,   y: -290, w: 340,  h: 310,  seed: 12, block: true, name: '云下石崖·右' },
+    { kind: 'reeds',   x: -420, y: 200,  w: 1000, h: 110,  a: 0.16, name: '荒路枯草' },
+    { kind: 'spiritburst', x: 60, y: -60, w: 220, h: 180, a: 0, hidden: true, name: '黑锁魔光' },
+    { kind: 'stonelamp', x: -240, y: -40, w: 36,  h: 76,   name: '荒路石灯·左' },
+    { kind: 'stonelamp', x: 220,  y: -40, w: 36,  h: 76,   name: '荒路石灯·右' },
+    { kind: 'mist',    x: -420, y: 40,   w: 1000, h: 200,  tint: '70,60,86', a: 0.12, name: '魔气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.18, top: '34,28,44', bot: '8,6,10', name: '魔云压光' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -4133,6 +4160,113 @@
         { t: 'zone', name: '冥河幽光', a: 0.50, label: '洞府的灯又亮了一分' },
         { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头收到玉瓶上' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    moban: {
+      canon: '原著灵界篇（出城三日，荒原上空裂出一块黑斑，不散也不动，像贴在天空上的疤；'
+        + '海大少脸都白了——魔劫降临前的魔斑；白果儿说离魔族能进来起码还有半年；'
+        + '器灵子主张等天渊城正式确认；韩立抬头看了很久，黑斑正悬在倚天城方向）。'
+        + '开场九句直接读 MAP_STORIES.moban。',
+      title: '天渊城外 · 魔斑降世',
+      opaque: '#565044',
+      tone: 'day',
+      zones: MB_ZONES,
+      actors: [
+        { id: 'hanli',      x: -160, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'haidaishao', x: -20,  y: 112, dir: -1, spr: 'tongzi', scale: 2.22, show: true },
+        { id: 'baiguoer',   x: 70,   y: 112, dir: -1, spr: 'nvxiu',  scale: 2.16, show: true },
+        { id: 'qilingzi',   x: 130,  y: 112, dir: -1, spr: 'qingyi', scale: 2.20, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '天渊城外 · 荒原' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '出城三日' },
+        { t: 'say', li: [0], label: '荒原上空裂出一块黑斑' },
+        { t: 'cam', dx: 10, dy: -8, dur: 1.0, label: '镜头抬起' },
+        { t: 'zone', name: '魔斑', show: true, a: 0.9, label: '天上贴着一块黑斑' },
+        { t: 'zone', name: '魔斑幽光', show: true, a: 0.30, label: '黑斑边缘浮着一圈幽光' },
+        { t: 'say', li: [1], label: '魔斑！魔劫降临前的魔斑！' },
+        { t: 'say', li: [2], label: '海大少脸都白了' },
+        { t: 'act', who: 'haidaishao', anim: 'guard', dir: -1, dur: 0.9, label: '海大少退了一步' },
+        { t: 'say', li: [3], label: '离魔族能进来，起码还有半年' },
+        { t: 'act', who: 'baiguoer', anim: 'point', dir: -1, dur: 0.9, label: '白果儿抬手指向黑斑' },
+        { t: 'say', li: [4], label: '这半年，是给人准备的，也是给魔族准备的' },
+        { t: 'say', li: [5], label: '是不是真的魔斑，还得等天渊城确认' },
+        { t: 'say', li: [6], label: '真要是魔斑，整个地域就不会只有这一处' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.2, label: '韩立抬头看了很久' },
+        { t: 'say', li: [7], label: '那道黑斑正悬在倚天城的方向' },
+        { t: 'say', li: [8], label: '倚天城。那就先去倚天城' },
+        { t: 'cam', dx: 4, dy: -10, dur: 1.2, label: '镜头定在黑斑上' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    huangquan: {
+      canon: '原著灵界篇（去倚天城的路上，三头魔尊从云里压下来，为首的力尊者手里提着一把黑锁；'
+        + '「天渊城的人？正好，锁里还缺一个」；锁链一响，锁里传出一个很轻的声音：'
+        + '小心那口锁，别让它碰到你；锁里有活人）。开场五句直接读 MAP_STORIES.huangquan。',
+      title: '魔云下 · 三尊者',
+      opaque: '#2a2434',
+      tone: 'dusk',
+      zones: HQ_ZONES,
+      actors: [
+        { id: 'hanli',  x: -160, y: 118, dir: 1,  spr: 'hanli',     scale: 2.30, show: true },
+        // 力尊者：提着黑锁，三头里为首的那个
+        { id: 'lizun',  x: 90,   y: 110, dir: -1, spr: 'yecha', scale: 3.10, show: false },
+        { id: 'zun2',   x: 160,  y: 112, dir: -1, spr: 'yecha', scale: 2.40, show: false },
+        { id: 'zun3',   x: 220,  y: 114, dir: -1, spr: 'yecha', scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '去倚天城的路上' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '云压得很低' },
+        { t: 'say', li: [0], label: '三头魔尊从云里压下来' },
+        { t: 'cam', dx: 12, dy: -6, dur: 1.0, label: '镜头抬向云下' },
+        { t: 'actor', who: 'lizun', show: true, x: 90, y: 110, dir: -1, label: '力尊者踏出云外' },
+        { t: 'actor', who: 'zun2', show: true, x: 160, y: 112, dir: -1, label: '左边一头魔尊' },
+        { t: 'actor', who: 'zun3', show: true, x: 220, y: 114, dir: -1, label: '右边那头也落下' },
+        { t: 'say', li: [1], label: '天渊城的人？正好，锁里还缺一个' },
+        { t: 'act', who: 'lizun', anim: 'point', dir: -1, dur: 0.9, label: '力尊者提起黑锁' },
+        { t: 'zone', name: '黑锁魔光', show: true, a: 0.45, label: '锁身上浮起一层魔光' },
+        { t: 'prop', who: 'lizun', n: 'ring', hand: 1, s: 1.8, label: '手里提着一把黑锁' },
+        { t: 'say', li: [2], label: '三头。得先断他们互相之间的照应' },
+        { t: 'say', li: [3], label: '锁链一响，锁里传出一个很轻的声音' },
+        { t: 'zone', name: '黑锁魔光', a: 0.75, label: '锁里的声音更清楚了' },
+        { t: 'say', li: [4], label: '锁里有活人' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 0.9, label: '韩立横剑在手' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头压向黑锁' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    huangquan_out: {
+      canon: '原著灵界篇（三头魔尊都倒下了，黑锁落进他手里，锁身上刻着两个字：镇魔；'
+        + '锁里的分魂开口：放我出去，我教你炼混沌二气——这买卖不亏；'
+        + '能被人封进镇魔锁的，来头不会小；那人自称车骑恭）。'
+        + '收尾五句直接读 MAP_STORIES.huangquan_out。',
+      title: '荒路 · 镇魔锁',
+      opaque: '#282232',
+      tone: 'dusk',
+      zones: HQ_ZONES,
+      actors: [
+        { id: 'hanli', x: -120, y: 118, dir: 1,  spr: 'hanli',     scale: 2.30, show: true },
+        { id: 'lizun', x: 90,   y: 110, dir: -1, spr: 'yecha', scale: 3.10, rot: 1.5, show: true },
+        { id: 'zun2',  x: 170,  y: 112, dir: -1, spr: 'yecha', scale: 2.40, rot: 1.5, show: true },
+        { id: 'zun3',  x: 230,  y: 114, dir: -1, spr: 'yecha', scale: 2.30, rot: 1.5, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '荒路 · 三尊者倒地' },
+        { t: 'weather', kind: 'mist', speed: 0.86, label: '魔云散了一半' },
+        { t: 'say', li: [0], label: '三头魔尊都倒下了' },
+        { t: 'zone', name: '黑锁魔光', a: 0.20, label: '黑锁滚落在地' },
+        { t: 'prop', clear: true, label: '黑锁脱手' },
+        { t: 'prop', x: 20, y: 120, n: 'ring', s: 2.0, label: '锁身上刻着两个字：镇魔' },
+        { t: 'walk', who: 'hanli', to: [-40, 118], speed: 50, dur: 1.2, label: '他走过去把锁拾起' },
+        { t: 'act', who: 'hanli', anim: 'lift', dir: 1, dur: 0.9, label: '把黑锁提在手里' },
+        { t: 'say', li: [1], label: '放我出去，我教你炼混沌二气' },
+        { t: 'zone', name: '黑锁魔光', a: 0.55, label: '锁里透出一点魔光' },
+        { t: 'say', li: [2], label: '锁里封着一道分魂' },
+        { t: 'act', who: 'hanli', anim: 'read', dir: 1, dur: 1.0, label: '他低头看锁身上的字' },
+        { t: 'say', li: [3], label: '先说说，你叫什么' },
+        { t: 'say', li: [4], label: '车骑恭' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头收到黑锁上' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
       ]
     },
     wagang: {
