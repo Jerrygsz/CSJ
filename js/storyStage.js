@@ -840,6 +840,48 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.22, top: '60,52,64', bot: '14,12,16', name: '祖地压光' }
   ];
 
+  // 灵界·圣岛 迷天楼：楼身白得晃眼，一层比一层难上；四层上两名女修自报姓秦，
+  // 用广寒界灵药换他手里那面齐天锣，秤上一枚真灵之魄压得秤杆抬不起头。
+  // 开场七句读 MAP_STORIES.shengdao。
+  var SD_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, speed: 0.97, name: '圣岛石地' },
+    { kind: 'paved',    x: -420, y: 40,   w: 1000, h: 820,  speed: 0.99, jade: true, name: '迷天楼四层' },
+    { kind: 'wall',     x: -420, y: -378, w: 1000, h: 330,  name: '白玉楼墙' },
+    { kind: 'table',    x: -60,  y: 70,   w: 140,  h: 40,   block: true, name: '换货柜台' },
+    { kind: 'table',    x: 120,  y: 130,  w: 110,  h: 36,   block: true, name: '灵药货案' },
+    { kind: 'crate',    x: -250, y: 110,  w: 86,   h: 34,   name: '没拆的货箱' },
+    { kind: 'crate',    x: 210,  y: 160,  w: 86,   h: 34,   name: '广寒界灵药箱' },
+    { kind: 'stonelamp', x: -200, y: -40, w: 36,  h: 76,   name: '楼灯·左' },
+    { kind: 'stonelamp', x: 220,  y: -40, w: 36,  h: 76,   name: '楼灯·右' },
+    { kind: 'spiritburst', x: 0, y: 20,  w: 160, h: 130,  a: 0, hidden: true, name: '真灵之魄' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 150,  tint: '210,212,206', a: 0.08, name: '楼中云气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.06, top: '200,200,194', bot: '120,120,116', name: '楼光' }
+  ];
+
+  // 灵界·万灵台 真灵世家大典：三层高台，台心一道血槽从台顶流到台脚；
+  // 台上放出万灵兽，四足踏地，血槽里的血跟着一荡。开场六句读 MAP_STORIES.zhenling，
+  // 收尾四句读 zhenling_out。
+  var ZL_ZONES = [
+    { kind: 'ground',    x: -420, y: -378, w: 1000, h: 1060, speed: 0.95, name: '万灵台广场' },
+    { kind: 'paved',     x: -420, y: 40,   w: 1000, h: 820,  speed: 0.99, name: '台前青石' },
+    { kind: 'rampart',   x: -420, y: -378, w: 1000, h: 330,  name: '世家看台' },
+    { kind: 'stoneblock', x: -120, y: 30,  w: 280,  h: 80,   block: true, name: '万灵台' },
+    { kind: 'bloodpool', x: -120, y: 104,  w: 280,  h: 24,   a: 0.88, name: '台心血槽' },
+    { kind: 'bloodpool', x: -100, y: 128,  w: 240,  h: 56,   a: 0.45, name: '槽下血渍' },
+    { kind: 'banner',    x: -330, y: -300, w: 50,   h: 180,  red: true, name: '世家旗·赤' },
+    { kind: 'banner',    x: -200, y: -310, w: 50,   h: 180,  dark: true, name: '世家旗·墨' },
+    { kind: 'banner',    x: 120,  y: -300, w: 50,   h: 180,  red: true, name: '世家旗·朱' },
+    { kind: 'banner',    x: 250,  y: -310, w: 50,   h: 180,  dark: true, name: '世家旗·玄' },
+    { kind: 'post',      x: -190, y: -100, w: 26,   h: 160,  block: true, name: '台柱·左' },
+    { kind: 'post',      x: 200,  y: -100, w: 26,   h: 160,  block: true, name: '台柱·右' },
+    { kind: 'beastshadow', x: 40, y: 90, w: 240,  h: 200,  a: 0, hidden: true, name: '万灵兽' },
+    { kind: 'spiritburst', x: 40, y: -40, w: 220, h: 180,  a: 0, hidden: true, name: '万灵兽灵光' },
+    { kind: 'stonelamp', x: -260, y: -40, w: 36,  h: 76,   name: '看台石灯·左' },
+    { kind: 'stonelamp', x: 240,  y: -40, w: 36,  h: 76,   name: '看台石灯·右' },
+    { kind: 'mist',      x: -420, y: 60,  w: 1000, h: 170,  tint: '120,110,120', a: 0.12, name: '台上血气' },
+    { kind: 'duskmask',  x: -420, y: -378, w: 1000, h: 1060, a: 0.22, top: '70,62,70', bot: '16,14,18', name: '大典压光' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -3853,6 +3895,109 @@
         { t: 'say', li: [2], label: '器灵子趴在他背上，一路没敢出声' },
         { t: 'zone', name: '护山大阵残纹', lit: 0.05, label: '残阵彻底熄了' },
         { t: 'cam', dx: -8, dy: -4, dur: 1.0, label: '镜头跟着走出山门' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    shengdao: {
+      canon: '原著灵界篇（圣岛在海中央，白得晃眼；迷天楼七层，一层比一层难上；'
+        + '四层上两名女修拦住他、自报姓秦，说广寒界带出来的灵药换他手里那面锣；'
+        + '她们知道他从广寒界出来；一枚真灵之魄落在秤上，压得秤杆抬不起头）。'
+        + '开场七句直接读 MAP_STORIES.shengdao。',
+      title: '圣岛 · 迷天楼四层',
+      opaque: '#8c8c86',
+      tone: 'day',
+      zones: SD_ZONES,
+      actors: [
+        { id: 'hanli', x: -150, y: 118, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        { id: 'qin1',  x: 40,   y: 112, dir: -1, spr: 'nvxiu', scale: 2.22, show: false },
+        { id: 'qin2',  x: 110,  y: 114, dir: -1, spr: 'nvxiu', scale: 2.16, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '圣岛 · 迷天楼' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '楼身白得晃眼' },
+        { t: 'say', li: [0], label: '一层比一层难上' },
+        { t: 'cam', dx: 12, dy: -6, dur: 1.0, label: '镜头扫过四层' },
+        { t: 'say', li: [1], label: '楼上摆的东西，楼下连名字都叫不出' },
+        { t: 'walk', who: 'hanli', to: [-80, 118], speed: 50, dur: 1.3, label: '他往柜台走' },
+        { t: 'say', li: [2], label: '两名女修拦住他' },
+        { t: 'actor', who: 'qin1', show: true, x: 40, y: 112, dir: -1, label: '秦氏姐妹上前' },
+        { t: 'actor', who: 'qin2', show: true, x: 110, y: 114, dir: -1, label: '师妹跟在后面' },
+        { t: 'act', who: 'qin1', anim: 'point', dir: -1, dur: 0.9, label: '她指了指他腰间' },
+        { t: 'say', li: [3], label: '广寒界的灵药，换那面锣' },
+        { t: 'say', li: [4], label: '她们知道我从广寒界出来' },
+        { t: 'prop', who: 'hanli', n: 'ring', hand: 1, s: 1.6, label: '齐天锣到了她手里' },
+        { t: 'say', li: [5], label: '换' },
+        { t: 'prop', clear: true, label: '锣换了出去' },
+        { t: 'prop', x: 0, y: 60, n: 'pill', s: 1.6, label: '一枚真灵之魄落在秤上' },
+        { t: 'zone', name: '真灵之魄', show: true, a: 0.55, label: '真灵之魄压得秤杆一沉' },
+        { t: 'say', li: [6], label: '那杆秤抬不起头' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头收到秤上' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    zhenling: {
+      canon: '原著灵界篇（万灵台三层高，台心一道血槽从台顶流到台脚；真灵世家大典'
+        + '血祭、比斗、分果一样不少；谷家老者请韩立代手；台上放出一头万灵兽，'
+        + '四足踏地，血槽里的血跟着一荡）。开场六句直接读 MAP_STORIES.zhenling。',
+      title: '万灵台 · 真灵世家大典',
+      opaque: '#3c3038',
+      tone: 'dusk',
+      zones: ZL_ZONES,
+      actors: [
+        { id: 'hanli', x: -150, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        // 谷家老者：请韩立代手
+        { id: 'gujia', x: -40,  y: 112, dir: -1, spr: 'hermit', scale: 2.20, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '万灵台 · 大典' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '三层高台，台心血槽流到台脚' },
+        { t: 'say', li: [0], label: '台心一道血槽，从台顶一直流到台脚' },
+        { t: 'cam', dx: 12, dy: -6, dur: 1.0, label: '镜头顺着血槽推上去' },
+        { t: 'say', li: [1], label: '血祭、比斗、分果' },
+        { t: 'actor', who: 'gujia', show: true, x: -40, y: 112, dir: -1, label: '谷家老者上前' },
+        { t: 'act', who: 'gujia', anim: 'bow', dir: -1, dur: 0.9, label: '他拱了拱手' },
+        { t: 'say', li: [2], label: '谷家这一场，请韩道友代手' },
+        { t: 'say', li: [3], label: '代谁出手，就得罪另一边' },
+        { t: 'zone', name: '万灵兽', show: true, a: 0.88, label: '台上放出万灵兽' },
+        { t: 'zone', name: '万灵兽灵光', show: true, a: 0.45, label: '万灵兽四足踏地' },
+        { t: 'say', li: [4], label: '血槽里的血跟着一荡' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '韩立看向台心' },
+        { t: 'say', li: [5], label: '上台' },
+        { t: 'walk', who: 'hanli', to: [-60, 118], speed: 50, dur: 1.2, label: '他踏上擂台' },
+        { t: 'zone', name: '台上血气', a: 0.20, label: '台上的血气浓了一分' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头压向台心' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    zhenling_out: {
+      canon: '原著灵界篇（血槽流了三日，他从台上走下来，衣角没沾一滴；'
+        + '陇家老祖开口：魔界的门要开了，一起去看；他没答也没拒，'
+        + '回头看了一眼万灵台——台底下埋着多少届的世家子弟）。'
+        + '收尾四句直接读 MAP_STORIES.zhenling_out。',
+      title: '万灵台 · 血槽流了三日',
+      opaque: '#38303a',
+      tone: 'dusk',
+      zones: ZL_ZONES,
+      actors: [
+        { id: 'hanli',  x: -60,  y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        // 陇家老祖：开口邀他去看魔界的门
+        { id: 'ljlaozu', x: 160, y: 112, dir: -1, spr: 'longjia', scale: 3.00, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '万灵台 · 三日之后' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '血槽还在流' },
+        { t: 'say', li: [0], label: '血槽流了三日，他衣角没沾一滴' },
+        { t: 'zone', name: '台心血槽', a: 0.95, label: '血槽涨了一线' },
+        { t: 'zone', name: '槽下血渍', a: 0.62, label: '台脚的血渍扩大了' },
+        { t: 'say', li: [1], label: '魔界的门要开了，一起去看' },
+        { t: 'actor', who: 'ljlaozu', show: true, x: 160, y: 112, dir: -1, label: '陇家老祖走上台前' },
+        { t: 'act', who: 'ljlaozu', anim: 'point', dir: -1, dur: 0.9, label: '他往西边指了指' },
+        { t: 'say', li: [2], label: '这邀约来得太顺' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 0.9, label: '他回头看万灵台' },
+        { t: 'walk', who: 'hanli', to: [-110, 118], speed: 46, dur: 1.2, label: '他退开半步' },
+        { t: 'say', li: [3], label: '那台底下，埋着多少届的世家子弟' },
+        { t: 'zone', name: '台上血气', a: 0.24, label: '台上血气更重了' },
+        { t: 'cam', dx: -8, dy: -4, dur: 1.0, label: '镜头抬向高台' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
