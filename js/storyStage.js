@@ -1037,7 +1037,7 @@
 
   // 魔界·魔源海 雷海之禁：雷不是从天上落，是从海里往上冒；雷海尽头趴着一座「山」，
   // 走近了才看清是只黄金壳的大螃蟹，真灵一级。开场六句读 MAP_STORIES.moyuan。
-  var MH_ZONES = [
+  var LEI_ZONES = [
     { kind: 'sea',     x: -420, y: -378, w: 1000, h: 1060, horizon: 0.30, lit: 1, sun: 0.72, isles: [0.68, 0.78], name: '魔源海雷海' },
     { kind: 'boulder', x: -390, y: 130,  w: 170,  h: 84,  seed: 6,  block: true, name: '雷海礁石·左' },
     { kind: 'boulder', x: 230,  y: 160,  w: 150,  h: 76,  seed: 11, name: '雷海礁石·右' },
@@ -4632,7 +4632,7 @@
       title: '魔源海 · 雷海之禁',
       opaque: '#0d141a',
       tone: 'night',
-      zones: MH_ZONES,
+      zones: LEI_ZONES,
       actors: [
         { id: 'hanli',  x: -160, y: 118, dir: 1,  spr: 'hanli',     scale: 2.30, show: true }
       ],
