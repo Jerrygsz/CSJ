@@ -297,6 +297,20 @@
     { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 170, tint: '204,214,212', a: 0.09, name: '云台薄雾' }
   ];
 
+  // 天澜草原·圣山：圣兽在此渡化形雷劫，黑云压顶、银雷乱舞；
+  // 韩立以银色小盾替它挡下最后两波。开场六句直接读 MAP_STORIES.tianlan。
+  var TL_ZONES = [
+    { kind: 'ground',  x: -420, y: -378, w: 1000, h: 1060, name: '圣山草坡' },
+    { kind: 'reeds',   x: -420, y: 150,  w: 1000, h: 120, a: 0.24, name: '坡上荒草' },
+    { kind: 'boulder', x: -300, y: 40,   w: 190,  h: 110, seed: 3,  name: '圣山立石·左' },
+    { kind: 'boulder', x: 200,  y: 70,   w: 180,  h: 100, seed: 11, name: '圣山立石·右' },
+    { kind: 'boulder', x: -150, y: -20,  w: 230,  h: 130, seed: 5,  name: '圣山巨石' },
+    { kind: 'pine',    x: -235, y: -190, w: 210,  h: 300, one: true, name: '圣山孤松·左' },
+    { kind: 'pine',    x: 300,  y: -320, w: 170,  h: 260, one: true, name: '圣山孤松·右' },
+    { kind: 'mist',    x: -420, y: 60,   w: 1000, h: 200, tint: '150,160,150', a: 0.14, name: '雷雨前的白气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.22, top: '42,48,58', bot: '20,24,22', name: '雷云压顶' }
+  ];
+
   // 黄枫谷·下山岔道：林密路窄，陈巧倩倒在草里，陆师兄正在解储物袋。
   // 开场八句与收尾六句都直接读 MAP_STORIES.luxiong / luxiong_out，不另写台词。
   var LX_ZONES = [
@@ -1272,6 +1286,38 @@
         { t: 'say', li: [4], label: '「……你又老了」' },
         { t: 'act', who: 'hanli', anim: 'bow', dir: -1, dur: 0.9, label: '韩立笑了一下' },
         { t: 'say', li: [5], label: '修仙的人，老得很慢' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
+      ]
+    },
+    tianlan: {
+      canon: '原著第六卷·天澜草原（天澜圣兽渡化形雷劫）：雷云自圣山顶上滚下来，一波比一波粗；'
+        + '圣兽求韩立替它挡最后三波，前几波自扛，最后两波以银色小盾挡下大半。台词全读 MAP_STORIES.tianlan。',
+      title: '天澜草原 · 圣山',
+      opaque: '#1a211c',
+      tone: 'dusk',
+      zones: TL_ZONES,
+      actors: [
+        { id: 'hanli',    x: -120, y: 110, dir: 1,  spr: 'hanli',     scale: 2.30, show: true },
+        { id: 'shengshou', x: 150, y: 110, dir: -1, spr: 'beast4big', scale: 4.00, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '天澜圣山' },
+        { t: 'weather', kind: 'rain', speed: 1.15, label: '雷雨压着草尖' },
+        { t: 'say', li: [0], label: '云层里滚着雷' },
+        { t: 'zone', name: '雷云压顶', a: 0.46, label: '黑云压到山顶' },
+        { t: 'say', li: [1], label: '「最后三波」' },
+        { t: 'act', who: 'shengshou', anim: 'taunt', dir: -1, dur: 1.0, label: '圣兽伏低身子' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立抬眼看了看云' },
+        { t: 'say', li: [2], label: '化形雷劫' },
+        { t: 'walk', who: 'hanli', to: [30, 110], speed: 48, dur: 1.4, label: '韩立走到圣兽前头' },
+        { t: 'say', li: [3], label: '「站到我后面去」' },
+        { t: 'zone', name: '雷云压顶', a: 0.62, label: '最后两波压下来' },
+        { t: 'prop', x: 80,  y: -300, n: 'thunderball', s: 2.0, label: '第一道银雷' },
+        { t: 'prop', x: 145, y: -250, n: 'thunderball', s: 1.7, label: '第二道银雷' },
+        { t: 'act', who: 'hanli', anim: 'shield', dir: 1, dur: 1.3, label: '韩立撑起银色小盾' },
+        { t: 'say', li: [4], label: '前几波自扛，最后两波挡下大半' },
+        { t: 'act', who: 'hanli', anim: 'kneel', dir: 1, dur: 1.0, label: '韩立单膝跪地' },
+        { t: 'say', li: [5], label: '骨头又断了两根' },
         { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
       ]
     },
