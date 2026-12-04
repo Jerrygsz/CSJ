@@ -673,6 +673,46 @@
     { kind: 'duskmask', x: -420, y: -420, w: 1000, h: 1060, a: 0.42, top: '40,46,62', bot: '8,10,14', name: '河面无光' }
   ];
 
+  // 灵界·雷鸣大陆 天云城：十三族的旗子插满城头，旧货摊最里头压着一件破损的天外魔甲；
+  // 夜里客栈窗外，被夺舍的向之礼朝他一笑，怀里的旧令牌忽然发烫——广寒令。
+  // 开场九句读 MAP_STORIES.shisan。
+  var SS_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, speed: 0.97, name: '天云城土街' },
+    { kind: 'paved',    x: -420, y: 30,   w: 1000, h: 830,  speed: 0.99, name: '天云城石街' },
+    { kind: 'wall',     x: -420, y: -378, w: 1000, h: 340,  name: '天云城头' },
+    { kind: 'banner',   x: -350, y: -300, w: 52,   h: 190,  red: true,  name: '十三族旗·赤' },
+    { kind: 'banner',   x: -220, y: -310, w: 52,   h: 190,  dark: true, name: '十三族旗·墨' },
+    { kind: 'banner',   x: 130,  y: -300, w: 52,   h: 190,  red: true,  name: '十三族旗·朱' },
+    { kind: 'shed',     x: 40,   y: -200, w: 250,  h: 120,  name: '旧货摊的棚' },
+    { kind: 'house',    x: -250, y: -270, w: 220,  h: 190,  block: true, fill: '#4a4038', roof: '#2e2822', name: '客栈门面' },
+    { kind: 'table',    x: 60,   y: 60,   w: 140,  h: 40,   block: true, name: '旧货摊面' },
+    { kind: 'stall',    x: 210,  y: 90,   w: 90,   h: 56,   block: true, name: '傀儡货架' },
+    { kind: 'crate',    x: -60,  y: 130,  w: 86,   h: 34,   name: '没拆的货箱' },
+    { kind: 'crate',    x: -280, y: 90,   w: 90,   h: 36,   name: '灵药箱' },
+    { kind: 'lamp',     x: -120, y: -240, w: 240,  h: 60,   name: '客栈檐下灯' },
+    { kind: 'stonelamp', x: -230, y: -40, w: 36,  h: 72,   name: '街口石灯·左' },
+    { kind: 'stonelamp', x: 250,  y: -40, w: 36,  h: 72,   name: '街口石灯·右' },
+    { kind: 'spiritburst', x: 70, y: -70, w: 190, h: 160, a: 0, hidden: true, name: '魔甲微光' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 170,  tint: '148,144,136', a: 0.10, name: '街面浮尘' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0, hidden: true, top: '34,38,58', bot: '10,12,20', name: '天云城的夜' }
+  ];
+
+  // 灵界·雷鸣大陆 魔金山脉：山是黑的，石缝里冒紫气；山坳里一头合体级魔猿，
+  // 怀里抱着半截玄天残刃。开场六句读 MAP_STORIES.mojin，收尾五句读 mojin_out。
+  var MJ_ZONES = [
+    { kind: 'cavefloor', x: -420, y: -378, w: 1000, h: 1060, speed: 0.94, name: '魔金黑石山道' },
+    { kind: 'boulder',  x: -420, y: -270, w: 420,  h: 340,  seed: 4,  block: true, name: '黑山绝壁·左' },
+    { kind: 'boulder',  x: 40,   y: -290, w: 420,  h: 360,  seed: 11, block: true, name: '黑山绝壁·右' },
+    { kind: 'boulder',  x: -320, y: 150,  w: 170,  h: 84,   seed: 6,  name: '山道碎石·左' },
+    { kind: 'boulder',  x: 210,  y: 165,  w: 160,  h: 78,   seed: 9,  name: '山道碎石·右' },
+    { kind: 'reeds',    x: -420, y: 120,  w: 1000, h: 100,  a: 0.14, name: '石缝枯草' },
+    { kind: 'spiritburst', x: 60, y: -40, w: 200, h: 170,  a: 0, hidden: true, name: '残刃幽光' },
+    { kind: 'mist',     x: -420, y: 40,   w: 1000, h: 200,  tint: '110,58,150', a: 0.11, name: '山缝紫气' },
+    { kind: 'mist',     x: -420, y: 210,  w: 1000, h: 120,  tint: '90,50,120',  a: 0.07, name: '贴身紫雾' },
+    { kind: 'mist',     x: 180,  y: 30,   w: 320,  h: 160,  tint: '132,66,168', a: 0, hidden: true, name: '山头紫气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.34, top: '40,26,52', bot: '8,6,10', name: '黑山压光' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -3221,6 +3261,133 @@
         { t: 'act', who: 'hanli', anim: 'guard', dir: -1, dur: 0.9, label: '他退了半步' },
         { t: 'say', li: [4], label: '他一步踏空' },
         { t: 'zone', name: '血云', a: 0.60, label: '身后裂开一道缝' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    shisan: {
+      canon: '原著灵界篇（火瑚群岛的传送阵把他送到雷鸣大陆，进天云城；十三族的旗子插满城头，'
+        + '街上从灵药卖到傀儡；旧货摊最里头压着一件破损的天外魔甲，摊主说买得起也没人修得起；'
+        + '夜里客栈窗外，街对面站着被夺舍的向之礼，朝他一笑便走进人群；'
+        + '怀里那枚刚收来的旧令牌忽然发烫——广寒令）。'
+        + '开场九句直接读 MAP_STORIES.shisan。',
+      title: '天云城 · 广寒令',
+      opaque: '#4a4e56',
+      tone: 'dusk',
+      zones: SS_ZONES,
+      actors: [
+        { id: 'hanli', x: -120, y: 118, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        // 旧货摊的摊主：天外魔甲就压在他摊子最里头
+        { id: 'tan',   x: 35,   y: 118, dir: 1,  spr: 'mo',     scale: 2.20, show: true },
+        // 向之礼：人界那个向之礼的壳子，里头换了人
+        { id: 'xiangzhili', x: 150, y: 112, dir: -1, spr: 'xiangzhili', scale: 2.26, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '雷鸣大陆 · 天云城' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '城头插满十三族的旗' },
+        { t: 'say', li: [0], label: '天云城比天渊城还挤' },
+        { t: 'cam', dx: 10, dy: -4, dur: 1.0, label: '镜头扫过城头' },
+        { t: 'say', li: [1], label: '不问出身，只问灵石' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '韩立看向旧货摊' },
+        { t: 'walk', who: 'hanli', to: [-40, 118], speed: 52, dur: 1.4, label: '走到旧货摊前' },
+        { t: 'zone', name: '魔甲微光', show: true, a: 0.35, label: '摊底透出一点亮' },
+        { t: 'prop', x: 100, y: 30, n: 'ore', s: 1.5, label: '甲片似的东西' },
+        { t: 'say', li: [2], label: '一件甲片似的东西在发光' },
+        { t: 'act', who: 'tan', anim: 'point', dir: -1, dur: 0.9, label: '摊主抬手指了指' },
+        { t: 'say', li: [3], label: '天外魔甲，破损的' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '韩立盯着那片甲' },
+        { t: 'say', li: [4], label: '这东西在灵界不算买卖，算机缘' },
+        { t: 'prop', clear: true, label: '甲片收进储物袋' },
+        { t: 'zone', name: '魔甲微光', show: false, label: '摊底的光灭了' },
+        { t: 'walk', who: 'hanli', to: [-110, 118], speed: 50, dur: 1.2, label: '他退回客栈檐下' },
+        { t: 'zone', name: '天云城的夜', show: true, a: 0.30, label: '天黑了' },
+        { t: 'tone', v: 'night', label: '夜色压下来' },
+        { t: 'say', li: [5], label: '夜里他推开客栈的窗' },
+        { t: 'actor', who: 'xiangzhili', show: true, x: 150, y: 112, dir: -1, label: '街对面站着一个人' },
+        { t: 'say', li: [6], label: '向之礼。可这具身子，不是他的了' },
+        { t: 'act', who: 'xiangzhili', anim: 'bow', dir: -1, dur: 0.9, label: '那人朝他笑了笑' },
+        { t: 'say', li: [7], label: '转身走进人群' },
+        { t: 'actor', who: 'xiangzhili', show: false, label: '那人没入人群' },
+        { t: 'prop', who: 'hanli', n: 'jade', hand: 1, s: 0.9, label: '怀里那枚旧令牌烫了一下' },
+        { t: 'act', who: 'hanli', anim: 'lift', dir: 1, dur: 0.9, label: '他把令牌取在手里' },
+        { t: 'say', li: [8], label: '广寒令。原来是这么用的' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头收到令牌上' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    mojin: {
+      canon: '原著灵界篇（入魔金山脉，山石发黑、石缝冒紫气，越往里走兽吼越少——都被一样东西压住了；'
+        + '山坳里站起一头合体级魔猿，肩高数丈，怀里抱着半截玄天残刃（乃宝花圣祖自爆的如意刃碎片被盗走）；'
+        + '魔猿捶胸，满山紫气都往它身上收；山岳巨猿真血就在这一头身上）。'
+        + '开场六句直接读 MAP_STORIES.mojin。',
+      title: '魔金山脉 · 合体魔猿',
+      opaque: '#241c28',
+      tone: 'dusk',
+      zones: MJ_ZONES,
+      actors: [
+        { id: 'hanli',  x: -150, y: 118, dir: 1,  spr: 'hanli',       scale: 2.30, show: true },
+        // 合体级魔猿：肩高数丈，比人高出两头还多
+        { id: 'moyuan', x: 120,  y: 112, dir: -1, spr: 'moyuanbeast', scale: 4.60, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '魔金山脉 · 山道' },
+        { t: 'weather', kind: 'mist', speed: 0.86, label: '石缝里往外冒紫气' },
+        { t: 'say', li: [0], label: '山是黑的，兽吼越往里越少' },
+        { t: 'cam', dx: 12, dy: -6, dur: 1.0, label: '镜头往山坳里推' },
+        { t: 'say', li: [1], label: '整座山脉，只养得起一头' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '韩立往山坳看一眼' },
+        { t: 'actor', who: 'moyuan', show: true, x: 120, y: 112, dir: -1, label: '山坳里站起一头魔猿' },
+        { t: 'zone', name: '残刃幽光', show: true, a: 0.45, label: '它怀里那截断刃泛着幽光' },
+        { t: 'prop', who: 'moyuan', n: 'sword', hand: 1, s: 1.4, label: '怀里抱着一截断刃' },
+        { t: 'say', li: [2], label: '肩高数丈，怀里抱着一截断刃' },
+        { t: 'act', who: 'moyuan', anim: 'fist', dir: -1, dur: 0.9, label: '魔猿捶胸' },
+        { t: 'say', li: [3], label: '那截残刃，不是它该有的东西' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 0.9, label: '韩立横剑在手' },
+        { t: 'zone', name: '山缝紫气', a: 0.28, label: '满山的紫气往它身上收' },
+        { t: 'say', li: [4], label: '魔猿捶了一下胸口' },
+        { t: 'act', who: 'moyuan', anim: 'fist', dir: -1, dur: 0.9, label: '又捶了一下' },
+        { t: 'zone', name: '残刃幽光', a: 0.72, label: '刃口的幽光压不住' },
+        { t: 'say', li: [5], label: '山岳巨猿的真血。这一趟，值' },
+        { t: 'walk', who: 'hanli', to: [-120, 118], speed: 46, dur: 1.2, label: '他往前踏了一步' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头压向山坳' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    mojin_out: {
+      canon: '原著灵界篇（魔猿倒下，怀里那截玄天残刃叮的一声落地，紫气散尽，一滴赤金色的'
+        + '山岳巨猿真血浮在半空；他伸手去拿残刃，指尖刚碰到，刃身忽然自己颤起来；'
+        + '山脉另一头紫气重新聚起，像有人在那里睁开了眼——宝花由此醒来）。'
+        + '收尾五句直接读 MAP_STORIES.mojin_out。',
+      title: '魔金山脉 · 玄天残刃',
+      opaque: '#1e1824',
+      tone: 'dusk',
+      zones: MJ_ZONES,
+      actors: [
+        { id: 'hanli',  x: -140, y: 118, dir: 1,  spr: 'hanli',       scale: 2.30, show: true },
+        { id: 'moyuan', x: 120,  y: 112, dir: -1, spr: 'moyuanbeast', scale: 4.60, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '魔金山脉 · 山坳' },
+        { t: 'weather', kind: 'mist', speed: 0.84, label: '紫气还浮在山坳里' },
+        { t: 'say', li: [0], label: '魔猿倒下时，残刃叮的一声落地' },
+        { t: 'act', who: 'moyuan', anim: 'fall', dir: -1, dur: 1.2, hold: true, label: '魔猿栽进碎石里' },
+        { t: 'actor', who: 'moyuan', rot: 1.5, label: '魔猿横倒在碎石里' },
+        { t: 'zone', name: '残刃幽光', show: false, label: '怀里的幽光脱了手' },
+        { t: 'prop', clear: true, label: '断刃脱手' },
+        { t: 'prop', x: 60, y: 150, n: 'sword', s: 2.0, label: '残刃落在地上' },
+        { t: 'zone', name: '残刃幽光', show: true, a: 0.38, label: '刃身还泛着幽光' },
+        { t: 'say', li: [1], label: '山岳巨猿的真血。玄天残刃' },
+        { t: 'zone', name: '山缝紫气', a: 0.08, label: '满山的紫气散尽' },
+        { t: 'prop', x: 20, y: 70, n: 'pill', s: 1.8, label: '一滴赤金色的血浮在半空' },
+        { t: 'say', li: [2], label: '他伸手去拿残刃' },
+        { t: 'walk', who: 'hanli', to: [0, 118], speed: 48, dur: 1.2, label: '走到残刃前' },
+        { t: 'act', who: 'hanli', anim: 'lift', dir: 1, dur: 0.9, label: '伸手去拿' },
+        { t: 'say', li: [3], label: '指尖刚碰到，刃身自己颤了起来' },
+        { t: 'zone', name: '残刃幽光', a: 0.75, label: '刃身自己颤起来' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: -1, dur: 0.9, label: '他退了半步' },
+        { t: 'say', li: [4], label: '山脉另一头，紫气重新聚起' },
+        { t: 'zone', name: '山缝紫气', a: 0.32, label: '紫气从山那头重新浮起' },
+        { t: 'zone', name: '山头紫气', show: true, a: 0.32, label: '像有人在那里睁开了眼' },
+        { t: 'cam', dx: -10, dy: -6, dur: 1.0, label: '镜头甩向山脉另一头' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
