@@ -311,6 +311,26 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.22, top: '42,48,58', bot: '20,24,22', name: '雷云压顶' }
   ];
 
+  // 乱星海·天星城城门：城墙塌了一段，逆星盟旗倒插在瓦砾里；
+  // 万天明在此伏诛，星宫旗重新升起，巷口屋檐下站着紫灵。
+  // 开场六句与收尾六句都直接读 MAP_STORIES.liudao / liudao_out。
+  var LD_ZONES = [
+    { kind: 'paved',    x: -420, y: 30,   w: 1320, h: 840, speed: 0.98, name: '天星城石街' },
+    { kind: 'rampart',  x: -420, y: -378, w: 900,  h: 420, name: '塌了一段的城墙' },
+    { kind: 'ruin',     x: -200, y: -250, w: 260,  h: 230, block: true, name: '塌口瓦砾' },
+    { kind: 'stoneDoor', x: -30, y: -180, w: 130,  h: 210, pale: true, block: true, name: '城门洞' },
+    { kind: 'banner',   x: -220, y: -200, w: 50,   h: 180, dark: true, broken: true, name: '倒插的逆星盟旗' },
+    { kind: 'banner',   x: 120,  y: -210, w: 50,   h: 185, red: true, hidden: true, name: '星宫旗' },
+    { kind: 'shed',     x: 30,   y: -80,  w: 250,  h: 190, name: '巷口屋檐' },
+    { kind: 'stonelamp', x: -120, y: -40, w: 36,   h: 80,  name: '城门石灯·左' },
+    { kind: 'stonelamp', x: 200,  y: -40, w: 36,   h: 80,  name: '城门石灯·右' },
+    { kind: 'boulder',  x: -330, y: 80,   w: 140,  h: 75,  seed: 4, name: '塌下的城砖·左' },
+    { kind: 'boulder',  x: 260,  y: 120,  w: 130,  h: 70,  seed: 8, name: '塌下的城砖·右' },
+    { kind: 'bloodpool', x: -120, y: 120, w: 220,  h: 70,  a: 0.5, name: '城门前的血' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1320, h: 180, tint: '120,120,130', a: 0.12, name: '战后烟尘' },
+    { kind: 'array',    x: -20,  y: 40,   w: 260,  h: 160, lit: 0, hidden: true, name: '浮起的地砖' }
+  ];
+
   // 黄枫谷·下山岔道：林密路窄，陈巧倩倒在草里，陆师兄正在解储物袋。
   // 开场八句与收尾六句都直接读 MAP_STORIES.luxiong / luxiong_out，不另写台词。
   var LX_ZONES = [
@@ -1319,6 +1339,68 @@
         { t: 'act', who: 'hanli', anim: 'kneel', dir: 1, dur: 1.0, label: '韩立单膝跪地' },
         { t: 'say', li: [5], label: '骨头又断了两根' },
         { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
+      ]
+    },
+    liudao: {
+      canon: '原著第六卷·乱星海（星宫之战）：六道极圣已与天星双圣同归于尽，掌逆星盟的是万天明；'
+        + '凌玉灵请韩立把第三次出手用在这一战，城门地砖一块块浮起。台词全读 MAP_STORIES.liudao。',
+      title: '乱星海 · 天星城',
+      opaque: '#191a22',
+      tone: 'dusk',
+      zones: LD_ZONES,
+      actors: [
+        { id: 'hanli',     x: -100, y: 110, dir: 1,  spr: 'hanli',     scale: 2.30, show: true },
+        { id: 'lingyuling', x: 60,  y: 110, dir: -1, spr: 'lingyuling', scale: 2.30, show: true },
+        { id: 'liudao',    x: 170,  y: 110, dir: -1, spr: 'liudao',    scale: 2.40, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '天星城城门' },
+        { t: 'weather', kind: 'mist', speed: 0.92, label: '战后烟尘还没落' },
+        { t: 'say', li: [0], label: '城墙塌了一段，星宫旗倒插在瓦砾里' },
+        { t: 'say', li: [1], label: '掌逆星盟的是万天明' },
+        { t: 'act', who: 'lingyuling', anim: 'point', dir: -1, dur: 1.0, label: '凌玉灵指向城门' },
+        { t: 'say', li: [2], label: '「第三次出手」' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立看着城门' },
+        { t: 'say', li: [3], label: '三次出手，一次不剩' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.9, label: '韩立握了握拳' },
+        { t: 'say', li: [4], label: '这一战之后，乱星海该换旗帜' },
+        { t: 'cam', dx: 26, dy: -2, dur: 1.0, label: '镜头压向城门' },
+        { t: 'zone', name: '浮起的地砖', lit: 0.42, show: true, label: '地砖一块一块浮起来' },
+        { t: 'act', who: 'liudao', anim: 'seal', dir: -1, dur: 1.2, label: '万天明掐诀' },
+        { t: 'say', li: [5], label: '城门口的地砖浮起' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
+      ]
+    },
+    liudao_out: {
+      canon: '原著第六卷·乱星海（星宫之战收尾）：万天明战死，逆星盟旗落、星宫旗升起；'
+        + '天星城巷口屋檐下，紫灵站在那里看着他。台词全读 MAP_STORIES.liudao_out。',
+      title: '乱星海 · 天星城',
+      opaque: '#191a22',
+      tone: 'dusk',
+      zones: LD_ZONES,
+      actors: [
+        { id: 'hanli',   x: 20,  y: 110, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'liudao',  x: -80, y: 130, dir: -1, spr: 'liudao', scale: 2.20, rot: 1.50, show: true },
+        { id: 'ziling',  x: 140, y: 110, dir: -1, spr: 'ziling', scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '城门前的血还没干' },
+        { t: 'weather', kind: 'mist', speed: 0.86, label: '烟尘往下沉' },
+        { t: 'say', li: [0], label: '万天明战死，星宫旗重新升起' },
+        { t: 'zone', name: '倒插的逆星盟旗', show: false, label: '逆星盟的旗子落下来' },
+        { t: 'zone', name: '星宫旗', show: true, label: '星宫旗升上城头' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 1.0, label: '韩立看了一眼地上的尸身' },
+        { t: 'say', li: [1], label: '星宫的账清了' },
+        { t: 'cam', dx: -34, dy: 0, dur: 1.1, label: '镜头移向巷口' },
+        { t: 'actor', who: 'ziling', show: true, x: 140, y: 110, dir: -1, label: '屋檐下站着紫灵' },
+        { t: 'act', who: 'ziling', anim: 'gaze', dir: -1, dur: 1.0, label: '紫灵看着他' },
+        { t: 'say', li: [2], label: '一个女人站在屋檐下' },
+        { t: 'say', li: [3], label: '「这么多年，你还是这个样子」' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立看着她' },
+        { t: 'say', li: [4], label: '她老了些，凡人的老法' },
+        { t: 'act', who: 'ziling', anim: 'bow', dir: -1, dur: 0.9, label: '紫灵轻轻欠身' },
+        { t: 'say', li: [5], label: '妙音门散了，她一个人撑着' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
       ]
     },
     wagang: {
