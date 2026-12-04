@@ -2039,6 +2039,42 @@
         { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
       ]
     },
+    kunwu_out: {
+      canon: '原著第七卷·大晋篇（昆吾山收尾：乾老魔元婴撞在北极元光上散作五道，被韩立以五子同心魔收认；'
+        + '搜魂得封魂咒解术残页，南宫婉有救；银月始终望着镇魔塔方向）。'
+        + '收尾五句直接读 MAP_STORIES.kunwu_out。',
+      title: '昆吾山 · 五子同心魔',
+      opaque: '#12101a',
+      tone: 'cave',
+      zones: KW_ZONES,
+      actors: [
+        { id: 'hanli', x: 20, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        { id: 'mo1', x: -150, y: 112, dir: 1, spr: 'mo', scale: 2.05, show: false },
+        { id: 'mo2', x: -80,  y: 108, dir: 1, spr: 'mo', scale: 2.00, show: false },
+        { id: 'mo3', x: 100,  y: 110, dir: -1, spr: 'mo', scale: 2.00, show: false },
+        { id: 'mo4', x: 165,  y: 114, dir: -1, spr: 'mo', scale: 1.95, show: false },
+        { id: 'mo5', x: 130,  y: 100, dir: -1, spr: 'mo', scale: 1.90, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '元光下的残局' },
+        { t: 'zone', name: '北极元光禁制', lit: 0.95, label: '元光收不住' },
+        { t: 'say', li: [0], label: '元婴撞在元光上，散成五道' },
+        { t: 'actor', who: 'mo1', show: true, x: -150, y: 112, dir: 1, label: '五道魔气落下' },
+        { t: 'actor', who: 'mo2', show: true, x: -80, y: 108, dir: 1, label: '第二道' },
+        { t: 'actor', who: 'mo3', show: true, x: 100, y: 110, dir: -1, label: '第三道' },
+        { t: 'actor', who: 'mo4', show: true, x: 165, y: 114, dir: -1, label: '第四道' },
+        { t: 'actor', who: 'mo5', show: true, x: 130, y: 100, dir: -1, label: '第五道' },
+        { t: 'say', li: [1], label: '五个元婴级的魔头认了新主' },
+        { t: 'prop', x: -10, y: 96, n: 'jade', s: 1.2, label: '搜魂后落下一张残页' },
+        { t: 'say', li: [2], label: '封魂咒的解术写在残页上' },
+        { t: 'walk', who: 'hanli', to: [-10, 118], speed: 42, dur: 1.2, label: '俯身拾起残页' },
+        { t: 'prop', x: -10, y: 96, n: null, label: '残页收起' },
+        { t: 'say', li: [3], label: '南宫婉有救了' },
+        { t: 'cam', dx: 30, dy: -8, dur: 1.0, label: '镜头转向镇魔塔' },
+        { t: 'say', li: [4], label: '塔里还有东西' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
+      ]
+    },
     zhenmo: {
       canon: '原著第七卷·大晋篇（昆吾山镇魔塔第九层：祭坛封着元刹圣祖分魂，银月在此认出自己'
         + '正是玲珑——银月狼族第一公主；分魂开口唤她玲珑，她第一次不肯往前走）。'
