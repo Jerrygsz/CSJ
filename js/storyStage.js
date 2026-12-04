@@ -977,6 +977,42 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.20, top: '90,96,110', bot: '20,22,28', name: '夜战压光' }
   ];
 
+  // 魔界·血鸦城：伪魔珠压着气息，压不住城里的味道；集市上卖异魔金，也卖刚剥下来的皮；
+  // 兽潮来得比消息快，城墙一破，街上全是爬的飞的；角落里还躲着一个活的朱果儿。
+  // 开场七句读 MAP_STORIES.xueya。
+  var XY_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, speed: 0.96, name: '血鸦城土街' },
+    { kind: 'paved',    x: -420, y: 40,   w: 1000, h: 820,  speed: 0.99, name: '血鸦城石街' },
+    { kind: 'wall',     x: -420, y: -378, w: 1000, h: 360,  name: '魔界石墙' },
+    { kind: 'banner',   x: -150, y: -300, w: 50,   h: 180,  dark: true, name: '血鸦旗·左' },
+    { kind: 'banner',   x: 210,  y: -300, w: 50,   h: 180,  dark: true, name: '血鸦旗·右' },
+    { kind: 'stall',    x: -200, y: 50,   w: 100,  h: 60,   block: true, name: '异魔金摊' },
+    { kind: 'stall',    x: 120,  y: 40,   w: 100,  h: 60,   block: true, name: '剥皮摊' },
+    { kind: 'rack',     x: 190,  y: 120,  w: 96,   h: 46,   block: true, name: '晾皮的架子' },
+    { kind: 'bones',    x: -420, y: 200,  w: 1000, h: 90,   a: 0.55, name: '剥下来的骨与皮' },
+    { kind: 'bloodpool', x: -260, y: 150, w: 320,  h: 80,   a: 0.40, name: '摊前的血' },
+    { kind: 'crate',    x: -60,  y: 140,  w: 86,   h: 34,   name: '魔金货箱' },
+    { kind: 'beastshadow', x: -100, y: 110, w: 160,  h: 150,  a: 0, hidden: true, name: '兽潮·左' },
+    { kind: 'beastshadow', x: 240,  y: 120, w: 150,  h: 140,  a: 0, hidden: true, name: '兽潮·右' },
+    { kind: 'stonelamp', x: -240, y: -40, w: 36,  h: 76,   name: '街口魔灯·左' },
+    { kind: 'stonelamp', x: 230,  y: -40, w: 36,  h: 76,   name: '街口魔灯·右' },
+    { kind: 'mist',     x: -420, y: 40,   w: 1000, h: 180,  tint: '96,70,90', a: 0.14, name: '城里的腥气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.24, top: '56,34,48', bot: '12,8,12', name: '魔界压光' }
+  ];
+
+  // 魔界·幻啸沙漠：风会叫，叫着叫着风里就长出兽来；青鸾真血在沙底下，
+  // 兽尊殿的魔尊比我先到。开场四句读 MAP_STORIES.huanxiao，收尾三句读 huanxiao_out。
+  var HX_ZONES = [
+    { kind: 'ground',  x: -420, y: -378, w: 1000, h: 1060, speed: 0.94, name: '幻啸沙漠' },
+    { kind: 'boulder', x: -360, y: 140,  w: 170,  h: 80,   seed: 6,  block: true, name: '风蚀石·左' },
+    { kind: 'boulder', x: 190,  y: 160,  w: 160,  h: 76,   seed: 10, block: true, name: '风蚀石·右' },
+    { kind: 'bones',   x: -420, y: 210,  w: 1000, h: 90,   a: 0.35, name: '沙下兽骨' },
+    { kind: 'reeds',   x: -420, y: 190,  w: 1000, h: 100,  a: 0.10, name: '沙边枯草' },
+    { kind: 'spiritburst', x: 0, y: 10,  w: 200, h: 160,  a: 0, hidden: true, name: '青鸾真血' },
+    { kind: 'mist',    x: -420, y: 40,   w: 1000, h: 220,  tint: '196,172,128', a: 0.14, name: '幻啸风沙' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.14, top: '176,150,108', bot: '64,50,34', name: '沙暴压光' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -4431,6 +4467,99 @@
         { t: 'say', li: [3], label: '连气息都变了' },
         { t: 'zone', name: '青龙法相', show: false, label: '城头的残余气息压住' },
         { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头收到城头' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    xueya: {
+      canon: '原著灵界篇（V10C1868–C1870：伪魔珠压着气息，压不住城里的味道；血鸦城的集市'
+        + '卖异魔金，也卖刚剥下来的皮；兽潮来得比消息快，城墙一破，街上全是爬的飞的钻地的；'
+        + '角落里还躲着一个活的——朱果儿，小灵天来的，那里还有个姓南宫的姐姐）。'
+        + '开场七句直接读 MAP_STORIES.xueya。',
+      title: '魔界 · 血鸦城',
+      opaque: '#3a2a32',
+      tone: 'dusk',
+      zones: XY_ZONES,
+      actors: [
+        { id: 'hanli',    x: -160, y: 118, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        // 朱果儿：缩在摊子角落里那个活人
+        { id: 'zhuguoer', x: 130,  y: 120, dir: -1, spr: 'nvxiu', scale: 2.16, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '魔界 · 血鸦城' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '城里的味道压不住' },
+        { t: 'say', li: [0], label: '集市上卖异魔金，也卖刚剥下来的皮' },
+        { t: 'cam', dx: 12, dy: -6, dur: 1.0, label: '镜头扫过集市' },
+        { t: 'say', li: [1], label: '药灵遗骨、圣砖、异魔金' },
+        { t: 'say', li: [2], label: '兽潮来得比消息快' },
+        { t: 'zone', name: '兽潮·左', show: true, a: 0.80, label: '街口涌进一片兽影' },
+        { t: 'zone', name: '兽潮·右', show: true, a: 0.80, label: '另一头也有兽影' },
+        { t: 'say', li: [3], label: '那个角落里还有个活的' },
+        { t: 'walk', who: 'hanli', to: [-80, 118], speed: 50, dur: 1.2, label: '他往角落走' },
+        { t: 'actor', who: 'zhuguoer', show: true, x: 130, y: 120, dir: -1, label: '角落里缩着一个人' },
+        { t: 'say', li: [4], label: '别、别过来——我会素女功' },
+        { t: 'act', who: 'zhuguoer', anim: 'guard', dir: -1, dur: 0.9, label: '她往墙根缩了缩' },
+        { t: 'say', li: [5], label: '素女功。人族的功法，怎么会在魔界' },
+        { t: 'say', li: [6], label: '我叫朱果儿。小灵天来的' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '韩立收了剑' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头收到墙根' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    huanxiao: {
+      canon: '原著灵界篇（幻啸沙漠的风会叫，叫着叫着，风里就长出兽来；青鸾真血就在沙底下；'
+        + '兽尊殿的人比我先到；惊蛰十二变差的就是这一口，抢了它十二变才圆满）。'
+        + '开场四句直接读 MAP_STORIES.huanxiao。',
+      title: '魔界 · 幻啸沙漠',
+      opaque: '#6a5638',
+      tone: 'day',
+      zones: HX_ZONES,
+      actors: [
+        { id: 'hanli', x: -160, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'shouzun', x: 100, y: 112, dir: -1, spr: 'yecha', scale: 2.60, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '幻啸沙漠' },
+        { t: 'weather', kind: 'mist', speed: 0.88, label: '风在叫' },
+        { t: 'say', li: [0], label: '叫着叫着，风里就长出兽来' },
+        { t: 'cam', dx: 12, dy: -6, dur: 1.0, label: '镜头扫过沙丘' },
+        { t: 'say', li: [1], label: '青鸾真血就在沙底下' },
+        { t: 'actor', who: 'shouzun', show: true, x: 100, y: 112, dir: -1, label: '兽尊殿的魔尊先到' },
+        { t: 'act', who: 'shouzun', anim: 'point', dir: -1, dur: 0.9, label: '他抬手拦住去路' },
+        { t: 'zone', name: '青鸾真血', show: true, a: 0.35, label: '沙底下透出一点青光' },
+        { t: 'say', li: [2], label: '一个灵界修士，也敢来抢真血' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 0.9, label: '韩立按住剑柄' },
+        { t: 'say', li: [3], label: '抢了它，十二变才圆满' },
+        { t: 'walk', who: 'hanli', to: [-90, 118], speed: 48, dur: 1.2, label: '他往沙丘走' },
+        { t: 'zone', name: '幻啸风沙', a: 0.22, label: '风沙更急了' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头压向沙丘' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    huanxiao_out: {
+      canon: '原著灵界篇（一滴青鸾真血落在掌心，烫得整条手臂都在响；十二变在经脉里滚了一圈，'
+        + '这一层成了；沙漠尽头，海是灰的，海上没有岛，只有雾）。'
+        + '收尾三句直接读 MAP_STORIES.huanxiao_out。',
+      title: '幻啸沙漠 · 青鸾真血',
+      opaque: '#5e4c32',
+      tone: 'day',
+      zones: HX_ZONES,
+      actors: [
+        { id: 'hanli',   x: -120, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'shouzun', x: 100,  y: 112, dir: -1, spr: 'yecha',  scale: 2.60, rot: 1.5, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '幻啸沙漠 · 沙丘' },
+        { t: 'weather', kind: 'mist', speed: 0.86, label: '风还没停' },
+        { t: 'say', li: [0], label: '一滴青鸾真血落在掌心' },
+        { t: 'zone', name: '青鸾真血', show: true, a: 0.60, label: '真血烫得手臂都在响' },
+        { t: 'prop', x: -100, y: 80, n: 'jade', s: 1.5, label: '掌心一滴青鸾真血' },
+        { t: 'act', who: 'hanli', anim: 'lift', dir: 1, dur: 0.9, label: '他把真血托在掌心' },
+        { t: 'say', li: [1], label: '十二变在经脉里滚了一圈，这一层成了' },
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, dur: 1.4, hold: true, label: '就地炼化真血' },
+        { t: 'say', li: [2], label: '沙漠尽头，海是灰的' },
+        { t: 'zone', name: '幻啸风沙', a: 0.26, label: '风把沙吹向远处的海' },
+        { t: 'prop', clear: true, label: '真血已炼入经脉' },
+        { t: 'cam', dx: 10, dy: -4, dur: 1.1, label: '镜头推向沙海尽头' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
