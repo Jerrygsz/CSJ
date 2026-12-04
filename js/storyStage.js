@@ -236,6 +236,25 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.56, top: '38,50,64', bot: '3,6,9', name: '黑水压光' }
   ];
 
+  // 天南·云梦山 落云宗东峰：灵气圣脉，山门石阶、外事殿、分派名册案。
+  // 开场九句直接读 MAP_STORIES.luoyun。
+  var LY_ZONES = [
+    { kind: 'rampart',  x: -420, y: -378, w: 1000, h: 430, name: '落云宗山门墙' },
+    { kind: 'paved',    x: -420, y: 40,   w: 1000, h: 830, speed: 0.98, name: '东峰石阶' },
+    { kind: 'hut',      x: -290, y: -210, w: 300,  h: 230, fill: '#7a6a52', roof: '#544434', block: true, name: '外事殿' },
+    { kind: 'post',     x: -300, y: -80,  w: 26,   h: 150, name: '殿前立柱·左' },
+    { kind: 'post',     x: 280,  y: -80,  w: 26,   h: 150, name: '殿前立柱·右' },
+    { kind: 'banner',   x: -180, y: -220, w: 50,   h: 180, red: true, name: '落云宗旗·左' },
+    { kind: 'banner',   x: 150,  y: -220, w: 50,   h: 180, red: true, name: '落云宗旗·右' },
+    { kind: 'table',    x: -90,  y: 70,   w: 120,  h: 38,  block: true, name: '分派名册案' },
+    { kind: 'stonelamp', x: -250, y: -40, w: 36,  h: 72,  name: '石灯·左' },
+    { kind: 'stonelamp', x: 220,  y: -40, w: 36,  h: 72,  name: '石灯·右' },
+    { kind: 'pine',     x: -400, y: -330, w: 190,  h: 280, one: true, name: '峰顶老松' },
+    { kind: 'pine',     x: 260,  y: -310, w: 170,  h: 255, one: true, name: '东峰松' },
+    { kind: 'mist',     x: -420, y: -378, w: 1000, h: 480, tint: '190,204,206', a: 0.20, name: '云梦山云气' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 160, tint: '206,216,214', a: 0.08, name: '石阶薄雾' }
+  ];
+
   // 黄枫谷·下山岔道：林密路窄，陈巧倩倒在草里，陆师兄正在解储物袋。
   // 开场八句与收尾六句都直接读 MAP_STORIES.luxiong / luxiong_out，不另写台词。
   var LX_ZONES = [
@@ -1078,6 +1097,41 @@
         { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.9, label: '韩立攥了攥拳' },
         { t: 'say', li: [4], label: '修为没掉，法力散了' },
         { t: 'say', li: [5], label: '越国那些年的事，该收个尾了' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
+      ]
+    },
+    luoyun: {
+      canon: '第五卷：韩立压着修为、以炼气期弟子身份入云梦山落云宗，图的只是东峰灵脉；'
+        + '肩上贴问心符过苗师兄十问，被掌门魏一鸣与一个络腮胡大汉一同分去天泉峰做外事弟子；'
+        + '五师姐慕沛灵冷着脸，把看管药园的差事交给他。台词全读 MAP_STORIES.luoyun。',
+      title: '天南 · 云梦山 落云宗',
+      opaque: '#10161a',
+      tone: 'day',
+      zones: LY_ZONES,
+      actors: [
+        { id: 'hanli',     x: -120, y: 110, dir: 1,  spr: 'hanli',     scale: 2.30, show: true },
+        { id: 'luosaihu',  x: -190, y: 112, dir: 1,  spr: 'luosaihu',  scale: 2.20, show: false },
+        { id: 'mupeiling', x: 90,   y: 110, dir: -1, spr: 'nangongwan', scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '云梦山 · 落云宗东峰' },
+        { t: 'weather', kind: 'mist', speed: 0.90, label: '山间云气未散' },
+        { t: 'say', li: [0], label: '三家共占此山' },
+        { t: 'say', li: [1], label: '压着修为，以炼气弟子报名' },
+        { t: 'prop', x: -86, y: 66, n: 'order', s: 1.2, flat: true, label: '名册案上的册子' },
+        { t: 'prop', who: 'hanli', n: 'talisman', hand: -1, s: 1.1, label: '肩上贴了问心符' },
+        { t: 'say', li: [2], label: '苗师兄十问，三句虚言便打回' },
+        { t: 'say', li: [3], label: '问心符也问不出真话' },
+        { t: 'say', li: [4], label: '掌门分派，与络腮胡大汉同去天泉峰' },
+        { t: 'actor', who: 'luosaihu', show: true, x: -190, y: 112, dir: 1, label: '络腮胡大汉站到一旁' },
+        { t: 'act', who: 'hanli', anim: 'fist', dir: 1, dur: 0.9, label: '韩立躬身应下' },
+        { t: 'say', li: [5], label: '五师姐慕沛灵，冷着脸' },
+        { t: 'actor', who: 'mupeiling', show: true, x: 90, y: 110, dir: -1, label: '慕沛灵走过来' },
+        { t: 'act', who: 'mupeiling', anim: 'point', dir: -1, dur: 0.9, label: '慕沛灵指向药园方向' },
+        { t: 'say', li: [6], label: '看管药园，还是跟我学炼丹' },
+        { t: 'say', li: [7], label: '药材寻常，无人来扰，正好修炼' },
+        { t: 'act', who: 'hanli', anim: 'fist', dir: 1, dur: 0.9, label: '韩立应下药园的差事' },
+        { t: 'say', li: [8], label: '百余丈药园，三间茅屋' },
         { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
       ]
     },
