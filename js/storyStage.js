@@ -560,6 +560,93 @@
     { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 190, tint: '190,180,150', a: 0.12, name: '山坳尘' }
   ];
 
+  // 灵界·风元大陆边缘半岛 荒谷：一伙飞升修士聚在谷里合力收碧眼真蟾，谷底压着一座旧传送阵。
+  // 蟾还没收干净，夜叉族先围上来；抢到一窝蟾的人踩着阵心走了。
+  // 开场六句读 MAP_STORIES.zhenchan，收尾六句读 zhenchan_out。
+  var ZH_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, speed: 0.95, name: '荒谷坡地' },
+    { kind: 'boulder',  x: -420, y: -240, w: 400,  h: 280,  seed: 3,  name: '荒谷石壁·左' },
+    { kind: 'boulder',  x: 30,   y: -250, w: 400,  h: 290,  seed: 9,  name: '荒谷石壁·右' },
+    { kind: 'boulder',  x: -260, y: 150,  w: 160,  h: 80,   seed: 5,  name: '谷底断石·左' },
+    { kind: 'boulder',  x: 220,  y: 160,  w: 150,  h: 76,   seed: 11, name: '谷底断石·右' },
+    { kind: 'reeds',    x: -420, y: 140,  w: 1000, h: 100,  a: 0.22, name: '谷底荒草' },
+    { kind: 'beastshadow', x: 40, y: 0,   w: 180,  h: 170,  a: 0, hidden: true, name: '碧眼真蟾' },
+    { kind: 'array',    x: -220, y: 30,   w: 290,  h: 170,  lit: 0.10, name: '谷底旧传送阵' },
+    { kind: 'bloodpool', x: 10,  y: 145,  w: 210,  h: 72,   a: 0.30, name: '蟾血' },
+    { kind: 'bloodpool', x: 150, y: 108,  w: 160,  h: 60,   a: 0, hidden: true, name: '夜叉族踏出的血' },
+    { kind: 'banner',   x: 90,   y: -210, w: 50,   h: 170,  dark: true, hidden: true, name: '夜叉族旗' },
+    { kind: 'spiritburst', x: -270, y: -30, w: 320, h: 250, a: 0, hidden: true, name: '传送阵白光' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 180,  tint: '176,178,160', a: 0.12, name: '荒谷瘴气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.12, top: '136,138,124', bot: '48,52,44', name: '荒谷压光' }
+  ];
+
+  // 灵界·风元大陆边缘半岛 黑隐山脉：传送白光散尽，脚下换成一片海，山腹里留着前人的旧洞府。
+  // 一窝真蟾、一甲子苦修、七十二口剑化进骨头，三次撞化神后期的瓶颈都退回来。
+  // 收尾六句读 MAP_STORIES.zhenchan_out。
+  var ZHO_ZONES = [
+    { kind: 'sea',      x: -420, y: -378, w: 1000, h: 1060, horizon: 0.26, lit: 0.95, name: '边缘半岛外海' },
+    { kind: 'ground',   x: -420, y: 60,   w: 1000, h: 820,  speed: 0.95, name: '山脚滩地' },
+    { kind: 'boulder',  x: -420, y: -210, w: 420,  h: 310,  seed: 4,  name: '黑隐山壁·左' },
+    { kind: 'boulder',  x: 30,   y: -230, w: 420,  h: 330,  seed: 11, name: '黑隐山壁·右' },
+    { kind: 'boulder',  x: -270, y: 160,  w: 150,  h: 76,   seed: 6,  name: '滩上黑石·左' },
+    { kind: 'boulder',  x: 230,  y: 170,  w: 140,  h: 70,   seed: 9,  name: '滩上黑石·右' },
+    { kind: 'stoneDoor', x: -40, y: -110, w: 130,  h: 200,  hidden: true, name: '旧洞府石门' },
+    { kind: 'cavern',   x: -420, y: -420, w: 1000, h: 900,  ceil: 300, seed: 6, hidden: true, name: '洞府穹顶' },
+    { kind: 'cavefloor', x: -420, y: 10,  w: 1000, h: 820,  speed: 0.95, hidden: true, name: '洞府石地' },
+    { kind: 'table',    x: 70,   y: 80,   w: 120,  h: 40,   hidden: true, name: '前人的石床' },
+    { kind: 'stonelamp', x: -190, y: -40, w: 36,   h: 76,   hidden: true, name: '洞府石灯·左' },
+    { kind: 'stonelamp', x: 160,  y: -40, w: 36,   h: 76,   hidden: true, name: '洞府石灯·右' },
+    { kind: 'array',    x: -130, y: 50,   w: 280,  h: 160,  lit: 0, hidden: true, name: '青竹蜂云剑阵' },
+    { kind: 'mist',     x: -120, y: 20,   w: 360,  h: 220,  tint: '196,150,96', a: 0, hidden: true, name: '石灯暖光' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 170,  tint: '198,208,214', a: 0.10, name: '海上白雾' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 140,  tint: '120,130,124', a: 0, hidden: true, name: '洞府潮气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0, hidden: true, top: '34,40,48', bot: '10,12,14', name: '山腹无光' }
+  ];
+
+  // 灵界·飞灵族 天鹏圣地：圣地筑在山腹之上，石阶、巨柱、石碑，旗是金鹏展翼的样子。
+  // 地渊是圣地底下的试炼场，没有光，只有阴寒与白骨，豹麟兽伏在石上吞寒气。
+  // 开场十句读 MAP_STORIES.tianpeng，收尾五句读 tianpeng_out。
+  var TP_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, speed: 0.95, name: '圣地石台' },
+    { kind: 'paved',    x: -420, y: 20,   w: 1000, h: 820,  speed: 0.99, name: '圣地石阶' },
+    { kind: 'boulder',  x: -420, y: -260, w: 380,  h: 300,  seed: 4,  name: '圣地巨岩·左' },
+    { kind: 'boulder',  x: 60,   y: -270, w: 380,  h: 300,  seed: 10, name: '圣地巨岩·右' },
+    { kind: 'post',     x: -210, y: -110, w: 26,   h: 230,  name: '天鹏石柱·左' },
+    { kind: 'post',     x: 190,  y: -110, w: 26,   h: 230,  name: '天鹏石柱·右' },
+    { kind: 'stele',    x: -40,  y: -170, w: 30,   h: 82,   name: '圣地石碑' },
+    { kind: 'stonelamp', x: -140, y: -40, w: 36,   h: 78,   name: '圣地石灯·左' },
+    { kind: 'stonelamp', x: 130,  y: -40, w: 36,   h: 78,   name: '圣地石灯·右' },
+    { kind: 'banner',   x: -40,  y: -210, w: 52,   h: 180,  red: true, name: '天鹏族旗' },
+    { kind: 'spiritburst', x: 10, y: -130, w: 240, h: 230, a: 0, hidden: true, name: '封印金影' },
+    { kind: 'cavern',   x: -420, y: -420, w: 1000, h: 900,  ceil: 340, seed: 7, hidden: true, name: '地渊穹顶' },
+    { kind: 'cavefloor', x: -420, y: 10, w: 1000, h: 820,  speed: 0.94, hidden: true, name: '地渊石地' },
+    { kind: 'boulder',  x: -210, y: 70,  w: 190,  h: 88,   hidden: true, seed: 6,  name: '地渊碎石·左' },
+    { kind: 'boulder',  x: 60,   y: 100, w: 180,  h: 82,   hidden: true, seed: 13, name: '地渊碎石·右' },
+    { kind: 'beastshadow', x: 110, y: 10, w: 170, h: 170,  a: 0, hidden: true, name: '豹麟兽' },
+    { kind: 'stonelamp', x: -280, y: -40, w: 36,  h: 76,   hidden: true, name: '地渊石灯·左' },
+    { kind: 'stonelamp', x: 200,  y: -40, w: 36,  h: 76,   hidden: true, name: '地渊石灯·右' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 190,  tint: '150,168,186', a: 0.12, name: '圣地云气' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 200,  tint: '80,96,120', a: 0, hidden: true, name: '地渊阴寒' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.16, top: '104,118,136', bot: '36,44,54', name: '圣地压光' }
+  ];
+
+  // 灵界·地渊谷口：真血化开，巨鹏法相遮住半个地渊；出谷时妖王木青已经等在谷口，
+  // 手里把玩着一截金雷竹，只说了一句「跟我走一趟」。
+  // 收尾五句读 MAP_STORIES.tianpeng_out。
+  var TPO_ZONES = [
+    { kind: 'cavern',   x: -420, y: -420, w: 1000, h: 980,  ceil: 340, seed: 7, name: '地渊穹顶' },
+    { kind: 'cavefloor', x: -420, y: 10, w: 1000, h: 860,  speed: 0.94, name: '地渊石地' },
+    { kind: 'boulder',  x: -420, y: -260, w: 380,  h: 320,  seed: 5,  name: '谷口石壁·左' },
+    { kind: 'boulder',  x: 60,   y: -280, w: 380,  h: 340,  seed: 12, name: '谷口石壁·右' },
+    { kind: 'boulder',  x: -220, y: 70,  w: 190,  h: 86,   seed: 6,  name: '地渊碎石·左' },
+    { kind: 'bamboo',   x: 158,  y: -20, w: 34,   h: 120,  speed: 0.86, hidden: true, name: '木青手里的金雷竹' },
+    { kind: 'spiritburst', x: -120, y: -180, w: 380, h: 360, a: 0, hidden: true, name: '巨鹏法相' },
+    { kind: 'mist',     x: -140, y: -150, w: 320,  h: 300, tint: '226,196,120', a: 0, hidden: true, name: '法相金光' },
+    { kind: 'stonelamp', x: -180, y: -40, w: 36,  h: 76,   name: '谷口石灯' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 200, tint: '80,96,120', a: 0.14, name: '地渊阴寒' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.26, top: '30,36,48', bot: '8,10,12', name: '地渊夜色' }
+  ];
+
   // 天南·云梦山 落云宗山门：云台石地、山门石柱、护宗旗。
   // 两名元婴后期在此压宗，韩立只站了一场；开场五句与收尾六句都直接读
   // MAP_STORIES.luoyun2 / luoyun2_out，不另写台词。
@@ -2742,6 +2829,212 @@
         { t: 'say', li: [5], label: '天凤之翎，鲲鹏之羽' },
         { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '看向自己的风雷翅' },
         { t: 'cam', dx: 14, dy: -6, dur: 1.0, label: '镜头收到翎上' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    zhenchan: {
+      canon: '原著灵界篇（木族事了，他到飞升修士聚集之处，与众人合力收取碧眼真蟾；'
+        + '蟾未收尽，夜叉族先围上来，为首那个的灵压是合体期；他与肖姓道友各凭本事，'
+        + '抢了一窝真蟾后退到谷底旧传送阵，把灵石一颗颗按进凹槽，借阵遁走）。'
+        + '开场六句直接读 MAP_STORIES.zhenchan。',
+      title: '荒谷 · 碧眼真蟾',
+      opaque: '#63665a',
+      tone: 'day',
+      zones: ZH_ZONES,
+      actors: [
+        { id: 'hanli', x: -190, y: 118, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        // 肖姓道友：同为飞升修士，先喊散伙的那一句
+        { id: 'xiao',  x: -95,  y: 112, dir: 1,  spr: 'qingyi', scale: 2.26, show: true },
+        // 夜叉族战将
+        { id: 'yecha2', x: 130, y: 112, dir: -1, spr: 'yecha', scale: 2.20, show: false },
+        // 夜叉王：合体期的灵压，boss 战接在它身上
+        { id: 'yechaBoss', x: 175, y: 116, dir: -1, spr: 'yecha', scale: 2.45, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '荒谷 · 蟾窝' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '荒谷的天' },
+        { t: 'say', li: [0], label: '一伙飞升修士合力收蟾' },
+        { t: 'zone', name: '碧眼真蟾', show: true, a: 0.45, label: '蟾窝里立起一头碧眼真蟾' },
+        { t: 'say', li: [1], label: '人一多就有人惦记别人那一份' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '韩立往蟾窝看了一眼' },
+        { t: 'zone', name: '碧眼真蟾', a: 0.26, label: '真蟾往草里缩了缩' },
+        { t: 'actor', who: 'yecha2', show: true, x: 130, y: 112, dir: -1, label: '夜叉族战将先到' },
+        { t: 'actor', who: 'yechaBoss', show: true, x: 175, y: 116, dir: -1, label: '夜叉王压在谷口' },
+        { t: 'zone', name: '夜叉族旗', show: true, label: '谷口立起夜叉族的旗' },
+        { t: 'say', li: [2], label: '蟾没收拾干净，夜叉族先到了' },
+        { t: 'act', who: 'xiao', anim: 'point', dir: -1, dur: 0.9, label: '肖姓道友指向谷口' },
+        { t: 'say', li: [3], label: '散了吧，各凭本事跑' },
+        { t: 'act', who: 'hanli', anim: 'sneak', dir: 1, dur: 1.0, label: '韩立先动' },
+        { t: 'say', li: [4], label: '跑，也得有跑的路' },
+        { t: 'zone', name: '夜叉族踏出的血', show: true, a: 0.40, label: '谷底见了血' },
+        { t: 'zone', name: '碧眼真蟾', show: false, label: '一窝真蟾到他手上' },
+        { t: 'walk', who: 'hanli', to: [-185, 118], speed: 54, dur: 1.4, label: '退到谷底的旧传送阵上' },
+        { t: 'zone', name: '谷底旧传送阵', lit: 0.55, label: '阵纹亮起一层' },
+        { t: 'prop', x: -250, y: 132, n: 'stone', s: 1.0, label: '灵石按进凹槽·一' },
+        { t: 'prop', x: -160, y: 148, n: 'stone', s: 1.0, label: '灵石按进凹槽·二' },
+        { t: 'say', li: [5], label: '一颗颗按进凹槽' },
+        { t: 'zone', name: '谷底旧传送阵', lit: 1, label: '整座阵全亮' },
+        { t: 'zone', name: '传送阵白光', show: true, a: 0.60, label: '阵心腾起白光' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 0.9, label: '白光罩住他' },
+        { t: 'zone', name: '传送阵白光', a: 1, label: '白光炸满荒谷' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    zhenchan_out: {
+      canon: '原著灵界篇（传送白光散尽，脚下换了一片海，风里有铁锈味，远处的山脉是黑的；'
+        + '山腹里一处旧洞府，石床上还留着前人的蒲团；他把两大七小九只真蟾取出来，'
+        + '一甲子苦修梵圣真魔功，七十二口青竹蜂云剑一口口熔进骨头；'
+        + '三十年过去，三次冲化神后期的瓶颈都退回来）。'
+        + '收尾六句直接读 MAP_STORIES.zhenchan_out。',
+      title: '黑隐山脉 · 旧洞府',
+      opaque: '#28303a',
+      tone: 'dusk',
+      zones: ZHO_ZONES,
+      actors: [
+        { id: 'hanli', x: -160, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '边缘半岛 · 海岸' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '海风里有铁锈味' },
+        { t: 'say', li: [0], label: '白光散尽，脚下换了一片海' },
+        { t: 'say', li: [1], label: '风元大陆，边缘半岛' },
+        { t: 'cam', dx: 14, dy: -6, dur: 1.0, label: '镜头抬向黑山' },
+        { t: 'zone', name: '旧洞府石门', show: true, label: '山腹里开出一座旧洞府' },
+        { t: 'walk', who: 'hanli', to: [-40, 118], speed: 50, dur: 1.4, label: '走进洞府' },
+        { t: 'zone', name: '边缘半岛外海', show: false, label: '海被石壁挡住' },
+        { t: 'zone', name: '山脚滩地', show: false, label: '脚下换成石地' },
+        { t: 'zone', name: '黑隐山壁·左', show: false, label: '外头的山壁退开' },
+        { t: 'zone', name: '黑隐山壁·右', show: false, label: '另一侧也退开' },
+        { t: 'zone', name: '滩上黑石·左', show: false, label: '滩石不见' },
+        { t: 'zone', name: '滩上黑石·右', show: false, label: '滩石不见' },
+        { t: 'zone', name: '海上白雾', a: 0, label: '海雾散尽' },
+        { t: 'zone', name: '洞府穹顶', show: true, label: '洞府穹顶压下来' },
+        { t: 'zone', name: '洞府石地', show: true, label: '脚下是洞府石地' },
+        { t: 'zone', name: '前人的石床', show: true, label: '石床上还留着前人的蒲团' },
+        { t: 'zone', name: '洞府石灯·左', show: true, label: '石灯·左' },
+        { t: 'zone', name: '洞府石灯·右', show: true, label: '石灯·右' },
+        { t: 'zone', name: '石灯暖光', show: true, a: 0.22, label: '灯光落在石壁上' },
+        { t: 'zone', name: '山腹无光', a: 0.20, label: '山腹里没有光' },
+        { t: 'say', li: [2], label: '旧洞府，九只真蟾' },
+        { t: 'prop', x: -110, y: 150, n: 'box', s: 1.8, label: '装着九只真蟾的灵兽袋' },
+        { t: 'prop', x: -20,  y: 160, n: 'bowl', s: 1.6, label: '一碗蟾血' },
+        { t: 'say', li: [3], label: '一甲子，够推到第七层' },
+        { t: 'prop', clear: true, label: '蛙与血都收起来' },
+        { t: 'walk', who: 'hanli', to: [30, 118], speed: 50, dur: 1.3, label: '走到石床前' },
+        { t: 'prop', x: -60, y: 132, n: 'sword', s: 1.2, label: '青竹蜂云剑·一' },
+        { t: 'prop', x: 40,  y: 142, n: 'sword', s: 1.2, label: '青竹蜂云剑·二' },
+        { t: 'say', li: [4], label: '一口一口熔进骨头里' },
+        { t: 'zone', name: '青竹蜂云剑阵', show: true, lit: 0.55, label: '七十二口剑在身周铺开' },
+        { t: 'act', who: 'hanli', anim: 'refine', dir: 1, dur: 1.8, hold: true, label: '就着石灯炼剑' },
+        { t: 'prop', clear: true, label: '剑都化进体内' },
+        { t: 'zone', name: '青竹蜂云剑阵', lit: 0.24, label: '剑阵收进骨里' },
+        { t: 'zone', name: '山腹无光', a: 0.34, label: '不知过了多少年' },
+        { t: 'say', li: [5], label: '三次撞瓶颈，三次退回来' },
+        { t: 'act', who: 'hanli', anim: 'writhe', dir: 1, dur: 1.2, label: '第三次冲关又退回来' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    tianpeng: {
+      canon: '原著灵界篇（他借风雷翅上那根鲲鹏真羽的气息混进天鹏圣地外围，真羽自亮，'
+        + '惊动了被封印的鲲鹏灵魂，身份被天鹏族大长老金悦识破；交易是冒充圣子替天鹏族'
+        + '去地渊走一趟。地渊底下没有光，豹麟兽伏在石上吞寒气；试炼尽头金悦把一滴真血、'
+        + '一枚舍利与《惊蛰十二诀》交到他手上）。开场十句直接读 MAP_STORIES.tianpeng。',
+      title: '天鹏圣地 · 地渊',
+      opaque: '#5a6672',
+      tone: 'day',
+      zones: TP_ZONES,
+      actors: [
+        { id: 'hanli',  x: -170, y: 118, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        // 天鹏族卫士：站在石阶上看着这个「圣子」
+        { id: 'guard',  x: 130,  y: 114, dir: -1, spr: 'qingyi', scale: 2.22, show: true },
+        // 大长老金悦：识破身份的那一位
+        { id: 'jinyue', x: 25,   y: 112, dir: -1, spr: 'nvxiu', scale: 2.26, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '天鹏圣地 · 外围' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '圣地外围' },
+        { t: 'say', li: [0], label: '借真羽的气息混进圣地' },
+        { t: 'act', who: 'hanli', anim: 'sneak', dir: 1, dur: 1.1, label: '贴着石阶往里走' },
+        { t: 'say', li: [1], label: '只差一层窗户纸' },
+        { t: 'zone', name: '封印金影', show: true, a: 0.42, label: '翅上的真羽自己亮了' },
+        { t: 'say', li: [2], label: '圣地深处睁开一只眼' },
+        { t: 'actor', who: 'jinyue', show: true, x: 25, y: 112, dir: -1, label: '金悦从石柱后出来' },
+        { t: 'act', who: 'jinyue', anim: 'point', dir: -1, dur: 0.9, label: '金悦指着他' },
+        { t: 'say', li: [3], label: '你不是天鹏族的人' },
+        { t: 'say', li: [4], label: '瞒不住' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 0.9, label: '韩立沉肩戒备' },
+        { t: 'zone', name: '封印金影', a: 0.24, label: '金影收进圣地深处' },
+        { t: 'say', li: [5], label: '冒充圣子，替我族去地渊走一趟' },
+        { t: 'say', li: [6], label: '地渊，天鹏族的坟场' },
+        { t: 'tone', v: 'dusk', label: '转场 · 地渊' },
+        { t: 'zone', name: '圣地石台', show: false, label: '圣地退到身后' },
+        { t: 'zone', name: '圣地石阶', show: false, label: '石阶到底了' },
+        { t: 'zone', name: '圣地巨岩·左', show: false, label: '巨岩不见' },
+        { t: 'zone', name: '圣地巨岩·右', show: false, label: '巨岩不见' },
+        { t: 'zone', name: '天鹏石柱·左', show: false, label: '石柱不见' },
+        { t: 'zone', name: '天鹏石柱·右', show: false, label: '石柱不见' },
+        { t: 'zone', name: '圣地石碑', show: false, label: '石碑不见' },
+        { t: 'zone', name: '圣地石灯·左', show: false, label: '石灯灭' },
+        { t: 'zone', name: '圣地石灯·右', show: false, label: '石灯灭' },
+        { t: 'zone', name: '天鹏族旗', show: false, label: '旗子不见' },
+        { t: 'zone', name: '圣地云气', a: 0, label: '云气散尽' },
+        { t: 'zone', name: '圣地压光', a: 0, label: '天光被地底吃掉' },
+        { t: 'zone', name: '地渊穹顶', show: true, label: '地渊穹顶' },
+        { t: 'zone', name: '地渊石地', show: true, label: '地渊石地' },
+        { t: 'zone', name: '地渊碎石·左', show: true, label: '石上堆着碎骨与乱石' },
+        { t: 'zone', name: '地渊碎石·右', show: true, label: '另一堆碎石' },
+        { t: 'zone', name: '地渊石灯·左', show: true, label: '地底亮起一盏冷灯' },
+        { t: 'zone', name: '地渊石灯·右', show: true, label: '另一盏也亮了' },
+        { t: 'zone', name: '地渊阴寒', a: 0.22, label: '阴寒从脚底漫上来' },
+        { t: 'actor', who: 'guard', show: false, label: '卫士留在圣地石阶上' },
+        { t: 'walk', who: 'hanli', to: [-60, 118], speed: 50, dur: 1.3, label: '往地渊深处走' },
+        { t: 'zone', name: '豹麟兽', show: true, a: 0.45, label: '豹麟兽伏在石上吞寒气' },
+        { t: 'say', li: [7], label: '地渊底下没有光' },
+        { t: 'zone', name: '豹麟兽', a: 0.18, label: '它让开一条路' },
+        { t: 'act', who: 'jinyue', anim: 'lift', dir: -1, dur: 1.0, label: '金悦把东西按在他掌心' },
+        { t: 'prop', who: 'hanli',  n: 'pill', hand: 1, s: 1.3, tint: 'pink', label: '一滴鲲鹏真血' },
+        { t: 'prop', who: 'jinyue', n: 'jade', hand: 1, s: 1.2, label: '一枚舍利' },
+        { t: 'prop', who: 'jinyue', n: 'map',  hand: 1, s: 1.1, label: '一卷《惊蛰十二诀》' },
+        { t: 'say', li: [8], label: '真血、舍利、惊蛰十二诀' },
+        { t: 'act', who: 'hanli', anim: 'refine', dir: 1, dur: 1.6, hold: true, label: '真血化开' },
+        { t: 'say', li: [9], label: '化神后期那道瓶颈裂了一缝' },
+        { t: 'cam', dx: 10, dy: -6, dur: 1.0, label: '镜头收到他胸前' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    tianpeng_out: {
+      canon: '原著灵界篇（真血化开，他胸前浮起一尊巨鹏法相，翼展遮住半个地渊；'
+        + '出地渊时妖王木青正等在谷口，它没动手，只把玩着手里一截金雷竹，'
+        + '只说了一句「跟我走一趟」；打不过，他便跟着走，看它要去哪）。'
+        + '收尾五句直接读 MAP_STORIES.tianpeng_out。',
+      title: '地渊 · 木青',
+      opaque: '#1a2028',
+      tone: 'cave',
+      zones: TPO_ZONES,
+      actors: [
+        { id: 'hanli',  x: -100, y: 118, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        // 妖王木青：树皮色的妖王，手里一截金雷竹
+        { id: 'muqing', x: 250,  y: 116, dir: -1, spr: 'woodling', scale: 2.45, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '地渊 · 真血化开' },
+        { t: 'zone', name: '巨鹏法相', show: true, a: 0.90, label: '胸前浮起一尊巨鹏法相' },
+        { t: 'zone', name: '法相金光', show: true, a: 0.20, label: '金光撑开半个地渊' },
+        { t: 'say', li: [0], label: '翼展遮住半个地渊' },
+        { t: 'act', who: 'hanli', anim: 'lift', dir: 1, dur: 1.1, label: '他抬眼看那尊法相' },
+        { t: 'say', li: [1], label: '变的是形，借的是真灵的天赋' },
+        { t: 'zone', name: '巨鹏法相', a: 0.20, label: '法相收进体内' },
+        { t: 'zone', name: '法相金光', a: 0.06, label: '金光也收进骨里' },
+        { t: 'walk', who: 'hanli', to: [-40, 118], speed: 50, dur: 1.3, label: '出地渊' },
+        { t: 'actor', who: 'muqing', show: true, x: 250, y: 116, dir: -1, label: '妖王木青等在谷口' },
+        { t: 'walk', who: 'muqing', to: [140, 116], speed: 46, dur: 1.2, label: '它走过来' },
+        { t: 'zone', name: '木青手里的金雷竹', show: true, label: '手里把玩着一截金雷竹' },
+        { t: 'say', li: [2], label: '它没动手' },
+        { t: 'say', li: [3], label: '跟我走一趟' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: -1, dur: 0.9, label: '韩立没有动' },
+        { t: 'say', li: [4], label: '打不过，那就跟着走' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: -1, dur: 1.0, label: '他跟了上去' },
+        { t: 'walk', who: 'hanli', to: [80, 118], speed: 46, dur: 1.2, label: '两人一前一后出谷' },
         { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
       ]
     },
