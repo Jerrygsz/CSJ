@@ -378,6 +378,37 @@
     { kind: 'mist',    x: -420, y: -60,  w: 1000, h: 220, tint: '204,198,178', a: 0.10, name: '香火气' }
   ];
 
+  // 大晋·昆吾山山腹（重慈山门），北极元光的磁力把法宝一件件吸走。开场七句读 MAP_STORIES.kunwu。
+  var KW_ZONES = [
+    { kind: 'cavern',   x: -420, y: -378, w: 1000, h: 1060, seed: 9, ceil: 0.22, name: '昆吾山腹' },
+    { kind: 'cavefloor', x: -420, y: 40, w: 1000, h: 830, speed: 0.95, name: '山腹石地' },
+    { kind: 'stalactite', x: -300, y: -376, w: 30, h: 120, name: '钟乳·左' },
+    { kind: 'stalactite', x: 210,  y: -376, w: 26, h: 96,  name: '钟乳·右' },
+    { kind: 'pillar',   x: -250, y: -330, w: 46, h: 370, name: '禁制石柱·左' },
+    { kind: 'pillar',   x: 160,  y: -330, w: 46, h: 370, name: '禁制石柱·右' },
+    { kind: 'array',    x: -170, y: -10, w: 360, h: 220, lit: 0.45, name: '北极元光禁制' },
+    { kind: 'boulder',  x: -380, y: 130, w: 140, h: 70, seed: 5, name: '断石·左' },
+    { kind: 'boulder',  x: 180,  y: 150, w: 130, h: 66, seed: 8, name: '断石·右' },
+    { kind: 'mist',     x: -420, y: -120, w: 1000, h: 320, tint: '152,188,216', a: 0.16, name: '元光寒气' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 180, tint: '122,146,170', a: 0.10, name: '山腹阴雾' }
+  ];
+
+  // 大晋·昆吾山 镇魔塔第九层：祭坛上封着元刹圣祖分魂，银月在这里想起自己是谁。
+  // 开场八句读 MAP_STORIES.zhenmo，收尾七句读 zhenmo_out。
+  var ZM_ZONES = [
+    { kind: 'rockfloor', x: -420, y: 20,  w: 1000, h: 850, speed: 0.96, name: '塔顶石地' },
+    { kind: 'wall',     x: -420, y: -378, w: 1000, h: 410, name: '镇魔塔石壁' },
+    { kind: 'pillar',   x: -280, y: -330, w: 44,  h: 380, name: '塔柱·左' },
+    { kind: 'pillar',   x: 190,  y: -330, w: 44,  h: 380, name: '塔柱·右' },
+    { kind: 'sealpillar', x: -110, y: -120, w: 34, h: 190, name: '封灵柱·左' },
+    { kind: 'sealpillar', x: 110,  y: -120, w: 34, h: 190, name: '封灵柱·右' },
+    { kind: 'stoneblock', x: -90, y: 30, w: 200, h: 60, name: '祭坛石台' },
+    { kind: 'candle',   x: -170, y: 20,  w: 70,  h: 30, name: '坛前白烛·左' },
+    { kind: 'candle',   x: 100,  y: 20,  w: 70,  h: 30, name: '坛前白烛·右' },
+    { kind: 'mist',     x: -130, y: -200, w: 300, h: 280, tint: '58,44,66', a: 0.34, name: '祭坛黑气' },
+    { kind: 'mist',     x: -420, y: 80,  w: 1000, h: 180, tint: '120,104,120', a: 0.10, name: '塔内阴气' }
+  ];
+
   // 天南·云梦山 落云宗山门：云台石地、山门石柱、护宗旗。
   // 两名元婴后期在此压宗，韩立只站了一场；开场五句与收尾六句都直接读
   // MAP_STORIES.luoyun2 / luoyun2_out，不另写台词。
@@ -1976,6 +2007,102 @@
         { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, hold: true, label: '就地在石案前入定' },
         { t: 'say', li: [5], label: '明王诀配舍利镇煞' },
         { t: 'say', li: [6], label: '解了，修为回来了' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
+      ]
+    },
+    kunwu: {
+      canon: '原著第七卷·大晋篇（叶家开昆吾山封印，三十八名元婴入山；山腹禁制重重，'
+        + '北极元光的磁力把法宝一件件吸走，韩立以两仪环阳环压住；深处阴罗宗大长老乾老魔先动了手）。'
+        + '开场七句直接读 MAP_STORIES.kunwu。',
+      title: '昆吾山 · 山腹禁制',
+      opaque: '#12101a',
+      tone: 'cave',
+      zones: KW_ZONES,
+      actors: [
+        { id: 'hanli', x: -40, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '昆吾山 · 封印开了' },
+        { t: 'say', li: [0], label: '三十八个元婴往里走' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '看清山腹的禁制' },
+        { t: 'say', li: [1], label: '这山的味道，和坠魔谷一样' },
+        { t: 'zone', name: '北极元光禁制', lit: 0.8, label: '元光亮起来' },
+        { t: 'say', li: [2], label: '法宝被磁力一件件吸走' },
+        { t: 'prop', who: 'hanli', n: 'jade', hand: 1, s: 1.1, label: '两仪环阳环在手' },
+        { t: 'say', li: [3], label: '阳环压得住这东西' },
+        { t: 'cam', dx: -20, dy: -6, dur: 0.9, label: '镜头压向深处' },
+        { t: 'say', li: [4], label: '深处一声闷响' },
+        { t: 'act', who: 'hanli', anim: 'point', dir: 1, dur: 0.9, label: '转向响处' },
+        { t: 'say', li: [5], label: '乾老魔' },
+        { t: 'zone', name: '元光寒气', a: 0.24, label: '寒气更重' },
+        { t: 'say', li: [6], label: '打不过他，可这山的禁制不是他的' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
+      ]
+    },
+    zhenmo: {
+      canon: '原著第七卷·大晋篇（昆吾山镇魔塔第九层：祭坛封着元刹圣祖分魂，银月在此认出自己'
+        + '正是玲珑——银月狼族第一公主；分魂开口唤她玲珑，她第一次不肯往前走）。'
+        + '开场八句直接读 MAP_STORIES.zhenmo。',
+      title: '镇魔塔 · 第九层',
+      opaque: '#160f18',
+      tone: 'cave',
+      zones: ZM_ZONES,
+      actors: [
+        { id: 'hanli',   x: 30,  y: 118, dir: -1, spr: 'hanli',     scale: 2.30, show: true },
+        // 银月：器灵之身，仍是那副银白衣裳，站在祭坛前发抖
+        { id: 'yinyue',  x: -90, y: 112, dir: 1,  spr: 'nangongwan', scale: 2.30, show: true },
+        // 元刹分魂：黑气里那团人形，只在末段开口
+        { id: 'yuanmo',  x: 120, y: 108, dir: -1, spr: 'yuansha',   scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '镇魔塔 · 第九层' },
+        { t: 'say', li: [0], label: '祭坛上封着一团黑气' },
+        { t: 'zone', name: '祭坛黑气', a: 0.46, label: '黑气里的人形' },
+        { t: 'act', who: 'yinyue', anim: 'writhe', dir: 1, dur: 1.1, label: '银月的手在抖' },
+        { t: 'say', li: [1], label: '……我想起来了' },
+        { t: 'say', li: [2], label: '器灵没有实体，可她在抖' },
+        { t: 'say', li: [3], label: '那是我。塔底下那个，是我' },
+        { t: 'zone', name: '祭坛黑气', a: 0.52, label: '祭坛上一层黑气涌起' },
+        { t: 'zone', name: '塔内阴气', a: 0.18, label: '塔内阴气沉下来' },
+        { t: 'say', li: [4], label: '一双眼睛在黑暗里睁开' },
+        { t: 'actor', who: 'yuanmo', show: true, x: 120, y: 108, dir: -1, label: '黑气里走出人形' },
+        { t: 'say', li: [5], label: '玲珑。你终于回来了' },
+        { t: 'act', who: 'yinyue', anim: 'gaze', dir: 1, dur: 0.9, label: '银月抬头' },
+        { t: 'say', li: [6], label: '玲珑。银月狼族的第一公主' },
+        { t: 'say', li: [7], label: '她要走' },
+        { t: 'cam', dx: 26, dy: -8, dur: 0.9, label: '镜头追着她的背影' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
+      ]
+    },
+    zhenmo_out: {
+      canon: '原著第七卷·大晋篇（镇魔塔收尾：元刹分魂灭，玲珑重夺肉身，银白衣裳立在祭坛上；'
+        + '她留下空间节点坐标与破界符，逆星盘光一闪即去，塔里只剩碎石灰尘）。'
+        + '收尾七句直接读 MAP_STORIES.zhenmo_out。',
+      title: '镇魔塔 · 玲珑归去',
+      opaque: '#171018',
+      tone: 'cave',
+      zones: ZM_ZONES,
+      actors: [
+        { id: 'hanli',    x: 40, y: 118, dir: -1, spr: 'hanli',      scale: 2.30, show: true },
+        { id: 'linglong', x: -80, y: 112, dir: 1, spr: 'nangongwan', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '塔顶只剩两个人' },
+        { t: 'zone', name: '祭坛黑气', a: 0.08, label: '黑气散了' },
+        { t: 'say', li: [0], label: '玲珑重夺肉身，衣裳是银白的' },
+        { t: 'say', li: [1], label: '我得回去了。灵界那边，还有人在等我' },
+        { t: 'say', li: [2], label: '她不是银月了' },
+        { t: 'prop', who: 'linglong', n: 'talisman', hand: 1, s: 1.2, label: '一张破界符捏在指间' },
+        { t: 'say', li: [3], label: '空间节点的位置给你。破界符也给你' },
+        { t: 'say', li: [4], label: '飞升的时候，用得上' },
+        { t: 'prop', who: 'linglong', n: null, label: '符递过来' },
+        { t: 'prop', who: 'hanli', n: 'talisman', hand: 1, s: 1.2, label: '破界符入他手' },
+        { t: 'zone', name: '祭坛黑气', show: false, label: '黑气散尽' },
+        { t: 'say', li: [5], label: '逆星盘的光一闪' },
+        { t: 'actor', who: 'linglong', show: false, label: '塔里只剩他一个人' },
+        { t: 'cam', dx: -18, dy: 0, dur: 0.8, label: '镜头落在碎石上' },
+        { t: 'say', li: [6], label: '走了' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 1.0, label: '朝空处一揖' },
         { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
       ]
     },
