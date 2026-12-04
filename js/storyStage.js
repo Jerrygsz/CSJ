@@ -315,6 +315,69 @@
     { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 200, tint: '170,180,190', a: 0.08, name: '地气' }
   ];
 
+  // 越国·镜州 五里沟（回乡祭祖）：旧村只剩韩家堡与祠堂，村口那棵老树换成了卵石路。
+  // 开场七句直接读 MAP_STORIES.huixiang。
+  var HX_ZONES = [
+    { kind: 'ground', x: -420, y: -378, w: 1000, h: 1060, speed: 1, name: '五里沟土场' },
+    { kind: 'lane',   x: -420, y: 40,   w: 1000, h: 820, speed: 0.99, name: '村前卵石路' },
+    { kind: 'wall',   x: -420, y: -378, w: 1000, h: 290, name: '韩家堡院墙' },
+    // 祠堂：三开间瓦房 + 三级石阶；牌位用 stele 立在供桌后，韩立只在外头拜
+    { kind: 'house',  x: -200, y: -300, w: 300, h: 220, fill: '#6d6055', roof: '#463d34', block: true, name: '韩家祠堂' },
+    { kind: 'table',  x: -120, y: -70,  w: 170, h: 36, block: true, name: '祠堂供桌' },
+    { kind: 'candle', x: -80,  y: -96,  w: 60,  h: 26, name: '供桌香烛' },
+    { kind: 'stele',  x: -70,  y: -126, w: 26,  h: 56, name: '韩家先祖牌位' },
+    { kind: 'stele',  x: -120, y: -122, w: 22,  h: 52, name: '先祖牌位·左' },
+    { kind: 'stele',  x: -18,  y: -122, w: 22,  h: 52, name: '先祖牌位·右' },
+    { kind: 'lamp',   x: -300, y: -60,  w: 70,  h: 40, name: '祠堂灯烛·左' },
+    { kind: 'lamp',   x: 120,  y: -60,  w: 70,  h: 40, name: '祠堂灯烛·右' },
+    { kind: 'stele',  x: -330, y: 50,   w: 26,  h: 58, block: true, name: '韩家堡界石' },
+    { kind: 'boulder', x: 200, y: 120,  w: 140, h: 64, seed: 6, name: '井台石' },
+    { kind: 'hut',    x: 150,  y: -280, w: 200, h: 120, fill: '#6a5d4c', roof: '#443a30', name: '堡里瓦房' },
+    { kind: 'pine',   x: -470, y: -340, w: 210, h: 300, one: true, name: '堡外老松' },
+    { kind: 'pine',   x: 290,  y: -330, w: 190, h: 280, one: true, name: '堡外老松·右' },
+    { kind: 'mist',   x: -420, y: -378, w: 1000, h: 220, tint: '206,200,182', a: 0.10, name: '村中炊烟' },
+    { kind: 'mist',   x: -420, y: 60,   w: 1000, h: 170, tint: '214,208,192', a: 0.07, name: '午后地气' }
+  ];
+
+  // 坠魔谷·灵渺园（芥子空间前身）：上古修士的灵草园被空间裂缝封在里头，
+  // 灵气浓得化不开，一坐二十七年。开场六句直接读 MAP_STORIES.lingmiao。
+  var LM_ZONES = [
+    { kind: 'ground',  x: -420, y: -378, w: 1000, h: 1060, speed: 0.98, name: '灵渺园园土' },
+    { kind: 'boulder', x: -430, y: -210, w: 230, h: 160, seed: 7,  name: '园门残石·左' },
+    { kind: 'boulder', x: 170,  y: -200, w: 220, h: 150, seed: 12, name: '园门残石·右' },
+    { kind: 'herb',    x: -330, y: -30,  w: 180, h: 100, name: '灵草一畦' },
+    { kind: 'herb',    x: -130, y: -20,  w: 180, h: 100, name: '灵草一畦·中' },
+    { kind: 'herb',    x: 70,   y: -30,  w: 170, h: 96,  name: '灵草一畦·右' },
+    { kind: 'herb',    x: -70,  y: 110,  w: 200, h: 110, name: '近前一畦灵草' },
+    { kind: 'bamboo',  x: -440, y: -340, w: 100, h: 340, speed: 0.84, name: '园边竹丛·左' },
+    { kind: 'bamboo',  x: 320,  y: -330, w: 100, h: 330, speed: 0.84, name: '园边竹丛·右' },
+    { kind: 'pine',    x: 250,  y: -370, w: 200, h: 300, one: true, name: '园后老松' },
+    { kind: 'table',   x: 140,  y: 150,  w: 100, h: 34,  block: true, name: '畦边石案' },
+    { kind: 'stoneblock', x: -40, y: 46, w: 120, h: 60, name: '韩立打坐的石台' },
+    { kind: 'mist',    x: -70,  y: -378, w: 80,   h: 430, tint: '236,244,226', a: 0, name: '裂缝漏下的天光' },
+    { kind: 'mist',    x: -420, y: -150, w: 1000, h: 300, tint: '198,214,196', a: 0.20, name: '灵气' },
+    { kind: 'mist',    x: -420, y: 80,   w: 1000, h: 180, tint: '208,222,206', a: 0.10, name: '草间灵气' }
+  ];
+
+  // 大晋·南疆 佛宗别院（冯家故地）：上古巨墓旁的一处别院。
+  // 金刚舍利配明王诀镇煞气，煞一解，修为比封之前还厚。开场七句直接读 MAP_STORIES.dajin。
+  var DJ_ZONES = [
+    { kind: 'ground',  x: -420, y: -378, w: 1000, h: 1060, speed: 1, name: '别院后院土场' },
+    { kind: 'paved',   x: -420, y: 30,   w: 1000, h: 830, speed: 0.99, name: '后院青石地' },
+    { kind: 'wall',    x: -420, y: -378, w: 1000, h: 300, name: '佛宗院墙' },
+    { kind: 'house',   x: -230, y: -290, w: 330, h: 230, fill: '#6b6250', roof: '#403a30', block: true, name: '别院正殿' },
+    { kind: 'stele',   x: -300, y: 30,  w: 28,  h: 66, block: true, name: '佛宗石碑' },
+    { kind: 'stonelamp', x: -140, y: -50, w: 36, h: 74, name: '石灯·左' },
+    { kind: 'stonelamp', x: 190,  y: -50, w: 36, h: 74, name: '石灯·右' },
+    { kind: 'table',   x: -120, y: 10,  w: 150, h: 34, block: true, name: '石案' },
+    { kind: 'candle',  x: -86,  y: -16, w: 60,  h: 26, name: '案上香烛' },
+    { kind: 'stele',   x: 60,   y: 40,  w: 26,  h: 58, block: true, name: '明王诀碑' },
+    { kind: 'boulder', x: 150,  y: 130, w: 150, h: 70, seed: 11, name: '古井石台' },
+    { kind: 'pine',    x: -470, y: -340, w: 200, h: 300, one: true, name: '院后古松' },
+    { kind: 'pine',    x: 270,  y: -330, w: 190, h: 290, one: true, name: '院后古松·右' },
+    { kind: 'mist',    x: -420, y: -60,  w: 1000, h: 220, tint: '204,198,178', a: 0.10, name: '香火气' }
+  ];
+
   // 天南·云梦山 落云宗山门：云台石地、山门石柱、护宗旗。
   // 两名元婴后期在此压宗，韩立只站了一场；开场五句与收尾六句都直接读
   // MAP_STORIES.luoyun2 / luoyun2_out，不另写台词。
@@ -1810,6 +1873,109 @@
         { t: 'say', li: [3], label: '碎丹成婴，三样缺一都不成' },
         { t: 'zone', name: '灵脉阵', lit: 1.0, label: '灵气聚到极处' },
         { t: 'say', li: [4], label: '要成了' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
+      ]
+    },
+    huixiang: {
+      canon: '支线·越国镜州五里沟（本图设定：回乡祭祖）。原著韩立结婴后回越国，'
+        + '旧村已换瓦房大院、韩家成了当地望族，他没有认亲，只在祠堂外上了一炷香便走。'
+        + '开场七句直接读 MAP_STORIES.huixiang。',
+      title: '越国 · 五里沟韩家祠',
+      opaque: '#1b2118',
+      tone: 'day',
+      zones: HX_ZONES,
+      actors: [
+        { id: 'hanli', x: -180, y: 118, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        // 村里管事的：收下那份「门里发的赏」，始终没认出这位本家
+        { id: 'guan',  x: 120,  y: 112, dir: -1, spr: 'cunfu', scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '五里沟 · 旧村只剩韩家堡' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '镜州的午后' },
+        { t: 'say', li: [0], label: '旧村不见了，只剩韩家堡和祠堂' },
+        { t: 'walk', who: 'hanli', to: [-60, 118], speed: 58, dur: 2.0, label: '沿卵石路走进院子' },
+        { t: 'say', li: [1], label: '村口那棵老树没了' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '抬头看祠堂' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 1.0, label: '朝祠堂一揖' },
+        { t: 'say', li: [2], label: '牌位挂着，他没自称后人' },
+        { t: 'say', li: [3], label: '祭祖就祭祖' },
+        { t: 'actor', who: 'guan', show: true, x: 130, y: 112, dir: -1, label: '管事的从侧屋出来' },
+        { t: 'walk', who: 'guan', to: [70, 112], speed: 46, dur: 1.2, label: '管事迎上来' },
+        { t: 'prop', who: 'hanli', n: 'stone', hand: 1, s: 0.9, label: '一袋灵石托在手里' },
+        { t: 'say', li: [4], label: '只说是门里发的赏' },
+        { t: 'prop', who: 'hanli', n: null, label: '灵石递出去' },
+        { t: 'prop', who: 'guan', n: 'stone', hand: 1, s: 0.9, label: '管事双手收下' },
+        { t: 'act', who: 'guan', anim: 'bow', dir: 1, dur: 0.9, label: '管事连连作揖' },
+        { t: 'say', li: [5], label: '韩家如今是这一带的望族' },
+        { t: 'cam', dx: -18, dy: -6, dur: 0.9, label: '镜头推向祠堂' },
+        { t: 'say', li: [6], label: '不认得，也好' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 1.1, label: '最后再拜一次' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
+      ]
+    },
+    lingmiao: {
+      canon: '原著第六卷·坠魔谷（空间裂缝把韩立吸进灵渺园：上古修士种灵草的园子，'
+        + '灵气浓于外间三倍，出不去，就地在园中闭关；晋元婴中期，一坐二十七年，裂缝自松才回天南）。'
+        + '开场六句直接读 MAP_STORIES.lingmiao。',
+      title: '坠魔谷 · 灵渺园',
+      opaque: '#16200f',
+      tone: 'day',
+      zones: LM_ZONES,
+      actors: [
+        { id: 'hanli', x: 60, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '灵渺园 · 一望无际的灵草' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '封在裂缝里的园子' },
+        { t: 'say', li: [0], label: '上古修士种灵草的园子' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '环顾这片园子' },
+        { t: 'say', li: [1], label: '灵气比外头浓三倍' },
+        { t: 'walk', who: 'hanli', to: [0, 116], speed: 44, dur: 1.6, label: '走到园心石台' },
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, hold: true, label: '盘膝坐下' },
+        { t: 'say', li: [2], label: '第一年，第三年，第十年' },
+        { t: 'zone', name: '灵气', a: 0.26, label: '灵气一层压一层' },
+        { t: 'tone', v: 'night', label: '一坐就是十年' },
+        { t: 'say', li: [3], label: '元婴中期' },
+        { t: 'tone', v: 'day', label: '又是十年' },
+        { t: 'say', li: [4], label: '第二十七年，裂缝裂开一线' },
+        { t: 'zone', name: '裂缝漏下的天光', a: 0.62, label: '裂缝漏下一线天光' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '抬头看那道缝' },
+        { t: 'say', li: [5], label: '天南那边，古魔分魂还在' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 0.9, label: '朝园子一揖，谢这二十七年' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    dajin: {
+      canon: '原著第七卷·大晋篇（天澜草原受五鬼锁魂之伤后遁入大晋南疆，'
+        + '在冯家故地的一处别院求得金刚舍利，明王诀配舍利镇住经脉里的煞气，修为尽复而更厚一分）。'
+        + '开场七句直接读 MAP_STORIES.dajin。',
+      title: '大晋 · 佛宗别院',
+      opaque: '#1d211a',
+      tone: 'day',
+      zones: DJ_ZONES,
+      actors: [
+        { id: 'hanli', x: 40,  y: 118, dir: -1, spr: 'hanli', scale: 2.30, show: true },
+        // 冯家旧人：只看出他身上那点东西比明王诀还重，多余一句也没问
+        { id: 'feng',  x: 130, y: 112, dir: -1, spr: 'cunfu', scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '大晋南疆 · 别院门前' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '坐了三日的门前' },
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, dur: 1.8, label: '在门口盘坐三日' },
+        { t: 'say', li: [0], label: '他在门口坐了三天' },
+        { t: 'say', li: [1], label: '什么也没问，让进后院' },
+        { t: 'actor', who: 'feng', show: true, x: 130, y: 112, dir: -1, label: '冯家旧人开了门' },
+        { t: 'walk', who: 'feng', to: [96, 112], speed: 40, dur: 1.0, label: '旧人退到院中' },
+        { t: 'say', li: [2], label: '施主身上的东西，比明王诀还重' },
+        { t: 'say', li: [3], label: '煞气在经脉里走' },
+        { t: 'prop', who: 'feng', n: 'moonstone', hand: 1, s: 0.75, label: '一颗金刚舍利捏在指间' },
+        { t: 'prop', who: 'feng', n: null, label: '舍利递过来' },
+        { t: 'prop', who: 'hanli', n: 'moonstone', hand: 1, s: 0.75, label: '凉得像水' },
+        { t: 'say', li: [4], label: '一颗金刚舍利放在他手里' },
+        { t: 'cam', dx: -16, dy: -6, dur: 0.9, label: '镜头推近掌心' },
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, hold: true, label: '就地在石案前入定' },
+        { t: 'say', li: [5], label: '明王诀配舍利镇煞' },
+        { t: 'say', li: [6], label: '解了，修为回来了' },
         { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
       ]
     },
