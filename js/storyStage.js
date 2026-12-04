@@ -797,6 +797,49 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.10, top: '150,146,132', bot: '52,50,46', name: '午后天光' }
   ];
 
+  // 灵界·黑域交换会：没有城，只有一片石屋；台上摆的东西一件比一件邪门。
+  // 韩立换副面孔又遮住身形进场，齐天锣被秦氏姐妹换走，散场时有人提了一句冰凤。
+  // 开场八句读 MAP_STORIES.heiyu。
+  var HYU_ZONES = [
+    { kind: 'wall',      x: -420, y: -378, w: 1000, h: 380,  name: '黑域石屋壁' },
+    { kind: 'rockfloor', x: -420, y: 40,  w: 1000, h: 820,  speed: 0.97, name: '交换会石地' },
+    { kind: 'stoneblock', x: -100, y: 60, w: 220, h: 60,   block: true, name: '交换石台' },
+    { kind: 'banner',    x: -300, y: -250, w: 50,  h: 180,  dark: true, name: '黑域旗·左' },
+    { kind: 'banner',    x: 210,  y: -250, w: 50,  h: 180,  dark: true, name: '黑域旗·右' },
+    { kind: 'crate',     x: -260, y: 120,  w: 86,  h: 34,   name: '台下的货箱·左' },
+    { kind: 'crate',     x: 180,  y: 140,  w: 86,  h: 34,   name: '台下的货箱·右' },
+    { kind: 'table',     x: 60,   y: 150,  w: 120, h: 38,   block: true, name: '秦氏姐妹的货案' },
+    { kind: 'stonelamp', x: -150, y: -40, w: 36,  h: 76,   name: '石屋灯·左' },
+    { kind: 'stonelamp', x: 180,  y: -40, w: 36,  h: 76,   name: '石屋灯·右' },
+    { kind: 'spiritburst', x: -20, y: 10, w: 180, h: 150,  a: 0, hidden: true, name: '齐天锣雷音' },
+    { kind: 'mist',      x: -420, y: 60,  w: 1000, h: 190,  tint: '96,92,104', a: 0.16, name: '石屋阴气' },
+    { kind: 'duskmask',  x: -420, y: -378, w: 1000, h: 1060, a: 0.18, top: '44,40,52', bot: '10,9,12', name: '黑域压光' }
+  ];
+
+  // 灵界·陇家祖地：护山大阵被撕开一道口子，阵里祭坛捆着器灵子；
+  // 坛后站起来须发皆白的陇家老祖，巨猿真身，气息比山还沉。
+  // 开场六句读 MAP_STORIES.longjia，收尾三句读 longjia_out。
+  var LJ_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, speed: 0.95, name: '陇家祖地山场' },
+    { kind: 'rampart',  x: -420, y: -378, w: 1000, h: 360,  name: '陇家山门墙' },
+    { kind: 'boulder',  x: -420, y: -250, w: 360,  h: 300,  seed: 5,  name: '祖地山壁·左' },
+    { kind: 'boulder',  x: 70,   y: -260, w: 360,  h: 310,  seed: 12, name: '祖地山壁·右' },
+    { kind: 'banner',   x: -190, y: -260, w: 50,   h: 180,  dark: true, name: '陇家旗·左' },
+    { kind: 'banner',   x: 160,  y: -270, w: 50,   h: 180,  dark: true, name: '陇家旗·右' },
+    { kind: 'array',    x: -240, y: -20,  w: 480,  h: 220,  lit: 0.18, broken: 0.55, name: '护山大阵残纹' },
+    { kind: 'stoneblock', x: -80, y: 20, w: 200, h: 76,    block: true, name: '血祭石坛' },
+    { kind: 'bloodpool', x: -120, y: 120, w: 300,  h: 90,  a: 0.5,  name: '坛前血水' },
+    { kind: 'boulder',  x: 150,  y: -30,  w: 200,  h: 110, hidden: true, seed: 7, name: '塌下的山石·一' },
+    { kind: 'boulder',  x: 210,  y: 70,   w: 160,  h: 90,  hidden: true, seed: 3, name: '塌下的山石·二' },
+    { kind: 'mist',     x: 60,   y: 40,   w: 420,  h: 160, tint: '150,142,130', a: 0, hidden: true, name: '山门烟尘' },
+    { kind: 'stonelamp', x: -260, y: -40, w: 36,  h: 76,   name: '祖地石灯·左' },
+    { kind: 'stonelamp', x: 220,  y: -40, w: 36,  h: 76,   name: '祖地石灯·右' },
+    { kind: 'spiritburst', x: 40, y: -60, w: 240, h: 200,  a: 0, hidden: true, name: '巨猿法相' },
+    { kind: 'reeds',    x: -420, y: 200,  w: 1000, h: 100,  a: 0.16, name: '山场荒草' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 180,  tint: '104,96,110', a: 0.14, name: '祖地阴气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.22, top: '60,52,64', bot: '14,12,16', name: '祖地压光' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -3700,6 +3743,117 @@
         { t: 'say', li: [7], label: '他隔着人群看了一眼，没上前' },
         { t: 'cam', dx: 6, dy: -4, dur: 1.0, label: '镜头收到摊后' },
         { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    heiyu: {
+      canon: '原著灵界篇（V10C1811–C1812：黑域没有城，只有一片石屋，交换会不看修为只看货；'
+        + '黑域自有压制神念的禁制，韩立进场前又换了一副面孔、施法遮住身形；'
+        + '台上有齐天锣、聚灵桩、万森法盘；秦氏姐妹用一袋天狐族材料换走齐天锣；'
+        + '散场时有人低声提起冰凤的下落）。开场八句直接读 MAP_STORIES.heiyu。',
+      title: '黑域 · 交换会',
+      opaque: '#2c2830',
+      tone: 'day',
+      zones: HYU_ZONES,
+      actors: [
+        { id: 'hanli', x: -150, y: 118, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        // 秦氏姐妹：推一袋天狐族材料上台换锣的两位
+        { id: 'qin1',  x: 90,   y: 112, dir: -1, spr: 'nvxiu', scale: 2.20, show: false },
+        { id: 'qin2',  x: 140,  y: 114, dir: -1, spr: 'nvxiu', scale: 2.16, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '黑域 · 石屋' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '一片石屋，没有城' },
+        { t: 'say', li: [0], label: '交换会不看修为，只看货' },
+        { t: 'cam', dx: 12, dy: -6, dur: 1.0, label: '镜头扫过交换台' },
+        { t: 'say', li: [1], label: '换了一副面孔，又施法遮住身形' },
+        { t: 'act', who: 'hanli', anim: 'seal', dir: 1, dur: 1.2, label: '韩立抬手遮住身形' },
+        { t: 'say', li: [2], label: '齐天锣、聚灵桩、万森法盘' },
+        { t: 'prop', x: -20, y: 70, n: 'ring', s: 1.8, label: '台上摆着一面铜锣' },
+        { t: 'zone', name: '齐天锣雷音', show: true, a: 0.45, label: '铜锈里还压着雷音' },
+        { t: 'say', li: [3], label: '台角抬上一面齐天锣' },
+        { t: 'say', li: [4], label: '锣身上的雷纹是真的' },
+        { t: 'actor', who: 'qin1', show: true, x: 90, y: 112, dir: -1, label: '秦氏姐妹上前' },
+        { t: 'actor', who: 'qin2', show: true, x: 140, y: 114, dir: -1, label: '姐姐在前，师妹在后' },
+        { t: 'act', who: 'qin1', anim: 'bow', dir: -1, dur: 0.9, label: '把一袋天狐族材料推上台' },
+        { t: 'say', li: [5], label: '一袋天狐族材料，换走了它' },
+        { t: 'prop', clear: true, label: '齐天锣被换走' },
+        { t: 'zone', name: '齐天锣雷音', show: false, label: '台上的雷音灭了' },
+        { t: 'actor', who: 'qin1', show: false, label: '秦氏姐妹先离场' },
+        { t: 'actor', who: 'qin2', show: false, label: '师妹跟着走' },
+        { t: 'say', li: [6], label: '散场时，有人低声提了一句冰凤的下落' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 0.9, label: '韩立往声音那头看了一眼' },
+        { t: 'say', li: [7], label: '冰凤的下落……记下' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头收到空台上' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    longjia: {
+      canon: '原著灵界篇（陇家祖地的护山大阵被撕开一道口子，阵里祭坛捆着器灵子，'
+        + '陇家要拿他的血开坛；坛后站起来须发皆白的陇家老祖，巨猿真身，气息比山还沉；'
+        + '一个合体初期闯进祖地，老祖只当是送上门来）。'
+        + '开场六句直接读 MAP_STORIES.longjia。',
+      title: '陇家祖地 · 血祭石坛',
+      opaque: '#2e2834',
+      tone: 'dusk',
+      zones: LJ_ZONES,
+      actors: [
+        { id: 'hanli',    x: -150, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        // 器灵子：被捆在血祭石坛上
+        { id: 'qilingzi', x: 0,    y: 10,  dir: 1,  spr: 'qingyi', scale: 2.10, show: false },
+        // 陇家老祖：巨猿真身，须发皆白
+        { id: 'ljboss',   x: 130,  y: 112, dir: -1, spr: 'longjia', scale: 3.40, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '陇家祖地 · 阵口' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '护山大阵被撕开一道口子' },
+        { t: 'say', li: [0], label: '阵里是一座祭坛，坛上捆着一个人' },
+        { t: 'cam', dx: 12, dy: -6, dur: 1.0, label: '镜头推进阵口' },
+        { t: 'actor', who: 'qilingzi', show: true, x: 0, y: 10, dir: 1, label: '器灵子被捆在坛上' },
+        { t: 'act', who: 'qilingzi', anim: 'kneel', dir: 1, dur: 1.0, hold: true, label: '他挣了两下没挣开' },
+        { t: 'say', li: [1], label: '前辈！他们要用我的血开坛' },
+        { t: 'say', li: [2], label: '这孩子的灵根被人看上了' },
+        { t: 'say', li: [3], label: '祭坛后头站起来一个老者' },
+        { t: 'actor', who: 'ljboss', show: true, x: 130, y: 112, dir: -1, label: '陇家老祖从坛后站起' },
+        { t: 'zone', name: '巨猿法相', show: true, a: 0.40, label: '老祖背后浮起巨猿法相' },
+        { t: 'say', li: [4], label: '一个合体初期，也敢闯陇家祖地' },
+        { t: 'act', who: 'ljboss', anim: 'palm', dir: -1, dur: 1.0, label: '老祖抬手就压' },
+        { t: 'zone', name: '护山大阵残纹', lit: 0.55, label: '残阵跟着亮了一线' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 0.9, label: '韩立横剑挡下' },
+        { t: 'say', li: [5], label: '巨猿真身。这一记，得让他退半步' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头压向石坛' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    longjia_out: {
+      canon: '原著灵界篇（山门塌了半边，陇家老祖退了半步——就这半步，够他把器灵子拎出来；'
+        + '器灵子趴在他背上，一路没敢出声）。收尾三句直接读 MAP_STORIES.longjia_out。',
+      title: '陇家祖地 · 山门塌了',
+      opaque: '#2a2632',
+      tone: 'dusk',
+      zones: LJ_ZONES,
+      actors: [
+        { id: 'hanli',    x: -120, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'qilingzi', x: -70,  y: 116, dir: 1,  spr: 'qingyi', scale: 2.10, show: true },
+        { id: 'ljboss',   x: 180,  y: 112, dir: -1, spr: 'longjia', scale: 3.40, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '陇家祖地 · 山门' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '烟尘还没落' },
+        { t: 'say', li: [0], label: '山门塌了半边' },
+        { t: 'zone', name: '塌下的山石·一', show: true, label: '半边山门塌下来' },
+        { t: 'zone', name: '塌下的山石·二', show: true, label: '碎石滚到坛前' },
+        { t: 'zone', name: '山门烟尘', show: true, a: 0.30, label: '烟尘还没落' },
+        { t: 'act', who: 'ljboss', anim: 'guard', dir: -1, dur: 0.9, label: '老祖退了半步' },
+        { t: 'actor', who: 'ljboss', x: 220, dir: -1, label: '他退到阵口外' },
+        { t: 'zone', name: '巨猿法相', a: 0.12, label: '法相收了回去' },
+        { t: 'say', li: [1], label: '陇家的账，记下了' },
+        { t: 'walk', who: 'hanli', to: [-40, 118], speed: 48, dur: 1.2, label: '韩立转身就走' },
+        { t: 'actor', who: 'qilingzi', show: false, label: '器灵子趴到他背上' },
+        { t: 'prop', who: 'hanli', n: 'box', hand: -1, s: 0.9, label: '背上的小包袱' },
+        { t: 'say', li: [2], label: '器灵子趴在他背上，一路没敢出声' },
+        { t: 'zone', name: '护山大阵残纹', lit: 0.05, label: '残阵彻底熄了' },
+        { t: 'cam', dx: -8, dy: -4, dur: 1.0, label: '镜头跟着走出山门' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
     wagang: {
