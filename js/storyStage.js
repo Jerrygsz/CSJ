@@ -295,6 +295,26 @@
     { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 200, tint: '170,180,190', a: 0.10, name: '地气' }
   ];
 
+  // 落云宗·云梦山洞府（结婴）：与银月认主同一间石室，但这次是韩立盘坐闭关。
+  // 灵脉阵从脚底往上顶，丹田里那团灵气越转越急。开场五句读 MAP_STORIES.jieying，
+  // 能不能成归破境判定，由 jieying_win / jieying_fail 说。
+  var JY_ZONES = [
+    { kind: 'cavern',   x: -420, y: -378, w: 1000, h: 1060, seed: 7, ceil: 0.24, name: '云梦山洞府' },
+    { kind: 'cavefloor', x: -420, y: 40,  w: 1000, h: 830, speed: 0.96, name: '石室地面' },
+    { kind: 'stoneDoor', x: -75, y: -150, w: 150,  h: 195, name: '落下的石门' },
+    { kind: 'pillar',   x: -200, y: -330, w: 46,   h: 380, name: '石柱·左' },
+    { kind: 'pillar',   x: 160,  y: -330, w: 46,   h: 380, name: '石柱·右' },
+    { kind: 'stalactite', x: -150, y: -376, w: 24, h: 92, name: '钟乳·一' },
+    { kind: 'stalactite', x: 150,  y: -376, w: 24, h: 92, name: '钟乳·二' },
+    { kind: 'stalactite', x: 10,   y: -376, w: 20, h: 70, name: '钟乳·三' },
+    { kind: 'stonelamp', x: -190, y: -20, w: 36,  h: 72,  name: '石灯·左' },
+    { kind: 'stonelamp', x: 150,  y: -20, w: 36,  h: 72,  name: '石灯·右' },
+    { kind: 'table',    x: -60,  y: 130,  w: 100,  h: 34,  block: true, name: '石桌' },
+    { kind: 'array',    x: -110, y: -10,  w: 300,  h: 210, lit: 0.12, name: '灵脉阵' },
+    { kind: 'mist',     x: -180, y: -80,  w: 440,  h: 280, tint: '128,102,64', a: 0.10, name: '灯下暖光' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 200, tint: '170,180,190', a: 0.08, name: '地气' }
+  ];
+
   // 天南·云梦山 落云宗山门：云台石地、山门石柱、护宗旗。
   // 两名元婴后期在此压宗，韩立只站了一场；开场五句与收尾六句都直接读
   // MAP_STORIES.luoyun2 / luoyun2_out，不另写台词。
@@ -1762,6 +1782,34 @@
         { t: 'act', who: 'yinyue', anim: 'taunt', dir: -1, dur: 0.9, label: '银月扬了扬脸' },
         { t: 'say', li: [6], label: '那就叫银月' },
         { t: 'say', li: [7], label: '……随你' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
+      ]
+    },
+    jieying: {
+      canon: '第五卷：云梦山洞府闭关。灵脉自脚底上冲，丹田灵气越转越急、缩成一点；'
+        + '九曲灵参丹增望、定灵丹安魂、补天丹稳根，三样齐才谈碎丹成婴。'
+        + '开场只演到「要成了」，成不成归破境判定。台词全读 MAP_STORIES.jieying。',
+      title: '云梦山洞府 · 结婴',
+      opaque: '#141821',
+      tone: 'dusk',
+      zones: JY_ZONES,
+      actors: [
+        { id: 'hanli', x: 30, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '云梦山洞府 · 石门落下' },
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, hold: true, label: '韩立盘坐闭关' },
+        { t: 'prop', x: -100, y: 120, n: 'pill', s: 1.0, tint: 'gold', label: '九曲灵参丹' },
+        { t: 'prop', x: -70,  y: 120, n: 'pill', s: 1.0, label: '定灵丹' },
+        { t: 'prop', x: -40,  y: 120, n: 'pill', s: 1.0, tint: 'blue', label: '补天丹' },
+        { t: 'say', li: [0], label: '灵脉从脚底往上顶' },
+        { t: 'say', li: [1], label: '二百一十七岁' },
+        { t: 'cam', dx: -26, dy: -8, dur: 0.9, label: '镜头推近丹田' },
+        { t: 'say', li: [2], label: '灵气越转越急，缩成一个点' },
+        { t: 'zone', name: '灵脉阵', lit: 0.9, label: '灵脉阵亮起' },
+        { t: 'say', li: [3], label: '碎丹成婴，三样缺一都不成' },
+        { t: 'zone', name: '灵脉阵', lit: 1.0, label: '灵气聚到极处' },
+        { t: 'say', li: [4], label: '要成了' },
         { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
       ]
     },
