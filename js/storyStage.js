@@ -255,6 +255,27 @@
     { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 160, tint: '206,216,214', a: 0.08, name: '石阶薄雾' }
   ];
 
+  // 落云宗·天泉峰药园：百余丈园子、三间茅屋，园后一座无名小石山；
+  // 韩立在此放出飞剑，凿出石室，布隐匿阵与拘灵阵。
+  // 开场六句直接读 MAP_STORIES.luoyunyaoyuan。
+  var TQ_ZONES = [
+    { kind: 'ground',  x: -420, y: -378, w: 1000, h: 1060, name: '天泉峰半山' },
+    { kind: 'ground',  x: -420, y: 40,   w: 1000, h: 830, speed: 0.94, name: '药园园土' },
+    { kind: 'hut',     x: -280, y: -190, w: 220,  h: 175, fill: '#8a7358', roof: '#5c4a38', block: true, name: '园中茅屋·一' },
+    { kind: 'hut',     x: -70,  y: -175, w: 180,  h: 160, fill: '#836c53', roof: '#564636', block: true, name: '园中茅屋·二' },
+    { kind: 'boulder', x: 30,   y: -120, w: 220,  h: 250, seed: 6, name: '无名小石山' },
+    { kind: 'stoneDoor', x: 70, y: -30, w: 90,   h: 145, pale: true, hidden: true, name: '洞府石门' },
+    { kind: 'array',   x: 20,   y: -110, w: 260,  h: 230, lit: 0.34, hidden: true, name: '隐匿阵' },
+    { kind: 'herb',    x: -330, y: -20,  w: 170,  h: 100, name: '园西一畦' },
+    { kind: 'herb',    x: -150, y: -10,  w: 170,  h: 100, name: '园中一畦' },
+    { kind: 'herb',    x: 30,   y: 160,  w: 150,  h: 90,  name: '园东一畦' },
+    { kind: 'bamboo',  x: -390, y: -320, w: 80,   h: 350, speed: 0.84, name: '园边竹丛' },
+    { kind: 'pine',    x: 280,  y: -360, w: 190,  h: 290, one: true, name: '山后老松' },
+    { kind: 'table',   x: -260, y: 150,  w: 100,  h: 34,  block: true, name: '畦边药案' },
+    { kind: 'mist',    x: -420, y: -378, w: 1000, h: 540, tint: '196,206,206', a: 0.22, name: '园中浓雾' },
+    { kind: 'mist',    x: -420, y: 60,   w: 1000, h: 200, tint: '204,214,212', a: 0.10, name: '贴地雾气' }
+  ];
+
   // 黄枫谷·下山岔道：林密路窄，陈巧倩倒在草里，陆师兄正在解储物袋。
   // 开场八句与收尾六句都直接读 MAP_STORIES.luxiong / luxiong_out，不另写台词。
   var LX_ZONES = [
@@ -1132,6 +1153,37 @@
         { t: 'say', li: [7], label: '药材寻常，无人来扰，正好修炼' },
         { t: 'act', who: 'hanli', anim: 'fist', dir: 1, dur: 0.9, label: '韩立应下药园的差事' },
         { t: 'say', li: [8], label: '百余丈药园，三间茅屋' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
+      ]
+    },
+    luoyunyaoyuan: {
+      canon: '第五卷：天泉峰半山百余丈药园，三间茅屋，园后一座无名小石山；'
+        + '韩立接下看管药园的差事，放出十几口飞剑凿开石腹，辟出石室、虫室、灵兽室，'
+        + '布隐匿阵、叠拘灵阵，把此地做了本命洞府。台词全读 MAP_STORIES.luoyunyaoyuan。',
+      title: '落云宗 · 天泉峰药园',
+      opaque: '#11170f',
+      tone: 'day',
+      zones: TQ_ZONES,
+      actors: [
+        { id: 'hanli', x: -80, y: 110, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '天泉峰 · 药园' },
+        { t: 'weather', kind: 'mist', speed: 0.92, label: '园中浓雾' },
+        { t: 'say', li: [0], label: '园后那座小石山，没有名字' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立望向小石山' },
+        { t: 'say', li: [1], label: '药园差事接了，要结婴总得有个去处' },
+        { t: 'act', who: 'hanli', anim: 'seal', dir: 1, dur: 1.2, label: '韩立掐诀放出飞剑' },
+        { t: 'prop', x: 70,  y: 10,  n: 'sword', s: 1.2, label: '飞剑绕石一转' },
+        { t: 'prop', x: 125, y: -30, n: 'sword', s: 1.1, label: '第二口飞剑' },
+        { t: 'prop', x: 168, y: 20,  n: 'sword', s: 1.0, label: '第三口飞剑' },
+        { t: 'say', li: [2], label: '剑光绕石，石屑如雪' },
+        { t: 'zone', name: '洞府石门', show: true, label: '一座洞府自石腹里开出来' },
+        { t: 'say', li: [3], label: '石室几间，布隐匿阵、拘灵阵' },
+        { t: 'zone', name: '隐匿阵', show: true, label: '石山外浮起阵纹' },
+        { t: 'act', who: 'hanli', anim: 'fist', dir: 1, dur: 0.9, label: '韩立收剑' },
+        { t: 'say', li: [4], label: '浓雾重新合上，从外头看再寻常不过' },
+        { t: 'say', li: [5], label: '往后这里，就是我的洞府了' },
         { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
       ]
     },
