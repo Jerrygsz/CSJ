@@ -222,6 +222,20 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.30, top: '90,96,98', bot: '12,14,15', name: '绝灵压光' }
   ];
 
+  // 天南外海·无边海：风暴把三人送出鬼雾，落在无边黑水上；往西就是天南。
+  // 开场六句直接读 MAP_STORIES.bianhai。
+  var BH_ZONES = [
+    { kind: 'sea',     x: -420, y: -378, w: 1000, h: 1060, horizon: 0.24, isles: [0.16, 0.34, 0.71], name: '无边海·黑水' },
+    { kind: 'boulder', x: -360, y: 90,   w: 150,  h: 78,   seed: 5,  name: '漂礁·左' },
+    { kind: 'boulder', x: 260,  y: 110,  w: 160,  h: 82,   seed: 9,  name: '漂礁·右' },
+    { kind: 'boulder', x: -30,  y: 214,  w: 130,  h: 66,   seed: 3,  name: '浮木残板' },
+    { kind: 'boulder', x: 120,  y: 246,  w: 100,  h: 52,   seed: 7,  name: '断木·近' },
+    { kind: 'boulder', x: -150, y: 236,  w: 90,   h: 46,   seed: 2,  name: '漂来的残板' },
+    { kind: 'mist',    x: -420, y: -378, w: 1000, h: 560,  tint: '136,148,158', a: 0.24, name: '压海阴云' },
+    { kind: 'mist',    x: -420, y: 60,   w: 1000, h: 180,  tint: '200,212,218', a: 0.10, name: '贴海白雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.56, top: '38,50,64', bot: '3,6,9', name: '黑水压光' }
+  ];
+
   // 黄枫谷·下山岔道：林密路窄，陈巧倩倒在草里，陆师兄正在解储物袋。
   // 开场八句与收尾六句都直接读 MAP_STORIES.luxiong / luxiong_out，不另写台词。
   var LX_ZONES = [
@@ -1034,6 +1048,36 @@
         { t: 'prop', who: 'hanli', n: 'jade', hand: 1, s: 1.2, label: '珠子到了韩立手里' },
         { t: 'say', li: [5], label: '啼魂兽，先养着' },
         { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.9, label: '韩立把珠子收进袖里' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
+      ]
+    },
+    bianhai: {
+      canon: '第五卷：百年一遇的风暴把韩立与紫灵、元瑶送出阴冥之地的鬼雾，落在无边海上；'
+        + '此海横亘天南与乱星海之间，水色发黑、灵气稀薄；韩立法力虽散、修为未落，'
+        + '决意西行回天南，把越国旧事收个尾。台词全读 MAP_STORIES.bianhai。',
+      title: '天南外海 · 无边海',
+      opaque: '#0b1014',
+      tone: 'night',
+      zones: BH_ZONES,
+      actors: [
+        { id: 'hanli',   x: -90,  y: 110, dir: 1,  spr: 'hanli',   scale: 2.30, show: true },
+        { id: 'yuanyao', x: 80,   y: 110, dir: -1, spr: 'yuanyao', scale: 2.30, show: true },
+        { id: 'ziling',  x: -165, y: 116, dir: 1,  spr: 'ziling',  scale: 2.20, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '无边海 · 黑水' },
+        { t: 'weather', kind: 'mist', speed: 1.15, label: '风暴刚过，海上还在翻' },
+        { t: 'say', li: [0], label: '风暴把三人送出了鬼雾' },
+        { t: 'act', who: 'hanli', anim: 'kneel', dir: 1, dur: 1.0, label: '韩立在水面撑起身' },
+        { t: 'act', who: 'yuanyao', anim: 'fall', dir: -1, dur: 0.9, label: '元瑶扶住漂礁站稳' },
+        { t: 'say', li: [1], label: '这水一直流到天南' },
+        { t: 'act', who: 'yuanyao', anim: 'point', dir: -1, dur: 0.9, label: '元瑶指向西边' },
+        { t: 'say', li: [2], label: '绕了一大圈，又要回去了' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.1, label: '韩立望向海天尽头' },
+        { t: 'say', li: [3], label: '他站在水面上，任海风把衣裳吹贴' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.9, label: '韩立攥了攥拳' },
+        { t: 'say', li: [4], label: '修为没掉，法力散了' },
+        { t: 'say', li: [5], label: '越国那些年的事，该收个尾了' },
         { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
       ]
     },
