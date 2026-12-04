@@ -409,6 +409,22 @@
     { kind: 'mist',     x: -420, y: 80,  w: 1000, h: 180, tint: '120,104,120', a: 0.10, name: '塔内阴气' }
   ];
 
+  // 北夜冰原 小极宫（冰窟）：宫建在冰窟上头，底下压着一口仿制的虚天鼎与乾蓝冰焰。
+  // 开场七句读 MAP_STORIES.xiaoji，收尾五句读 xiaoji_out。
+  var XJ_ZONES = [
+    { kind: 'cavern',   x: -420, y: -378, w: 1000, h: 1060, seed: 5, ceil: 0.24, name: '小极宫冰窟' },
+    { kind: 'cavefloor', x: -420, y: 30, w: 1000, h: 840, speed: 0.95, name: '冰窟地面' },
+    { kind: 'stalactite', x: -300, y: -376, w: 30, h: 150, name: '冰棱·左' },
+    { kind: 'stalactite', x: 210,  y: -376, w: 26, h: 118, name: '冰棱·右' },
+    { kind: 'icestatue', x: -260, y: -180, w: 90, h: 200, a: 0.92, name: '冰雕·左' },
+    { kind: 'icestatue', x: 180,  y: -170, w: 86, h: 190, a: 0.92, name: '冰雕·右' },
+    { kind: 'array',    x: -140, y: -10, w: 300, h: 210, lit: 0.40, name: '守宫大阵' },
+    { kind: 'boulder',  x: -380, y: 130, w: 140, h: 70, seed: 6, name: '碎冰·左' },
+    { kind: 'boulder',  x: 190,  y: 150, w: 130, h: 66, seed: 9, name: '碎冰·右' },
+    { kind: 'mist',     x: -420, y: -120, w: 1000, h: 320, tint: '176,206,224', a: 0.18, name: '冰窟寒气' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 180, tint: '150,180,200', a: 0.10, name: '贴地冷雾' }
+  ];
+
   // 天南·云梦山 落云宗山门：云台石地、山门石柱、护宗旗。
   // 两名元婴后期在此压宗，韩立只站了一场；开场五句与收尾六句都直接读
   // MAP_STORIES.luoyun2 / luoyun2_out，不另写台词。
@@ -2140,6 +2156,63 @@
         { t: 'say', li: [6], label: '走了' },
         { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 1.0, label: '朝空处一揖' },
         { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
+      ]
+    },
+    xiaoji: {
+      canon: '原著第七卷·大晋篇（北夜冰原小极宫：与虚天殿一脉，冰窟底下压着一口仿制的虚天鼎、'
+        + '鼎边一缕乾蓝冰焰；妖族攻山，大长老寒骊上人盯着韩立袖里的真鼎开口借用）。'
+        + '开场七句直接读 MAP_STORIES.xiaoji。',
+      title: '小极宫 · 冰窟',
+      opaque: '#101c22',
+      tone: 'cave',
+      zones: XJ_ZONES,
+      actors: [
+        { id: 'hanli', x: -20, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        // 寒骊上人：小极宫大长老，眼睛只落在袖口那口鼎上
+        { id: 'hanli2', x: 140, y: 112, dir: -1, spr: 'hermit', scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '北夜冰原 · 小极宫' },
+        { t: 'say', li: [0], label: '宫门冻得发青' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '看冰窟里的陈设' },
+        { t: 'say', li: [1], label: '冰魄仙子留在这里的，不止一处' },
+        { t: 'prop', x: -80, y: 134, n: 'cauldron', s: 1.8, label: '一口仿制虚天鼎压在冰上' },
+        { t: 'say', li: [2], label: '鼎边一缕乾蓝的焰' },
+        { t: 'prop', x: 40, y: 126, n: 'jade', s: 1.0, tint: 'blue', label: '乾蓝冰焰' },
+        { t: 'say', li: [3], label: '真品在我手里，这缕是仿的' },
+        { t: 'cam', dx: -16, dy: -6, dur: 0.9, label: '镜头推向阵眼' },
+        { t: 'zone', name: '守宫大阵', lit: 0.85, label: '守宫大阵亮起' },
+        { t: 'say', li: [4], label: '妖族在攻山' },
+        { t: 'actor', who: 'hanli2', show: true, x: 140, y: 112, dir: -1, label: '大长老从阵眼后转出来' },
+        { t: 'say', li: [5], label: '道友袖里那口鼎，借我一用' },
+        { t: 'say', li: [6], label: '借这个字，从来不还' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
+      ]
+    },
+    xiaoji_out: {
+      canon: '原著第七卷·大晋篇（小极宫收尾：宫塌半边，冰窟裂开，十级冰凤冲出盘旋一圈即去；'
+        + '传送阵仍在，通往虚天殿，一坐三百年）。收尾五句直接读 MAP_STORIES.xiaoji_out。',
+      title: '小极宫 · 冰凤出世',
+      opaque: '#0e1a20',
+      tone: 'cave',
+      zones: XJ_ZONES,
+      actors: [
+        { id: 'hanli', x: -40, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        { id: 'bingfeng', x: 120, y: 44, dir: -1, spr: 'bingfeng', scale: 2.40, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '塌了半边的冰窟' },
+        { t: 'say', li: [0], label: '宫塌半边，冰窟裂开' },
+        { t: 'actor', who: 'bingfeng', show: true, x: 120, y: 44, dir: -1, label: '十级冰凤冲出来' },
+        { t: 'walk', who: 'bingfeng', to: [40, 30], speed: 70, dur: 1.4, label: '在冰窟里盘了一圈' },
+        { t: 'say', li: [1], label: '冷冷看了他一眼，没有落地' },
+        { t: 'act', who: 'bingfeng', anim: 'gaze', dir: -1, dur: 0.9, label: '冰凤低头看他' },
+        { t: 'say', li: [2], label: '不是此刻' },
+        { t: 'say', li: [3], label: '传送阵还在，通往虚天殿' },
+        { t: 'cam', dx: 24, dy: -10, dur: 1.0, label: '镜头跟着冰凤往上' },
+        { t: 'say', li: [4], label: '这一坐，就是三百年' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 1.0, label: '韩立朝阵眼一揖' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
       ]
     },
     wagang: {
