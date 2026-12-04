@@ -147,6 +147,27 @@
     { kind: 'mist',    x: -420, y: 60,   w: 1000, h: 160, tint: '200,220,230', a: 0.08, name: '内海薄雾' }
   ];
 
+  // 乱星海·天星城外街：青竹小轩一间铺面，前头卖符箓法器，后院埋着天雷竹。
+  // 开场八句直接读 MAP_STORIES.qingzhu。
+  var QZ_ZONES = [
+    { kind: 'ground',  x: -420, y: -378, w: 1000, h: 1060, name: '天星城外街' },
+    { kind: 'paved',   x: -420, y: 20,   w: 1000, h: 820,  speed: 0.99, name: '外街青石' },
+    { kind: 'wall',    x: -420, y: -378, w: 1000, h: 390,  name: '临街砖墙' },
+    { kind: 'shed',    x: -180, y: -210, w: 250,  h: 100,  name: '青竹小轩铺面' },
+    { kind: 'banner',  x: -20,  y: -255, w: 46,   h: 160,  red: true, name: '青竹小轩招子' },
+    { kind: 'table',   x: -220, y: 70,   w: 130,  h: 40,   block: true, name: '铺面柜台' },
+    { kind: 'stall',   x: 60,   y: 115,  w: 90,   h: 56,   block: true, name: '符箓货架' },
+    { kind: 'crate',   x: -70,  y: 190,  w: 90,   h: 34,   name: '法器木箱' },
+    { kind: 'crate',   x: 130,  y: 190,  w: 80,   h: 34,   name: '待发的货箱' },
+    { kind: 'bamboo',  x: 150,  y: -120, w: 90,   h: 260,  speed: 0.84, name: '后院金雷竹' },
+    { kind: 'reeds',   x: 145,  y: 30,   w: 100,  h: 110,  a: 0.85, col: 'rgba(196,224,158,.85)', name: '金雷竹新叶' },
+    { kind: 'lamp',    x: -220, y: -160, w: 220,  h: 60,   name: '檐下挂灯' },
+    { kind: 'herb',    x: -40,  y: 150,  w: 80,   h: 30,   name: '丹房药圃' },
+    { kind: 'stonelamp', x: -120, y: -40, w: 36,  h: 72,   name: '街口石灯·左' },
+    { kind: 'stonelamp', x: 120,  y: -30, w: 36,  h: 72,   name: '街口石灯·右' },
+    { kind: 'mist',    x: -420, y: 60,   w: 1000, h: 160,  tint: '150,140,120', a: 0.08, name: '街面浮尘' }
+  ];
+
   // 黄枫谷·下山岔道：林密路窄，陈巧倩倒在草里，陆师兄正在解储物袋。
   // 开场八句与收尾六句都直接读 MAP_STORIES.luxiong / luxiong_out，不另写台词。
   var LX_ZONES = [
@@ -805,6 +826,47 @@
         { t: 'say', li: [8], label: '竹子我收。门里的事，我不管' },
         { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 1.0, label: '一礼，算应下' },
         { t: 'fade', from: 0, to: 1, dur: 0.6, label: '收场' }
+      ]
+    },
+    qingzhu: {
+      canon: '第四卷结丹后：紫灵以妙音门名义长老之位留韩立于天星城，外街开青竹小轩，前铺卖符箓法器、后院设丹房。'
+        + '那截天雷竹以绿液浇养二十余年，养成万年金雷竹，锯七十二截炼成青竹蜂云剑（147 岁）。'
+        + '台词全读 MAP_STORIES.qingzhu。',
+      title: '天星城 · 青竹小轩',
+      opaque: '#141a14',
+      tone: 'dusk',
+      zones: QZ_ZONES,
+      actors: [
+        { id: 'hanli',  x: -130, y: 110, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'ziling', x: 20,   y: 110, dir: -1, spr: 'ziling', scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '天星城外街 · 铺面挂灯' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '街上人来人往' },
+        { t: 'say', li: [0], label: '木牌挂上：青竹小轩' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立看了看那块牌子' },
+        { t: 'say', li: [1], label: '名义长老的差事，就是把这间铺子开下去' },
+        { t: 'actor', who: 'ziling', show: true, x: 20, y: 110, dir: -1, label: '紫灵从街口进来' },
+        { t: 'say', li: [2], label: '铺子归你，货归我' },
+        { t: 'act', who: 'ziling', anim: 'point', dir: -1, dur: 0.9, label: '紫灵指了指柜台' },
+        { t: 'prop', x: -180, y: 62, n: 'order', s: 1.7, label: '柜台上压着一叠货单' },
+        { t: 'say', li: [3], label: '三根天雷竹，有一根过了万年' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.1, label: '韩立望向后院' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '二十年过去' },
+        { t: 'actor', who: 'ziling', show: false, label: '紫灵已不在铺里' },
+        { t: 'actor', who: 'hanli', x: 60, y: 110, dir: 1, label: '韩立站在后院门口' },
+        { t: 'cam', dx: 150, dy: 0, dur: 1.0, label: '镜头移向后院' },
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '丹房灯还亮着' },
+        { t: 'say', li: [4], label: '铺子开了二十余年' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '看着街上的人' },
+        { t: 'say', li: [5], label: '入世也是修行' },
+        { t: 'walk', who: 'hanli', to: [150, 110], speed: 54, dur: 1.4, label: '走到后院竹前' },
+        { t: 'prop', x: 150, y: 66, n: 'bottle', s: 1.7, label: '手里那瓶绿液' },
+        { t: 'say', li: [6], label: '天雷竹成了金雷竹' },
+        { t: 'act', who: 'hanli', anim: 'pour', dir: 1, dur: 1.0, label: '最后一滴绿液浇下去' },
+        { t: 'say', li: [7], label: '青竹蜂云剑，七十二口' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.9, label: '韩立握了握拳' },
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '收场' }
       ]
     },
     wagang: {
