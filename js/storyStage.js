@@ -276,6 +276,27 @@
     { kind: 'mist',    x: -420, y: 60,   w: 1000, h: 200, tint: '204,214,212', a: 0.10, name: '贴地雾气' }
   ];
 
+  // 天南·云梦山 落云宗山门：云台石地、山门石柱、护宗旗。
+  // 两名元婴后期在此压宗，韩立只站了一场；开场五句与收尾六句都直接读
+  // MAP_STORIES.luoyun2 / luoyun2_out，不另写台词。
+  var L2_ZONES = [
+    { kind: 'rampart',  x: -420, y: -378, w: 1000, h: 420, name: '落云宗山门墙' },
+    { kind: 'paved',    x: -420, y: 30,   w: 1000, h: 840, speed: 0.98, name: '山门云台石地' },
+    { kind: 'stoneDoor', x: 20,  y: -160, w: 140,  h: 210, pale: true, block: true, name: '落云宗山门' },
+    { kind: 'post',     x: -190, y: -90,  w: 26,   h: 160, block: true, name: '山门石柱·左' },
+    { kind: 'post',     x: 190,  y: -90,  w: 26,   h: 160, block: true, name: '山门石柱·右' },
+    { kind: 'banner',   x: -160, y: -230, w: 50,   h: 185, red: true, name: '落云宗旗·左' },
+    { kind: 'banner',   x: 150,  y: -230, w: 50,   h: 185, red: true, name: '落云宗旗·右' },
+    { kind: 'stonelamp', x: -150, y: -40, w: 36,   h: 78,  name: '云台石灯·左' },
+    { kind: 'stonelamp', x: 120,  y: -40, w: 36,   h: 78,  name: '云台石灯·右' },
+    { kind: 'boulder',  x: -360, y: 90,   w: 130,  h: 70,  seed: 6, name: '云台断石·左' },
+    { kind: 'boulder',  x: 200,  y: 160,  w: 120,  h: 66,  seed: 9, name: '云台断石·右' },
+    { kind: 'pine',     x: -400, y: -330, w: 200,  h: 290, one: true, name: '山门老松·左' },
+    { kind: 'pine',     x: 300,  y: -320, w: 180,  h: 270, one: true, name: '山门老松·右' },
+    { kind: 'mist',     x: -420, y: -378, w: 1000, h: 500, tint: '188,202,204', a: 0.18, name: '云梦山云气' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 170, tint: '204,214,212', a: 0.09, name: '云台薄雾' }
+  ];
+
   // 黄枫谷·下山岔道：林密路窄，陈巧倩倒在草里，陆师兄正在解储物袋。
   // 开场八句与收尾六句都直接读 MAP_STORIES.luxiong / luxiong_out，不另写台词。
   var LX_ZONES = [
@@ -1184,6 +1205,73 @@
         { t: 'act', who: 'hanli', anim: 'fist', dir: 1, dur: 0.9, label: '韩立收剑' },
         { t: 'say', li: [4], label: '浓雾重新合上，从外头看再寻常不过' },
         { t: 'say', li: [5], label: '往后这里，就是我的洞府了' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
+      ]
+    },
+    luoyun2: {
+      canon: '原著第六卷·天南篇（落云宗立威）：鸾鸣门双修夫妇与至阳上人两名元婴后期联手压落云宗，'
+        + '韩立自星宫归来，只站了一场，把落云宗的天南第一门之名立住。台词全读 MAP_STORIES.luoyun2。',
+      title: '天南 · 落云宗山门',
+      opaque: '#151b18',
+      tone: 'day',
+      zones: L2_ZONES,
+      actors: [
+        { id: 'hanli',    x: -120, y: 110, dir: 1,  spr: 'hanli',    scale: 2.30, show: true },
+        { id: 'zhiyang',  x: 30,   y: 110, dir: -1, spr: 'zhiyang',  scale: 2.35, show: true },
+        { id: 'luanming', x: 150,  y: 110, dir: -1, spr: 'luanming', scale: 2.35, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '落云宗山门 · 云台' },
+        { t: 'weather', kind: 'mist', speed: 0.86, label: '云梦山的云压得很低' },
+        { t: 'say', li: [0], label: '两个元婴后期站在云台上' },
+        { t: 'act', who: 'zhiyang', anim: 'point', dir: -1, dur: 1.0, label: '至阳上人抬手点向山门' },
+        { t: 'say', li: [1], label: '「也该让让了」' },
+        { t: 'act', who: 'luanming', anim: 'guard', dir: -1, dur: 0.9, label: '双修夫妇一攻一守' },
+        { t: 'say', li: [2], label: '一个守，一个攻' },
+        { t: 'cam', dx: 34, dy: 0, dur: 1.0, label: '镜头压向云台' },
+        { t: 'walk', who: 'hanli', to: [-30, 110], speed: 44, dur: 1.4, label: '韩立往前站了一步' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立抬眼' },
+        { t: 'say', li: [3], label: '「他们两个加起来，不如我一个」' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.9, label: '韩立握了一下拳' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '云台上的风停了' },
+        { t: 'say', li: [4], label: '风停了' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
+      ]
+    },
+    luoyun2_out: {
+      canon: '原著第六卷·天南篇（立威之后）：一人退走、一人拱手；韩立回身，南宫婉自冰壁中醒来，'
+        + '此时距其被封已近百年。台词全读 MAP_STORIES.luoyun2_out。',
+      title: '天南 · 落云宗山门',
+      opaque: '#151b18',
+      tone: 'day',
+      zones: L2_ZONES.concat([
+        { kind: 'icestatue', x: -190, y: -80, w: 120, h: 190, a: 0.9, name: '南宫婉·冰壁' }
+      ]),
+      actors: [
+        { id: 'hanli',      x: -40,  y: 110, dir: 1,  spr: 'hanli',      scale: 2.30, show: true },
+        { id: 'zhiyang',    x: 90,   y: 110, dir: -1, spr: 'zhiyang',    scale: 2.35, show: true },
+        { id: 'luanming',   x: 160,  y: 110, dir: -1, spr: 'luanming',   scale: 2.35, show: true },
+        { id: 'nangongwan', x: -130, y: 110, dir: 1,  spr: 'nangongwan', scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '云台上的风还没起' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '一场打完，云散了' },
+        { t: 'walk', who: 'luanming', to: [330, 110], speed: 105, dur: 1.6, label: '鸾鸣门的人先下山' },
+        { t: 'actor', who: 'luanming', show: false, label: '那道影子出了山门' },
+        { t: 'say', li: [0], label: '一个走了，另一个站着' },
+        { t: 'act', who: 'zhiyang', anim: 'fist', dir: -1, dur: 1.0, label: '至阳上人拱手' },
+        { t: 'cam', dx: 26, dy: -4, dur: 1.0, label: '镜头移向韩立' },
+        { t: 'say', li: [1], label: '天南第一门，落云宗担得起' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 1.0, label: '韩立看向山门后' },
+        { t: 'say', li: [2], label: '该出来了' },
+        { t: 'walk', who: 'hanli', to: [-52, 110], speed: 52, dur: 1.5, label: '韩立走到冰壁前' },
+        { t: 'say', li: [3], label: '冰里的那个人睁开眼' },
+        { t: 'zone', name: '南宫婉·冰壁', show: false, label: '冰壁自内裂开' },
+        { t: 'actor', who: 'nangongwan', show: true, x: -130, y: 110, dir: 1, label: '南宫婉从冰里走出来' },
+        { t: 'act', who: 'nangongwan', anim: 'gaze', dir: 1, dur: 1.1, label: '她看着韩立' },
+        { t: 'say', li: [4], label: '「……你又老了」' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: -1, dur: 0.9, label: '韩立笑了一下' },
+        { t: 'say', li: [5], label: '修仙的人，老得很慢' },
         { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
       ]
     },
