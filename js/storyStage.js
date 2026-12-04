@@ -713,6 +713,51 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.34, top: '40,26,52', bot: '8,6,10', name: '黑山压光' }
   ];
 
+  // 灵界·广寒界：寒气三千年不散，寒玉台前一具青铜傀儡，守着一界的灵药与万妙丹；
+  // 关在界里三年，出关时本体与第二元婴一齐到炼虚后期。开场七句读 MAP_STORIES.guanghan，
+  // 收尾五句读 guanghan_out。
+  var GH_ZONES = [
+    { kind: 'cavern',    x: -420, y: -420, w: 1000, h: 980, ceil: 300, seed: 6, name: '广寒界冰穹' },
+    { kind: 'paved',     x: -420, y: 40,  w: 1000, h: 820, speed: 0.92, jade: true, name: '广寒界玉台' },
+    { kind: 'icestatue', x: -160, y: -200, w: 90,  h: 210, a: 0.94, name: '冰柱·左' },
+    { kind: 'icestatue', x: 220,  y: -190, w: 86,  h: 200, a: 0.94, name: '冰柱·右' },
+    { kind: 'boulder',   x: -330, y: 130,  w: 150, h: 76,  seed: 6,  pale: true, name: '冻石·左' },
+    { kind: 'boulder',   x: 190,  y: 150,  w: 140, h: 70,  seed: 10, pale: true, name: '冻石·右' },
+    { kind: 'stoneblock', x: -100, y: 20,  w: 220, h: 70,  name: '寒玉台' },
+    { kind: 'stonelamp', x: -260, y: -40, w: 36,  h: 76,  name: '冰灯·左' },
+    { kind: 'stonelamp', x: 240,  y: -40, w: 36,  h: 76,  name: '冰灯·右' },
+    { kind: 'spiritburst', x: -60, y: -80, w: 190, h: 150, a: 0, hidden: true, name: '傀儡幽蓝' },
+    { kind: 'rack',      x: -190, y: 20,  w: 96,  h: 46, hidden: true, name: '药架·左' },
+    { kind: 'rack',      x: 130,  y: 20,  w: 96,  h: 46, hidden: true, name: '药架·右' },
+    { kind: 'array',     x: -160, y: 80,  w: 320, h: 190, lit: 0, hidden: true, name: '跨大陆传送阵' },
+    { kind: 'spiritburst', x: -140, y: -60, w: 280, h: 240, a: 0, hidden: true, name: '传送白光' },
+    { kind: 'mist',      x: -420, y: 60,  w: 1000, h: 270, tint: '198,220,232', a: 0.16, name: '界中寒气' },
+    { kind: 'mist',      x: -420, y: 260, w: 1000, h: 120, tint: '186,206,220', a: 0.09, name: '贴地霜气' },
+    { kind: 'duskmask',  x: -420, y: -378, w: 1000, h: 1060, a: 0.16, top: '120,146,166', bot: '22,30,38', name: '寒气压光' }
+  ];
+
+  // 灵界·圣岛 灵皇大比擂场：百族的旗围着石台，台上只认胜负，不认来历。
+  // 开场四句读 MAP_STORIES.linghuang，收尾四句读 linghuang_out。
+  var LH_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, speed: 0.96, name: '圣岛石坪' },
+    { kind: 'paved',    x: -420, y: 40,   w: 1000, h: 820,  speed: 0.99, name: '擂台青石' },
+    { kind: 'rampart',  x: -420, y: -378, w: 1000, h: 320,  name: '擂台看台' },
+    { kind: 'banner',   x: -160, y: -300, w: 52,   h: 190,  red: true,  name: '百族旗·赤' },
+    { kind: 'banner',   x: -40,  y: -310, w: 52,   h: 190,  dark: true, name: '百族旗·墨' },
+    { kind: 'banner',   x: 80,   y: -300, w: 52,   h: 190,  red: true,  name: '百族旗·朱' },
+    { kind: 'banner',   x: 200,  y: -310, w: 52,   h: 190,  dark: true, name: '百族旗·玄' },
+    { kind: 'post',     x: -190, y: -100, w: 26,   h: 160,  block: true, name: '擂台石柱·左' },
+    { kind: 'post',     x: 190,  y: -100, w: 26,   h: 160,  block: true, name: '擂台石柱·右' },
+    { kind: 'stonelamp', x: -260, y: -40, w: 36,  h: 76,   name: '看台石灯·左' },
+    { kind: 'stonelamp', x: 250,  y: -40, w: 36,  h: 76,   name: '看台石灯·右' },
+    { kind: 'table',    x: -90,  y: 190,  w: 120,  h: 38,   block: true, name: '台边石案' },
+    { kind: 'boulder',  x: -340, y: 150,  w: 150,  h: 76,   seed: 5, name: '看台碎石·左' },
+    { kind: 'boulder',  x: 210,  y: 170,  w: 140,  h: 70,   seed: 9, name: '看台碎石·右' },
+    { kind: 'spiritburst', x: 60, y: -60, w: 200, h: 170,  a: 0, hidden: true, name: '灵光' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 170,  tint: '206,212,214', a: 0.10, name: '圣岛云气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.12, top: '140,142,140', bot: '44,46,44', name: '擂台压光' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -3389,6 +3434,149 @@
         { t: 'zone', name: '山头紫气', show: true, a: 0.32, label: '像有人在那里睁开了眼' },
         { t: 'cam', dx: -10, dy: -6, dur: 1.0, label: '镜头甩向山脉另一头' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    guanghan: {
+      canon: '原著灵界篇（持广寒令入广寒界，寒气三千年不散，走了半里眉毛就结霜；'
+        + '寒玉台前一具青铜色的通灵傀儡缓缓站起，关节干涩作响，还有神智；'
+        + '它说过了这一关，界里的东西随你搬；寒气骤紧，傀儡双眼亮起两点幽蓝）。'
+        + '开场七句直接读 MAP_STORIES.guanghan。',
+      title: '广寒界 · 通灵傀儡',
+      opaque: '#2c3a46',
+      tone: 'cave',
+      zones: GH_ZONES,
+      actors: [
+        { id: 'hanli',    x: -140, y: 118, dir: 1,  spr: 'hanli',   scale: 2.30, show: true },
+        // 通灵傀儡：青铜色，比人高出一头，立在寒玉台前
+        { id: 'guanghan', x: 60,   y: 110, dir: -1, spr: 'guanghan', scale: 4.20, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '广寒界 · 界门内' },
+        { t: 'weather', kind: 'snow', speed: 0.90, label: '寒气不是冷，是往骨头缝里钻' },
+        { t: 'say', li: [0], label: '走了半里，眉毛上已结了霜' },
+        { t: 'cam', dx: 12, dy: -6, dur: 1.0, label: '镜头扫过冰穹' },
+        { t: 'say', li: [1], label: '三千年不散的寒气' },
+        { t: 'walk', who: 'hanli', to: [-60, 118], speed: 48, dur: 1.4, label: '他往寒玉台走' },
+        { t: 'zone', name: '傀儡幽蓝', show: true, a: 0.35, label: '寒玉台前亮起一点幽蓝' },
+        { t: 'actor', who: 'guanghan', show: true, x: 60, y: 110, dir: -1, label: '青铜傀儡缓缓站起' },
+        { t: 'say', li: [2], label: '关节转动时发出干涩的响声' },
+        { t: 'say', li: [3], label: '又有人持令而来' },
+        { t: 'act', who: 'guanghan', anim: 'gaze', dir: -1, dur: 0.9, label: '傀儡抬眼' },
+        { t: 'say', li: [4], label: '它还有神智' },
+        { t: 'zone', name: '傀儡幽蓝', a: 0.62, label: '寒气骤然收紧' },
+        { t: 'say', li: [5], label: '过了我这一关，界里的东西随你搬' },
+        { t: 'zone', name: '界中寒气', a: 0.34, label: '满界的寒气压下来' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 0.9, label: '韩立横剑在手' },
+        { t: 'say', li: [6], label: '青铜傀儡的双眼亮起两点幽蓝' },
+        { t: 'zone', name: '傀儡幽蓝', a: 0.85, label: '两点幽蓝亮到极处' },
+        { t: 'cam', dx: 6, dy: -4, dur: 1.0, label: '镜头压向寒玉台' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    guanghan_out: {
+      canon: '原著灵界篇（傀儡碎了，最后一缕神智散在寒气里；殿后是满界的灵药，'
+        + '玉台上躺着一枚万妙丹；他在寒玉台上坐了三年，把太乙青山与两卷炼神诀一并收了，'
+        + '出关时本体与第二元婴一齐立到炼虚后期巅峰；跨大陆传送阵在白光里亮起，'
+        + '阵的另一头是风元大陆）。收尾五句直接读 MAP_STORIES.guanghan_out。',
+      title: '广寒界 · 万妙丹',
+      opaque: '#2a3844',
+      tone: 'cave',
+      zones: GH_ZONES,
+      actors: [
+        { id: 'hanli',    x: -140, y: 118, dir: 1,  spr: 'hanli',   scale: 2.30, show: true },
+        { id: 'guanghan', x: 60,   y: 110, dir: -1, spr: 'guanghan', scale: 4.20, rot: 1.5, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '寒玉台前' },
+        { t: 'weather', kind: 'snow', speed: 0.86, label: '寒气还没散' },
+        { t: 'say', li: [0], label: '傀儡碎了，最后一缕神智散在寒气里' },
+        { t: 'zone', name: '傀儡幽蓝', a: 0.14, label: '幽蓝只剩一点余烬' },
+        { t: 'prop', clear: true, label: '台前的碎屑扫开' },
+        { t: 'prop', x: 20, y: 150, n: 'stone', s: 1.4, label: '傀儡的碎片·一' },
+        { t: 'prop', x: 80, y: 162, n: 'stone', s: 1.1, label: '傀儡的碎片·二' },
+        { t: 'say', li: [1], label: '万妙丹。太乙青山。还有那两卷炼神诀' },
+        { t: 'zone', name: '药架·左', show: true, label: '殿后一排药架' },
+        { t: 'zone', name: '药架·右', show: true, label: '另一排药架' },
+        { t: 'prop', x: 40, y: 40, n: 'pill', s: 1.6, label: '玉台上躺着一枚万妙丹' },
+        { t: 'walk', who: 'hanli', to: [0, 48], speed: 48, dur: 1.2, label: '他走上寒玉台' },
+        { t: 'act', who: 'hanli', anim: 'lift', dir: 1, dur: 0.9, label: '把万妙丹拾在掌心' },
+        { t: 'say', li: [2], label: '他在寒玉台上坐了三年' },
+        { t: 'prop', clear: true, label: '丹药与碎片都收起来' },
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, dur: 2.0, hold: true, label: '就着寒气闭关三年' },
+        { t: 'say', li: [3], label: '炼虚后期。再往上一步是合体' },
+        { t: 'zone', name: '药架·左', show: false, label: '界里的灵药都搬空了' },
+        { t: 'zone', name: '药架·右', show: false, label: '另一排也空了' },
+        { t: 'zone', name: '跨大陆传送阵', show: true, lit: 0.40, label: '跨大陆传送阵铺开' },
+        { t: 'say', li: [4], label: '传送阵在白光里亮起' },
+        { t: 'zone', name: '跨大陆传送阵', lit: 1, label: '整座阵全亮' },
+        { t: 'zone', name: '传送白光', show: true, a: 0.65, label: '白光罩住他' },
+        { t: 'cam', dx: 10, dy: -6, dur: 1.0, label: '镜头抬向阵心' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    linghuang: {
+      canon: '原著灵界篇（灵皇大比在圣岛擂场，四周插满百族的旗；台上没有规矩，只有胜负；'
+        + '妖修先拿人族的名分开涮，擂主一道灵光直取面门）。'
+        + '开场四句直接读 MAP_STORIES.linghuang。',
+      title: '圣岛 · 灵皇大比',
+      opaque: '#4a4c48',
+      tone: 'day',
+      zones: LH_ZONES,
+      actors: [
+        { id: 'hanli',     x: -150, y: 118, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        // 妖修：台下先开涮的那一个
+        { id: 'yaoxiu',    x: 40,   y: 112, dir: -1, spr: 'yecha', scale: 2.28, show: false },
+        // 擂主·灵将：这一场打到 boss 身上的那位
+        { id: 'lingjiang', x: 150,  y: 110, dir: -1, spr: 'neimen', scale: 2.90, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '圣岛 · 擂场' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '四周围着百族的旗' },
+        { t: 'say', li: [0], label: '擂场四周围着百族的旗' },
+        { t: 'cam', dx: 14, dy: -6, dur: 1.0, label: '镜头扫过看台' },
+        { t: 'say', li: [1], label: '人族的名分，都是靠嘴争的' },
+        { t: 'actor', who: 'yaoxiu', show: true, x: 40, y: 112, dir: -1, label: '妖修在台边开口' },
+        { t: 'act', who: 'yaoxiu', anim: 'taunt', dir: -1, dur: 0.9, label: '妖修朝台上抬了抬下巴' },
+        { t: 'say', li: [2], label: '台上只认胜负' },
+        { t: 'actor', who: 'lingjiang', show: true, x: 150, y: 110, dir: -1, label: '擂主站上台心' },
+        { t: 'zone', name: '灵光', show: true, a: 0.40, label: '一道灵光聚在擂主指间' },
+        { t: 'say', li: [3], label: '擂主先动，一道灵光直取面门' },
+        { t: 'act', who: 'lingjiang', anim: 'point', dir: -1, dur: 0.9, label: '擂主抬手一指' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 0.9, label: '韩立横剑挡下' },
+        { t: 'walk', who: 'hanli', to: [-90, 118], speed: 52, dur: 1.2, label: '他踏上擂台' },
+        { t: 'zone', name: '灵光', a: 0.72, label: '灵光直取面门' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头压向台心' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    linghuang_out: {
+      canon: '原著灵界篇（擂主倒下，四周静了一瞬，接着压不住的议论声；'
+        + '圣岛使者只说了四个字：名分，有了；他把剑收回鞘里，没看台下的旗）。'
+        + '收尾四句直接读 MAP_STORIES.linghuang_out。',
+      title: '圣岛 · 擂主已下',
+      opaque: '#46484a',
+      tone: 'day',
+      zones: LH_ZONES,
+      actors: [
+        { id: 'hanli',     x: -90,  y: 118, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        { id: 'lingjiang', x: 150,  y: 110, dir: -1, spr: 'neimen', scale: 2.90, rot: 1.5, show: true },
+        { id: 'shizhe',    x: 30,   y: 112, dir: -1, spr: 'hermit', scale: 2.26, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '擂场 · 胜负已分' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '台上只剩他一个人站着' },
+        { t: 'say', li: [0], label: '擂主倒下去的时候，四周静了一瞬' },
+        { t: 'zone', name: '灵光', a: 0.12, label: '灵光散成一线' },
+        { t: 'say', li: [1], label: '名分，有了' },
+        { t: 'actor', who: 'shizhe', show: true, x: 30, y: 112, dir: -1, label: '圣岛使者上台' },
+        { t: 'act', who: 'shizhe', anim: 'bow', dir: -1, dur: 0.9, label: '使者拱了拱手' },
+        { t: 'say', li: [2], label: '名分这种东西，打出来比求来快' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 0.9, label: '他看向台下的旗' },
+        { t: 'say', li: [3], label: '他把剑收回鞘里，没看台下的旗' },
+        { t: 'actor', who: 'hanli', act: '', label: '收剑入鞘' },
+        { t: 'zone', name: '灵光', show: false, label: '最后一点灵光灭尽' },
+        { t: 'cam', dx: -10, dy: -6, dur: 1.0, label: '镜头退到看台上' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
       ]
     },
     wagang: {
