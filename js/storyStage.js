@@ -647,6 +647,49 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.26, top: '30,36,48', bot: '8,10,12', name: '地渊夜色' }
   ];
 
+  // 灵界·地渊 冥河之地：河上没有船，只有一层浮着的黑雾，雾里伸着手；
+  // 元瑶在雾边等他，破禁、取物、布转轮聚阴阵，阵成拔掉四合体老妖下的印记，
+  // 黑雾一卷，再睁眼是青元子那间摆满药架的石室。
+  // 开场九句读 MAP_STORIES.minghe。
+  var MH_ZONES = [
+    { kind: 'cavern',   x: -420, y: -420, w: 1000, h: 900,  ceil: 320, seed: 9, name: '冥河穹顶' },
+    { kind: 'cavefloor', x: -420, y: 90, w: 1000, h: 740,  speed: 0.95, name: '冥河石岸' },
+    { kind: 'river',    x: -420, y: -260, w: 1000, h: 360, name: '冥河黑水' },
+    { kind: 'boulder',  x: -400, y: 120, w: 180,  h: 84,   seed: 6,  name: '岸边断石·左' },
+    { kind: 'boulder',  x: 230,  y: 150, w: 160,  h: 76,   seed: 12, name: '岸边断石·右' },
+    { kind: 'stele',    x: -300, y: 40,  w: 30,   h: 72,   name: '冥河古碑' },
+    { kind: 'reeds',    x: -420, y: 130, w: 1000, h: 90,   a: 0.20, name: '岸边枯苇' },
+    { kind: 'stoneDoor', x: 190, y: -140, w: 130, h: 190,  hidden: true, name: '冥河禁制石门' },
+    { kind: 'array',    x: -180, y: 60,  w: 300,  h: 180,  lit: 0, hidden: true, name: '转轮聚阴阵' },
+    { kind: 'spiritburst', x: -120, y: -40, w: 280, h: 230, a: 0, hidden: true, name: '印记拔除' },
+    { kind: 'mist',     x: -420, y: -140, w: 1000, h: 260, tint: '30,32,40', a: 0.44, name: '冥河黑雾' },
+    { kind: 'mist',     x: -420, y: 60,  w: 1000, h: 160,  tint: '80,90,110', a: 0.12, name: '岸边阴气' },
+    { kind: 'cavern',   x: -420, y: -420, w: 1000, h: 900, ceil: 280, seed: 4, hidden: true, name: '石室穹顶' },
+    { kind: 'cavefloor', x: -420, y: 10, w: 1000, h: 820,  speed: 0.96, hidden: true, name: '石室石地' },
+    { kind: 'table',    x: -250, y: 40,  w: 150,  h: 60,   hidden: true, name: '药架·左' },
+    { kind: 'table',    x: 90,   y: 40,  w: 150,  h: 60,   hidden: true, name: '药架·右' },
+    { kind: 'stonelamp', x: -140, y: -40, w: 36,  h: 76,   hidden: true, name: '石室石灯·左' },
+    { kind: 'stonelamp', x: 170,  y: -40, w: 36,  h: 76,   hidden: true, name: '石室石灯·右' },
+    { kind: 'duskmask', x: -420, y: -420, w: 1000, h: 1060, a: 0.42, top: '40,46,62', bot: '8,10,14', name: '河面无光' }
+  ];
+
+  // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
+  // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
+  // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
+  var HY_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, speed: 0.95, name: '黑隐山坡' },
+    { kind: 'boulder',  x: -420, y: -250, w: 400,  h: 320,  seed: 5,  name: '黑隐山壁·左' },
+    { kind: 'boulder',  x: 40,   y: -260, w: 400,  h: 330,  seed: 12, name: '黑隐山壁·右' },
+    { kind: 'stoneDoor', x: -60, y: -120, w: 130,  h: 200,  name: '山腹洞府石门' },
+    { kind: 'array',    x: -150, y: 50,  w: 280,  h: 170,  lit: 0.12, name: '灵脉剑阵' },
+    { kind: 'stonelamp', x: -230, y: -40, w: 36,  h: 76,   name: '洞府石灯·左' },
+    { kind: 'stonelamp', x: 150,  y: -40, w: 36,  h: 76,   name: '洞府石灯·右' },
+    { kind: 'spiritburst', x: -140, y: -120, w: 300, h: 260, a: 0, hidden: true, name: '玄天果实光' },
+    { kind: 'mist',     x: -420, y: 60,  w: 1000, h: 190,  tint: '170,178,190', a: 0.10, name: '山岚' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0, hidden: true, top: '190,62,52', bot: '54,18,16', name: '血云' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.16, top: '96,104,116', bot: '34,40,46', name: '山头压光' }
+  ];
+
   // 天南·云梦山 落云宗山门：云台石地、山门石柱、护宗旗。
   // 两名元婴后期在此压宗，韩立只站了一场；开场五句与收尾六句都直接读
   // MAP_STORIES.luoyun2 / luoyun2_out，不另写台词。
@@ -3036,6 +3079,149 @@
         { t: 'act', who: 'hanli', anim: 'bow', dir: -1, dur: 1.0, label: '他跟了上去' },
         { t: 'walk', who: 'hanli', to: [80, 118], speed: 46, dur: 1.2, label: '两人一前一后出谷' },
         { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    minghe: {
+      canon: '原著灵界篇（木青要去的是冥河；河上没有船，只有一层浮着的黑雾，雾里伸着手。'
+        + '元瑶在雾边等他，说清脱身的法子：破禁、取物、布转轮聚阴阵，一步都不能错。'
+        + '禁制一层层破开，冥河水翻上来把追兵隔在岸那边；阵成，四合体老妖下的印记'
+        + '像烧红的针被抽出去。黑雾一卷，再睁眼是青元子的石室，架上全是药）。'
+        + '开场九句直接读 MAP_STORIES.minghe。',
+      title: '冥河之地 · 转轮聚阴阵',
+      opaque: '#2a3038',
+      tone: 'cave',
+      zones: MH_ZONES,
+      actors: [
+        { id: 'hanli',   x: -180, y: 118, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        // 元瑶：在雾边等他的那一个
+        { id: 'yuanyao', x: 20,   y: 116, dir: -1, spr: 'yuanyao', scale: 2.26, show: false },
+        // 雾里伸出来的手：两道贴地的影子
+        { id: 'ghost1',  x: -300, y: 104, dir: 1,  spr: 'assassin', scale: 2.10, show: false },
+        { id: 'ghost2',  x: 120,  y: 100, dir: -1, spr: 'assassin', scale: 2.05, show: false },
+        // 青元子：半透明的人影，坐在药架后
+        { id: 'qingyuan', x: 60,  y: 112, dir: -1, spr: 'hermit', scale: 2.30, show: false, ghost: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '地渊 · 冥河' },
+        { t: 'weather', kind: 'mist', speed: 0.90, label: '河上浮着黑雾' },
+        { t: 'say', li: [0], label: '河上没有船' },
+        { t: 'zone', name: '冥河黑雾', a: 0.58, label: '雾贴着水皮压过来' },
+        { t: 'actor', who: 'ghost1', show: true, x: -300, y: 104, dir: 1, label: '雾里伸出一只手' },
+        { t: 'actor', who: 'ghost2', show: true, x: 120, y: 100, dir: -1, label: '另一侧也有' },
+        { t: 'say', li: [1], label: '谁都揣着自己的算盘' },
+        { t: 'actor', who: 'yuanyao', show: true, x: 20, y: 116, dir: -1, label: '元瑶在雾边等他' },
+        { t: 'act', who: 'yuanyao', anim: 'bow', dir: -1, dur: 0.9, label: '她把脱身的法子低声说了一遍' },
+        { t: 'say', li: [2], label: '破禁、取物、布阵，一步都不能错' },
+        { t: 'walk', who: 'hanli', to: [-120, 118], speed: 50, dur: 1.2, label: '往禁制那边走' },
+        { t: 'zone', name: '冥河禁制石门', show: true, label: '河底立着一道禁制石门' },
+        { t: 'say', li: [3], label: '转轮聚阴阵' },
+        { t: 'zone', name: '冥河禁制石门', broken: true, label: '禁制一层层破开' },
+        { t: 'prop', x: 150, y: 96, n: 'jade', s: 1.2, label: '禁里的东西到手' },
+        { t: 'say', li: [4], label: '冥河水翻上来，把追兵隔在岸那边' },
+        { t: 'zone', name: '转轮聚阴阵', show: true, lit: 0.35, label: '阵纹从他脚底铺开' },
+        { t: 'act', who: 'hanli', anim: 'seal', dir: 1, dur: 1.2, label: '双手结印' },
+        { t: 'say', li: [5], label: '阵光起时，印记被抽出去' },
+        { t: 'zone', name: '转轮聚阴阵', lit: 1, label: '整座阵全亮' },
+        { t: 'zone', name: '印记拔除', show: true, a: 0.65, label: '身上的印记浮出来' },
+        { t: 'act', who: 'hanli', anim: 'writhe', dir: 1, dur: 1.2, label: '像一根烧红的针被抽走' },
+        { t: 'say', li: [6], label: '成了。走。' },
+        { t: 'zone', name: '冥河黑雾', a: 1, label: '黑雾忽然一卷' },
+        { t: 'actor', who: 'yuanyao', show: false, label: '元瑶还留在雾边' },
+        { t: 'actor', who: 'ghost1', show: false, label: '雾里的手隐去' },
+        { t: 'actor', who: 'ghost2', show: false, label: '另一只也隐去' },
+        { t: 'zone', name: '冥河黑水', show: false, label: '河不见了' },
+        { t: 'zone', name: '冥河石岸', show: false, label: '石岸不见了' },
+        { t: 'zone', name: '岸边断石·左', show: false, label: '断石隐去' },
+        { t: 'zone', name: '岸边断石·右', show: false, label: '断石隐去' },
+        { t: 'zone', name: '冥河古碑', show: false, label: '古碑隐去' },
+        { t: 'zone', name: '岸边枯苇', show: false, label: '枯苇隐去' },
+        { t: 'zone', name: '冥河禁制石门', show: false, label: '石门隐去' },
+        { t: 'zone', name: '转轮聚阴阵', show: false, label: '阵光隐去' },
+        { t: 'zone', name: '印记拔除', show: false, label: '印记散尽' },
+        { t: 'zone', name: '冥河黑雾', a: 0, label: '黑雾散开' },
+        { t: 'zone', name: '岸边阴气', a: 0, label: '阴气散了' },
+        { t: 'zone', name: '石室穹顶', show: true, label: '再睁眼是一间石室' },
+        { t: 'zone', name: '石室石地', show: true, label: '脚下是石室地面' },
+        { t: 'zone', name: '药架·左', show: true, label: '架上全是药' },
+        { t: 'zone', name: '药架·右', show: true, label: '另一排药架' },
+        { t: 'zone', name: '石室石灯·左', show: true, label: '石灯·左' },
+        { t: 'zone', name: '石室石灯·右', show: true, label: '石灯·右' },
+        { t: 'zone', name: '河面无光', a: 0, label: '河上的黑气退尽' },
+        { t: 'say', li: [7], label: '黑雾一卷，再睁眼是石室' },
+        { t: 'actor', who: 'qingyuan', show: true, x: 60, y: 112, dir: -1, label: '药架后坐着一个半透明的人影' },
+        { t: 'say', li: [8], label: '能从冥河爬出来的，不多' },
+        { t: 'cam', dx: 12, dy: -6, dur: 1.0, label: '镜头收到药架上' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    heiyin: {
+      canon: '原著灵界篇（黑隐山脉的风里有铁腥味，这片半岛他住了百年，山腹里埋着金雷竹；'
+        + '种剑百年等的就是今日，储物袋里那枚棍状果实自行飞起，墨绿纹路一层层亮；'
+        + '山外天色忽然压低，血云从四面聚来，云里翻着妖兽、异族、飞灵人的影子；'
+        + '血云中央浮出一枚血色符文，照着果实顶门压下来）。'
+        + '开场七句直接读 MAP_STORIES.heiyin。',
+      title: '黑隐山脉 · 玄天果实',
+      opaque: '#5a6258',
+      tone: 'day',
+      zones: HY_ZONES,
+      actors: [
+        { id: 'hanli', x: -120, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '黑隐山脉 · 山头' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '风里有铁腥味' },
+        { t: 'say', li: [0], label: '这片半岛他住了百年' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '他往山腹看了一眼' },
+        { t: 'say', li: [1], label: '种剑百年，等的就是今日' },
+        { t: 'zone', name: '玄天果实光', show: true, a: 0.45, label: '果实自行飞起' },
+        { t: 'prop', x: 20, y: 40, n: 'ore', s: 2.2, label: '悬在半空的果实' },
+        { t: 'say', li: [2], label: '果皮上的墨绿纹路一层层亮起来' },
+        { t: 'act', who: 'hanli', anim: 'point', dir: 1, dur: 0.9, label: '韩立抬手' },
+        { t: 'say', li: [3], label: '绿液催了几百年' },
+        { t: 'zone', name: '玄天果实光', a: 0.70, label: '果实的光压不住' },
+        { t: 'say', li: [4], label: '血色云气从四面聚来' },
+        { t: 'zone', name: '血云', show: true, a: 0.20, label: '天上压低一片血云' },
+        { t: 'zone', name: '山头压光', a: 0.30, label: '山头暗下来' },
+        { t: 'say', li: [5], label: '血祭' },
+        { t: 'zone', name: '血云', a: 0.34, label: '云里翻着扭曲的影子' },
+        { t: 'zone', name: '灵脉剑阵', lit: 0.55, label: '山腹里的剑阵跟着亮' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 0.9, label: '韩立挡在果实前' },
+        { t: 'say', li: [6], label: '血色符文照着果实顶门压来' },
+        { t: 'zone', name: '血云', a: 0.48, label: '符文压到顶门' },
+        { t: 'zone', name: '玄天果实光', a: 1, label: '果实亮到极处' },
+        { t: 'cam', dx: 12, dy: -8, dur: 1.0, label: '镜头压向果实' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    heiyin_out: {
+      canon: '原著灵界篇（符文碎成血雾，果实已不在原处，只剩一柄巴掌长的小剑，剑身无光；'
+        + '玄天斩灵剑自己认了主；远处的血云还在聚，更多影子从海里、从天上赶来；'
+        + '他一步踏空，身后裂开一道空间缝隙，再睁眼时风里全是咸味）。'
+        + '收尾五句直接读 MAP_STORIES.heiyin_out。',
+      title: '黑隐山脉 · 玄天斩灵剑',
+      opaque: '#3c4038',
+      tone: 'dusk',
+      zones: HY_ZONES,
+      actors: [
+        { id: 'hanli', x: -100, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '血雾散处' },
+        { t: 'zone', name: '血云', a: 0.18, label: '血雾还在飘' },
+        { t: 'say', li: [0], label: '果实已不在原处' },
+        { t: 'zone', name: '玄天果实光', show: false, label: '果实的光灭了' },
+        { t: 'prop', x: -20, y: 120, n: 'sword', s: 1.4, label: '巴掌长的小剑，剑身无光' },
+        { t: 'say', li: [1], label: '玄天斩灵剑，它自己认了主' },
+        { t: 'walk', who: 'hanli', to: [-40, 118], speed: 46, dur: 1.2, label: '他走过去' },
+        { t: 'act', who: 'hanli', anim: 'lift', dir: 1, dur: 1.0, label: '把小剑拾在掌心' },
+        { t: 'say', li: [2], label: '远处的血云还在聚' },
+        { t: 'zone', name: '血云', a: 0.34, label: '更多影子从海里赶来' },
+        { t: 'say', li: [3], label: '这剑一现世，灵界就没有我站的地方' },
+        { t: 'zone', name: '山头压光', a: 0.46, label: '四面都是影子' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: -1, dur: 0.9, label: '他退了半步' },
+        { t: 'say', li: [4], label: '他一步踏空' },
+        { t: 'zone', name: '血云', a: 0.60, label: '身后裂开一道缝' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
     wagang: {
