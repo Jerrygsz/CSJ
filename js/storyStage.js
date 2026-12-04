@@ -208,6 +208,20 @@
     { kind: 'mist',     x: -420, y: -140, w: 1000, h: 190,  tint: '22,24,28', a: 0.55, hidden: true, name: '海上鬼雾' }
   ];
 
+  // 阴冥之地·鬼雾深处：绝灵之气抽干法力，六道传人死在脚边，元瑶把啼魂兽与鸣魂珠塞给他。
+  // 收尾六句直接读 MAP_STORIES.yinming_out。
+  var YM_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, speed: 0.92, lit: 0.45, name: '阴冥荒原' },
+    { kind: 'boulder',  x: -360, y: 60,   w: 160,  h: 84,   seed: 4,  name: '焦黑乱石·左' },
+    { kind: 'boulder',  x: 250,  y: 40,   w: 170,  h: 88,   seed: 8,  name: '焦黑乱石·右' },
+    { kind: 'boulder',  x: -90,  y: -40,  w: 130,  h: 70,   seed: 6,  name: '塌下的石堆' },
+    { kind: 'bloodpool', x: 150, y: 120,  w: 220,  h: 80,   a: 0.35, name: '六道传人的血' },
+    { kind: 'reeds',    x: -420, y: 200,  w: 1000, h: 110,  a: 0.16, name: '枯败荒草' },
+    { kind: 'mist',     x: -420, y: -378, w: 1000, h: 520,  tint: '120,132,134', a: 0.22, name: '绝灵鬼雾' },
+    { kind: 'mist',     x: -420, y: 70,   w: 1000, h: 220,  tint: '96,104,106', a: 0.16, name: '贴地阴气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.30, top: '90,96,98', bot: '12,14,15', name: '绝灵压光' }
+  ];
+
   // 黄枫谷·下山岔道：林密路窄，陈巧倩倒在草里，陆师兄正在解储物袋。
   // 开场八句与收尾六句都直接读 MAP_STORIES.luxiong / luxiong_out，不另写台词。
   var LX_ZONES = [
@@ -982,6 +996,44 @@
         { t: 'act', who: 'wentianren', anim: 'slash', dir: -1, dur: 1.0, label: '温天仁先动手' },
         { t: 'say', li: [8], label: '斗法撞碎半边礁盘' },
         { t: 'zone', name: '海上鬼雾', show: true, label: '海上起了一线黑影' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
+      ]
+    },
+    yinming_out: {
+      canon: '第五卷阴冥之地：百年一遇的绝灵之气抽干法力，韩立与紫灵、元瑶自鬼雾中跌出；'
+        + '六道传人伏诛，尸身尚热；元瑶以鸣魂珠相谢，并把啼魂兽交他收养。'
+        + '台词全读 MAP_STORIES.yinming_out。',
+      title: '阴冥之地 · 鬼雾深处',
+      opaque: '#0d1010',
+      tone: 'night',
+      zones: YM_ZONES,
+      actors: [
+        { id: 'hanli',   x: -120, y: 110, dir: 1,  spr: 'hanli',   scale: 2.30, show: true },
+        { id: 'ziling',  x: 10,   y: 110, dir: 1,  spr: 'ziling',  scale: 2.30, show: false },
+        { id: 'yuanyao', x: 110,  y: 110, dir: -1, spr: 'yuanyao', scale: 2.30, show: false },
+        { id: 'liudao',  x: 200,  y: 150, dir: -1, spr: 'liudao',  scale: 2.20, rot: 1.50, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '鬼雾散了一线' },
+        { t: 'weather', kind: 'mist', speed: 0.82, label: '雾里没有灵气' },
+        { t: 'say', li: [0], label: '喘过气来，先摸丹田' },
+        { t: 'act', who: 'hanli', anim: 'kneel', dir: 1, dur: 1.0, label: '韩立撑膝跪起' },
+        { t: 'say', li: [1], label: '法力被抽干，一丝不剩' },
+        { t: 'actor', who: 'ziling', show: true, x: 10, y: 110, dir: 1, label: '紫灵从雾里跌出来' },
+        { t: 'act', who: 'ziling', anim: 'fall', dir: 1, dur: 1.0, label: '紫灵跌坐在乱石间' },
+        { t: 'actor', who: 'yuanyao', show: true, x: 110, y: 110, dir: -1, label: '元瑶跟着跌出来' },
+        { t: 'act', who: 'yuanyao', anim: 'fall', dir: -1, dur: 1.0, label: '元瑶扶住石堆' },
+        { t: 'say', li: [2], label: '三个人谁也没说话' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.1, label: '韩立看向那具尸身' },
+        { t: 'say', li: [3], label: '六道传人的尸身还热着' },
+        { t: 'say', li: [4], label: '元瑶把小兽与珠子塞过来' },
+        { t: 'act', who: 'yuanyao', anim: 'give', dir: -1, dur: 1.0, label: '元瑶递出鸣魂珠' },
+        { t: 'prop', who: 'yuanyao', n: 'jade', hand: 1, s: 1.2, label: '鸣魂珠' },
+        { t: 'act', who: 'yuanyao', anim: 'refuse', dir: 1, dur: 0.8, label: '元瑶别过脸' },
+        { t: 'actor', who: 'yuanyao', show: false, label: '元瑶转身没再看' },
+        { t: 'prop', who: 'hanli', n: 'jade', hand: 1, s: 1.2, label: '珠子到了韩立手里' },
+        { t: 'say', li: [5], label: '啼魂兽，先养着' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.9, label: '韩立把珠子收进袖里' },
         { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
       ]
     },
