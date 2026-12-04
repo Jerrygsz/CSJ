@@ -425,6 +425,19 @@
     { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 180, tint: '150,180,200', a: 0.10, name: '贴地冷雾' }
   ];
 
+  // 灵界·天元境 青罗沙漠：空间节点把人吐在黄沙上，冰凤失踪、禁制反噬，法力散尽。
+  // 开场八句直接读 MAP_STORIES.qinluo。
+  var QL_ZONES = [
+    { kind: 'ground',  x: -420, y: -378, w: 1000, h: 1060, speed: 0.94, name: '青罗沙漠' },
+    { kind: 'boulder', x: -380, y: -140, w: 220, h: 150, seed: 5,  name: '风蚀岩·左' },
+    { kind: 'boulder', x: 190,  y: -120, w: 210, h: 140, seed: 11, name: '风蚀岩·右' },
+    { kind: 'reeds',   x: -420, y: 60,   w: 1000, h: 90, a: 0.16, name: '沙间枯草' },
+    { kind: 'crate',   x: 120,  y: 126,  w: 90,  h: 38, hidden: true, name: '商队货箱' },
+    { kind: 'banner',  x: 150,  y: -160, w: 54,  h: 190, red: true, hidden: true, name: '天东商号旗' },
+    { kind: 'mist',    x: -420, y: -180, w: 1000, h: 300, tint: '214,198,164', a: 0.24, name: '流沙尘' },
+    { kind: 'mist',    x: -420, y: 60,   w: 1000, h: 180, tint: '206,190,156', a: 0.12, name: '贴地沙雾' }
+  ];
+
   // 天南·云梦山 落云宗山门：云台石地、山门石柱、护宗旗。
   // 两名元婴后期在此压宗，韩立只站了一场；开场五句与收尾六句都直接读
   // MAP_STORIES.luoyun2 / luoyun2_out，不另写台词。
@@ -2212,6 +2225,42 @@
         { t: 'cam', dx: 24, dy: -10, dur: 1.0, label: '镜头跟着冰凤往上' },
         { t: 'say', li: [4], label: '这一坐，就是三百年' },
         { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 1.0, label: '韩立朝阵眼一揖' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    qinluo: {
+      canon: '原著灵界篇开卷（1007 岁：与冰凤联手渡空间节点入灵界，落点天元境青罗沙漠；'
+        + '空间风暴冲散两人，互下禁制反噬，只能把元婴与第二元婴精元散入肉身保命，法力尽失；'
+        + '天东商号路过，管事扔给他半袋水，捎他去安远城）。开场八句直接读 MAP_STORIES.qinluo。',
+      title: '灵界 · 青罗沙漠',
+      opaque: '#8a7a5e',
+      tone: 'day',
+      zones: QL_ZONES,
+      actors: [
+        { id: 'hanli', x: -30, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        // 天东商号管事：旗子一露，先扔过来半袋水
+        { id: 'guan',  x: 160, y: 112, dir: -1, spr: 'chefu', scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '空间节点 · 黄沙' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '灰白的天' },
+        { t: 'act', who: 'hanli', anim: 'writhe', dir: 1, dur: 1.2, label: '摔在沙上' },
+        { t: 'say', li: [0], label: '灵气浓得烧喉咙' },
+        { t: 'say', li: [1], label: '人界的元气像井水比江海' },
+        { t: 'say', li: [2], label: '冰凤不见了，禁制往经脉深处钻' },
+        { t: 'say', li: [3], label: '再硬扛，这具身子要炸开' },
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, dur: 1.4, label: '盘坐散精元' },
+        { t: 'say', li: [4], label: '修为像退潮，退到见底' },
+        { t: 'zone', name: '流沙尘', a: 0.32, label: '风沙压下来' },
+        { t: 'say', li: [5], label: '先学会从头做人' },
+        { t: 'zone', name: '天东商号旗', show: true, label: '沙丘后竖起一面旗' },
+        { t: 'zone', name: '商队货箱', show: true, label: '商队的货箱' },
+        { t: 'actor', who: 'guan', show: true, x: 170, y: 112, dir: -1, label: '管事走过来' },
+        { t: 'walk', who: 'guan', to: [110, 112], speed: 46, dur: 1.3, label: '在沙里站住' },
+        { t: 'say', li: [6], label: '欠身扔过来半袋水' },
+        { t: 'act', who: 'guan', anim: 'throw', dir: -1, dur: 0.9, label: '半袋水扔过来' },
+        { t: 'say', li: [7], label: '上车吧，捎你到安远城' },
+        { t: 'cam', dx: -16, dy: -4, dur: 0.9, label: '镜头拉近两人' },
         { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
       ]
     },
