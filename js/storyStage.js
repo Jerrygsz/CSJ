@@ -758,6 +758,45 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.12, top: '140,142,140', bot: '44,46,44', name: '擂台压光' }
   ];
 
+  // 灵界·天渊城 东面石壁洞府外：刚进阶合体，长老会与谷家前后脚上门；
+  // 名册、帖子、灵皇大比请柬三张纸压在石案上。开场七句读 MAP_STORIES.liangzu。
+  var LZ_ZONES = [
+    { kind: 'ground',    x: -420, y: -378, w: 1000, h: 1060, speed: 0.96, name: '天渊城石壁下' },
+    { kind: 'rockfloor', x: -420, y: 40,   w: 1000, h: 820,  speed: 0.97, name: '洞府前石坪' },
+    { kind: 'wall',      x: -420, y: -378, w: 1000, h: 340,  name: '天渊城石壁' },
+    { kind: 'stoneDoor', x: -60,  y: -150, w: 130,  h: 210,  pale: true, name: '东面洞府石门' },
+    { kind: 'stonelamp', x: -220, y: -40,  w: 36,   h: 76,   name: '洞府石灯·左' },
+    { kind: 'stonelamp', x: 150,  y: -40,  w: 36,   h: 76,   name: '洞府石灯·右' },
+    { kind: 'banner',    x: 30,   y: -240, w: 50,   h: 180,  red: true, hidden: true, name: '谷家旗' },
+    { kind: 'stoneblock', x: -180, y: 100, w: 90,  h: 40,  block: true, name: '洞府石案' },
+    { kind: 'crate',     x: 200,  y: 120,  w: 86,   h: 34,   hidden: true, name: '长老会的名册箱' },
+    { kind: 'mist',      x: -420, y: 60,   w: 1000, h: 170,  tint: '150,152,148', a: 0.10, name: '石壁浮尘' },
+    { kind: 'duskmask',  x: -420, y: -378, w: 1000, h: 1060, a: 0.14, top: '150,150,146', bot: '52,52,50', name: '午后压光' }
+  ];
+
+  // 灵界·九仙山 万宝大会：摊子从山脚排到半山；海大少拉客、白果儿冰髓之体、
+  // 器灵子护师姐，山那头还有一位天元圣皇。开场八句读 MAP_STORIES.jiuxian。
+  var JX_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, speed: 0.95, name: '九仙山脚' },
+    { kind: 'paved',    x: -420, y: 40,   w: 1000, h: 820,  speed: 0.99, name: '大会石道' },
+    { kind: 'stall',    x: -180, y: 40,   w: 100,  h: 60,   block: true, name: '灵药摊' },
+    { kind: 'stall',    x: -20,  y: 30,   w: 100,  h: 60,   block: true, name: '法宝摊' },
+    { kind: 'stall',    x: 140,  y: 50,   w: 100,  h: 60,   block: true, name: '傀儡摊' },
+    { kind: 'banner',   x: -120, y: -240, w: 50,   h: 180,  red: true, name: '万宝大会旗' },
+    { kind: 'banner',   x: 60,   y: -250, w: 50,   h: 180,  dark: true, name: '万宝大会旗·墨' },
+    { kind: 'stall',    x: -240, y: 120,  w: 100,  h: 60,   block: true, name: '符箓摊' },
+    { kind: 'stall',    x: 60,   y: 140,  w: 100,  h: 60,   block: true, name: '妖丹摊' },
+    { kind: 'table',    x: -300, y: 120,  w: 120,  h: 38,   block: true, name: '摊边石案' },
+    { kind: 'herb',     x: -260, y: 150,  w: 90,   h: 40,   name: '摊上灵草' },
+    { kind: 'crate',    x: 200,  y: 150,  w: 86,   h: 34,   name: '待卖的货箱' },
+    { kind: 'stonelamp', x: -240, y: -40, w: 36,  h: 76,   name: '山道石灯·左' },
+    { kind: 'stonelamp', x: 180,  y: -40, w: 36,  h: 76,   name: '山道石灯·右' },
+    { kind: 'boulder',  x: -380, y: 170,  w: 150,  h: 76,   seed: 7, name: '山脚碎石·左' },
+    { kind: 'boulder',  x: 220,  y: 180,  w: 140,  h: 70,   seed: 11, name: '山脚碎石·右' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 170,  tint: '200,196,180', a: 0.10, name: '山岚' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.10, top: '150,146,132', bot: '52,50,46', name: '午后天光' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -3576,6 +3615,90 @@
         { t: 'actor', who: 'hanli', act: '', label: '收剑入鞘' },
         { t: 'zone', name: '灵光', show: false, label: '最后一点灵光灭尽' },
         { t: 'cam', dx: -10, dy: -6, dur: 1.0, label: '镜头退到看台上' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    liangzu: {
+      canon: '原著灵界篇（V10C1758《来客》/ C1759《邀请与灵皇大比》：刚进阶合体，'
+        + '天渊城长老会与谷家前后脚上门；长老会差一席，谷家缺一个能上台的人；'
+        + '名册上压着帖子，帖子底下还压着第三张——灵皇大比的请柬）。'
+        + '开场七句直接读 MAP_STORIES.liangzu。',
+      title: '天渊城 · 来客',
+      opaque: '#4c4c48',
+      tone: 'day',
+      zones: LZ_ZONES,
+      actors: [
+        { id: 'hanli',  x: -120, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        // 谷长老：捧着长老会名册的那一位
+        { id: 'guzhang', x: 60,  y: 112, dir: -1, spr: 'hermit', scale: 2.26, show: false },
+        // 谷家使者：帖子在他手上
+        { id: 'shizhe', x: 150, y: 114, dir: -1, spr: 'qingyi', scale: 2.22, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '天渊城 · 东面石壁' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '洞府外来了两拨人' },
+        { t: 'say', li: [0], label: '一拨捧着名册，一拨捧着帖子' },
+        { t: 'cam', dx: 12, dy: -6, dur: 1.0, label: '镜头扫过石门' },
+        { t: 'actor', who: 'guzhang', show: true, x: 60, y: 112, dir: -1, label: '谷长老先开口' },
+        { t: 'say', li: [1], label: '长老会还差一席' },
+        { t: 'act', who: 'guzhang', anim: 'bow', dir: -1, dur: 0.9, label: '谷长老拱了拱手' },
+        { t: 'say', li: [2], label: '这城里的事，比荒原上的妖还难缠' },
+        { t: 'say', li: [3], label: '在下一心求道，入不得会' },
+        { t: 'actor', who: 'shizhe', show: true, x: 150, y: 114, dir: -1, label: '谷家使者上前一步' },
+        { t: 'zone', name: '谷家旗', show: true, label: '石壁下展开一面谷家旗' },
+        { t: 'zone', name: '长老会的名册箱', show: true, label: '名册箱搁在石阶上' },
+        { t: 'say', li: [4], label: '真灵世家大典，谷家缺一个能上台的人' },
+        { t: 'act', who: 'shizhe', anim: 'point', dir: -1, dur: 0.9, label: '使者把帖子递上来' },
+        { t: 'say', li: [5], label: '帖子底下还压着第三张' },
+        { t: 'prop', who: 'hanli', n: 'map', hand: 1, s: 1.0, label: '三张纸到了韩立手里' },
+        { t: 'act', who: 'hanli', anim: 'read', dir: 1, dur: 1.1, label: '他低头看了一眼' },
+        { t: 'say', li: [6], label: '合体之后的第一件事，原来是下山走动' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头收到请柬上' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    jiuxian: {
+      canon: '原著灵界篇（九仙山万宝大会，摊子从山脚排到半山，灵药、法宝、傀儡、妖丹都有；'
+        + '海大少拦住他兜售；摊后蹲着为了一株草争价的少年，旁边是脸色发青的白果儿，'
+        + '冰髓之体再拖三日就废；器灵子护着师姐；山那头还坐着一位天元圣皇）。'
+        + '开场八句直接读 MAP_STORIES.jiuxian。',
+      title: '九仙山 · 万宝大会',
+      opaque: '#4e4a40',
+      tone: 'day',
+      zones: JX_ZONES,
+      actors: [
+        { id: 'hanli',      x: -160, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        // 海大少：一路追着喊「前辈留步」的那位
+        { id: 'haidaishao', x: -20,  y: 110, dir: -1, spr: 'tongzi', scale: 2.22, show: false },
+        // 白果儿：冰髓之体，脸色发青
+        { id: 'baiguoer',   x: 70,   y: 128, dir: -1, spr: 'nvxiu',  scale: 2.16, rot: 1.5, show: false },
+        // 器灵子：护着师姐的少年
+        { id: 'qilingzi',   x: 120,  y: 112, dir: -1, spr: 'qingyi', scale: 2.20, show: false },
+        // 天元圣皇：隔着人群看了一眼，没上前
+        { id: 'shenghuang', x: 230,  y: 110, dir: -1, spr: 'hermit', scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '九仙山 · 山脚' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '摊子从山脚排到半山' },
+        { t: 'say', li: [0], label: '灵药、法宝、傀儡、妖丹，什么都有' },
+        { t: 'cam', dx: 14, dy: -6, dur: 1.0, label: '镜头顺着摊子扫过去' },
+        { t: 'actor', who: 'haidaishao', show: true, x: -20, y: 110, dir: -1, label: '海大少追上来' },
+        { t: 'act', who: 'haidaishao', anim: 'taunt', dir: -1, dur: 0.9, label: '他扬了扬手里的东西' },
+        { t: 'say', li: [1], label: '前辈！前辈留步' },
+        { t: 'say', li: [2], label: '这句话，今天已经是第三次听见了' },
+        { t: 'actor', who: 'baiguoer', show: true, x: 70, y: 128, dir: -1, label: '摊后躺着一个脸色发青的姑娘' },
+        { t: 'actor', who: 'qilingzi', show: true, x: 120, y: 112, dir: -1, label: '少年蹲在摊后争价' },
+        { t: 'say', li: [3], label: '摊后蹲着一个嘴硬的少年' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '韩立往摊后看了一眼' },
+        { t: 'walk', who: 'hanli', to: [-100, 118], speed: 52, dur: 1.3, label: '他往摊子那边走' },
+        { t: 'say', li: [4], label: '冰髓之体' },
+        { t: 'act', who: 'qilingzi', anim: 'guard', dir: -1, dur: 0.9, label: '器灵子挡在师姐身前' },
+        { t: 'say', li: [5], label: '你、你做什么？她是我师姐' },
+        { t: 'say', li: [6], label: '让开。我救她，不收钱' },
+        { t: 'act', who: 'hanli', anim: 'palm', dir: 1, dur: 1.0, label: '韩立抬手按向姑娘腕脉' },
+        { t: 'actor', who: 'shenghuang', show: true, x: 250, y: 110, dir: -1, label: '山那头还坐着一位天元圣皇' },
+        { t: 'say', li: [7], label: '他隔着人群看了一眼，没上前' },
+        { t: 'cam', dx: 6, dy: -4, dur: 1.0, label: '镜头收到摊后' },
         { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
       ]
     },
