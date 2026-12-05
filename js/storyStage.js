@@ -1647,7 +1647,7 @@
   // 仙界·积鳞空境 深渊崖台：下探近千丈，数十具枯骨，骨粉混着幽绿磷火。
   // 三道光落台上；三日后崖壁被撞开，一只金色的东西挤进来。
   // 开场十四句读 MAP_STORIES.shijin，收尾七句读 shijin_out。
-  var SJ_ZONES = [
+  var SJ2_ZONES = [
     { kind: 'cavefloor', x: -420, y: -378, w: 1100, h: 1060, speed: 0.95, name: '崖台碎石' },
     { kind: 'boulder',  x: 230,  y: 60,   w: 120,  h: 62,   seed: 18, name: '崖台落石' },
     { kind: 'stalactite', x: -260, y: -410, w: 40, h: 220,  name: '钟乳·左' },
@@ -7236,7 +7236,7 @@
       title: '积鳞空境 · 深渊崖台',
       opaque: '#12140f',
       tone: 'night',
-      zones: SJ_ZONES,
+      zones: SJ2_ZONES,
       actors: [
         { id: 'hanli',  x: -170, y: 126, dir: 1,  spr: 'hanli',    scale: 2.30, show: true },
         { id: 'xie',    x: -30,  y: 100, dir: -1, spr: 'daoshi',   scale: 2.20, show: true },
@@ -7279,7 +7279,7 @@
       title: '积鳞空境 · 旱地升雷',
       opaque: '#12140f',
       tone: 'night',
-      zones: SJ_ZONES,
+      zones: SJ2_ZONES,
       actors: [
         { id: 'hanli',  x: -190, y: 126, dir: 1,  spr: 'hanli',     scale: 2.30, show: true },
         { id: 'xie',    x: -40,  y: 96,  dir: -1, spr: 'daoshi',    scale: 2.20, show: true },
@@ -11078,6 +11078,7 @@
 
   var P = null;
   var cv = null, ctx = null, styleEl = null, raf = 0, lastT = 0, nextQueued = false;
+  var fadeToken = 0;   // 收场淡出期间若又开了新剧情，旧定时器不能把新画布一起藏掉
   // 剧情图接战：把开演时的世界原点记下来，战斗背板（drawBattleScene）按同一坐标系画
   var battleOrigin = {};
 
@@ -11163,6 +11164,7 @@
   function G() { return (FR() && FR().G) || null; }
 
   function mount() {
+    fadeToken++;   // 新剧情开演：作废上一段收场淡出的定时器
     var stage = document.getElementById('style') ? document.getElementById('style').parentNode : null;
     stage = document.getElementById('stage') || stage;
     if (!stage) return false;
@@ -11176,6 +11178,8 @@
     }
     cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;' +
       'pointer-events:none;z-index:0;display:block;';
+    cv.style.opacity = '1';
+    cv.style.transition = 'none';
     ctx = cv.getContext('2d');
     // 真实玩家的收场口：旧插画层右上角有「跳过」，新层也得有，且不能穿透到战斗输入。
     // 必须挂在 body：#stage 有 transform 会自成层叠上下文，放里面会被 #dialog(z=40) 盖住点不到。
@@ -18503,13 +18507,31 @@
   }
 
   function unmount() {
+    fadeToken++;
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
-    if (cv) cv.style.display = 'none';
+    if (cv) {
+      cv.style.display = 'none';
+      cv.style.opacity = '1';
+      cv.style.transition = 'none';
+    }
     var sb = document.getElementById('storyStageSkipBtn');
     if (sb) sb.style.display = 'none';
     if (styleEl && styleEl.parentNode) styleEl.parentNode.removeChild(styleEl);
     styleEl = null;
     document.body.classList.remove('story-stage-on');
+  }
+
+  // 自然收场：不立刻撤层，让剧情最后一帧在 0.55s 里交叉淡出到战斗底图。
+  // 保留的是画布上已经画好的那一帧，不重绘 —— 收场时相机已复位，重绘会把背景拉回开场机位。
+  function fadeOutStage() {
+    if (!cv) { unmount(); return; }
+    var my = ++fadeToken;
+    var sb = document.getElementById('storyStageSkipBtn');
+    if (sb) sb.style.display = 'none';
+    cv.style.transition = 'opacity .55s ease';
+    void cv.offsetWidth;              // 先把 transition 落进样式，再改 opacity 才会真的动
+    cv.style.opacity = '0';
+    setTimeout(function () { if (my === fadeToken) unmount(); }, 600);
   }
 
   function finish(kind) {
@@ -18525,7 +18547,9 @@
       p.moving = false;
     }
     if (g) { g.cam.x = P.baseCam.x; g.cam.y = P.baseCam.y; g.camLag = null; g.hideHero = false; g.storyClean = false; }
-    unmount();
+    // 自然收场走 0.55s 交叉淡出（剧情帧 → 战斗底图）；跳过/切图立即撤层，QA 闸门不变。
+    if (P.finished === 'normal') fadeOutStage();
+    else unmount();
     var f = P.onDone; P.onDone = null;
     if (f) f(kind);
     else if (g) g.state = 'play';
