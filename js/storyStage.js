@@ -2276,6 +2276,7 @@
         { t: 'fade', from: 1, to: 0, dur: 0.6, label: '炼骨崖' },
         { t: 'say', li: [3], label: '岳堂主宣布入门试规矩' },
         { t: 'act', who: 'yuetangzhu', anim: 'point', dir: 1, dur: 1.2, label: '岳堂主指向崖顶' },
+        { t: 'wait', dur: 0.45, label: '规矩落地，众人仰头望崖' },
         { t: 'walk', who: 'hanli', to: [1660, 110], speed: 76, dur: 1.6, label: '韩立走到崖脚' },
         { t: 'act', who: 'hanli', anim: 'climb', dir: 1, dur: 1.2, label: '抓住崖上打结的麻绳' },
         { t: 'walk', who: 'zhangtie', to: [1660, 120], speed: 70, dur: 1.6, label: '张铁也跟着攀' },
@@ -2294,9 +2295,11 @@
         { t: 'act', who: 'mo', anim: 'point', dir: -1, dur: 1.0, label: '墨大夫随手一指' },
         { t: 'act', who: 'hanli', anim: 'bow', dir: -1, dur: 0.9, label: '韩立行礼' },
         { t: 'act', who: 'zhangtie', anim: 'nod', dir: -1, dur: 0.8, label: '张铁点头' },
+        { t: 'wait', dur: 0.5, label: '一句话便定了两个孩子的去路' },
         { t: 'say', li: [6], label: '决不会教武功 · 授口诀' },
         { t: 'act', who: 'mo', anim: 'gaze', dir: -1, dur: 1.2, label: '墨大夫端详两个药童' },
-        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, dur: 1.6, label: '韩立记下口诀' }
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, dur: 2.0, label: '韩立记下口诀' },
+        { t: 'wait', dur: 0.6, label: '药庐归于安静' }
       ]
     },
     houshan: {
