@@ -1340,6 +1340,30 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.30, top: '50,50,64', bot: '10,10,14', name: '鸣煞之地' }
   ];
 
+  // 灵界·鸣煞盆地：晶丝白炙光柱扫过，甲士溃散、古镜爆裂，盆地低下去十几丈；
+  // 只剩一颗焦黑圆球与一枚紫金巨晶。开场十七句读 MAP_STORIES.zhangtianping。
+  var ZTP_ZONES = [
+    { kind: 'ground',    x: -420, y: -378, w: 1000, h: 1060, name: '鸣煞盆地' },
+    { kind: 'stoneblock', x: -306, y: 120, w: 140, h: 60,   name: '坑底碎石' },
+    { kind: 'boulder',   x: 178,  y: 148,  w: 122,  h: 58,   seed: 11, name: '焦黑圆球' },
+    { kind: 'sealpillar', x: 44,  y: -70,  w: 54,   h: 182,  name: '紫金巨晶' },
+    { kind: 'mist',      x: 4,    y: -130, w: 150,  h: 270,  tint: '235,200,140', a: 0.28, name: '紫金晶光' },
+    { kind: 'mist',      x: -60,  y: -140, w: 300,  h: 280,  tint: '150,220,210', a: 0, hidden: true, name: '青瓶幽光' },
+    { kind: 'mist',      x: -420, y: 0,    w: 1000, h: 260,  tint: '210,190,140', a: 0.14, name: '晶光余烬' },
+    { kind: 'duskmask',  x: -420, y: -378, w: 1000, h: 1060, a: 0.28, top: '70,60,40', bot: '12,10,8', name: '焦土' }
+  ];
+
+  // 灵界·血河：血河从天上落下来，一落地就成了八条五爪血龙；马良、蟹道人、火须子、
+  // 天外魔头先后现身。开场十六句读 MAP_STORIES.zhanxian，收尾十句读 zhanxian_out。
+  var ZX2_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, name: '血河荒原' },
+    { kind: 'bloodpool', x: -420, y: -280, w: 1000, h: 300, name: '血河落天' },
+    { kind: 'blooddome', x: -150, y: -120, w: 340, h: 260,  a: 0.9, name: '万灵血玺' },
+    { kind: 'bones',    x: -300, y: 160,  w: 140,  h: 40,   seed: 13, name: '荒原白骨' },
+    { kind: 'mist',     x: -420, y: -20,  w: 1000, h: 300,  tint: '190,60,50', a: 0.22, name: '血雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.44, top: '150,40,28', bot: '28,6,6', name: '血天' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -5801,6 +5825,149 @@
         { t: 'say', li: [15], label: '云淡、月梳被当作玄天之宝的替代之物' },
         { t: 'say', li: [16], label: '韩立没有喊停，古镜也没有灭' },
         { t: 'cam', dx: 8, dy: -5, dur: 1.1, label: '镜头收到古镜' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    zhangtianping: {
+      canon: '原著 V12C2432–2433《掌天瓶》：晶丝白炙光柱淹没万里，甲士溃散、古镜爆裂，'
+        + '盆地低十几丈，只剩焦黑圆球与紫金巨晶；马良赤身现身，两瓶互感，'
+        + '掌天瓶的名字与「瓶灵」第一次被说破。开场十七句直接读 MAP_STORIES.zhangtianping。',
+      title: '鸣煞盆地 · 掌天瓶',
+      opaque: '#161209',
+      tone: 'dusk',
+      zones: ZTP_ZONES,
+      actors: [
+        { id: 'hanli',   x: -170, y: 118, dir: 1,  spr: 'hanli',   scale: 2.30, show: true },
+        { id: 'maliang', x: 96,   y: 112, dir: -1, spr: 'maliang', scale: 3.20, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '鸣煞盆地' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '白光刚过' },
+        { t: 'say', li: [0], label: '白炙光柱淹没方圆万里' },
+        { t: 'cam', dx: 10, dy: -6, dur: 1.1, label: '镜头扫过盆地' },
+        { t: 'say', li: [1], label: '金虫蜷成一颗金灿灿圆球' },
+        { t: 'say', li: [2], label: '青色古镜爆裂而开' },
+        { t: 'say', li: [3], label: '鸣煞之地低矮了十几丈' },
+        { t: 'say', li: [4], label: '只剩焦黑圆球与紫金巨晶' },
+        { t: 'say', li: [5], label: '巨晶寸寸碎裂，马良赤身现身' },
+        { t: 'actor', who: 'maliang', show: true, x: 96, y: 112, dir: -1, label: '马良寸缕没有' },
+        { t: 'say', li: [6], label: '看阁下样子，反噬之力不轻吧' },
+        { t: 'say', li: [7], label: '金色甲虫化光射进袖中' },
+        { t: 'zone', name: '青瓶幽光', show: true, a: 0.34, label: '胸前浮出瓶形青光' },
+        { t: 'say', li: [8], label: '一股清鸣直冲九霄' },
+        { t: 'say', li: [9], label: '马良袖中一个墨绿小瓶飞出' },
+        { t: 'say', li: [10], label: '掌天瓶！此瓶竟然在你手中' },
+        { t: 'say', li: [11], label: '掌天瓶？你在说什么' },
+        { t: 'say', li: [12], label: '盗天瓶只是仿制之物' },
+        { t: 'say', li: [13], label: '他抬手往胸前虚空一抓' },
+        { t: 'say', li: [14], label: '两瓶一般无二，只是颜色稍浅' },
+        { t: 'say', li: [15], label: '你手中只是一个外壳，没有瓶灵' },
+        { t: 'say', li: [16], label: '瓶灵？这又是什么' },
+        { t: 'cam', dx: 8, dy: -6, dur: 1.1, label: '镜头收到两瓶之间' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    zhangtianping_out: {
+      canon: '原著 V12C2433：两瓶嗡鸣如同隔水相唤；「原来它有名字。掌天瓶。」'
+        + '「他要找的东西就在我身上。这一战躲不过去了。」收尾四句直接读 MAP_STORIES.zhangtianping_out。',
+      title: '鸣煞盆地 · 两瓶相唤',
+      opaque: '#161209',
+      tone: 'dusk',
+      zones: ZTP_ZONES,
+      actors: [
+        { id: 'hanli',   x: -170, y: 118, dir: 1,  spr: 'hanli',   scale: 2.30, show: true },
+        { id: 'maliang', x: 96,   y: 112, dir: -1, spr: 'maliang', scale: 3.20, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '两瓶相唤' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '嗡鸣越来越响' },
+        { t: 'zone', name: '青瓶幽光', show: true, a: 0.34, label: '青瓶浮在胸前' },
+        { t: 'say', li: [0], label: '像两头隔着水面互相呼唤的兽' },
+        { t: 'prop', who: 'hanli', n: 'vial', hand: 1, s: 1.15, label: '翠盈盈的小瓶落进掌心' },
+        { t: 'act', who: 'maliang', anim: 'point', dir: -1, dur: 1.0, label: '马良盯着那只瓶' },
+        { t: 'say', li: [1], label: '原来它有名字。掌天瓶' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他把瓶按回袖里' },
+        { t: 'say', li: [2], label: '他要找的东西，就在我身上' },
+        { t: 'act', who: 'maliang', anim: 'thrust', dir: -1, dur: 0.8, label: '马良往前半步' },
+        { t: 'say', li: [3], label: '一黑一青，谁都没有先动' },
+        { t: 'cam', dx: 8, dy: -6, dur: 1.1, label: '镜头拉开' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    zhanxian: {
+      canon: '原著 V12C2426–C2429《斩仙》：血河落天化八条五爪血龙；蟹道人化巨蟹、韩立开青蟠剑阵、'
+        + '火须子挡五件重兵；天外魔头洞穿梵圣魔神；洞漩金光定住马良，玄天斩灵剑墨绿细线一闪，头颅落地。'
+        + '开场十六句直接读 MAP_STORIES.zhanxian，收尾十句读 zhanxian_out。',
+      title: '血河 · 斩仙',
+      opaque: '#180806',
+      tone: 'dusk',
+      zones: ZX2_ZONES,
+      actors: [
+        { id: 'hanli',   x: -170, y: 118, dir: 1,  spr: 'hanli',       scale: 2.30, show: true },
+        { id: 'maliang', x: 96,   y: 112, dir: -1, spr: 'maliang',     scale: 3.20, show: false },
+        { id: 'xiedao',  x: 20,   y: 114, dir: -1, spr: 'hermit',      scale: 2.25, show: false },
+        { id: 'huoxu',   x: 158,  y: 108, dir: -1, spr: 'moyuanbeast', scale: 2.90, show: false },
+        { id: 'hei',     x: 40,   y: 100, dir: 1,  spr: 'heitian',     scale: 2.60, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '血河落天' },
+        { t: 'weather', kind: 'mist', speed: 0.86, label: '血河从天上落下来' },
+        { t: 'say', li: [0], label: '一落地，就成了八条五爪血龙' },
+        { t: 'actor', who: 'maliang', show: true, x: 96, y: 112, dir: -1, label: '马良立在血河前' },
+        { t: 'say', li: [1], label: '你不知道瓶灵？' },
+        { t: 'say', li: [2], label: '抓住你搜完魂，就送你去九泉' },
+        { t: 'say', li: [3], label: '九元观。仙界下来的真仙' },
+        { t: 'say', li: [4], label: '血玺一抛，八条血龙一齐扑来' },
+        { t: 'actor', who: 'xiedao', show: true, x: 20, y: 114, dir: -1, label: '蟹道人就地一滚' },
+        { t: 'say', li: [5], label: '化作一头金黄巨蟹，两颗雷球砸向血龙' },
+        { t: 'say', li: [6], label: '青蟠剑阵嗡鸣，冲出一条青色蟠龙' },
+        { t: 'say', li: [7], label: '一根手指化为赤金之色' },
+        { t: 'say', li: [8], label: '一根手指落地。墨绿细线，是玄天斩灵剑' },
+        { t: 'actor', who: 'huoxu', show: true, x: 158, y: 108, dir: -1, label: '火须子化作百余丈怪蛟' },
+        { t: 'say', li: [9], label: '挡下五件重兵' },
+        { t: 'actor', who: 'hei', show: true, x: 40, y: 100, dir: 1, label: '一个肌肤黝黑如墨的青年' },
+        { t: 'say', li: [10], label: '魔焰一卷，从梵圣魔神身上洞穿而过' },
+        { t: 'say', li: [11], label: '天外魔头' },
+        { t: 'act', who: 'hanli', anim: 'pulse', dir: 1, dur: 1.1, label: '再化出三头六臂虚影' },
+        { t: 'say', li: [12], label: '一具三头六臂的虚影，十丈之高' },
+        { t: 'say', li: [13], label: '洞漩金光' },
+        { t: 'say', li: [14], label: '金光罩住虚空，墨绿细线一闪而过' },
+        { t: 'say', li: [15], label: '一颗头颅滚落而下' },
+        { t: 'act', who: 'maliang', anim: 'fall', dir: -1, dur: 0.8, hold: true, label: '无头身躯翻身栽倒' },
+        { t: 'cam', dx: 8, dy: -6, dur: 1.1, label: '镜头收到血河前' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    zhanxian_out: {
+      canon: '原著 V12C2429–C2430《天魔契约》：元婴被震碎；韩立收起储物镯；魔光以精血为价签下天魔契约，'
+        + '契约期间身死则神魂尽归其所有、再无轮回；火须子为取回本命晶珠认主。'
+        + '收尾十句直接读 MAP_STORIES.zhanxian_out。',
+      title: '血河 · 天魔契约',
+      opaque: '#180806',
+      tone: 'dusk',
+      zones: ZX2_ZONES,
+      actors: [
+        { id: 'hanli',   x: -170, y: 118, dir: 1,  spr: 'hanli',       scale: 2.30, show: true },
+        { id: 'maliang', x: 96,   y: 112, dir: -1, spr: 'maliang',     scale: 3.20, rot: 1.6, show: true },
+        { id: 'hei',     x: 40,   y: 100, dir: 1,  spr: 'heitian',     scale: 2.60, show: false },
+        { id: 'huoxu',   x: 158,  y: 108, dir: -1, spr: 'moyuanbeast', scale: 2.90, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '血河 · 尸身' },
+        { t: 'weather', kind: 'mist', speed: 0.85, label: '血雾慢慢散' },
+        { t: 'say', li: [0], label: '元婴被震得粉碎' },
+        { t: 'say', li: [1], label: '在灵界，界面之力压着，它慢了半拍' },
+        { t: 'say', li: [2], label: '他收起一只金灿灿的储物镯' },
+        { t: 'actor', who: 'hei', show: true, x: 40, y: 100, dir: 1, label: '魔光从血雾里聚成形' },
+        { t: 'say', li: [3], label: '神魂味道果然美味至极' },
+        { t: 'say', li: [4], label: '每隔一段时间，贡献一份精血' },
+        { t: 'say', li: [5], label: '契约期间身死，神魂尽归我' },
+        { t: 'say', li: [6], label: '再无轮回' },
+        { t: 'actor', who: 'huoxu', show: true, x: 158, y: 108, dir: -1, label: '火须子一言不发' },
+        { t: 'say', li: [7], label: '它要取回本命晶珠，就得认主' },
+        { t: 'say', li: [8], label: '一个吞过真仙的，一个要回仙界的' },
+        { t: 'say', li: [9], label: '再没有人敢提「人族第一修士」' },
+        { t: 'cam', dx: 8, dy: -5, dur: 1.1, label: '镜头收到血河边' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
