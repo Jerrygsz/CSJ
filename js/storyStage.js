@@ -1552,6 +1552,32 @@
     { kind: 'mist',     x: -420, y: 20,   w: 1100, h: 180,  tint: '156,134,110', a: 0.10, name: '屋内浮尘' }
   ];
 
+  // 灵焰山脉·通易谷：冷焰宗的藏经阁嵌在崖壁上，禁制一层套一层；玉简被换成废石，
+  // 崖顶压下冷焰老祖的神念虚影，金色光柱撞在无形波纹上层层碎裂。
+  // 开场十三句读 MAP_STORIES.lingyan，收尾三句读 lingyan_out。
+  var LY_ZONES = [
+    { kind: 'ground',   x: -420, y: -700, w: 1100, h: 1400, name: '通易谷山道' },
+    { kind: 'boulder',  x: -400, y: -340, w: 360,  h: 300,  seed: 5,  name: '崖壁·左' },
+    { kind: 'boulder',  x: 60,   y: -350, w: 380,  h: 310,  seed: 12, name: '崖壁·右' },
+    { kind: 'stoneDoor', x: -60, y: -220, w: 150,  h: 230,  pale: true, name: '藏经阁石门' },
+    { kind: 'array',    x: -170, y: 70,   w: 340,  h: 170,  lit: 0.28, name: '阁前禁制' },
+    { kind: 'banner',   x: 168,  y: -230, w: 52,   h: 180,  red: true, name: '冷焰宗旗' },
+    { kind: 'stonelamp', x: -256, y: -40, w: 36,   h: 72,   name: '阁前石灯·左' },
+    { kind: 'stonelamp', x: 200,  y: -40, w: 36,   h: 72,   name: '阁前石灯·右' },
+    { kind: 'mist',     x: -420, y: 0,    w: 1100, h: 260,  tint: '184,152,110', a: 0.14, name: '谷中山岚' }
+  ];
+
+  // 灵寰界坡地：袖中忽然一热，摸出一只巴掌大的青瓶；瓶口朝上，青光起落，三滴绿液凝在瓶底。
+  // 开场十二句读 MAP_STORIES.xiaoping。
+  var XP_ZONES = [
+    { kind: 'ground',   x: -420, y: -700, w: 1100, h: 1400, name: '灵寰界坡地' },
+    { kind: 'boulder',  x: -360, y: -150, w: 180,  h: 80,   seed: 4,  name: '坡上石·左' },
+    { kind: 'boulder',  x: 120,  y: -175, w: 190,  h: 86,   seed: 10, name: '坡上石·右' },
+    { kind: 'reeds',    x: -420, y: 200,  w: 1100, h: 80,   a: 0.30, name: '坡下荒草' },
+    { kind: 'mist',     x: -420, y: 0,    w: 1100, h: 240,  tint: '202,192,162', a: 0.14, name: '坡间浮尘' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.20, top: '200,194,178', bot: '130,120,102', name: '暮光' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -6758,6 +6784,114 @@
         { t: 'say', li: [10], label: '（石头哥哥。她叫我石头哥哥。）' },
         { t: 'say', li: [11], label: '（这个名字，先用着。）' },
         { t: 'cam', dx: 8, dy: -4, dur: 1.1, label: '镜头拉开' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    lingyan: {
+      canon: '仙界篇·灵焰山脉通易谷：冷焰宗的藏经阁嵌在崖壁上，禁制一层套一层；韩立以瞒天过海'
+        + '把阁里的玉简换成废石，崖顶压下冷焰老祖的神念虚影，金色光柱撞在无形波纹上层层碎裂。'
+        + '他以「谪仙、有伤在身」给足对方台阶。开场十三句直接读 MAP_STORIES.lingyan。',
+      title: '灵焰山脉 · 通易谷',
+      opaque: '#2b2620',
+      tone: 'dusk',
+      zones: LY_ZONES,
+      actors: [
+        { id: 'hanli', x: -150, y: 120, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'laozu', x: 70,   y: 92,  dir: -1, spr: 'hermit', scale: 2.70, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.0, label: '通易谷' },
+        { t: 'weather', kind: 'clear', speed: 0.8, label: '谷里没有风' },
+        { t: 'say', li: [0], label: '藏经阁嵌在崖壁上，禁制一层套一层' },
+        { t: 'cam', dx: -6, dy: -4, dur: 1.2, label: '镜头抬向崖壁' },
+        { t: 'say', li: [1], label: '（逆丹诀，先天紫气。要拿，就一次拿够。）' },
+        { t: 'act', who: 'hanli', anim: 'read', dir: 1, dur: 1.4, label: '他把玉简一枚枚换出来' },
+        { t: 'prop', who: 'hanli', n: 'jade', hand: 1, s: 1.1, label: '手里攥着两枚功法玉简' },
+        { t: 'say', li: [2], label: '瞒天过海，偷梁换柱' },
+        { t: 'actor', who: 'laozu', show: true, x: 70, y: 92, dir: -1, label: '一团金光从崖顶压下来' },
+        { t: 'act', who: 'laozu', anim: 'threaten', dir: -1, dur: 0.9, label: '神念虚影现出人形' },
+        { t: 'say', li: [3], label: '是冷焰老祖的神念所化虚影' },
+        { t: 'cam', dx: 8, dy: -6, dur: 1.1, label: '镜头推近虚影' },
+        { t: 'say', li: [4], label: '这些都是本宗的秘传功法玉简' },
+        { t: 'say', li: [5], label: '（一具虚影而已。撞上去，先碎的是它。）' },
+        { t: 'act', who: 'laozu', anim: 'thrust', dir: -1, dur: 1.0, label: '金色光柱压下来' },
+        { t: 'say', li: [6], label: '光柱撞在无形波纹上，层层碎裂' },
+        { t: 'zone', name: '阁前禁制', a: 0.85, label: '禁制波纹亮起' },
+        { t: 'say', li: [7], label: '怎……怎么可能？阁下是谪仙？' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他收起玉简，站定' },
+        { t: 'say', li: [8], label: '偶然流落到这灵寰界，对于贵宗并无恶意' },
+        { t: 'say', li: [9], label: '有伤在身，才来拿一些典籍参详一二' },
+        { t: 'say', li: [10], label: '流落？有伤在身？' },
+        { t: 'say', li: [11], label: '（有伤在身的谪仙，和一个元婴修士，价钱差得很远。）' },
+        { t: 'say', li: [12], label: '这件事没有下文。他给的正是台阶' },
+        { t: 'walk', who: 'hanli', to: [180, 118], speed: 58, dur: 1.8, label: '他往谷外退' },
+        { t: 'say', li: [13], label: '（得走了。这地方藏不住多久。）' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    lingyan_out: {
+      canon: '仙界篇·通易谷收尾：典籍到手，韩立一步没停地往谷外退；宗内护法追了半程，'
+        + '撞上那道无形的界壁，闷哼着退了回去。收尾三句直接读 MAP_STORIES.lingyan_out。',
+      title: '通易谷 · 界壁',
+      opaque: '#2b2620',
+      tone: 'dusk',
+      zones: LY_ZONES,
+      actors: [
+        { id: 'hanli', x: -150, y: 120, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        { id: 'hufa',  x: 200,  y: 106, dir: -1, spr: 'guard', scale: 2.35, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '典籍到手' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '谷口起雾' },
+        { t: 'say', li: [0], label: '他一步没停地往谷外退' },
+        { t: 'actor', who: 'hufa', show: true, x: 200, y: 106, dir: -1, label: '宗内护法追了上来' },
+        { t: 'walk', who: 'hufa', to: [-20, 110], speed: 120, dur: 1.4, label: '追了半程' },
+        { t: 'zone', name: '阁前禁制', a: 0.9, label: '无形界壁亮起' },
+        { t: 'act', who: 'hufa', anim: 'refuse', dir: -1, dur: 1.0, label: '撞上界壁，闷哼一声' },
+        { t: 'walk', who: 'hufa', to: [200, 108], speed: 96, dur: 1.2, label: '被弹了回去' },
+        { t: 'say', li: [1], label: '（一具虚影能撞碎，十几个真人呢？不知道。）' },
+        { t: 'actor', who: 'hufa', show: false, label: '谷口没人了' },
+        { t: 'zone', name: '阁前禁制', a: 0.28, label: '界壁暗下去' },
+        { t: 'say', li: [2], label: '冷焰老祖在祖殿里坐了整整一夜' },
+        { t: 'cam', dx: -8, dy: 4, dur: 1.2, label: '镜头退向谷外' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    xiaoping: {
+      canon: '仙界篇·掌天瓶失而复得：袖中忽然一热，他摸出一只巴掌大的青瓶，瓶身墨绿灵纹一道道亮着；'
+        + '瓶口朝上，一片青光升起又落下，三滴绿色液体凝在瓶底。他把瓶子贴额收好——在灵寰界，它比他的命值钱。'
+        + '开场十二句直接读 MAP_STORIES.xiaoping。',
+      title: '灵寰界 · 掌天瓶',
+      opaque: '#262019',
+      tone: 'dusk',
+      zones: XP_ZONES,
+      actors: [
+        { id: 'hanli', x: -80, y: 120, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'leer',  x: 120, y: 114, dir: -1, spr: 'tongzi', scale: 1.80, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '灵寰界 · 坡地' },
+        { t: 'weather', kind: 'clear', speed: 0.85, label: '坡上没什么风' },
+        { t: 'say', li: [0], label: '袖中忽然一热' },
+        { t: 'act', who: 'hanli', anim: 'pickup', dir: 1, dur: 1.1, label: '他往袖里一摸' },
+        { t: 'prop', who: 'hanli', n: 'bottle', hand: 1, s: 2.6, label: '摸出一只巴掌大的青瓶' },
+        { t: 'say', li: [1], label: '（什么——）' },
+        { t: 'say', li: [2], label: '瓶身墨绿灵纹，一道道亮着' },
+        { t: 'cam', dx: 6, dy: -4, dur: 1.2, label: '镜头推近瓶身' },
+        { t: 'say', li: [3], label: '（掌天瓶。）' },
+        { t: 'say', li: [4], label: '（它回来了。）' },
+        { t: 'act', who: 'hanli', anim: 'lift', dir: 1, dur: 1.0, label: '瓶口朝上' },
+        { t: 'say', li: [5], label: '一片青光升起又落下，三滴绿液凝在瓶底' },
+        { t: 'say', li: [6], label: '（原来是这个。）' },
+        { t: 'say', li: [7], label: '（丢了它，我连自己是谁都快忘了。）' },
+        { t: 'act', who: 'hanli', anim: 'wipe', dir: 1, dur: 1.0, label: '他把瓶子贴额收好' },
+        { t: 'prop', who: 'hanli', n: null, label: '青瓶进了袖里' },
+        { t: 'say', li: [8], label: '这东西不能让任何人看见' },
+        { t: 'actor', who: 'leer', show: true, x: 120, y: 114, dir: -1, label: '柳乐儿从坡下跑上来' },
+        { t: 'say', li: [9], label: '石头哥哥，你今天捡到什么了？' },
+        { t: 'say', li: [10], label: '（这丫头。）' },
+        { t: 'say', li: [11], label: '（捡到一件不能告诉你的东西。）' },
+        { t: 'cam', dx: -6, dy: 2, dur: 1.1, label: '镜头拉开' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
