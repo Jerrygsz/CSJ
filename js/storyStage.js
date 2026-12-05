@@ -1440,6 +1440,29 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.12, top: '220,228,240', bot: '120,130,150', name: '云上天光' }
   ];
 
+  // 灵界·荒原：同为大乘的青袍人来试手，输了留下随身带的玄天仙藤。
+  // 开场四句读 MAP_STORIES.zhandacheng，收尾三句读 zhandacheng_out。
+  var ZD_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, name: '荒原' },
+    { kind: 'boulder',  x: -336, y: 150,  w: 120,  h: 60,   seed: 7,  name: '荒原石·左' },
+    { kind: 'boulder',  x: 240,  y: 160,  w: 130,  h: 66,   seed: 11, name: '荒原石·右' },
+    { kind: 'boulder',  x: -60,  y: -160, w: 150,  h: 70,   seed: 19, name: '远处乱石' },
+    { kind: 'mist',     x: -420, y: 20,   w: 1000, h: 240,  tint: '150,150,140', a: 0.12, name: '荒原风尘' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.20, top: '90,88,80', bot: '24,22,18', name: '暮色' }
+  ];
+
+  // 灵界·荒原（尸首旁）：白袍使者不问罪，只问一句「你还要往上走吗」。
+  // 开场八句读 MAP_STORIES.shengshi。
+  var SS2_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, name: '荒原' },
+    { kind: 'bloodpool', x: -200, y: 118, w: 380,  h: 92,   a: 0.8, name: '那滩血' },
+    { kind: 'bones',    x: 60,   y: 152,  w: 140,  h: 40,   seed: 5, name: '尸首' },
+    { kind: 'boulder',  x: -336, y: 150,  w: 120,  h: 60,   seed: 7, name: '荒原石·左' },
+    { kind: 'boulder',  x: 240,  y: 166,  w: 130,  h: 66,   seed: 11, name: '荒原石·右' },
+    { kind: 'mist',     x: -420, y: 20,   w: 1000, h: 240,  tint: '150,150,140', a: 0.12, name: '荒原风尘' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.22, top: '90,88,80', bot: '24,22,18', name: '暮色' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -6328,6 +6351,84 @@
         { t: 'say', li: [4], label: '身后的三界，一下子远了' },
         { t: 'cam', dx: 8, dy: -6, dur: 1.2, label: '镜头退到云上' },
         { t: 'fade', from: 0, to: 1, dur: 1.4, label: '收场' }
+      ]
+    },
+    zhandacheng: {
+      canon: '原著后期支线：荒原上青袍人拦住新晋大乘试手，「同为大乘。这一战，躲不过」。'
+        + '开场四句直接读 MAP_STORIES.zhandacheng，收尾三句读 zhandacheng_out。',
+      title: '荒原 · 战大乘',
+      opaque: '#141311',
+      tone: 'dusk',
+      zones: ZD_ZONES,
+      actors: [
+        { id: 'hanli', x: -170, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'qing',  x: 60,   y: 112, dir: -1, spr: 'hermit', scale: 2.45, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '荒原 · 青袍人' },
+        { t: 'weather', kind: 'mist', speed: 0.8, label: '荒原风' },
+        { t: 'say', li: [0], label: '荒原上站着一个青袍人' },
+        { t: 'cam', dx: 8, dy: -6, dur: 1.0, label: '镜头推近' },
+        { t: 'act', who: 'qing', anim: 'fist', dir: -1, dur: 0.9, label: '青袍人抱拳' },
+        { t: 'say', li: [1], label: '新晋的大乘？我来试试' },
+        { t: 'say', li: [2], label: '同为大乘。这一战，躲不过' },
+        { t: 'say', li: [3], label: '出手吧' },
+        { t: 'act', who: 'qing', anim: 'thrust', dir: -1, dur: 1.0, label: '青袍人先出手' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 0.9, label: '韩立抬手' },
+        { t: 'cam', dx: 6, dy: -4, dur: 1.0, label: '镜头压到两人之间' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    zhandacheng_out: {
+      canon: '原著后期支线：青袍人退了三步，血从袖口滴下来，看了韩立很久，转身走了；'
+        + '地上落着一截玄天仙藤。收尾三句直接读 MAP_STORIES.zhandacheng_out。',
+      title: '荒原 · 玄天仙藤',
+      opaque: '#141311',
+      tone: 'dusk',
+      zones: ZD_ZONES,
+      actors: [
+        { id: 'hanli', x: -170, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'qing',  x: 60,   y: 112, dir: -1, spr: 'hermit', scale: 2.45, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '战后' },
+        { t: 'weather', kind: 'mist', speed: 0.78, label: '风把尘土压下去' },
+        { t: 'say', li: [0], label: '青袍人退了三步，血从袖口滴下来' },
+        { t: 'act', who: 'qing', anim: 'stepback', dir: -1, dur: 1.0, label: '他看了韩立很久' },
+        { t: 'act', who: 'qing', anim: 'gaze', dir: -1, dur: 1.0, hold: true, label: '转身走了' },
+        { t: 'say', li: [1], label: '同为大乘，他输在准备不足' },
+        { t: 'prop', who: 'hanli', n: 'feather', hand: 0, s: 1.1, label: '地上落着一截玄天仙藤' },
+        { t: 'say', li: [2], label: '是他随身带的' },
+        { t: 'cam', dx: 8, dy: -5, dur: 1.1, label: '镜头落到地上' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    shengshi: {
+      canon: '原著后期支线：白袍使者站在大乘尸首旁，「圣岛不问对错，只问一句——你还要往上走吗」；'
+        + '走前留一句：飞升那日，天外魔君会来。开场八句直接读 MAP_STORIES.shengshi。',
+      title: '荒原 · 圣岛使者',
+      opaque: '#141311',
+      tone: 'dusk',
+      zones: SS2_ZONES,
+      actors: [
+        { id: 'hanli',  x: -170, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'shizhe', x: 60,   y: 112, dir: -1, spr: 'hermit', scale: 2.35, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '荒原 · 尸首旁' },
+        { t: 'weather', kind: 'mist', speed: 0.8, label: '风从尸首上刮过' },
+        { t: 'say', li: [0], label: '白袍使者站在那具尸首旁边' },
+        { t: 'actor', who: 'shizhe', show: true, x: 60, y: 112, dir: -1, label: '使者看了很久那滩血' },
+        { t: 'say', li: [1], label: '死的是大乘。灵界的大乘，一只手数得过来' },
+        { t: 'say', li: [2], label: '他不是来问罪的。他是来称我的斤两' },
+        { t: 'say', li: [3], label: '他要试我，我奉陪' },
+        { t: 'say', li: [4], label: '圣岛不问对错，只问一句——你还要往上走吗' },
+        { t: 'say', li: [5], label: '往上。往上是什么，他比我清楚' },
+        { t: 'say', li: [6], label: '走' },
+        { t: 'act', who: 'shizhe', anim: 'nod', dir: -1, dur: 0.9, label: '使者点了下头' },
+        { t: 'say', li: [7], label: '飞升那日，天外魔君会来' },
+        { t: 'cam', dx: 8, dy: -5, dur: 1.1, label: '镜头拉开' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
     wagang: {
