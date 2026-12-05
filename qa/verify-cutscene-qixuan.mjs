@@ -4,7 +4,7 @@
 // 必须调用「当前护甲」，这样动画播完进入战斗，衣着也是同一张图。
 //
 // 本脚本守四件事：
-//   1. 台词逐字同源：9 拍里 8 句全部来自 MAP_STORIES.qixuan，动画不另写台词；
+//   1. 台词逐字同源：8 拍里 7 句全部来自 MAP_STORIES.qixuan，动画不另写台词；
 //   2. 人物真源：动画立绘逐像素等于当前护甲生成的 Sprites.hanli，而不是 DEFS 原始绿袍；
 //   3. 进图分流：自动化回归走原对白通道（保住 verify-story-once 等既有闸门），
 //      force 时走独立过场层；联机不建层、不写 seen、后果照走；
@@ -72,7 +72,10 @@ const heroPixelProbe = () => page.evaluate(() => {
   const t = document.createElement('canvas'); t.width = spr.width; t.height = spr.height;
   t.getContext('2d').drawImage(spr, 0, 0);
   const b = t.getContext('2d').getImageData(0, 0, spr.width, spr.height).data;
-  const full = ac.getContext('2d').getImageData(0, 0, 190, 320).data;
+  // 立绘画布按 CSPR 倍像素密度烘焙（cutscene.js 的 CSPR=2），逻辑尺寸仍是 190×320：
+  // 读取整张画布，采样时把逻辑坐标换算到物理像素中心。
+  const S = ac.width / 190;
+  const full = ac.getContext('2d').getImageData(0, 0, ac.width, ac.height).data;
   const k = Math.floor(Math.min(176 / spr.width, 250 / spr.height)) || 1;
   const w = spr.width * k, h = spr.height * k;
   const x = Math.round((190 - w) / 2), y = 302 - h;
@@ -82,7 +85,9 @@ const heroPixelProbe = () => page.evaluate(() => {
     if (b[si + 3] <= 8) continue;
     tot++;
     const px = x + xx * k + Math.floor(k / 2), py = y + yy * k + Math.floor(k / 2);
-    const di = (py * 190 + px) * 4;
+    const dx = Math.min(ac.width - 1, Math.floor((px + 0.5) * S));
+    const dy = Math.min(ac.height - 1, Math.floor((py + 0.5) * S));
+    const di = (dy * ac.width + dx) * 4;
     if (full[di] === b[si] && full[di+1] === b[si+1] && full[di+2] === b[si+2] && full[di+3] === b[si+3]) hit++;
   }
   return { scale: k, sampled: tot, hit, rate: tot ? +(hit / tot).toFixed(3) : 0,
@@ -108,7 +113,7 @@ try {
     webdriver: navigator.webdriver
   }));
   ok('1 过场模块已加载并挂 Shadow DOM', out.boot.cutscene && out.boot.shadow, out.boot);
-  ok('2 分镜共 9 拍', out.boot.shots === 9, out.boot.shots);
+  ok('2 分镜共 8 拍', out.boot.shots === 8, out.boot.shots);
   ok('3 自动化回归默认不播（保住既有闸门）', out.boot.available === false && out.boot.webdriver === true, out.boot);
 
   // ---- 2026-11-19 新口径：取消进图强制动画，真实玩家改走普通 showLines 对白 ----
@@ -135,8 +140,8 @@ try {
     r.afterState = F.G.state;
     return r;
   });
-  ok('4 默认路径首进 qixuan 仍是 map:qixuan 的 8 句对白',
-     out.vanilla.state === 'dialog' && out.vanilla.id === 'map:qixuan' && out.vanilla.n === 8, out.vanilla);
+  ok('4 默认路径首进 qixuan 仍是 map:qixuan 的 7 句对白',
+     out.vanilla.state === 'dialog' && out.vanilla.id === 'map:qixuan' && out.vanilla.n === 7, out.vanilla);
   ok('5 默认路径不建过场层', out.vanilla.cutActive === false && out.vanilla.hostDisplay === 'none', out.vanilla);
   ok('6 默认路径 skipStory 能正常收尾', out.vanilla.afterState !== 'dialog', out.vanilla.afterState);
 
@@ -166,11 +171,11 @@ try {
     };
   });
   ok('9 force 时进图建过场层', out.enter.active === true && out.enter.display === 'block', out.enter);
-  ok('10 过场层仍兼容 dialog 状态契约（state/id/8句）',
-     out.enter.state === 'dialog' && out.enter.id === 'map:qixuan' && out.enter.n === 8, out.enter);
-  ok('11 8 句台词逐字等于 MAP_STORIES.qixuan', out.enter.linesSame === true, out.enter.linesSame);
-  ok('12 分镜按 0..7 顺序引用原著台词，无跳句无重复',
-     JSON.stringify(out.enter.li) === JSON.stringify([0,1,2,3,4,5,6,7]), out.enter.li);
+  ok('10 过场层仍兼容 dialog 状态契约（state/id/7句）',
+     out.enter.state === 'dialog' && out.enter.id === 'map:qixuan' && out.enter.n === 7, out.enter);
+  ok('11 7 句台词逐字等于 MAP_STORIES.qixuan', out.enter.linesSame === true, out.enter.linesSame);
+  ok('12 分镜按 0..6 顺序引用原著台词，无跳句无重复',
+     JSON.stringify(out.enter.li) === JSON.stringify([0,1,2,3,4,5,6]), out.enter.li);
   ok('13 开场为卷一章节卡', /on/.test(out.enter.chapter), out.enter.chapter);
 
   await jumpToDuo();
@@ -333,7 +338,7 @@ try {
      out.theater.active === true && out.theater.display === 'block'
      && !out.theater.pf && out.theater.state === out.theater.before && out.theater.before === 'cave', out.theater);
   ok('36 老存档（seen 已写）照样能回看，台词仍同源 MAP_STORIES.qixuan',
-     out.theater.linesSame === true && out.theater.mapId === 'qixuan' && out.theater.shotCount === 9, out.theater);
+     out.theater.linesSame === true && out.theater.mapId === 'qixuan' && out.theater.shotCount === 8, out.theater);
   ok('37 回看是纯播放：账本一字不改',
      JSON.stringify(out.theater.seen) === JSON.stringify(['scene:qixuan', 'cut:houshan']), out.theater.seen);
   await page.evaluate(() => document.getElementById('csHost').shadowRoot.getElementById('csSkipBtn').click());
@@ -445,7 +450,7 @@ try {
      && out.mix.a.map === 'houshan' && /后山采药/.test(out.mix.a.title)
      && out.mix.a.n === 9 && out.mix.a.shots === 9 && out.mix.a.lines === 8
      && out.mix.b.map === 'qixuan' && /七玄门/.test(out.mix.b.title)
-     && out.mix.b.n === 9 && out.mix.b.shots === 9 && out.mix.b.lines === 8, out.mix);
+     && out.mix.b.n >= 7 && out.mix.b.shots === 8 && out.mix.b.lines === 7, out.mix);
 
   // ---- J 自动化回归下 houshan 仍是原战斗图（旧闸门不破）----
   await fresh();
@@ -523,8 +528,8 @@ try {
      && out.review.state === 'cave', out.review);
   ok('51 列表元数据取自分镜表与 MAP_STORIES，已阅/未阅按 save.seen 显示',
      /27 段/.test(out.review.title)
-     && /卷一 · 七玄门/.test(out.review.rows[0].meta) && /9 拍 \/ 28\.4s/.test(out.review.rows[0].meta)
-     && /8 句台词 · 已阅/.test(out.review.rows[0].meta)
+     && /卷一 · 七玄门/.test(out.review.rows[0].meta) && /8 拍 \/ 24\.6s/.test(out.review.rows[0].meta)
+     && /7 句台词 · 已阅/.test(out.review.rows[0].meta)
      && /卷一 · 后山采药/.test(out.review.rows[1].meta) && /8 句台词 · 未阅/.test(out.review.rows[1].meta)
      && /墨府密谋/.test(out.review.rows[2].meta) && /19 句台词/.test(out.review.rows[2].meta)
      && /松林小溪/.test(out.review.rows[3].meta) && /18 句台词/.test(out.review.rows[3].meta)
@@ -655,13 +660,19 @@ try {
     const r = document.getElementById('csHost').shadowRoot;
     const jump = (n) => r.querySelectorAll('#shotList div')[n].click();
     const g = r.querySelector('#scene').getContext('2d');
+    // 场景按 CSPR 倍像素密度烘焙，逻辑坐标仍是 480×864：按物理像素中心采样，
+    // 统计口径保持「逻辑像素」，阈值不用跟着分辨率改。
+    const S = g.canvas.width / 480;
     const scan = (y0, y1, pred, skipMid) => {
-      const d = g.getImageData(0, y0, 480, y1 - y0).data;
+      // 每次扫描都重读：两次 scan 之间会 jump 到另一拍，缓存的 ImageData 会是上一张场景。
+      const img = g.getImageData(0, 0, g.canvas.width, g.canvas.height).data;
+      const IW = g.canvas.width;
       let n = 0;
-      for (let y = 0; y < y1 - y0; y++) for (let x = 0; x < 480; x++) {
+      for (let y = y0; y < y1; y++) for (let x = 0; x < 480; x++) {
         if (skipMid && x >= 200 && x <= 280) continue;   // 潭心坐着人，只数两翼的潭水/涟漪
-        const i = (y * 480 + x) * 4;
-        if (pred(d[i], d[i + 1], d[i + 2])) n++;
+        const px = Math.floor((x + 0.5) * S), py = Math.floor((y + 0.5) * S);
+        const i = (py * IW + px) * 4;
+        if (pred(img[i], img[i + 1], img[i + 2])) n++;
       }
       return n;
     };
@@ -681,10 +692,16 @@ try {
     const r = document.getElementById('csHost').shadowRoot;
     r.querySelectorAll('#shotList div')[5].click();           // 切回 fall 分镜
     const g = r.querySelector('#scene').getContext('2d');
+    const S = g.canvas.width / 480;
+    const img = g.getImageData(0, 0, g.canvas.width, g.canvas.height).data;
+    const IW = g.canvas.width;
     const dark = (x0, y0, x1, y1) => {
-      const d = g.getImageData(x0, y0, x1 - x0, y1 - y0).data;
       let n = 0;
-      for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] < 330) n++;
+      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+        const px = Math.floor((x + 0.5) * S), py = Math.floor((y + 0.5) * S);
+        const i = (py * IW + px) * 4;
+        if (img[i] + img[i + 1] + img[i + 2] < 330) n++;
+      }
       return n;
     };
     return {

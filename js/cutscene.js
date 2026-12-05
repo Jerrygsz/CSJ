@@ -78,12 +78,9 @@
         { id:6, t:18.4, dur:3.0, scene:'hut', actors:[['mo','R']], fx:'seal',
           li: 5,
           cam:{ z:[1.00,1.11], x:[10,0], y:[0,-4] } },
-        { id:7, t:21.4, dur:3.2, scene:'hut', actors:[['hanli','L']], fx:'glow',
+        { id:7, t:21.4, dur:3.2, scene:'hill', actors:[['hanli','L']], fx:'dim',
           li: 6,
-          cam:{ z:[1.11,1.17], x:[0,-8], y:[-4,0] } },
-        { id:8, t:24.6, dur:3.8, scene:'hill', fx:'roll',
-          li: 7,
-          cam:{ z:[1.20,1.00], x:[-10,0], y:[0,0] } }
+          cam:{ z:[1.11,1.17], x:[0,-8], y:[-4,0] } }
       ]
     },
     houshan: {
@@ -747,6 +744,9 @@
   function totalOf() { return SHOTS[SHOTS.length-1].t + SHOTS[SHOTS.length-1].dur; }
   var TOTAL = totalOf();
   var SCENE_KEYS = ['village','gate','trial','hut','hill','forest','fall','herb','cave','sea'];
+  // 过场像素密度：场景与立绘按 2 倍烘焙，CSS 上仍是 480×864。
+  // 场景缓存只留最近 2 张（见 getScene）—— 10 张 2 倍底板同时驻留约 66MB，手机上太多。
+  var CSPR = 2;
 
   // ===================== 程序化场景（烘焙一次） =====================
   function rnd(seed) { var s = seed; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
@@ -827,8 +827,9 @@
   }
 
   function bake(key) {
-    var c = D.createElement('canvas'); c.width = 480; c.height = 864;
+    var c = D.createElement('canvas'); c.width = 480 * CSPR; c.height = 864 * CSPR;
     var g = c.getContext('2d');
+    g.setTransform(CSPR, 0, 0, CSPR, 0, 0);   // 以下所有笔法仍写 480×864 逻辑坐标
     var grd = g.createLinearGradient(0, 0, 0, 864);
     grd.addColorStop(0, C.sky); grd.addColorStop(.48, C.paper); grd.addColorStop(1, C.paper);
     g.fillStyle = grd; g.fillRect(0, 0, 480, 864);
@@ -1155,8 +1156,9 @@
   };
   function bakeActorFallback(kind) {
     var st = ACTOR_STYLE[kind];
-    var c = D.createElement('canvas'); c.width = 190; c.height = 320;
+    var c = D.createElement('canvas'); c.width = 190 * CSPR; c.height = 320 * CSPR;
     var g = c.getContext('2d');
+    g.setTransform(CSPR, 0, 0, CSPR, 0, 0);
     var s = st.size, cx = 95, base = 302, top = base - 232 * st.tall * s;
     // 袍身
     g.beginPath();
@@ -1214,8 +1216,9 @@
   function bakeActor(kind) {
     var spr = gameSprite(ACTOR_SPRITE[kind]);
     if (!spr) return bakeActorFallback(kind);
-    var c = D.createElement('canvas'); c.width = 190; c.height = 320;
+    var c = D.createElement('canvas'); c.width = 190 * CSPR; c.height = 320 * CSPR;
     var g = c.getContext('2d');
+    g.setTransform(CSPR, 0, 0, CSPR, 0, 0);   // 逻辑 190×320，像素小人仍是整数倍放大
     var k = Math.floor(Math.min(176 / spr.width, 250 / spr.height)) || 1;
     var w = spr.width * k, h = spr.height * k;
     var x = Math.round((190 - w) / 2), y = 302 - h;
@@ -1263,11 +1266,37 @@
 
   // ===================== 烘焙缓存 =====================
   var sceneCache = {}, actorCache = {}, bakedGrain = null;
+  var sceneOrder = [], actorOrder = [];
+  // 小 LRU：场景只留最近 2 张、立绘留 4 张。过场换景本来就有墨迹转场盖着，
+  // 现场重烘一张 2 倍底板不会露馅，比 10 张 2 倍底板常驻（约 66MB）稳得多。
+  function cacheGet(cache, order, key, maker, keep) {
+    var c = cache[key];
+    if (!c) {
+      c = cache[key] = maker(key);
+      order.push(key);
+      while (order.length > keep) {
+        var old = order.shift();
+        if (old !== key) delete cache[old];
+      }
+    }
+    return c;
+  }
+  function getScene(key) { return cacheGet(sceneCache, sceneOrder, key, bake, 2); }
+  function getActor(key) { return cacheGet(actorCache, actorOrder, key, bakeActor, 4); }
+  // 舞台画布按 CSPR 扩到 960×1728，CSS 仍是 480×864（样式表写死了，不会被属性改到）；
+  // 换皮 / 重播时尺寸不变就不重设，避免无谓重置上下文。
+  function sizeStageCanvas() {
+    var scv = D.getElementById('scene');
+    if (scv && scv.width !== 480 * CSPR) { scv.width = 480 * CSPR; scv.height = 864 * CSPR; }
+  }
   function rebake() {
     // 主游戏里只读全局 SKIN_INK：绝不改写，否则会污染主游戏自己的水墨/纸皮渲染。
     skin = window.SKIN_INK ? 'ink' : 'paper'; C = THEME[skin];
-    SCENE_KEYS.forEach(function (k) { sceneCache[k] = bake(k); });   // 所有分镜的场景一次烘焙，换图零重绘
-    ['hanli','mo','zhangtie'].forEach(function (k) { actorCache[k] = bakeActor(k); });
+    sceneCache = {}; sceneOrder = []; actorCache = {}; actorOrder = [];
+    sizeStageCanvas();
+    // 只预热当前分镜的首景，其余按需烘；十张 2 倍底板一次烘完在手机上内存太重。
+    getScene((SHOTS && SHOTS[0] && SHOTS[0].scene) || 'village');
+    ['hanli','mo','zhangtie'].forEach(function (k) { getActor(k); });
     var gc = D.createElement('canvas'); gc.width = 480; gc.height = 864;
     var gg = gc.getContext('2d'), r = rnd(991);
     for (var i = 0; i < 2600; i++) {
@@ -1365,11 +1394,12 @@
     if (force || elScene.dataset.scene !== key) {
       elScene.dataset.scene = key;
       var g = elScene.getContext('2d');
+      g.setTransform(CSPR, 0, 0, CSPR, 0, 0);
       g.clearRect(0, 0, 480, 864);
       g.imageSmoothingEnabled = true;
-      // SCENE_KEYS 只预烘那九张；后加的段用了表外的键（如 night）就按需补烘一张底板，
+      // SCENE_KEYS 只预烘那几张；后加的段用了表外的键（如 night）就按需补烘一张底板，
       // 否则取到 undefined，drawImage 直接抛错。
-      g.drawImage(sceneCache[key] || (sceneCache[key] = bake(key)), 0, 0);
+      g.drawImage(getScene(key), 0, 0, 480, 864);
     }
   }
   function setActors(sh) {
@@ -1378,10 +1408,12 @@
     function apply(el, want) {
       if (!want) { el.classList.remove('in'); return; }
       var cv = el.firstElementChild, g = cv.getContext('2d');
+      if (cv.width !== 190 * CSPR) { cv.width = 190 * CSPR; cv.height = 320 * CSPR; }
+      g.setTransform(CSPR, 0, 0, CSPR, 0, 0);
       g.clearRect(0, 0, 190, 320);
       // 演员按需烘焙：预烘的只有 hanli/mo/zhangtie，后加的段（mashibo / yuzhishi / yeshishu）
       // 若只在 act 里点名就会取到 undefined，drawImage 直接抛错。缺的在这儿补烘一次。
-      g.drawImage(actorCache[want] || (actorCache[want] = bakeActor(want)), 0, 0);
+      g.drawImage(getActor(want), 0, 0, 190, 320);
       el.classList.add('in');
     }
     apply(elActorL, wantL); apply(elActorR, wantR);

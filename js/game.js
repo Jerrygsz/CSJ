@@ -31,6 +31,28 @@
   //   1 = 历史行为（画布 480 宽，靠 CSS 放大上屏）；2/3 = 提高采样密度换清晰度。
   // 手机上 480 宽会被拉伸到 DPR 倍，墨线与像素特效都会糊，所以给一个可实测的开关。
   let PR = 1;
+  // 画质试点：前三张图（qixuan / houshan / mishi）默认 2 倍像素密度，先把「清晰度」
+  // 提上来，其余图维持历史 1 倍，等真机数据回来再逐批放开。?pr= 仍可强制覆盖。
+  const MAP_PR = { qixuan: 2, houshan: 2, mishi: 2 };
+  // 剧情接战同一张底图：这三张图演完剧情直接进战斗，战斗底图直接用 StoryStage 的布景烘焙，
+  // 不再切回另一套地图底图。其余图仍走原生 parallax。
+  const STORY_BG_MAPS = { qixuan: 1, houshan: 1, mishi: 1 };
+  // ?nobd=1：临时关掉剧情接战底图，回落到原生地图 + 场调（对比 / 排障用）。
+  const NO_STORY_BG = /[?&]nobd=1/.test(location.search);
+  // 剧情接战同一套色：没有烘焙底图的图压一层场调，避免「剧情暗、战斗亮」的风格断差。
+  const BATTLE_GRADE = {
+    qixuan: '26,21,16,.18',
+    houshan: '42,55,36,.34',
+    mishi: '40,29,20,.30'
+  };
+  const PR_CAP_KEY = 'csj_pr_cap';   // 真机自降档：只降不升，避免来回抖
+  let _curMapId = null;              // renderPR() 在 resize 里被调，不能直接读 G（G 尚未初始化）
+  function prCap() {
+    try {
+      const v = parseFloat(localStorage.getItem(PR_CAP_KEY));
+      return v >= 1 ? Math.min(3, v) : 3;
+    } catch (e) { return 3; }
+  }
   // 滚动平均帧时间（ms）：弹反那一帧按它决定美术档位（见 parryJuice 的 heavy 开关）。
   // 放在最前面而不是主循环旁边 —— parryJuice 定义得比 loop 早，别踩 TDZ。
   let _frameAvg = 16.7;
@@ -44,7 +66,9 @@
       const n = parseFloat(q);
       if (n > 0) return Math.min(3, Math.max(1, n));
     } catch (e) {}
-    return 1;
+    const want = MAP_PR[_curMapId];
+    if (!want) return 1;
+    return Math.min(want, prCap());
   }
 
   // ---------- 鬼谷水墨 · 特效调色（墨痕剑气 / 枯笔闪电） ----------
@@ -1224,6 +1248,11 @@
   }
   // 当前修为（战斗中取角色等级，否则取存档长期修为）
   function curLevel() { return G.player ? G.player.level : (save.cultivate.level || 1); }
+  // 御空：原著里筑基才可御器飞行，结丹后不必踩剑、灵气自托。
+  // 炼气期（前三图）不开放；筑基起可按「御」起飞，出剧情安全地界也会自动起飞。
+  const FLY_LV = 36, FLY_AURA_LV = 56;
+  function flightUnlocked() { return curLevel() >= FLY_LV; }
+  function flightKind() { return curLevel() >= FLY_AURA_LV ? 'aura' : 'sword'; }
   // req 存的是等级值，对外显示成境界。判定也按「那一层的起始等级」算，
   // 否则会出现「需炼气期二层」而人已在炼气期二层却按不动的情况。
   function reqLv(n) {
@@ -2927,6 +2956,7 @@
     const p = G.player; if (!p) return;
     p.hp = Math.max(1, Math.round(p.maxhp * (pct || 0.5)));
     p.iv = 1.6; p.hurtFlash = 0.2;
+    G.flyOn = false; G.flyArmed = false;   // 倒地起身先落地
     G.state = 'play'; G.downT = 0; G.rescueT = 0; last = performance.now();
     spawnText(p.x, p.y - 30, '重新站起', '#7fe0a0', 16);
     Sfx.levelup();
@@ -3699,6 +3729,57 @@
       : '未佩护体法宝 · 洞府 · 装备页 · 护体槽佩上一件（玄铁飞天盾已在袋中）';
     if (btn._tip !== tip) { btn._tip = tip; btn.title = tip; }   // 每帧写 title 也是 DOM 变更，先比
   }
+  // ---------- 御空键：与丹药同尺寸，贴在护体键右下角 ----------
+  function flyIconEl(btn) {
+    let ic = btn._ic;
+    if (!ic || ic.parentNode !== btn) { ic = btn._ic = btn.querySelector('.qb-icon'); }
+    return ic;
+  }
+  function paintFlyHud() {
+    const btn = elFlyBtn; if (!btn) return;
+    const fight = G.map && (G.map.type === 'combat' || G.map.type === 'boss' || G.map.type === 'chase' || !!G.trial);
+    const vis = !!(flightUnlocked() && fight && (G.state === 'play' || G.state === 'dialog'));
+    hudClass(btn, 'on', vis);
+    if (!vis) { btn._vis = false; return; }
+    const ic = flyIconEl(btn);
+    if (ic) hudText(ic, G.flyOn ? '落' : '御');
+    hudClass(btn, 'flying', !!G.flyOn);
+    const kind = flightKind() === 'aura' ? '灵气御空' : '御剑飞行';
+    const tip = kind + ' · ' + (G.flyOn ? '点一下落地' : '点一下起飞') + ' · 出安全地界自动起飞';
+    if (btn._tip !== tip) { btn._tip = tip; btn.title = tip; }
+    // 落点只在「刚露面 / 护体键挪过」时算，别每帧读 offset 逼同步布局
+    if (!btn._vis) { btn._vis = true; applyFlyPos(); }
+  }
+  function applyFlyPos() {
+    if (!elFlyBtn || !elParryBtn) return;
+    if (!elParryBtn.offsetWidth) return;     // 护体键没露面：御空键也一起藏着
+    const st = parryStage();
+    const sh = st.clientHeight || 800;
+    const gap = 8 / stageScaleNum();
+    const bw = elFlyBtn.offsetWidth || 44, bh = elFlyBtn.offsetHeight || 44;
+    const left = elParryBtn.offsetLeft + elParryBtn.offsetWidth - bw;
+    let top = elParryBtn.offsetTop + elParryBtn.offsetHeight + gap;
+    top = Math.max(0, Math.min(sh - bh - gap, top));
+    elFlyBtn.style.left = Math.round(left) + 'px';
+    elFlyBtn.style.top = Math.round(top) + 'px';
+    elFlyBtn.style.right = 'auto';
+  }
+  function toggleFly(force) {
+    if (!flightUnlocked()) return false;
+    const want = (force == null) ? !G.flyOn : !!force;
+    if (want === !!G.flyOn) return true;
+    G.flyOn = want;
+    // 手动起落之后，先不自动弹起；等重新回到安全地界、再出界时才自动
+    G.flyArmed = false;
+    if (G.player) {
+      spawnText(G.player.x, G.player.y - 46,
+        want ? (flightKind() === 'aura' ? '灵气御空' : '御剑飞行') : '落地',
+        want ? '#9fe8ff' : '#ecd7a8', want ? 13 : 12);
+    }
+    haptic(8);
+    applyFlyPos();
+    return true;
+  }
   // ---------- 弹反键位置（save.parryPos：舞台比例 0..1，指按钮中心） ----------
   // 存比例不存像素：换手机、转横屏、窗口缩放都不会跑到屏幕外。
   function parryStage() { return document.getElementById('stage') || document.body; }
@@ -3768,6 +3849,7 @@
     q.style.left = Math.round(left) + 'px';
     q.style.top = Math.round(top) + 'px';
     q.style.right = 'auto';
+    applyFlyPos();     // 丹与护体都落位后，御空跟着护体右下角
   }
   function openParryPosEdit() {
     if (!elParryBtn) return;
@@ -3830,6 +3912,13 @@
     };
     elParryBtn.addEventListener('pointerup', fin);
     elParryBtn.addEventListener('pointercancel', fin);
+    if (elFlyBtn) {
+      elFlyBtn.addEventListener('pointerdown', ev => {
+        if (!flightUnlocked()) return;
+        ev.preventDefault(); ev.stopPropagation();
+        toggleFly();
+      });
+    }
   }
 
   function paintQuickCd(i) {
@@ -8475,6 +8564,7 @@
     // 定身（夺舍 / 禁制 / 蛛丝）与冻缓（极寒之气）：Boss 招式里"控"的那一半
     const ctrlK = (p.rootT > 0) ? 0 : (p.slowT > 0 ? (p.slowK || 0.5) : 1);
     let sp = p.spd * spdMul() * (1 + (G.bonus.spd || 0)) * ctrlK;
+    if (G.flyOn) sp *= 1.3;   // 御剑 / 御空：比步行快一线
     // 弹反长按护体：移速衰减（金刚符自带更轻的 moveSlow，其余载体走 HOLD.moveSlow）
     if (G.parry && G.parry.state === 'hold') {
       const pc = parryCarrier();
@@ -10212,6 +10302,39 @@
     if (p.moving) return tfRun(p.x, p.y, p.gait || 0, 1, 'hanli');
     return tfIdle(p.x, p.y, G.time || 0, 'hanli');
   }
+  // 御空：脚下飞剑 / 灵气云环 + 地面淡影。只改绘制，不改碰撞与命中判定。
+  function drawFlyFx(p) {
+    const aura = flightKind() === 'aura';
+    const lift = aura ? 34 : 26;
+    const bob = Math.sin((G.time || 0) * 3.4) * 2;
+    const fy = p.y - lift + bob;
+    ctx.save();
+    ctx.globalAlpha = 0.26;
+    ctx.fillStyle = '#000';
+    ctx.beginPath(); ctx.ellipse(p.x, p.y + 2, 11, 3.6, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    if (aura) {
+      ctx.save();
+      ctx.globalAlpha = 0.55; ctx.strokeStyle = '#9fe8ff'; ctx.lineWidth = 1.6;
+      ctx.shadowColor = '#9fe8ff'; ctx.shadowBlur = 10;
+      ctx.beginPath(); ctx.ellipse(p.x, fy + 12, 16, 5, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = 0.45; ctx.fillStyle = '#d9f4ff';
+      for (let i = 0; i < 3; i++) {
+        const a = (G.time || 0) * 1.6 + i * 2.1;
+        ctx.beginPath(); ctx.arc(p.x + Math.cos(a) * 13, fy + 8 + Math.sin(a * 1.3) * 4, 1.3, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    } else {
+      ctx.save();
+      ctx.translate(p.x, fy + 12);
+      ctx.rotate(-0.12);
+      ctx.shadowColor = '#ffd76a'; ctx.shadowBlur = 12;
+      ctx.fillStyle = '#ffd76a'; ctx.fillRect(-18, -1.4, 36, 2.8);
+      ctx.fillStyle = '#fff3c4'; ctx.fillRect(-20, -1, 4, 2);
+      ctx.restore();
+    }
+    return lift + bob;
+  }
 
   // 锁定标记：自动开火正在打谁，得让玩家看得见 —— 否则「智能选靶」在玩家眼里就是「乱打」。
   // 但要「隐约」：初版是金色四角准星 + 呼吸收放，一眼就是射击游戏的锁定框，跟水墨打架。
@@ -10535,32 +10658,69 @@
     if (sc3.on && sc3.paperPat) { ctx.fillStyle = sc3.paperPat; ctx.fillRect(0, 0, W, H); }
     // 一角构图：四角淡墨/暗角 + 中央留白（框景锁屏幕边），远/中/近三层随相机横移，地面加 1:1 世界肌理
     const px = parallaxLayers();
+    // 剧情接战底图：qixuan / houshan / mishi 用 StoryStage 烘焙的同一张剧情布景。
+    // 命中时跳过三层视差，只留 frame（暗角/画框）—— 每帧一次 blit，比原生背景还便宜。
+    const _bd = (!NO_STORY_BG && STORY_BG_MAPS[G.mapId] && window.StoryStage && window.StoryStage.battleBackdrop)
+      ? window.StoryStage.battleBackdrop(G.mapId, W, H) : null;
+    // 剧情安全地界：炼气期仍把小范围遭遇夹在剧情布景里；筑基后不再硬夹，
+    // 从安全地界往外走会直接御空起飞，界外让原生地图从羽化边上接出去。
+    let storyBg = false;
+    if (_bd) {
+      const pad = (_bd.pad || 24) + 20;
+      const bx0 = _bd.x + pad, bx1 = _bd.x + _bd.w - pad;
+      const by0 = _bd.y + pad, by1 = _bd.y + _bd.h - pad;
+      const sx0 = bx0 + 56, sx1 = bx1 - 56, sy0 = by0 + 56, sy1 = by1 - 56;
+      const p0 = G.player;
+      const inSafe = !!(p0 && p0.x >= sx0 && p0.x <= sx1 && p0.y >= sy0 && p0.y <= sy1);
+      if (inSafe) G.flyArmed = true;
+      if (flightUnlocked() && G.flyArmed && !inSafe && !G.flyOn) {
+        G.flyOn = true; G.flyArmed = false;
+        if (p0) spawnText(p0.x, p0.y - 46, flightKind() === 'aura' ? '灵气御空' : '御剑飞行', '#9fe8ff', 13);
+      }
+      storyBg = !G.flyOn && (inSafe || !flightUnlocked());
+      if (!flightUnlocked() || (!G.flyOn && inSafe)) {
+        if (p0) {
+          p0.x = Math.max(sx0, Math.min(sx1, p0.x));
+          p0.y = Math.max(sy0, Math.min(sy1, p0.y));
+        }
+        G.cam.x = Math.max(bx0, Math.min(bx1 - W, G.cam.x));
+        G.cam.y = Math.max(by0, Math.min(by1 - H, G.cam.y));
+      }
+    }
     if (px) {
-      const drawLayer = (layer, f) => { const offX = ((G.cam.x * f) % W + W) % W; for (let xx = -offX; xx < W; xx += W) ctx.drawImage(layer, xx, 0); };
-      drawLayer(px.far, 0.18);
-      drawLayer(px.mid, 0.45);
-      drawLayer(px.near, 0.8);
+      if (!storyBg) {
+        const drawLayer = (layer, f) => { const offX = ((G.cam.x * f) % W + W) % W; for (let xx = -offX; xx < W; xx += W) ctx.drawImage(layer, xx, 0); };
+        drawLayer(px.far, 0.18);
+        drawLayer(px.mid, 0.45);
+        drawLayer(px.near, 0.8);
+      }
       ctx.drawImage(px.frame, 0, 0);
     }
     // 第102轮 逐图幽暗：仅 xuechi / heisha 带 mood。铺在视差之后、贴地/装饰/角色之前，
     // 于是远山与暗角一起被压成夜色，而主景与角色仍在罩之上保持清晰（每帧 +1 drawImage）。
     if (sc3.on && sc3.moodTile) { ctx.drawImage(sc3.moodTile, 0, 0); SC3_MOOD_DRAWS++; }
+    // 剧情同色：屏幕空间压一层场调，不压角色/特效。必须放在 translate 之前 ——
+    // 放进世界层会只盖住 cam 起点那一块，屏幕上出现一条齐整的竖缝。
+    const _grade = BATTLE_GRADE[G.mapId];
+    if (_grade && !_bd) { ctx.fillStyle = 'rgba(' + _grade + ')'; ctx.fillRect(0, 0, W, H); }
     ctx.save();
     ctx.translate(-G.cam.x + sx, -G.cam.y + sy);
-    if (px && px.grain) { ctx.fillStyle = px.grain; ctx.fillRect(G.cam.x, G.cam.y, W, H); }
+    if (!storyBg && px && px.grain) { ctx.fillStyle = px.grain; ctx.fillRect(G.cam.x, G.cam.y, W, H); }
     // 批次3 P1-4：贴地明度块，离屏烘焙一次 → 每帧仅 1 次 fillRect（世界坐标锚定，随相机 1:1 走）。
     // 与 px.grain 同款 createPattern，纯视觉，不进 G.zones / G.hazards。
     // sc3 已在纸底阶段取得并复用（ensureScenery3 带缓存，热路径只是一次字符串比较）
-    if (sc3.on && sc3.terrainPat) { ctx.fillStyle = sc3.terrainPat; ctx.fillRect(G.cam.x, G.cam.y, W, H); }
+    if (!storyBg && sc3.on && sc3.terrainPat) { ctx.fillStyle = sc3.terrainPat; ctx.fillRect(G.cam.x, G.cam.y, W, H); }
     // 剧情图接战（battleScenery）：教学战等「剧情演完紧接着战斗」的图，
     // 战斗沿用剧情动画里的同一片布景 —— zones 画进主画布世界层，敌人与主角都压在布景之上。
     // 按原著定大小：小范围遭遇（如七玄门山道山兽）就留在剧情小地图里，不另起大战场。
-    if (G.trial && window.StoryStage && window.StoryStage.drawBattleScene) {
-      window.StoryStage.drawBattleScene(ctx, G.mapId);
+    if (!_bd && G.trial && window.StoryStage && window.StoryStage.drawBattleScene) {
+      window.StoryStage.drawBattleScene(ctx, G.mapId, W, H);
     }
 
     // 性能优化·视口裁剪：相机视野矩形（含安全边距）。屏外实体不绘制 —— 纯渲染优化，零视觉变化。
-    const _vw = W / PR, _vh = H / PR;
+    // 注意：PR 只改画布像素密度，逻辑视口始终是 W×H。这里曾写成 W/PR，PR>1 时会把右半边
+    // 屏外实体误判成屏外直接剔掉（1 倍渲染时看不出来，试点 2 倍才暴露）。
+    const _vw = W, _vh = H;
     const _bx0 = G.cam.x - 72,  _bx1 = G.cam.x + _vw + 72;   // 子弹 / 灵宠弹
     const _by0 = G.cam.y - 72,  _by1 = G.cam.y + _vh + 72;
     const _ex0 = G.cam.x - 96,  _ex1 = G.cam.x + _vw + 96;   // 敌人
@@ -10568,9 +10728,19 @@
     const _zx0 = G.cam.x - 360, _zx1 = G.cam.x + _vw + 360;  // 预警圈 / 持续区（Boss 冲击波半径大）
     const _zy0 = G.cam.y - 360, _zy1 = G.cam.y + _vh + 360;
 
-    drawDecor();
+    if (!storyBg) drawDecor();
     // P1-2 地标：画在装饰之上、地面特效之下（满屏特效也不会盖住），明度 0.55，不参与碰撞
-    if (sc3.on) sc3DrawLandmarks(sc3);
+    if (!storyBg && sc3.on) sc3DrawLandmarks(sc3);
+    // 剧情底图盖住安全区：炼气期整场都在图内；筑基后飞出去时，原生地图从羽化边外接上。
+    if (_bd) {
+      const bx = G.cam.x - _bd.x, by = G.cam.y - _bd.y;
+      const bw = Math.min(W, _bd.w - bx), bh = Math.min(H, _bd.h - by);
+      if (bw > 0 && bh > 0) {
+        ctx.drawImage(_bd.cv,
+          bx * _bd.scale, by * _bd.scale, bw * _bd.scale, bh * _bd.scale,
+          G.cam.x, G.cam.y, bw, bh);
+      }
+    }
     // 地面特效先铺：符文环是画在地上的，等角色都画完再画就成呼啦圈了
     for (const pt of G.parts) if (pt.rune && !G.storyClean) drawPart(pt);
     // 剧情层播放时地上不留战斗残留：灵石、灵草、掉落物都是「这一局」的痕迹，
@@ -10792,7 +10962,9 @@
       }
       // 室内剧情（StoryStage 场调）时主角改由剧情层绘制：那一层的地面是实色的，
       // 主画布画的主角会被整块盖住，只剩一个淡影。
-      if (!G.hideHero) drawSpr('hanli', p.x, p.y, 1.7, p.dir < 0, playerTf(p));
+      let heroY = p.y;
+      if (G.flyOn) heroY -= drawFlyFx(p);   // 御空：先画地面淡影/飞剑，再把人物抬起来
+      if (!G.hideHero) drawSpr('hanli', p.x, heroY, 1.7, p.dir < 0, playerTf(p));
       if (p.hurtFlash > 0) {
         // 受击提示只描一圈红边，不糊一层红饼：打起来最需要看清的就是自己站在哪，
         // 一层不透明红圆盖上去，人是被提示了，但位置也看不见了。
@@ -11006,6 +11178,7 @@
       const fightMap = G.map && (G.map.type === 'combat' || G.map.type === 'boss' || G.map.type === 'chase' || !!G.trial);
       hudClass(elQuick, 'on', !!fightMap && (G.state === 'play' || G.state === 'dialog'));
       paintParryHud();
+      paintFlyHud();
       // 补血键的余量会随拾取 / 服用变：每 12 帧同步一次就够（内部先比后写）
       if (((_hudQbTick = (_hudQbTick || 0) + 1) % 12) === 0) renderQuickBar();
     }
@@ -11137,6 +11310,7 @@
     G.modeRun = null;
     G.fieldSlow = []; G.shake = 0; G.flash = 0; G.hitStop = 0;
     G.decor = []; G.chunkMap = {}; G.cam = { x: -W / 2, y: -H / 2 }; G.orbPos = []; G.camLag = null;
+    G.flyOn = false; G.flyArmed = false;   // 每图落地；进过安全区后才允许「出界自动起飞」
     G.vacuumT = 0; G.pendingEnding = false; G.runLoot = []; G.matGain = 0; G.lastAutoSave = 0; G.pickLeft = 0;
     G.alch = null; G.alchWet = false;   // 破境药材配额，进图时按图重算
     G.breakHinted = false;   // 瓶颈弹幕每图只提一次
@@ -11321,6 +11495,7 @@
     }
 
     G.mapId = id; G.map = m;
+    _curMapId = id;      // 画质档位按这张图定（见 MAP_PR / applyMapQuality）
     // 主画布剧情层是进图独占演出：换图 / 重进一律先收干净，绝不把上一张的镜头与人物带过来
     if (window.StoryStage) window.StoryStage.stop();
     G._refHp = null;   // 本图怪物的硬度基准要重算（见 refHpOfMap）
@@ -11336,6 +11511,7 @@
     addErosDays(EROS_DAYS.enterMap);   // 踏进一张图就是一日历练
     openScroll();       // 墨皮才有：宣纸展开一页，替代硬切
     resetRun();
+    applyMapQuality();   // 画质试点：换图时按 MAP_PR 决定像素密度，只在档位变化时重建
     setupAlchQuota();   // 破境药材：按本图 + 本难度定这一趟的产量
 
     // 境界继承：取「存档永久修为」与「本图起点」的较高者 —— 回刷低级图不会倒退
@@ -15239,6 +15415,7 @@
   // 所以 elQuickBtns[2] 指向它，着色 / 冷却 / 状态全部沿用原来那套绘制逻辑。
   // 第 1/2 格的两颗装配位已撤：战斗里只剩一颗补血（索引 0），中间留空让 2 仍是弹反。
   const elParryBtn = document.getElementById('parryBtn');
+  const elFlyBtn = document.getElementById('flyBtn');   // 御空：筑基后出现的第三颗独立键
   const elQuickBtns = (() => {
     const arr = (elQuick && elQuick.querySelectorAll) ? Array.prototype.slice.call(elQuick.querySelectorAll('.qb')) : [];
     const heal = arr[0] || null;
@@ -16431,6 +16608,18 @@
   }
   refreshView();
 
+  // 换图时一次性决定这一张图的像素密度：只有目标值真的变了才重建画布。
+  // 换图本来就在宣纸展开的转场里，重建布景缓存不显眼；绝不在地图中间改 PR ——
+  // 那一下清缓存重建的卡顿，比降档本身更明显。
+  function applyMapQuality() {
+    const want = renderPR();
+    if (Math.abs(want - PR) >= 0.01) resize();
+    // 剧情接战底图：进图就烘，藏在宣纸展开的转场里；热路径只查缓存。
+    if (!NO_STORY_BG && STORY_BG_MAPS[G.mapId] && window.StoryStage && window.StoryStage.battleBackdrop) {
+      window.StoryStage.battleBackdrop(G.mapId, W, H);
+    }
+  }
+
   // ---------- 全屏：双击顶部 或 按钮 ----------
   function fsElement() {
     return document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement || null;
@@ -16586,6 +16775,43 @@
     _loopTickAt = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
     scheduleLoop();
   }
+  // 真机自降档：只统计试点图的实战帧，3 秒取一次 P95；连续两次 >22ms 才降一档，
+  // 下一张图生效（不在地图中途重建画布）。只降不升 —— 一局 Boss 战偶发卡顿不该
+  // 永久降档，但连续两个窗口都吃力就说明这档真的带不动。QA 可加 ?noadapt=1 关掉。
+  const QA_NO_ADAPT = /[?&]noadapt=1/.test(location.search);
+  const _prSamples = [];
+  let _prCheckAt = 0, _prMap = null, _prBadStreak = 0;
+  function sampleQuality(rawDt) {
+    if (QA_NO_ADAPT) return;
+    if (!MAP_PR[_curMapId] || (G.state !== 'play' && G.state !== 'down')) return;
+    if (document.hidden) return;
+    if (!(rawDt > 0) || rawDt > 400) return;      // 切后台 / 长卡顿不计入
+    if (_prMap !== _curMapId) {                    // 换图重新取样，别把上一张的账算进来
+      _prMap = _curMapId; _prSamples.length = 0; _prCheckAt = 0; _prBadStreak = 0;
+    }
+    _prSamples.push(rawDt);
+    if (_prSamples.length > 180) _prSamples.shift();
+    const now = performance.now();
+    if (_prSamples.length < 120 || now - _prCheckAt < 3000) return;
+    _prCheckAt = now;
+    const sorted = _prSamples.slice().sort((a, b) => a - b);
+    const p95 = sorted[Math.floor(sorted.length * 0.95)] || 0;
+    G.perf = { p95: +p95.toFixed(1), samples: sorted.length, pr: PR, cap: prCap(), bad: _prBadStreak };
+    if (p95 > 22 && PR > 1.01) {
+      _prBadStreak++;
+      if (_prBadStreak >= 2) {
+        const cap = PR >= 2 ? 1.5 : 1;
+        try { localStorage.setItem(PR_CAP_KEY, String(cap)); } catch (e) {}
+        _prBadStreak = 0;
+        if (!G._prWarned) {
+          G._prWarned = true;
+          try { banner('帧率吃紧 · 下一张图自动降一档画质'); } catch (e) {}
+        }
+      }
+    } else {
+      _prBadStreak = 0;
+    }
+  }
   function tickFrame(t) {
     const rawDt = t - last;
     const dt = Math.min(0.05, rawDt / 1000); last = t;
@@ -16595,6 +16821,7 @@
     // 前者永远显示 50，档位判断就慢半拍。档位现在看 _frameReal。
     _frameReal += (Math.min(400, rawDt) - _frameReal) * 0.12;
     _frameAvg += (Math.min(50, dt * 1000) - _frameAvg) * 0.1;
+    sampleQuality(rawDt);
     if (G.state === 'play') update(dt * (G.ts || 1));
     else if (G.state === 'down') updateDown(dt * (G.ts || 1));   // P6 倒地观战：世界照转，自己不能动
     // 洞府 / 坊市 / 对话 / 暂停 / 看地图这些状态下也保持联机心跳，否则队友会误报失联
@@ -17174,6 +17401,22 @@
     // 20261111I：主循环自保状态。lastError 是手机卡死后唯一能拿到的线索 ——
     // 复现时先看它：有栈 = 某处抛异常（循环已自愈，只丢了一帧）；空 = 是死循环/停摆（看 watchdog）。
     lastError() { return { err: G.lastErr || '', count: _loopErrN, okN: _loopOkN, safeMode: !!G.safeMode, frameReal: +_frameReal.toFixed(1), frameAvg: +_frameAvg.toFixed(1) }; },
+    // 画质探针（真机验收 / qa 脚本用）：当前 PR、本图目标、自降 cap、P95 采样。
+    quality() {
+      return {
+        pr: PR, mapId: _curMapId, target: MAP_PR[_curMapId] || 1, cap: prCap(),
+        canvas: cv.width + '×' + cv.height, stage: W + '×' + H,
+        perf: G.perf ? Object.assign({}, G.perf) : null,
+        frameReal: +_frameReal.toFixed(1), frameAvg: +_frameAvg.toFixed(1)
+      };
+    },
+    // 手动锁画质：只写 cap，不改地图目标；传 1 即强制回到历史 1 倍。QA / 用户排障用。
+    setPR(n) {
+      const v = Math.max(1, Math.min(3, parseFloat(n) || 1));
+      try { localStorage.setItem(PR_CAP_KEY, String(v)); } catch (e) {}
+      resize();
+      return { pr: PR, cap: prCap() };
+    },
     // 闸门精确驱动「连错进安全 / 干净帧恢复」，不靠真实 rAF 碰运气（与主循环共用 onLoopClean）。
     injectLoopErr(n) { for (let i = 0; i < Math.min(Math.max(0, n | 0), 100); i++) { _loopErrN++; _loopOkN = 0; } if (_loopErrN > LOOP_ERR_TRIP) G.safeMode = true; return { count: _loopErrN, safeMode: !!G.safeMode }; },
     cleanFrames(n) { for (let i = 0; i < Math.min(Math.max(0, n | 0), 2000); i++) onLoopClean(); return { count: _loopErrN, safeMode: !!G.safeMode, okN: _loopOkN }; },

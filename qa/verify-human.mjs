@@ -52,8 +52,8 @@ const ORDER = ['qixuan', 'houshan', 'mishi', 'yelang', 'jiayuan', 'tainan', 'hua
   'luoyun2', 'tianlan', 'liudao', 'jiezi', 'feisheng'];
 
 const POS = {
-  qixuan: '越国·镜州 青牛山', houshan: '青牛山北麓', mishi: '七玄门·药庐地底',
-  yelang: '青牛山 七玄门山门', jiayuan: '越国·岚州 嘉元城', tainan: '越国·太南山',
+  qixuan: '越国·镜州 彩霞山', houshan: '彩霞山北麓', mishi: '七玄门·药庐旁 石屋',
+  yelang: '彩霞山 七玄门山门', jiayuan: '越国·岚州 嘉元城', tainan: '越国·太南山',
   huangfeng: '越国·黄枫谷', yaoyuan: '青石岭背阴处', xuese: '越国·七派共管秘境',
   zhuji: '越国·黄枫谷 地火之屋', yanjia: '越国·燕家堡', jingu: '越国·金鼓原', guchuan: '越国·荒山古阵',
   kuixing: '乱星海·魁星岛', liulian: '乱星海·外海', haian: '乱星海·海猿岛', tianxing: '乱星海·天星城',
@@ -123,7 +123,8 @@ const POS = {
   console.log('\n【B · 原著情节落点】');
   const t = id => by[id].t;
   const cd = id => by[id].clearDesc;
-  ok(/墨大夫/.test(t('qixuan')) && /长春功/.test(t('qixuan')) && /张铁/.test(t('qixuan')), '七玄门：墨大夫收人、授长春功、张铁同门', t('qixuan').slice(0, 40));
+  ok(/墨大夫/.test(t('qixuan')) && /张铁/.test(t('qixuan')) && /长春功/.test(t('houshan')),
+     '七玄门：墨大夫收人、张铁同门（长春功归后山开场）', t('qixuan').slice(0, 40));
   ok(/墨居仁/.test(t('mishi')) && /张铁/.test(t('mishi')) && /尸虫丸/.test(t('mishi')), '密室：墨居仁夺舍、尸虫丸、铁奴是张铁', t('mishi').slice(-40));
   ok(/金光上人/.test(t('yelang')) && /升仙令/.test(t('yelang')) && /贾天龙/.test(t('yelang')), '野狼帮之围：杀金光上人、得升仙令（不再挂在太南小会货架）', t('yelang').slice(-40));
   ok(/严夫人/.test(t('jiayuan')) && /欧阳飞天/.test(t('jiayuan')) && /暖阳宝玉/.test(t('jiayuan')), '嘉元城墨府：严夫人谈条件、杀欧阳飞天、换暖阳宝玉', t('jiayuan').slice(-40));

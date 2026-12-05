@@ -125,8 +125,8 @@ for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', '
   } else if (id === 'houshan') {
     ok(kinds.includes('stoneDoor') && kinds.includes('waterfall'),
        'houshan 有石室青石门与赤水峰瀑布', kinds);
-    ok(st.steps.some(s => s.t === 'act' && s.anim === 'pulse') && st.steps.some(s => s.t === 'act' && s.anim === 'bottle'),
-       '半年把脉与踢到小绿瓶都有动作', null);
+    ok(st.steps.some(s => s.t === 'act' && s.anim === 'pulse') && st.steps.some(s => s.t === 'travel'),
+       '半年把脉与回药庐的跟镜回程都有', null);
     const zt = st.steps.findIndex(s => s.t === 'walk' && s.who === 'zhangtie');
     const lift = st.steps.findIndex(s => s.t === 'act' && s.anim === 'lift');
     ok(zt > 0 && lift > zt, '张铁先走到瀑布下再演顶水冲练', { zt, lift });
@@ -1147,8 +1147,11 @@ const twoStories = JSON.stringify({ q: stories.qixuan, h: stories.houshan });
 ok(!/摸骨|举石锁|同村|按月查问|山贼脚印|药篓/.test(twoStories),
    '两段台词已去掉非原著概括', twoStories.slice(0, 120));
 ok(/炼骨崖/.test(stories.qixuan[2][1]) && /麻绳/.test(stories.qixuan[3][1])
-   && /赤水峰/.test(stories.houshan[4][1]) && /小绿瓶/.test(stories.houshan[7][1]),
-   '炼骨崖 / 结绳 / 赤水峰 / 小绿瓶四个原著锚点进入台词', null);
+   && /赤水峰/.test(stories.houshan[4][1]) && !/小绿瓶/.test(stories.houshan[7][1]),
+   '炼骨崖 / 结绳 / 赤水峰三个原著锚点进入台词；小绿瓶已移出开场', null);
+const storySrc = fs.readFileSync(join(root, 'js', 'story.js'), 'utf8');
+ok(/id: 'hs_clue'/.test(storySrc) && /落叶堆/.test(storySrc) && /小瓶/.test(storySrc),
+   '小绿瓶只在战斗内 hs_clue 交代，落在原著的山路落叶堆', null);
 ok(sandbox.window.StoryStage.blockedAt('qixuan', 600, -100) === true
    && sandbox.window.StoryStage.blockedAt('qixuan', 800, 0) === false,
    '山门左崖挡路，门洞留得出通道', null);

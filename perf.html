@@ -81,7 +81,7 @@
 </head>
 <body>
 
-<iframe id="frm" src="index.html?test=1" allow="autoplay"></iframe>
+<iframe id="frm" src="index.html?test=1&noadapt=1" allow="autoplay"></iframe>
 
 <div id="ui">
   <div class="card">
@@ -90,7 +90,8 @@
     <div class="dev" id="dev">读取设备信息…</div>
     <div class="prrow">
       <span class="lbl">渲染精度</span>
-      <button data-pr="1" class="on">1×</button>
+      <button data-pr="map" class="on">地图</button>
+      <button data-pr="1">1×</button>
       <button data-pr="2">2×</button>
       <button data-pr="3">3×</button>
     </div>
@@ -176,18 +177,26 @@
     return best;
   }
 
-  // 真实 rAF 帧率：这是最终结论的裁判，前面几项只是拆账
+  // 真实 rAF 帧率：这是最终结论的裁判，前面几项只是拆账。
+  // P95 帧时间 / 卡顿帧比例（>33.4ms 即掉到 30fps 以下）比平均值更能反映「手感」。
   function realFps(win, ms, onFrame) {
     return new Promise(res => {
       let n = 0, t0 = 0, last = 0, worst = 0, drops = 0;
+      const times = [];
       function tick(t) {
         if (!t0) { t0 = t; last = t; requestAnimationFrame(tick); return; }
         const d = t - last; last = t; n++;
+        times.push(d);
         if (d > worst) worst = d;
         if (d > 20) drops++;                // 超过 20ms 就是掉到 50fps 以下
         try { onFrame && onFrame(); } catch (e) {}
         if (t - t0 < ms) requestAnimationFrame(tick);
-        else res({ fps: n / ((t - t0) / 1000), drops, worst, frames: n });
+        else {
+          const sorted = times.slice().sort((a, b) => a - b);
+          const p95 = sorted[Math.floor(sorted.length * 0.95)] || 0;
+          const jank = times.filter(v => v > 33.4).length / Math.max(1, times.length);
+          res({ fps: n / ((t - t0) / 1000), drops, worst, p95, jank, frames: n });
+        }
       }
       requestAnimationFrame(tick);
     });
@@ -204,6 +213,73 @@
   const KEYS = ['hit', 'crit', 'poof', 'pickup', 'nova'];
   let report = null;
 
+  // 画质试点只覆盖前三张图；验收也按这三张跑，数据才有对照。
+  const TEST_MAPS = [
+    { id: 'qixuan',  name: '七玄门·山门' },
+    { id: 'houshan', name: '七玄门·后山' },
+    { id: 'mishi',   name: '墨大夫·密室' }
+  ];
+
+  async function testMap(W, FR, FX, id) {
+    let sp = 0;
+    const spawnOne = (seed) => {
+      const G = FR.G, p = G.player || { x: 0, y: 0 };
+      FX.spawn(KEYS[seed % KEYS.length],
+               p.x + ((seed * 37) % 150) - 75,
+               p.y + ((seed * 53) % 120) - 60,
+               { pal: 'qi' });
+    };
+    const fill = (n) => { while (FX.count() < n) spawnOne(sp++); };
+
+    // ---- 准备：进图 + 让怪自然刷满 ----
+    FR.enterMap(id, 'easy');
+    FR.skipStory(); FR.muteStory(true);
+    const G = FR.G;
+    if (G.state !== 'play') G.state = 'play';
+    await frame();
+    FR.tickFrames(180, 1 / 60);           // 3 秒，怪该刷的刷出来
+    await frame();
+    log('  怪物同屏 ' + G.enemies.length + ' 只', true);
+
+    // 冷启动预热：第一帧要建档、建图案、填缓存，算进去会把 A 抬得比 B 还高，
+    // 数据自相矛盾。先空跑 40 帧丢掉。
+    for (let i = 0; i < 40; i++) FR.render();
+    await frame();
+
+    // ---- A 空载：没有怪、没有特效 ----
+    FX.clear(); G.enemies.length = 0; G.parts.length = 0;
+    await frame();
+    FX.clear();
+    const A = timedRender(W, 3, 40);
+
+    // ---- B 战斗负载：有怪群、没有特效 ----
+    FX.clear();
+    FR.tickFrames(400, 1 / 60);           // 刷到本图同屏上限附近
+    const crowd = G.enemies.length;
+    await frame();
+    FX.clear();
+    const B = timedRender(W, 3, 40);
+
+    // ---- C 战斗负载 + 6 个特效 ----
+    FX.clear(); sp = 0;
+    await frame();
+    const C = timedRender(W, 3, 40, (i) => {
+      if (i >= 0) { fill(6); FX.update(1 / 60); }
+    });
+
+    // ---- D 实战帧率：真实跑 2.6 秒 ----
+    FX.clear(); sp = 0;
+    const D = await realFps(W, 2600, () => fill(6));
+    FX.clear();
+
+    const q = FR.quality ? FR.quality() : null;
+    return {
+      id, A, B, C, D, crowd,
+      dFx: Math.max(0, C - B),   // 噪声可能让 C 略小于 B，负增量没有物理意义
+      pr: q ? q.pr : null, cap: q ? q.cap : null, canvas: q ? q.canvas : '—'
+    };
+  }
+
   async function run() {
     busy = true;
     $('go').disabled = true;
@@ -217,103 +293,57 @@
     if (!FR) throw new Error('游戏调试接口未就绪，请刷新重试');
     if (!FX) throw new Error('特效层 FX3 未加载');
 
-    let sp = 0;
-    const spawnOne = (seed) => {
-      const G = FR.G, p = G.player || { x: 0, y: 0 };
-      FX.spawn(KEYS[seed % KEYS.length],
-               p.x + ((seed * 37) % 150) - 75,
-               p.y + ((seed * 53) % 120) - 60,
-               { pal: 'qi' });
-    };
-    const fill = (n) => { while (FX.count() < n) spawnOne(sp++); };
+    const maps = [];
+    for (const m of TEST_MAPS) {
+      log('→ ' + m.name + '（' + m.id + '）…');
+      const r = await testMap(W, FR, FX, m.id);
+      maps.push(r);
+      log('  PR ' + (r.pr == null ? '—' : r.pr + '×') + ' · 画布 ' + r.canvas +
+          ' · ' + r.D.fps.toFixed(0) + 'fps · P95 ' + r.D.p95.toFixed(1) + 'ms', true);
+    }
 
-    // ---- 准备：进图 + 让怪自然刷满 ----
-    log('→ 载入后山，跳过剧情…');
-    FR.enterMap('houshan', 'easy');
-    FR.skipStory(); FR.muteStory(true);
-    const G = FR.G;
-    if (G.state !== 'play') G.state = 'play';
-    await frame();
-    FR.tickFrames(180, 1 / 60);           // 3 秒，怪该刷的刷出来
-    await frame();
-    log('  怪物同屏 ' + G.enemies.length + ' 只', true);
-
-    // 冷启动预热：第一帧要建档、建图案、填缓存，算进去会把 A 抬得比 B 还高，
-    // 数据自相矛盾。先空跑 40 帧丢掉。
-    log('→ 预热…');
-    for (let i = 0; i < 40; i++) FR.render();
-    await frame();
-
-    // ---- A 空载：没有怪、没有特效 ----
-    log('→ A 空载渲染…');
-    FX.clear(); G.enemies.length = 0; G.parts.length = 0;
-    await frame();
-    FX.clear();
-    const A = timedRender(W, 3, 40);
-
-    // ---- B 战斗负载：有怪群、没有特效 ----
-    log('→ B 怪群渲染（无特效）…');
-    FX.clear();
-    FR.tickFrames(400, 1 / 60);           // 刷到本图同屏上限附近
-    const crowd = G.enemies.length;
-    await frame();
-    FX.clear();
-    const B = timedRender(W, 3, 40);
-
-    // ---- C 战斗负载 + 6 个特效 ----
-    log('→ C 怪群 + 6 特效…');
-    FX.clear(); sp = 0;
-    await frame();
-    const C = timedRender(W, 3, 40, (i) => {
-      if (i >= 0) { fill(6); FX.update(1 / 60); }
-    });
-
-    // ---- D 实战帧率：真实跑 2.6 秒 ----
-    log('→ D 实战帧率（2.6 秒）…');
-    FX.clear(); sp = 0;
-    const D = await realFps(W, 2600, () => fill(6));
-
-    // ---- 收尾 ----
-    FX.clear();
-
-    const dFx = Math.max(0, C - B);   // 噪声可能让 C 略小于 B，负增量没有物理意义
-    report = { A, B, C, D, dFx, crowd, dev: deviceInfo(), pr: PR };
+    report = { maps, dev: deviceInfo() };
     render(report);
-    log('✓ 测试完成', true);
+    log('✓ 三图测试完成', true);
     $('go').disabled = false;
     $('go').textContent = '重新测试';
     busy = false;
   }
 
   // ---------- 结论 ----------
+  // 三张图分别看，判定取最差的一张：特效增量最大 + 实战帧率最低。
   function verdict(r) {
-    const d = r.dFx, fps = r.D.fps, drops = r.D.drops;
+    const ms = r.maps;
+    const worstFx = ms.reduce((a, b) => (b.dFx > a.dFx ? b : a), ms[0]);
+    const worstFps = ms.reduce((a, b) => (b.D.fps < a.D.fps ? b : a), ms[0]);
+    const d = worstFx.dFx, fps = worstFps.D.fps, drops = worstFps.D.drops;
+    const at = '（' + worstFx.id + ' / ' + worstFps.id + '）';
     // 特效单帧增量（6 实例）是主判据；实战帧率是兜底
     if (d <= 3 && fps >= 55) return {
       cls: 'v-good', tag: '优',
-      text: '特效层几乎无感，' + BUDGET.toFixed(1) + 'ms 预算里只吃掉 ' + d.toFixed(1) + 'ms。',
-      todo: ['同屏上限可以从 6 提到 8~10，特效可以铺得更满。']
+      text: '特效层几乎无感，' + BUDGET.toFixed(1) + 'ms 预算里只吃掉 ' + d.toFixed(1) + 'ms' + at + '。',
+      todo: ['前三图 2× 可以定稿，再逐批放开后续地图。']
     };
     if (d <= 6 && fps >= 45) return {
       cls: 'v-okay', tag: '良',
-      text: '特效开销 ' + d.toFixed(1) + 'ms，占单帧预算 ' + Math.round(d / BUDGET * 100) + '%，可以接受。',
-      todo: ['保持同屏上限 6 不动。',
+      text: '特效开销 ' + d.toFixed(1) + 'ms，占单帧预算 ' + Math.round(d / BUDGET * 100) + '%，可以接受' + at + '。',
+      todo: ['前三图保持 2×。',
              '若后续还要加特效点位，先压「每实例均摊 ' + (d / 6).toFixed(2) + 'ms」——优先减尺寸，不要减帧数。']
     };
     if (d <= 9 && fps >= 35) return {
       cls: 'v-warn', tag: '偏重',
-      text: '特效开销 ' + d.toFixed(1) + 'ms，占单帧预算 ' + Math.round(d / BUDGET * 100) + '%，已经在抢主渲染的时间。',
+      text: '特效开销 ' + d.toFixed(1) + 'ms，占单帧预算 ' + Math.round(d / BUDGET * 100) + '%，已经在抢主渲染的时间' + at + '。',
       todo: ['同屏上限 6 → 4。',
-             '领域法阵（常驻那个）改成 20fps 节流，它是唯一长久占位的。',
-             '暴击星爆虽然定了保留原尺寸，但真机上要按这个结果决定是否只在大招时出现。']
+             '把 qixuan/houshan/mishi 的 PR 降到 1.5（改 game.js 的 MAP_PR）。',
+             '领域法阵（常驻那个）改成 20fps 节流，它是唯一长久占位的。']
     };
     return {
       cls: 'v-bad', tag: '重',
       text: '特效开销 ' + d.toFixed(1) + 'ms（' + Math.round(d / BUDGET * 100) + '% 单帧预算），' +
-            '实战 ' + fps.toFixed(0) + 'fps，掉帧 ' + drops + ' 次。这台机器带不动。',
-      todo: ['同屏上限 6 → 3。',
+            '实战 ' + fps.toFixed(0) + 'fps，掉帧 ' + drops + ' 次' + at + '。这台机器带不动 2×。',
+      todo: ['把 MAP_PR 前三图改成 1（或 1.5）再复测。',
+             '同屏上限 6 → 3。',
              '关掉领域常驻法阵，改用一次性施法特效。',
-             'Boss 起手法阵只保留一张静态贴图（不做逐像素重绘）。',
              '真机结果发我，我按机型做降级档。']
     };
   }
@@ -321,26 +351,30 @@
   function render(r) {
     const v = verdict(r);
     const fmt = x => x.toFixed(2);
-    const perFx = r.dFx / 6;
+    const rows = r.maps.map(m =>
+      '<tr>' +
+      '<td class="k">' + m.id + '</td>' +
+      '<td class="v">' + (m.pr == null ? '—' : m.pr + '×') + '</td>' +
+      '<td class="v">' + fmt(m.A) + '</td>' +
+      '<td class="v">' + fmt(m.B) + '</td>' +
+      '<td class="v hi">' + fmt(m.dFx) + '</td>' +
+      '<td class="v hi">' + m.D.fps.toFixed(0) + '</td>' +
+      '<td class="v">' + m.D.p95.toFixed(1) + '</td>' +
+      '<td class="v">' + (m.D.jank * 100).toFixed(1) + '%</td>' +
+      '</tr>').join('');
     const html =
       '<table>' +
-      '<tr><td class="k">渲染精度</td><td class="v">' + r.pr + '× · 画布 ' + r.dev.canvas + '</td></tr>' +
-      '<tr><td class="k">A 空载渲染</td><td class="v">' + fmt(r.A) + ' ms</td></tr>' +
-      '<tr><td class="k">B 怪群渲染 · ' + r.crowd + ' 只</td><td class="v">' + fmt(r.B) + ' ms</td></tr>' +
-      '<tr><td class="k">C 怪群 + 6 特效</td><td class="v">' + fmt(r.C) + ' ms</td></tr>' +
-      '<tr class="acc"><td class="k">特效增量（C−B）</td><td class="v hi">' + fmt(r.dFx) + ' ms</td></tr>' +
-      '<tr><td class="k">每实例均摊</td><td class="v">' + perFx.toFixed(2) + ' ms</td></tr>' +
-      '<tr><td class="k">占 60fps 预算</td><td class="v">' + Math.round(r.dFx / BUDGET * 100) + ' %</td></tr>' +
-      '<tr class="acc"><td class="k">D 实战帧率</td><td class="v hi">' + r.D.fps.toFixed(0) + ' fps</td></tr>' +
-      '<tr><td class="k">掉帧次数 / 最差帧</td><td class="v">' + r.D.drops + ' / ' + r.D.worst.toFixed(1) + ' ms</td></tr>' +
+      '<tr><td class="k">图</td><td class="v">PR</td><td class="v">A</td><td class="v">B</td>' +
+      '<td class="v">特效</td><td class="v">fps</td><td class="v">P95</td><td class="v">卡顿</td></tr>' +
+      rows +
       '</table>' +
+      '<div class="hint">A 空载 / B 怪群 / 特效 = C−B（6 个实例）/ P95 帧时间 / 卡顿 = 帧时间 >33.4ms 的占比。' +
+      '单位为 ms。判定取三张图里最差的一张。</div>' +
       '<div class="verdict ' + v.cls + '">' +
       '<span class="tag">' + v.tag + '</span><br>' + v.text +
       '<ul>' + v.todo.map(t => '<li>' + t + '</li>').join('') + '</ul>' +
       '</div>' +
-      '<button class="ghost" id="copy">复制结果发给 Jerry</button>' +
-      '<div class="hint">A/B/C 是同步渲染取三局最快值（含 GPU 冲刷），D 是真实 rAF 帧率。' +
-      '两项都要看：同步值低但帧率掉，说明瓶颈在合成或填充率；两个都高，就是纯 JS 开销。</div>';
+      '<button class="ghost" id="copy">复制结果发给 Jerry</button>';
 
     $('out').innerHTML = html;
     // 结果表在按钮下方，手机上要自己滑才行 —— 直接带过去
@@ -350,14 +384,17 @@
     }, 60);
     $('copy').onclick = () => {
       const d = r.dev;
-      const txt =
-        '【凡人·长生劫 真机特效验收】\n' +
+      let txt =
+        '【凡人·长生劫 三图真机验收】\n' +
         '设备：' + d.ua + '\n' +
-        '屏幕 ' + d.screen + ' DPR' + d.dpr + ' 画布 ' + d.canvas + ' CPU' + d.cores + '核\n' +
-        'A 空载 ' + fmt(r.A) + 'ms | B 怪群(' + r.crowd + '只) ' + fmt(r.B) + 'ms | C +6特效 ' + fmt(r.C) + 'ms\n' +
-        '特效增量 ' + fmt(r.dFx) + 'ms（占预算 ' + Math.round(r.dFx / BUDGET * 100) + '%）| 每实例 ' + perFx.toFixed(2) + 'ms\n' +
-        'D 实战 ' + r.D.fps.toFixed(0) + 'fps | 掉帧 ' + r.D.drops + ' 次 | 最差 ' + r.D.worst.toFixed(1) + 'ms\n' +
-        '判定：' + v.tag;
+        '屏幕 ' + d.screen + ' DPR' + d.dpr + ' CPU' + d.cores + '核\n';
+      r.maps.forEach(m => {
+        txt += m.id + ' PR' + (m.pr == null ? '—' : m.pr) + '× 画布' + m.canvas +
+               ' | A ' + fmt(m.A) + ' | B ' + fmt(m.B) + ' | 特效 ' + fmt(m.dFx) +
+               ' | ' + m.D.fps.toFixed(0) + 'fps | P95 ' + m.D.p95.toFixed(1) +
+               'ms | 卡顿 ' + (m.D.jank * 100).toFixed(1) + '%\n';
+      });
+      txt += '判定：' + v.tag;
       if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => {
         $('copy').textContent = '已复制 ✓';
         setTimeout(() => { $('copy').textContent = '复制结果发给 Jerry'; }, 1500);
@@ -396,21 +433,23 @@
 
   function setPR(n) {
     PR = n;
-    document.querySelectorAll('.prrow button').forEach(b => b.classList.toggle('on', +b.dataset.pr === n));
+    document.querySelectorAll('.prrow button').forEach(b => b.classList.toggle('on', b.dataset.pr === String(n)));
     $('out').innerHTML = '';
     $('log').innerHTML = '';
     $('go').disabled = true;
     $('go').textContent = '开始测试';
-    frm.src = 'index.html?test=1&pr=' + n;
+    // 「地图」= 不传 pr，让 index.html 按 MAP_PR 自己定（前三图 2×）。
+    // noadapt=1：测试本身会故意堆负载，不能让自降档把后面的图测成 1.5×。
+    frm.src = 'index.html?test=1&noadapt=1' + (n === 'map' ? '' : '&pr=' + n);
     waitReady().then(() => {
       paintDev(deviceInfo());
       $('go').disabled = false;
-      log('已切到 ' + n + '× 渲染精度（画布与画面 1:1，最清晰）');
+      log(n === 'map' ? '已跟随地图档位（前三图 2×，其余 1×）' : '已切到 ' + n + '× 渲染精度');
     }).catch(e => { log('✗ ' + e.message); $('go').disabled = false; });
   }
 
   document.querySelectorAll('.prrow button').forEach(b => {
-    b.onclick = () => { if (busy) return; setPR(+b.dataset.pr); };
+    b.onclick = () => { if (busy) return; setPR(b.dataset.pr === 'map' ? 'map' : +b.dataset.pr); };
   });
 
   let busy = false;

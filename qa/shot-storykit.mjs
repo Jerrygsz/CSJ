@@ -19,8 +19,8 @@ if (!fs.existsSync(OUT)) fs.mkdirSync(OUT, { recursive: true });
 const shots = [
   ['qixuan', '墨大夫手边一只旧药箱', 0.0, 'qixuan-chest'],
   ['houshan', '蹲身认药', 0.55, 'houshan-herb'],
-  ['houshan', '脚边一点青光', 0.0, 'houshan-bottle-ground'],
-  ['houshan', '小绿瓶入手', 0.0, 'houshan-bottle-hand'],
+  ['houshan', '张铁在瀑布下顶水', 0.45, 'houshan-waterfall'],
+  ['houshan', '沿山路回药庐', 0.5, 'houshan-return'],
   ['chuisui', '四肢抽搐', 0.45, 'chuisui-writhe'],
   ['chuisui', '指间夹起粉红药丸', 0.55, 'chuisui-pill'],
   ['chuisui', '刀架在韩立颈侧', 0.45, 'chuisui-threaten'],

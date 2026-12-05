@@ -55,7 +55,7 @@ const ctxp = await browser.newContext({ viewport: { width: 480, height: 900 }, s
 const page = await ctxp.newPage();
 const errs = [];
 page.on('pageerror', e => errs.push(String(e)));
-await page.goto('http://127.0.0.1:' + PORT + '/index.html?test=1', { waitUntil: 'load' });
+await page.goto('http://127.0.0.1:' + PORT + '/index.html?test=1&nobd=1', { waitUntil: 'load' });
 await page.waitForFunction(() => !!window.__FR, { timeout: 20000 });
 await page.evaluate(() => {
   const ids = window.MAPS.map(m => m.id); const dc = {}; for (const id of ids) dc[id] = { easy: true };
@@ -171,6 +171,7 @@ ok(jud.zones === 0 && jud.hazards === 0,
    '进图静态地形不写 G.zones / G.hazards（不加减速、不改碰撞）', { zones: jud.zones, hazards: jud.hazards });
 
 console.log('\n== D 流畅度：同图开关 A/B，每帧绘制调用与帧耗 ==');
+// 本页带 nobd=1：专门验原生三层布景，qixuan/houshan/mishi 的剧情接战底图不介入。
 await enter('houshan', 'guigu');
 const perf = await page.evaluate(() => {
   const cv = document.getElementById('game');

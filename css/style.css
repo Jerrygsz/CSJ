@@ -1450,6 +1450,22 @@ body[data-skin="guigu"] .resttip { color: #46654a; }
 .qb-heal.empty .qb-n { display: none; }
 .qb-heal.cooling .qb-n { display: none; }   /* 冷却时只留倒计时，别和余量撞成两个数 */
 
+/* ================= 御空键（#flyBtn） =================
+   与丹药同尺寸，贴在护体键右下角；筑基可御剑，结丹可灵气御空。
+   位置默认由 JS 按护体键盒实时算，CSS 这里只留兜底。 */
+#flyBtn {
+  position: absolute; right: calc(4px / var(--view-scale));
+  top: calc(64% + var(--tap) * 1.56);
+  width: var(--tap); height: var(--tap);
+  display: none; z-index: var(--z-combat); pointer-events: auto;
+}
+#flyBtn.on { display: flex; }
+#flyBtn::after { display: none; }
+#flyBtn.flying {
+  border-color: rgba(140,220,255,0.72); color: #d9f4ff;
+  box-shadow: 0 0 0 2px rgba(140,220,255,0.16), 0 0 18px rgba(120,200,255,0.34);
+}
+
 .qb-picks { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: 4px; }
 
 /* ================= 护体键（#parryBtn）=================
