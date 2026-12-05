@@ -1942,6 +1942,24 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.40, top: '28,30,40', bot: '6,6,10', name: '瓶中暗' }
   ];
 
+  // 仙界篇尾声·飞羽：一场戏连走五个落点——掌天瓶碎、瓶灵化童子、扎进时空通道、
+  // 灵界无涯海替元瑶挡五色雷劫、回七玄门给厉飞雨点一道黑光、顺手把掌天瓶踢偏几寸，
+  // 最后黑土仙域高升、不知多少万年后的雪谷飞羽。各段布景默认 hidden，按台词逐段 show。
+  var FYU_ZONES = [
+    { kind: 'inkbg',    x: -420, y: -378, w: 1100, h: 1060, name: '时空通道' },
+    { kind: 'spiritburst', x: -110, y: -80, w: 250, h: 250, a: 0.85, name: '通道旋光' },
+    { kind: 'mist',     x: -420, y: -120, w: 1100, h: 460,  tint: '168,200,180', a: 0.24, name: '通道寒气' },
+    { kind: 'sea',      x: -420, y: -378, w: 1100, h: 1060, hidden: true, name: '无涯海' },
+    { kind: 'tribulation', x: -420, y: -378, w: 1100, h: 470, lit: 1, seed: 33, hidden: true, name: '五色劫云' },
+    { kind: 'ground',   x: -420, y: -378, w: 1100, h: 1060, hidden: true, name: '彩霞山山谷' },
+    { kind: 'pine',     x: -380, y: -320, w: 200,  h: 250,  hidden: true, name: '山谷老松' },
+    { kind: 'shed',     x: 150,  y: -280, w: 240,  h: 220,  hidden: true, name: '七玄门山舍' },
+    { kind: 'sea',      x: -420, y: -378, w: 1100, h: 560,  horizon: 1, lit: 1, hidden: true, name: '雪谷天光' },
+    { kind: 'paved',    x: -420, y: 20,   w: 1100, h: 860,  jade: true, hidden: true, name: '黑土仙域雪谷' },
+    { kind: 'pine',     x: -360, y: -300, w: 200,  h: 240,  hidden: true, name: '雪谷寒松' },
+    { kind: 'mist',     x: -420, y: -60,  w: 1100, h: 380,  tint: '214,226,236', a: 0.26, hidden: true, name: '雪谷飞絮' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -8228,6 +8246,91 @@
         { t: 'say', li: [5], label: '「你们各自带着自己的人离开吧。」' },
         { t: 'cam', dx: -10, dy: 8, dur: 1.2, label: '镜头落到他身上' },
         { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    feiyu: {
+      canon: '仙界篇尾声·飞羽：最后一团金光射出，修为跌回大罗巅峰；掌天瓶爆裂，化出八岁模样的'
+        + '绿发童子瓶灵，说最后一丝法力都在小瓶里，时间点要自己找准、快些。韩立捏着透明小瓶'
+        + '扎进时空通道，先去灵界无涯海替元瑶挡下五色雷劫，再回七玄门给厉飞雨点一道黑光，'
+        + '顺手把本应被踩碎的掌天瓶踢偏几寸，被时空通道卷回；黑土仙域高升恭迎；'
+        + '不知多少万年之后，雪谷青袍人吹出一口气如飞羽。开场二十一读 MAP_STORIES.feiyu。',
+      title: '飞羽 · 时空通道',
+      opaque: '#101812',
+      tone: 'night',
+      zones: FYU_ZONES,
+      actors: [
+        { id: 'hanli',  x: -140, y: 150, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'ping',   x: 20,   y: 120, dir: -1, spr: 'tongzi', scale: 2.10, show: false },
+        { id: 'yuanyao', x: 50,  y: 110, dir: -1, spr: 'nvxiu',  scale: 2.20, show: false },
+        { id: 'feiyu2', x: -180, y: 140, dir: 1,  spr: 'guard',  scale: 2.20, show: false },
+        { id: 'heifu',  x: 40,   y: 158, dir: 1,  spr: 'tongzi', scale: 1.95, show: false },
+        { id: 'gaosheng', x: 70, y: 120, dir: -1, spr: 'hermit', scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.4, label: '飞羽' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '通道寒气' },
+        { t: 'say', li: [0], label: '最后一团金光从他掌心射出，身上金光陡然消散' },
+        { t: 'act', who: 'hanli', anim: 'kneel', dir: 1, dur: 1.3, hold: true, label: '修为跌回了大罗境巅峰' },
+        { t: 'say', li: [1], label: '「瓶灵前辈，多谢相助。」' },
+        { t: 'zone', name: '通道旋光', glow: 1, label: '「砰」的一声，掌天瓶爆裂而开' },
+        { t: 'say', li: [2], label: '掌天瓶爆裂，化成无数墨绿光团，聚成绿发童子' },
+        { t: 'actor', who: 'ping', show: true, x: 20, y: 120, dir: -1, label: '一个八岁模样的绿发童子现身' },
+        { t: 'act', who: 'ping', anim: 'taunt', dir: -1, dur: 1.0, label: '他伸了伸手脚' },
+        { t: 'say', li: [3], label: '「哈哈，多少年了，终于摆脱了那该死的瓶子。」' },
+        { t: 'act', who: 'ping', anim: 'point', dir: -1, dur: 0.9, label: '他指了指韩立' },
+        { t: 'say', li: [4], label: '「不过你方才迟疑那么久，心里该还留着一件事。」' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立没有否认' },
+        { t: 'say', li: [5], label: '（元瑶。无涯海那一场劫，我一直没赶上。）' },
+        { t: 'say', li: [6], label: '「时间点你自己找得准，就是留不住太久，快些。」' },
+        { t: 'say', li: [7], label: '瓶灵挥了挥手就去了，眨眼没了影' },
+        { t: 'actor', who: 'ping', show: false, label: '瓶灵去了' },
+        { t: 'act', who: 'hanli', anim: 'seal', dir: 1, dur: 1.0, label: '他捏着那枚透明小瓶' },
+        { t: 'zone', name: '通道旋光', glow: 1.4, label: '一头扎进时空通道' },
+        { t: 'say', li: [8], label: '第一次落点偏在一片无边沙漠，他重新掐诀' },
+        { t: 'zone', name: '时空通道', show: false, label: '通道一暗' },
+        { t: 'zone', name: '通道旋光', show: false, label: '旋光散尽' },
+        { t: 'zone', name: '通道寒气', show: false, label: '寒气退去' },
+        { t: 'zone', name: '无涯海', show: true, label: '灵界雷鸣大陆' },
+        { t: 'zone', name: '五色劫云', show: true, glow: 0.8, label: '无涯海小岛上空压着五色劫云' },
+        { t: 'say', li: [9], label: '灵界雷鸣大陆，雷光一闪，身形浮现' },
+        { t: 'say', li: [10], label: '小岛上空压着五色劫云，七十二柄青色飞剑绕着一个人转' },
+        { t: 'say', li: [11], label: '紫色雷球砸穿剑莲，一面金色古镜凭空浮现' },
+        { t: 'act', who: 'hanli', anim: 'seal', dir: 1, dur: 1.2, label: '金色护罩把雷尽数接了下来' },
+        { t: 'actor', who: 'yuanyao', show: true, x: 50, y: 110, dir: -1, label: '剑莲中间的人抬起头' },
+        { t: 'act', who: 'yuanyao', anim: 'kneel', dir: -1, dur: 1.2, hold: true, label: '元瑶跪下' },
+        { t: 'say', li: [12], label: '「多谢上仙出手相助。」' },
+        { t: 'say', li: [13], label: '他没有现出真身。白色光柱落下，把她接了上去' },
+        { t: 'zone', name: '五色劫云', show: false, label: '劫云散尽' },
+        { t: 'zone', name: '无涯海', show: false, label: '海面淡出' },
+        { t: 'actor', who: 'yuanyao', show: false, label: '白光把她接走' },
+        { t: 'zone', name: '彩霞山山谷', show: true, label: '再往前，是彩霞山七玄门' },
+        { t: 'zone', name: '山谷老松', show: true, label: '山谷里老松' },
+        { t: 'zone', name: '七玄门山舍', show: true, label: '七玄门山舍' },
+        { t: 'say', li: [14], label: '彩霞山，七玄门。山谷里一个黑衣少年挥刀练功' },
+        { t: 'actor', who: 'feiyu2', show: true, x: -180, y: 140, dir: 1, label: '正是厉飞雨' },
+        { t: 'act', who: 'feiyu2', anim: 'thrust', dir: 1, dur: 1.0, label: '刀风呼啸，隐有风雷之声' },
+        { t: 'say', li: [15], label: '他抬手一点，一道黑光没入少年眉心' },
+        { t: 'say', li: [16], label: '转身要走，却看见了另一个黑肤少年' },
+        { t: 'actor', who: 'heifu', show: true, x: 40, y: 158, dir: 1, label: '另一个黑肤少年' },
+        { t: 'act', who: 'heifu', anim: 'step', dir: 1, dur: 0.9, label: '他抬腿虚踢一脚' },
+        { t: 'say', li: [17], label: '那少年本该从掌天瓶旁边直接走过去' },
+        { t: 'say', li: [18], label: '「哎呦！」瓶子被踢到了，一碎，时空通道把他卷了回去' },
+        { t: 'zone', name: '彩霞山山谷', show: false, label: '山谷淡出' },
+        { t: 'zone', name: '山谷老松', show: false, label: '老松淡出' },
+        { t: 'zone', name: '七玄门山舍', show: false, label: '山舍淡出' },
+        { t: 'actor', who: 'feiyu2', show: false, label: '山谷一空' },
+        { t: 'actor', who: 'heifu', show: false, label: '黑肤少年不见了' },
+        { t: 'zone', name: '雪谷天光', show: true, label: '雪谷上的天' },
+        { t: 'zone', name: '黑土仙域雪谷', show: true, label: '黑土仙域' },
+        { t: 'zone', name: '雪谷寒松', show: true, label: '雪谷寒松' },
+        { t: 'zone', name: '雪谷飞絮', show: true, label: '谷里落着雪' },
+        { t: 'tone', v: 'day', label: '天色转亮' },
+        { t: 'actor', who: 'gaosheng', show: true, x: 70, y: 120, dir: -1, label: '高升迎上来' },
+        { t: 'act', who: 'gaosheng', anim: 'bow', dir: -1, dur: 1.1, label: '他拱手一礼' },
+        { t: 'say', li: [19], label: '「在下高升，恭迎道友飞升黑土仙域。」' },
+        { t: 'say', li: [20], label: '不知多少万年之后，一个青袍人吹出一口气，如同飞羽' },
+        { t: 'cam', dx: 0, dy: -12, dur: 1.5, label: '镜头抬向落雪的天' },
+        { t: 'fade', from: 0, to: 1, dur: 1.5, label: '收场' }
       ]
     },
     jiuyuan: {
