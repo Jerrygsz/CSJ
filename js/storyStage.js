@@ -1463,6 +1463,50 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.22, top: '90,88,80', bot: '24,22,18', name: '暮色' }
   ];
 
+  // 魔界·黑葫城：没有城墙，只有一圈黑石；城门口没人盘问，也没人抬眼。
+  // 开场四句读 MAP_STORIES.heihu；买藤与付灵石都落在同一张摊桌上，一手交石一手交货。
+  var HH_ZONES = [
+    { kind: 'ground',   x: -420, y: -700, w: 1100, h: 1400, name: '城下黑土' },
+    { kind: 'paved',    x: -420, y: -160, w: 1100, h: 800,  speed: 0.98, name: '黑石街面' },
+    // 「一圈黑石」只在街底排一道矮石带 —— 拿两块大石压上去，实拍读成两只扣在地上的黑锅
+    { kind: 'boulder',  x: -400, y: -232, w: 190,  h: 86,   seed: 6,  name: '黑石圈·一' },
+    { kind: 'boulder',  x: -210, y: -244, w: 200,  h: 92,   seed: 13, name: '黑石圈·二' },
+    { kind: 'boulder',  x: -10,  y: -236, w: 210,  h: 88,   seed: 21, name: '黑石圈·三' },
+    { kind: 'boulder',  x: 200,  y: -248, w: 200,  h: 94,   seed: 27, name: '黑石圈·四' },
+    { kind: 'table',    x: -80,  y: 40,   w: 150,  h: 46,   block: true, name: '卖仙藤的摊桌' },
+    { kind: 'rack',     x: 132,  y: 58,   w: 96,   h: 76,   name: '卖丹药的摊架' },
+    { kind: 'stonelamp', x: -186, y: -40, w: 36,   h: 72,   name: '街口石灯·左' },
+    { kind: 'stonelamp', x: 186,  y: -30, w: 36,   h: 72,   name: '街口石灯·右' },
+    { kind: 'mist',     x: -420, y: 10,   w: 1100, h: 260,  tint: '118,108,120', a: 0.16, name: '街上黑尘' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.48, top: '64,54,48', bot: '12,10,14', name: '魔界暮色' }
+  ];
+
+  // 白光界：天是白的，地也是白的；金差、石定两位大乘盘坐在一旁议螟虫之母的封印。
+  // 开场五句读 MAP_STORIES.baiguang，收尾三句读 baiguang_out。
+  // 土皇钉不在这一界（台词原话「还钉在螟虫之母身上」），所以只留一案一图，不摆钉子。
+  // 「裂缝合上」用白光浓淡收 —— 白光涨满再退下，比硬画一道裂口干净。
+  var BG_ZONES = [
+    { kind: 'ground',   x: -420, y: -760, w: 1100, h: 1440, name: '白光界地基' },
+    { kind: 'paved',    x: -420, y: -760, w: 1100, h: 1440, jade: true, lit: 1, speed: 0.99, name: '白光界地面' },
+    { kind: 'table',    x: -80,  y: 132,  w: 150,  h: 40,   block: true, name: '会商石案' },
+    { kind: 'mist',     x: -460, y: -820, w: 1200, h: 600,  tint: '250,252,255', a: 0.98, name: '天上白光' },
+    { kind: 'mist',     x: -420, y: -378, w: 1100, h: 700,  tint: '246,249,255', a: 0.28, name: '白光' },
+    { kind: 'mist',     x: -420, y: 40,   w: 1100, h: 260,  tint: '255,255,255', a: 0.18, name: '贴地白气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.10, top: '244,247,252', bot: '196,204,214', name: '白光压色' }
+  ];
+
+  // 灵界·荒原（天魔契约）：黑肤青年从魔焰里走出来，手里还捏着一缕神魂。
+  // 开场八句读 MAP_STORIES.tianmo；契约用一张符纸摊在两人之间，末尾阵光一亮一暗。
+  var TM_ZONES = [
+    { kind: 'ground',   x: -420, y: -700, w: 1100, h: 1400, name: '荒原' },
+    { kind: 'array',    x: -160, y: 60,   w: 320,  h: 180,  lit: 0.22, name: '魔焰地阵' },
+    { kind: 'bloodpool', x: -90, y: 150,  w: 220,  h: 74,   a: 0.38, name: '烧焦的土' },
+    { kind: 'boulder',  x: -360, y: -60,  w: 180,  h: 84,   seed: 7,  name: '荒原石·左' },
+    { kind: 'boulder',  x: 180,  y: -70,  w: 190,  h: 88,   seed: 11, name: '荒原石·右' },
+    { kind: 'mist',     x: -420, y: 20,   w: 1100, h: 260,  tint: '104,56,66', a: 0.16, name: '魔气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.30, top: '72,42,54', bot: '12,9,12', name: '夜色' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -6394,12 +6438,15 @@
         { t: 'fade', from: 1, to: 0, dur: 0.9, label: '战后' },
         { t: 'weather', kind: 'mist', speed: 0.78, label: '风把尘土压下去' },
         { t: 'say', li: [0], label: '青袍人退了三步，血从袖口滴下来' },
-        { t: 'act', who: 'qing', anim: 'stepback', dir: -1, dur: 1.0, label: '他看了韩立很久' },
-        { t: 'act', who: 'qing', anim: 'gaze', dir: -1, dur: 1.0, hold: true, label: '转身走了' },
+        { t: 'act', who: 'qing', anim: 'wipe', dir: -1, dur: 1.0, label: '他抹了一把袖口' },
+        { t: 'act', who: 'qing', anim: 'gaze', dir: -1, dur: 1.2, hold: true, label: '他看了韩立很久' },
         { t: 'say', li: [1], label: '同为大乘，他输在准备不足' },
         { t: 'prop', who: 'hanli', n: 'feather', hand: 0, s: 1.1, label: '地上落着一截玄天仙藤' },
         { t: 'say', li: [2], label: '是他随身带的' },
         { t: 'cam', dx: 8, dy: -5, dur: 1.1, label: '镜头落到地上' },
+        { t: 'walk', who: 'qing', to: [196, 108], speed: 62, dur: 1.8, label: '青袍人转身走了' },
+        { t: 'actor', who: 'qing', show: false, label: '荒原上只剩他一个' },
+        { t: 'zone', name: '暮色', a: 0.30, label: '天色沉下去' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
@@ -6425,9 +6472,136 @@
         { t: 'say', li: [4], label: '圣岛不问对错，只问一句——你还要往上走吗' },
         { t: 'say', li: [5], label: '往上。往上是什么，他比我清楚' },
         { t: 'say', li: [6], label: '走' },
-        { t: 'act', who: 'shizhe', anim: 'nod', dir: -1, dur: 0.9, label: '使者点了下头' },
+        { t: 'act', who: 'shizhe', anim: 'bow', dir: -1, dur: 0.9, label: '使者拱了拱手' },
         { t: 'say', li: [7], label: '飞升那日，天外魔君会来' },
         { t: 'cam', dx: 8, dy: -5, dur: 1.1, label: '镜头拉开' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    heihu: {
+      canon: '原著后期支线：黑葫城没有城墙，只有一圈黑石；城门口没人盘问，也没人抬眼。'
+        + '韩立在城里走了一圈，用一笔不小的灵石买下一截玄天仙藤——这地方的规矩只有一条：付得起，就没人问你从哪来。'
+        + '开场四句直接读 MAP_STORIES.heihu。',
+      title: '魔界 · 黑葫城',
+      opaque: '#141217',
+      tone: 'night',
+      zones: HH_ZONES,
+      actors: [
+        { id: 'hanli', x: -30, y: 92, dir: -1, spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'tan',   x: 96,  y: 60, dir: -1, spr: 'bandit', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '魔界边城' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '街上起了黑尘' },
+        { t: 'say', li: [0], label: '没有城墙，只有一圈黑石' },
+        { t: 'cam', dx: 10, dy: -4, dur: 1.1, label: '镜头推近摊前' },
+        { t: 'say', li: [1], label: '什么都卖，什么都不问来路' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.1, label: '他盯着摊上那截藤' },
+        { t: 'prop', who: 'hanli', n: 'stone', hand: 1, s: 1.15, label: '数出一把灵石' },
+        { t: 'act', who: 'hanli', anim: 'give', dir: 1, dur: 1.0, label: '灵石推过去' },
+        { t: 'prop', who: 'hanli', n: null, label: '灵石脱手' },
+        { t: 'prop', x: 10, y: 44, n: 'feather', s: 1.5, label: '摊上那一截玄天仙藤' },
+        { t: 'say', li: [2], label: '一截藤，一笔不小的灵石' },
+        { t: 'act', who: 'tan', anim: 'refuse', dir: -1, dur: 0.9, label: '摊主收了灵石，不抬眼' },
+        { t: 'prop', who: 'hanli', n: 'pouch', hand: 1, s: 1.0, label: '仙藤揣进袖里' },
+        { t: 'say', li: [3], label: '付得起，就没人问你从哪来' },
+        { t: 'walk', who: 'hanli', to: [128, 98], speed: 66, dur: 1.5, label: '他往街心走' },
+        { t: 'cam', dx: -6, dy: 3, dur: 1.1, label: '镜头跟着街面' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    baiguang: {
+      canon: '原著后期支线：白光界天是白的、地也是白的；金差、石定两位大乘并坐，议的是螟虫之母的封印。'
+        + '宝花的土皇钉还钉在螟虫之母身上，这里不是拔钉子的地方；金差只丢下一句「……出去」。'
+        + '开场五句直接读 MAP_STORIES.baiguang。',
+      title: '白光界 · 会商',
+      opaque: '#e6ebf2',
+      tone: 'day',
+      zones: BG_ZONES,
+      actors: [
+        { id: 'hanli',   x: -170, y: 130, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'jindai',  x: -80,  y: 96,  dir: 1,  spr: 'hermit', scale: 2.30, show: false },
+        { id: 'shiding', x: 50,   y: 100, dir: -1, spr: 'hermit', scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.4, label: '白光界' },
+        { t: 'weather', kind: 'clear', speed: 0.8, label: '白得没有影子' },
+        { t: 'say', li: [0], label: '天是白的，地也是白的' },
+        { t: 'actor', who: 'jindai', show: true, x: -80, y: 96, dir: 1, label: '金差盘坐在案后' },
+        { t: 'actor', who: 'shiding', show: true, x: 50, y: 100, dir: -1, label: '石定盘坐在另一旁' },
+        { t: 'act', who: 'jindai', anim: 'sit', dur: 2.4, hold: true, label: '金差盘膝不动' },
+        { t: 'act', who: 'shiding', anim: 'sit', dur: 2.4, hold: true, label: '石定也不动' },
+        { t: 'cam', dx: -8, dy: 6, dur: 1.2, label: '镜头推近两位大乘' },
+        { t: 'say', li: [1], label: '这一界并非我来的地方' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他看向案上' },
+        { t: 'prop', x: -50, y: 122, n: 'map', s: 1.25, label: '案上摊开封印舆图' },
+        { t: 'say', li: [2], label: '土皇钉还钉着。这里不是拔钉子的地方' },
+        { t: 'act', who: 'jindai', anim: 'refuse', dir: 1, dur: 0.9, label: '金差抬手一挥' },
+        { t: 'say', li: [3], label: '……出去。' },
+        { t: 'act', who: 'hanli', anim: 'fist', dir: 1, dur: 0.9, label: '韩立拱了拱手' },
+        { t: 'say', li: [4], label: '先问清封印，再走' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.1, label: '镜头退回白光里' },
+        { t: 'fade', from: 0, to: 1, dur: 1.4, label: '收场' }
+      ]
+    },
+    baiguang_out: {
+      canon: '原著后期支线：会商散了，白光界的裂缝合上；韩立退出来时手里多了一截仙藤，'
+        + '身后像什么都没发生过。收尾三句直接读 MAP_STORIES.baiguang_out。',
+      title: '白光界 · 裂缝',
+      opaque: '#e6ebf2',
+      tone: 'day',
+      zones: BG_ZONES,
+      actors: [
+        { id: 'hanli', x: -170, y: 130, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.0, label: '会商散了' },
+        { t: 'weather', kind: 'clear', speed: 0.8, label: '白光里没有风' },
+        { t: 'zone', name: '白光', a: 0.95, label: '白光涨满，裂缝合上' },
+        { t: 'cam', dx: -8, dy: 4, dur: 1.2, label: '镜头对着那片白光' },
+        { t: 'say', li: [0], label: '韩立退出来时，手里多了一截仙藤' },
+        { t: 'prop', who: 'hanli', n: 'feather', hand: 1, s: 1.3, label: '袖口露出那一截藤' },
+        { t: 'act', who: 'hanli', anim: 'wipe', dir: 1, dur: 1.0, label: '他把藤往里按了按' },
+        { t: 'prop', who: 'hanli', n: 'pouch', hand: 1, s: 1.0, label: '揣进袖里' },
+        { t: 'say', li: [1], label: '（险。）' },
+        { t: 'zone', name: '白光', a: 0.28, label: '白光退下去' },
+        { t: 'say', li: [2], label: '像什么都没发生过' },
+        { t: 'cam', dx: 8, dy: -6, dur: 1.2, label: '镜头拉开' },
+        { t: 'fade', from: 0, to: 1, dur: 1.2, label: '收场' }
+      ]
+    },
+    tianmo: {
+      canon: '原著后期支线：荒原上黑肤青年从魔焰里走出，手里捏着一缕近乎透明的神魂；'
+        + '他要韩立签下契约——此后做他的影子，代价是每隔一段时间献一份精血，'
+        + '若在契约期间意外身死，神魂力量便全归他吸纳，从此再无轮回。开场八句直接读 MAP_STORIES.tianmo。',
+      title: '荒原 · 天魔契约',
+      opaque: '#1a1216',
+      tone: 'night',
+      zones: TM_ZONES,
+      actors: [
+        { id: 'hanli', x: -150, y: 118, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        { id: 'mogu',  x: 80,   y: 112, dir: -1, spr: 'mo2',   scale: 2.55, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '荒原 · 魔焰' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '风里全是焦味' },
+        { t: 'say', li: [0], label: '黑肤青年从魔焰里走出来' },
+        { t: 'actor', who: 'mogu', show: true, x: 80, y: 112, dir: -1, label: '他手里捏着一缕神魂' },
+        { t: 'cam', dx: 8, dy: -6, dur: 1.1, label: '镜头推到两人之间' },
+        { t: 'say', li: [1], label: '这名修士的神魂，味道果然美味' },
+        { t: 'say', li: [2], label: '这东西跟着我，比跟着别人好' },
+        { t: 'act', who: 'mogu', anim: 'point', dir: -1, dur: 0.9, label: '他指了指自己的影子' },
+        { t: 'say', li: [3], label: '签了它。此后我做你的影子' },
+        { t: 'prop', x: 0, y: 140, n: 'talisman', s: 3.2, label: '契约摊在两人之间' },
+        { t: 'say', li: [4], label: '代价：精血，还有神魂' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.1, label: '韩立低头看着那张符' },
+        { t: 'say', li: [5], label: '（再无轮回。）' },
+        { t: 'act', who: 'hanli', anim: 'fist', dir: 1, dur: 0.9, label: '他把拳一收' },
+        { t: 'say', li: [6], label: '签。' },
+        { t: 'zone', name: '魔焰地阵', lit: 0.85, label: '墨迹亮了一下' },
+        { t: 'zone', name: '魔焰地阵', lit: 0.18, label: '又暗下去' },
+        { t: 'say', li: [7], label: '它已经在生效了' },
+        { t: 'cam', dx: -6, dy: 4, dur: 1.1, label: '镜头拉开' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
