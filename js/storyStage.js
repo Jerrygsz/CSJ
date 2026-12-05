@@ -1507,6 +1507,51 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.30, top: '72,42,54', bot: '12,9,12', name: '夜色' }
   ];
 
+  // 人界·五里沟旧居：旧村换成了瓦房大院，只有韩家祠堂还是老样子。
+  // 开场五句读 MAP_STORIES.huirenjie；村人路过只当他是过路散修。
+  var HR_ZONES = [
+    { kind: 'ground',   x: -420, y: -700, w: 1100, h: 1400, name: '五里沟土路' },
+    { kind: 'lane',     x: -420, y: -220, w: 1100, h: 920,  speed: 0.96, name: '村中土路' },
+    { kind: 'house',    x: -330, y: -250, w: 220,  h: 130,  fill: 'rgba(126,104,78,1)', roof: 'rgba(74,62,48,1)', name: '瓦房·左' },
+    { kind: 'house',    x: 90,   y: -238, w: 240,  h: 140,  fill: 'rgba(134,112,84,1)', roof: 'rgba(80,66,50,1)', name: '瓦房·右' },
+    // 祠堂：门开在正中，台阶下一方石碑 —— 全村只有这一间还是老样子
+    { kind: 'house',    x: -90,  y: -300, w: 190,  h: 150,  fill: 'rgba(112,96,76,1)', roof: 'rgba(62,54,44,1)', name: '韩家祠堂' },
+    { kind: 'stele',    x: 30,   y: -62,  w: 44,   h: 84,   name: '祠堂碑' },
+    { kind: 'candle',   x: -56,  y: -44,  w: 76,   h: 40,   name: '香火' },
+    { kind: 'stonelamp', x: 30,   y: -62,  w: 36,   h: 72,   name: '祠前石灯' },
+    { kind: 'reeds',    x: -420, y: 210,  w: 1100, h: 80,   a: 0.32, name: '路旁荒草' },
+    { kind: 'mist',     x: -420, y: 20,   w: 1100, h: 220,  tint: '208,198,176', a: 0.12, name: '午后尘土' }
+  ];
+
+  // 仙界·灵寰界荒地：灰白荒地、遍地石头、漫天黄尘；女童攥着拨浪鼓在前头跑，
+  // 提朴刀的虬髯大汉在后头追，草丛里还躺着一个人。
+  // 开场十一句读 MAP_STORIES.linghuan。
+  var LHN_ZONES = [
+    { kind: 'ground',   x: -420, y: -760, w: 1100, h: 1440, name: '灰白荒地' },
+    { kind: 'boulder',  x: -330, y: -150, w: 150,  h: 76,   seed: 4,  name: '荒地石·左' },
+    { kind: 'boulder',  x: 120,  y: -170, w: 170,  h: 84,   seed: 9,  name: '荒地石·右' },
+    { kind: 'boulder',  x: -160, y: 212,  w: 160,  h: 72,   seed: 15, name: '脚边碎石' },
+    { kind: 'boulder',  x: 260,  y: 190,  w: 140,  h: 66,   seed: 22, name: '荒石·又一' },
+    { kind: 'reeds',    x: -150, y: 118,  w: 210,  h: 84,   a: 0.95, col: 'rgba(74,102,58,.95)', name: '青草丛' },
+    { kind: 'mist',     x: -420, y: -300, w: 1100, h: 460,  tint: '206,188,146', a: 0.28, name: '漫天黄尘' },
+    { kind: 'mist',     x: -420, y: 40,   w: 1100, h: 240,  tint: '214,198,158', a: 0.16, name: '贴地黄土' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.28, top: '196,190,172', bot: '128,118,100', name: '黄天' }
+  ];
+
+  // 仙界·灵寰界土屋：他醒过来时头疼得像被人从后面敲过，记忆一片片浮上来。
+  // 开场十二句读 MAP_STORIES.suxing；拨浪鼓在屋外响，柳乐儿在门口叫他。
+  var SX_ZONES = [
+    { kind: 'ground',   x: -420, y: -700, w: 1100, h: 1400, name: '土屋外' },
+    { kind: 'floor',    x: -420, y: -460, w: 1100, h: 960,  speed: 0.94, name: '土屋地面' },
+    { kind: 'wall',     x: -420, y: -460, w: 1100, h: 400,  name: '土坯墙' },
+    { kind: 'stoneDoor', x: -250, y: -180, w: 130,  h: 180,  name: '里屋门' },
+    { kind: 'bed',      x: 100,  y: 56,   w: 170,  h: 54,   name: '土炕' },
+    { kind: 'table',    x: -170, y: 88,   w: 110,  h: 36,   name: '木桌' },
+    { kind: 'candle',   x: -150, y: 44,   w: 76,   h: 38,   name: '桌上油灯' },
+    { kind: 'crate',    x: 250,  y: 120,  w: 90,   h: 34,   name: '墙角木箱' },
+    { kind: 'mist',     x: -420, y: 20,   w: 1100, h: 180,  tint: '156,134,110', a: 0.10, name: '屋内浮尘' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -6602,6 +6647,117 @@
         { t: 'zone', name: '魔焰地阵', lit: 0.18, label: '又暗下去' },
         { t: 'say', li: [7], label: '它已经在生效了' },
         { t: 'cam', dx: -6, dy: 4, dur: 1.1, label: '镜头拉开' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    huirenjie: {
+      canon: '原著后期·重回人界：五里沟旧居早已换了瓦房大院，只有韩家祠堂还是老样子；'
+        + '村人只当他是过路的散修，没人认出一个姓韩的。他在祠前站了很久，走的时候没有回头。'
+        + '开场五句直接读 MAP_STORIES.huirenjie。',
+      title: '人界 · 五里沟旧居',
+      opaque: '#2f2a22',
+      tone: 'day',
+      zones: HR_ZONES,
+      actors: [
+        { id: 'hanli', x: -30,  y: 120, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        { id: 'cunren', x: 150, y: 66,  dir: -1, spr: 'cunfu', scale: 2.20, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '五里沟' },
+        { t: 'weather', kind: 'clear', speed: 0.9, label: '午后的村子' },
+        { t: 'say', li: [0], label: '旧村换了瓦房，祠堂还是老样子' },
+        { t: 'cam', dx: -6, dy: 2, dur: 1.1, label: '镜头落到祠堂前' },
+        { t: 'say', li: [1], label: '村子反倒比记忆里小' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他抬眼看了看门楣' },
+        { t: 'walk', who: 'hanli', to: [-20, 74], speed: 46, dur: 1.5, label: '他往祠前走' },
+        { t: 'say', li: [2], label: '没人认出一个姓韩的' },
+        { t: 'walk', who: 'cunren', to: [-170, 62], speed: 40, dur: 2.0, label: '村人挑着担子过去' },
+        { t: 'act', who: 'cunren', anim: 'gaze', dir: 1, dur: 1.0, label: '他只当是个过路散修' },
+        { t: 'say', li: [3], label: '先去上柱香吧' },
+        { t: 'act', who: 'hanli', anim: 'kneel', dir: 1, dur: 1.8, label: '他在祠前跪下' },
+        { t: 'cam', dx: 4, dy: -4, dur: 1.2, label: '镜头压到香火' },
+        { t: 'say', li: [4], label: '站了很久。走的时候，没有回头' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 1.2, label: '他叩了三个头' },
+        { t: 'walk', who: 'hanli', to: [200, 112], speed: 58, dur: 1.8, label: '起身出村' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    linghuan: {
+      canon: '仙界篇·灵寰界荒地：灰白荒地、遍地石头、漫天黄尘，骄阳炙烤；六七岁的柳乐儿'
+        + '（鹅黄罗衣、双髻、手攥拨浪鼓）在前头跑，提朴刀的虬髯大汉在后头追；'
+        + '草丛深处还躺着一个人，身上盖着破布。开场十一句直接读 MAP_STORIES.linghuan。',
+      title: '灵寰界 · 荒地',
+      opaque: '#8c8574',
+      tone: 'day',
+      zones: LHN_ZONES,
+      actors: [
+        { id: 'hanli', x: -80,  y: 128, dir: 1,  spr: 'hanli', scale: 2.30, rot: 1.55, show: true },
+        { id: 'leer',  x: 150,  y: 110, dir: -1, spr: 'tongzi', scale: 1.80, show: false },
+        { id: 'dahan', x: 210,  y: 104, dir: -1, spr: 'bandit', scale: 2.45, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.0, label: '灵寰界 · 荒地' },
+        { t: 'weather', kind: 'mist', speed: 1.05, label: '黄尘漫天' },
+        { t: 'say', li: [0], label: '灰白的荒地。遍地石头，漫天黄尘' },
+        { t: 'actor', who: 'leer', show: true, x: 150, y: 110, dir: -1, label: '一个女童在跑' },
+        { t: 'walk', who: 'leer', to: [-120, 112], speed: 120, dur: 1.6, label: '鹅黄罗衣，两个小髻' },
+        { t: 'say', li: [1], label: '她右手攥着一只拨浪鼓' },
+        { t: 'act', who: 'leer', anim: 'throw', dir: -1, dur: 0.8, label: '鼓面一转，一线青光飞出' },
+        { t: 'say', li: [2], label: '草丛动了动，射出五六条青蛇' },
+        { t: 'actor', who: 'dahan', show: true, x: 210, y: 104, dir: -1, label: '提朴刀的大汉追上来' },
+        { t: 'walk', who: 'dahan', to: [120, 106], speed: 90, dur: 1.4, label: '尘土飞扬' },
+        { t: 'say', li: [3], label: '十余丈外，一个虬髯大汉' },
+        { t: 'act', who: 'dahan', anim: 'threaten', dir: -1, dur: 0.9, label: '他提刀喝了一声' },
+        { t: 'say', li: [4], label: '妖孽，哪里跑！' },
+        { t: 'cam', dx: 6, dy: 6, dur: 1.2, label: '镜头压向草丛' },
+        { t: 'say', li: [5], label: '草丛深处还躺着一个人。他醒着，只是不想动' },
+        { t: 'act', who: 'dahan', anim: 'gaze', dir: -1, dur: 1.0, hold: true, label: '带刀的人搜了一圈' },
+        { t: 'say', li: [6], label: '只找到一地青蛇，没有再往深处看' },
+        { t: 'say', li: [7], label: '（石头哥哥今天不能被找到。）' },
+        { t: 'say', li: [8], label: '远处的号角响了起来' },
+        { t: 'say', li: [9], label: '（不好。族里出事了。）' },
+        { t: 'walk', who: 'dahan', to: [-200, 100], speed: 80, dur: 1.6, label: '追兵先退了' },
+        { t: 'actor', who: 'dahan', show: false, label: '荒地上只剩风' },
+        { t: 'say', li: [10], label: '她回头看了一眼草丛，还是走了' },
+        { t: 'walk', who: 'leer', to: [-200, 108], speed: 70, dur: 1.6, label: '女童也跟着走了' },
+        { t: 'actor', who: 'leer', show: false, label: '破布底下的人，一直没睁眼' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    suxing: {
+      canon: '仙界篇·苏醒：他醒过来时头疼得像被人从后面敲过，记忆像碎掉的镜子一片片浮上来；'
+        + '想起自己是灵界第一大乘、飞升过，却不知怎么会躺在这里。屋外拨浪鼓一响，柳乐儿在门口叫「石头哥哥」。'
+        + '开场十二句直接读 MAP_STORIES.suxing。',
+      title: '灵寰界 · 土屋',
+      opaque: '#241c14',
+      tone: 'indoor',
+      zones: SX_ZONES,
+      actors: [
+        { id: 'hanli', x: 175,   y: 100, dir: -1, spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'leer',  x: -185,  y: 60,  dir: 1,  spr: 'tongzi', scale: 1.80, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.2, label: '土屋 · 醒来' },
+        { t: 'weather', kind: 'clear', speed: 0.8, label: '屋里没有风' },
+        { t: 'act', who: 'hanli', anim: 'writhe', dir: -1, dur: 1.4, hold: true, label: '头疼得像被人敲过' },
+        { t: 'say', li: [0], label: '他醒过来的时候，头疼欲裂' },
+        { t: 'act', who: 'hanli', anim: 'sit', dir: -1, dur: 1.6, hold: true, label: '他撑着坐起来' },
+        { t: 'say', li: [1], label: '（我是谁。灵寰界。冷焰宗。）' },
+        { t: 'say', li: [2], label: '记忆像碎掉的镜子' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 1.0, label: '他盯着自己的手' },
+        { t: 'say', li: [3], label: '（我想起来了……）' },
+        { t: 'say', li: [4], label: '（我是韩立，人族第一修士）' },
+        { t: 'cam', dx: -6, dy: 4, dur: 1.2, label: '镜头推近' },
+        { t: 'say', li: [5], label: '这话好像不是第一次在心里说' },
+        { t: 'say', li: [6], label: '（飞升过。可我怎么会躺在这里。）' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: -1, dur: 1.0, label: '他把手攥了一下' },
+        { t: 'say', li: [7], label: '（先想清楚我是谁，再说旁的。）' },
+        { t: 'say', li: [8], label: '屋外，拨浪鼓的声音又响起来' },
+        { t: 'actor', who: 'leer', show: true, x: -185, y: 60, dir: 1, label: '门口探出一个女童' },
+        { t: 'say', li: [9], label: '石头哥哥，你醒了吗？' },
+        { t: 'say', li: [10], label: '（石头哥哥。她叫我石头哥哥。）' },
+        { t: 'say', li: [11], label: '（这个名字，先用着。）' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.1, label: '镜头拉开' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
