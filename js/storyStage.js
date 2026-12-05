@@ -1578,6 +1578,30 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.20, top: '200,194,178', bot: '130,120,102', name: '暮光' }
   ];
 
+  // 灵寰界·黑雾荒滩：黑雾散开一线，百目天鬼从里面走出来；玄黄之索缠身、灵婴剑符钉退路，
+  // 挣了七下，第八下认了主。开场十一句读 MAP_STORIES.tiangui，收尾四句读 tiangui_out。
+  var TG_ZONES = [
+    { kind: 'ground',   x: -420, y: -700, w: 1100, h: 1400, name: '黑雾荒滩' },
+    { kind: 'boulder',  x: -360, y: -180, w: 180,  h: 86,   seed: 8,  name: '荒滩石·左' },
+    { kind: 'boulder',  x: 170,  y: -200, w: 190,  h: 90,   seed: 16, name: '荒滩石·右' },
+    { kind: 'bones',    x: -170, y: 158,  w: 170,  h: 44,   seed: 4,  name: '滩上白骨' },
+    { kind: 'mist',     x: -420, y: -360, w: 1100, h: 480,  tint: '42,38,46', a: 0.22, name: '黑雾' },
+    { kind: 'mist',     x: -420, y: 40,   w: 1100, h: 220,  tint: '54,48,58', a: 0.20, name: '贴地黑气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.38, top: '38,32,40', bot: '10,8,10', name: '夜色' }
+  ];
+
+  // 仙界·破碎虚空：北斗异象，天空裂开一道缝，缝里不是星，是一层薄薄的膜；
+  // 最后一击把虚空打碎，一个气泡从虚空里浮出来，裹住一个人慢慢往上。
+  // 开场十句读 MAP_STORIES.poxu。
+  var PX_ZONES = [
+    { kind: 'ground',   x: -420, y: -760, w: 1100, h: 1440, name: '灵寰界荒原' },
+    { kind: 'tribulation', x: -420, y: -378, w: 1100, h: 600, lit: 1, seed: 31, name: '天裂' },
+    { kind: 'boulder',  x: -350, y: -170, w: 180,  h: 84,   seed: 6,  name: '荒原石·左' },
+    { kind: 'boulder',  x: 160,  y: -190, w: 190,  h: 88,   seed: 17, name: '荒原石·右' },
+    { kind: 'mist',     x: -420, y: -60,  w: 1100, h: 320,  tint: '96,92,104', a: 0.20, name: '虚空寒气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.34, top: '54,50,64', bot: '12,10,16', name: '异象夜色' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -6893,6 +6917,100 @@
         { t: 'say', li: [11], label: '（捡到一件不能告诉你的东西。）' },
         { t: 'cam', dx: -6, dy: 2, dur: 1.1, label: '镜头拉开' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    tiangui: {
+      canon: '仙界篇·天鬼出世：黑雾散开一线，百目天鬼走出来，每一只眼睛都在看；不能看它的眼，'
+        + '看一眼魂就散一半。玄黄之索缠身、灵婴剑符一化三道钉住退路，它挣了七下，第八下认主，'
+        + '缩成一只巴掌大的黑虫。开场十一句直接读 MAP_STORIES.tiangui。',
+      title: '灵寰界 · 百目天鬼',
+      opaque: '#141117',
+      tone: 'night',
+      zones: TG_ZONES,
+      actors: [
+        { id: 'hanli', x: -150, y: 120, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'tiangui', x: 70,  y: 108, dir: -1, spr: 'guiyao', scale: 2.85, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.1, label: '黑雾荒滩' },
+        { t: 'weather', kind: 'mist', speed: 1.0, label: '黑雾压得很低' },
+        { t: 'say', li: [0], label: '黑雾散开一线，百目天鬼走出来' },
+        { t: 'actor', who: 'tiangui', show: true, x: 70, y: 108, dir: -1, label: '每一只眼睛都在看' },
+        { t: 'say', li: [1], label: '（不能看它的眼。看一眼，魂就散一半。）' },
+        { t: 'act', who: 'hanli', anim: 'throw', dir: 1, dur: 1.0, label: '玄黄之索自袖中飞出' },
+        { t: 'act', who: 'tiangui', anim: 'writhe', dir: -1, dur: 1.2, label: '灵婴剑符钉住它的退路' },
+        { t: 'say', li: [2], label: '缠上躯体，一化为三道' },
+        { t: 'say', li: [3], label: '它挣了七下，第八下不动了' },
+        { t: 'say', li: [4], label: '（认主。）' },
+        { t: 'act', who: 'tiangui', anim: 'writhe', dir: -1, dur: 0.7, label: '第八下没挣动' },
+        { t: 'actor', who: 'tiangui', show: false, label: '它缩成一只巴掌大的黑虫' },
+        { t: 'cam', dx: 6, dy: -4, dur: 1.1, label: '镜头压到他掌心' },
+        { t: 'say', li: [5], label: '落在掌心' },
+        { t: 'say', li: [6], label: '连那具大乘级的傀儡也一并收了' },
+        { t: 'say', li: [7], label: '（伤没好，但至少不漏了。）' },
+        { t: 'say', li: [8], label: '远处有人在喊：在那边！追！' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他往声来处看了一眼' },
+        { t: 'say', li: [9], label: '银月那边也出了变故，消息传到一半就断了' },
+        { t: 'say', li: [10], label: '（先出去。账，留着以后算。）' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    tiangui_out: {
+      canon: '仙界篇·天鬼收尾：收尾时顺手捡到两件异宝——一件银色鳞片、一件青铜小瓶；'
+        + '鳞片上的古文是一句邀约。他没时间细看，天上已经裂了。收尾四句直接读 MAP_STORIES.tiangui_out。',
+      title: '灵寰界 · 两件异宝',
+      opaque: '#141117',
+      tone: 'night',
+      zones: TG_ZONES,
+      actors: [
+        { id: 'hanli', x: -60, y: 122, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '两件异宝' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '黑雾还没散' },
+        { t: 'say', li: [0], label: '一件银色鳞片，一件青铜小瓶' },
+        { t: 'prop', x: -110, y: 136, n: 'feather', s: 1.6, label: '地上一件银色鳞片' },
+        { t: 'prop', x: -20,  y: 140, n: 'bottle',  s: 1.2, label: '还有一件青铜小瓶' },
+        { t: 'say', li: [1], label: '鳞片上的古文他认得——那是一句邀约' },
+        { t: 'act', who: 'hanli', anim: 'pickup', dir: 1, dur: 1.1, label: '他弯腰拾起鳞片' },
+        { t: 'cam', dx: 6, dy: -4, dur: 1.1, label: '镜头压到掌心' },
+        { t: 'say', li: [2], label: '（又是这玩意儿。它到底是谁的。）' },
+        { t: 'say', li: [3], label: '他没时间细看。天上已经裂了' },
+        { t: 'zone', name: '夜色', a: 0.55, label: '天上裂开一线' },
+        { t: 'cam', dx: -8, dy: -6, dur: 1.2, label: '镜头抬向天' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    poxu: {
+      canon: '仙界篇·破碎虚空：北斗异象，天空裂开一道缝，缝里不是星，是一层薄薄的膜；界壁在收，'
+        + '这方世界留不住了。他把最后一点力气压进一击，虚空碎开，碎片像倒流的雨；'
+        + '一个气泡从虚空里浮出来，裹住他慢慢往上。开场十句直接读 MAP_STORIES.poxu。',
+      title: '灵寰界 · 破碎虚空',
+      opaque: '#15121a',
+      tone: 'night',
+      zones: PX_ZONES,
+      actors: [
+        { id: 'hanli', x: -60, y: 120, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.2, label: '北斗异象' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '荒原上起了寒气' },
+        { t: 'say', li: [0], label: '天空裂开一道缝，缝里不是星' },
+        { t: 'cam', dx: 0, dy: -12, dur: 1.3, label: '镜头抬向那道缝' },
+        { t: 'say', li: [1], label: '（界壁在收。这方世界留不住了。）' },
+        { t: 'say', li: [2], label: '修士们疯了一样往裂缝里冲' },
+        { t: 'say', li: [3], label: '（膜的另一头是什么，我也不知道。）' },
+        { t: 'act', who: 'hanli', anim: 'thrust', dir: 1, dur: 1.2, label: '他把最后一点力气压进一击' },
+        { t: 'say', li: [4], label: '虚空碎开，碎片像倒流的雨' },
+        { t: 'say', li: [5], label: '破碎虚空' },
+        { t: 'zone', name: '天裂', glow: 0.85, label: '天裂透出一线亮' },
+        { t: 'say', li: [6], label: '一个气泡从虚空里浮出来' },
+        { t: 'act', who: 'hanli', anim: 'sit', dir: 1, dur: 1.8, hold: true, label: '气泡裹住他，慢慢往上' },
+        { t: 'say', li: [7], label: '（总有一天，我会回来把这条路走完。）' },
+        { t: 'say', li: [8], label: '气泡里，韩立闭上眼' },
+        { t: 'say', li: [9], label: '外面等着他的，是一整个叫「仙界」的地方' },
+        { t: 'cam', dx: 8, dy: -8, dur: 1.3, label: '镜头跟着气泡上浮' },
+        { t: 'fade', from: 0, to: 1, dur: 1.4, label: '收场' }
       ]
     },
     wagang: {
