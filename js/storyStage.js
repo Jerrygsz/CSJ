@@ -1074,6 +1074,67 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.42, top: '58,64,70', bot: '14,16,18', name: '灰雾压光' }
   ];
 
+  // 魔界·蓝瀑城：瀑布是倒着流的；城东广源斋的柜台后头站着紫灵。
+  // 城外私矿塌了一角，磁光兽拱出来，身上流着阴阳大五行真光。开场六句读 MAP_STORIES.lanpu，
+  // 收尾五句读 lanpu_out。
+  var LP_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, name: '蓝瀑城地面' },
+    { kind: 'paved',    x: -420, y: 20,   w: 1000, h: 820,  speed: 0.98, name: '蓝瀑城青石街' },
+    { kind: 'waterfall', x: 150, y: -368, w: 110,  h: 428,  name: '倒流的蓝瀑' },
+    { kind: 'mist',     x: 110,  y: -378, w: 200,  h: 440,  tint: '150,208,224', a: 0.16, name: '蓝瀑远雾' },
+    { kind: 'house',    x: -70,  y: -250, w: 310,  h: 240,  block: true,
+      fill: 'rgba(104,92,72,.98)', roof: 'rgba(72,60,48,.98)', name: '广源斋' },
+    { kind: 'shed',     x: -50,  y: -122, w: 280,  h: 132,  name: '广源斋檐棚' },
+    { kind: 'banner',   x: -112, y: -200, w: 46,   h: 190,  red: true, name: '广源斋招子' },
+    { kind: 'table',    x: -200, y: 60,   w: 140,  h: 40,   block: true, name: '广源斋柜台' },
+    { kind: 'stall',    x: 72,   y: 128,  w: 100,  h: 56,   block: true, name: '街边灵材摊' },
+    { kind: 'crate',    x: -330, y: 60,   w: 80,   h: 34,   name: '待运的灵材箱' },
+    { kind: 'stonelamp', x: -344, y: -40, w: 36,   h: 72,   name: '街灯·左' },
+    { kind: 'stonelamp', x: 160,  y: -40, w: 36,   h: 72,   name: '街灯·右' },
+    { kind: 'spiritburst', x: 160, y: 10, w: 200, h: 180, a: 0, hidden: true, name: '五色真光' },
+    { kind: 'mist',     x: 180,  y: -372, w: 220,  h: 110,  tint: '178,222,234', a: 0.30, name: '瀑口上喷的水雾' },
+    { kind: 'mist',     x: 170,  y: 16,   w: 240,  h: 110,  tint: '190,226,236', a: 0.20, name: '瀑脚水雾' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1000, h: 180,  tint: '188,208,218', a: 0.08, name: '城中水汽' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.28, top: '58,82,98', bot: '14,18,22', name: '魔界暮色' }
+  ];
+
+  // 灵界·木族 木棉城：圣树遮了半座城，城头三十六天绝阵全开，二号阵眼还缺一个人。
+  // 开场六句读 MAP_STORIES.muzu2，收尾四句读 muzu2_out。
+  var MZ2_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, name: '木棉城地面' },
+    { kind: 'paved',    x: -420, y: 40,   w: 1000, h: 800,  speed: 0.97, name: '木棉城长街' },
+    { kind: 'rampart',  x: -420, y: -352, w: 1000, h: 372,  name: '木棉城头' },
+    { kind: 'flowertree', x: -310, y: -330, w: 400, h: 392, name: '木棉圣树' },
+    { kind: 'house',    x: 90,   y: -240, w: 300,  h: 232,  block: true, name: '木族大殿' },
+    { kind: 'array',    x: -190, y: 20,   w: 380,  h: 200,  lit: 0.5, name: '木界三十六天绝阵' },
+    { kind: 'wardome',  x: -150, y: -90,  w: 300,  h: 270,  a: 0.32, name: '阵光护罩' },
+    { kind: 'banner',   x: -34,  y: -212, w: 48,   h: 170,  name: '木族圣旗·左' },
+    { kind: 'banner',   x: 74,   y: -222, w: 48,   h: 170,  name: '木族圣旗·右' },
+    { kind: 'boulder',  x: -386, y: 160,  w: 130,  h: 68,   seed: 6,  name: '城根石·左' },
+    { kind: 'boulder',  x: 240,  y: 168,  w: 140,  h: 72,   seed: 11, name: '城根石·右' },
+    { kind: 'ruin',     x: -320, y: -238, w: 330,  h: 230,  hidden: true, name: '圣树残骸' },
+    { kind: 'spiritburst', x: -300, y: -180, w: 280, h: 260, a: 0, hidden: true, name: '圣树崩光' },
+    { kind: 'mist',     x: -420, y: -60,  w: 1000, h: 180,  tint: '154,184,142', a: 0.14, name: '木棉飞絮' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.30, top: '48,64,50', bot: '14,18,14', name: '魔云压城' }
+  ];
+
+  // 灵界·荒原 翻天台：三层石台，台下灵潮翻涌；五行之劫、真雷劫、心魔之劫依次落下。
+  // 开场六句读 MAP_STORIES.sanjie。
+  var SJ_ZONES = [
+    { kind: 'tribulation', x: -420, y: -378, w: 1000, h: 540, lit: 0.65, seed: 7, name: '劫云' },
+    { kind: 'ground',   x: -420, y: 60,   w: 1000, h: 820,  speed: 0.95, name: '翻天台荒原' },
+    { kind: 'stoneblock', x: -150, y: -110, w: 300, h: 90,  name: '翻天台·上层' },
+    { kind: 'stoneblock', x: -190, y: -40, w: 380, h: 100,  name: '翻天台·中层' },
+    { kind: 'stoneblock', x: -230, y: 40,  w: 460, h: 110,  name: '翻天台·下层' },
+    { kind: 'array',    x: -130, y: -120, w: 260,  h: 110,  lit: 0.45, name: '翻天台阵纹' },
+    { kind: 'spiritburst', x: -130, y: 40, w: 260, h: 200,  a: 0.18, name: '台下灵潮' },
+    { kind: 'boulder',  x: -360, y: 140,  w: 130,  h: 70,   seed: 5,  name: '荒原石·左' },
+    { kind: 'boulder',  x: 230,  y: 150,  w: 140,  h: 72,   seed: 9,  name: '荒原石·右' },
+    { kind: 'beastshadow', x: 90, y: -120, w: 280, h: 240,  a: 0, hidden: true, name: '心魔' },
+    { kind: 'mist',     x: -420, y: 40,   w: 1000, h: 200,  tint: '150,210,220', a: 0.12, name: '灵潮雾气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.26, top: '42,56,72', bot: '12,14,18', name: '劫云压原' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -4723,6 +4784,163 @@
         { t: 'zone', name: '洗灵池青光', a: 0.30, label: '青光收回池底' },
         { t: 'say', li: [3], label: '这笔买卖，原来还附了一头蟹' },
         { t: 'cam', dx: 10, dy: -4, dur: 1.1, label: '镜头收到岛外海面' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    lanpu: {
+      canon: '原著灵界篇（V10C1931–C1945：蓝瀑城的瀑布是倒着流的；城东广源斋柜台后头站着紫灵，'
+        + '「你来得比我算的晚」；城外私矿塌了一角，磁光兽从矿脉里拱出来，身上流着阴阳大五行真光——'
+        + '第三座极山的主料）。开场六句直接读 MAP_STORIES.lanpu。',
+      title: '蓝瀑城 · 广源斋',
+      opaque: '#141c24',
+      tone: 'dusk',
+      zones: LP_ZONES,
+      actors: [
+        { id: 'hanli',  x: -170, y: 118, dir: 1,  spr: 'hanli',       scale: 2.30, show: true },
+        { id: 'ziling', x: 30,   y: 112, dir: -1, spr: 'ziling',      scale: 2.30, show: false },
+        { id: 'beast',  x: 208,  y: 116, dir: -1, spr: 'moyuanbeast', scale: 3.40, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '蓝瀑城 · 青石街' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '瀑布是倒着流的' },
+        { t: 'say', li: [0], label: '倒着流的蓝瀑，广源斋在城东' },
+        { t: 'cam', dx: 12, dy: -6, dur: 1.0, label: '镜头扫过倒瀑' },
+        { t: 'say', li: [1], label: '紫灵。几百年了，她还在这条街上' },
+        { t: 'actor', who: 'ziling', show: true, x: 30, y: 112, dir: -1, label: '柜台后头站着一个人' },
+        { t: 'say', li: [2], label: '你来得比我算的晚' },
+        { t: 'act', who: 'ziling', anim: 'gaze', dir: -1, dur: 1.0, label: '她抬眼看过来' },
+        { t: 'say', li: [3], label: '她知道我会来' },
+        { t: 'actor', who: 'beast', show: true, x: 208, y: 116, dir: -1, label: '城外私矿塌了一角' },
+        { t: 'say', li: [4], label: '磁光兽从矿脉里拱出来' },
+        { t: 'zone', name: '五色真光', show: true, a: 0.55, label: '五色真光在它身上流' },
+        { t: 'act', who: 'beast', anim: 'slash', dir: -1, dur: 0.9, label: '磁光兽拱出矿口' },
+        { t: 'say', li: [5], label: '阴阳大五行真光。第三座极山的料' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头收到矿口' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    lanpu_out: {
+      canon: '原著灵界篇（磁光兽倒在矿脉底下，五色真光收进玉瓶，血牙米装了满满一袋；'
+        + '紫灵说「我被困在这城里，出不去」，韩立应下「等我脱了身，来接你」；'
+        + '紫灵笑了一下，没说是，也没说不是）。收尾五句直接读 MAP_STORIES.lanpu_out。',
+      title: '蓝瀑城 · 矿脉',
+      opaque: '#141c24',
+      tone: 'dusk',
+      zones: LP_ZONES,
+      actors: [
+        { id: 'hanli',  x: -170, y: 118, dir: 1,  spr: 'hanli',       scale: 2.30, show: true },
+        { id: 'ziling', x: 30,   y: 112, dir: -1, spr: 'ziling',      scale: 2.30, show: true },
+        { id: 'beast',  x: 214,  y: 118, dir: -1, spr: 'moyuanbeast', scale: 3.20, rot: 1.7, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '矿脉底下' },
+        { t: 'weather', kind: 'mist', speed: 0.88, label: '矿尘还没落' },
+        { t: 'say', li: [0], label: '磁光兽倒了，五色真光收进玉瓶' },
+        { t: 'zone', name: '五色真光', show: true, a: 0.35, label: '玉瓶里还亮着一点五色' },
+        { t: 'act', who: 'ziling', anim: 'gaze', dir: 1, dur: 1.0, label: '紫灵站在斋门口' },
+        { t: 'say', li: [1], label: '我被困在这城里，出不去' },
+        { t: 'say', li: [2], label: '她说的困，不是城' },
+        { t: 'walk', who: 'hanli', to: [-40, 118], speed: 46, dur: 1.1, label: '他往前走了两步' },
+        { t: 'say', li: [3], label: '等我脱了身，来接你' },
+        { t: 'say', li: [4], label: '紫灵笑了一下，没说是，也没说不是' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头收到两个人之间' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    muzu2: {
+      canon: '原著灵界篇（V10C1946–C1960：归途撞上跨界通道异变，元刹本体拦路，蟹道人与韩立并肩撑到敖啸老祖赶到，'
+        + '一声「元刹，退」惊走元刹；银月被忘情诀所困；木棉城圣树遮了半座城，城头三十六天绝阵已开，二号阵眼还缺一个人；'
+        + '莫简离点破魔族要的是圣树底下的螟虫之母）。开场六句直接读 MAP_STORIES.muzu2。',
+      title: '木棉城 · 三十六天绝阵',
+      opaque: '#1a241a',
+      tone: 'dusk',
+      zones: MZ2_ZONES,
+      actors: [
+        { id: 'hanli',    x: -170, y: 118, dir: 1,  spr: 'hanli',   scale: 2.30, show: true },
+        { id: 'mo',       x: 60,   y: 110, dir: -1, spr: 'guixiu',  scale: 3.00, show: false },
+        { id: 'aoxiao',   x: 168,  y: 108, dir: -1, spr: 'aoxiao',  scale: 2.75, show: false },
+        { id: 'mojianli', x: -40,  y: 112, dir: 1,  spr: 'hermit',  scale: 2.40, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '跨界通道 · 木棉城' },
+        { t: 'weather', kind: 'mist', speed: 0.88, label: '通道异变' },
+        { t: 'say', li: [0], label: '出来时撞上元刹本体' },
+        { t: 'actor', who: 'mo', show: true, x: 60, y: 110, dir: -1, label: '元刹本体拦在通道口' },
+        { t: 'actor', who: 'aoxiao', show: true, x: 168, y: 108, dir: -1, label: '敖啸老祖赶到' },
+        { t: 'say', li: [1], label: '元刹，退' },
+        { t: 'act', who: 'aoxiao', anim: 'point', dir: -1, dur: 0.8, label: '敖啸一指点出' },
+        { t: 'actor', who: 'mo', show: false, label: '元刹退走' },
+        { t: 'actor', who: 'aoxiao', show: false, label: '敖啸也走了' },
+        { t: 'say', li: [2], label: '银月还被忘情诀困在里头' },
+        { t: 'cam', dx: 12, dy: -6, dur: 1.0, label: '镜头转向木棉城' },
+        { t: 'zone', name: '木界三十六天绝阵', lit: 0.85, label: '城头三十六天绝阵已开' },
+        { t: 'say', li: [3], label: '圣树遮了半座城，二号阵眼还缺一个人' },
+        { t: 'actor', who: 'mojianli', show: true, x: -40, y: 112, dir: 1, label: '莫简离在阵眼上等他' },
+        { t: 'say', li: [4], label: '魔族要的不是木族，是圣树底下的东西' },
+        { t: 'say', li: [5], label: '螟虫之母。这一场魔劫从头到尾都是为它打的' },
+        { t: 'cam', dx: 10, dy: -6, dur: 1.0, label: '镜头压到阵心' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    muzu2_out: {
+      canon: '原著灵界篇（V10C1946–C1960：二号阵眼守住了，圣树没守住；吞天圣祖从城后绕进来，'
+        + '一击把圣树与木族大长老一起抹了；木族自爆木界三十六天绝阵，从此灵界再无木族）。'
+        + '收尾四句直接读 MAP_STORIES.muzu2_out。',
+      title: '木棉城 · 木族没落',
+      opaque: '#1a241a',
+      tone: 'dusk',
+      zones: MZ2_ZONES,
+      actors: [
+        { id: 'hanli',    x: -170, y: 118, dir: 1,  spr: 'hanli',   scale: 2.30, show: true },
+        { id: 'mojianli', x: -40,  y: 112, dir: 1,  spr: 'hermit',  scale: 2.40, show: true },
+        { id: 'tuntian',  x: 190,  y: 112, dir: -1, spr: 'tuntian', scale: 3.40, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '木棉城 · 城破' },
+        { t: 'weather', kind: 'mist', speed: 0.86, label: '飞絮里全是灰' },
+        { t: 'actor', who: 'tuntian', show: true, x: 190, y: 112, dir: -1, label: '吞天圣祖从城后绕进来' },
+        { t: 'say', li: [0], label: '二号阵眼守住了，圣树没守住' },
+        { t: 'act', who: 'tuntian', anim: 'slash', dir: -1, dur: 0.9, label: '一击抹了圣树与大长老' },
+        { t: 'zone', name: '木棉圣树', show: false, label: '圣树被抹了' },
+        { t: 'zone', name: '圣树残骸', show: true, label: '只剩一截断根' },
+        { t: 'zone', name: '圣树崩光', show: true, a: 0.65, label: '崩光冲起' },
+        { t: 'say', li: [1], label: '木族没了。他们自己炸了三十六天绝阵' },
+        { t: 'say', li: [2], label: '往后灵界，只剩人、妖两族扛' },
+        { t: 'say', li: [3], label: '该冲大乘了' },
+        { t: 'cam', dx: 10, dy: -5, dur: 1.1, label: '镜头收到断树' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    sanjie: {
+      canon: '原著灵界篇（2467–2468 岁，V11：荒原上一座三层高的翻天台，台下灵潮翻涌；'
+        + '五行之劫先落，金木水火土轮着劈；真雷劫是黑白雷球，靠金身、三座极山、噬金虫与涅槃圣体硬接；'
+        + '心魔之劫最后到，天外魔君本体顺着劫云压下来，金罡灭魔雷一出才退走；'
+        + '三阳灌体，重铸肉身，真元沉成一片海——大乘）。开场六句直接读 MAP_STORIES.sanjie。',
+      title: '荒原 · 翻天台三劫',
+      opaque: '#141a24',
+      tone: 'night',
+      zones: SJ_ZONES,
+      actors: [
+        { id: 'hanli', x: -30, y: -104, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '荒原 · 翻天台' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '台下灵潮翻涌' },
+        { t: 'say', li: [0], label: '三层高的翻天台，五行之劫先落' },
+        { t: 'zone', name: '劫云', lit: 0.85, label: '劫云压顶' },
+        { t: 'zone', name: '台下灵潮', a: 0.42, label: '金木水火土轮着劈' },
+        { t: 'say', li: [1], label: '金身硬接，三座极山抵真雷' },
+        { t: 'act', who: 'hanli', anim: 'block', dir: 1, dur: 1.1, label: '他抬手硬接' },
+        { t: 'say', li: [2], label: '心魔之劫最后到，天外魔君压下来' },
+        { t: 'zone', name: '心魔', show: true, a: 0.85, label: '魔君本体顺着劫云压下来' },
+        { t: 'say', li: [3], label: '上百次轮回的幻象，都在里头' },
+        { t: 'zone', name: '心魔', a: 0, label: '金罡灭魔雷一出，魔君退走' },
+        { t: 'zone', name: '劫云', lit: 0.25, label: '劫云散开' },
+        { t: 'say', li: [4], label: '三阳灌体，重铸肉身' },
+        { t: 'zone', name: '台下灵潮', a: 0.9, label: '三阳灌体' },
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, dur: 1.4, hold: true, label: '真元沉成一片海' },
+        { t: 'say', li: [5], label: '大乘' },
+        { t: 'cam', dx: 8, dy: -6, dur: 1.1, label: '镜头拉开' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
