@@ -1747,6 +1747,61 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.30, top: '40,42,54', bot: '10,10,14', name: '天色暗了一下' }
   ];
 
+  // 仙界·太岁府门前：冲天异象之后各方云集，宝物在前，蝇营狗苟之辈蜂拥而至。
+  // 石门前雷玉策与文仲并肩而立；半日之后绘出一黑一白两个巨大法阵，呈阴阳双鱼之形，
+  // 每个法阵要五十名道友进阵催动，门前千余群修等着被点名。
+  // 开场十二句读 MAP_STORIES.taisui。
+  var TS_ZONES = [
+    { kind: 'paved',    x: -420, y: -378, w: 1100, h: 1060, speed: 0.95, name: '太岁府前广场' },
+    { kind: 'wall',     x: -420, y: -378, w: 1100, h: 300,  name: '太岁府外墙' },
+    { kind: 'stoneDoor', x: -80, y: -340, w: 260, h: 300,  pale: true, name: '太岁府石门' },
+    { kind: 'stele',    x: -230, y: -90,  w: 60,   h: 150,  name: '石碑·左' },
+    { kind: 'stele',    x: 190,  y: -90,  w: 60,   h: 150,  name: '石碑·右' },
+    { kind: 'spiritpool', x: -230, y: 70, w: 220,  h: 70,   a: 0.9, name: '玄阴法阵' },
+    { kind: 'spiritpool', x: 30,   y: 70, w: 220,  h: 70,   a: 0.9, name: '阳灵法阵' },
+    { kind: 'stonelamp', x: -150, y: -40, w: 36,   h: 72,   name: '府门石灯·左' },
+    { kind: 'stonelamp', x: 110,  y: -40, w: 36,   h: 72,   name: '府门石灯·右' },
+    { kind: 'mist',     x: -420, y: 10,   w: 1100, h: 240,  tint: '198,204,214', a: 0.16, name: '晨雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.24, top: '52,56,70', bot: '14,14,20', name: '清晨微光' }
+  ];
+
+  // 仙界·虫巢：洞穴数千丈之广，一半是赤红岩浆湖泊，浆泡不停翻滚；
+  // 岩浆上方一座红色平台连着另一条通道，通道尽头立着天王塑像，降魔杵举过头顶，
+  // 杵尖凝着一团幽紫磷火。虫群到了洞口便不敢进。
+  // 开场十一句读 MAP_STORIES.chongchao，收尾四句读 chongchao_out。
+  var CC_ZONES = [
+    { kind: 'cavefloor', x: -420, y: -378, w: 1100, h: 1060, name: '虫巢洞底' },
+    { kind: 'cavern',   x: -420, y: -378, w: 1100, h: 420,  name: '洞穴穹顶' },
+    { kind: 'bloodpool', x: -420, y: 160, w: 1100, h: 280,  a: 1,    name: '赤红岩浆湖泊' },
+    { kind: 'rockfloor', x: -120, y: 40,  w: 340,  h: 110,  name: '岩浆上的红色平台' },
+    { kind: 'stalactite', x: -320, y: -378, w: 70, h: 220,  name: '钟乳·左' },
+    { kind: 'stalactite', x: 250,  y: -378, w: 80, h: 250,  name: '钟乳·右' },
+    { kind: 'bones',    x: -280, y: 100, w: 140,  h: 60,   name: '洞底白骨' },
+    { kind: 'mist',     x: -420, y: 40,  w: 1100, h: 300,  tint: '214,110,64', a: 0.22, name: '岩浆热气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.24, top: '58,26,18', bot: '12,6,6', name: '洞内暗红' }
+  ];
+
+  // 仙界·岁月殿门前：巨大匾额上书「岁月殿」，殿门半掩，缝隙里透出耀眼金光和几股强大气息；
+  // 门前广场耸立三十六柄百丈土黄石剑，剑尖向上，隐隐成阵堵住殿门；
+  // 殿里一片金甲道兵，甲光一圈圈变亮，能从祭坛借力。
+  // 开场十三句读 MAP_STORIES.suidian，收尾七句读 suidian_out。
+  var YD_ZONES = [
+    { kind: 'paved',    x: -420, y: -378, w: 1100, h: 1060, speed: 0.92, name: '岁月殿前广场' },
+    { kind: 'wall',     x: -420, y: -378, w: 1100, h: 280,  name: '岁月殿外墙' },
+    { kind: 'stoneDoor', x: -90, y: -330, w: 240, h: 300,  pale: true, name: '岁月殿殿门' },
+    { kind: 'jadetai',  x: -150, y: 20,   w: 300,  h: 100,  name: '五色祭坛' },
+    { kind: 'stele',    x: -330, y: -180, w: 60,   h: 260,  name: '石剑·一' },
+    { kind: 'stele',    x: -250, y: -150, w: 54,   h: 230,  name: '石剑·二' },
+    { kind: 'stele',    x: -160, y: -200, w: 58,   h: 280,  name: '石剑·三' },
+    { kind: 'stele',    x: 140,  y: -190, w: 58,   h: 270,  name: '石剑·四' },
+    { kind: 'stele',    x: 230,  y: -160, w: 54,   h: 240,  name: '石剑·五' },
+    { kind: 'stele',    x: 300,  y: -190, w: 60,   h: 265,  name: '石剑·六' },
+    { kind: 'stonelamp', x: -120, y: -30, w: 36,   h: 72,   name: '殿前石灯·左' },
+    { kind: 'stonelamp', x: 90,   y: -30, w: 36,   h: 72,   name: '殿前石灯·右' },
+    { kind: 'mist',     x: -420, y: 0,    w: 1100, h: 260,  tint: '232,206,142', a: 0.18, name: '殿前金雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.26, top: '48,40,26', bot: '10,9,8', name: '殿前暗' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -7713,6 +7768,190 @@
         { t: 'walk', who: 'hanli', to: [160, 132], speed: 70, dur: 1.5, label: '他走出宫门' },
         { t: 'say', li: [4], label: '（太岁府那边有秘境现世。人多的时候，最容易藏人。）' },
         { t: 'cam', dx: 10, dy: 4, dur: 1.2, label: '镜头跟着出宫' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    taisui: {
+      canon: '仙界篇·太岁府门前：冲天异象之后各方云集。蓝颜问韩立会不会来，蓝元子说他心智绝非常人。'
+        + '石门前雷玉策与文仲并肩而立，雷玉策为岁月神灯连一成机会都要试；半日后门前绘出'
+        + '一黑一白两个巨大法阵，呈阴阳双鱼，各需五十人催动。门前千余群修等着被点名，'
+        + '名单念到一半，门里传出动静——不是禁制破开的声音。开场十二句读 MAP_STORIES.taisui。',
+      title: '太岁府 · 双生法阵',
+      opaque: '#212432',
+      tone: 'dusk',
+      zones: TS_ZONES,
+      actors: [
+        { id: 'lanyan', x: -160, y: 196, dir: 1,  spr: 'nvxiu',      scale: 2.20, show: true },
+        { id: 'lanyuan', x: -212, y: 178, dir: 1, spr: 'qingyuanzi', scale: 2.35, show: true },
+        { id: 'leiyu',  x: -60,  y: -10, dir: 1,  spr: 'daoshi',    scale: 2.35, show: true },
+        { id: 'wenzhong', x: 90, y: -10, dir: -1, spr: 'shusheng',  scale: 2.35, show: true },
+        { id: 'qun1',   x: 40,   y: 150, dir: 1,  spr: 'bandit',    scale: 2.05, show: true },
+        { id: 'qun2',   x: 120,  y: 158, dir: 1,  spr: 'disciple',  scale: 2.05, show: true },
+        { id: 'qun3',   x: 185,  y: 166, dir: 1,  spr: 'guard',     scale: 2.05, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.2, label: '太岁府' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '晨雾未散' },
+        { t: 'say', li: [0], label: '冲天异象之后，各方云集' },
+        { t: 'act', who: 'lanyan', anim: 'point', dir: 1, dur: 0.9, label: '蓝颜拉了拉兄长的袖子' },
+        { t: 'say', li: [1], label: '「哥哥，你说那韩立会在这里吗？」' },
+        { t: 'act', who: 'lanyuan', anim: 'gaze', dir: 1, dur: 1.0, label: '蓝元子摇头' },
+        { t: 'say', li: [2], label: '「根据我看，此人心智绝非常人。」' },
+        { t: 'cam', dx: 10, dy: -8, dur: 1.4, label: '镜头推向石门' },
+        { t: 'say', li: [3], label: '石门前，雷玉策和文仲并肩而立' },
+        { t: 'say', li: [4], label: '「雷道友，你这个方法，究竟有几分把握？」' },
+        { t: 'act', who: 'leiyu', anim: 'fist', dir: 1, dur: 0.9, label: '雷玉策握了握拳' },
+        { t: 'say', li: [5], label: '「就算没有九成九，六成七成还是有的。」' },
+        { t: 'say', li: [6], label: '「可不要因为私情耽误了正事。」' },
+        { t: 'zone', name: '阳灵法阵', glow: 0.9, label: '半日之后，门前绘出一黑一白两个法阵' },
+        { t: 'say', li: [7], label: '两个巨大法阵，呈现出阴阳双鱼的情况' },
+        { t: 'act', who: 'wenzhong', anim: 'point', dir: -1, dur: 0.9, label: '文仲开始点名单' },
+        { t: 'say', li: [8], label: '「每个法阵需要五十名道友进阵催动。」' },
+        { t: 'weather', kind: 'mist', speed: 1.1, label: '门前群修一阵骚动' },
+        { t: 'say', li: [9], label: '千余群修没人敢出声，只在心里暗暗祈祷' },
+        { t: 'cam', dx: -12, dy: 6, dur: 1.3, label: '镜头扫过人群' },
+        { t: 'say', li: [10], label: '（一千个人挑一百个。）' },
+        { t: 'say', li: [11], label: '名单念到一半，门里传出了动静' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    chongchao: {
+      canon: '仙界篇·虫巢：火岁萤虫到洞口尽数停下、盘旋不敢进。洞穴数千丈，一半是赤红岩浆湖泊；'
+        + '岩浆上方一座红色平台通向深处，通道尽头立着天王塑像，降魔杵举过头顶，杵尖凝着幽紫磷火。'
+        + '劲风起、巨杵当头砸落，韩立不避反冲上去，双手环抱杵身发力一拧，把杵反砸回塑像。'
+        + '开场十一句读 MAP_STORIES.chongchao，收尾四句读 chongchao_out。',
+      title: '虫巢 · 天王降魔杵',
+      opaque: '#170c0a',
+      tone: 'night',
+      zones: CC_ZONES,
+      actors: [
+        { id: 'hanli', x: -170, y: 96,  dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        { id: 'su',    x: -240, y: 118, dir: 1,  spr: 'nvxiu', scale: 2.20, show: true },
+        { id: 'tw',    x: 110,  y: 20,  dir: -1, spr: 'shigui', scale: 6.50, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.3, label: '虫巢' },
+        { t: 'weather', kind: 'mist', speed: 1.0, label: '岩浆热气涌上来' },
+        { t: 'say', li: [0], label: '火岁萤虫到了此处，尽数停下不敢进' },
+        { t: 'act', who: 'su', anim: 'point', dir: 1, dur: 0.9, label: '苏荌茜指着深处' },
+        { t: 'say', li: [1], label: '「冰墙阻挡不了外面的火岁萤虫多久，快往深处去！」' },
+        { t: 'zone', name: '赤红岩浆湖泊', glow: 0.9, label: '赤红岩浆不停翻滚' },
+        { t: 'cam', dx: 14, dy: -6, dur: 1.4, label: '镜头扫向岩浆湖' },
+        { t: 'say', li: [2], label: '洞穴数千丈，一半是赤红岩浆湖泊' },
+        { t: 'say', li: [3], label: '岩浆上方一个红色平台，连着另一条通道' },
+        { t: 'say', li: [4], label: '（虫走到洞口就不动了。）' },
+        { t: 'walk', who: 'hanli', to: [20, 80], speed: 90, dur: 1.6, label: '他踏上红色平台' },
+        { t: 'say', li: [5], label: '通道尽头立着一尊天王塑像，降魔杵举过头顶' },
+        { t: 'cam', dx: -10, dy: -10, dur: 1.1, label: '镜头一抖' },
+        { t: 'say', li: [6], label: '一道劲风呼啸而至，巨大的降魔杵当头砸落' },
+        { t: 'act', who: 'hanli', anim: 'stepback', dir: 1, dur: 0.7, label: '他双足一跺大地' },
+        { t: 'say', li: [7], label: '他没有避让，身形直冲而上' },
+        { t: 'act', who: 'hanli', anim: 'thrust', dir: 1, dur: 1.0, label: '双手环抱住急速坠落的降魔杵' },
+        { t: 'say', li: [8], label: '腰身骤然发力一拧' },
+        { t: 'cam', dx: 16, dy: -6, dur: 1.2, label: '巨杵转向' },
+        { t: 'say', li: [9], label: '降魔杵被硬生生扭转方向，反朝塑像砸去' },
+        { t: 'say', li: [10], label: '（真正的麻烦不在前面。还在更深的地方。）' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    chongchao_out: {
+      canon: '仙界篇·虫巢收尾：一串闷响，天王塑像被自己的降魔杵砸得连连后退；'
+        + '十八层的塔从这里开始往下数；走到洞口回望，虫群还在原地盘旋，一步也没敢进。'
+        + '收尾四句读 chongchao_out。',
+      title: '虫巢 · 往下数十八层',
+      opaque: '#170c0a',
+      tone: 'night',
+      zones: CC_ZONES,
+      actors: [
+        { id: 'hanli', x: 30, y: 90, dir: -1, spr: 'hanli', scale: 2.30, show: true },
+        { id: 'tw',    x: 110, y: 20,  dir: -1, spr: 'shigui', scale: 6.50, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '一串闷响' },
+        { t: 'weather', kind: 'mist', speed: 1.1, label: '热气翻涌' },
+        { t: 'say', li: [0], label: '「砰砰砰」一串闷响' },
+        { t: 'cam', dx: 12, dy: -8, dur: 1.1, label: '塑像连连后退' },
+        { t: 'zone', name: '赤红岩浆湖泊', glow: 1, a: 1, label: '岩浆溅起' },
+        { t: 'act', who: 'hanli', anim: 'wipe', dir: -1, dur: 0.9, label: '他拍了拍手上的灰' },
+        { t: 'say', li: [1], label: '十八层的塔，从这里开始往下数' },
+        { t: 'walk', who: 'hanli', to: [-180, 120], speed: 80, dur: 1.6, label: '他走到洞口' },
+        { t: 'cam', dx: -10, dy: 4, dur: 1.2, label: '镜头转向洞口' },
+        { t: 'say', li: [2], label: '走到洞口回望，虫群还在原地盘旋' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 1.0, label: '他朝下看了一眼' },
+        { t: 'say', li: [3], label: '（神灯在前。往下。）' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    suidian: {
+      canon: '仙界篇·岁月殿门前：匾额上书「岁月殿」，殿门半掩透出金光与几股强大气息；'
+        + '门前广场三十六柄百丈土黄石剑剑尖向上，隐隐成阵堵住大门；殿里一片金甲道兵，'
+        + '甲光一圈圈变亮，能从祭坛借力。韩立提出以灵域隔绝这层联系，请蛟三同放灵域，'
+        + '两道灵域几乎完全重合，光芒暴涨数倍，金甲道兵齐齐一滞。'
+        + '开场十三句读 MAP_STORIES.suidian，收尾七句读 suidian_out。',
+      title: '岁月殿 · 双灵域',
+      opaque: '#1f1a10',
+      tone: 'dusk',
+      zones: YD_ZONES,
+      actors: [
+        { id: 'hanli', x: -180, y: 128, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'jiao3', x: 60,   y: 112, dir: -1, spr: 'xuangu', scale: 2.25, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.2, label: '岁月殿' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '殿前金雾' },
+        { t: 'cam', dx: 6, dy: -12, dur: 1.4, label: '镜头抬高看向匾额' },
+        { t: 'say', li: [0], label: '大殿正上方悬挂一面巨大匾额，上书「岁月殿」' },
+        { t: 'zone', name: '岁月殿殿门', glow: 0.7, label: '殿门缝隙里透出耀眼金光' },
+        { t: 'say', li: [1], label: '殿门半虚半掩，缝隙中透出耀眼金光' },
+        { t: 'cam', dx: -10, dy: 10, dur: 1.3, label: '镜头落到广场' },
+        { t: 'say', li: [2], label: '门前广场上耸立着一柄柄土黄色石剑' },
+        { t: 'say', li: [3], label: '三十六柄石剑隐隐成阵，把殿门堵死' },
+        { t: 'say', li: [4], label: '殿里立着一片金甲道兵，甲光一圈圈变亮' },
+        { t: 'act', who: 'hanli', anim: 'point', dir: 1, dur: 0.9, label: '韩立指向殿内' },
+        { t: 'say', li: [5], label: '「这些道兵能从祭坛借力，不阻隔只会越来越麻烦。」' },
+        { t: 'say', li: [6], label: '「韩道友，有什么法子但说无妨。」' },
+        { t: 'say', li: [7], label: '「我想尝试以灵域阻隔这层联系。」' },
+        { t: 'say', li: [8], label: '「可以。只要释放出灵域就可以了吗？」' },
+        { t: 'say', li: [9], label: '「灵域范围不宜过大，先集中隔绝这些金甲道兵。」' },
+        { t: 'zone', name: '五色祭坛', glow: 0.9, label: '一道金色灵域骤然一收' },
+        { t: 'say', li: [10], label: '一道金色灵域一收，一道暗红灵域一张' },
+        { t: 'cam', dx: 0, dy: -10, dur: 1.2, label: '两种灵域重合' },
+        { t: 'say', li: [11], label: '两种灵域重合，光芒俱是暴涨数倍' },
+        { t: 'zone', name: '岁月殿殿门', glow: 0.2, label: '道兵借不到力了' },
+        { t: 'say', li: [12], label: '五色祭坛上，金甲道兵齐齐一滞' },
+        { t: 'fade', from: 0, to: 1, dur: 1.2, label: '收场' }
+      ]
+    },
+    suidian_out: {
+      canon: '仙界篇·岁月殿收尾：真言宝轮、光阴净瓶、幻辰沙海等时间法则具象之物尽数浮现，'
+        + '把那人围在中央；晶丝飞射、相互融合，绽出一团五色融光，那人修为从大罗一路跌到太乙。'
+        + '韩立真灵血脉与天煞镇狱功同运，化作三头六臂神魔，一拳一爪探出；'
+        + '五色融光散尽时，殿里只剩下一盏灯。收尾七句读 suidian_out。',
+      title: '岁月殿 · 只剩一盏灯',
+      opaque: '#1f1a10',
+      tone: 'night',
+      zones: YD_ZONES,
+      actors: [
+        { id: 'hanli', x: -140, y: 130, dir: 1,  spr: 'hanli',  scale: 2.40, show: true },
+        { id: 'tai',   x: 90,   y: 96,  dir: -1, spr: 'guixiu',  scale: 2.35, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.0, label: '五色融光' },
+        { t: 'weather', kind: 'mist', speed: 0.8, label: '殿前金雾' },
+        { t: 'say', li: [0], label: '真言宝轮、光阴净瓶、幻辰沙海尽数浮现' },
+        { t: 'zone', name: '五色祭坛', glow: 1, label: '时间法则晶丝飞射而出' },
+        { t: 'say', li: [1], label: '晶丝在虚空中相互融合，绽出一团五色融光' },
+        { t: 'cam', dx: 10, dy: -6, dur: 1.3, label: '镜头压向融光' },
+        { t: 'say', li: [2], label: '五色融光中的那人神色一僵' },
+        { t: 'act', who: 'tai', anim: 'writhe', dir: -1, dur: 1.2, label: '虚影一个接一个，如朽木化烟尘' },
+        { t: 'say', li: [3], label: '他的修为气息正一点一滴消退' },
+        { t: 'act', who: 'tai', anim: 'sit', dir: -1, dur: 1.2, hold: true, label: '从大罗跌成了太乙修士' },
+        { t: 'say', li: [4], label: '「老匹夫，时辰到了！」' },
+        { t: 'act', who: 'hanli', anim: 'pulse', dir: 1, dur: 1.4, label: '真灵血脉与天煞镇狱功同运' },
+        { t: 'say', li: [5], label: '他变作三头六臂的神魔形象，一拳一爪同时探出' },
+        { t: 'zone', name: '五色祭坛', glow: 0.2, label: '五色融光彻底散尽' },
+        { t: 'actor', who: 'tai', show: false, label: '殿里只剩下一盏灯' },
+        { t: 'say', li: [6], label: '五色融光彻底散尽时，殿里只剩下一盏灯' },
         { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
       ]
     },
