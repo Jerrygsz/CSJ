@@ -2177,6 +2177,8 @@
       title: '越国 · 彩霞山',
       opaque: '#1a1510',
       tone: 'dusk',
+      // 黄昏山道：落黄叶 + 飘暖金光斑，让入门试这一程有「暮色里的山风」的空气感
+      ambient: 'duskfall',
       // 四条 cam 带：五里沟 / 山门石阶 / 炼骨崖 / 神手谷
       // 屏幕位 ≈ 世界 x + 240 − cam.dx；站立的人 y≈112，脚落在 sy≈505。
       battleScenery: true,
@@ -13580,6 +13582,7 @@
     drawActors(g);
     duelDrawFx(g);
     drawPropLight(g);
+    drawAmbience(w, h);
     drawWeather(Math.min(w, h));
     if (P.fade > 0.001) {
       ctx.globalAlpha = clamp(P.fade, 0, 1);
@@ -20020,6 +20023,59 @@
     ctx.restore();
   }
 
+  // 黄昏山道氛围：暖金光斑缓缓上浮 + 枯叶旋转飘落。确定性（seed + clock），
+  // 移动端只画少量粒子、不做逐帧随机，避免闪烁与耗电；只在配了 st.ambient 的段落开。
+  function drawAmbience(w, h) {
+    var mode = P && P.ambient;
+    if (!mode) return;
+    var clock = P.clock || 0;
+    var seed = ((P.origin.x * 31 + P.origin.y * 17) | 0) || 7;
+    ctx.save();
+    if (mode === 'duskfall') {
+      // ① 暖金光斑：夕阳穿林的光尘，往上漂，边缘随呼吸明灭。
+      // 琥珀色（255,186,96）压在暖棕背景上才不会发白；近大远小靠尺寸错开。
+      var n = 22;
+      for (var i = 0; i < n; i++) {
+        var f1 = ((i * 71 + seed * 3) % 997) / 997;
+        var f2 = ((i * 53 + seed * 7) % 991) / 991;
+        var spd = 4 + (i % 6) * 2;
+        var mx = (((f1 * (w + 90) + clock * spd) % (w + 90)) + w + 90) % (w + 90) - 45;
+        var my = (((f2 * h + clock * spd * 0.55) % (h + 70)) + h + 70) % (h + 70) - 35;
+        var tw = 0.5 + Math.abs(Math.sin(clock * 1.3 + i * 1.9)) * 0.5;
+        var r = 1.4 + (i % 4) * 1.0;
+        ctx.globalAlpha = 0.36 * tw + 0.10;
+        ctx.fillStyle = 'rgba(255,186,96,1)';
+        ctx.beginPath(); ctx.arc(mx, my, r, 0, 6.283); ctx.fill();
+        ctx.globalAlpha = 0.18 * tw;
+        ctx.fillStyle = 'rgba(255,204,132,1)';
+        ctx.beginPath(); ctx.arc(mx, my, r * 2.4, 0, 6.283); ctx.fill();
+      }
+      // ② 枯叶：黄叶旋转着落下，速度差开才有「山风」的感觉。
+      var m = 10;
+      for (var j = 0; j < m; j++) {
+        var lf1 = ((j * 89 + seed * 13) % 1009) / 1009;
+        var lf2 = ((j * 61 + seed * 11) % 977) / 977;
+        var fall = 26 + (j % 4) * 9;
+        var lx = (((lf1 * (w + 120) + Math.sin(clock * 0.8 + j) * 22) % (w + 120)) + w + 120) % (w + 120) - 60;
+        var ly = ((lf2 * h + clock * fall) % (h + 80)) - 40;
+        if (ly < -30) ly += h + 80;
+        var ang = clock * (1.1 + (j % 3) * 0.4) + j;
+        var sway = Math.sin(clock * 1.6 + j * 2.1) * 8;
+        ctx.save();
+        ctx.translate(lx + sway, ly);
+        ctx.rotate(ang);
+        ctx.globalAlpha = 0.55 + Math.abs(Math.sin(clock + j)) * 0.3;
+        ctx.fillStyle = 'rgba(150,98,46,1)';
+        ctx.beginPath(); ctx.ellipse(0, 0, 4.2, 1.9, 0, 0, 6.283); ctx.fill();
+        ctx.strokeStyle = 'rgba(88,56,26,.55)';
+        ctx.lineWidth = 0.7;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 3.2); ctx.stroke();
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+
   function clearDialog() {
     var g = G();
     if (!g) return;
@@ -20155,6 +20211,8 @@
       weather: null, fade: 0, clock: 0,
       // 场调：indoor 会把整屏压成暖褐暗场 + 中心灯烛光，室内戏才不像站在野地里
       tone: st.tone || '',
+      // 氛围：黄昏山道落黄叶 / 飘暖金光斑这类「活着」的空气感，见 drawAmbience。
+      ambient: st.ambient || '',
       // 纸底：默认透明，让没铺地面的段落（qixuan 山门 / yelang）继续用战斗地图当背景；
       // 自带地面的段落可以置 opaque:true（宣纸底）或 opaque:'#2a2622'（指定底色，
       // 室内暗场用），把底下的战斗地图彻底盖掉。
