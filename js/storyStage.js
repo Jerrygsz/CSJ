@@ -1654,9 +1654,53 @@
     { kind: 'stalactite', x: 240,  y: -420, w: 44, h: 240,  name: '钟乳·右' },
     { kind: 'bones',    x: -190, y: 150,  w: 200,  h: 50,   seed: 6,  name: '崖台枯骨' },
     { kind: 'skeleton', x: 130,  y: 142,  w: 76,   h: 46,   lit: 0,  name: '倒在台上的遗骸' },
-    { kind: 'boulder',  x: 260,  y: 30,   w: 170,  h: 84,   seed: 18, name: '崖台落石' },
     { kind: 'mist',     x: -420, y: 60,   w: 1100, h: 260,  tint: '96,128,104', a: 0.22, name: '煞气' },
     { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.40, top: '30,34,30', bot: '8,10,8', name: '深渊暗' }
+  ];
+
+  // 仙界·水衍宫 法言天地：殿里立着一尊大头童子石像，脚边一截被斩断的石墩；
+  // 殿后一片云海，云海浮着一座石台，藤蔓下压着「法言天地」四个金篆字。
+  // 开场十一句读 MAP_STORIES.shuiyan。
+  var SY2_ZONES = [
+    { kind: 'floor',    x: -420, y: -378, w: 1100, h: 1060, speed: 0.96, name: '水衍宫殿砖' },
+    { kind: 'stoneblock', x: -230, y: 80, w: 110, h: 44,   block: true, name: '断石墩' },
+    { kind: 'mist',     x: -420, y: 40,   w: 1100, h: 220,  tint: '206,216,228', a: 0.30, name: '云海' },
+    { kind: 'mist',     x: -420, y: 90,   w: 1100, h: 140,  tint: '220,228,238', a: 0.22, name: '云海·下沿' },
+    { kind: 'stoneblock', x: 10,  y: 60,  w: 240, h: 70,   block: true, name: '法言石台' },
+    { kind: 'spiritburst', x: 60, y: -90, w: 220, h: 240,  a: 0, hidden: true, name: '真言宝轮' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.26, top: '54,58,70', bot: '12,14,18', name: '殿内暗' }
+  ];
+
+  // 灰界·修罗城地底 洗煞雷池：四座雷池翻着青紫银金四色雷光，地上遍刻阵纹；
+  // 中央一根巨大十字木架，缚着一头雪白九尾巨狐（柳岐老祖）。开场十七句读 MAP_STORIES.xisha，
+  // 收尾八句读 xisha_out。
+  var XS2_ZONES = [
+    { kind: 'cavefloor', x: -420, y: -378, w: 1100, h: 1060, speed: 0.95, name: '巨厅石地' },
+    { kind: 'array',    x: -260, y: 20,   w: 560,  h: 260,  lit: 0.30, name: '洗煞阵纹' },
+    { kind: 'spiritpool', x: -330, y: -60, w: 170,  h: 80,  a: 0.95, name: '雷池·青' },
+    { kind: 'spiritpool', x: -330, y: 110, w: 170,  h: 80,  a: 0.95, name: '雷池·紫' },
+    { kind: 'spiritpool', x: 170,  y: -60, w: 170,  h: 80,  a: 0.95, name: '雷池·银' },
+    { kind: 'spiritpool', x: 170,  y: 110, w: 170,  h: 80,  a: 0.95, name: '雷池·金' },
+    { kind: 'pillar',   x: -60,  y: -220, w: 40,   h: 300,  name: '十字木架' },
+    { kind: 'beastshadow', x: -10, y: -180, w: 240, h: 230, a: 0.55, name: '九尾白狐' },
+    { kind: 'banner',   x: -250, y: -160, w: 46,   h: 160,  dark: true, name: '修罗城旗·左' },
+    { kind: 'banner',   x: 210,  y: -170, w: 46,   h: 160,  dark: true, name: '修罗城旗·右' },
+    { kind: 'mist',     x: -420, y: -20,  w: 1100, h: 300,  tint: '214,220,232', a: 0.20, name: '池外白雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.36, top: '40,34,46', bot: '10,8,12', name: '地底暗' }
+  ];
+
+  // 仙界·星器 五城会武：玄斗场号角三遍，城主宣布停下会武、带十六强去探秘境；
+  // 别苑偏厅里，晨阳把一枚星斗盾推过来——星器要用精血长期温养。
+  // 开场十句读 MAP_STORIES.xingqi。
+  var XQ_ZONES = [
+    { kind: 'floor',    x: -420, y: -378, w: 1100, h: 1060, speed: 0.96, name: '别苑青砖' },
+    { kind: 'screen',   x: -300, y: -230, w: 240,  h: 300,  name: '山水屏风' },
+    { kind: 'table',    x: -110, y: 40,   w: 220,  h: 60,   block: true, name: '偏厅矮案' },
+    { kind: 'candle',   x: -200, y: -20,  w: 24,   h: 52,   name: '案头灯·左' },
+    { kind: 'candle',   x: 90,   y: -20,  w: 24,   h: 52,   name: '案头灯·右' },
+    { kind: 'pillar',   x: 220,  y: -260, w: 44,   h: 340,  name: '廊柱' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1100, h: 220,  tint: '186,196,210', a: 0.16, name: '厅内浮尘' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.28, top: '48,50,62', bot: '12,12,18', name: '厅内暗' }
   ];
 
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
@@ -7305,6 +7349,147 @@
         { t: 'fade', from: 0, to: 1, dur: 1.2, label: '收场' }
       ]
     },
+    shuiyan: {
+      canon: '仙界篇·水衍宫：殿里一尊大头童子石像，脚边一截被斩断的石墩，断口和底座吻合；'
+        + '它原本是立在这儿的。想起晶壁里大耳僧讲道，身边围着的五个人里就有这个头大身小的童子——'
+        + '弥罗老祖，真言门的。殿后一片云海，石台藤蔓下压着「法言天地」四个金篆字；'
+        + '当年不过听了八句半讲经，一口气开了八处仙窍。开场十一句读 MAP_STORIES.shuiyan。',
+      title: '水衍宫 · 法言天地',
+      opaque: '#191c22',
+      tone: 'cave',
+      zones: SY2_ZONES,
+      actors: [
+        { id: 'hanli', x: -180, y: 122, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        { id: 'dxtong', x: -60, y: 40, dir: -1, spr: 'tongzi', scale: 3.20, show: true },
+        { id: 'hanli2', x: 60, y: 96, dir: 1, spr: 'hanli', scale: 2.20, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.2, label: '水衍宫' },
+        { t: 'weather', kind: 'mist', speed: 0.55, label: '殿里没有风' },
+        { t: 'say', li: [0], label: '殿里立着一尊石像' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他抬头看那尊石像' },
+        { t: 'say', li: [1], label: '（眼熟。在哪里见过。）' },
+        { t: 'say', li: [2], label: '石像脚边是一截被斩断的巨型石墩' },
+        { t: 'say', li: [3], label: '（晶壁里那位大耳僧讲道）' },
+        { t: 'say', li: [4], label: '（弥罗老祖。真言门的那位。）' },
+        { t: 'cam', dx: 14, dy: -10, dur: 1.4, label: '镜头转向殿后云海' },
+        { t: 'say', li: [5], label: '云海里浮着一座石台' },
+        { t: 'say', li: [6], label: '法言天地。' },
+        { t: 'act', who: 'hanli2', show: true, x: 60, y: 96, dir: 1, label: '他站上石台' },
+        { t: 'say', li: [7], label: '（当年不过听了八句半讲经）' },
+        { t: 'say', li: [8], label: '石台上没有人。他站上去，把手一摊' },
+        { t: 'zone', name: '真言宝轮', a: 0.9, glow: 0.7, label: '真言宝轮浮出来' },
+        { t: 'say', li: [9], label: '（今日选个好方位，看全了它。）' },
+        { t: 'weather', kind: 'mist', speed: 1.1, label: '云海动了' },
+        { t: 'say', li: [10], label: '八句半讲经，一个字一个字自己浮上来' },
+        { t: 'cam', dx: -8, dy: 8, dur: 1.3, label: '镜头退回殿中' },
+        { t: 'fade', from: 0, to: 1, dur: 1.4, label: '收场' }
+      ]
+    },
+    xisha: {
+      canon: '仙界篇·灰界修罗城：地底巨厅里四座雷池翻着青紫银金四色雷光，地上遍刻阵纹，'
+        + '雷一溢出池外阵纹就涌出白雾顶回去。四池中央立着巨大十字木架，缚着一头雪白九尾巨狐——'
+        + '柳岐老祖。黑影掠到池边，三目怪角，是啼魂。开场十七句读 MAP_STORIES.xisha。',
+      title: '灰界 · 洗煞雷池',
+      opaque: '#141018',
+      tone: 'night',
+      zones: XS2_ZONES,
+      actors: [
+        { id: 'hanli',  x: -190, y: 126, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        { id: 'tihun',  x: 20,   y: 116, dir: -1, spr: 'tihun', scale: 2.10, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.3, label: '修罗城地底' },
+        { t: 'weather', kind: 'mist', speed: 0.8, label: '池上白雾翻着' },
+        { t: 'say', li: [0], label: '修罗城的地底下，是一座巨厅' },
+        { t: 'cam', dx: -12, dy: -8, dur: 1.3, label: '镜头扫过四座雷池' },
+        { t: 'say', li: [1], label: '四座雷池，青紫银金四色雷光' },
+        { t: 'zone', name: '洗煞阵纹', glow: 0.7, label: '雷溢出池外，阵纹亮起' },
+        { t: 'say', li: [2], label: '一股白雾把雷顶回去' },
+        { t: 'say', li: [3], label: '四池中央立着巨大的十字木架' },
+        { t: 'zone', name: '九尾白狐', a: 0.8, label: '架上那头雪白巨兽' },
+        { t: 'say', li: [4], label: '四根粗大锁链把它缚在架上' },
+        { t: 'say', li: [5], label: '（柳岐老祖。天狐族的道祖。）' },
+        { t: 'say', li: [6], label: '一道黑影掠到池边' },
+        { t: 'actor', who: 'tihun', show: true, x: 20, y: 116, dir: -1, label: '三目，头生怪角' },
+        { t: 'say', li: [7], label: '「主人。」' },
+        { t: 'say', li: [8], label: '啼魂，是你！' },
+        { t: 'say', li: [9], label: '「分开太久，主人早已将我忘记了……」' },
+        { t: 'say', li: [10], label: '（当年她被真仙界的人召唤飞升。）' },
+        { t: 'prop', who: 'tihun', n: 'thunderball', hand: 1, s: 1.4, label: '递过一枚浣金雷珠' },
+        { t: 'say', li: [11], label: '「先用这枚浣金雷珠破开丹田禁制。」' },
+        { t: 'say', li: [12], label: '一枚鸡蛋大小的金色雷珠' },
+        { t: 'say', li: [13], label: '（浣骨金雷。阴栝煞雷的克星。）' },
+        { t: 'say', li: [14], label: '「真仙界之人……怎么会来到这个地方？」' },
+        { t: 'say', li: [15], label: '（四座洗煞雷池。）' },
+        { t: 'cam', dx: 8, dy: 6, dur: 1.2, label: '镜头落到池边' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    xisha_out: {
+      canon: '仙界篇·洗煞雷池收尾：鬼木的八根巨兵碎在地上，一根一根变回黑符烧成灰；啼魂扯断最后一根锁链，'
+        + '四色雷光熄了大半。柳岐老祖让他下池洗一洗——一身煞气从灵界带到仙界，压得太久。'
+        + '八句读 xisha_out。',
+      title: '灰界 · 洗煞',
+      opaque: '#141018',
+      tone: 'night',
+      zones: XS2_ZONES,
+      actors: [
+        { id: 'hanli', x: -60, y: 126, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        { id: 'tihun', x: 150, y: 110, dir: -1, spr: 'tihun', scale: 2.10, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '巨兵碎了' },
+        { t: 'weather', kind: 'mist', speed: 0.7, label: '白雾还在翻' },
+        { t: 'say', li: [0], label: '鬼木的八根巨兵碎在地上' },
+        { t: 'zone', name: '九尾白狐', a: 0.8, label: '架上那头巨兽还缚着' },
+        { t: 'say', li: [1], label: '啼魂扯断最后一根锁链' },
+        { t: 'act', who: 'tihun', anim: 'clench', dir: -1, dur: 1.0, label: '她扯断锁链' },
+        { t: 'zone', name: '雷池·金', a: 0.35, label: '四色雷光熄了大半' },
+        { t: 'say', li: [2], label: '「这四座洗煞雷池，你下去洗一洗。」' },
+        { t: 'say', li: [3], label: '（一身煞气，压得太久了。）' },
+        { t: 'act', who: 'hanli', anim: 'sit', dir: 1, dur: 1.6, hold: true, label: '池水没到胸口' },
+        { t: 'say', li: [4], label: '雷光一寸寸把黑色的东西剥下来' },
+        { t: 'say', li: [5], label: '「洗完了就走吧。此处不宜久留。」' },
+        { t: 'say', li: [6], label: '（老狐狸不想说当年的事。也罢。）' },
+        { t: 'say', li: [7], label: '他上岸的时候，骨头缝里都是轻的' },
+        { t: 'cam', dx: 10, dy: -6, dur: 1.3, label: '镜头随他上岸' },
+        { t: 'fade', from: 0, to: 1, dur: 1.2, label: '收场' }
+      ]
+    },
+    xingqi: {
+      canon: '仙界篇·星器：玄斗场号角三遍，厄脍城主宣布五城会武到此为止——积鳞空境深处有秘境现世，'
+        + '要带十六强一同探索。别苑偏厅里，晨阳把一枚星斗盾推过来：星器要用精血长时间温养才能掌握。'
+        + '精血滴上盾面，一道极细的星光纹路亮起又沉寂。开场十句读 MAP_STORIES.xingqi。',
+      title: '帝江坊 · 星斗盾',
+      opaque: '#1a1a22',
+      tone: 'indoor',
+      zones: XQ_ZONES,
+      actors: [
+        { id: 'hanli', x: -170, y: 126, dir: 1,  spr: 'hanli',   scale: 2.30, show: true },
+        { id: 'chen',  x: 40,   y: 112, dir: -1, spr: 'qingyan', scale: 2.20, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.2, label: '玄斗场' },
+        { t: 'weather', kind: 'clear', speed: 0.9, label: '夜里没什么风' },
+        { t: 'say', li: [0], label: '玄斗场的号角响过三遍' },
+        { t: 'say', li: [1], label: '「五城会武，到此为止。」' },
+        { t: 'say', li: [2], label: '台下数千人一静' },
+        { t: 'say', li: [3], label: '「秘境现世，珍宝无数，百万年难得一遇。」' },
+        { t: 'say', li: [4], label: '（这是把刀递到我们手里，还是架到脖子上。）' },
+        { t: 'cam', dx: 12, dy: 4, dur: 1.2, label: '镜头转到别苑偏厅' },
+        { t: 'say', li: [5], label: '晨阳把一枚东西推过来' },
+        { t: 'prop', who: 'chen', n: 'silver', hand: 1, s: 1.5, label: '推过一枚星斗盾' },
+        { t: 'say', li: [6], label: '「此物名为星斗盾，也是一件星器。」' },
+        { t: 'act', who: 'hanli', anim: 'lift', dir: 1, dur: 1.0, label: '他接过盾' },
+        { t: 'say', li: [7], label: '（所谓星器，用星辰之力炼成。）' },
+        { t: 'say', li: [8], label: '精血滴上盾面，一道极细的星光纹路亮起' },
+        { t: 'prop', who: 'hanli', n: 'silver', hand: 1, s: 1.5, label: '盾面亮了一线' },
+        { t: 'say', li: [9], label: '（刀还在鞘里，得先祭炼几天。）' },
+        { t: 'cam', dx: -10, dy: 0, dur: 1.2, label: '镜头收住' },
+        { t: 'fade', from: 0, to: 1, dur: 1.2, label: '收场' }
+      ]
+    },
     wagang: {
       canon: '第一卷·入修仙界（第126~128章：韩立在太南山脚树林用暖阳宝玉拔完寒毒；村口遇枯崖山万家的白衣少年万小山，对方自来熟求同行；一路套问境界/寿元/散修与世家；万小山报出自己的家当把韩立听得脸白；少年抛通音符，怪坡白雾裂开一条小路。此处韩立尚不知身上令牌是升仙令——那是第141章《青溪笔录》才揭出的事）',
       title: '太南山下 · 怪坡',
@@ -11081,6 +11266,7 @@
   var fadeToken = 0;   // 收场淡出期间若又开了新剧情，旧定时器不能把新画布一起藏掉
   // 剧情图接战：把开演时的世界原点记下来，战斗背板（drawBattleScene）按同一坐标系画
   var battleOrigin = {};
+  var battleBake = null;   // { mapId, cv, x, y, w, h, scale }：剧情布景烘焙成的战斗底图
 
   var API = {
     force: false,
@@ -11114,8 +11300,7 @@
     // 剧情布景战斗背板：把 zones 直接画进主画布（世界坐标系，主画布已 translate 到世界）。
     // 用于「剧情演完紧接着战斗」的图（battleScenery: true）：战斗不再打在地图原生地形上，
     // 而是沿用剧情动画里的同一片布景 —— 该小范围战斗的就小地图，按原著口径。
-    drawBattleScene: function (tc, mapId, vw, vh) {
-      var st = STAGES[mapId];
+    drawBattleScene: function (tc, mapId, vw, vh) {      var st = STAGES[mapId];
       if (!st || !st.battleScenery || !tc) return false;
       var o = battleOrigin[mapId];
       if (!o) {
@@ -11143,6 +11328,63 @@
         }
       } finally { ctx = saved; }
       return true;
+    },
+    // 把剧情布景烘焙成一张「战斗底图」：以出生点为中心取 2.4 屏宽 × 1.8 屏高，
+    // 一次性画进离屏画布；战斗每帧只 blit 可见的一块，比逐帧重画整片 zones 便宜一个量级，
+    // 而且剧情与战斗真的是同一张背景图 —— 演完剧情不换底、不跳色。
+    // 返回 { cv, x, y, w, h, scale }：x/y/w/h 是世界坐标，scale 是底图像素密度。
+    battleBackdrop: function (mapId, vw, vh) {
+      var st = STAGES[mapId];
+      if (!st || !st.battleScenery) return null;
+      var f = FR(), g = f && f.G, p = g && g.player;
+      if (!p) return null;
+      var o = battleOrigin[mapId] || { x: p.x, y: p.y };
+      battleOrigin[mapId] = o;
+      vw = +vw || 480; vh = +vh || 864;
+      var w = Math.round(vw * 2.4), h = Math.round(vh * 1.8);
+      var x = Math.round(o.x - w / 2), y = Math.round(o.y - h * 0.62);
+      var skinKey = window.SKIN_INK ? 'ink' : 'paper';   // 换皮要重烘，否则底图还是旧配色
+      if (battleBake && battleBake.mapId === mapId && battleBake.skin === skinKey &&
+          battleBake.x === x && battleBake.y === y && battleBake.w === w && battleBake.h === h) {
+        return battleBake;
+      }
+      var scale = 1.5;                       // 2 倍画布下略软，但换掉每帧重画几十个 zone，值
+      var cv2 = document.createElement('canvas');
+      cv2.width = Math.round(w * scale); cv2.height = Math.round(h * scale);
+      var g2 = cv2.getContext('2d');
+      var saved = ctx; ctx = g2;
+      try {
+        g2.setTransform(scale, 0, 0, scale, -x * scale, -y * scale);
+        if (st.opaque) {
+          g2.fillStyle = typeof st.opaque === 'string' ? st.opaque : '#ddd6c3';
+          g2.fillRect(x, y, w, h);
+        }
+        for (var i = 0; i < st.zones.length; i++) {
+          var z = st.zones[i];
+          drawZone(z, o.x + z.x, o.y + z.y);
+        }
+        // 地平线柔化：剧情里靠场调把 ground 顶边的硬线压住；烘焙图没有逐帧场调，
+        // 用剧情底色在上沿铺一条渐隐雾，避免战斗里出现一条齐整的「一刀切」。
+        if (st.opaque && typeof st.opaque === 'string' && st.opaque.charAt(0) === '#') {
+          var gz = null;
+          for (var gi = 0; gi < st.zones.length; gi++) {
+            if (st.zones[gi].kind === 'ground') { gz = st.zones[gi]; break; }
+          }
+          if (gz) {
+            var gy = o.y + gz.y;
+            var hr = parseInt(st.opaque.substr(1, 2), 16) || 0;
+            var hg = parseInt(st.opaque.substr(3, 2), 16) || 0;
+            var hb = parseInt(st.opaque.substr(5, 2), 16) || 0;
+            var hgd = g2.createLinearGradient(0, gy - 6, 0, gy + 104);
+            hgd.addColorStop(0, 'rgba(' + hr + ',' + hg + ',' + hb + ',.58)');
+            hgd.addColorStop(1, 'rgba(' + hr + ',' + hg + ',' + hb + ',0)');
+            g2.fillStyle = hgd;
+            g2.fillRect(x, gy - 6, w, 112);
+          }
+        }
+      } finally { ctx = saved; }
+      battleBake = { mapId: mapId, skin: skinKey, cv: cv2, x: x, y: y, w: w, h: h, scale: scale };
+      return battleBake;
     }
   };
 
