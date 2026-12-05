@@ -71,8 +71,8 @@ const TRIAL_MAP = {
 for (const id in TRIAL_MAP) {
   ok(/trial:\s*\{/.test(segOf(TRIAL_MAP[id], id)), id + ' 配了对白后脚本战');
 }
-ok(/const label = t\.label \|\| '山道'/.test(g) && /if \(m && m\.id === 'qixuan'\)/.test(g),
-   '脚本战文案按图参数化，教学三句只在 qixuan 播');
+ok(/const label = t\.label \|\| '山道'/.test(g) && !/if \(m && m\.id === 'qixuan'\)/.test(g),
+   '脚本战文案按图参数化，第一张 qixuan 已纯剧情不再播教学三句');
 const CO2 = { zhangtianping: lj, zhanxian: lj, jingong: xj };
 for (const id in CO2) {
   ok(/coBoss:\s*\[/.test(segOf(CO2[id], id)), id + ' 配了原著同场强敌');

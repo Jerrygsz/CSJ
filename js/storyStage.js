@@ -2169,11 +2169,11 @@
 
   var STAGES = {
     qixuan: {
-      canon: '第一卷·七玄门（第1~8章：五里沟少年入山、彩霞山落日、竹林—岩壁—炼骨崖入门试、'
-        + '正午前登顶者入内门、韩立与张铁收作记名弟子、墨大夫带入神手谷药庐，授无名口诀〈后称长春功〉；'
-        + '张铁另练象甲功）。考据锚：ch2 青牛镇；ch3 彩霞山原名落凤山，落日如彩霞，主峰落日峰奇高陡峭，'
-        + '山底到峰顶只有一条路，沿路十三处明暗哨卡；ch4 入门考核自竹林小路起，经岩壁地带登炼骨崖；'
-        + 'ch5~10 神手谷田园、半年把脉、赤水峰瀑布顶水、小绿瓶。',
+      canon: '第一卷·七玄门（第1~6章：五里沟少年韩立、三叔韩胖子引荐、青牛镇三日、彩霞山原名落凤山'
+        + '落日如霞、王护法催下车、岳堂主宣布竹林—岩壁—炼骨崖入门试、正午前登顶者入内门、'
+        + '韩立与张铁只做记名弟子、墨大夫随手一指收作炼药与采药童子、明说决不会教武功、授无名口诀〈后称长春功〉）。'
+        + '考据锚：ch1 五里沟；ch2 青牛镇；ch3 彩霞山原名落凤山；ch4 竹林小路—岩壁地带—炼骨崖；'
+        + 'ch5 墨大夫收徒；ch6 无名口诀。象甲功/赤水峰/小绿瓶在后山（ch5~10）。',
       title: '越国 · 彩霞山',
       opaque: '#1a1510',
       tone: 'dusk',
@@ -2236,60 +2236,67 @@
       actors: [
         { id: 'hanli', x: -60, y: 112, dir: 1, spr: 'hanli', scale: 2.30, show: true,
           prop: { n: 'basket', hand: -1, s: 0.9 } },
-        { id: 'zhangtie', x: 0, y: 112, dir: 1, spr: 'zhangtie', scale: 2.20, show: true },
-        { id: 'wuyan', x: 1770, y: -40, dir: -1, spr: 'wuyan', scale: 2.10, show: false },
-        { id: 'mo', x: 1800, y: -30, dir: -1, spr: 'mo', scale: 2.50, show: false }
+        { id: 'sanshu', x: -150, y: 112, dir: 1, spr: 'sanshu', scale: 2.20, show: true },
+        { id: 'zhangtie', x: 0, y: 112, dir: 1, spr: 'zhangtie', scale: 2.20, show: false },
+        { id: 'wanghufa', x: 900, y: 112, dir: -1, spr: 'wanghufa', scale: 2.20, show: false },
+        { id: 'yuetangzhu', x: 1720, y: 112, dir: -1, spr: 'yuetangzhu', scale: 2.20, show: false },
+        { id: 'mo', x: 2400, y: 112, dir: -1, spr: 'mo', scale: 2.50, show: false }
       ],
       steps: [
+        // 场一：五里沟村口（ch1）
         { t: 'fade', from: 1, to: 0, dur: 0.8, label: '五里沟 · 晨' },
         { t: 'weather', kind: 'mist', speed: 0.90, label: '山边晨雾' },
-        { t: 'say', li: [0], label: '五里沟' },
-        { t: 'walk', who: 'hanli', to: [-110, 112], speed: 70, dur: 1.4, label: '韩立背篓上路' },
-        { t: 'walk', who: 'zhangtie', to: [-40, 112], speed: 70, dur: 1.4, label: '张铁并肩' },
+        { t: 'say', li: [0], label: '五里沟 · 二愣子' },
+        { t: 'walk', who: 'hanli', to: [-110, 112], speed: 60, dur: 1.5, label: '韩立背篓出门' },
         { t: 'say', li: [1], label: '三叔捎话' },
-        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立望向山外' },
+        { t: 'act', who: 'sanshu', anim: 'beckon', dir: 1, dur: 1.0, label: '三叔招手' },
+        { t: 'walk', who: 'sanshu', to: [-190, 112], speed: 60, dur: 1.4, label: '三叔先行领路' },
+        { t: 'walk', who: 'hanli', to: [-150, 112], speed: 60, dur: 1.4, label: '韩立跟上三叔' },
+        // 场二：彩霞山山门（ch2~3：青牛镇三日 → 彩霞山落日 → 王护法催下车）
         { t: 'fade', from: 0, to: 1, dur: 0.5, label: '五日后 · 彩霞山' },
         { t: 'cam', dx: 800, dy: 0, dur: 0.2, label: '镜头交到山门' },
         { t: 'actor', who: 'hanli', x: 700, y: 112, act: '', label: '韩立到山门' },
-        { t: 'actor', who: 'zhangtie', x: 750, y: 112, act: '', label: '张铁到山门' },
+        { t: 'actor', who: 'sanshu', x: 640, y: 112, act: '', label: '三叔同行' },
+        { t: 'actor', who: 'zhangtie', x: 760, y: 112, show: true, act: '', label: '张铁同车下车' },
+        { t: 'actor', who: 'wanghufa', show: true, x: 900, y: 112, dir: -1, label: '王护法催下车' },
         { t: 'weather', kind: 'clear', speed: 1, label: '彩霞山落日' },
         { t: 'fade', from: 1, to: 0, dur: 0.6, label: '落日峰下' },
-        { t: 'say', li: [2], label: '彩霞山入门试' },
+        { t: 'say', li: [2], label: '彩霞山 · 王护法催下车' },
+        { t: 'act', who: 'wanghufa', anim: 'beckon', dir: -1, dur: 1.0, label: '王护法招手催行' },
         { t: 'walk', who: 'hanli', to: [800, 112], speed: 64, dur: 1.4, label: '穿过山门' },
         { t: 'walk', who: 'zhangtie', to: [840, 112], speed: 64, dur: 1.4, label: '张铁跟进' },
-        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 0.9, label: '入门行礼' },
+        // 场三：炼骨崖（ch4：岳堂主宣布规矩 → 攀崖 → 未登顶）
         { t: 'fade', from: 0, to: 1, dur: 0.5, label: '竹林 · 岩壁 · 炼骨崖' },
         { t: 'cam', dx: 1600, dy: 0, dur: 0.2, label: '镜头交到炼骨崖' },
+        { t: 'actor', who: 'sanshu', show: false, label: '三叔退场' },
+        { t: 'actor', who: 'wanghufa', show: false, label: '王护法退场' },
         { t: 'actor', who: 'hanli', x: 1500, y: 112, act: '', label: '韩立到崖下' },
-        { t: 'actor', who: 'zhangtie', x: 1560, y: 130, act: '', label: '张铁在崖下护着' },
-        { t: 'actor', who: 'wuyan', show: true, x: 1770, y: -40, dir: -1, label: '舞岩先到崖顶' },
+        { t: 'actor', who: 'zhangtie', x: 1560, y: 130, act: '', label: '张铁在崖下' },
+        { t: 'actor', who: 'yuetangzhu', show: true, x: 1720, y: 112, dir: -1, label: '岳堂主立于崖前' },
         { t: 'fade', from: 1, to: 0, dur: 0.6, label: '炼骨崖' },
-        { t: 'say', li: [3], label: '炼骨崖 · 结绳攀崖' },
-        { t: 'act', who: 'wuyan', anim: 'taunt', dir: -1, dur: 0.8, label: '舞岩伸出小拇指' },
+        { t: 'say', li: [3], label: '岳堂主宣布入门试规矩' },
+        { t: 'act', who: 'yuetangzhu', anim: 'point', dir: 1, dur: 1.2, label: '岳堂主指向崖顶' },
         { t: 'walk', who: 'hanli', to: [1660, 110], speed: 76, dur: 1.6, label: '韩立走到崖脚' },
-        { t: 'act', who: 'zhangtie', anim: 'lift', dir: 1, hold: true, label: '张铁在崖下张手护着' },
-        { t: 'act', who: 'hanli', anim: 'climb', dir: 1, dur: 1.2, label: '抓住麻绳' },
-        { t: 'walk', who: 'hanli', to: [1740, -40], speed: 46, dur: 2.6, label: '攀上炼骨崖' },
-        { t: 'actor', who: 'wuyan', show: false, label: '舞岩下山' },
-        { t: 'say', li: [4], label: '只做记名弟子' },
-        { t: 'actor', who: 'zhangtie', x: 1560, y: 130, act: '', label: '张铁落下手' },
-        { t: 'walk', who: 'zhangtie', to: [1700, -30], speed: 50, dur: 2.2, label: '张铁也攀上崖顶' },
-        { t: 'actor', who: 'mo', show: true, x: 1800, y: -30, dir: -1, label: '墨大夫开口' },
+        { t: 'act', who: 'hanli', anim: 'climb', dir: 1, dur: 1.2, label: '抓住崖上打结的麻绳' },
+        { t: 'walk', who: 'zhangtie', to: [1660, 120], speed: 70, dur: 1.6, label: '张铁也跟着攀' },
+        { t: 'act', who: 'zhangtie', anim: 'climb', dir: 1, dur: 1.2, label: '张铁攀崖' },
+        { t: 'say', li: [4], label: '只做了记名弟子' },
+        { t: 'actor', who: 'yuetangzhu', show: false, label: '岳堂主退场' },
+        // 场四：神手谷药庐（ch5~6：墨大夫随手一指收徒 → 授口诀）
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '神手谷 · 药庐' },
+        { t: 'cam', dx: 2400, dy: 0, dur: 0.2, label: '镜头交到神手谷' },
+        { t: 'actor', who: 'hanli', x: 2250, y: 112, act: '', label: '韩立到药庐' },
+        { t: 'actor', who: 'zhangtie', x: 2310, y: 112, act: '', label: '张铁到药庐' },
+        { t: 'actor', who: 'mo', show: true, x: 2400, y: 112, dir: -1, label: '墨大夫立于药庐前' },
         { t: 'prop', who: 'mo', n: 'chest', hand: 1, s: 1, label: '墨大夫手边一只旧药箱' },
-        { t: 'say', li: [5], label: '留下罢' },
-        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 0.9, label: '韩立行礼' },
-        { t: 'act', who: 'zhangtie', anim: 'nod', dir: 1, dur: 0.8, label: '张铁咧嘴' },
-        { t: 'say', li: [6], label: '跟着墨大夫下山' },
-        // 收在战斗出生带（cam 0），不是药庐：剧情最后一帧和战斗底图同一机位，
-        // 下山这段边走边跟镜，没有淡出也没有跳切。
-        // 收在「山门石阶」（cam 800），不是开场的老家村口（cam 0）：原著里墨大夫是带韩立
-        // 下山回神手谷，不是送回五里沟。收在山道，战斗首帧「山道遇兽」才与背景、文案对得上。
-        { t: 'travel', cam: 800, dur: 4.8, actors: [
-          // 韩立落在山道上（缩到 1.7 战斗比例）；墨大夫、张铁先一步下山、走出画面：收尾只留韩立。
-          { who: 'hanli', x: 800, y: 90, scale: 1.7 },
-          { who: 'zhangtie', x: 460, y: 112 },
-          { who: 'mo', x: 400, y: 110 }
-        ], label: '下山回神手谷' }
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '药庐前' },
+        { t: 'say', li: [5], label: '墨大夫随手一指收徒' },
+        { t: 'act', who: 'mo', anim: 'point', dir: -1, dur: 1.0, label: '墨大夫随手一指' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: -1, dur: 0.9, label: '韩立行礼' },
+        { t: 'act', who: 'zhangtie', anim: 'nod', dir: -1, dur: 0.8, label: '张铁点头' },
+        { t: 'say', li: [6], label: '决不会教武功 · 授口诀' },
+        { t: 'act', who: 'mo', anim: 'gaze', dir: -1, dur: 1.2, label: '墨大夫端详两个药童' },
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, dur: 1.6, label: '韩立记下口诀' }
       ]
     },
     houshan: {

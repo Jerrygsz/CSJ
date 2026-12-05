@@ -111,7 +111,7 @@
 
 | 剧情段 | 动作 | 道具 |
 |---|---|---|
-| `qixuan` 彩霞山 | `taunt`（舞岩）· `climb`（韩立攀崖）· `bow`（见墨大夫） | 韩立背 `basket`；墨大夫持 `chest` |
+| `qixuan` 彩霞山 | `beckon`（三叔招手）· `point`（岳堂主一指崖顶）· `climb`（韩立攀崖）· `bow`（见墨大夫）· `meditate`（记口诀） | 韩立背 `basket`；墨大夫持 `chest` |
 | `houshan` 神药谷 | `herb`（认药）· `pulse`（把脉）· `lift`（张铁顶水）· `bottle`→`pickup`（拾瓶） | `hoe` 换手 → `basket` 背回；`bottle` 先落地再入手 |
 | `chuisui` 松林小溪 | `writhe`（毒发）· `pulse`（施针）· `give`（塞药）· `swallow`（干咽）· `threaten`（刀架颈）· `wipe`（摸颈上血痕）· `fist`（抱拳立誓） | 韩立 `box`→`needle`→`vial`→`pill`（tint pink）；厉飞雨 `blade` |
 | `yelang` 野狼帮之围 | `guard`（厉飞雨扶碑喘）· `seal`（金光逞威）· `throw`（韩立火弹） | 三师叔 `sword`；蓝衣执法与贾天龙 `blade`；金光 `gold`；亲信 `token7`；厉飞雨 `blade`；韩立 `talisman` |

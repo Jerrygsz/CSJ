@@ -6497,8 +6497,7 @@
   }
   function spawnDirector(dt) {
     if (G.spawnOff) return;   // 回归专用：冻结刷怪，便于隔离测量单只敌人的索敌 / 风筝
-    // 开局教学战（qixuan.trial）：只放脚本点名的那几只，刷怪调度整段不许插手 ——
-    // 第一场仗要被刷怪淹掉，新手就没机会先看清「怎么打」。
+    // 脚本战（m.trial）：只放脚本点名的那几只，刷怪调度整段不许插手 ——
     if (G.trial) return;
     G.spawnT -= dt;
     if (G.spawnT <= 0) {
@@ -7905,7 +7904,7 @@
     G.summon = null;
     G.dashCd = 0;
     G.edgeT = 0;      // 闪身后的「锋芒」窗口，每图清零（见 dashPlayer）
-    G.trial = null;   // 开局教学战（只有 qixuan 会挂，见 startTrial）
+    G.trial = null;   // 脚本战（只有挂 m.trial 的图会挂，见 startTrial）
   }
   // 每顿悟一次，下一次门槛抬 6%：抬太多的话清怪慢的图一局撑不到 9 次
   // （120 → 127 → 135 → 143 → 151…，第 9 次约需 1380 点，一局正好在 9~13 次之间）
@@ -11859,10 +11858,8 @@
       stakeTianlan(function () { finishMap(m); });
       return;
     }
-    // 开局第一场（见 MAPS.qixuan.trial）：剧情演完不当场结算，先给一场山道小战。
-    // 实测新档「map 0.27s → 8 句对白 6.21s → victory 0.81s → 洞府空转 28s」，
-    // 36 秒一场仗没打 —— 战斗是这游戏唯一的动词，得先让人碰到它。
-    // 只在本图还没通过、非联机、且确实没打过时挂一次；重进已通过的老档不会再被拦。
+    // 脚本战（m.trial，见 startTrial）：挂 trial 的图剧情演完先给一场小战，不当场结算。
+    // 第一张 qixuan 已改为纯剧情、不再挂 trial；此分支留给后续需要「对白后一战」的图。
     if (m && m.trial && !G.coopRole && save.cleared.indexOf(m.id) < 0 && startTrial(m)) return;
     finishMap(m);
   }
@@ -11882,25 +11879,6 @@
     const unit = t.unit || '山兽';
     // 撑过 / 守阵图的 banner 直接说清目标：不是「清完便可下山」，而是「熬到阵成 / 劫过」。
     banner(t.banner || (label + ' · ' + n + ' 只' + unit + '挡路 · ' + (t.tail || '清完便可下山')));
-    // 教学三句只给开局第一张图；后期图玩家早就会自动出手、闪身与弹反，再念就是新手教程复读。
-    if (m && m.id === 'qixuan') {
-      // 第一场就要把两件事说清楚，否则等于让新手猜：
-      // ① 打怪不用按键（自动出手，单手也玩得动）；② 闪身之后一息之内出手更重。
-      setTimeout(function () {
-        if (G.state === 'play' && G.trial) banner('不必按键 · 功法自会出手　·　闪身之后一息之内，出手更重');
-      }, 2200);
-      // 第三句讲弹反。它在剧情文本里一个字都没提过，而 HUD 上那颗键
-      // 光看「护体」两个字推不出「单击可格开并反震」——核心操作不能靠猜。
-      // 排在两条之后（5.6s）以免前两句还没读完就被顶掉；写进 save.seen 只念一次。
-      if (!storySeen('parryTip')) {
-        storyMarkSeen('parryTip');
-        setTimeout(function () {
-          if (G.state === 'play' && G.trial) {
-            banner('弹反 · 按住「护体」稳住身形，招至一瞬单击「格开」，可反震伤敌', { ms: 3600 });
-          }
-        }, 5600);
-      }
-    }
     return true;
   }
   // 教学战的收尾：场上清空后留一小口气（让最后一击的碎屑落完），再进结算
@@ -15474,6 +15452,7 @@
   // 名字必须和 story/encounters 里写的那个字符串一字不差 —— 差一个字像就没了。
   const NPC_FACE = {
     '韩立': 'hanli', '墨大夫': 'mo2', '厉飞雨': 'lifeiyu', '张铁': 'zhangtie',
+    '三叔': 'sanshu', '岳堂主': 'yuetangzhu', '王护法': 'wanghufa',
     '李化元': 'lihuayuan', '南宫婉': 'nangongwan', '紫灵': 'ziling', '元瑶': 'yuanyao',
     '大衍神君': 'dayan', '陆师兄': 'luxiong', '林师兄': 'linmo', '青颜真人': 'qingyan',
     '热火仙尊': 'rehuo', '景阳上人': 'jingyang', '蟹道人': 'xiedaoren',

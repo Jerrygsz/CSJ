@@ -77,10 +77,10 @@ ok(/!o\.cultivate \|\| typeof o\.cultivate\.level !== 'number'/.test(game), '导
 ok(/id="saveIO"/.test(html) && /id="saveIOText"/.test(html), '存档迁移面板存在');
 ok(/localStorage\.removeItem\(SAVE_AT_KEY\)/.test(game), '清档连「上次存档时间」一起清');
 
-// ---------- F 静态：弹反教学 ----------
-ok(/弹反 · 按住「护体」稳住身形/.test(game), '教学战补了弹反说明');
-ok(/storySeen\('parryTip'\)/.test(game), '弹反提示只念一次（写进 save.seen）');
-ok(/}, 5600\)/.test(game), '弹反提示排在既有两条之后（5.6s）');
+// ---------- F 静态：开局教学战移除（第一张改纯剧情，无战斗） ----------
+ok(!/弹反 · 按住「护体」稳住身形/.test(game) && !/storySeen\('parryTip'\)/.test(game),
+   '教学战弹反提示已随教学战一并移除（战斗机制仍走护体键）');
+ok(!/if \(m && m\.id === 'qixuan'\)/.test(game), 'qixuan 不再在脚本战里插播教学三句');
 // 防回退：Sfx.warn 这类泛音不该再出现在破境失败路径（批次13 已拆分）
 ok(/Sfx\.realmFail\(\)/.test(game) && /Sfx\.realmUp\(\)/.test(game), '破境成/败仍是专属音（未被回退）');
 
@@ -301,7 +301,7 @@ try {
     ok(layers.io > layers.pause, '存档迁移层压在暂停面板之上（否则看不见）', layers);
     ok(layers.h > 100, '迁移面板有实际尺寸', layers);
 
-    // 新档首战：教学要留下弹反记账
+    // 新档首进：第一张 qixuan 是纯剧情（无战斗），跳过即直接结算（不再挂教学战）
     await page.evaluate(() => window.__FR.save.clear());
     await page.reload({ waitUntil: 'load' });
     await page.waitForFunction(() => !!window.__FR, { timeout: 20000 });
@@ -310,15 +310,15 @@ try {
       F.muteStory(true); F.skipStory();
       try { F.enterMap('qixuan'); } catch (e) {}
     });
-    // 七玄门开场是两段式剧情：跳过一次只走完前一段，要一直跳到状态落到 play
+    // 第一张纯剧情：跳过后直接 victory，不再落到 play 等教学战
     for (let i = 0; i < 14; i++) {
-      if (await page.evaluate(() => window.__FR.G.state) === 'play') break;
+      if (await page.evaluate(() => window.__FR.G.state) === 'victory') break;
       await page.evaluate(() => { try { window.__FR.skipStory(); } catch (e) {} });
       await page.waitForTimeout(200);
     }
-    await page.waitForTimeout(500);
-    const seen = await page.evaluate(() => (JSON.parse(localStorage.getItem('fanren_save_v1') || '{}').seen) || []);
-    ok(seen.indexOf('parryTip') >= 0, '新档首战记下「弹反已提示」，不会每局重念', seen);
+    const firstState = await page.evaluate(() => window.__FR.G.state);
+    const trial = await page.evaluate(() => (window.__FR.G && window.__FR.G.trial) || null);
+    ok(firstState === 'victory' && !trial, '第一张纯剧情：跳过即结算、无教学战', { firstState, trial: !!trial });
     await ctx.close();
   }
 } finally {

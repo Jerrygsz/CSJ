@@ -120,8 +120,8 @@ for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', '
   if (id === 'qixuan') {
     ok(kinds.includes('bamboo') && kinds.includes('cliff') && kinds.includes('rope'),
        'qixuan 有竹林 / 炼骨崖岩壁 / 打结麻绳', kinds);
-    ok(st.steps.some(s => s.t === 'act' && s.anim === 'climb') && st.steps.some(s => s.t === 'act' && s.anim === 'taunt'),
-       '舞岩轻慢与韩立攀崖都有贴身动作', null);
+    ok(st.steps.some(s => s.t === 'act' && s.anim === 'climb') && st.steps.some(s => s.t === 'act' && s.anim === 'point'),
+       '岳堂主抬手一指与韩立攀崖都有贴身动作', null);
   } else if (id === 'houshan') {
     ok(kinds.includes('stoneDoor') && kinds.includes('waterfall'),
        'houshan 有石室青石门与赤水峰瀑布', kinds);
