@@ -1703,6 +1703,50 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.28, top: '48,50,62', bot: '12,12,18', name: '厅内暗' }
   ];
 
+  // 仙界·大墟戈壁：一望无际的昏黄荒原，黑黄碎石凌乱散落；地平线上一道血色门，
+  // 门前鳞犼石像衔着四根兽齿；门后五角深坑，坑底血池翻泡，五座石像是阵脚。
+  // 开场十二句读 MAP_STORIES.dadi，收尾四句读 dadi_out。
+  var DD_ZONES = [
+    { kind: 'ground',   x: -420, y: -760, w: 1100, h: 1440, name: '大墟戈壁' },
+    { kind: 'boulder',  x: -340, y: -120, w: 160,  h: 70,   seed: 5,  name: '碎石·左' },
+    { kind: 'blooddome', x: -160, y: -290, w: 320, h: 290,  a: 0.80, name: '血色门' },
+    { kind: 'beastshadow', x: -70, y: -190, w: 160, h: 150, a: 0.45, name: '鳞犼石像' },
+    { kind: 'bloodpool', x: -150, y: 70,  w: 310,  h: 140,  a: 0.9,  name: '五角深坑血池' },
+    { kind: 'stonelamp', x: -300, y: -30, w: 36,   h: 72,   name: '戈壁石灯·左' },
+    { kind: 'stonelamp', x: 250,  y: -30, w: 36,   h: 72,   name: '戈壁石灯·右' },
+    { kind: 'mist',     x: -420, y: -200, w: 1100, h: 380,  tint: '176,150,92', a: 0.22, name: '昏黄尘雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.30, top: '96,80,44', bot: '22,18,12', name: '昏黄天色' }
+  ];
+
+  // 仙界·积鳞空境 蟹道人的道天大劫：黄云转眼变灰黑，压力高如皇天、重如厚土；
+  // 乌云翻成一个巨大漩涡，漩涡中心是漆黑窟窿，一片灰云朝蟹道人罩下去。
+  // 开场十三句读 MAP_STORIES.xiedao。
+  var XD_ZONES = [
+    { kind: 'ground',   x: -420, y: -760, w: 1100, h: 1440, name: '空境荒原' },
+    { kind: 'tribulation', x: -420, y: -378, w: 1100, h: 640, lit: 1, seed: 43, name: '灰黑劫云' },
+    { kind: 'boulder',  x: -340, y: 120,  w: 170,  h: 76,   seed: 7,  name: '荒原石·左' },
+    { kind: 'boulder',  x: 200,  y: 130,  w: 170,  h: 76,   seed: 13, name: '荒原石·右' },
+    { kind: 'mist',     x: -420, y: 0,    w: 1100, h: 300,  tint: '120,124,132', a: 0.26, name: '压下来的灰云' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.44, top: '44,46,52', bot: '8,8,10', name: '劫云压顶' }
+  ];
+
+  // 仙界·金源仙宫：东方白在殿里安排赴援，殿外天暗了一下——来的不是援兵；
+  // 楼下站着五名容貌相似、手上都戴黑玉戒指的老者，最后一人化血影逃，被一道电弧剑芒划过。
+  // 开场十六句读 MAP_STORIES.jingong，收尾五句读 jingong_out。
+  var JG_ZONES = [
+    { kind: 'paved',    x: -420, y: -378, w: 1100, h: 1060, speed: 0.96, name: '仙宫前庭' },
+    { kind: 'wall',     x: -420, y: -378, w: 1100, h: 250,  name: '金源仙宫宫墙' },
+    { kind: 'stoneDoor', x: 10, y: -270, w: 170, h: 230,  pale: true, name: '宫主殿门' },
+    { kind: 'stair',    x: -200, y: -30,  w: 400,  h: 110,  name: '宫门石阶' },
+    { kind: 'banner',   x: -190, y: -220, w: 48,   h: 180,  red: true, name: '金源仙宫旗·左' },
+    { kind: 'banner',   x: 165,  y: -230, w: 48,   h: 180,  red: true, name: '金源仙宫旗·右' },
+    { kind: 'stonelamp', x: -120, y: -40, w: 36,   h: 72,   name: '宫门石灯·左' },
+    { kind: 'stonelamp', x: 90,   y: -40, w: 36,   h: 72,   name: '宫门石灯·右' },
+    { kind: 'bloodpool', x: 60,   y: 150, w: 220,  h: 70,   a: 0.55, name: '血雾落处' },
+    { kind: 'mist',     x: -420, y: 20,   w: 1100, h: 220,  tint: '150,152,164', a: 0.14, name: '庭前薄雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.30, top: '40,42,54', bot: '10,10,14', name: '天色暗了一下' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -2020,20 +2064,16 @@
         { t: 'say', li: [5], label: '留下罢' },
         { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 0.9, label: '韩立行礼' },
         { t: 'act', who: 'zhangtie', anim: 'nod', dir: 1, dur: 0.8, label: '张铁咧嘴' },
-        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '神手谷' },
-        { t: 'cam', dx: 2400, dy: 0, dur: 0.2, label: '镜头交到药庐' },
-        { t: 'actor', who: 'hanli', x: 2260, y: 112, act: '', label: '韩立进神手谷' },
-        { t: 'actor', who: 'zhangtie', x: 2310, y: 112, act: '', label: '张铁跟进' },
-        { t: 'actor', who: 'mo', x: 2420, y: 110, label: '墨大夫在药庐前' },
-        { t: 'weather', kind: 'clear', speed: 1, label: '谷中雾散' },
-        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '神手谷药庐' },
-        { t: 'say', li: [6], label: '神手谷' },
-        { t: 'walk', who: 'hanli', to: [2360, 112], speed: 64, dur: 1.4, label: '走到药庐前' },
-        { t: 'walk', who: 'zhangtie', to: [2390, 112], speed: 64, dur: 1.4, label: '张铁跟着' },
-        { t: 'act', who: 'mo', anim: 'point', dir: -1, dur: 1.0, label: '墨大夫指药圃' },
-        { t: 'say', li: [7], label: '无名口诀 / 象甲功' },
-        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 1.0, label: '韩立拜入药庐' },
-        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+        { t: 'say', li: [6], label: '跟着墨大夫下山' },
+        // 收在战斗出生带（cam 0），不是药庐：剧情最后一帧和战斗底图同一机位，
+        // 下山这段边走边跟镜，没有淡出也没有跳切。
+        { t: 'travel', cam: 0, dur: 4.8, actors: [
+          { who: 'hanli', x: 0, y: 112 },
+          // 墨大夫与张铁先一步下山，走出画面；收尾只留韩立，接战斗单人对面山兽，
+          // 避免剧情末帧三个人、战斗首帧突然只剩一个人。
+          { who: 'zhangtie', x: -300, y: 112 },
+          { who: 'mo', x: -260, y: 110 }
+        ], label: '下山回山道' }
       ]
     },
     houshan: {
@@ -2135,14 +2175,15 @@
         { t: 'actor', who: 'hanli', x: 470, y: 40, show: true, label: '韩立回到瀑布边' },
         { t: 'fade', from: 1, to: 0, dur: 0.35, label: '瀑布边' },
         { t: 'weather', kind: 'clear', speed: 1, label: '瀑布边' },
-        { t: 'say', li: [7], label: '踢到小绿瓶' },
-        { t: 'walk', who: 'hanli', to: [540, 36], speed: 54, dur: 1.2, label: '脚下一滑' },
-        { t: 'act', who: 'hanli', anim: 'bottle', dir: 1, dur: 0.8, label: '踢到小绿瓶' },
-        { t: 'prop', x: 570, y: 36, n: 'bottle', s: 1.2, label: '脚边一点青光' },
-        { t: 'act', who: 'hanli', anim: 'pickup', dir: 1, dur: 0.9, label: '弯腰捡起' },
-        { t: 'prop', clear: true, label: '地上清空' },
-        { t: 'prop', who: 'hanli', n: 'bottle', hand: 1, s: 1, label: '小绿瓶入手' },
-        { t: 'fade', from: 0, to: 1, dur: 0.35, label: '收场' }
+        { t: 'say', li: [7], label: '张铁在瀑布下顶水' },
+        { t: 'act', who: 'zhangtie', anim: 'lift', dir: -1, dur: 1.3, label: '张铁顶水冲练' },
+        // 收在战斗出生带（cam 0）：从瀑布沿山路回药庐，边走边跟镜；瓶子留给战斗内 hs_clue。
+        { t: 'travel', cam: 0, dur: 3.2, actors: [
+          { who: 'hanli', x: 0, y: 26 },
+          // 张铁留在赤水峰继续顶水练象甲功（原著这一段就是他独自苦练），
+          // 镜头收回药庐时他自然出画，战斗首帧不需要凭空少一个人。
+          { who: 'zhangtie', x: 540, y: 32 }
+        ], label: '沿山路回药庐' }
       ]
     },
     mishi: {
@@ -7490,6 +7531,191 @@
         { t: 'fade', from: 0, to: 1, dur: 1.2, label: '收场' }
       ]
     },
+    dadi: {
+      canon: '仙界篇·大墟：一脚踏进去五感全失，醒来已砸在昏黄戈壁上，黑黄碎石一望无际。'
+        + '地平线上一道血色门，门前鳞犼石像衔四根兽齿，按两下兽牙便退开露出洞口；'
+        + '门后五角深坑，坑底血池翻泡、白骨叠骨，五座石像是血祭大阵的五处阵脚。'
+        + '开场十二句读 MAP_STORIES.dadi，收尾四句读 dadi_out。',
+      title: '大墟 · 埋骨之地',
+      opaque: '#2b2416',
+      tone: 'dusk',
+      zones: DD_ZONES,
+      actors: [
+        { id: 'hanli', x: -170, y: 126, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'ekuai', x: 70,   y: 84,  dir: -1, spr: 'hermit', scale: 2.45, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.3, label: '大墟' },
+        { t: 'weather', kind: 'mist', speed: 1.0, label: '黄尘扑面' },
+        { t: 'say', li: [0], label: '两耳嗡鸣，无数古怪声音朝脑子里钻' },
+        { t: 'act', who: 'hanli', anim: 'writhe', dir: 1, dur: 1.3, label: '五感全失，眼前漆黑' },
+        { t: 'say', li: [1], label: '身体重重砸在坚硬之地' },
+        { t: 'act', who: 'hanli', anim: 'sit', dir: 1, dur: 1.6, hold: true, label: '半边身子剧痛' },
+        { t: 'say', li: [2], label: '入眼是一片昏黄的地面，碎石凌乱' },
+        { t: 'cam', dx: 14, dy: -8, dur: 1.4, label: '镜头推向地平线' },
+        { t: 'say', li: [3], label: '（戈壁。这地方大得没有边。）' },
+        { t: 'say', li: [4], label: '地平线上立着一道血色的门' },
+        { t: 'act', who: 'hanli', anim: 'seal', dir: 1, dur: 1.2, label: '抬手在两根兽牙上各按两下' },
+        { t: 'say', li: [5], label: '四根兽齿同时倒退，露出黑幽幽的洞口' },
+        { t: 'say', li: [6], label: '（鳞犼守门。玉简里说的就是这个地方。）' },
+        { t: 'zone', name: '五角深坑血池', glow: 0.4, a: 0.95, label: '坑底血池翻泡' },
+        { t: 'say', li: [7], label: '门后是五角深坑，坑底一片血池' },
+        { t: 'say', li: [8], label: '（埋骨之地。上一个进来的人，就埋在这下面。）' },
+        { t: 'actor', who: 'ekuai', show: true, x: 70, y: 84, dir: -1, label: '厄脍城主的声音从背后传来' },
+        { t: 'act', who: 'ekuai', anim: 'point', dir: -1, dur: 1.0, label: '他指着那五座石像' },
+        { t: 'say', li: [9], label: '「周围五座雕像，便是五处阵脚。」' },
+        { t: 'zone', name: '五角深坑血池', glow: 1, label: '五座石像吸尽池水' },
+        { t: 'say', li: [10], label: '黑红的鳞纹亮起来，双目射出两道血光' },
+        { t: 'say', li: [11], label: '（这一趟不是来寻宝的。是来开路的。）' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    dadi_out: {
+      canon: '仙界篇·大墟收尾：泣血阵图最后一笔落下，血色光幕合拢；戈壁尽头露出祭坛轮廓——'
+        + '那是第二把钥匙要开的东西。天色沉下来，云是黄的，云层深处隐隐有灰在动。'
+        + '收尾四句读 dadi_out。',
+      title: '大墟 · 阵图合拢',
+      opaque: '#2b2416',
+      tone: 'dusk',
+      zones: DD_ZONES,
+      actors: [
+        { id: 'hanli', x: -60, y: 126, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.0, label: '最后一笔' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '黄尘缓下来' },
+        { t: 'say', li: [0], label: '泣血阵图的最后一笔落下' },
+        { t: 'zone', name: '五角深坑血池', glow: 0.9, a: 0.5, label: '血色光幕合拢' },
+        { t: 'act', who: 'hanli', anim: 'wipe', dir: 1, dur: 1.0, label: '他把笔一收' },
+        { t: 'say', li: [1], label: '戈壁尽头，一座祭坛的轮廓露出来' },
+        { t: 'cam', dx: -12, dy: -6, dur: 1.3, label: '镜头推向那座祭坛' },
+        { t: 'say', li: [2], label: '（第二把钥匙。前面那座祭坛，是要靠它开的。）' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他抬头看天' },
+        { t: 'say', li: [3], label: '云是黄的，可云层深处，隐隐有灰在动' },
+        { t: 'weather', kind: 'mist', speed: 1.2, label: '风起来了' },
+        { t: 'cam', dx: 10, dy: 8, dur: 1.2, label: '镜头收住' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    xiedao: {
+      canon: '仙界篇·蟹道人的道天大劫：地底大殿里金光随他身影消失，他双手垂身、仰头望天；'
+        + '黄云转眼变灰黑，压力高如皇天、重如厚土。韩立体表金色雷光闪动退出数百里，'
+        + '仍避不开；开了近九百玄窍，在这股巨力面前连蝼蚁都不如，眼前一黑昏了过去。'
+        + '昏迷前他看到漩涡中心飞出一片灰云，朝蟹道人罩去。开场十三句读 MAP_STORIES.xiedao。',
+      title: '积鳞空境 · 道天大劫',
+      opaque: '#1b1b1e',
+      tone: 'night',
+      zones: XD_ZONES,
+      actors: [
+        { id: 'hanli', x: -190, y: 128, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'xie',   x: 20,   y: 100, dir: 1,  spr: 'daoshi', scale: 2.40, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.3, label: '道天大劫' },
+        { t: 'weather', kind: 'mist', speed: 1.0, label: '灰云压下来' },
+        { t: 'say', li: [0], label: '随着蟹道人的身影消失，殿内金光也随之不见' },
+        { t: 'act', who: 'xie', anim: 'gaze', dir: 1, dur: 1.2, label: '他双手垂于身体两侧，仰头望天' },
+        { t: 'say', li: [1], label: '眼中透出些许激动，也带着些许期待' },
+        { t: 'zone', name: '灰黑劫云', glow: 0.5, label: '明亮的天空突然阴沉' },
+        { t: 'say', li: [2], label: '密布的黄云，转眼变成灰黑之色' },
+        { t: 'say', li: [3], label: '压力高如皇天，重如厚土，无可抵挡' },
+        { t: 'act', who: 'hanli', anim: 'stepback', dir: 1, dur: 1.0, label: '他下意识退了半步' },
+        { t: 'say', li: [4], label: '（这是天地大劫的气息！）' },
+        { t: 'say', li: [5], label: '这劫比他经历过的雷劫厉害了不知多少倍' },
+        { t: 'walk', who: 'hanli', to: [-230, 132], speed: 130, dur: 1.4, label: '体表金色雷光闪动，退出数百里' },
+        { t: 'say', li: [6], label: '可千里之外，天空仍旧漆黑一片' },
+        { t: 'zone', name: '灰黑劫云', glow: 0.85, label: '乌云翻成一个巨大漩涡' },
+        { t: 'say', li: [7], label: '漩涡中心出现一个漆黑窟窿' },
+        { t: 'say', li: [8], label: '一股比之前庞大了不知多少倍的威压透出来' },
+        { t: 'say', li: [9], label: '（避不开。）' },
+        { t: 'act', who: 'hanli', anim: 'fall', dir: 1, dur: 1.4, hold: true, label: '眼前一黑，昏迷过去' },
+        { t: 'say', li: [10], label: '开了近九百个玄窍，在这股巨力面前仍是蝼蚁' },
+        { t: 'say', li: [11], label: '昏迷之前，他看到漩涡中心飞出一片灰云' },
+        { t: 'cam', dx: 12, dy: -8, dur: 1.3, label: '镜头推向漩涡' },
+        { t: 'say', li: [12], label: '同一刻，魔域夜阳城，魔主缓缓起身' },
+        { t: 'fade', from: 0, to: 1, dur: 1.4, label: '收场' }
+      ]
+    },
+    jingong: {
+      canon: '仙界篇·金源仙宫：东方白把赴援的人安顿停当，殿外天暗了一下——来的不是援兵。'
+        + '韩立立在楼下，五名容貌相似、手戴黑玉戒指的老者是天阴五子；阴天虎、阴天鹿、阴天熊、'
+        + '阴天猿各自报名，最后一人化血影遁走，被一道电弧剑芒一划而过，炸成一团血雾。'
+        + '开场十六句读 MAP_STORIES.jingong，收尾五句读 jingong_out。',
+      title: '金源仙宫 · 天阴五子',
+      opaque: '#1c1e24',
+      tone: 'dusk',
+      zones: JG_ZONES,
+      actors: [
+        { id: 'hanli', x: -150, y: 132, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'dong',  x: 40,   y: 10,  dir: -1, spr: 'hermit', scale: 2.35, show: true },
+        { id: 'yin1',  x: 20,   y: 92,  dir: -1, spr: 'daoshi',  scale: 2.10, show: true },
+        { id: 'yin2',  x: 68,   y: 88,  dir: -1, spr: 'qingyan', scale: 2.05, show: true },
+        { id: 'yin3',  x: 116,  y: 84,  dir: -1, spr: 'guard',   scale: 2.05, show: true },
+        { id: 'yin4',  x: 160,  y: 80,  dir: -1, spr: 'bandit',  scale: 2.05, show: true },
+        { id: 'yin5',  x: 196,  y: 76,  dir: -1, spr: 'qingyi',  scale: 2.05, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.2, label: '金源仙宫' },
+        { t: 'weather', kind: 'mist', speed: 0.85, label: '庭前起雾' },
+        { t: 'say', li: [0], label: '东方白把赴援的人一一安排停当' },
+        { t: 'zone', name: '天色暗了一下', a: 0.46, label: '殿外的天空暗了一下' },
+        { t: 'say', li: [1], label: '来的不是援兵' },
+        { t: 'act', who: 'hanli', anim: 'point', dir: 1, dur: 1.0, label: '他抬手指向殿门' },
+        { t: 'say', li: [2], label: '「东方白，你自己出来，倒是省了我的手脚！」' },
+        { t: 'say', li: [3], label: '「青狐一族五万七千三百人，今日便是你的死期！」' },
+        { t: 'act', who: 'dong', anim: 'stepback', dir: -1, dur: 1.0, label: '东方白退了半步' },
+        { t: 'say', li: [4], label: '（怎么会是他……金瀚仙宫的人呢？）' },
+        { t: 'cam', dx: 12, dy: 6, dur: 1.2, label: '镜头转到楼下' },
+        { t: 'say', li: [5], label: '楼下站着五名容貌相似的老者' },
+        { t: 'say', li: [6], label: '「你们就是天阴五子？各自报上姓名。」' },
+        { t: 'act', who: 'yin1', anim: 'bow', dir: -1, dur: 0.9, label: '阴天虎拱手' },
+        { t: 'say', li: [7], label: '「在下阴天虎，还望韩道友手下留情。」' },
+        { t: 'act', who: 'yin2', anim: 'bow', dir: -1, dur: 0.8, label: '阴天鹿' },
+        { t: 'say', li: [8], label: '「在下阴天鹿，见过韩道友。」' },
+        { t: 'act', who: 'yin3', anim: 'bow', dir: -1, dur: 0.7, label: '阴天熊' },
+        { t: 'say', li: [9], label: '「阴天熊。」' },
+        { t: 'act', who: 'yin4', anim: 'taunt', dir: -1, dur: 0.9, label: '阴天猿冷哼一声' },
+        { t: 'say', li: [10], label: '「老子是阴天猿，要杀要剐悉听尊便。」' },
+        { t: 'act', who: 'yin5', anim: 'stepback', dir: 1, dur: 1.0, label: '最后一人血光大盛' },
+        { t: 'say', li: [11], label: '身躯骤然缩小倍许，化为血影电射而去' },
+        { t: 'cam', dx: -8, dy: 0, dur: 1.1, label: '电弧剑芒一闪' },
+        { t: 'say', li: [12], label: '比他逃遁快了数倍，从其身上一划而过' },
+        { t: 'actor', who: 'yin5', show: false, label: '一团血雾炸开' },
+        { t: 'zone', name: '血雾落处', glow: 0.6, a: 0.8, label: '什么也没剩下' },
+        { t: 'say', li: [13], label: '「砰」的一声，一团血雾炸开' },
+        { t: 'say', li: [14], label: '（跑得最快的那个，已经没了。剩下的，一个一个来。）' },
+        { t: 'fade', from: 0, to: 1, dur: 1.2, label: '收场' }
+      ]
+    },
+    jingong_out: {
+      canon: '仙界篇·金源仙宫收尾：五枚戒指一枚不落；宫主殿的门从里面被推开，推门的不是侍卫，'
+        + '是他自己。半日之后这座仙宫换了当家人，他走出宫门时没人拦、也没人喊。'
+        + '五句读 jingong_out。',
+      title: '金源仙宫 · 换主',
+      opaque: '#1c1e24',
+      tone: 'night',
+      zones: JG_ZONES,
+      actors: [
+        { id: 'hanli', x: -120, y: 128, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'dong',  x: 90,   y: -20, dir: -1, spr: 'hermit', scale: 2.35, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '五枚戒指' },
+        { t: 'weather', kind: 'mist', speed: 0.8, label: '庭前雾没散' },
+        { t: 'say', li: [0], label: '五枚戒指，一枚不落' },
+        { t: 'prop', who: 'hanli', n: 'silver', hand: 1, s: 1.2, label: '手上攥着五枚黑玉戒指' },
+        { t: 'say', li: [1], label: '宫主殿的门从里面被推开' },
+        { t: 'act', who: 'dong', anim: 'step', dir: -1, dur: 1.0, label: '推门的不是侍卫，是他自己' },
+        { t: 'say', li: [2], label: '「东方白，受死！」' },
+        { t: 'cam', dx: 12, dy: -6, dur: 1.2, label: '镜头压向殿门' },
+        { t: 'zone', name: '天色暗了一下', a: 0.5, label: '殿前一亮' },
+        { t: 'say', li: [3], label: '半日之后，这座仙宫换了当家人' },
+        { t: 'walk', who: 'hanli', to: [160, 132], speed: 70, dur: 1.5, label: '他走出宫门' },
+        { t: 'say', li: [4], label: '（太岁府那边有秘境现世。人多的时候，最容易藏人。）' },
+        { t: 'cam', dx: 10, dy: 4, dur: 1.2, label: '镜头跟着出宫' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
     wagang: {
       canon: '第一卷·入修仙界（第126~128章：韩立在太南山脚树林用暖阳宝玉拔完寒毒；村口遇枯崖山万家的白衣少年万小山，对方自来熟求同行；一路套问境界/寿元/散修与世家；万小山报出自己的家当把韩立听得脸白；少年抛通音符，怪坡白雾裂开一条小路。此处韩立尚不知身上令牌是升仙令——那是第141章《青溪笔录》才揭出的事）',
       title: '太南山下 · 怪坡',
@@ -11382,8 +11608,30 @@
             g2.fillRect(x, gy - 6, w, 112);
           }
         }
+        // 边缘羽化：底图只盖出生点附近，玩家走远后让下面原生地图透出来；四边各做一条
+        // 由内向外渐强的擦除，避免出现一条齐整的底图边或空白。
+        var fw = Math.max(24, Math.round(Math.min(w, h) * 0.07));
+        g2.globalCompositeOperation = 'destination-out';
+        var eg;
+        eg = g2.createLinearGradient(x, 0, x + fw, 0);
+        eg.addColorStop(0, 'rgba(0,0,0,1)');
+        eg.addColorStop(1, 'rgba(0,0,0,0)');
+        g2.fillStyle = eg; g2.fillRect(x, y, fw, h);
+        eg = g2.createLinearGradient(x + w - fw, 0, x + w, 0);
+        eg.addColorStop(0, 'rgba(0,0,0,0)');
+        eg.addColorStop(1, 'rgba(0,0,0,1)');
+        g2.fillStyle = eg; g2.fillRect(x + w - fw, y, fw, h);
+        eg = g2.createLinearGradient(0, y, 0, y + fw);
+        eg.addColorStop(0, 'rgba(0,0,0,1)');
+        eg.addColorStop(1, 'rgba(0,0,0,0)');
+        g2.fillStyle = eg; g2.fillRect(x, y, w, fw);
+        eg = g2.createLinearGradient(0, y + h - fw, 0, y + h);
+        eg.addColorStop(0, 'rgba(0,0,0,0)');
+        eg.addColorStop(1, 'rgba(0,0,0,1)');
+        g2.fillStyle = eg; g2.fillRect(x, y + h - fw, w, fw);
+        g2.globalCompositeOperation = 'source-over';
       } finally { ctx = saved; }
-      battleBake = { mapId: mapId, skin: skinKey, cv: cv2, x: x, y: y, w: w, h: h, scale: scale };
+      battleBake = { mapId: mapId, skin: skinKey, cv: cv2, x: x, y: y, w: w, h: h, scale: scale, pad: fw };
       return battleBake;
     }
   };
@@ -12089,6 +12337,15 @@
     } else if (s.t === 'cam') {
       P.camFrom = { x: P.cam.x, y: P.cam.y };
       P.camTo = { x: s.dx || 0, y: s.dy || 0 };
+    } else if (s.t === 'travel') {
+      // 边走边跟镜：一条镜头带回到战斗出生带时，不能让镜头先飞过去、人再瞬移。
+      // 记下起点，帧里按同一进度同时推镜头和角色；此前只有 cam（只动镜头）与 walk（只动人）。
+      P.travelFrom = { camX: P.cam.x, camY: P.cam.y, actors: {} };
+      var tl0 = s.actors || [];
+      for (var ti0 = 0; ti0 < tl0.length; ti0++) {
+        var ta0 = actor(tl0[ti0].who);
+        if (ta0) P.travelFrom.actors[ta0.id] = { x: ta0.x, y: ta0.y };
+      }
     } else if (s.t === 'fade') {
       P.fade = s.from || 0;
     } else if (s.t === 'wait') {
@@ -12153,6 +12410,31 @@
       P.cam.x = lerp(P.camFrom.x, P.camTo.x, k);
       P.cam.y = lerp(P.camFrom.y, P.camTo.y, k);
       done = P.stepT >= (s.dur || 1);
+    } else if (s.t === 'travel') {
+      var kt = ease(P.stepT / (s.dur || 1));
+      P.cam.x = lerp(P.travelFrom.camX, s.cam == null ? 0 : s.cam, kt);
+      P.cam.y = lerp(P.travelFrom.camY, s.camY == null ? 0 : s.camY, kt);
+      var tl = s.actors || [];
+      for (var ti = 0; ti < tl.length; ti++) {
+        var ta = actor(tl[ti].who);
+        if (!ta) continue;
+        var t0 = P.travelFrom.actors[ta.id];
+        if (!t0) continue;
+        var tx = tl[ti].x == null ? t0.x : tl[ti].x;
+        var ty = tl[ti].y == null ? t0.y : tl[ti].y;
+        ta.x = lerp(t0.x, tx, kt);
+        ta.y = lerp(t0.y, ty, kt);
+        ta.dir = tx < t0.x ? -1 : 1;
+        ta.moving = true;
+        ta.gait = (ta.gait || 0) + dt * 9.5;
+      }
+      done = P.stepT >= (s.dur || 1);
+      if (done) {
+        for (var ti2 = 0; ti2 < tl.length; ti2++) {
+          var ta2 = actor(tl[ti2].who);
+          if (ta2) ta2.moving = false;
+        }
+      }
     } else if (s.t === 'fade') {
       var kf = ease(P.stepT / (s.dur || 0.4));
       P.fade = lerp(s.from || 0, s.to || 0, kf);
@@ -18784,13 +19066,40 @@
     P.duel = null;
     clearDialog();
     var g = G(), p = g && g.player;
+    var natural = P.finished === 'normal';
+    // 自然收场：战斗首帧要接住剧情最后一帧，不能把镜头拉回开场机位。
+    // 剧情层画的是 baseCam + P.cam + FRAME_LIFT；主角最后站在 actor 的收尾点。
+    // 这里把这套机位/落点原样交给战斗，再用 camLag 的 0.6s hold 等交叉淡出结束，
+    // 之后才缓缓回到常规跟随 —— 否则 72px 的 FRAME_LIFT 会在淡出里变成一次下跳。
+    var a = natural ? actor('hanli') : null;
+    var vw = (P.view && P.view.w) || 480;
+    var vh = (P.view && P.view.h) || 864;
     if (p) {
-      p.x = P.origin.x; p.y = P.origin.y; p.dir = P.heroDir || 1;
+      if (a) {
+        p.x = P.origin.x + a.x;
+        p.y = P.origin.y + a.y;
+        p.dir = a.dir || 1;
+      } else {
+        p.x = P.origin.x; p.y = P.origin.y; p.dir = P.heroDir || 1;
+      }
       p.moving = false;
     }
-    if (g) { g.cam.x = P.baseCam.x; g.cam.y = P.baseCam.y; g.camLag = null; g.hideHero = false; g.storyClean = false; }
+    if (g) {
+      if (natural) {
+        var cx = P.baseCam.x + P.cam.x;
+        var cy = P.baseCam.y + P.cam.y + FRAME_LIFT;
+        var px = p ? p.x : P.origin.x;
+        var py = p ? p.y : P.origin.y;
+        g.cam.x = cx; g.cam.y = cy;
+        // 战斗跟随目标是 (p - 半屏)；把差值记进 camLag，首帧就还是剧情机位。
+        g.camLag = { x: cx - px + vw / 2, y: cy - py + vh / 2, hold: 0.6 };
+      } else {
+        g.cam.x = P.baseCam.x; g.cam.y = P.baseCam.y; g.camLag = null;
+      }
+      g.hideHero = false; g.storyClean = false;
+    }
     // 自然收场走 0.55s 交叉淡出（剧情帧 → 战斗底图）；跳过/切图立即撤层，QA 闸门不变。
-    if (P.finished === 'normal') fadeOutStage();
+    if (natural) fadeOutStage();
     else unmount();
     var f = P.onDone; P.onDone = null;
     if (f) f(kind);
