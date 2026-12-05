@@ -1364,6 +1364,45 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.44, top: '150,40,28', bot: '28,6,6', name: '血天' }
   ];
 
+  // 灵界·青元宫外荒原：白发老者拦在路中央，手里没有法宝，气息压得荒原发沉。
+  // 开场四句读 MAP_STORIES.diyi，收尾四句读 diyi_out。
+  var DI_ZONES = [
+    { kind: 'ground',    x: -420, y: -378, w: 1000, h: 1060, name: '青元宫外荒原' },
+    { kind: 'stele',     x: 150,  y: 60,   w: 90,   h: 150,  name: '宫外石碑' },
+    { kind: 'boulder',   x: -300, y: 150,  w: 120,  h: 60,   seed: 3,  name: '荒原乱石·左' },
+    { kind: 'boulder',   x: 210,  y: 170,  w: 130,  h: 64,   seed: 9,  name: '荒原乱石·右' },
+    { kind: 'stonelamp', x: -120, y: -40,  w: 36,   h: 72,   name: '宫外石灯·左' },
+    { kind: 'stonelamp', x: 90,   y: -40,  w: 36,   h: 72,   name: '宫外石灯·右' },
+    { kind: 'mist',      x: -420, y: 20,   w: 1000, h: 240,  tint: '150,150,140', a: 0.10, name: '荒原风尘' },
+    { kind: 'duskmask',  x: -420, y: -378, w: 1000, h: 1060, a: 0.22, top: '90,86,78', bot: '26,24,20', name: '暮色' }
+  ];
+
+  // 魔界·苦灵谷：灵霄天柱自己冲出来，黄瓶落地化成另一只小瓶，冲了十几次都被弹开，
+  // 最后沉进青瓶。元魇圣祖迈出半步，被蟹道人挡在阵前。开场十四句读 MAP_STORIES.huimoyuan。
+  var HM2_ZONES = [
+    { kind: 'ground',    x: -420, y: -378, w: 1000, h: 1060, name: '苦灵谷荒原' },
+    { kind: 'sealpillar', x: 30,  y: -90,  w: 60,   h: 220,  name: '灵霄天柱' },
+    { kind: 'mist',      x: 0,    y: -110, w: 160,  h: 260,  tint: '235,230,200', a: 0.30, name: '天柱乳白光' },
+    { kind: 'mist',      x: 30,   y: 40,   w: 110,  h: 96,   tint: '240,215,120', a: 0, hidden: true, name: '黄瓶黄光' },
+    { kind: 'boulder',   x: -300, y: 140,  w: 130,  h: 66,   seed: 5,  name: '谷中乱石·左' },
+    { kind: 'boulder',   x: 190,  y: 160,  w: 120,  h: 58,   seed: 11, name: '谷中乱石·右' },
+    { kind: 'stonelamp', x: -140, y: -30,  w: 36,   h: 72,   name: '谷口石灯' },
+    { kind: 'mist',      x: -420, y: 20,   w: 1000, h: 260,  tint: '170,170,168', a: 0.16, name: '灰濛濛的荒原' },
+    { kind: 'duskmask',  x: -420, y: -378, w: 1000, h: 1060, a: 0.26, top: '96,94,92', bot: '22,22,22', name: '魔界灰天' }
+  ];
+
+  // 真龙之岛·禁制山林：禁制一开是一整片看不见边的密林，几棵大树化作百丈光头巨人；
+  // 白象冲出、瓶口青光锁象、天象尊者认输递道牌。开场十三句读 MAP_STORIES.daoguo。
+  var DG2_ZONES = [
+    { kind: 'ground',  x: -420, y: -378, w: 1000, h: 1060, name: '禁制山林' },
+    { kind: 'array',   x: -260, y: 60,   w: 600,  h: 220,  broken: 0, name: '龙族禁制' },
+    { kind: 'pine',    x: -400, y: -140, w: 240,  h: 260,  one: true, name: '林中巨木·左' },
+    { kind: 'pine',    x: 150,  y: -150, w: 240,  h: 270,  one: true, name: '林中巨木·右' },
+    { kind: 'pine',    x: -160, y: -130, w: 210,  h: 250,  one: true, name: '林中巨木·中' },
+    { kind: 'boulder', x: 200,  y: 160,  w: 120,  h: 58,   seed: 6,  name: '塌落的土块' },
+    { kind: 'mist',    x: -420, y: 0,    w: 1000, h: 260,  tint: '120,150,110', a: 0.14, name: '林间青雾' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -5968,6 +6007,164 @@
         { t: 'say', li: [8], label: '一个吞过真仙的，一个要回仙界的' },
         { t: 'say', li: [9], label: '再没有人敢提「人族第一修士」' },
         { t: 'cam', dx: 8, dy: -5, dur: 1.1, label: '镜头收到血河边' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    diyi: {
+      canon: '原著（2483 岁）青元宫尽败灵界顶尖高手，被誉为「灵界第一大乘」：'
+        + '白发老者拦在路中央，手里没有法宝，气息压得荒原发沉。开场四句直接读 MAP_STORIES.diyi。',
+      title: '青元宫外 · 第一大乘',
+      opaque: '#141311',
+      tone: 'dusk',
+      zones: DI_ZONES,
+      actors: [
+        { id: 'hanli', x: -170, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'first', x: 60,   y: 112, dir: -1, spr: 'hermit', scale: 2.45, show: true },
+        { id: 'hufa',  x: 168,  y: 110, dir: -1, spr: 'yecha',  scale: 2.25, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '青元宫外荒原' },
+        { t: 'weather', kind: 'mist', speed: 0.8, label: '荒原风' },
+        { t: 'say', li: [0], label: '白发老者拦在路中央' },
+        { t: 'cam', dx: 8, dy: -6, dur: 1.1, label: '镜头推近' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立停下' },
+        { t: 'say', li: [1], label: '你若要往上走，先过我这关' },
+        { t: 'say', li: [2], label: '第一大乘。这一战，是他等我' },
+        { t: 'say', li: [3], label: '请' },
+        { t: 'actor', who: 'hufa', show: true, x: 168, y: 110, dir: -1, label: '护法在后' },
+        { t: 'act', who: 'first', anim: 'thrust', dir: -1, dur: 0.9, label: '老者抬手' },
+        { t: 'cam', dx: 6, dy: -4, dur: 1.0, label: '镜头压到两人之间' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    diyi_out: {
+      canon: '原著：他退了半步，抬手止住还想再上的护法，「……名号归你」。'
+        + '收尾四句直接读 MAP_STORIES.diyi_out。',
+      title: '青元宫外 · 名号归你',
+      opaque: '#141311',
+      tone: 'dusk',
+      zones: DI_ZONES,
+      actors: [
+        { id: 'hanli', x: -170, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'first', x: 60,   y: 112, dir: -1, spr: 'hermit', scale: 2.45, show: true },
+        { id: 'hufa',  x: 168,  y: 110, dir: -1, spr: 'yecha',  scale: 2.25, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '名号归你' },
+        { t: 'weather', kind: 'mist', speed: 0.8, label: '荒原风重又吹起来' },
+        { t: 'act', who: 'first', anim: 'stepback', dir: -1, dur: 0.9, label: '他退了半步' },
+        { t: 'say', li: [0], label: '抬手止住还想再上的护法' },
+        { t: 'say', li: [1], label: '……名号归你' },
+        { t: 'say', li: [2], label: '他输得不服，可他不赖' },
+        { t: 'say', li: [3], label: '灵界第一大乘，换了人' },
+        { t: 'act', who: 'hufa', anim: 'guard', dir: -1, dur: 0.9, label: '护法收势' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 0.9, label: '韩立还了一礼' },
+        { t: 'weather', kind: 'mist', speed: 0.7, label: '风从荒原那头过来' },
+        { t: 'cam', dx: 8, dy: -5, dur: 1.1, label: '镜头拉开' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    huimoyuan: {
+      canon: '原著 V12C2434–C2435《再回魔源》《瓶灵回归》：鳞片上传出「两年后·真龙之岛·广灵道果大会」；'
+        + '苦灵谷灵霄天柱自开，黄瓶与青瓶相冲十几次，末了沉进青瓶；元魇圣祖迈出半步，被蟹道人挡回。'
+        + '开场十四句直接读 MAP_STORIES.huimoyuan。',
+      title: '苦灵谷 · 瓶灵回归',
+      opaque: '#171717',
+      tone: 'dusk',
+      zones: HM2_ZONES,
+      actors: [
+        { id: 'hanli',   x: -170, y: 118, dir: 1,  spr: 'hanli',   scale: 2.30, show: true },
+        { id: 'yuanyan', x: 150,  y: 112, dir: -1, spr: 'yuanyan', scale: 3.10, show: false },
+        { id: 'xiedao',  x: 20,   y: 114, dir: -1, spr: 'hermit',  scale: 2.25, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '苦灵谷' },
+        { t: 'weather', kind: 'mist', speed: 0.85, label: '灰濛濛的荒原' },
+        { t: 'say', li: [0], label: '银色鳞片浮出一行古文' },
+        { t: 'cam', dx: 8, dy: -6, dur: 1.1, label: '镜头推向天柱' },
+        { t: 'say', li: [1], label: '广灵道果。服下可暂凝广灵道体' },
+        { t: 'say', li: [2], label: '他把行程划给南宫婉' },
+        { t: 'say', li: [3], label: '……小心' },
+        { t: 'say', li: [4], label: '她从不劝我别去。只说小心' },
+        { t: 'say', li: [5], label: '魔界荒原上，一道墨绿剑光裂开' },
+        { t: 'say', li: [6], label: '瓶子在这里有感应。瓶灵，就在这一界' },
+        { t: 'say', li: [7], label: '苦灵谷上空，灵霄天柱自己冲了出来' },
+        { t: 'zone', name: '黄瓶黄光', show: true, a: 0.34, label: '黄光落地化作淡黄小瓶' },
+        { t: 'say', li: [8], label: '两颗豆粒大的黑眼珠直直盯着它' },
+        { t: 'say', li: [9], label: '它想合进来。可这躯壳在我手里' },
+        { t: 'say', li: [10], label: '冲了十几次，都被墨绿光纹弹开' },
+        { t: 'actor', who: 'yuanyan', show: true, x: 150, y: 112, dir: -1, label: '元魇圣祖自谷外走近' },
+        { t: 'say', li: [11], label: '这等异宝，竟在我苦灵岛下藏了几万年' },
+        { t: 'actor', who: 'xiedao', show: true, x: 20, y: 114, dir: -1, label: '蟹道人挪到阵前' },
+        { t: 'say', li: [12], label: '银弧一阵缭绕，一言不发' },
+        { t: 'say', li: [13], label: '那半步收了回去' },
+        { t: 'say', li: [14], label: '黄瓶沉进青瓶，掌天瓶又全了' },
+        { t: 'cam', dx: 8, dy: -6, dur: 1.1, label: '镜头收到两瓶合一' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    daoguo: {
+      canon: '原著 V12C2439–C2440《交易、大会》《得果》：龙族以禁制圈出山林，'
+        + '「抢到手的，才算自己的」；大树化为光头巨人、白象冲出，天象尊者认输递道牌。'
+        + '开场十三句直接读 MAP_STORIES.daoguo，收尾四句读 daoguo_out。',
+      title: '真龙之岛 · 广灵道果大会',
+      opaque: '#121709',
+      tone: 'day',
+      zones: DG2_ZONES,
+      actors: [
+        { id: 'hanli',  x: -170, y: 118, dir: 1,  spr: 'hanli',         scale: 2.30, show: true },
+        { id: 'jin',    x: 120,  y: 112, dir: -1, spr: 'hermit',        scale: 2.40, show: false },
+        { id: 'xiang',  x: 40,   y: 110, dir: -1, spr: 'beast4big',    scale: 3.30, show: false },
+        { id: 'seng',   x: 40,   y: 112, dir: -1, spr: 'mo',            scale: 2.35, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '禁制山林' },
+        { t: 'weather', kind: 'mist', speed: 0.8, label: '林间青雾' },
+        { t: 'say', li: [0], label: '禁制一开，里面是一整片看不见边的密林' },
+        { t: 'actor', who: 'jin', show: true, x: 120, y: 112, dir: -1, label: '金长老立在林口' },
+        { t: 'say', li: [1], label: '道果就在林中。抢到手的，才算自己的' },
+        { t: 'say', li: [2], label: '丰月真君、天雀子、般若散人……都是老怪物' },
+        { t: 'say', li: [3], label: '几棵大树一模糊，化作百丈光头巨人' },
+        { t: 'say', li: [4], label: '来得好' },
+        { t: 'say', li: [5], label: '剑光绞开雷火，三头六臂魔神冲出' },
+        { t: 'say', li: [6], label: '数里外的巨树上传来一声惊咦' },
+        { t: 'actor', who: 'xiang', show: true, x: 40, y: 110, dir: -1, label: '千丈白象冲出地面' },
+        { t: 'say', li: [7], label: '地面塌出一个光滑的巨大盆地' },
+        { t: 'say', li: [8], label: '原来是天象尊者。怪不得有这一手化木为灵' },
+        { t: 'say', li: [9], label: '瓶口青光一闪，墨绿锁链绕上象身' },
+        { t: 'actor', who: 'xiang', show: false, label: '巨象寸寸碎裂' },
+        { t: 'actor', who: 'seng', show: true, x: 40, y: 112, dir: -1, label: '露出一个身披白袈裟的僧人' },
+        { t: 'say', li: [10], label: '住手！贫僧认输——道牌给你' },
+        { t: 'say', li: [11], label: '一枚淡银牌子飞了过来' },
+        { t: 'cam', dx: 8, dy: -6, dur: 1.1, label: '镜头收到林中' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    daoguo_out: {
+      canon: '原著 V12C2440《得果》：道果只有一枚，他捏在掌心看了一眼便收进储物镯；'
+        + '「飞升之劫前，配合他物一同服下方才稳妥」。收尾四句直接读 MAP_STORIES.daoguo_out。',
+      title: '真龙之岛 · 得果',
+      opaque: '#121709',
+      tone: 'day',
+      zones: DG2_ZONES,
+      actors: [
+        { id: 'hanli', x: -170, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'jin',   x: 120,  y: 112, dir: -1, spr: 'hermit', scale: 2.40, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '得果' },
+        { t: 'weather', kind: 'mist', speed: 0.75, label: '林间青雾' },
+        { t: 'zone', name: '龙族禁制', show: true, a: 0.5, label: '禁制还未全收' },
+        { t: 'say', li: [0], label: '道果只有一枚，他捏在掌心看了一眼' },
+        { t: 'prop', who: 'hanli', n: 'pill', hand: 1, s: 1.2, label: '掌心那一枚道果' },
+        { t: 'say', li: [1], label: '韩道友，倒是沉得住气' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他把道果收进镯中' },
+        { t: 'say', li: [2], label: '收好才是正理——飞升之劫前，配合他物一同服下' },
+        { t: 'act', who: 'jin', anim: 'nod', dir: -1, dur: 0.9, label: '金长老捻须' },
+        { t: 'say', li: [3], label: '龙族长老们面面相觑' },
+        { t: 'say', li: [4], label: '下一场要来的是谁，与我无关了' },
+        { t: 'say', li: [5], label: '青虹冲天而起' },
+        { t: 'cam', dx: 8, dy: -5, dur: 1.1, label: '镜头拉开' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
