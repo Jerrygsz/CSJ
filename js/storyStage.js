@@ -1852,6 +1852,53 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.30, top: '46,42,28', bot: '10,10,8', name: '殿内暗' }
   ];
 
+  // 仙界·幽冥：宫殿正门烟波浩渺，门前大批鬼兵、两尊魁梧鬼将（牛首持镔铁棍、马面拎锁链）；
+  // 门楣上没有匾额。地下极深处方圆千丈六角石台，正中六边坑池盛满暗红水液，
+  // 水液之上悬着巨大六角轮盘；斗笠黑纱的高大男子立在台边；黑裙女子挽蓝衣宫装女子踏上石台。
+  // 开场九句读 MAP_STORIES.youming，收尾五句读 youming_out。
+  var YM2_ZONES = [
+    { kind: 'rockfloor', x: -420, y: -378, w: 1100, h: 1060, name: '六角石台' },
+    { kind: 'cavern',   x: -420, y: -378, w: 1100, h: 380,  name: '幽冥穹顶' },
+    { kind: 'stoneDoor', x: -140, y: -340, w: 130, h: 260,  name: '巨门·左' },
+    { kind: 'stoneDoor', x: 20,   y: -340, w: 130, h: 260,  name: '巨门·右' },
+    { kind: 'silverball', x: -60, y: -230, w: 180, h: 180,  name: '六角轮盘' },
+    { kind: 'bloodpool', x: -230, y: 90,  w: 460,  h: 190,  a: 0.95, name: '六边坑池' },
+    { kind: 'stele',    x: -350, y: -120, w: 58,   h: 190,  name: '台边石柱·左' },
+    { kind: 'stele',    x: 290,  y: -120, w: 58,   h: 190,  name: '台边石柱·右' },
+    { kind: 'candle',   x: -180, y: 20,  w: 30,   h: 56,   name: '幽冥鬼火·左' },
+    { kind: 'candle',   x: 170,  y: 20,  w: 30,   h: 56,   name: '幽冥鬼火·右' },
+    { kind: 'mist',     x: -420, y: -60, w: 1100, h: 400,  tint: '120,80,150', a: 0.26, name: '阴司紫雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.42, top: '36,24,48', bot: '8,6,10', name: '幽冥黑' }
+  ];
+
+  // 仙界·雷海炼剑：雷夔影像消散，天门里传出无尽威势；那枚雷电之眼是道祖遗物，
+  // 橘黄巨眼里没有意志，只剩磅礴雷力。他托着巨眼凝视片刻，打一个响指，
+  // 青竹蜂云剑一柄柄沉进雷海，浮起来时剑身已不是原来的颜色。
+  // 开场十句读 MAP_STORIES.leihai。
+  var LH2_ZONES = [
+    { kind: 'sea',      x: -420, y: -378, w: 1100, h: 1060, name: '雷海' },
+    { kind: 'tribulation', x: -420, y: -378, w: 1100, h: 460, lit: 1, seed: 71, name: '天门雷云' },
+    { kind: 'sunhole',  x: -70,  y: -280, w: 240,  h: 210,  name: '橘黄巨眼' },
+    { kind: 'rock',     x: -330, y: 130, w: 150,  h: 64,   name: '雷海礁石·左' },
+    { kind: 'rock',     x: 190,  y: 150, w: 150,  h: 64,   name: '雷海礁石·右' },
+    { kind: 'mist',     x: -420, y: 40,  w: 1100, h: 320,  tint: '168,196,222', a: 0.24, name: '雷海雾气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.30, top: '44,56,76', bot: '8,10,16', name: '雷海暗' }
+  ];
+
+  // 仙界·赴约：轮回殿主已斩善尸、从大罗中期到后期；他掐诀收回分布在龙渊仙域各处的
+  // 青竹蜂云剑。可来的人不是约好的人——头上生着两只龙角，自称水之本源道祖陈如烟，
+  // 说抓他道侣是奉命而为、已经送还。她一个人站在这里，就是答案。
+  // 开场十二句读 MAP_STORIES.fuyao。
+  var FY_ZONES = [
+    { kind: 'sea',      x: -420, y: -378, w: 1100, h: 1060, name: '龙渊仙域海面' },
+    { kind: 'tribulation', x: -420, y: -378, w: 1100, h: 400, lit: 0.6, seed: 97, name: '海上阴云' },
+    { kind: 'boat',     x: 40,   y: 30,  w: 300,  h: 110,  name: '海上一叶舟' },
+    { kind: 'rock',     x: -330, y: 120, w: 150,  h: 60,   name: '礁石·左' },
+    { kind: 'rock',     x: 210,  y: 140, w: 150,  h: 60,   name: '礁石·右' },
+    { kind: 'mist',     x: -420, y: 20,  w: 1100, h: 340,  tint: '176,198,210', a: 0.22, name: '海雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.26, top: '40,50,62', bot: '8,10,14', name: '海上暮色' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -7817,6 +7864,144 @@
         { t: 'walk', who: 'hanli', to: [160, 132], speed: 70, dur: 1.5, label: '他走出宫门' },
         { t: 'say', li: [4], label: '（太岁府那边有秘境现世。人多的时候，最容易藏人。）' },
         { t: 'cam', dx: 10, dy: 4, dur: 1.2, label: '镜头跟着出宫' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    youming: {
+      canon: '仙界篇·幽冥：宫殿正门前烟波浩渺，大批鬼兵之外还站着两尊魁梧鬼将——'
+        + '一个牛首人身、手持镌骷髅鬼纹的镔铁棍，一个狭长马面、一手红色晶石锁链一手剥皮鬼爪；'
+        + '两扇巨门紧闭，门楣上不挂匾额。地下极深处千丈六角石台，正中六边坑池盛暗红水液，'
+        + '水上悬着刻满符纹的巨大六角轮盘；斗笠黑纱男子气势压过轮盘一筹；'
+        + '黑裙女子挽着蓝衣宫装女子踏上石台。开场九句读 MAP_STORIES.youming，收尾五句读 youming_out。',
+      title: '幽冥 · 六角石台',
+      opaque: '#120e18',
+      tone: 'night',
+      zones: YM2_ZONES,
+      actors: [
+        { id: 'douli',  x: -60,  y: 60,  dir: 1,  spr: 'hermit',      scale: 2.55, show: true },
+        { id: 'tihun',  x: -180, y: 150, dir: 1,  spr: 'yanyue',      scale: 2.25, show: true },
+        { id: 'gong',   x: -120, y: 172, dir: 1,  spr: 'lanyizhifa',  scale: 2.20, show: true },
+        { id: 'niu',    x: 170,  y: 60,  dir: -1, spr: 'beast4big',   scale: 3.60, show: true },
+        { id: 'ma',     x: 185,  y: 20,  dir: -1, spr: 'moyuanbeast', scale: 3.20, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.3, label: '幽冥' },
+        { t: 'weather', kind: 'mist', speed: 1.0, label: '阴司紫雾' },
+        { t: 'say', li: [0], label: '宫殿正门前，烟波浩渺' },
+        { t: 'act', who: 'niu', anim: 'guard', dir: -1, dur: 1.0, label: '牛首鬼将横棍而立' },
+        { t: 'say', li: [1], label: '牛首人身，手中一根镌有骷髅鬼纹的镔铁棍' },
+        { t: 'act', who: 'ma', anim: 'taunt', dir: -1, dur: 1.0, label: '马面鬼将抖了抖锁链' },
+        { t: 'say', li: [2], label: '狭长丑陋的马面，一手锁链一手剥皮鬼爪' },
+        { t: 'say', li: [3], label: '两扇巨大的门扉紧闭，门楣之上没有挂任何匾额' },
+        { t: 'cam', dx: 0, dy: 14, dur: 1.5, label: '镜头往地底深处沉下去' },
+        { t: 'say', li: [4], label: '地下极深处，方圆千丈的六角石台' },
+        { t: 'zone', name: '六边坑池', glow: 0.8, label: '坑池盛满暗红色的水液' },
+        { t: 'say', li: [5], label: '水液之上悬着一个巨大的六角轮盘' },
+        { t: 'say', li: [6], label: '斗笠黑纱的高大男子立在石台边缘' },
+        { t: 'walk', who: 'tihun', to: [-120, 150], speed: 60, dur: 1.4, label: '一阵脚步声从远处传来' },
+        { t: 'walk', who: 'gong', to: [-60, 172], speed: 60, dur: 1.4, label: '蓝衣宫装女子被她挽着' },
+        { t: 'say', li: [7], label: '黑裙女子手挽着一名蓝衣宫装女子，踏上石台' },
+        { t: 'act', who: 'tihun', anim: 'gaze', dir: 1, dur: 1.1, label: '她抬眼看向轮盘' },
+        { t: 'say', li: [8], label: '（这里就是我们要找的地方。）' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    youming_out: {
+      canon: '仙界篇·幽冥收尾：翻滚的暗红骄阳疯狂颤动、涨缩越来越快，表面爆出大片白光，'
+        + '整颗裂成两半化作残光飘散。从里面出来的人毫发无损，眼中魂火却不再如前——'
+        + '他已经不打算小看这两个人：他们虽只是大罗修为，凭轮回大阵竟能与他对抗。'
+        + '黑纱之下的人始终没说话，只抬了抬斗笠。收尾五句读 youming_out。',
+      title: '幽冥 · 骄阳裂',
+      opaque: '#120e18',
+      tone: 'night',
+      zones: YM2_ZONES,
+      actors: [
+        { id: 'douli', x: 20,   y: 70,  dir: -1, spr: 'hermit',     scale: 2.55, show: true },
+        { id: 'tihun', x: -180, y: 150, dir: 1,  spr: 'yanyue',     scale: 2.25, show: true },
+        { id: 'gong',  x: -110, y: 172, dir: 1,  spr: 'lanyizhifa', scale: 2.20, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.0, label: '暗红骄阳' },
+        { t: 'weather', kind: 'mist', speed: 1.2, label: '紫雾翻卷' },
+        { t: 'say', li: [0], label: '那轮翻滚的暗红骄阳突然疯狂颤动起来' },
+        { t: 'zone', name: '六边坑池', glow: 1, label: '涨缩不停，节奏越来越快' },
+        { t: 'cam', dx: 0, dy: -10, dur: 1.1, label: '镜头压向骄阳' },
+        { t: 'say', li: [1], label: '骄阳表面爆发出大片白光，瞬间裂成两半' },
+        { t: 'say', li: [2], label: '从里面出来的人全身毫发无损' },
+        { t: 'act', who: 'douli', anim: 'step', dir: -1, dur: 1.0, label: '他从残光里走出来' },
+        { t: 'say', li: [3], label: '他们虽只是大罗修为，凭轮回大阵竟能与他抗衡' },
+        { t: 'act', who: 'douli', anim: 'gaze', dir: -1, dur: 1.1, label: '他抬了抬斗笠' },
+        { t: 'say', li: [4], label: '黑纱之下的人始终没有说话，只抬了抬斗笠' },
+        { t: 'cam', dx: -12, dy: 6, dur: 1.2, label: '镜头转向石台另一边' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    leihai: {
+      canon: '仙界篇·雷海炼剑：雷夔影像消散时天门里传出无尽威势。那枚雷电之眼是道祖遗物——'
+        + '雷夔天生雷体，与天地雷法契合走到尽头便被天道吞噬，这枚眼是它被吞噬前留下的最后遗存；'
+        + '眼里没有意志，只剩纯粹雷力。他托着巨眼凝视片刻，打一个响指，'
+        + '青竹蜂云剑一柄柄沉进雷海，再浮起来时剑身已不是原来的颜色。开场十句读 MAP_STORIES.leihai。',
+      title: '雷海 · 炼剑',
+      opaque: '#101820',
+      tone: 'night',
+      zones: LH2_ZONES,
+      actors: [
+        { id: 'hanli', x: -90, y: 140, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.3, label: '雷海' },
+        { t: 'weather', kind: 'mist', speed: 1.0, label: '雷海雾气翻涌' },
+        { t: 'say', li: [0], label: '雷夔的影像消散时，天门中传出无尽威势' },
+        { t: 'cam', dx: 0, dy: -12, dur: 1.4, label: '镜头抬向天门' },
+        { t: 'say', li: [1], label: '「这眼睛……竟然是道祖遗物！」' },
+        { t: 'zone', name: '橘黄巨眼', glow: 0.8, label: '橘黄巨眼里只剩纯粹雷力' },
+        { t: 'say', li: [2], label: '至今世间不曾听说过有雷电道祖存在' },
+        { t: 'say', li: [3], label: '它与天地雷法之契合走到尽头，被天道吞噬' },
+        { t: 'say', li: [4], label: '这枚雷电之眼，是它留在真仙界的最后一丝遗存' },
+        { t: 'say', li: [5], label: '（天道吞噬之下，又怎么可能留下神念。）' },
+        { t: 'say', li: [6], label: '眼中没有意志，只剩磅礴到令人发麻的雷力' },
+        { t: 'act', who: 'hanli', anim: 'lift', dir: 1, dur: 1.3, hold: true, label: '他托着那枚橘黄巨眼凝视了片刻' },
+        { t: 'say', li: [7], label: '他托着那枚橘黄巨眼凝视了片刻，打了一个响指' },
+        { t: 'cam', dx: 10, dy: 10, dur: 1.3, label: '镜头落向雷海' },
+        { t: 'say', li: [8], label: '青竹蜂云剑一柄一柄沉进雷海' },
+        { t: 'act', who: 'hanli', anim: 'pulse', dir: 1, dur: 1.2, label: '剑再浮起来时，剑身已不是原来的颜色' },
+        { t: 'say', li: [9], label: '很多年之后，人们会叫它玄天剑灵' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    fuyao: {
+      canon: '仙界篇·赴约：甘九真与轮回殿主对话，说韩立已斩善尸、从大罗中期到后期。'
+        + '他掐诀一招，龙渊仙域各处的青竹蜂云剑尽数飞回袖中。可来的人不是约好的人——'
+        + '头上生着两只龙角，自称水之本源道祖陈如烟，说抓他道侣是奉命而为、已经送还；'
+        + '她一个人敢站在这里，就是答案。开场十二句读 MAP_STORIES.fuyao。',
+      title: '赴约 · 龙渊海面',
+      opaque: '#101820',
+      tone: 'dusk',
+      zones: FY_ZONES,
+      actors: [
+        { id: 'hanli', x: 70,   y: 122, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        { id: 'chen',  x: 300,  y: 70,  dir: -1, spr: 'yanyue', scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.2, label: '赴约' },
+        { t: 'weather', kind: 'mist', speed: 0.85, label: '海雾' },
+        { t: 'say', li: [0], label: '「他现在给我的感觉很可怕，如渊如海也不足以形容。」' },
+        { t: 'say', li: [1], label: '「他已斩去了善尸，实力比起我来，已差得不多了。」' },
+        { t: 'say', li: [2], label: '「这么短时间，他已从大罗境中期突破到了后期？」' },
+        { t: 'say', li: [3], label: '「至尊法则之所以被称为至尊，是因其更接近天道本源。」' },
+        { t: 'act', who: 'hanli', anim: 'seal', dir: 1, dur: 1.2, label: '他掐诀一招' },
+        { t: 'say', li: [4], label: '分布在龙渊仙域各处的青竹蜂云剑尽数飞射而回' },
+        { t: 'cam', dx: -10, dy: 0, dur: 1.3, label: '镜头转向海面那头' },
+        { t: 'say', li: [5], label: '可来的人不是约好的人，她头上生着两只龙角' },
+        { t: 'actor', who: 'chen', show: true, x: 300, y: 70, dir: -1, label: '她踏着海面走近' },
+        { t: 'walk', who: 'chen', to: [210, 96], speed: 120, dur: 1.4, label: '走近了才看清那是长出来的' },
+        { t: 'say', li: [6], label: '「小女子名叫陈如烟，忝居水之本源道祖的位置。」' },
+        { t: 'say', li: [7], label: '（道祖。这个称呼，以前只在别人的转述里听过。）' },
+        { t: 'say', li: [8], label: '「抓了韩道友的道侣，不过也是奉命而为，已经送还给你了。」' },
+        { t: 'say', li: [9], label: '「不是已经将婉儿送去天庭了吗？怎么会在你那里？」' },
+        { t: 'act', who: 'chen', anim: 'taunt', dir: -1, dur: 1.1, label: '她嘻嘻一笑，没有回答' },
+        { t: 'say', li: [10], label: '她嘻嘻一笑，没有回答' },
+        { t: 'say', li: [11], label: '答案写在她敢一个人站在这里这件事上' },
         { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
       ]
     },
