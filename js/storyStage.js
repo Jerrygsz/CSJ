@@ -1300,6 +1300,46 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.26, top: '96,60,40', bot: '14,10,8', name: '血河上空' }
   ];
 
+  // 灵界·劫云下：血玺压下来，轩九灵化作灰袍男子贴到金色巨人身前，自爆一条手臂，
+  // 九色光焰把真仙身躯裹成一团火。开场六句读 MAP_STORIES.jiujie。
+  var JJ_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, name: '劫云下荒原' },
+    { kind: 'tribulation', x: -420, y: -378, w: 1000, h: 480, lit: 0.85, seed: 17, name: '劫云' },
+    { kind: 'bloodpool', x: -420, y: -100, w: 1000, h: 240, name: '血河' },
+    { kind: 'blooddome', x: -150, y: -320, w: 340, h: 240, a: 0.85, name: '万灵血玺' },
+    { kind: 'boulder',  x: -372, y: 150,  w: 120,  h: 64,   seed: 14, name: '荒原石·左' },
+    { kind: 'boulder',  x: 250,  y: 160,  w: 130,  h: 68,   seed: 18, name: '荒原石·右' },
+    { kind: 'mist',     x: -170, y: -160, w: 380,  h: 300,  tint: '240,150,190', a: 0, hidden: true, name: '九色光焰' },
+    { kind: 'mist',     x: -420, y: 0,    w: 1000, h: 250,  tint: '190,90,70', a: 0.20, name: '血雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.32, top: '110,40,30', bot: '16,8,8', name: '血色天' }
+  ];
+
+  // 灵界·金色世界：他赶到时仗已打完，坑底还立着金色巨人；只剩元合五极山与两仪微尘阵。
+  // 开场十三句读 MAP_STORIES.qunqiang。
+  var QQ_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, name: '金色世界残土' },
+    { kind: 'array',    x: -210, y: 30,   w: 420,  h: 220,  lit: 0.5, name: '两仪微尘阵' },
+    { kind: 'stoneblock', x: -226, y: 118, w: 110, h: 70,   name: '元合五极山' },
+    { kind: 'bones',    x: -80,  y: 150,  w: 150,  h: 40,   seed: 6, name: '强者尸骨' },
+    { kind: 'bones',    x: 160,  y: 160,  w: 150,  h: 42,   seed: 10, name: '真兽残骨' },
+    { kind: 'mist',     x: -420, y: -20,  w: 1000, h: 260,  tint: '220,190,120', a: 0.14, name: '金色尘雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.26, top: '120,96,50', bot: '20,16,10', name: '金色世界' }
+  ];
+
+  // 灵界·鸣煞之地：祭坛下方悬着一面青色古镜；镜中虫王与金甲士缠斗，
+  // 银色法盘往法阵里灌符文，血幕落下把云淡、月梳困在下面。开场十九句读 MAP_STORIES.xianshi。
+  var XS_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, name: '鸣煞之地' },
+    { kind: 'array',    x: -260, y: 20,   w: 520,  h: 260,  lit: 0.7, name: '祭坛大阵' },
+    { kind: 'sealpillar', x: -306, y: -60, w: 44,  h: 180,  name: '圆柱·一' },
+    { kind: 'sealpillar', x: 256,  y: -60, w: 44,  h: 180,  name: '圆柱·二' },
+    { kind: 'blooddome', x: -180, y: -60, w: 360, h: 300,  a: 0.9, name: '血色光幕' },
+    { kind: 'silverball', x: 96, y: -206, w: 132,  h: 132,  lit: 0.3, name: '青色古镜' },
+    { kind: 'silverball', x: -56, y: -168, w: 40,  h: 40,   name: '银色法盘' },
+    { kind: 'mist',     x: -420, y: 0,    w: 1000, h: 260,  tint: '120,140,160', a: 0.16, name: '祭坛阴雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.30, top: '50,50,64', bot: '10,10,14', name: '鸣煞之地' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -5652,6 +5692,115 @@
         { t: 'say', li: [4], label: '两仪微尘阵几乎维持不住' },
         { t: 'say', li: [5], label: '灵域。这才是真仙之身' },
         { t: 'cam', dx: 10, dy: -8, dur: 1.1, label: '镜头拉开' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    jiujie: {
+      canon: '原著 V12C2422《九劫现》：血玺压下来，几名大乘化血雾；一颗黑影避开血丝欺到金色巨人身前，'
+        + '化作灰袍男子；轩九灵自爆一条手臂，九色光焰把真仙身躯裹成一团火。'
+        + '开场六句直接读 MAP_STORIES.jiujie。',
+      title: '劫云下 · 九劫现',
+      opaque: '#180c08',
+      tone: 'dusk',
+      zones: JJ_ZONES,
+      actors: [
+        { id: 'hanli', x: -170, y: 118, dir: 1,  spr: 'hanli',   scale: 2.30, show: true },
+        { id: 'juren', x: 84,   y: 110, dir: -1, spr: 'maliang', scale: 4.20, show: true },
+        { id: 'xuan',  x: 150,  y: 108, dir: -1, spr: 'hermit',  scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '劫云下' },
+        { t: 'weather', kind: 'mist', speed: 0.86, label: '血玺压下来' },
+        { t: 'say', li: [0], label: '几名强者吭也没吭一声就化成血雾' },
+        { t: 'cam', dx: 10, dy: -7, dur: 1.1, label: '镜头扫过血河' },
+        { t: 'actor', who: 'xuan', show: true, x: 150, y: 108, dir: -1, label: '一颗黑影欺到巨人身前' },
+        { t: 'walk', who: 'xuan', to: [112, 108], speed: 60, dur: 0.8, label: '化作灰袍男子' },
+        { t: 'say', li: [1], label: '面容普通的灰袍男子' },
+        { t: 'say', li: [2], label: '九劫灭灵大法！' },
+        { t: 'act', who: 'xuan', anim: 'thrust', dir: -1, dur: 0.9, label: '一条手臂贴上去' },
+        { t: 'say', li: [3], label: '手臂干瘪、自行爆裂，九色光焰涌出' },
+        { t: 'zone', name: '九色光焰', show: true, a: 0.5, label: '巨人大半身躯裹成一团火' },
+        { t: 'say', li: [4], label: '九种火属性真灵的本命之火' },
+        { t: 'say', li: [5], label: '隔得远，只看得清那团火是九种颜色' },
+        { t: 'cam', dx: 8, dy: -6, dur: 1.1, label: '镜头拉开' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    qunqiang: {
+      canon: '原著 V12C2423《群强之陨》：韩立赶到时仗已打完；三名大乘、七头真兽加上轩九灵全灭，'
+        + '坑底只剩元合五极山与两仪微尘阵；金色巨人从虚空里捞出个尺许高的噬金仙。'
+        + '开场十三句直接读 MAP_STORIES.qunqiang。',
+      title: '金色世界 · 群强之陨',
+      opaque: '#1a1408',
+      tone: 'dusk',
+      zones: QQ_ZONES,
+      actors: [
+        { id: 'hanli', x: -170, y: 118, dir: 1,  spr: 'hanli',   scale: 2.30, show: true },
+        { id: 'juren', x: 86,   y: 110, dir: -1, spr: 'maliang', scale: 4.20, show: true },
+        { id: 'chong', x: 138,  y: 124, dir: 1,  spr: 'shijin',  scale: 1.00, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '金色世界残土' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '边缘还在往下塌' },
+        { t: 'say', li: [0], label: '他赶到的时候，仗已经打完了' },
+        { t: 'cam', dx: 10, dy: -7, dur: 1.1, label: '镜头扫过坑底' },
+        { t: 'say', li: [1], label: '血雾一缕一缕挂在空中' },
+        { t: 'say', li: [2], label: '坑底立着一个金色巨人' },
+        { t: 'say', li: [3], label: '三名大乘、七头真兽，都死了' },
+        { t: 'say', li: [4], label: '轩九灵自爆了一条手臂' },
+        { t: 'say', li: [5], label: '九劫灭灵大法，一击烧掉一个真仙' },
+        { t: 'say', li: [6], label: '七座血玺落下，化成飞灰' },
+        { t: 'say', li: [7], label: '银色巨人被八座火山困在中心' },
+        { t: 'say', li: [8], label: '群强赢了，也赢得一个都不剩' },
+        { t: 'actor', who: 'chong', show: true, x: 138, y: 124, dir: 1, label: '巨人从虚空里捞出个尺许高的小人' },
+        { t: 'say', li: [9], label: '寸发不生，口鼻全无，一双眼睛晶莹' },
+        { t: 'say', li: [10], label: '噬金仙。虫王一脉的' },
+        { t: 'zone', name: '两仪微尘阵', lit: 0.8, label: '坑底还有一座小阵' },
+        { t: 'say', li: [11], label: '坑底只剩两样东西' },
+        { t: 'say', li: [12], label: '元合五极山与两仪微尘阵' },
+        { t: 'cam', dx: -8, dy: -5, dur: 1.1, label: '镜头收到坑底' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    xianshi: {
+      canon: '原著 V12C2424《献祭》：明尊要用整个风元大陆换一座两仪微尘阵来对付马良；'
+        + '云淡、月梳被安排在「阵眼」，实为绝地；韩立事先吩咐噬金虫王去牵制马良，'
+        + '法盘灌符文时他没有喊停。开场十九句直接读 MAP_STORIES.xianshi。',
+      title: '鸣煞之地 · 献祭',
+      opaque: '#0e1014',
+      tone: 'dusk',
+      zones: XS_ZONES,
+      actors: [
+        { id: 'hanli', x: -170, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'yundan', x: 30,  y: 112, dir: -1, spr: 'hermit', scale: 2.35, show: false },
+        { id: 'yueshu', x: 92,  y: 110, dir: -1, spr: 'nvxiu',  scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '鸣煞之地 · 祭坛' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '祭坛下方' },
+        { t: 'say', li: [0], label: '一面青色古镜悬在半空' },
+        { t: 'cam', dx: 10, dy: -6, dur: 1.0, label: '镜头推向古镜' },
+        { t: 'say', li: [1], label: '镜中金虫与金色甲士缠斗' },
+        { t: 'say', li: [2], label: '这只虫王是我暗中吩咐过去的' },
+        { t: 'say', li: [3], label: '天上一座昏暗的大殿，人影叹了口气' },
+        { t: 'say', li: [4], label: '银色法盘光芒大放' },
+        { t: 'zone', name: '银色法盘', lit: 0.8, label: '符文往法阵里狂涌' },
+        { t: 'say', li: [5], label: '该出手了' },
+        { t: 'say', li: [6], label: '明尊要拿整个风元大陆，换一座阵' },
+        { t: 'say', li: [7], label: '八只圆柱与祭坛同时爆发法则波动' },
+        { t: 'say', li: [8], label: '血光一闪，血色光幕像一只巨碗扣下来' },
+        { t: 'actor', who: 'yundan', show: true, x: 30, y: 112, dir: -1, label: '云淡被扣在光幕下' },
+        { t: 'say', li: [9], label: '不好，从地下走！' },
+        { t: 'act', who: 'yundan', anim: 'thrust', dir: -1, dur: 0.9, label: '金色长戈往下一扎' },
+        { t: 'say', li: [10], label: '地表符文闪动，完好无损' },
+        { t: 'actor', who: 'yueshu', show: true, x: 92, y: 110, dir: -1, label: '月梳在旁' },
+        { t: 'say', li: [11], label: '怎么可能！' },
+        { t: 'say', li: [12], label: '我们都上了明尊那老匹夫的大当' },
+        { t: 'say', li: [13], label: '他真敢如此做！' },
+        { t: 'say', li: [14], label: '镜面那头，虫王在掉皮，甲士在碎裂' },
+        { t: 'say', li: [15], label: '云淡、月梳被当作玄天之宝的替代之物' },
+        { t: 'say', li: [16], label: '韩立没有喊停，古镜也没有灭' },
+        { t: 'cam', dx: 8, dy: -5, dur: 1.1, label: '镜头收到古镜' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
