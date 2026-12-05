@@ -2280,13 +2280,14 @@
         { t: 'say', li: [6], label: '跟着墨大夫下山' },
         // 收在战斗出生带（cam 0），不是药庐：剧情最后一帧和战斗底图同一机位，
         // 下山这段边走边跟镜，没有淡出也没有跳切。
-        { t: 'travel', cam: 0, dur: 4.8, actors: [
-          // 韩立往山道深处走半步并缩到 1.7（战斗立绘比例），
-          // 墨大夫与张铁先一步下山、走出画面：收尾只留韩立，且交接不缩身。
-          { who: 'hanli', x: 0, y: 90, scale: 1.7 },
-          { who: 'zhangtie', x: -300, y: 112 },
-          { who: 'mo', x: -260, y: 110 }
-        ], label: '下山回山道' }
+        // 收在「山门石阶」（cam 800），不是开场的老家村口（cam 0）：原著里墨大夫是带韩立
+        // 下山回神手谷，不是送回五里沟。收在山道，战斗首帧「山道遇兽」才与背景、文案对得上。
+        { t: 'travel', cam: 800, dur: 4.8, actors: [
+          // 韩立落在山道上（缩到 1.7 战斗比例）；墨大夫、张铁先一步下山、走出画面：收尾只留韩立。
+          { who: 'hanli', x: 800, y: 90, scale: 1.7 },
+          { who: 'zhangtie', x: 460, y: 112 },
+          { who: 'mo', x: 400, y: 110 }
+        ], label: '下山回神手谷' }
       ]
     },
     houshan: {
@@ -12480,6 +12481,9 @@
   var fadeToken = 0;   // 收场淡出期间若又开了新剧情，旧定时器不能把新画布一起藏掉
   // 剧情图接战：把开演时的世界原点记下来，战斗背板（drawBattleScene）按同一坐标系画
   var battleOrigin = {};
+  // 战斗背板中心：默认=原点；自然收场时更新为「主角落点」，让背板跟着收场那一段走，
+  // 而不是永远钉在开场出生点 —— 这样 qixuan 收在「下山山道」，战斗底图就是山道，不再回老家村口。
+  var battleCenter = {};
   var battleBake = null;   // { mapId, cv, x, y, w, h, scale }：剧情布景烘焙成的战斗底图
 
   var API = {
@@ -12552,8 +12556,9 @@
       if (!st || !st.battleScenery) return null;
       var f = FR(), g = f && f.G, p = g && g.player;
       if (!p) return null;
-      var o = battleOrigin[mapId] || { x: p.x, y: p.y };
-      battleOrigin[mapId] = o;
+      var anchor = battleOrigin[mapId] || { x: p.x, y: p.y };
+      battleOrigin[mapId] = anchor;
+      var o = battleCenter[mapId] || anchor;   // 底图中心可随收场落点移动，zones 锚点仍用原点
       vw = +vw || 480; vh = +vh || 864;
       var w = Math.round(vw * 2.4), h = Math.round(vh * 1.8);
       var x = Math.round(o.x - w / 2), y = Math.round(o.y - h * 0.62);
@@ -12575,7 +12580,7 @@
         }
         for (var i = 0; i < st.zones.length; i++) {
           var z = st.zones[i];
-          drawZone(z, o.x + z.x, o.y + z.y);
+          drawZone(z, anchor.x + z.x, anchor.y + z.y);
         }
         // 地平线柔化：剧情里靠场调把 ground 顶边的硬线压住；烘焙图没有逐帧场调，
         // 用剧情底色在上沿铺一条渐隐雾，避免战斗里出现一条齐整的「一刀切」。
@@ -20078,6 +20083,8 @@
       }
       p.moving = false;
     }
+    // 战斗背板中心跟到收场落点：只有自然收场才改；跳过/切图仍留原点（默认出生点）。
+    if (natural && p) battleCenter[P.mapId] = { x: p.x, y: p.y };
     if (g) {
       if (natural) {
         var cx = P.baseCam.x + P.cam.x;
