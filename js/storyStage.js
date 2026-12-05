@@ -1218,6 +1218,47 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.30, top: '40,46,54', bot: '10,12,14', name: '冥河不晴' }
   ];
 
+  // 灵界·雷鸣大陆 天云城：赫连商盟拍卖会，人从禁制里穿过去；台上第一件是一页金书，
+  // 偏厅里田飞儿握着龙鳞堵住他。开场六句读 MAP_STORIES.helian。
+  var HL_ZONES = [
+    { kind: 'paved',    x: -420, y: -378, w: 1000, h: 1060, speed: 0.98, name: '天云城会场石地' },
+    { kind: 'wall',     x: -420, y: -360, w: 1000, h: 340,  name: '会场高墙' },
+    { kind: 'post',     x: -300, y: -200, w: 26,   h: 250,  name: '廊柱·左' },
+    { kind: 'post',     x: 274,  y: -200, w: 26,   h: 250,  name: '廊柱·右' },
+    { kind: 'stonelamp', x: -252, y: -40, w: 34,   h: 72,   name: '会场石灯·左' },
+    { kind: 'stonelamp', x: 222,  y: -40, w: 34,   h: 72,   name: '会场石灯·右' },
+    { kind: 'stoneblock', x: -96, y: -28, w: 270,  h: 92,   name: '拍卖台' },
+    { kind: 'table',    x: -238, y: 92,   w: 120,  h: 40,   block: true, name: '验货案' },
+    { kind: 'stall',    x: 66,   y: 122,  w: 110,  h: 58,   block: true, name: '偏厅货摊' },
+    { kind: 'crate',    x: 176,  y: 118,  w: 80,   h: 34,   name: '待拍木箱' },
+    { kind: 'lamprack', x: -348, y: -60,  w: 40,   h: 122,  name: '灯架·左' },
+    { kind: 'lamprack', x: 306,  y: -60,  w: 40,   h: 122,  name: '灯架·右' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.18, top: '90,80,66', bot: '16,14,12', name: '会场灯火' }
+  ];
+
+  // 血天大陆 天鼎宫：沉在地底，宫门开着，里头没有活人，只有第九重殿一座还在转的鼎。
+  // 开场五句读 MAP_STORIES.tiandinggong，收尾三句读 tiandinggong_out。
+  var TDG_ZONES = [
+    { kind: 'forge',    x: -420, y: -378, w: 1000, h: 780,  lit: 0.8, name: '天鼎宫第九重殿' },
+    { kind: 'bones',    x: -286, y: 148,  w: 180,  h: 50,   seed: 3, name: '铺路的尸骨·左' },
+    { kind: 'bones',    x: 132,  y: 166,  w: 180,  h: 54,   seed: 7, name: '铺路的尸骨·右' },
+    { kind: 'mist',     x: -420, y: 30,   w: 1000, h: 240,  tint: '180,120,100', a: 0.10, name: '殿中炙气' },
+    { kind: 'mist',     x: -420, y: -378, w: 1000, h: 300,  tint: '200,60,50', a: 0, hidden: true, name: '宫外红光' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.26, top: '60,30,26', bot: '10,6,6', name: '地底无光' }
+  ];
+
+  // 血天大陆·血河：天是红的，一亿人的精血往一处汇；天上悬着一枚血玺。
+  // 开场五句读 MAP_STORIES.xuetian。
+  var XT_ZONES = [
+    { kind: 'ground',    x: -420, y: -378, w: 1000, h: 1060, name: '血天焦土' },
+    { kind: 'bloodpool', x: -420, y: -120, w: 1000, h: 270,  name: '血河' },
+    { kind: 'blooddome', x: -150, y: -330, w: 340,  h: 250,  a: 0.9, name: '万灵血玺' },
+    { kind: 'bones',     x: -330, y: 160,  w: 150,  h: 44,   seed: 5, name: '尸骸·左' },
+    { kind: 'bones',     x: 186,  y: 172,  w: 160,  h: 48,   seed: 9, name: '尸骸·右' },
+    { kind: 'mist',      x: -420, y: 0,    w: 1000, h: 250,  tint: '190,70,60', a: 0.18, name: '血雾' },
+    { kind: 'duskmask',  x: -420, y: -378, w: 1000, h: 1060, a: 0.36, top: '130,36,26', bot: '22,6,6', name: '血天' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -5328,6 +5369,130 @@
         { t: 'act', who: 'qingyuanzi', anim: 'bow', dir: 1, dur: 1.0, label: '青元子点了下头' },
         { t: 'say', li: [3], label: '雷劫散尽，河面平得像一面镜子' },
         { t: 'cam', dx: 8, dy: -5, dur: 1.1, label: '镜头收到河面' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    helian: {
+      canon: '原著灵界篇（2476 岁：雷鸣大陆赫连商盟拍卖会，得金阙玉书内页《五藏锻元功》；'
+        + '真龙族田飞儿以魇龙之血与「道果」的用处为价，换他带自己过跨大陆传送阵）。'
+        + '开场六句直接读 MAP_STORIES.helian。',
+      title: '天云城 · 赫连商盟拍卖会',
+      opaque: '#181410',
+      tone: 'dusk',
+      zones: HL_ZONES,
+      actors: [
+        { id: 'hanli',    x: -170, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'host',     x: 16,   y: -30, dir: 1,  spr: 'hermit', scale: 1.95, show: true },
+        { id: 'tianfeier', x: 46,  y: 112, dir: -1, spr: 'nvxiu',  scale: 2.30, show: false },
+        { id: 'buyer1',   x: 150,  y: 122, dir: -1, spr: 'hermit', scale: 1.90, show: true },
+        { id: 'buyer2',   x: -330, y: 122, dir: 1,  spr: 'nvxiu',  scale: 1.85, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '天云城 · 会场' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '会场里的灯压得很低' },
+        { t: 'say', li: [0], label: '门是空的，人从禁制里穿过去' },
+        { t: 'cam', dx: 10, dy: -6, dur: 1.0, label: '镜头推到拍卖台' },
+        { t: 'say', li: [1], label: '金阙玉书内页·五藏锻元功' },
+        { t: 'say', li: [2], label: '偏厅里有人堵住他' },
+        { t: 'actor', who: 'tianfeier', show: true, x: 46, y: 112, dir: -1, label: '田飞儿握着龙鳞' },
+        { t: 'prop', who: 'tianfeier', n: 'feather', hand: 1, s: 1.1, label: '手里是一枚龙鳞' },
+        { t: 'act', who: 'tianfeier', anim: 'threaten', dir: -1, dur: 1.0, label: '龙气压得廊下的灯都暗了' },
+        { t: 'say', li: [3], label: '带我过传送阵，我就说' },
+        { t: 'say', li: [4], label: '真龙族的人' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头收到偏厅' },
+        { t: 'say', li: [5], label: '第二天，跨大陆传送阵亮了一整夜' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    tiandinggong: {
+      canon: '原著灵界篇（2477 岁：血天大陆天鼎宫沉在地底，宫门开着，里头没有活人，只有一座还在转的鼎；'
+        + '路是用尸骨铺的，第九重殿里困着冰魄仙子，已承天鼎真人衣钵、进阶大乘；'
+        + '她把「提炼雷之力」的秘术交了出来）。开场五句直接读 MAP_STORIES.tiandinggong。',
+      title: '血天大陆 · 天鼎宫',
+      opaque: '#140c0a',
+      tone: 'cave',
+      zones: TDG_ZONES,
+      actors: [
+        { id: 'hanli',  x: -170, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'bingpo', x: 46,   y: 112, dir: -1, spr: 'nvxiu',  scale: 2.35, show: false },
+        { id: 'kui1',   x: -60,  y: 116, dir: -1, spr: 'guixiu', scale: 2.60, show: false },
+        { id: 'kui2',   x: 148,  y: 112, dir: -1, spr: 'guixiu', scale: 2.70, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '天鼎宫 · 地底' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '殿里只有火声' },
+        { t: 'say', li: [0], label: '宫门开着，里头只有一座还在转的鼎' },
+        { t: 'cam', dx: 10, dy: -6, dur: 1.0, label: '镜头推过尸骨路' },
+        { t: 'say', li: [1], label: '第九重殿里困着一个人' },
+        { t: 'actor', who: 'bingpo', show: true, x: 46, y: 112, dir: -1, label: '冰魄仙子从殿里出来' },
+        { t: 'say', li: [2], label: '天鼎真人的衣钵，我接了' },
+        { t: 'say', li: [3], label: '提炼雷之力' },
+        { t: 'act', who: 'bingpo', anim: 'point', dir: -1, dur: 1.0, label: '她指向那座鼎' },
+        { t: 'say', li: [4], label: '鼎转了一格，殿里的傀儡全活了' },
+        { t: 'actor', who: 'kui1', show: true, x: -60, y: 116, dir: -1, label: '傀儡从殿角站起来' },
+        { t: 'actor', who: 'kui2', show: true, x: 148, y: 112, dir: -1, label: '守鼎尸傀也动了' },
+        { t: 'act', who: 'kui1', anim: 'pulse', dir: -1, dur: 1.0, label: '傀儡眼里亮起火光' },
+        { t: 'cam', dx: 8, dy: -5, dur: 1.0, label: '镜头收到鼎前' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    tiandinggong_out: {
+      canon: '原著灵界篇（2477 岁：冰魄仙子把玉简递过来时，宫外的天已经红了——那不是晚霞；'
+        + '「有人在血天大陆上，杀了一整片生灵」；韩立明白那是真仙下界）。'
+        + '收尾三句直接读 MAP_STORIES.tiandinggong_out。',
+      title: '天鼎宫 · 宫外天红',
+      opaque: '#140c0a',
+      tone: 'cave',
+      zones: TDG_ZONES,
+      actors: [
+        { id: 'hanli',  x: -170, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'bingpo', x: 46,   y: 112, dir: -1, spr: 'nvxiu',  scale: 2.35, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '天鼎宫 · 玉简' },
+        { t: 'weather', kind: 'mist', speed: 0.88, label: '鼎停了一格' },
+        { t: 'act', who: 'bingpo', anim: 'give', dir: -1, dur: 1.1, label: '冰魄仙子把玉简递过来' },
+        { t: 'say', li: [0], label: '宫外的天已经红了——那不是晚霞' },
+        { t: 'prop', who: 'hanli', n: 'jade', hand: 1, s: 1.1, label: '玉简落进他手里' },
+        { t: 'act', who: 'bingpo', anim: 'gaze', dir: 1, dur: 1.0, label: '冰魄仙子也看向宫门' },
+        { t: 'zone', name: '宫外红光', show: true, a: 0.4, label: '红光从宫门透进来' },
+        { t: 'say', li: [1], label: '有人在血天大陆上，杀了一整片生灵' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他抬头看向宫门' },
+        { t: 'say', li: [2], label: '真仙下界' },
+        { t: 'cam', dx: 8, dy: -5, dur: 1.1, label: '镜头收到宫门' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    xuetian: {
+      canon: '原著灵界篇（2477 岁：真仙马良下界，血祭血天大陆亿万生灵祭炼万灵血玺，瞬杀三名大乘；'
+        + '血天大陆的天是红的，不是因为它叫血天——是这一整片生灵，在这三天里被抽干了）。'
+        + '开场五句直接读 MAP_STORIES.xuetian。',
+      title: '血天大陆 · 万灵血玺',
+      opaque: '#1a0806',
+      tone: 'dusk',
+      zones: XT_ZONES,
+      actors: [
+        { id: 'hanli', x: -170, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'dc1',   x: 20,   y: 112, dir: -1, spr: 'hermit', scale: 2.30, show: true },
+        { id: 'dc2',   x: 74,   y: 110, dir: -1, spr: 'nvxiu',  scale: 2.25, show: true },
+        { id: 'dc3',   x: 128,  y: 108, dir: -1, spr: 'yecha',  scale: 2.35, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '血天大陆 · 血河' },
+        { t: 'weather', kind: 'mist', speed: 0.85, label: '天是红的' },
+        { t: 'say', li: [0], label: '这一整片生灵，三天里被抽干了' },
+        { t: 'cam', dx: 10, dy: -8, dur: 1.1, label: '镜头上抬到血玺' },
+        { t: 'say', li: [1], label: '一亿人的精血往一处汇' },
+        { t: 'say', li: [2], label: '真仙。被界面之力压着，还有这种威势' },
+        { t: 'act', who: 'dc1', anim: 'thrust', dir: -1, dur: 0.9, label: '三名大乘迎上去' },
+        { t: 'act', who: 'dc2', anim: 'thrust', dir: -1, dur: 0.9, label: '三息之内' },
+        { t: 'act', who: 'dc3', anim: 'fall', dir: -1, dur: 0.7, hold: true, label: '只剩三片血雾' },
+        { t: 'zone', name: '血雾', a: 0.45, label: '血雾漫开' },
+        { t: 'say', li: [3], label: '三息，只剩三片血雾' },
+        { t: 'say', li: [4], label: '这不是能硬打的东西。先退，先看清' },
+        { t: 'actor', who: 'dc1', show: false, label: '人已经没了' },
+        { t: 'actor', who: 'dc2', show: false, label: '尸骨都没落下' },
+        { t: 'cam', dx: 8, dy: -6, dur: 1.1, label: '镜头退开百里' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
