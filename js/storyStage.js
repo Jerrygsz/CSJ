@@ -1,4 +1,4 @@
-/* 凡人·长生劫 —— StoryStage（主画布剧情层）
+﻿/* 凡人·长生劫 —— StoryStage（主画布剧情层）
  *
  * 目标：不换引擎、不另起插画屏。人物就在战斗地图上按原著剧情走动、说话、做小动作；
  *       竹林 / 炼骨崖结绳 / 神手谷田园 / 赤水峰瀑布 / 石室 / 天气都是真实数据区，会挡路或改移速。
@@ -1257,6 +1257,47 @@
     { kind: 'bones',     x: 186,  y: 172,  w: 160,  h: 48,   seed: 9, name: '尸骸·右' },
     { kind: 'mist',      x: -420, y: 0,    w: 1000, h: 250,  tint: '190,70,60', a: 0.18, name: '血雾' },
     { kind: 'duskmask',  x: -420, y: -378, w: 1000, h: 1060, a: 0.36, top: '130,36,26', bot: '22,6,6', name: '血天' }
+  ];
+
+  // 血天大陆·浮空战场：强者之战不讲规矩，只讲谁站到最后；石台一块块往下沉。
+  // 开场四句读 MAP_STORIES.qiangzhe，收尾四句读 qiangzhe_out。
+  var QZ2_ZONES = [
+    { kind: 'ground',    x: -420, y: -378, w: 1000, h: 1060, name: '浮空战场外沿' },
+    { kind: 'stoneblock', x: -120, y: -170, w: 240,  h: 80,   name: '远处浮台' },
+    { kind: 'stoneblock', x: -230, y: -70,  w: 460,  h: 150,  name: '主石台' },
+    { kind: 'stoneblock', x: -410, y: 96,   w: 150,  h: 80,   name: '碎石台·左' },
+    { kind: 'stoneblock', x: 258,  y: 104,  w: 160,  h: 84,   name: '碎石台·右' },
+    { kind: 'bones',     x: -330, y: 118,  w: 140,  h: 40,   seed: 4, name: '台上的尸骨·左' },
+    { kind: 'bones',     x: 196,  y: 128,  w: 150,  h: 42,   seed: 8, name: '台上的尸骨·右' },
+    { kind: 'banner',    x: -300, y: -60,  w: 44,   h: 150,  dark: true, name: '血骨门旗·左' },
+    { kind: 'banner',    x: 258,  y: -60,  w: 44,   h: 150,  dark: true, name: '血骨门旗·右' },
+    { kind: 'mist',      x: -420, y: 0,    w: 1000, h: 260,  tint: '150,150,160', a: 0.18, name: '浮空云气' },
+    { kind: 'duskmask',  x: -420, y: -378, w: 1000, h: 1060, a: 0.30, top: '60,58,70', bot: '12,12,16', name: '无底虚空' }
+  ];
+
+  // 小灵天：藏在界面夹缝里的一方天，一口井，一炉将熄的火；南宫婉背对着他坐在井边。
+  // 开场六句读 MAP_STORIES.xiaoling。
+  var XL_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, name: '小灵天土地' },
+    { kind: 'pitfall',  x: -120, y: 60,   w: 180,  h: 100,  lit: 1, name: '井' },
+    { kind: 'stonelamp', x: 148, y: 92,   w: 36,   h: 76,   name: '一炉将熄的火' },
+    { kind: 'boulder',  x: -320, y: 140,  w: 120,  h: 60,   seed: 15, name: '井边石·左' },
+    { kind: 'boulder',  x: 200,  y: 150,  w: 130,  h: 64,   seed: 19, name: '井边石·右' },
+    { kind: 'mist',     x: -420, y: -40,  w: 1000, h: 260,  tint: '220,200,170', a: 0.12, name: '天光很低' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.22, top: '120,96,70', bot: '18,14,12', name: '界缝薄暮' }
+  ];
+
+  // 灵界·荒原：两仪微尘阵里，马良抖开金符，金霞蓝焰交叠，一步化作千余丈金色巨人。
+  // 开场六句读 MAP_STORIES.zhenxian。
+  var ZX_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, name: '血河荒原' },
+    { kind: 'array',    x: -220, y: 20,   w: 440,  h: 240,  lit: 0.7, name: '两仪微尘阵' },
+    { kind: 'boulder',  x: -360, y: 150,  w: 130,  h: 66,   seed: 6, name: '荒原石·左' },
+    { kind: 'boulder',  x: 246,  y: 160,  w: 140,  h: 70,   seed: 12, name: '荒原石·右' },
+    { kind: 'mist',     x: -120, y: -170, w: 380,  h: 330,  tint: '248,222,140', a: 0, hidden: true, name: '金霞' },
+    { kind: 'wardome',  x: -170, y: -130, w: 400,  h: 340,  a: 0, hidden: true, name: '灵域' },
+    { kind: 'mist',     x: -420, y: 0,    w: 1000, h: 260,  tint: '210,180,120', a: 0.16, name: '血河热气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.26, top: '96,60,40', bot: '14,10,8', name: '血河上空' }
   ];
 
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
@@ -5493,6 +5534,124 @@
         { t: 'actor', who: 'dc1', show: false, label: '人已经没了' },
         { t: 'actor', who: 'dc2', show: false, label: '尸骨都没落下' },
         { t: 'cam', dx: 8, dy: -6, dur: 1.1, label: '镜头退开百里' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    qiangzhe: {
+      canon: '原著灵界篇（2479 岁：应碧影之约参加强者之战，杀凶司王、击败佛骨王，得仙界秘术《元罡罩》；'
+        + '「剩下一句：剩下的，你最好别掺和」）。开场四句直接读 MAP_STORIES.qiangzhe。',
+      title: '浮空战场 · 强者之战',
+      opaque: '#141418',
+      tone: 'dusk',
+      zones: QZ2_ZONES,
+      actors: [
+        { id: 'hanli',  x: -170, y: 118, dir: 1,  spr: 'hanli',       scale: 2.30, show: true },
+        { id: 'biying', x: 30,   y: 110, dir: -1, spr: 'nvxiu',       scale: 2.30, show: false },
+        { id: 'xiong',  x: 100,  y: 108, dir: -1, spr: 'xiongsiwang', scale: 2.80, show: false },
+        { id: 'foku',   x: 168,  y: 106, dir: -1, spr: 'neimen',      scale: 2.70, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '浮空石台' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '石台一块块往下沉' },
+        { t: 'say', li: [0], label: '碧影指着最前头的两个人' },
+        { t: 'actor', who: 'biying', show: true, x: 30, y: 110, dir: -1, label: '碧影在台边等着' },
+        { t: 'cam', dx: 10, dy: -5, dur: 1.0, label: '镜头扫过石台' },
+        { t: 'say', li: [1], label: '你只要撑到最后，元罡罩归你' },
+        { t: 'say', li: [2], label: '仙界秘术。这一趟冲的是它' },
+        { t: 'actor', who: 'xiong', show: true, x: 100, y: 108, dir: -1, label: '凶司王在前' },
+        { t: 'actor', who: 'foku', show: true, x: 168, y: 106, dir: -1, label: '佛骨王在后' },
+        { t: 'act', who: 'xiong', anim: 'thrust', dir: -1, dur: 0.9, label: '凶司王先动了' },
+        { t: 'say', li: [3], label: '石台往下沉，凶司王先动了' },
+        { t: 'cam', dx: 8, dy: -5, dur: 1.0, label: '镜头推到台心' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    qiangzhe_out: {
+      canon: '原著灵界篇（2479 岁：凶司王倒了，佛骨王的佛身碎了一地；碧影把一枚玉简抛过来，'
+        + '只说「剩下的，你最好别掺和」；血骨门随后召集灭魔会，全灭）。'
+        + '收尾四句直接读 MAP_STORIES.qiangzhe_out。',
+      title: '浮空战场 · 元罡罩',
+      opaque: '#141418',
+      tone: 'dusk',
+      zones: QZ2_ZONES,
+      actors: [
+        { id: 'hanli',  x: -170, y: 118, dir: 1,  spr: 'hanli',       scale: 2.30, show: true },
+        { id: 'biying', x: 30,   y: 110, dir: -1, spr: 'nvxiu',       scale: 2.30, show: true },
+        { id: 'xiong',  x: 100,  y: 108, dir: -1, spr: 'xiongsiwang', scale: 2.80, rot: 1.6, show: true },
+        { id: 'foku',   x: 168,  y: 106, dir: -1, spr: 'neimen',      scale: 2.70, rot: 1.5, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '石台 · 战后' },
+        { t: 'weather', kind: 'mist', speed: 0.88, label: '石台还在往下沉' },
+        { t: 'say', li: [0], label: '凶司王倒了，佛骨王的佛身碎了一地' },
+        { t: 'act', who: 'biying', anim: 'throw', dir: -1, dur: 0.9, label: '碧影把一枚玉简抛过来' },
+        { t: 'prop', who: 'hanli', n: 'jade', hand: 1, s: 1.1, label: '玉简落进他手里' },
+        { t: 'say', li: [1], label: '剩下的，你最好别掺和' },
+        { t: 'act', who: 'biying', anim: 'gaze', dir: 1, dur: 1.0, label: '碧影没再多说' },
+        { t: 'cam', dx: -6, dy: -3, dur: 0.9, label: '镜头收回台面' },
+        { t: 'say', li: [2], label: '血骨门在召集灭魔会' },
+        { t: 'say', li: [3], label: '明知是死局还去。这种人不多了' },
+        { t: 'cam', dx: 8, dy: -5, dur: 1.1, label: '镜头收到台边' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    xiaoling: {
+      canon: '原著灵界篇（2480 岁：循上古祭坛算出的入口进小灵天，与南宫婉重逢；'
+        + '小灵天藏在界面的夹缝里，一方天，一口井，一炉火）。开场六句直接读 MAP_STORIES.xiaoling。',
+      title: '小灵天 · 井边',
+      opaque: '#1a140e',
+      tone: 'dusk',
+      zones: XL_ZONES,
+      actors: [
+        { id: 'hanli',   x: -170, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'nangong', x: 96,   y: 120, dir: 1,  spr: 'nvxiu',  scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '小灵天 · 界缝' },
+        { t: 'weather', kind: 'mist', speed: 0.92, label: '天很低' },
+        { t: 'say', li: [0], label: '一方天，一口井，一炉火' },
+        { t: 'cam', dx: 10, dy: -5, dur: 1.0, label: '镜头扫过井口' },
+        { t: 'say', li: [1], label: '都指向这里' },
+        { t: 'actor', who: 'nangong', show: true, x: 96, y: 120, dir: 1, label: '井边坐着一个人，背对着他' },
+        { t: 'say', li: [2], label: '她手里拨着一炉将熄的火' },
+        { t: 'act', who: 'nangong', anim: 'gaze', dir: -1, dur: 1.0, label: '她回过头来' },
+        { t: 'say', li: [3], label: '你来晚了' },
+        { t: 'say', li: [4], label: '几百年的话，到嘴边只剩一句' },
+        { t: 'walk', who: 'hanli', to: [-40, 118], speed: 48, dur: 1.1, label: '他往前走了几步' },
+        { t: 'say', li: [5], label: '我来接你了' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头收到井边' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    zhenxian: {
+      canon: '原著 V12C2419–2420《真仙之身（上）（下）》：两仪微尘阵里，马良抖开金符，'
+        + '金虹绕身、黑白二气翻涌，金霞与蓝焰层层交叠；一步化作千余丈金色巨人，'
+        + '另一股法则之力罩住天空，两仪微尘阵被冲得紊乱——灵域，这才是真仙之身。'
+        + '开场六句直接读 MAP_STORIES.zhenxian。',
+      title: '血河上空 · 真仙之身',
+      opaque: '#180e08',
+      tone: 'dusk',
+      zones: ZX_ZONES,
+      actors: [
+        { id: 'hanli',   x: -170, y: 118, dir: 1,  spr: 'hanli',   scale: 2.30, show: true },
+        { id: 'maliang', x: 68,   y: 110, dir: -1, spr: 'maliang', scale: 4.20, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '血河上空 · 阵外' },
+        { t: 'weather', kind: 'mist', speed: 0.86, label: '气息忽然一沉' },
+        { t: 'say', li: [0], label: '阵里，马良把那张金符抖开了' },
+        { t: 'cam', dx: 12, dy: -8, dur: 1.1, label: '镜头抬向阵心' },
+        { t: 'actor', who: 'maliang', show: true, x: 68, y: 110, dir: -1, label: '马良立在阵心' },
+        { t: 'zone', name: '金霞', show: true, a: 0.42, label: '金霞与蓝焰层层交叠' },
+        { t: 'say', li: [1], label: '一层金霞，一层蓝焰' },
+        { t: 'say', li: [2], label: '这气息不是灵界该有的' },
+        { t: 'act', who: 'maliang', anim: 'pulse', dir: -1, dur: 1.2, label: '一步化作千余丈' },
+        { t: 'say', li: [3], label: '金霞凝成一色，身躯暴涨成千余丈' },
+        { t: 'zone', name: '灵域', show: true, a: 0.34, label: '另一股法则之力罩住天空' },
+        { t: 'zone', name: '两仪微尘阵', lit: 0.3, label: '阵被冲得紊乱' },
+        { t: 'say', li: [4], label: '两仪微尘阵几乎维持不住' },
+        { t: 'say', li: [5], label: '灵域。这才是真仙之身' },
+        { t: 'cam', dx: 10, dy: -8, dur: 1.1, label: '镜头拉开' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
