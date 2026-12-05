@@ -1178,6 +1178,46 @@
     { kind: 'mist',      x: -420, y: 0,    w: 1000, h: 200,  tint: '208,240,232', a: 0.12, name: '殿中灵雾' }
   ];
 
+  // 小修罗界·寒潭：紫天无日月，寒潭底压着空鱼一族的圣物；潭边站着修罗蛛一族。
+  // 开场五句读 MAP_STORIES.xiaoxiuluo，收尾四句读 xiaoxiuluo_out。
+  var XXL_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, name: '小修罗界紫土' },
+    { kind: 'river',    x: -420, y: -140, w: 1000, h: 200,  name: '寒潭' },
+    { kind: 'boulder',  x: -386, y: 148,  w: 130,  h: 66,   seed: 13, name: '潭岸石·左' },
+    { kind: 'boulder',  x: 248,  y: 158,  w: 140,  h: 70,   seed: 21, name: '潭岸石·右' },
+    { kind: 'mist',     x: -420, y: -20,  w: 1000, h: 240,  tint: '150,120,180', a: 0.18, name: '紫天寒气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.32, top: '64,40,78', bot: '12,6,16', name: '无日月' }
+  ];
+
+  // 灵界·无涯海 元合岛：青元宫落成那日，千里之外有人在渡大天劫。
+  // 开场六句读 MAP_STORIES.qingyuangong。
+  var QYG_ZONES = [
+    { kind: 'sea',      x: -420, y: -378, w: 1000, h: 1060, horizon: 0.24, sun: 0.72, name: '无涯海' },
+    { kind: 'tribulation', x: -420, y: -378, w: 1000, h: 240, lit: 0.9, seed: 13, name: '千里外的天劫' },
+    { kind: 'ground',   x: -250, y: 60,   w: 500,  h: 360,  name: '元合岛' },
+    { kind: 'boulder',  x: -320, y: 124,  w: 120,  h: 60,   seed: 17, name: '岛岸石·左' },
+    { kind: 'boulder',  x: 196,  y: 132,  w: 130,  h: 64,   seed: 23, name: '岛岸石·右' },
+    { kind: 'house',    x: -130, y: -172, w: 280,  h: 232,  block: true,
+      fill: 'rgba(198,196,186,.98)', roof: 'rgba(78,74,68,.98)', name: '青元宫' },
+    { kind: 'stoneDoor', x: -52, y: -52,  w: 104,  h: 122,  name: '青元宫门' },
+    { kind: 'post',     x: -214, y: -120, w: 26,   h: 190,  name: '宫前廊柱·左' },
+    { kind: 'post',     x: 172,  y: -120, w: 26,   h: 190,  name: '宫前廊柱·右' },
+    { kind: 'stonelamp', x: -262, y: -30, w: 34,   h: 70,   name: '宫前石灯' },
+    { kind: 'mist',     x: -420, y: 40,   w: 1000, h: 190,  tint: '200,224,232', a: 0.10, name: '海上水汽' }
+  ];
+
+  // 灵界·冥河之地：常年不晴，青元子的雷劫正落在河面上，三个大乘踩着劫云来了。
+  // 开场四句读 MAP_STORIES.minghe2，收尾四句读 minghe2_out。
+  var MH2_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, name: '冥河岸' },
+    { kind: 'tribulation', x: -420, y: -378, w: 1000, h: 480, lit: 0.9, seed: 11, name: '雷劫' },
+    { kind: 'river',    x: -420, y: -120, w: 1000, h: 220,  name: '冥河' },
+    { kind: 'cliff',    x: -420, y: -170, w: 150,  h: 270,  name: '河岸石·左' },
+    { kind: 'cliff',    x: 262,  y: -170, w: 160,  h: 270,  name: '河岸石·右' },
+    { kind: 'mist',     x: -420, y: 20,   w: 1000, h: 230,  tint: '150,170,180', a: 0.20, name: '河面阴雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.30, top: '40,46,54', bot: '10,12,14', name: '冥河不晴' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -5131,6 +5171,163 @@
         { t: 'say', li: [3], label: '他答得很快：小修罗界，他自己去' },
         { t: 'say', li: [4], label: '那里的修罗蛛，比圣祖更不讲道理' },
         { t: 'cam', dx: 8, dy: -5, dur: 1.0, label: '镜头收到池面' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    xiaoxiuluo: {
+      canon: '原著灵界篇（2470 岁：小修罗界没有日月，紫天之下连影子都是淡的；寒潭边站着修罗蛛一族，'
+        + '樱仙子开出十二枚晶核的价，换空鱼一族沉在潭底的圣物；潭底那头背甲刻满古纹的龟兽翻上来，'
+        + '甲上的字比这座界面还老——玄武真血原来在这里）。开场五句直接读 MAP_STORIES.xiaoxiuluo。',
+      title: '小修罗界 · 寒潭',
+      opaque: '#160e1c',
+      tone: 'dusk',
+      zones: XXL_ZONES,
+      actors: [
+        { id: 'hanli',      x: -170, y: 118, dir: 1,  spr: 'hanli',       scale: 2.30, show: true },
+        { id: 'yingxianzi', x: 40,   y: 112, dir: -1, spr: 'nvxiu',       scale: 2.35, show: false },
+        { id: 'xiuluo',     x: 118,  y: 110, dir: -1, spr: 'xiuluo',      scale: 2.70, show: true },
+        { id: 'guishou',    x: 196,  y: 108, dir: -1, spr: 'moyuanbeast', scale: 3.30, show: false },
+        { id: 'lanyao',     x: 88,   y: 124, dir: 1,  spr: 'nvxiu',       scale: 1.60, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '小修罗界 · 紫天' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '紫天之下没有影子' },
+        { t: 'say', li: [0], label: '寒潭边站着修罗蛛一族' },
+        { t: 'cam', dx: 10, dy: -5, dur: 1.0, label: '镜头扫过潭面' },
+        { t: 'actor', who: 'yingxianzi', show: true, x: 40, y: 112, dir: -1, label: '樱仙子在潭边等着' },
+        { t: 'say', li: [1], label: '十二枚晶核，换潭底那件圣物' },
+        { t: 'say', li: [2], label: '潭底有东西在看我们' },
+        { t: 'actor', who: 'guishou', show: true, x: 196, y: 108, dir: -1, label: '龟兽从潭底翻上来' },
+        { t: 'act', who: 'guishou', anim: 'climb', dir: -1, dur: 1.2, label: '背甲刻满古纹' },
+        { t: 'say', li: [3], label: '甲上的字比这座界面还老' },
+        { t: 'say', li: [4], label: '玄武真血。原来在这里' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头收到潭心' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    xiaoxiuluo_out: {
+      canon: '原著灵界篇（2470 岁：玄武真血入瓶，元魂灯浮在潭面上被一并收了；'
+        + '洞天圣物叫山海珠，海里的东西认韩立不认修罗蛛一族；空鱼一族齐齐俯首，'
+        + '族长把女儿蓝药推到他面前行拜师礼）。收尾四句直接读 MAP_STORIES.xiaoxiuluo_out。',
+      title: '小修罗界 · 山海珠',
+      opaque: '#160e1c',
+      tone: 'dusk',
+      zones: XXL_ZONES,
+      actors: [
+        { id: 'hanli',      x: -170, y: 118, dir: 1,  spr: 'hanli',       scale: 2.30, show: true },
+        { id: 'yingxianzi', x: 40,   y: 112, dir: -1, spr: 'nvxiu',       scale: 2.35, show: true },
+        { id: 'guishou',    x: 196,  y: 108, dir: -1, spr: 'moyuanbeast', scale: 3.30, rot: 1.6, show: true },
+        { id: 'lanyao',     x: 88,   y: 124, dir: 1,  spr: 'nvxiu',       scale: 1.60, show: false },
+        { id: 'kongyu1',    x: 142,  y: 120, dir: 1,  spr: 'nvxiu',       scale: 1.80, show: false },
+        { id: 'kongyu2',    x: 186,  y: 126, dir: 1,  spr: 'nvxiu',       scale: 1.70, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '寒潭 · 真血入瓶' },
+        { t: 'weather', kind: 'mist', speed: 0.88, label: '潭面上浮着灯' },
+        { t: 'say', li: [0], label: '玄武真血入瓶，元魂灯一并收了' },
+        { t: 'say', li: [1], label: '洞天圣物叫山海珠' },
+        { t: 'say', li: [2], label: '空鱼一族齐齐俯首' },
+        { t: 'actor', who: 'lanyao', show: true, x: 88, y: 124, dir: 1, label: '族长把女儿蓝药推出来' },
+        { t: 'actor', who: 'kongyu1', show: true, x: 142, y: 120, dir: 1, label: '空鱼一族俯首' },
+        { t: 'actor', who: 'kongyu2', show: true, x: 186, y: 126, dir: 1, label: '行的是拜师礼' },
+        { t: 'act', who: 'lanyao', anim: 'kneel', dir: 1, dur: 1.0, hold: true, label: '蓝药跪下' },
+        { t: 'say', li: [3], label: '十二枚晶核，两枚符。这一趟够了' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头收到潭边' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    qingyuangong: {
+      canon: '原著灵界篇（2470 岁同年：敖啸等不到雷霄符，提前渡大天劫陨落；'
+        + '韩立在无涯海元合岛立青元宫；2476 岁把灵芝化身交给银月，才了结忘情诀那桩事）。'
+        + '开场六句直接读 MAP_STORIES.qingyuangong。',
+      title: '无涯海 · 青元宫',
+      opaque: '#101a20',
+      tone: 'dusk',
+      zones: QYG_ZONES,
+      actors: [
+        { id: 'hanli',  x: -170, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'yinyue', x: 40,   y: 112, dir: -1, spr: 'nvxiu',  scale: 2.35, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '无涯海 · 元合岛' },
+        { t: 'weather', kind: 'mist', speed: 0.92, label: '浪一圈圈围着岛' },
+        { t: 'say', li: [0], label: '青元宫落成那日，千里外的天黑了' },
+        { t: 'cam', dx: -10, dy: -5, dur: 1.1, label: '镜头转向天边劫云' },
+        { t: 'say', li: [1], label: '符……来不及了' },
+        { t: 'say', li: [2], label: '两枚雷霄符揣在袖里，晚了三日' },
+        { t: 'actor', who: 'yinyue', show: true, x: 40, y: 112, dir: -1, label: '银月从殿里走出来' },
+        { t: 'say', li: [3], label: '眼神平得像一潭水' },
+        { t: 'say', li: [4], label: '忘情诀。她把自己那点东西全炼没了' },
+        { t: 'act', who: 'hanli', anim: 'give', dir: 1, dur: 1.2, label: '他把灵芝化身递过去' },
+        { t: 'act', who: 'yinyue', anim: 'gaze', dir: -1, dur: 1.2, label: '她接了，指尖顿了一下' },
+        { t: 'say', li: [5], label: '很短的一下' },
+        { t: 'cam', dx: 8, dy: -5, dur: 1.0, label: '镜头收到两人之间' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    minghe2: {
+      canon: '原著灵界篇（2476 岁：携血魂等去冥河之地探青元子，正逢其渡劫；'
+        + '黄元子、不灭天尊、三全道人趁劫寻仇——黄元子与不灭天尊被斩，三全道人遁走，'
+        + '噬金虫王首次现出王相）。开场四句直接读 MAP_STORIES.minghe2。',
+      title: '冥河之地 · 青元子渡劫',
+      opaque: '#0e1214',
+      tone: 'dusk',
+      zones: MH2_ZONES,
+      actors: [
+        { id: 'hanli',      x: -170, y: 118, dir: 1,  spr: 'hanli',       scale: 2.30, show: true },
+        { id: 'qingyuanzi', x: 10,   y: 112, dir: 1,  spr: 'qingyuanzi',  scale: 2.50, show: false },
+        { id: 'huangyuanzi', x: 92,  y: 110, dir: -1, spr: 'huangyuanzi', scale: 2.70, show: false },
+        { id: 'bumie',      x: 152,  y: 108, dir: -1, spr: 'bumietianzun', scale: 2.80, show: false },
+        { id: 'sanquan',    x: 206,  y: 108, dir: -1, spr: 'hermit',      scale: 2.30, show: false },
+        { id: 'chongwang',  x: 54,   y: 118, dir: 1,  spr: 'shijin',      scale: 2.40, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '冥河之地 · 雷劫' },
+        { t: 'weather', kind: 'mist', speed: 0.86, label: '常年不晴' },
+        { t: 'say', li: [0], label: '雷劫正落在河面上' },
+        { t: 'actor', who: 'qingyuanzi', show: true, x: 10, y: 112, dir: 1, label: '青元子在劫下' },
+        { t: 'actor', who: 'huangyuanzi', show: true, x: 92, y: 110, dir: -1, label: '黄元子踏云而来' },
+        { t: 'actor', who: 'bumie', show: true, x: 152, y: 108, dir: -1, label: '不灭天尊跟在后面' },
+        { t: 'say', li: [1], label: '青元子，旧账该清了' },
+        { t: 'say', li: [2], label: '专挑渡劫最紧的一刻来' },
+        { t: 'zone', name: '雷劫', lit: 1, label: '雷劫压到河面' },
+        { t: 'actor', who: 'chongwang', show: true, x: 54, y: 118, dir: 1, label: '噬金虫群聚成一团金的' },
+        { t: 'act', who: 'chongwang', anim: 'pulse', dir: 1, dur: 1.0, label: '虫群嗡的一声' },
+        { t: 'say', li: [3], label: '河底雷光里，虫群聚成一团金的' },
+        { t: 'actor', who: 'sanquan', show: true, x: 206, y: 108, dir: -1, label: '三全道人在云外' },
+        { t: 'cam', dx: 10, dy: -6, dur: 1.0, label: '镜头拉开到河面' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    minghe2_out: {
+      canon: '原著灵界篇（2476 岁：黄元子与不灭天尊沉进河底，三全道人跑了；'
+        + '噬金虫王第一次现出王相，甲壳上浮着细密的金纹；青元子半天说出一句'
+        + '「你这一身……已不是合体了」，韩立只答「来讨一杯酒」）。收尾四句直接读 MAP_STORIES.minghe2_out。',
+      title: '冥河之地 · 三敌已退',
+      opaque: '#0e1214',
+      tone: 'dusk',
+      zones: MH2_ZONES,
+      actors: [
+        { id: 'hanli',      x: -170, y: 118, dir: 1,  spr: 'hanli',       scale: 2.30, show: true },
+        { id: 'qingyuanzi', x: 10,   y: 112, dir: 1,  spr: 'qingyuanzi',  scale: 2.50, show: true },
+        { id: 'huangyuanzi', x: 92,  y: 110, dir: -1, spr: 'huangyuanzi', scale: 2.70, rot: 1.6, show: true },
+        { id: 'bumie',      x: 152,  y: 108, dir: -1, spr: 'bumietianzun', scale: 2.80, rot: 1.6, show: true },
+        { id: 'sanquan',    x: 206,  y: 108, dir: -1, spr: 'hermit',      scale: 2.30, show: false },
+        { id: 'chongwang',  x: 54,   y: 118, dir: 1,  spr: 'shijin',      scale: 2.60, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '冥河 · 劫散' },
+        { t: 'weather', kind: 'mist', speed: 0.85, label: '河面平得像镜子' },
+        { t: 'say', li: [0], label: '两死一逃，虫王现出王相' },
+        { t: 'act', who: 'chongwang', anim: 'pulse', dir: 1, dur: 1.1, label: '甲壳上浮着细密的金纹' },
+        { t: 'zone', name: '雷劫', lit: 0.25, label: '劫云散尽' },
+        { t: 'act', who: 'huangyuanzi', anim: 'fall', dir: -1, dur: 0.8, hold: true, label: '黄元子沉进河底' },
+        { t: 'act', who: 'bumie', anim: 'fall', dir: -1, dur: 0.8, hold: true, label: '不灭天尊也沉了' },
+        { t: 'say', li: [1], label: '你这一身……已不是合体了' },
+        { t: 'say', li: [2], label: '来讨一杯酒' },
+        { t: 'act', who: 'qingyuanzi', anim: 'bow', dir: 1, dur: 1.0, label: '青元子点了下头' },
+        { t: 'say', li: [3], label: '雷劫散尽，河面平得像一面镜子' },
+        { t: 'cam', dx: 8, dy: -5, dur: 1.1, label: '镜头收到河面' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
