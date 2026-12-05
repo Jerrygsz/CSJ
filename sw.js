@@ -1,4 +1,4 @@
-﻿// 凡人修仙传·突破界面 —— Service Worker
+// 凡人修仙传·突破界面 —— Service Worker
 // 目的：每次发版后强制浏览器与中间代理重新拉取 index.html，
 //       不再被「按 URL 路径缓存的旧页面」卡住。
 //       JS/CSS 本身已带 ?v= 版本号（每次发版会 bump），无需此处处理。
@@ -6,7 +6,7 @@
 // 机制：拦截顶层导航（index.html）请求，给 URL 追加 ?_sw=<BUILD> 缓存破坏参数，
 //       让中间代理按「全新地址」回源取最新 index.html。
 //       每次发版时同步修改下方 BUILD 与 index.html 里的 ?v= 与 sw.js?v= 三者。
-const BUILD = '20261205Q'; // 与 index.html 的 ?v= 同步 bump
+const BUILD = '20261205R'; // 与 index.html 的 ?v= 同步 bump
 
 self.addEventListener('install', () => {
   self.skipWaiting(); // 新 SW 直接激活，不等旧页面关闭

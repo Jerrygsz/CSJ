@@ -1,4 +1,4 @@
-﻿/* 凡人·长生劫 —— StoryStage（主画布剧情层）
+/* 凡人·长生劫 —— StoryStage（主画布剧情层）
  *
  * 目标：不换引擎、不另起插画屏。人物就在战斗地图上按原著剧情走动、说话、做小动作；
  *       竹林 / 炼骨崖结绳 / 神手谷田园 / 赤水峰瀑布 / 石室 / 天气都是真实数据区，会挡路或改移速。
@@ -1555,7 +1555,7 @@
   // 灵焰山脉·通易谷：冷焰宗的藏经阁嵌在崖壁上，禁制一层套一层；玉简被换成废石，
   // 崖顶压下冷焰老祖的神念虚影，金色光柱撞在无形波纹上层层碎裂。
   // 开场十三句读 MAP_STORIES.lingyan，收尾三句读 lingyan_out。
-  var LY_ZONES = [
+  var LY2_ZONES = [
     { kind: 'ground',   x: -420, y: -700, w: 1100, h: 1400, name: '通易谷山道' },
     { kind: 'boulder',  x: -400, y: -340, w: 360,  h: 300,  seed: 5,  name: '崖壁·左' },
     { kind: 'boulder',  x: 60,   y: -350, w: 380,  h: 310,  seed: 12, name: '崖壁·右' },
@@ -6794,7 +6794,7 @@
       title: '灵焰山脉 · 通易谷',
       opaque: '#2b2620',
       tone: 'dusk',
-      zones: LY_ZONES,
+      zones: LY2_ZONES,
       actors: [
         { id: 'hanli', x: -150, y: 120, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
         { id: 'laozu', x: 70,   y: 92,  dir: -1, spr: 'hermit', scale: 2.70, show: false }
@@ -6835,7 +6835,7 @@
       title: '通易谷 · 界壁',
       opaque: '#2b2620',
       tone: 'dusk',
-      zones: LY_ZONES,
+      zones: LY2_ZONES,
       actors: [
         { id: 'hanli', x: -150, y: 120, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
         { id: 'hufa',  x: 200,  y: 106, dir: -1, spr: 'guard', scale: 2.35, show: false }
