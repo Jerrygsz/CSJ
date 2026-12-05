@@ -1166,7 +1166,7 @@
 
   // 灵界·灵族圣城：灵王的殿里没有阶，只有一池水；水面浮着两枚雷霄符的影子。
   // 开场五句读 MAP_STORIES.lingzu。
-  var LZ_ZONES = [
+  var LZ2_ZONES = [
     { kind: 'jadefloor', x: -420, y: -378, w: 1000, h: 1060, name: '灵王殿玉地面' },
     { kind: 'jadehall',  x: -420, y: -360, w: 1000, h: 430,  name: '灵王殿' },
 
@@ -5117,7 +5117,7 @@
       title: '灵族圣城 · 灵王殿',
       opaque: '#101a18',
       tone: 'none',
-      zones: LZ_ZONES,
+      zones: LZ2_ZONES,
       actors: [
         { id: 'hanli',   x: -170, y: 118, dir: 1, spr: 'hanli',  scale: 2.30, show: true },
         { id: 'lingwang', x: 60,  y: 112, dir: -1, spr: 'hermit', scale: 2.55, show: false }
