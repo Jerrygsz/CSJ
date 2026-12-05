@@ -2546,15 +2546,23 @@
         { id: 'shigui', x: 150, y: -10, dir: -1, spr: 'shigui', scale: 2.80, show: false }
       ],
       steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.2, label: '后山矿口' },
         { t: 'weather', kind: 'mist', speed: 0.90, label: '矿洞浮尘' },
         { t: 'say', li: [0], label: '山塌了半边' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立抬头看塌口' },
+        { t: 'zone', name: '塌口天光', glow: 0.8, label: '塌口透下一线天光' },
         { t: 'walk', who: 'hanli', to: [-10, 20], speed: 60, dur: 1.4, label: '走到矿口' },
         { t: 'say', li: [1], label: '矿道深处的爪子声' },
+        { t: 'cam', dx: 6, dy: 2, dur: 1.2, label: '镜头压向矿道' },
         { t: 'actor', who: 'shigui', show: true, x: 150, y: -10, dir: -1, label: '石甲兽堵在矿口' },
         { t: 'act', who: 'shigui', anim: 'threaten', dir: -1, dur: 1.0, label: '石甲兽低吼' },
         { t: 'say', li: [2], label: '铁矿石够打两件好器' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.8, label: '掂了掂手里的药锄' },
+        { t: 'walk', who: 'hanli', to: [40, 20], speed: 56, dur: 1.3, label: '侧身让开矿道' },
+        { t: 'zone', name: '矿口石灯', glow: 0.6, label: '石灯照亮矿口' },
         { t: 'actor', who: 'shigui', show: false, label: '石甲兽退进矿道' },
-        { t: 'fade', from: 0, to: 1, dur: 0.35, label: '进矿洞' }
+        { t: 'cam', dx: -4, dy: 0, dur: 1.0, label: '镜头回到矿口' },
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '进矿洞' }
       ]
     },
     mkuang_out: {
@@ -2567,10 +2575,20 @@
         { id: 'hanli', x: -40, y: 20, dir: 1, spr: 'hanli', scale: 2.30, show: true }
       ],
       steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.0, label: '矿道深处' },
         { t: 'weather', kind: 'clear', speed: 1, label: '矿洞尘埃落定' },
         { t: 'say', li: [0], label: '矿道通了' },
         { t: 'act', who: 'hanli', anim: 'wipe', dir: 1, dur: 0.9, label: '拍掉身上的矿灰' },
-        { t: 'fade', from: 0, to: 1, dur: 0.35, label: '收场' }
+        { t: 'walk', who: 'hanli', to: [-60, 30], speed: 56, dur: 1.4, label: '走到碎石堆' },
+        { t: 'act', who: 'hanli', anim: 'kneel', dir: 1, dur: 0.9, label: '蹲下挑铁' },
+        { t: 'cam', dx: 5, dy: 3, dur: 1.1, label: '镜头贴近碎石' },
+        { t: 'zone', name: '塌口天光', glow: 0.55, label: '塌口天光落在铁石上' },
+        { t: 'act', who: 'hanli', anim: 'pickup', dir: 1, dur: 0.8, label: '捡起一块铁矿石' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.7, label: '在手里掂了掂' },
+        { t: 'walk', who: 'hanli', to: [0, 20], speed: 58, dur: 1.2, label: '收好铁石起身' },
+        { t: 'zone', name: '矿口石灯', glow: 0.5, label: '石灯照着出洞口' },
+        { t: 'cam', dx: -3, dy: 0, dur: 0.9, label: '镜头回到出洞口' },
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '收场' }
       ]
     },
     shiku_out: {
