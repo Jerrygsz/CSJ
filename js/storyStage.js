@@ -1899,6 +1899,49 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.26, top: '40,50,62', bot: '8,10,14', name: '海上暮色' }
   ];
 
+  // 仙界·十方万仙阵：龙渊海面上四道银光柱从东南西北打向天幕，碎镜般的银色光幕与海底光阵
+  // 相合，方圆百万里化作绝地；神识扩到千万里只见一面巨大空间壁垒——被围在牢笼里。
+  // 阵外四名道祖悬在结界之外；漆黑天幕上开着十扇巨大天窗，每一扇后面都是一座仙域。
+  // 开场十四句读 MAP_STORIES.shifang，收尾七句读 shifang_out。
+  var SF_ZONES = [
+    { kind: 'sea',      x: -420, y: -378, w: 1100, h: 1060, name: '龙渊海面' },
+    { kind: 'wardome',  x: -330, y: -350, w: 660,  h: 600,  name: '银色光幕结界' },
+    { kind: 'skylight', x: -260, y: -378, w: 150,  h: 130,  name: '天窗·一' },
+    { kind: 'skylight', x: -70,  y: -378, w: 150,  h: 130,  name: '天窗·二' },
+    { kind: 'skylight', x: 120,  y: -378, w: 150,  h: 130,  name: '天窗·三' },
+    { kind: 'skeleton', x: -350, y: 150, w: 130,  h: 60,   name: '海底残骨·左' },
+    { kind: 'skeleton', x: 230,  y: 170, w: 130,  h: 60,   name: '海底残骨·右' },
+    { kind: 'mist',     x: -420, y: -40, w: 1100, h: 420,  tint: '176,206,226', a: 0.24, name: '镜面寒气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.30, top: '38,50,66', bot: '8,10,16', name: '阵中暗' }
+  ];
+
+  // 仙界·道天大劫（韩立自己那一场）：他以为即将归墟、融入这世界，念及婉儿与来世；
+  // 就在此刻虚空中泛起一道道金光——一缕缕时间法则之力朝他汇聚，化为五道金色洪流
+  // 融入体内，正是他苦修多年的大五行幻世诀。失去的重新得来，眼前金光一片，
+  // 仿佛推开某扇大门。开场十二句读 MAP_STORIES.daotian。
+  var DT_ZONES = [
+    { kind: 'inkbg',    x: -420, y: -378, w: 1100, h: 1060, name: '归墟虚空' },
+    { kind: 'sunhole',  x: -170, y: -230, w: 340,  h: 280,  name: '五道金光洪流' },
+    { kind: 'spiritburst', x: -120, y: -60, w: 260, h: 260, a: 0.9, name: '大五行金光' },
+    { kind: 'bloodmoon', x: -380, y: -330, w: 200, h: 200,  name: '远处灰月' },
+    { kind: 'mist',     x: -420, y: -160, w: 1100, h: 520,  tint: '226,204,130', a: 0.20, name: '时间法则金雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.36, top: '30,28,20', bot: '6,6,6', name: '归墟黑' }
+  ];
+
+  // 仙界·掌天瓶内：意念化作微尘在小瓶世界里遨游，三千大道各自以轨迹浮沉；
+  // 越往中心光团越少、法则越浓，最中心是一团巨大混沌云团，四周悬着金、银、暗红
+  // 三团最大的光团，分别是时间、空间与轮回法则；混沌云延伸千丝万缕，把三千大道连成一张网。
+  // 开场十五句读 MAP_STORIES.daoyi，收尾六句读 daoyi_out。
+  var DY_ZONES = [
+    { kind: 'inkbg',    x: -420, y: -378, w: 1100, h: 1060, name: '小瓶世界' },
+    { kind: 'spiritburst', x: -90, y: -160, w: 220, h: 220, a: 0.9, name: '混沌云团' },
+    { kind: 'silverball', x: -300, y: -230, w: 120, h: 120, name: '时间法则光团' },
+    { kind: 'silverball', x: 140,  y: -220, w: 110, h: 110, name: '空间法则光团' },
+    { kind: 'bloodmoon', x: 30,   y: -60,  w: 120, h: 120,  a: 0.85, name: '轮回法则光团' },
+    { kind: 'mist',     x: -420, y: -120, w: 1100, h: 460,  tint: '190,196,220', a: 0.22, name: '大道微光' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.40, top: '28,30,40', bot: '6,6,10', name: '瓶中暗' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -8002,6 +8045,188 @@
         { t: 'act', who: 'chen', anim: 'taunt', dir: -1, dur: 1.1, label: '她嘻嘻一笑，没有回答' },
         { t: 'say', li: [10], label: '她嘻嘻一笑，没有回答' },
         { t: 'say', li: [11], label: '答案写在她敢一个人站在这里这件事上' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    shifang: {
+      canon: '仙界篇·十方万仙阵：龙渊海面四道银光柱从东南西北打向天幕，碎镜般的银色光幕'
+        + '与海底光阵相合，方圆百万里化作绝地，空间被封禁。神识扩到千万里只见一面空间壁垒。'
+        + '阵外四名道祖悬在结界之外；东离虎、紫杉、朱颜议论：十个仙域做阵脚，每域数十大罗、'
+        + '数百太乙、数千金仙镇守。天幕上开着十扇天窗。开场十四句读 MAP_STORIES.shifang，'
+        + '收尾七句读 shifang_out。',
+      title: '十方万仙阵 · 银幕牢笼',
+      opaque: '#101a24',
+      tone: 'night',
+      zones: SF_ZONES,
+      actors: [
+        { id: 'hanli',   x: -130, y: 152, dir: 1,  spr: 'hanli',    scale: 2.30, show: true },
+        { id: 'jintong', x: -50,  y: 166, dir: 1,  spr: 'jintongzi', scale: 2.15, show: true },
+        { id: 'dlh',     x: 150,  y: -60, dir: -1, spr: 'daoshi',   scale: 1.95, show: true },
+        { id: 'zishan',  x: 195,  y: -100, dir: -1, spr: 'hermit',  scale: 1.95, show: true },
+        { id: 'zhuyan',  x: 230,  y: -140, dir: -1, spr: 'lufuren', scale: 1.90, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.3, label: '十方万仙阵' },
+        { t: 'weather', kind: 'mist', speed: 1.0, label: '镜面寒气' },
+        { t: 'say', li: [0], label: '龙渊仙域的海面上，四道银光柱同时亮起' },
+        { t: 'zone', name: '银色光幕结界', glow: 0.85, label: '银色光幕与海底光阵相合' },
+        { t: 'say', li: [1], label: '碎镜般的银色光幕，方圆百万里化作绝地' },
+        { t: 'say', li: [2], label: '（空间被封禁了，雷阵之术无法离开。）' },
+        { t: 'act', who: 'jintong', anim: 'fist', dir: 1, dur: 1.0, label: '金童攥了攥拳' },
+        { t: 'say', li: [3], label: '「无妨，那就打穿它。」' },
+        { t: 'say', li: [4], label: '神识往外扩到千万里，虚空凝着一面空间壁垒' },
+        { t: 'say', li: [5], label: '（围而不攻。是想把我们囚在这里。）' },
+        { t: 'say', li: [6], label: '「你如今已经斩却三尸，击败了两个道祖。」' },
+        { t: 'say', li: [7], label: '「他们这么重视你，我可一点儿都不意外。」' },
+        { t: 'cam', dx: 0, dy: -14, dur: 1.5, label: '镜头抬向结界之外' },
+        { t: 'say', li: [8], label: '阵外，四名道祖悬在结界之外，瞪着里面' },
+        { t: 'act', who: 'dlh', anim: 'point', dir: -1, dur: 0.9, label: '东离虎指了指阵内' },
+        { t: 'say', li: [9], label: '「紫杉，你说他们有没有可能破开这阵？」' },
+        { t: 'say', li: [10], label: '「就是我们四人被困在其中，也未必破得开。」' },
+        { t: 'say', li: [11], label: '「凝聚十个仙域的界域之力，以十个仙域作阵脚。」' },
+        { t: 'say', li: [12], label: '（十个仙域做阵脚。好大的手笔。）' },
+        { t: 'say', li: [13], label: '漆黑的天幕上开着十扇巨大的天窗' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    shifang_out: {
+      canon: '仙界篇·十方万仙阵收尾：阵破了，天庭瑶池胜境上菩提宴还没散；'
+        + '七股蕴含无上法则的洪流朝古或今席卷而至，他坐在轮椅上只多了一分凝重，'
+        + '洪流将至时身形略一模糊便现身万里之外。暗红巨掌之上，轮回殿主身形浮现，'
+        + '请众人不要再吝惜法则。这句话说完，天就开始不对了。收尾七句读 shifang_out。',
+      title: '十方万仙阵 · 阵破',
+      opaque: '#1a1218',
+      tone: 'night',
+      zones: SF_ZONES,
+      actors: [
+        { id: 'lunhui', x: -60,  y: 100, dir: 1,  spr: 'hermit', scale: 2.40, show: true },
+        { id: 'gu',     x: 150,  y: 60,  dir: -1, spr: 'heixiong', scale: 2.30, show: true },
+        { id: 'hanli',  x: -200, y: 160, dir: 1,  spr: 'hanli',   scale: 2.20, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.0, label: '阵破了' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '瑶池胜境' },
+        { t: 'say', li: [0], label: '阵破了。天庭瑶池胜境上，菩提宴还没散' },
+        { t: 'say', li: [1], label: '七股蕴含无上法则的洪流席卷而至' },
+        { t: 'zone', name: '银色光幕结界', glow: 0.15, label: '结界散了' },
+        { t: 'cam', dx: 10, dy: -6, dur: 1.3, label: '镜头压向轮椅' },
+        { t: 'say', li: [2], label: '他坐在轮椅上，除了多一分凝重，并未有丝毫慌乱' },
+        { t: 'act', who: 'gu', anim: 'step', dir: -1, dur: 0.9, label: '他整个人略一模糊' },
+        { t: 'say', li: [3], label: '洪流将淹时，他已现身于万里之外' },
+        { t: 'say', li: [4], label: '暗红巨掌之上，轮回殿主的身形浮现' },
+        { t: 'act', who: 'lunhui', anim: 'point', dir: 1, dur: 1.0, label: '他衣袍迎风，有些空空荡荡' },
+        { t: 'say', li: [5], label: '「古或今已被我暂时困住，别再吝惜你们的法则了！」' },
+        { t: 'cam', dx: -10, dy: -8, dur: 1.4, label: '镜头一抬' },
+        { t: 'say', li: [6], label: '这句话说完之后，天就开始不对了' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    daotian: {
+      canon: '仙界篇·道天大劫（韩立自己那一场）：他以为即将归墟、融入这世界，'
+        + '自忖此生谨小慎微却难逃一劫，念及婉儿与「不如为俗世一介凡人」。'
+        + '就在此刻虚空泛起一道道金光——一缕缕时间法则朝他汇聚，化为五道金色洪流融入体内，'
+        + '正是苦修多年的大五行幻世诀；失去的重新得来，五感恢复，口诀前所未有的深刻，'
+        + '「轰」的一声金光一片，仿佛推开一扇大门。开场十二句读 MAP_STORIES.daotian。',
+      title: '道天大劫 · 归墟',
+      opaque: '#0c0c0e',
+      tone: 'night',
+      zones: DT_ZONES,
+      actors: [
+        { id: 'hanli', x: -60, y: 150, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.4, label: '归墟' },
+        { t: 'weather', kind: 'mist', speed: 0.8, label: '虚空无风' },
+        { t: 'say', li: [0], label: '（这是怎么回事……莫非我即将归墟？）' },
+        { t: 'say', li: [1], label: '（这一生谨小慎微，到头来终究难逃这一劫……）' },
+        { t: 'say', li: [2], label: '（我不过也就是虚增了些岁月罢了……）' },
+        { t: 'act', who: 'hanli', anim: 'kneel', dir: 1, dur: 1.4, hold: true, label: '他缓缓跪坐下去' },
+        { t: 'say', li: [3], label: '（婉儿，对不起……）' },
+        { t: 'say', li: [4], label: '（如果有来世……不如为俗世一介凡人。）' },
+        { t: 'zone', name: '大五行金光', glow: 0.5, label: '虚空中泛起一道道金光' },
+        { t: 'say', li: [5], label: '周围虚空中泛起一道道金光' },
+        { t: 'say', li: [6], label: '金光化为五道金色洪流，融入他的体内' },
+        { t: 'say', li: [7], label: '正是他苦修多年的大五行幻世诀' },
+        { t: 'act', who: 'hanli', anim: 'step', dir: 1, dur: 1.0, label: '失去的，重新得来' },
+        { t: 'say', li: [8], label: '他体内的时间法则之力再次飞快变得充盈' },
+        { t: 'say', li: [9], label: '五股时间法则之力在他体内疯狂运转' },
+        { t: 'say', li: [10], label: '大五行幻世诀的口诀从他脑海流淌而过' },
+        { t: 'zone', name: '大五行金光', glow: 1, label: '眼前金光一片' },
+        { t: 'cam', dx: 0, dy: -10, dur: 1.3, label: '镜头向上推开' },
+        { t: 'say', li: [11], label: '「轰」的一声，仿佛推开某扇大门，迈入全新境界' },
+        { t: 'fade', from: 0, to: 1, dur: 1.4, label: '收场' }
+      ]
+    },
+    daoyi: {
+      canon: '仙界篇·大道归一：意念化作微尘在掌天瓶世界里遨游，三千大道各自以轨迹浮沉，'
+        + '那便是天道轮回的纲常。越往中心光团越少、法则越浓，最中心是巨大混沌云团，'
+        + '四周悬着金、银、暗红三团最大的光团（时间、空间、轮回）。他与时间法则相连，'
+        + '成了那张大网里的一份子。有人正伸手过来炼化此瓶；轮回殿主说还有一法，主动迎上。'
+        + '开场十五句读 MAP_STORIES.daoyi，收尾六句读 daoyi_out。',
+      title: '大道归一 · 掌天瓶内',
+      opaque: '#0e1018',
+      tone: 'night',
+      zones: DY_ZONES,
+      actors: [
+        { id: 'hanli',  x: -160, y: 150, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'mozhu',  x: 60,   y: 120, dir: -1, spr: 'moyuanbeast', scale: 2.30, show: true },
+        { id: 'lunhui', x: 170,  y: 100, dir: -1, spr: 'hermit', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.3, label: '小瓶世界' },
+        { t: 'weather', kind: 'mist', speed: 0.8, label: '大道微光' },
+        { t: 'say', li: [0], label: '「三千大道，竟然都在这掌天瓶中……」' },
+        { t: 'say', li: [1], label: '意念化作微尘，在小瓶世界里遨游' },
+        { t: 'say', li: [2], label: '那种各自运行的状态，便是天道轮回的纲常' },
+        { t: 'cam', dx: 12, dy: -10, dur: 1.4, label: '镜头往中心推' },
+        { t: 'say', li: [3], label: '这大道三千，自己如何能够炼化？' },
+        { t: 'say', li: [4], label: '越往中心光团越少，法则之力却越浓郁' },
+        { t: 'zone', name: '混沌云团', glow: 0.8, label: '最中心是一团巨大的混沌云团' },
+        { t: 'say', li: [5], label: '四周悬着金、银、暗红三团最大的光团' },
+        { t: 'say', li: [6], label: '其中时间法则与他最是亲近' },
+        { t: 'say', li: [7], label: '混沌法则延伸千丝万缕，把三千大道连成一张网' },
+        { t: 'say', li: [8], label: '他与时间法则相连，成了这张网里的一份子' },
+        { t: 'say', li: [9], label: '（外面那只瓶子，有人正伸手过来。）' },
+        { t: 'say', li: [10], label: '「不好，他这是想要炼化掌天瓶！」' },
+        { t: 'act', who: 'mozhu', anim: 'step', dir: -1, dur: 1.0, label: '魔主皱起眉' },
+        { t: 'say', li: [11], label: '「他肉身近乎不死不灭，要如何阻止？」' },
+        { t: 'act', who: 'lunhui', anim: 'gaze', dir: -1, dur: 1.1, label: '轮回殿主抬起头' },
+        { t: 'say', li: [12], label: '「我还有一法可以试试，如若不成，那便无计了……」' },
+        { t: 'act', who: 'lunhui', anim: 'stepback', dir: -1, dur: 1.2, label: '他脸上多了几分洒脱笑意' },
+        { t: 'say', li: [13], label: '轮回殿主说完，身形蓦地一纵，主动迎了上去' },
+        { t: 'say', li: [14], label: '「今日我便窥一窥这上面的风光。」' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    daoyi_out: {
+      canon: '仙界篇·大道归一收尾：数十个金色漩涡骤然合而为一，化为遮天蔽日的巨大漩涡'
+        + '朝所有人罩下；庞大无匹的时间法则笼住所有人，身体尽数动弹不得。只有一瞬，'
+        + '金色漩涡泡沫般飘散，天空恢复清朗，碎裂虚空也恢复如初。众人却没法把这一切'
+        + '当成梦幻一场，李元究等道祖看他的眼神已带着由衷敬畏。收尾六句读 daoyi_out。',
+      title: '大道归一 · 漩涡',
+      opaque: '#0e1018',
+      tone: 'night',
+      zones: DY_ZONES,
+      actors: [
+        { id: 'hanli',  x: -80,  y: 150, dir: 1,  spr: 'hanli',  scale: 2.35, show: true },
+        { id: 'liyuan', x: 120,  y: 120, dir: -1, spr: 'daoshi', scale: 2.20, show: true },
+        { id: 'zhong',  x: 200,  y: 150, dir: -1, spr: 'qingyan', scale: 2.10, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.0, label: '巨大漩涡' },
+        { t: 'weather', kind: 'mist', speed: 1.2, label: '法则之力涌动' },
+        { t: 'say', li: [0], label: '数十个金色漩涡骤然合而为一' },
+        { t: 'zone', name: '混沌云团', glow: 1, label: '遮天蔽日的巨大漩涡罩下' },
+        { t: 'cam', dx: 0, dy: -12, dur: 1.2, label: '镜头抬向漩涡' },
+        { t: 'say', li: [1], label: '一股庞大无匹的时间法则笼罩了所有人' },
+        { t: 'act', who: 'liyuan', anim: 'guard', dir: -1, dur: 1.0, hold: true, label: '众人身体尽数动弹不得' },
+        { t: 'say', li: [2], label: '这只是一瞬，金色漩涡泡沫般飘散而开' },
+        { t: 'zone', name: '混沌云团', glow: 0.2, label: '天空恢复清朗' },
+        { t: 'say', li: [3], label: '在场众人却没法把刚刚发生的一切当成梦幻' },
+        { t: 'say', li: [4], label: '李元究等道祖看向他，已带着由衷的敬畏' },
+        { t: 'act', who: 'zhong', anim: 'bow', dir: -1, dur: 1.0, label: '众道祖低下了头' },
+        { t: 'say', li: [5], label: '「你们各自带着自己的人离开吧。」' },
+        { t: 'cam', dx: -10, dy: 8, dur: 1.2, label: '镜头落到他身上' },
         { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
       ]
     },
