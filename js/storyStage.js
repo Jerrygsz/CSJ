@@ -1403,6 +1403,43 @@
     { kind: 'mist',    x: -420, y: 0,    w: 1000, h: 260,  tint: '120,150,110', a: 0.14, name: '林间青雾' }
   ];
 
+  // 真龙之岛·高台：几头真龙目送青虹远去，金长老说破「神识已超界面承受的极限」；
+  // 白虹破空，轩辕杰落台，一年后韩立回青元宫闭关，出关那日劫云聚起。
+  // 开场十六句读 MAP_STORIES.renzu。
+  var RZ2_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, name: '真龙之岛' },
+    { kind: 'paved',    x: -420, y: 40,   w: 1000, h: 820,  jade: true, speed: 0.98, name: '高台玉阶' },
+    { kind: 'banner',   x: -224, y: -140, w: 46,   h: 170,  red: true, name: '龙族旗·左' },
+    { kind: 'banner',   x: 178,  y: -140, w: 46,   h: 170,  red: true, name: '龙族旗·右' },
+    { kind: 'post',     x: -250, y: -120, w: 26,   h: 190,  name: '台边廊柱·左' },
+    { kind: 'post',     x: 224,  y: -120, w: 26,   h: 190,  name: '台边廊柱·右' },
+    { kind: 'stonelamp', x: -262, y: -40, w: 36,   h: 72,   name: '台边石灯·左' },
+    { kind: 'stonelamp', x: 232,  y: -40, w: 36,   h: 72,   name: '台边石灯·右' },
+    { kind: 'tribulation', x: -420, y: -378, w: 1000, h: 300, lit: 0.9, seed: 19, hidden: true, name: '劫云' },
+    { kind: 'mist',     x: -420, y: 20,   w: 1000, h: 220,  tint: '200,214,210', a: 0.10, name: '海上云气' }
+  ];
+
+  // 灵界·荒原：飞升之劫正午落下，劫云里翻出一张脸——不是雷，是魔。
+  // 开场七句读 MAP_STORIES.fsjie，收尾五句读 fsjie_out。
+  var FS2_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, name: '飞升荒原' },
+    { kind: 'tribulation', x: -420, y: -378, w: 1000, h: 560, lit: 1, seed: 23, name: '飞升之劫' },
+    { kind: 'boulder',  x: -336, y: 150,  w: 120,  h: 60,   seed: 21, name: '荒原石·左' },
+    { kind: 'boulder',  x: 230,  y: 160,  w: 130,  h: 66,   seed: 27, name: '荒原石·右' },
+    { kind: 'mist',     x: -420, y: 20,   w: 1000, h: 240,  tint: '150,150,140', a: 0.12, name: '雷后的尘' }
+  ];
+
+  // 真仙界·接引台：云上白得像一块没有字的碑；台上没有接引的人，只有一道门。
+  // 开场五句读 MAP_STORIES.xianjie。
+  var XJ2_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, name: '云海' },
+    { kind: 'paved',    x: -420, y: 20,   w: 1000, h: 840,  jade: true, lit: 1, name: '接引台' },
+    { kind: 'stele',    x: 150,  y: 50,   w: 90,   h: 150,  name: '无字碑' },
+    { kind: 'mist',     x: -420, y: -60,  w: 1000, h: 320,  tint: '240,244,250', a: 0.30, name: '云上白光' },
+    { kind: 'mist',     x: -120, y: -150, w: 260,  h: 230,  tint: '255,250,230', a: 0.28, name: '门后的光' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.12, top: '220,228,240', bot: '120,130,150', name: '云上天光' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -6166,6 +6203,131 @@
         { t: 'say', li: [5], label: '青虹冲天而起' },
         { t: 'cam', dx: 8, dy: -5, dur: 1.1, label: '镜头拉开' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    renzu: {
+      canon: '原著 V12C2441：高台上真龙目送青虹，金长老道破「神念已超出界面生灵承受的极限，根基看似稳固，'
+        + '实则隐患重重」；轩辕杰以白虹落地，一年后韩立回青元宫闭关，出关那日劫云聚起。'
+        + '开场十六句直接读 MAP_STORIES.renzu。',
+      title: '真龙之岛 · 人族之变',
+      opaque: '#12180f',
+      tone: 'day',
+      zones: RZ2_ZONES,
+      actors: [
+        { id: 'jin',  x: 10,   y: 112, dir: -1, spr: 'hermit', scale: 2.35, show: true },
+        { id: 'bai',  x: 92,   y: 110, dir: -1, spr: 'nvxiu',  scale: 2.30, show: true },
+        { id: 'lv',   x: -110, y: 110, dir: -1, spr: 'yecha',  scale: 2.30, show: true },
+        { id: 'xuan', x: 158,  y: 112, dir: -1, spr: 'hermit', scale: 1.90, show: false },
+        { id: 'hanli', x: -170, y: 118, dir: 1, spr: 'hanli',  scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '真龙之岛高台' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '海上晴' },
+        { t: 'say', li: [0], label: '几头真龙目送那道青虹远去' },
+        { t: 'cam', dx: 10, dy: -5, dur: 1.0, label: '镜头扫过台上' },
+        { t: 'say', li: [1], label: '你们觉得，此人的神识如何' },
+        { t: 'say', li: [2], label: '很强大。数一数二的存在' },
+        { t: 'say', li: [3], label: '何止如此' },
+        { t: 'say', li: [4], label: '这怎么可能' },
+        { t: 'say', li: [5], label: '怕是只有真正神念的一小部分' },
+        { t: 'say', li: [6], label: '超出我等界面生灵承受的极限' },
+        { t: 'say', li: [7], label: '若无妥当之策，连性命都无法保住' },
+        { t: 'say', li: [8], label: '不知此人自己，是否知道这隐患' },
+        { t: 'say', li: [9], label: '就算现在不知，过些年也该发觉' },
+        { t: 'actor', who: 'xuan', show: true, x: 158, y: 112, dir: -1, label: '一道白虹落在台前' },
+        { t: 'say', li: [10], label: '天边另一道蛟龙般的白虹破空而来' },
+        { t: 'say', li: [11], label: '轩辕族轩辕杰，拜见诸位龙族道友' },
+        { t: 'say', li: [12], label: '长老们的目光全落到少年身上' },
+        { t: 'actor', who: 'jin', show: false, label: '台上的人散了' },
+        { t: 'actor', who: 'bai', show: false, label: '' },
+        { t: 'actor', who: 'lv', show: false, label: '' },
+        { t: 'actor', who: 'xuan', show: false, label: '' },
+        { t: 'actor', who: 'hanli', show: true, x: -170, y: 118, dir: 1, label: '一年后回到无涯海' },
+        { t: 'say', li: [13], label: '这两百年里，人族变了' },
+        { t: 'say', li: [14], label: '我在关里坐着，外面已经换了一个人族' },
+        { t: 'zone', name: '劫云', show: true, lit: 0.9, label: '出关那日，劫云聚起' },
+        { t: 'say', li: [15], label: '飞升之劫，来了' },
+        { t: 'cam', dx: 8, dy: -6, dur: 1.1, label: '镜头抬高' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    fsjie: {
+      canon: '原著 V12C2442–2443《飞升之劫》：正午阳气最浓，劫云压到头顶百丈；云里翻出一张脸，'
+        + '天外魔君践诺而来。开场七句直接读 MAP_STORIES.fsjie，收尾五句读 fsjie_out。',
+      title: '荒原 · 飞升之劫',
+      opaque: '#0d1014',
+      tone: 'storm',
+      zones: FS2_ZONES,
+      actors: [
+        { id: 'hanli', x: -170, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'mojun', x: 96,   y: 110, dir: -1, spr: 'heitian', scale: 3.00, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '飞升之劫' },
+        { t: 'weather', kind: 'storm', speed: 1.1, label: '正午，阳气最浓' },
+        { t: 'say', li: [0], label: '劫云压到头顶百丈' },
+        { t: 'cam', dx: 10, dy: -8, dur: 1.1, label: '镜头上抬到劫云' },
+        { t: 'say', li: [1], label: '大劫都过了。这一劫，不一样' },
+        { t: 'say', li: [2], label: '云里翻出一张脸。不是雷，是魔' },
+        { t: 'actor', who: 'mojun', show: true, x: 96, y: 110, dir: -1, label: '天外魔君落在荒原上' },
+        { t: 'say', li: [3], label: '你渡飞升之劫，本座必来' },
+        { t: 'say', li: [4], label: '天外魔君。当年那句话，他记到今天' },
+        { t: 'say', li: [5], label: '来了，就别走了' },
+        { t: 'act', who: 'hanli', anim: 'thrust', dir: 1, dur: 1.0, label: '劫雷与魔气一齐落下' },
+        { t: 'say', li: [6], label: '荒原上，只剩一个人还站着' },
+        { t: 'cam', dx: 8, dy: -6, dur: 1.1, label: '镜头拉开' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    fsjie_out: {
+      canon: '原著 V12C2443：魔君化身散去，最后一道劫雷也散了；金罡灭魔神雷还剩三成；'
+        + '天上裂开一道门，门里只有光。收尾五句直接读 MAP_STORIES.fsjie_out。',
+      title: '荒原 · 接引台',
+      opaque: '#0d1014',
+      tone: 'storm',
+      zones: FS2_ZONES,
+      actors: [
+        { id: 'hanli', x: -170, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'mojun', x: 96,   y: 110, dir: -1, spr: 'heitian', scale: 3.00, rot: 1.6, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '劫散' },
+        { t: 'weather', kind: 'clear', speed: 0.8, label: '荒原安静下来' },
+        { t: 'say', li: [0], label: '魔君的化身散了，劫雷也散了' },
+        { t: 'say', li: [1], label: '金罡灭魔神雷还剩三成。够了' },
+        { t: 'zone', name: '飞升之劫', lit: 0.3, label: '劫云散尽' },
+        { t: 'say', li: [2], label: '天上裂开一道门。门里只有光' },
+        { t: 'cam', dx: 8, dy: -8, dur: 1.2, label: '镜头抬向那道门' },
+        { t: 'say', li: [3], label: '接引台。原来在这里' },
+        { t: 'act', who: 'hanli', anim: 'step', dir: 1, dur: 1.0, label: '他抬脚往光里走' },
+        { t: 'say', li: [4], label: '身后的三界，一下子远了' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    xianjie: {
+      canon: '原著 V12C2444《仙界·接引台》：接引台在云上，白得像一块没有字的碑；'
+        + '台上没有接引的人，只有一道门，门后是光。开场五句直接读 MAP_STORIES.xianjie。',
+      title: '真仙界 · 接引台',
+      opaque: '#c8d0dc',
+      tone: 'day',
+      zones: XJ2_ZONES,
+      actors: [
+        { id: 'hanli', x: -170, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.4, label: '真仙界 · 接引台' },
+        { t: 'weather', kind: 'clear', speed: 0.8, label: '云上无风' },
+        { t: 'say', li: [0], label: '接引台在云上，白得像一块没有字的碑' },
+        { t: 'cam', dx: 10, dy: -6, dur: 1.2, label: '镜头推上台面' },
+        { t: 'say', li: [1], label: '人界、灵界、魔界。走了一辈子，只为站到这里' },
+        { t: 'say', li: [2], label: '台上没有接引的人，只有一道门' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他看着门后的光' },
+        { t: 'say', li: [3], label: '走了' },
+        { t: 'act', who: 'hanli', anim: 'step', dir: 1, dur: 1.4, label: '他跨进门里' },
+        { t: 'zone', name: '门后的光', a: 0.55, label: '光把台面吞了' },
+        { t: 'say', li: [4], label: '身后的三界，一下子远了' },
+        { t: 'cam', dx: 8, dy: -6, dur: 1.2, label: '镜头退到云上' },
+        { t: 'fade', from: 0, to: 1, dur: 1.4, label: '收场' }
       ]
     },
     wagang: {
