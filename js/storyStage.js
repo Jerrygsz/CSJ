@@ -1602,6 +1602,63 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.34, top: '54,50,64', bot: '12,10,16', name: '异象夜色' }
   ];
 
+  // 仙界·黑风海域 乌蒙岛：气泡散尽，他站在陌生的海上；岛外水幕垂着，三个人等他给一个说法。
+  // 承认了身份，反而松了口气；三十六仙窍亮到第三十四，五衰来了。开场十二句读 MAP_STORIES.wumengdao。
+  var WM_ZONES = [
+    { kind: 'sea',      x: -420, y: -378, w: 1100, h: 1060, horizon: 0.26, lit: 1, name: '黑风海域' },
+    { kind: 'ground',   x: -420, y: 40,   w: 1100, h: 840,  speed: 0.96, lit: 0.90, name: '乌蒙岛岸' },
+    { kind: 'boulder',  x: -370, y: 108,  w: 160,  h: 80,   seed: 9,  name: '岛脚礁石·左' },
+    { kind: 'boulder',  x: 250,  y: 98,   w: 160,  h: 82,   seed: 14, name: '岛脚礁石·右' },
+    { kind: 'spiritburst', x: -60, y: -130, w: 260, h: 270, a: 0, hidden: true, name: '仙窍' },
+    { kind: 'mist',     x: -420, y: 6,    w: 1100, h: 96,   tint: '214,224,232', a: 0.46, name: '岸线水汽' },
+    { kind: 'mist',     x: -420, y: -40,  w: 1100, h: 240,  tint: '198,212,222', a: 0.18, name: '海面薄雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.46, top: '58,64,84', bot: '12,14,20', name: '暮色' }
+  ];
+
+  // 仙界·烛龙道 白玉峰顶：十名金仙道主分坐两侧，萧晋寒从虚空里走出来，身后还跟着人。
+  // 阵困着百里炎，影卫来路很杂；他只记住谁在峰上、谁没在峰上。
+  // 开场十句读 MAP_STORIES.chulong，收尾四句读 chulong_out。
+  var CL_ZONES = [
+    { kind: 'ground',   x: -420, y: -700, w: 1100, h: 1400, name: '白玉峰顶' },
+    { kind: 'paved',    x: -420, y: 20,   w: 1100, h: 820,  speed: 0.98, name: '白玉阶面' },
+    { kind: 'pillar',   x: -320, y: -300, w: 46,   h: 360,  name: '白玉柱·左' },
+    { kind: 'pillar',   x: 280,  y: -300, w: 46,   h: 360,  name: '白玉柱·右' },
+    { kind: 'boulder',  x: 60,   y: -180, w: 200,  h: 90,   seed: 21, name: '峰顶孤石' },
+    { kind: 'wardome',  x: -170, y: -30,  w: 340,  h: 210,  a: 0.28, name: '合击阵' },
+    { kind: 'mist',     x: -420, y: -60,  w: 1100, h: 260,  tint: '214,224,236', a: 0.55, name: '云海' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.22, top: '96,104,124', bot: '24,26,34', name: '天色' }
+  ];
+
+  // 仙界·冥寒仙府：整座府邸定格在崩塌那一刻，碎瓦悬在半空，一盏也没落下来。
+  // 长廊两侧立着石像，墙根一具莹白骨架被打散，骨粉里浮起无生道人的残魂。
+  // 开场十五句读 MAP_STORIES.huijie。
+  var HJ_ZONES = [
+    { kind: 'floor',    x: -420, y: -378, w: 1100, h: 1060, speed: 0.96, name: '仙府玉砖' },
+    { kind: 'ruin',     x: -420, y: -280, w: 280,  h: 270,  block: true, name: '塌了半边的宫墙' },
+    { kind: 'ruin',     x: 170,  y: -260, w: 280,  h: 250,  block: true, name: '定格的残阁' },
+    { kind: 'stoneblock', x: -100, y: 60, w: 220,  h: 70,   block: true, name: '碎瓦石台' },
+    { kind: 'icestatue', x: -310, y: -190, w: 92,  h: 210,  a: 0.94, name: '石像·老年道士' },
+    { kind: 'icestatue', x: 240,  y: -180, w: 88,  h: 200,  a: 0.94, name: '石像·宫装女子' },
+    { kind: 'skeleton', x: 30,   y: 152,  w: 76,   h: 46,   lit: 0, name: '莹白骨架' },
+    { kind: 'mist',     x: -420, y: -100, w: 1100, h: 300,  tint: '150,160,178', a: 0.16, name: '定格尘雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.30, top: '44,48,58', bot: '10,12,16', name: '府内暗' }
+  ];
+
+  // 仙界·积鳞空境 深渊崖台：下探近千丈，数十具枯骨，骨粉混着幽绿磷火。
+  // 三道光落台上；三日后崖壁被撞开，一只金色的东西挤进来。
+  // 开场十四句读 MAP_STORIES.shijin，收尾七句读 shijin_out。
+  var SJ_ZONES = [
+    { kind: 'cavefloor', x: -420, y: -378, w: 1100, h: 1060, speed: 0.95, name: '崖台碎石' },
+    { kind: 'boulder',  x: 230,  y: 60,   w: 120,  h: 62,   seed: 18, name: '崖台落石' },
+    { kind: 'stalactite', x: -260, y: -410, w: 40, h: 220,  name: '钟乳·左' },
+    { kind: 'stalactite', x: 240,  y: -420, w: 44, h: 240,  name: '钟乳·右' },
+    { kind: 'bones',    x: -190, y: 150,  w: 200,  h: 50,   seed: 6,  name: '崖台枯骨' },
+    { kind: 'skeleton', x: 130,  y: 142,  w: 76,   h: 46,   lit: 0,  name: '倒在台上的遗骸' },
+    { kind: 'boulder',  x: 260,  y: 30,   w: 170,  h: 84,   seed: 18, name: '崖台落石' },
+    { kind: 'mist',     x: -420, y: 60,   w: 1100, h: 260,  tint: '96,128,104', a: 0.22, name: '煞气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.40, top: '30,34,30', bot: '8,10,8', name: '深渊暗' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -2048,6 +2105,7 @@
       canon: '第一卷·墨府密谋（第29~31章：墨居仁自陈三十七岁、岚州鬼手、被亲信下毒；要练至第四层者运功推拿；以尸虫丸与家人相挟。第43章韩立已秘练至第六层。第47~57章魔银手对罗烟步、铁奴出手、夺舍失败身死；第59章夺舍三大铁则。第64章韩立收张铁躯壳为曲魂）',
       title: '七玄门 · 墨大夫密室',
       tone: 'indoor',
+      battleScenery: true,
       zones: [
         { kind: 'floor',     x: -280, y: -480, w: 560, h: 960, name: '石屋地面' },
         { kind: 'wall',      x: -280, y: -480, w: 560, h: 38,  block: true, name: '石屋后壁' },
@@ -7013,6 +7071,240 @@
         { t: 'fade', from: 0, to: 1, dur: 1.4, label: '收场' }
       ]
     },
+    wumengdao: {
+      canon: '仙界篇·乌蒙岛：气泡散尽，他已站在一片陌生的海上。岛外水幕垂着，陆坤老祖、鹄骨夫人、'
+        + '寒丘三人等他给一个说法——「按照黑风海域规矩，我们愿意承认阁下对乌蒙岛的控制权」。'
+        + '这一场没有真打：承认了身份，反而松了口气。三十六仙窍亮到第三十四，天色暗了，五衰来了。'
+        + '开场十二句直接读 MAP_STORIES.wumengdao。',
+      title: '黑风海域 · 乌蒙岛',
+      opaque: '#1b2230',
+      tone: 'dusk',
+      zones: WM_ZONES,
+      actors: [
+        { id: 'hanli',  x: -190, y: 132, dir: 1,  spr: 'hanli',   scale: 2.30, show: true },
+        { id: 'lu',     x: -50,  y: 96,  dir: -1, spr: 'hermit',  scale: 2.60, show: false },
+        { id: 'hu',     x: 50,   y: 86,  dir: -1, spr: 'lufuren', scale: 2.20, show: false },
+        { id: 'hanqiu', x: 150,  y: 92,  dir: -1, spr: 'qingyi',  scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.2, label: '黑风海域' },
+        { t: 'weather', kind: 'mist', speed: 0.9, label: '海面上起了薄雾' },
+        { t: 'say', li: [0], label: '气泡散尽，他站在一片陌生的海上' },
+        { t: 'actor', who: 'lu', show: true, x: -50, y: 96, dir: -1, label: '陆坤老祖' },
+        { t: 'actor', who: 'hu', show: true, x: 50, y: 86, dir: -1, label: '鹄骨夫人' },
+        { t: 'actor', who: 'hanqiu', show: true, x: 150, y: 92, dir: -1, label: '寒丘' },
+        { t: 'say', li: [1], label: '岛外水幕垂下，站着三个人' },
+        { t: 'act', who: 'hu', anim: 'bow', dir: -1, dur: 0.9, label: '鹄骨夫人先拱手' },
+        { t: 'say', li: [2], label: '「我们愿意承认阁下对乌蒙岛的控制权」' },
+        { t: 'act', who: 'hanqiu', anim: 'nod', dir: -1, dur: 0.8, label: '寒丘跟着点头' },
+        { t: 'say', li: [3], label: '「今日之争斗也算是一场误会」' },
+        { t: 'say', li: [4], label: '（柳石。这是这具身体的名字。）' },
+        { t: 'say', li: [5], label: '（原来这边叫黑风海域。）' },
+        { t: 'act', who: 'hanqiu', anim: 'point', dir: -1, dur: 1.0, label: '寒丘谈起法则之力' },
+        { t: 'say', li: [6], label: '「对法则之力也需要多加了解才行」' },
+        { t: 'say', li: [7], label: '（法则之力。三位道友倒是提醒了我。）' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他抬头看天' },
+        { t: 'say', li: [8], label: '三人一拱手，退回岛上' },
+        { t: 'walk', who: 'lu', to: [-60, 40], speed: 74, dur: 1.2, label: '陆坤退回岛上' },
+        { t: 'walk', who: 'hu', to: [40, 30], speed: 74, dur: 1.2, label: '鹄骨夫人退回岛上' },
+        { t: 'walk', who: 'hanqiu', to: [160, 36], speed: 74, dur: 1.2, label: '寒丘退回岛上' },
+        { t: 'actor', who: 'lu', show: false, label: '水幕落下' },
+        { t: 'actor', who: 'hu', show: false, label: '' },
+        { t: 'actor', who: 'hanqiu', show: false, label: '' },
+        { t: 'say', li: [9], label: '（不用再躲了。）' },
+        { t: 'zone', name: '仙窍', glow: 0.85, a: 0.9, label: '三十六仙窍逐个亮起' },
+        { t: 'say', li: [10], label: '亮到第三十四个时，天色暗了' },
+        { t: 'zone', name: '暮色', a: 0.62, label: '天色压下来' },
+        { t: 'say', li: [11], label: '五衰。来了。' },
+        { t: 'cam', dx: 10, dy: -8, dur: 1.3, label: '镜头推向他' },
+        { t: 'fade', from: 0, to: 1, dur: 1.4, label: '收场' }
+      ]
+    },
+    chulong: {
+      canon: '仙界篇·烛龙道白玉峰顶：十名金仙道主分坐两侧，呼言道人与云霓站在人群里脸色都变了；'
+        + '萧晋寒带着天庭的人从虚空里走出来。百里炎是烛龙道第一道主，修为最高却常年闭关不管事，'
+        + '真正掌控宗门与资源的是那十位道主。影卫来路很杂：轮回殿的悬赏、烛龙道的人、天庭的差，'
+        + '最后全搅到一座峰上。开场十句读 MAP_STORIES.chulong，收尾四句读 chulong_out。',
+      title: '烛龙道 · 白玉峰顶',
+      opaque: '#2a2e3a',
+      tone: 'day',
+      zones: CL_ZONES,
+      actors: [
+        { id: 'hanli',  x: -170, y: 126, dir: 1,  spr: 'hanli',       scale: 2.30, show: true },
+        { id: 'baili',  x: 20,   y: -10, dir: -1, spr: 'hermit',      scale: 2.70, show: true },
+        { id: 'xiao',   x: 150,  y: -30, dir: -1, spr: 'xiaojinhan',  scale: 3.10, show: false },
+        { id: 'huyan',  x: -190, y: 46,  dir: 1,  spr: 'daoshi',      scale: 2.15, show: true },
+        { id: 'yunni',  x: -150, y: 64,  dir: 1,  spr: 'yanfuren',    scale: 2.00, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.2, label: '白玉峰顶' },
+        { t: 'weather', kind: 'mist', speed: 0.85, label: '峰顶云海翻着' },
+        { t: 'say', li: [0], label: '十名金仙道主分坐两侧' },
+        { t: 'cam', dx: 0, dy: -10, dur: 1.2, label: '镜头扫过两侧道主' },
+        { t: 'say', li: [1], label: '一个银须男子从虚空里走了出来' },
+        { t: 'actor', who: 'xiao', show: true, x: 150, y: -30, dir: -1, label: '身后还跟着人' },
+        { t: 'act', who: 'xiao', anim: 'point', dir: -1, dur: 1.0, label: '萧晋寒指过来' },
+        { t: 'say', li: [2], label: '「仙界的秩序，不该由你们来破。」' },
+        { t: 'say', li: [3], label: '百里炎被困在阵中' },
+        { t: 'zone', name: '合击阵', glow: 0.55, label: '阵光亮起' },
+        { t: 'say', li: [4], label: '（烛龙道这是内乱，被人顺手插了一脚。）' },
+        { t: 'say', li: [5], label: '更远处有影卫在动，来路很杂' },
+        { t: 'say', li: [6], label: '（轮回殿，那伙被天庭追着跑的人。）' },
+        { t: 'say', li: [7], label: '真正掌控宗门和资源的是那十位道主' },
+        { t: 'act', who: 'xiao', anim: 'taunt', dir: -1, dur: 0.9, label: '萧晋寒抬手一让' },
+        { t: 'say', li: [8], label: '「今日之事，与道友无关，站远些。」' },
+        { t: 'act', who: 'hanli', anim: 'stepback', dir: 1, dur: 1.0, label: '他退了半步' },
+        { t: 'say', li: [9], label: '（要紧的是——别挡我的路。）' },
+        { t: 'cam', dx: -10, dy: 6, dur: 1.2, label: '镜头退开' },
+        { t: 'fade', from: 0, to: 1, dur: 1.2, label: '收场' }
+      ]
+    },
+    chulong_out: {
+      canon: '仙界篇·烛龙道收尾：第一道主还在，阵还在，天庭的人还在；他从峰顶退出去的时候，'
+        + '没有一个人多看他一眼。他记住的是谁在峰上、谁没在峰上。四句读 chulong_out。',
+      title: '烛龙道 · 退峰',
+      opaque: '#2a2e3a',
+      tone: 'dusk',
+      zones: CL_ZONES,
+      actors: [
+        { id: 'hanli', x: -40, y: 126, dir: -1, spr: 'hanli',      scale: 2.30, show: true },
+        { id: 'baili', x: 190, y: -10, dir: -1, spr: 'hermit',     scale: 2.70, show: true },
+        { id: 'xiao',  x: 160,  y: -30, dir: -1, spr: 'xiaojinhan', scale: 3.10, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '峰顶还在' },
+        { t: 'weather', kind: 'mist', speed: 0.85, label: '云海还在' },
+        { t: 'zone', name: '合击阵', glow: 0.55, label: '阵还亮着' },
+        { t: 'say', li: [0], label: '第一道主还在，阵还在' },
+        { t: 'act', who: 'hanli', anim: 'stepback', dir: -1, dur: 1.1, label: '他往峰下退' },
+        { t: 'walk', who: 'hanli', to: [-260, 140], speed: 90, dur: 1.4, label: '从峰顶退出去' },
+        { t: 'say', li: [1], label: '没有一个人多看他一眼' },
+        { t: 'say', li: [2], label: '（我只记住谁在峰上、谁没在峰上。）' },
+        { t: 'say', li: [3], label: '（冥寒仙府。该去见见那位坐客了。）' },
+        { t: 'cam', dx: -12, dy: 4, dur: 1.3, label: '镜头跟着他下峰' },
+        { t: 'fade', from: 0, to: 1, dur: 1.2, label: '收场' }
+      ]
+    },
+    huijie: {
+      canon: '仙界篇·冥寒仙府：整座府邸定格在崩塌那一刻，碎瓦悬在半空；三人假扮散修贴着残破禁制往里走。'
+        + '长廊两侧立着石像——一尊老年道士，一尊宫装女子。他随手一掌把墙根一具莹白骨架打散，'
+        + '骨粉里浮起无生道人的残魂，自称无生剑宗创派祖师，说天庭一直隐瞒灰界的存在。'
+        + '开场十五句读 MAP_STORIES.huijie。',
+      title: '冥寒仙府 · 石中坐客',
+      opaque: '#191b20',
+      tone: 'cave',
+      zones: HJ_ZONES,
+      actors: [
+        { id: 'hanli', x: -60, y: 126, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'wusheng', x: 150, y: 40, dir: -1, spr: 'daoshi', scale: 1.70, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.2, label: '冥寒仙府' },
+        { t: 'weather', kind: 'mist', speed: 0.6, label: '府里没有风' },
+        { t: 'say', li: [0], label: '整座府邸定格在崩塌那一刻' },
+        { t: 'cam', dx: 0, dy: -10, dur: 1.3, label: '镜头抬起，碎瓦悬在半空' },
+        { t: 'say', li: [1], label: '三个人假扮散修往里走' },
+        { t: 'act', who: 'hanli', anim: 'sneak', dir: 1, dur: 1.2, label: '贴着禁制走' },
+        { t: 'say', li: [2], label: '长廊两侧立着石像' },
+        { t: 'say', li: [3], label: '一尊宫装女子，身形比男子还高' },
+        { t: 'say', li: [4], label: '（换上合体甲胄，倒更衬这身段。）' },
+        { t: 'act', who: 'hanli', anim: 'palm', dir: 1, dur: 1.0, label: '随手一掌' },
+        { t: 'zone', name: '莹白骨架', a: 0.35, label: '骨架被打得散架' },
+        { t: 'say', li: [5], label: '罡气把墙根一具骨架打得散架' },
+        { t: 'actor', who: 'wusheng', show: true, x: 150, y: 40, dir: -1, label: '骨粉里浮起一缕残魂' },
+        { t: 'say', li: [6], label: '「一巴掌就把道爷这副骨头打成了齑粉。」' },
+        { t: 'say', li: [7], label: '（模样身形，跟廊下那尊石像一模一样。）' },
+        { t: 'act', who: 'wusheng', anim: 'taunt', dir: -1, dur: 0.9, label: '老道一甩袖子' },
+        { t: 'say', li: [8], label: '「道爷便是无生剑宗的创派祖师。」' },
+        { t: 'say', li: [9], label: '（这地方连一块碎瓦都记得自己是怎么碎的。）' },
+        { t: 'say', li: [10], label: '老道絮絮叨叨，说天庭隐瞒灰界' },
+        { t: 'say', li: [11], label: '「灰界生物修炼得道，便叫灰仙。」' },
+        { t: 'say', li: [12], label: '（这笔账，往后再算。）' },
+        { t: 'say', li: [13], label: '界外还有界，别把这一界当全了' },
+        { t: 'actor', who: 'wusheng', show: false, label: '残魂散了' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他往府邸深处去了' },
+        { t: 'say', li: [14], label: '（要过去，得从积鳞空境的深渊里走。）' },
+        { t: 'cam', dx: 12, dy: 0, dur: 1.3, label: '镜头跟着他往深处' },
+        { t: 'fade', from: 0, to: 1, dur: 1.2, label: '收场' }
+      ]
+    },
+    shijin: {
+      canon: '仙界篇·积鳞空境深渊：下探近千丈，崖台上散着数十具枯骨，一脚踩下去骨粉混着幽绿磷火。'
+        + '他把枯骨扫落崖下，三道光落台——蟹道人、金童、白玉貔貅。他还要往更深处闭关，'
+        + '三日后崖壁被撞开，太乙境噬金仙挤了进来；五彩晶矛破空，金童横身挡在他前面。'
+        + '开场十四句读 MAP_STORIES.shijin，收尾七句读 shijin_out。',
+      title: '积鳞空境 · 深渊崖台',
+      opaque: '#12140f',
+      tone: 'night',
+      zones: SJ_ZONES,
+      actors: [
+        { id: 'hanli',  x: -170, y: 126, dir: 1,  spr: 'hanli',    scale: 2.30, show: true },
+        { id: 'xie',    x: -30,  y: 100, dir: -1, spr: 'daoshi',   scale: 2.20, show: true },
+        { id: 'jintong', x: 90,  y: 108, dir: -1, spr: 'jintongzi', scale: 1.90, show: true },
+        { id: 'shijin', x: 130,  y: -10, dir: -1, spr: 'shijin',   scale: 5.00, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.2, label: '深渊崖台' },
+        { t: 'weather', kind: 'mist', speed: 0.7, label: '磷火飘起来' },
+        { t: 'say', li: [0], label: '下探近千丈，台上散着数十具枯骨' },
+        { t: 'act', who: 'hanli', anim: 'wipe', dir: 1, dur: 1.2, label: '挥袖把枯骨扫落崖下' },
+        { t: 'zone', name: '崖台枯骨', a: 0.25, label: '枯骨滚下崖去' },
+        { t: 'say', li: [1], label: '三道光同时落在台上' },
+        { t: 'say', li: [2], label: '「好重的煞气……」' },
+        { t: 'say', li: [3], label: '「大叔，这里是……」' },
+        { t: 'say', li: [4], label: '（煞气到了这里，他们还顶得住。）' },
+        { t: 'say', li: [5], label: '「你们暂且留在这里，我还要往更深处闭关。」' },
+        { t: 'say', li: [6], label: '「上面交给我们。」' },
+        { t: 'act', who: 'hanli', anim: 'step', dir: -1, dur: 1.0, label: '他往下去了' },
+        { t: 'say', li: [7], label: '崖台上的磷火，一盏一盏自己亮起来' },
+        { t: 'say', li: [8], label: '三日后，深渊上方传来一声闷响' },
+        { t: 'zone', name: '煞气', glow: 0.5, label: '崖壁被撞开' },
+        { t: 'actor', who: 'shijin', show: true, x: 130, y: -10, dir: -1, label: '一只金色的东西挤了进来' },
+        { t: 'act', who: 'shijin', anim: 'taunt', dir: -1, dur: 1.0, label: '六足，前肢像钢矛' },
+        { t: 'say', li: [9], label: '太乙境噬金仙' },
+        { t: 'say', li: [10], label: '（它怎么会追到这里。）' },
+        { t: 'say', li: [11], label: '「大叔——！」' },
+        { t: 'walk', who: 'jintong', to: [-10, 118], speed: 130, dur: 1.1, label: '金童横身挡在他前面' },
+        { t: 'say', li: [12], label: '一道五彩晶矛破空而至' },
+        { t: 'say', li: [13], label: '（不能让它近身。真言宝轮——定。）' },
+        { t: 'act', who: 'hanli', anim: 'seal', dir: 1, dur: 1.2, hold: true, label: '真言宝轮' },
+        { t: 'cam', dx: -12, dy: -6, dur: 1.2, label: '镜头推向那只甲壳' },
+        { t: 'fade', from: 0, to: 1, dur: 1.2, label: '收场' }
+      ]
+    },
+    shijin_out: {
+      canon: '仙界篇·深渊收尾：神念囚笼崩碎，他自己神识也见了底；蟹道人刀尖朝天一记「旱地升雷」，'
+        + '把整条深渊照成金色，「斩霆只出得了这一刀」。金色甲壳从里面裂开，噬金仙栽进煞气里。'
+        + '金童从血里爬出来，肩上那个洞还在冒光。七句读 shijin_out。',
+      title: '积鳞空境 · 旱地升雷',
+      opaque: '#12140f',
+      tone: 'night',
+      zones: SJ_ZONES,
+      actors: [
+        { id: 'hanli',  x: -190, y: 126, dir: 1,  spr: 'hanli',     scale: 2.30, show: true },
+        { id: 'xie',    x: -40,  y: 96,  dir: -1, spr: 'daoshi',    scale: 2.20, show: true },
+        { id: 'jintong', x: 90,  y: 112, dir: -1, spr: 'jintongzi', scale: 1.90, show: true },
+        { id: 'shijin', x: 120,  y: -10, dir: -1, spr: 'shijin',    scale: 5.00, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '神念囚笼崩碎' },
+        { t: 'weather', kind: 'mist', speed: 0.8, label: '煞气翻涌' },
+        { t: 'say', li: [0], label: '他自己的神识也见了底' },
+        { t: 'act', who: 'xie', anim: 'thrust', dir: -1, dur: 1.2, label: '刀尖朝天' },
+        { t: 'zone', name: '煞气', glow: 0.8, label: '一记「旱地升雷」从谷底升起' },
+        { t: 'say', li: [1], label: '把整条深渊照成金色' },
+        { t: 'say', li: [2], label: '「斩霆只出得了这一刀。」' },
+        { t: 'say', li: [3], label: '（够了。金童已经钻进去了。）' },
+        { t: 'act', who: 'shijin', anim: 'writhe', dir: -1, dur: 1.3, label: '金色甲壳从里面裂开' },
+        { t: 'say', li: [4], label: '噬金仙一声长啸，栽进煞气里' },
+        { t: 'actor', who: 'shijin', show: false, label: '栽下去了' },
+        { t: 'say', li: [5], label: '（太乙后期。它还差半步。）' },
+        { t: 'walk', who: 'jintong', to: [20, 126], speed: 80, dur: 1.2, label: '金童从血里爬出来' },
+        { t: 'say', li: [6], label: '肩上那个洞还在冒光' },
+        { t: 'cam', dx: 10, dy: 6, dur: 1.3, label: '镜头落到崖边' },
+        { t: 'fade', from: 0, to: 1, dur: 1.2, label: '收场' }
+      ]
+    },
     wagang: {
       canon: '第一卷·入修仙界（第126~128章：韩立在太南山脚树林用暖阳宝玉拔完寒毒；村口遇枯崖山万家的白衣少年万小山，对方自来熟求同行；一路套问境界/寿元/散修与世家；万小山报出自己的家当把韩立听得脸白；少年抛通音符，怪坡白雾裂开一条小路。此处韩立尚不知身上令牌是升仙令——那是第141章《青溪笔录》才揭出的事）',
       title: '太南山下 · 怪坡',
@@ -10807,6 +11099,8 @@
     stages: function () { return STAGES; },
     zones: function (id) { return (STAGES[id] && STAGES[id].zones) || []; },
     steps: function (id) { return (STAGES[id] && STAGES[id].steps) || []; },
+    // 这张图是否有「剧情同款战斗背板」。game.js 只有拿到 true 才把战斗底图换成剧情 zones。
+    battleScenery: function (id) { return !!(STAGES[id] && STAGES[id].battleScenery); },
     start: start,
     replay: replay,
     stop: stop,
@@ -10819,7 +11113,7 @@
     // 剧情布景战斗背板：把 zones 直接画进主画布（世界坐标系，主画布已 translate 到世界）。
     // 用于「剧情演完紧接着战斗」的图（battleScenery: true）：战斗不再打在地图原生地形上，
     // 而是沿用剧情动画里的同一片布景 —— 该小范围战斗的就小地图，按原著口径。
-    drawBattleScene: function (tc, mapId) {
+    drawBattleScene: function (tc, mapId, vw, vh) {
       var st = STAGES[mapId];
       if (!st || !st.battleScenery || !tc) return false;
       var o = battleOrigin[mapId];
@@ -10833,6 +11127,15 @@
       }
       var saved = ctx; ctx = tc;
       try {
+        // 剧情布景自带底色（st.opaque）：战斗背板先铺同一层底，否则地图原生亮纸会从
+        // 布景缝里透上来，上半屏亮、下半屏暗，比切图还难看。
+        var g3 = G();
+        var fw = +vw || (tc.canvas ? tc.canvas.width : 480);
+        var fh = +vh || (tc.canvas ? tc.canvas.height : 864);
+        if (st.opaque) {
+          tc.fillStyle = typeof st.opaque === 'string' ? st.opaque : '#ddd6c3';
+          tc.fillRect((g3 ? g3.cam.x : 0) - 8, (g3 ? g3.cam.y : 0) - 8, fw + 16, fh + 16);
+        }
         for (var i = 0; i < st.zones.length; i++) {
           var z = st.zones[i];
           drawZone(z, o.x + z.x, o.y + z.y);
@@ -12392,7 +12695,7 @@
       // 水墨天幕（bianjie 场四 / outro）：暮色或夜色 + 三层远山 + 薄云 + 月。
       // 没有它，草原就是一块平涂的绿板子 —— 「氛围」全靠天幕与雾把纵深拉开。
       var inkNight = z.mode === 'night';
-      var pclock0 = P.clock || 0;
+      var pclock0 = (P && P.clock) || 0;
       c.globalAlpha = 1;
       var ikg = c.createLinearGradient(0, y, 0, y + z.h);
       if (inkNight) {
@@ -12474,7 +12777,7 @@
     } else if (z.kind === 'bloodpool') {
       // 血水洼（ch781「地面已经被血水淹没」）：暗红水面 + 灯焰的青色倒影。
       var bpA = z.a == null ? 1 : clamp(+z.a, 0, 1);
-      var bpc = P.clock || 0;
+      var bpc = (P && P.clock) || 0;
       c.globalAlpha = 0.82 * bpA;
       var bpG = c.createLinearGradient(0, y, 0, y + z.h);
       bpG.addColorStop(0, 'rgba(58,16,18,.94)');
@@ -12518,7 +12821,7 @@
       // 九朵灯焰汇成的一团青焰 / 圣禽溃散的青光：加色光晕 + 放射光丝。
       var sbA0 = z.a == null ? 0 : clamp(+z.a, 0, 1);
       if (sbA0 > 0.01) {
-        var sbc = P.clock || 0;
+        var sbc = (P && P.clock) || 0;
         var sbA = sbA0 * (0.66 + Math.abs(Math.sin(sbc * 2.1)) * 0.34);
         c.save();
         c.globalCompositeOperation = 'lighter';
