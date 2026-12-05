@@ -12487,6 +12487,10 @@
 
   var P = null;
   var cv = null, ctx = null, styleEl = null, raf = 0, lastT = 0, nextQueued = false;
+  // 布景离屏烘焙：zones 是几十上百次矢量笔画（尤其 stair/ruin 带循环渐变），
+  // 逐帧重画是剧情「卡」的主因。把整片布景按世界坐标一次性画进离屏画布，
+  // 每帧只 blit 可见那一块（与 battleBackdrop 同款思路），性能提一个量级。
+  var zoneCv = null, zoneKey = '', zoneMinX = 0, zoneMinY = 0, zoneScale = 1, zoneDirty = true;
   var fadeToken = 0;   // 收场淡出期间若又开了新剧情，旧定时器不能把新画布一起藏掉
   // 剧情图接战：把开演时的世界原点记下来，战斗背板（drawBattleScene）按同一坐标系画
   var battleOrigin = {};
@@ -12719,11 +12723,13 @@
     var w = (stage && stage.clientWidth) || 480;
     var h = (stage && stage.clientHeight) || 864;
     var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var oldDpr = P.view && P.view.dpr;
     if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     }
     if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     P.view = { w: w, h: h, dpr: dpr };
+    if (oldDpr && oldDpr !== dpr) zoneDirty = true;   // 分辨率变了，离屏布景要按新密度重烘
     placeSkip();
   }
 
@@ -13369,6 +13375,7 @@
         if (s.hole != null) zn.hole = s.hole;
         if (s.show != null) zn.hidden = !s.show;
       }
+      zoneDirty = true;   // zone 改过样式，重烘离屏布景
       next();
     } else if (s.t === 'duel') {
       duelStart(s);
@@ -13602,14 +13609,75 @@
   function sx(x, g) { return P.origin.x + x - g.cam.x; }
   function sy(y, g) { return P.origin.y + y - g.cam.y; }
 
-  function drawZones(g) {
+  // 把整片 zones 烘焙成离屏画布（世界坐标）。zone 步改过 lit/glow/hidden 之类会置脏重建；
+  // 相机只在 blit 时做平移，所以相机动得再快也不用逐帧重画那几十个矢量 zone。
+  function ensureZoneCache() {
+    if (!P || !P.view) { zoneDirty = true; return; }
+    var g = G();
+    if (!g) { zoneDirty = true; return; }
+    var dpr = P.view.dpr || 1;
+    var scale = zoneScale = clamp(dpr, 1, 2);
+    // 关键字段：换图 / 换皮 / 分辨率变化都得重烘（换皮走的是 drawZone 里的皮肤分支）
+    var key = P.mapId + '|' + (window.SKIN_INK ? 'ink' : 'paper') + '|' + scale;
+    // zone 步只改样式不改结构，用「隐藏位图 + 步进」作粗粒度脏标：更稳，代价是偶尔多烘一次
+    if (zoneCv && !zoneDirty && zoneKey === key) return;
+    zoneDirty = false;
+    zoneKey = key;
+    // 世界坐标：剧情层 drawZone 收的是 sx/sy = origin - baseCam(±FRAME_LIFT) + zone 坐标
+    var OX = P.origin.x - P.baseCam.x;
+    var OY = P.origin.y - P.baseCam.y - FRAME_LIFT;
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     for (var i = 0; i < P.zones.length; i++) {
       var z = P.zones[i];
-      if (z.hidden) continue;                       // zone 步可以中途藏起 / 放出某一块
-      var x = sx(z.x, g), y = sy(z.y, g);
-      if (x + z.w < -40 || y + z.h < -40 || x > P.view.w + 40 || y > P.view.h + 40) continue;
-      drawZone(z, x, y);
+      if (z.hidden) continue;
+      var zx = OX + z.x, zy = OY + z.y;
+      if (zx < minX) minX = zx;
+      if (zy < minY) minY = zy;
+      if (zx + z.w > maxX) maxX = zx + z.w;
+      if (zy + z.h > maxY) maxY = zy + z.h;
     }
+    var pad = 80;   // 屋顶出檐 / 树冠 / 光晕常画出 z.w·z.h 外一点，留一圈余量防裁边
+    minX -= pad; minY -= pad; maxX += pad; maxY += pad;
+    var cw = Math.max(2, Math.ceil(maxX - minX));
+    var ch = Math.max(2, Math.ceil(maxY - minY));
+    // 兜底：离屏画布太大吃内存 / 触移动端纹理上限（约 8k），退回逐帧直画，保证不崩不卡
+    if (cw * scale > 8192 || ch * scale > 8192) { zoneCv = null; zoneMinX = minX; zoneMinY = minY; return; }
+    if (!zoneCv || zoneCv.width !== Math.ceil(cw * scale) || zoneCv.height !== Math.ceil(ch * scale)) {
+      zoneCv = document.createElement('canvas');
+      zoneCv.width = Math.ceil(cw * scale);
+      zoneCv.height = Math.ceil(ch * scale);
+    }
+    zoneMinX = minX; zoneMinY = minY;
+    var g2 = zoneCv.getContext('2d');
+    g2.setTransform(scale, 0, 0, scale, -minX * scale, -minY * scale);
+    g2.clearRect(minX, minY, cw, ch);
+    var saved = ctx; ctx = g2;
+    try {
+      for (var j = 0; j < P.zones.length; j++) {
+        var z2 = P.zones[j];
+        if (z2.hidden) continue;
+        drawZone(z2, OX + z2.x, OY + z2.y);
+      }
+    } finally { ctx = saved; }
+  }
+
+  function drawZones(g) {
+    ensureZoneCache();
+    if (!zoneCv) {   // 兜底：烘失败时退回逐帧直画（视觉不变，只慢）
+      for (var i = 0; i < P.zones.length; i++) {
+        var z = P.zones[i];
+        if (z.hidden) continue;
+        var x = sx(z.x, g), y = sy(z.y, g);
+        if (x + z.w < -40 || y + z.h < -40 || x > P.view.w + 40 || y > P.view.h + 40) continue;
+        drawZone(z, x, y);
+      }
+      return;
+    }
+    // blit 可见那一块：源区用世界坐标换到离屏像素，目标区用逻辑坐标（ctx 已带 dpr 变换）
+    var srcX = (P.cam.x - zoneMinX) * zoneScale;
+    var srcY = (P.cam.y - zoneMinY) * zoneScale;
+    ctx.drawImage(zoneCv, srcX, srcY, P.view.w * zoneScale, P.view.h * zoneScale,
+      0, 0, P.view.w, P.view.h);
   }
 
   // 手持光源在场景里的照度：月光石一出，整间石屋要「亮起来」（ch364「屋内变得
@@ -19065,14 +19133,26 @@
       var cw = baseW * sc, ch = baseH * sc;
       var K = clamp(ch / 34, 0.42, 1);
       var oy = (ACT_DROP[a.act] || 0) * K;
-      var footY = y + ch / 2 + oy;
+      // 待机呼吸：站定且没在演动作时，极轻地起伏（人不是蜡像）；移动/做动作时不加，避免走路发飘
+      var idle = (!a.moving && !a.act && !a.ghost) ? Math.sin((P.clock || 0) * 2.4 + a.x * 0.09) * 1.3 * K : 0;
+      var footY = y + ch / 2 + oy + idle;
+      // 地面软影：让小人「落在地上」而不是浮在半空；影子贴地不随呼吸起伏
+      if (!a.ghost) {
+        ctx.save();
+        ctx.globalAlpha = 0.15;
+        ctx.fillStyle = 'rgba(14,11,9,1)';
+        ctx.beginPath();
+        ctx.ellipse(x, y + ch / 2 + oy, cw * 0.33, 3.1 * K, 0, 0, 6.283);
+        ctx.fill();
+        ctx.restore();
+      }
       if (c) {
         // ghost：元神 / 幽影。半透明 + 极轻的上下浮动，不当作活人站着。
         var gop = a.ghost ? 0.40 : 0.96;
         var gy = a.ghost ? Math.sin((P.clock || 0) * 1.7 + a.x * 0.05) * 1.5 : 0;
         ctx.save();
         ctx.globalAlpha = gop;
-        ctx.translate(x, y + ch / 2 + oy + gy);
+        ctx.translate(x, footY + gy);
         if (dir < 0) ctx.scale(-1, 1);
         // rot：绕脚底锚点旋转。精灵只有站姿，不转就演不出「趴在溪边」；
         // 配合 writhe 的贴地痉挛线，才像毒发倒地，而不是站着发抖。
@@ -19083,7 +19163,7 @@
           ctx.save();
           ctx.globalAlpha = 0.16;
           ctx.strokeStyle = 'rgba(196,214,222,.95)';
-          ctx.beginPath(); ctx.ellipse(x, y + ch / 2 + oy + gy, cw * 0.6, 3, 0, 0, 6.283); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(x, footY + gy, cw * 0.6, 3, 0, 0, 6.283); ctx.stroke();
           ctx.restore();
         }
       }
@@ -19984,9 +20064,14 @@
     }
   };
 
+  // 一次性手势加缓动（先慢后快再收，不僵硬）；循环式（摆手/吐纳/火焰）与内部已缓动的
+  // （挥剑/前刺/火弹/抛掷/抹汗）保持原样，避免把正弦循环的节奏或二次缓动一起改坏。
+  var ACT_EASE = { bow: 1, point: 1, gaze: 1, beckon: 1, fist: 1, taunt: 1, nod: 1, climb: 1, lift: 1, kneel: 1, sit: 1, sneak: 1, palm: 1, seal: 1, block: 1, guard: 1, drink: 1, read: 1, pulse: 1, fall: 1 };
+
   function drawAct(x, y, a, h) {
     var fn = ACTS[a.act];
-    var k = clamp((a.actT || 0) / (a.actDur || 0.6), 0, 1);
+    var raw = clamp((a.actT || 0) / (a.actDur || 0.6), 0, 1);
+    var k = ACT_EASE[a.act] ? ease(raw) : raw;
     var dir = a.dir < 0 ? -1 : 1;
     // 动作库按「34px 人高」写偏移；实际精灵只有 20~24px。
     // 统一缩到脚底基准，动作线才不会飘到人物头顶上去。
@@ -20248,6 +20333,7 @@
     g.dialogLines = null; g.dialogEnd = null; g.dialogId = null; g.dialogIdx = 0;
     g.dialogSynced = false; g.dialogIsChoice = false;
     if (!mount()) { P.active = false; if (onDone) onDone('nomount'); return false; }
+    zoneCv = null; zoneKey = ''; zoneDirty = true;   // 新开一场，作废上一场的离屏布景
     applyHero(); applyCam(); draw();
     nextQueued = false; lastT = 0;
     enterStep(0);
