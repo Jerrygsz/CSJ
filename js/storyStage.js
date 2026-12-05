@@ -1135,6 +1135,49 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.26, top: '42,56,72', bot: '12,14,18', name: '劫云压原' }
   ];
 
+  // 灵界·天渊城头：大乘庆典，红绸从城门铺到议事厅；城头红绸旗、石灯、观礼的人。
+  // 开场五句读 MAP_STORIES.dashengdian，收尾四句读 dashengdian_out。
+  var DSD_ZONES = [
+    { kind: 'paved',    x: -420, y: -378, w: 1000, h: 1060, speed: 0.97, name: '天渊城头石坪' },
+    { kind: 'rampart',  x: -420, y: -340, w: 1000, h: 360,  gate: true, gw: 150, name: '天渊城头' },
+    { kind: 'banner',   x: -330, y: -150, w: 48,   h: 170,  red: true, name: '庆典红绸旗·一' },
+    { kind: 'banner',   x: -256, y: -142, w: 44,   h: 160,  red: true, name: '庆典红绸旗·二' },
+    { kind: 'banner',   x: 208,  y: -150, w: 48,   h: 170,  red: true, name: '庆典红绸旗·三' },
+    { kind: 'banner',   x: 276,  y: -142, w: 44,   h: 160,  red: true, name: '庆典红绸旗·四' },
+    { kind: 'stonelamp', x: -200, y: -58, w: 36,   h: 72,   name: '城头石灯·左' },
+    { kind: 'stonelamp', x: 180,  y: -58, w: 36,   h: 72,   name: '城头石灯·右' },
+    { kind: 'mist',     x: -420, y: -20,  w: 1000, h: 170,  tint: '214,196,176', a: 0.06, name: '城头浮尘' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.22, top: '96,74,60', bot: '18,14,12', name: '庆典暮色' }
+  ];
+
+  // 魔界·始印之地：一口倒扣的井，井底封印阵正在往回缩（螟虫之母在吃阵）。
+  // 开场六句读 MAP_STORIES.shiyin，收尾五句读 shiyin_out。
+  var SY_ZONES = [
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, name: '始印之地岩底' },
+    { kind: 'cliff',    x: -420, y: -320, w: 200,  h: 430,  name: '井壁·左' },
+    { kind: 'cliff',    x: 220,  y: -320, w: 200,  h: 430,  name: '井壁·右' },
+    { kind: 'pitfall',  x: -170, y: 40,   w: 340,  h: 180,  lit: 1, name: '倒扣的井口' },
+    { kind: 'array',    x: -210, y: 20,   w: 420,  h: 220,  lit: 0.65, name: '螟母封印阵' },
+    { kind: 'sealpillar', x: -276, y: -80, w: 44,  h: 170,  name: '封印柱·左' },
+    { kind: 'sealpillar', x: 232,  y: -80, w: 44,  h: 170,  name: '封印柱·右' },
+    { kind: 'mist',     x: -420, y: -40,  w: 1000, h: 220,  tint: '132,168,150', a: 0.16, name: '井底魔雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.38, top: '30,42,36', bot: '8,10,9', name: '边荒无天' }
+  ];
+
+  // 灵界·灵族圣城：灵王的殿里没有阶，只有一池水；水面浮着两枚雷霄符的影子。
+  // 开场五句读 MAP_STORIES.lingzu。
+  var LZ_ZONES = [
+    { kind: 'jadefloor', x: -420, y: -378, w: 1000, h: 1060, name: '灵王殿玉地面' },
+    { kind: 'jadehall',  x: -420, y: -360, w: 1000, h: 430,  name: '灵王殿' },
+
+    { kind: 'pillar',    x: -310, y: -260, w: 46,   h: 310,  name: '玉柱·左' },
+    { kind: 'pillar',    x: 264,  y: -260, w: 46,   h: 310,  name: '玉柱·右' },
+    { kind: 'spiritpool', x: -150, y: 70,  w: 300,  h: 150,  name: '灵池' },
+    { kind: 'spiritburst', x: -96, y: 58,  w: 120,  h: 90,   a: 0.22, name: '雷霄符影·一' },
+    { kind: 'spiritburst', x: 6,   y: 64,  w: 110,  h: 84,   a: 0.18, name: '雷霄符影·二' },
+    { kind: 'mist',      x: -420, y: 0,    w: 1000, h: 200,  tint: '208,240,232', a: 0.12, name: '殿中灵雾' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -4941,6 +4984,153 @@
         { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, dur: 1.4, hold: true, label: '真元沉成一片海' },
         { t: 'say', li: [5], label: '大乘' },
         { t: 'cam', dx: 8, dy: -6, dur: 1.1, label: '镜头拉开' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    dashengdian: {
+      canon: '原著灵界篇（2469 岁，V11：出关回天渊城，办大乘庆典；红绸从城门一直铺到议事厅，'
+        + '灵界各族都派人来，来的人里有一半不是来道贺的；夜叉族黑枭王上前一步，'
+        + '「新晋大乘？我来试试这「大乘」二字，是不是写错了」）。开场五句直接读 MAP_STORIES.dashengdian。',
+      title: '天渊城头 · 大乘圣典',
+      opaque: '#1a1512',
+      tone: 'dusk',
+      zones: DSD_ZONES,
+      actors: [
+        { id: 'hanli',   x: -150, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'heixiao', x: 96,   y: 112, dir: -1, spr: 'yecha',  scale: 2.95, show: false },
+        { id: 'guest1',  x: -212, y: 116, dir: 1,  spr: 'nvxiu',  scale: 2.20, show: true },
+        { id: 'guest2',  x: 200,  y: 116, dir: -1, spr: 'hermit', scale: 2.20, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '天渊城头 · 红绸' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '庆典这日没风' },
+        { t: 'say', li: [0], label: '红绸从城门铺到议事厅' },
+        { t: 'cam', dx: 10, dy: -6, dur: 1.0, label: '镜头扫过城头红绸' },
+        { t: 'say', li: [1], label: '摆出来是给人看的' },
+        { t: 'actor', who: 'heixiao', show: true, x: 96, y: 112, dir: -1, label: '夜叉族黑枭王出列' },
+        { t: 'walk', who: 'heixiao', to: [10, 112], speed: 42, dur: 1.0, label: '他上前一步' },
+        { t: 'say', li: [2], label: '连客套都省了' },
+        { t: 'say', li: [3], label: '新晋大乘？我来试试这两个字' },
+        { t: 'say', li: [4], label: '他先动的手。那就好办' },
+        { t: 'cam', dx: 8, dy: -4, dur: 1.0, label: '镜头收到两人之间' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    dashengdian_out: {
+      canon: '原著灵界篇（2469 岁，V11：三招，黑枭王的护体神光碎了两次，第三次没敢再用，'
+        + '只余一句「……受教」；韩立重创他而未杀——庆典不是战场，这一手是给整个灵界看的）。'
+        + '收尾四句直接读 MAP_STORIES.dashengdian_out。',
+      title: '天渊城头 · 三招',
+      opaque: '#1a1512',
+      tone: 'dusk',
+      zones: DSD_ZONES,
+      actors: [
+        { id: 'hanli',   x: -150, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'heixiao', x: 10,   y: 112, dir: -1, spr: 'yecha',  scale: 2.95, show: true },
+        { id: 'guest1',  x: -212, y: 116, dir: 1,  spr: 'nvxiu',  scale: 2.20, show: true },
+        { id: 'guest2',  x: 200,  y: 116, dir: -1, spr: 'hermit', scale: 2.20, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '城头 · 三招之后' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '红绸还在响' },
+        { t: 'say', li: [0], label: '三招，护体神光碎了两次' },
+        { t: 'cam', dx: 8, dy: -3, dur: 0.9, label: '镜头往两人之间推' },
+        { t: 'act', who: 'heixiao', anim: 'writhe', dir: -1, dur: 0.9, label: '第三次他没敢再用' },
+        { t: 'act', who: 'guest2', anim: 'gaze', dir: -1, dur: 1.0, label: '观礼的人都没出声' },
+        { t: 'say', li: [1], label: '……受教' },
+        { t: 'say', li: [2], label: '重创，却没杀' },
+        { t: 'cam', dx: -6, dy: -2, dur: 0.9, label: '镜头退回城头' },
+        { t: 'say', li: [3], label: '这一手给出去，往后省很多麻烦' },
+        { t: 'cam', dx: 8, dy: -5, dur: 1.0, label: '镜头收到城头' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    shiyin: {
+      canon: '原著灵界篇（2469 岁，V11：魔族为加固螟虫之母的封印，反被螟母吞了阵眼，'
+        + '莫简离与敖啸都被困在始印之地；始印之地是一口倒扣的井，井底法阵正往回缩；'
+        + '仙界使者何康出面，要开这道锁得有人先替阵眼挨一记）。开场六句直接读 MAP_STORIES.shiyin。',
+      title: '始印之地 · 倒扣的井',
+      opaque: '#0c100c',
+      tone: 'cave',
+      zones: SY_ZONES,
+      actors: [
+        { id: 'hanli',    x: -170, y: 118, dir: 1,  spr: 'hanli',    scale: 2.30, show: true },
+        { id: 'mojianli', x: -20,  y: 112, dir: 1,  spr: 'hermit',   scale: 2.35, show: false },
+        { id: 'aoxiao',   x: 50,   y: 108, dir: 1,  spr: 'aoxiao',   scale: 2.60, show: false },
+        { id: 'hekang',   x: 126,  y: 106, dir: -1, spr: 'hermit',   scale: 2.45, show: false },
+        { id: 'mingchong', x: 88,  y: 104, dir: -1, spr: 'mingchong', scale: 3.60, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '魔界边荒 · 始印之地' },
+        { t: 'weather', kind: 'mist', speed: 0.85, label: '边荒没有天' },
+        { t: 'say', li: [0], label: '一口倒扣的井，法阵正在往回缩' },
+        { t: 'actor', who: 'mojianli', show: true, x: -20, y: 112, dir: 1, label: '莫简离被困在阵里' },
+        { t: 'actor', who: 'aoxiao', show: true, x: 50, y: 108, dir: 1, label: '敖啸也在里头' },
+        { t: 'say', li: [1], label: '这道锁，本是我们加固上去的' },
+        { t: 'say', li: [2], label: '螟虫之母在吸封印，它是在吃阵' },
+        { t: 'actor', who: 'hekang', show: true, x: 126, y: 106, dir: -1, label: '青袍老者从阵纹里走出来' },
+        { t: 'say', li: [3], label: '一身仙气不与魔气冲' },
+        { t: 'say', li: [4], label: '要开这道锁，得有人先替阵眼挨一记' },
+        { t: 'say', li: [5], label: '这笔账算得过来' },
+        { t: 'cam', dx: 10, dy: -6, dur: 1.0, label: '镜头压到井口' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    shiyin_out: {
+      canon: '原著灵界篇（2469 岁，V11：螟母元神被银纱女子从躯壳里拖出，何康一剑落下，'
+        + '井底的阵松了；出井时宝花站在雾里，紫灵站得更远，只摇了摇头——她修的是大道，不是他这条路）。'
+        + '收尾五句直接读 MAP_STORIES.shiyin_out。',
+      title: '始印之地 · 始印已开',
+      opaque: '#0c100c',
+      tone: 'cave',
+      zones: SY_ZONES,
+      actors: [
+        { id: 'hanli',    x: -170, y: 118, dir: 1,  spr: 'hanli',    scale: 2.30, show: true },
+        { id: 'mojianli', x: -100, y: 112, dir: 1,  spr: 'hermit',   scale: 2.35, show: true },
+        { id: 'aoxiao',   x: -40,  y: 108, dir: 1,  spr: 'aoxiao',   scale: 2.60, show: true },
+        { id: 'mingchong', x: 30,  y: 104, dir: -1, spr: 'mingchong', scale: 3.60, show: true },
+        { id: 'hekang',   x: 100,  y: 106, dir: -1, spr: 'hermit',   scale: 2.45, show: true },
+        { id: 'baohua',   x: 160,  y: 110, dir: -1, spr: 'baohua',   scale: 2.55, show: false },
+        { id: 'ziling',   x: 212,  y: 120, dir: -1, spr: 'ziling',   scale: 2.20, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '始印之地 · 阵松了' },
+        { t: 'weather', kind: 'mist', speed: 0.82, label: '井底魔雾未散' },
+        { t: 'say', li: [0], label: '螟母元神被拖出躯壳，何康一剑落下' },
+        { t: 'act', who: 'hekang', anim: 'slash', dir: -1, dur: 0.9, label: '何康那一剑' },
+        { t: 'act', who: 'mingchong', anim: 'fall', dir: -1, dur: 0.8, hold: true, label: '螟母的躯壳倒了' },
+        { t: 'actor', who: 'mingchong', rot: 1.55, label: '元神出壳' },
+        { t: 'say', li: [1], label: '我这条命——' },
+        { t: 'say', li: [2], label: '走。外头还有人等着' },
+        { t: 'actor', who: 'baohua', show: true, x: 160, y: 110, dir: -1, label: '宝花站在雾里' },
+        { t: 'actor', who: 'ziling', show: true, x: 212, y: 120, dir: -1, label: '紫灵站在更远的地方' },
+        { t: 'say', li: [3], label: '紫灵只摇了摇头' },
+        { t: 'say', li: [4], label: '她修的是大道，不是我这条路' },
+        { t: 'cam', dx: 10, dy: -5, dur: 1.1, label: '镜头收到井口外' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    lingzu: {
+      canon: '原著灵界篇（2470 岁：为救敖啸的天劫，去灵族向灵王求三清雷霄符；'
+        + '灵王的价码是光阴之丝——一缕丝换一枚符，丝要小修罗界的修罗蛛晶核才炼得出来；'
+        + '「那里的修罗蛛，比魔界的圣祖更不讲道理」）。开场五句直接读 MAP_STORIES.lingzu。',
+      title: '灵族圣城 · 灵王殿',
+      opaque: '#101a18',
+      tone: 'none',
+      zones: LZ_ZONES,
+      actors: [
+        { id: 'hanli',   x: -170, y: 118, dir: 1, spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'lingwang', x: 60,  y: 112, dir: -1, spr: 'hermit', scale: 2.55, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '灵族圣城 · 灵王殿' },
+        { t: 'say', li: [0], label: '灵族不设王座，只有一池灵水' },
+        { t: 'actor', who: 'lingwang', show: true, x: 60, y: 112, dir: -1, label: '灵王坐在池边' },
+        { t: 'say', li: [1], label: '三清雷霄符，我这里有两枚' },
+        { t: 'say', li: [2], label: '一缕丝换一枚符，可天劫等不了这么久' },
+        { t: 'say', li: [3], label: '他答得很快：小修罗界，他自己去' },
+        { t: 'say', li: [4], label: '那里的修罗蛛，比圣祖更不讲道理' },
+        { t: 'cam', dx: 8, dy: -5, dur: 1.0, label: '镜头收到池面' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
