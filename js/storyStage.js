@@ -1802,6 +1802,56 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.26, top: '48,40,26', bot: '10,9,8', name: '殿前暗' }
   ];
 
+  // 仙界·九元城地下：金光雷柱在鬼物当中轰开一条数十丈通道，通道尽头墙上是一张巨大鬼脸——
+  // 头戴古怪冠冕、前后珠玉垂帘，血口上下各有两对尖锐犬齿，牙缝间闪着点点金光，
+  // 那光其实是一柄柄带雷光的金色小剑。鬼灵子在里面等着他。
+  // 开场十三句读 MAP_STORIES.jiuyuan，收尾三句读 jiuyuan_out。
+  var JY2_ZONES = [
+    { kind: 'cavefloor', x: -420, y: -378, w: 1100, h: 1060, name: '九元城地下' },
+    { kind: 'cavern',   x: -420, y: -378, w: 1100, h: 400,  name: '地下穹顶' },
+    { kind: 'wall',     x: 60,   y: -330, w: 420,  h: 320,  name: '刻着鬼脸的墙' },
+    { kind: 'skeleton', x: -330, y: 130, w: 150,  h: 70,   name: '鬼物残骨·左' },
+    { kind: 'skeleton', x: 30,   y: 180, w: 170,  h: 76,   name: '鬼物残骨·右' },
+    { kind: 'stele',    x: -260, y: -60, w: 58,   h: 180,  name: '残碑' },
+    { kind: 'candle',   x: -160, y: 40,  w: 30,   h: 56,   name: '鬼火·一' },
+    { kind: 'candle',   x: 180,  y: 30,  w: 30,   h: 56,   name: '鬼火·二' },
+    { kind: 'mist',     x: -420, y: -60, w: 1100, h: 380,  tint: '128,86,168', a: 0.26, name: '阴煞紫雾' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.40, top: '40,28,58', bot: '8,6,12', name: '地下阴黑' }
+  ];
+
+  // 仙界·再见妙法：凉亭外方圆百里被灵域封成冰雪世界，地面厚冰，寒冰尖锥冲天而起，
+  // 参天古木冻成冰晶崩碎，让出一条通道；绿衫女子端坐莲花水晶王座一路前冲而至。
+  // 开场十句读 MAP_STORIES.zaimiao，收尾三句读 zaimiao_out。
+  var ZM2_ZONES = [
+    { kind: 'paved',    x: -420, y: -760, w: 1100, h: 1440, jade: true, name: '冰封大地' },
+    { kind: 'icestatue', x: -330, y: -120, w: 100, h: 340,  a: 1,   name: '寒冰尖锥·一' },
+    { kind: 'icestatue', x: -240, y: -60,  w: 70,  h: 260,  a: 0.85, name: '寒冰尖锥·二' },
+    { kind: 'icestatue', x: 180,  y: -80,  w: 76,  h: 280,  a: 0.85, name: '寒冰尖锥·三' },
+    { kind: 'icestatue', x: 270,  y: -140, w: 90,  h: 330,  a: 0.9, name: '寒冰尖锥·四' },
+    { kind: 'pine',     x: -60, y: -320, w: 170, h: 230,  name: '冻成冰晶的古木' },
+    { kind: 'jadetai',  x: 10,   y: 20,   w: 210,  h: 80,   name: '莲花水晶王座' },
+    { kind: 'rock',     x: -200, y: 130,  w: 140,  h: 60,   name: '冻石·左' },
+    { kind: 'rock',     x: 150,  y: 150,  w: 150,  h: 64,   name: '冻石·右' },
+    { kind: 'mist',     x: -420, y: -140, w: 1100, h: 420,  tint: '206,236,246', a: 0.24, name: '冰雪寒气' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.22, top: '88,124,140', bot: '20,30,38', name: '冰雪冷光' }
+  ];
+
+  // 仙界·斩尸：祭坛上用阴阳双鱼符阵、佛家真言光幕、中层八种宝物的通天光柱、
+  // 虚光锁链刺入地仙之躯的膻中百汇丹田，最后中央双鱼阵才亮起薄薄一层光。
+  // 开场十句读 MAP_STORIES.zhanshi。
+  var ZS_ZONES = [
+    { kind: 'jadehall', x: -420, y: -378, w: 1100, h: 1060, name: '祭坛玉殿' },
+    { kind: 'jadetai',  x: -230, y: -40,  w: 460,  h: 220,  name: '阴阳双鱼符阵' },
+    { kind: 'wardome',  x: -200, y: -300, w: 400,  h: 330,  name: '半球状光幕' },
+    { kind: 'stele',    x: -300, y: -200, w: 56,   h: 190,  name: '环阵符碑·左' },
+    { kind: 'stele',    x: 250,  y: -200, w: 56,   h: 190,  name: '环阵符碑·右' },
+    { kind: 'stonelamp', x: -180, y: -120, w: 36,  h: 72,   name: '符阵灯·左' },
+    { kind: 'stonelamp', x: 150,  y: -120, w: 36,  h: 72,   name: '符阵灯·右' },
+    { kind: 'bones',    x: -90,  y: 60,   w: 180,  h: 60,   name: '地仙之躯' },
+    { kind: 'mist',     x: -420, y: -80,  w: 1100, h: 340,  tint: '232,214,150', a: 0.20, name: '符阵金光' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.30, top: '46,42,28', bot: '10,10,8', name: '殿内暗' }
+  ];
+
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
   // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
@@ -2123,9 +2173,9 @@
         // 收在战斗出生带（cam 0），不是药庐：剧情最后一帧和战斗底图同一机位，
         // 下山这段边走边跟镜，没有淡出也没有跳切。
         { t: 'travel', cam: 0, dur: 4.8, actors: [
-          { who: 'hanli', x: 0, y: 112 },
-          // 墨大夫与张铁先一步下山，走出画面；收尾只留韩立，接战斗单人对面山兽，
-          // 避免剧情末帧三个人、战斗首帧突然只剩一个人。
+          // 韩立往山道深处走半步并缩到 1.7（战斗立绘比例），
+          // 墨大夫与张铁先一步下山、走出画面：收尾只留韩立，且交接不缩身。
+          { who: 'hanli', x: 0, y: 90, scale: 1.7 },
           { who: 'zhangtie', x: -300, y: 112 },
           { who: 'mo', x: -260, y: 110 }
         ], label: '下山回山道' }
@@ -2234,9 +2284,8 @@
         { t: 'act', who: 'zhangtie', anim: 'lift', dir: -1, dur: 1.3, label: '张铁顶水冲练' },
         // 收在战斗出生带（cam 0）：从瀑布沿山路回药庐，边走边跟镜；瓶子留给战斗内 hs_clue。
         { t: 'travel', cam: 0, dur: 3.2, actors: [
-          { who: 'hanli', x: 0, y: 26 },
-          // 张铁留在赤水峰继续顶水练象甲功（原著这一段就是他独自苦练），
-          // 镜头收回药庐时他自然出画，战斗首帧不需要凭空少一个人。
+          // 韩立沿山路回药庐，同时缩到战斗立绘 1.7；张铁留在赤水峰继续顶水练象甲功。
+          { who: 'hanli', x: 0, y: 26, scale: 1.7 },
           { who: 'zhangtie', x: 540, y: 32 }
         ], label: '沿山路回药庐' }
       ]
@@ -7771,6 +7820,175 @@
         { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
       ]
     },
+    jiuyuan: {
+      canon: '仙界篇·九元城地下：灰袍老者献上阎罗之鼎，说是天殇仙域遗迹所得；韩立追问阎罗之府。'
+        + '地下深处金光雷柱轰开一条数十丈通道，尽头墙上是一张巨大鬼脸：古怪冠冕、珠玉垂帘、'
+        + '血口上下四对犬齿，牙缝间的点点金光其实是他自己的青竹蜂云剑。鬼灵子在等着他。'
+        + '开场十三句读 MAP_STORIES.jiuyuan，收尾三句读 jiuyuan_out。',
+      title: '九元城 · 鬼脸墙',
+      opaque: '#140c1c',
+      tone: 'night',
+      zones: JY2_ZONES,
+      actors: [
+        { id: 'hanli', x: -180, y: 132, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        { id: 'laozhe', x: -70,  y: 148, dir: -1, spr: 'cunfu', scale: 2.20, show: true },
+        { id: 'face',  x: 110,   y: -60, dir: -1, spr: 'guiyao', scale: 9.50, show: true },
+        { id: 'gui',   x: 30,    y: 70,  dir: -1, spr: 'guixiu', scale: 2.30, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.3, label: '九元城地下' },
+        { t: 'weather', kind: 'mist', speed: 0.95, label: '阴煞紫雾' },
+        { t: 'act', who: 'laozhe', anim: 'kneel', dir: -1, dur: 1.1, label: '灰袍老者捧着鼎跪下' },
+        { t: 'say', li: [0], label: '「这阎罗之鼎，你是从何处得的？」' },
+        { t: 'say', li: [1], label: '「此鼎是晚辈在天殇仙域的一处遗迹内得到的。」' },
+        { t: 'say', li: [2], label: '（天殇仙域？并没有听说过这个地方。）' },
+        { t: 'say', li: [3], label: '「那是一个小仙域，灵力稀薄，罕有人知晓。」' },
+        { t: 'act', who: 'hanli', anim: 'point', dir: 1, dur: 0.9, label: '韩立指着鼎身铭文' },
+        { t: 'say', li: [4], label: '「我在鼎身的铭文中看到了阎罗之府这个地名。」' },
+        { t: 'say', li: [5], label: '自从上次穿梭时空返回，他四处打探都找不到' },
+        { t: 'say', li: [6], label: '「那里据说靠近九幽阎罗之地。」' },
+        { t: 'zone', name: '阴煞紫雾', a: 0.34, label: '一道金光雷柱迸发' },
+        { t: 'say', li: [7], label: '金光雷柱在鬼物当中轰开一条数十丈的通道' },
+        { t: 'cam', dx: 14, dy: -12, dur: 1.5, label: '镜头顺着通道推上去' },
+        { t: 'say', li: [8], label: '他看清了墙上那张巨大的鬼脸' },
+        { t: 'say', li: [9], label: '血口上下各有两对尖锐犬齿，牙缝间隐约有点点金光' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他眯起眼睛' },
+        { t: 'say', li: [10], label: '（不对。那不是光。）' },
+        { t: 'say', li: [11], label: '那是一柄柄金色小剑，上面还闪着雷光' },
+        { t: 'actor', who: 'gui', show: true, x: 30, y: 70, dir: -1, label: '鬼灵子从牙缝里现身' },
+        { t: 'act', who: 'gui', anim: 'taunt', dir: -1, dur: 1.0, label: '他咧嘴一笑' },
+        { t: 'say', li: [12], label: '「桀桀……正等着你呢。」' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    jiuyuan_out: {
+      canon: '仙界篇·九元城收尾：剑镇判官一记绝杀，地上鬼阵散得像被人踩过的蛛网。'
+        + '手里多了一只鼎，鼎身上的字一个都不认识——可这一次他知道该去哪儿问。'
+        + '身后追来的人比想象中快，还没出九元城，四周的灵气就变了味。收尾三句读 jiuyuan_out。',
+      title: '九元城 · 剑镇判官',
+      opaque: '#140c1c',
+      tone: 'night',
+      zones: JY2_ZONES,
+      actors: [
+        { id: 'hanli', x: -100, y: 132, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        { id: 'face',  x: 110,  y: -60, dir: -1, spr: 'guiyao', scale: 9.50, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '一记绝杀' },
+        { t: 'weather', kind: 'mist', speed: 1.1, label: '紫雾翻卷' },
+        { t: 'act', who: 'hanli', anim: 'thrust', dir: 1, dur: 0.9, label: '剑镇判官' },
+        { t: 'say', li: [0], label: '剑镇判官，一记绝杀' },
+        { t: 'zone', name: '阴煞紫雾', a: 0.10, label: '鬼阵散得像被人踩过的蛛网' },
+        { t: 'cam', dx: 10, dy: 6, dur: 1.2, label: '镜头落下' },
+        { t: 'say', li: [1], label: '手里多了一只鼎' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他翻开鼎身看铭文' },
+        { t: 'zone', name: '刻着鬼脸的墙', glow: 0.3, label: '鼎身上的字一个都不认识' },
+        { t: 'say', li: [2], label: '还没出九元城，四周的灵气就变了味' },
+        { t: 'weather', kind: 'mist', speed: 1.3, label: '身后追来的人比想象中快' },
+        { t: 'cam', dx: -10, dy: 0, dur: 1.2, label: '镜头一收' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    zaimiao: {
+      canon: '仙界篇·再见妙法：小白刚踏入银色光门，光门便在身后炸响关闭。凉亭外方圆百里'
+        + '被灵域封成冰雪世界，地面厚冰、寒冰尖锥冲天，参天古木冻成冰晶崩碎让出一条通道；'
+        + '绿衫女子端坐莲花水晶王座一路前冲而至，自称已以灵域封锁四周。'
+        + '开场十句读 MAP_STORIES.zaimiao，收尾三句读 zaimiao_out。',
+      title: '再见妙法 · 冰封百里',
+      opaque: '#22303a',
+      tone: 'day',
+      zones: ZM2_ZONES,
+      actors: [
+        { id: 'hanli',  x: -170, y: 132, dir: 1,  spr: 'hanli',    scale: 2.30, show: true },
+        { id: 'xiaobai', x: -240, y: 110, dir: 1, spr: 'shusheng', scale: 2.20, show: true },
+        { id: 'jintong', x: -100, y: 152, dir: 1, spr: 'jintongzi', scale: 2.10, show: true },
+        { id: 'miaofa', x: 200,  y: 20,  dir: -1, spr: 'lufuren',  scale: 2.35, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.3, label: '冰封百里' },
+        { t: 'weather', kind: 'mist', speed: 0.95, label: '寒气涌出' },
+        { t: 'say', li: [0], label: '小白刚一脚踏入光门，光门便直接关闭了' },
+        { t: 'act', who: 'xiaobai', anim: 'stepback', dir: 1, dur: 1.0, label: '小白被关在光门外' },
+        { t: 'say', li: [1], label: '（怎么回事。）' },
+        { t: 'zone', name: '冰雪寒气', a: 0.34, label: '方圆百里已被寒冰封锁' },
+        { t: 'say', li: [2], label: '凉亭之外方圆百里，化作一片冰雪皑皑' },
+        { t: 'say', li: [3], label: '地面厚冰，一根根寒冰尖锥冲天而起' },
+        { t: 'act', who: 'jintong', anim: 'taunt', dir: 1, dur: 0.9, label: '金童跺了跺脚' },
+        { t: 'say', li: [4], label: '「这家伙真是跟狗皮膏药一样，甩不掉了……」' },
+        { t: 'say', li: [5], label: '「是祸躲不过，看来免不了一战了。」' },
+        { t: 'cam', dx: -12, dy: -6, dur: 1.3, label: '镜头扫过冻结的古木' },
+        { t: 'say', li: [6], label: '参天古木尽数冻结成冰晶，让出一条通道' },
+        { t: 'actor', who: 'miaofa', show: true, x: 200, y: 20, dir: -1, label: '一道绿衫身影端坐水晶王座而至' },
+        { t: 'walk', who: 'miaofa', to: [120, 30], speed: 160, dur: 1.3, label: '一路前冲，快若迅雷' },
+        { t: 'say', li: [7], label: '绿衫女子端坐形如莲花的水晶王座' },
+        { t: 'act', who: 'miaofa', anim: 'point', dir: -1, dur: 0.9, label: '她抬手一指' },
+        { t: 'say', li: [8], label: '「贼子，我已经以灵域封锁了四周。」' },
+        { t: 'say', li: [9], label: '（逃。逃了这么多年，账一分没少。）' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    zaimiao_out: {
+      canon: '仙界篇·再见妙法收尾：这一仗打完，天边颜色都变了。他没有追——从来不追'
+        + '已经躺下去的人。接下来那件事，得回到祭坛上去做。收尾三句读 zaimiao_out。',
+      title: '再见妙法 · 天边变色',
+      opaque: '#22303a',
+      tone: 'day',
+      zones: ZM2_ZONES,
+      actors: [
+        { id: 'hanli',  x: -110, y: 132, dir: 1,  spr: 'hanli',   scale: 2.30, show: true },
+        { id: 'miaofa', x: 130,  y: 40,  dir: -1, spr: 'lufuren', scale: 2.35, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '打完了' },
+        { t: 'weather', kind: 'mist', speed: 1.0, label: '寒气未散' },
+        { t: 'say', li: [0], label: '这一仗打完，天边颜色都变了' },
+        { t: 'zone', name: '冰雪寒气', a: 0.40, label: '冰面起了一层白气' },
+        { t: 'act', who: 'miaofa', anim: 'fall', dir: -1, dur: 1.3, hold: true, label: '她躺了下去' },
+        { t: 'cam', dx: 10, dy: 6, dur: 1.2, label: '镜头落到王座上' },
+        { t: 'say', li: [1], label: '他没有追。他从来不追已经躺下去的人' },
+        { t: 'act', who: 'hanli', anim: 'wipe', dir: 1, dur: 1.0, label: '他收了剑' },
+        { t: 'say', li: [2], label: '（接下来那件事，得回到祭坛上去做。）' },
+        { t: 'walk', who: 'hanli', to: [80, 140], speed: 80, dur: 1.5, label: '他转身往外走' },
+        { t: 'cam', dx: -8, dy: 0, dur: 1.2, label: '镜头跟着他' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
+    zhanshi: {
+      canon: '仙界篇·斩尸：他把地仙之躯移进法阵中央阴鱼图，自己相对坐在阳鱼图，与阴眼错开；'
+        + '心境平缓、气息沉寂。最外层环形符阵先亮金光、佛家真言撑起半球光幕，'
+        + '中层七八种宝物升起冰焰电光柱，虚光锁链刺入膻中百汇丹田等恶尸改造的关隘，'
+        + '第三层钉满锁链后中央阴阳双鱼阵才亮起薄薄一层光。开场十句读 MAP_STORIES.zhanshi。',
+      title: '斩尸 · 阴阳双鱼坛',
+      opaque: '#1d1a10',
+      tone: 'dusk',
+      zones: ZS_ZONES,
+      actors: [
+        { id: 'hanli', x: -110, y: 150, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'di',    x: 70,   y: 120, dir: -1, spr: 'shigui', scale: 2.45, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.2, label: '斩尸' },
+        { t: 'weather', kind: 'mist', speed: 0.85, label: '符阵金雾' },
+        { t: 'say', li: [0], label: '他将地仙之躯移到法阵正中央的阴鱼图中' },
+        { t: 'walk', who: 'di', to: [40, 120], speed: 50, dur: 1.4, label: '位置与图中的阳眼稍稍错开' },
+        { t: 'say', li: [1], label: '他自己相对坐在阳鱼图这边' },
+        { t: 'act', who: 'hanli', anim: 'sit', dir: 1, dur: 1.5, hold: true, label: '同样与阴眼错开些许' },
+        { t: 'say', li: [2], label: '他开始平缓心境，所有气息尽数沉寂' },
+        { t: 'zone', name: '半球状光幕', glow: 0.85, label: '最外层环形符阵亮起金光' },
+        { t: 'say', li: [3], label: '佛家真言一枚枚浮现，撑开一道半球状光幕' },
+        { t: 'zone', name: '阴阳双鱼符阵', glow: 0.7, label: '中层七八种宝物同时亮起' },
+        { t: 'say', li: [4], label: '中层回形符纹上的七八种宝物同时亮起' },
+        { t: 'cam', dx: 0, dy: -10, dur: 1.2, label: '镜头抬到光柱' },
+        { t: 'say', li: [5], label: '虚光锁链从光柱射出，刺入膻中、百汇、丹田' },
+        { t: 'say', li: [6], label: '这些地方，都是恶尸改造地仙之躯的重要关隘' },
+        { t: 'zone', name: '阴阳双鱼符阵', glow: 1, label: '第三层把那具躯壳钉满锁链' },
+        { t: 'say', li: [7], label: '最中央的阴阳双鱼符阵才亮起薄薄的光芒' },
+        { t: 'cam', dx: 8, dy: 8, dur: 1.2, label: '镜头压回阵心' },
+        { t: 'say', li: [8], label: '（留了这么久的东西，今天一次性用完。）' },
+        { t: 'say', li: [9], label: '（再来。）' },
+        { t: 'fade', from: 0, to: 1, dur: 1.3, label: '收场' }
+      ]
+    },
     taisui: {
       canon: '仙界篇·太岁府门前：冲天异象之后各方云集。蓝颜问韩立会不会来，蓝元子说他心智绝非常人。'
         + '石门前雷玉策与文仲并肩而立，雷玉策为岁月神灯连一成机会都要试；半日后门前绘出'
@@ -12583,7 +12801,7 @@
       var tl0 = s.actors || [];
       for (var ti0 = 0; ti0 < tl0.length; ti0++) {
         var ta0 = actor(tl0[ti0].who);
-        if (ta0) P.travelFrom.actors[ta0.id] = { x: ta0.x, y: ta0.y };
+        if (ta0) P.travelFrom.actors[ta0.id] = { x: ta0.x, y: ta0.y, s: ta0.scale };
       }
     } else if (s.t === 'fade') {
       P.fade = s.from || 0;
@@ -12663,6 +12881,12 @@
         var ty = tl[ti].y == null ? t0.y : tl[ti].y;
         ta.x = lerp(t0.x, tx, kt);
         ta.y = lerp(t0.y, ty, kt);
+        // 收场预缩：剧情立绘 2.3 → 战斗立绘 1.7，摊在最后一镜的走位里，
+        // 交接时人物尺寸已经一致，交叉淡出只负责背景，不再出现“缩身”。
+        if (tl[ti].scale != null) {
+          var s0 = t0.s == null ? ta.scale : t0.s;
+          ta.scale = lerp(s0, tl[ti].scale, kt);
+        }
         ta.dir = tx < t0.x ? -1 : 1;
         ta.moving = true;
         ta.gait = (ta.gait || 0) + dt * 9.5;
