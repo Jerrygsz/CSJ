@@ -493,9 +493,9 @@ try {
       overflow: body.scrollWidth > body.clientWidth + 2, state: F.G.state
     };
   });
-  ok('50 洞府新增「剧情回顾」页签，列表跨全部地图（含没有洞府的后山 / 松林小溪 / 太南山下 / 太南谷 / 嘉元城三场[码头·墨府·潇湘院] / 百药园 / 百药园绿液区 / 黄枫谷山门 / 张铁练功石 / 太南后巷 / 独霸山庄回述 / 墨府密室 / 野狼帮之围 / 血色试炼 / 地火之屋 / 燕家堡 / 金鼓原 / 古传送阵 / 魁星岛 / 海猿岛 / 古修遗址 / 虚天殿 / 外星海）',
-     out.review.tabs.indexOf('story') >= 0 && out.review.ids.length === 27
-     && out.review.rows.length === 27 && out.review.rows[0].id === 'qixuan'
+  ok('50 洞府新增「剧情回顾」页签，列表跨全部地图（含没有洞府的后山 / 松林小溪 / 太南山下 / 太南谷 / 嘉元城三场[码头·墨府·潇湘院] / 百药园 / 百药园绿液区 / 黄枫谷山门 / 张铁练功石 / 太南后巷 / 独霸山庄回述 / 墨府密室 / 野狼帮之围 / 血色试炼 / 地火之屋 / 燕家堡 / 金鼓原 / 古传送阵 / 魁星岛 / 海猿岛 / 古修遗址 / 虚天殿 / 外星海 / 掩月宗）',
+     out.review.tabs.indexOf('story') >= 0 && out.review.ids.length === 28
+     && out.review.rows.length === 28 && out.review.rows[0].id === 'qixuan'
      && out.review.rows[1].id === 'houshan' && out.review.rows[2].id === 'mishi'
      && out.review.rows[3].id === 'chuisui'
      && out.review.rows[4].id === 'wagang' && out.review.rows[5].id === 'tainan'
@@ -508,7 +508,8 @@ try {
      && out.review.rows[19].id === 'jingu' && out.review.rows[20].id === 'guchuan'
      && out.review.rows[21].id === 'kuixing' && out.review.rows[22].id === 'haian' && out.review.rows[23].id === 'guxiu'
      && out.review.rows[24].id === 'xutian' && out.review.rows[25].id === 'waihai'
-     && out.review.rows[26].id === 'bianjie'
+     && out.review.rows[26].id === 'yanyue'
+     && out.review.rows[27].id === 'bianjie'
      && /七玄门·后山/.test(out.review.rows[1].nm) && /墨大夫·密室/.test(out.review.rows[2].nm)
      && /松林小溪/.test(out.review.rows[3].nm)
      && /怪坡/.test(out.review.rows[4].nm) && /青砖广场/.test(out.review.rows[5].nm)
@@ -523,10 +524,11 @@ try {
      && /七派营垒/.test(out.review.rows[19].nm) && /古传送阵/.test(out.review.rows[20].nm)
      && /魁星岛/.test(out.review.rows[21].nm) && /海猿岛/.test(out.review.rows[22].nm) && /古修遗址/.test(out.review.rows[23].nm)
      && /虚天殿/.test(out.review.rows[24].nm) && /外星海/.test(out.review.rows[25].nm)
-     && /慕兰草原/.test(out.review.rows[26].nm)
+     && /玲珑山/.test(out.review.rows[26].nm)
+     && /慕兰草原/.test(out.review.rows[27].nm)
      && out.review.state === 'cave', out.review);
   ok('51 列表元数据取自分镜表与 MAP_STORIES，已阅/未阅按 save.seen 显示',
-     /27 段/.test(out.review.title)
+     /28 段/.test(out.review.title)
      && /卷一 · 七玄门/.test(out.review.rows[0].meta) && /8 拍 \/ 24\.6s/.test(out.review.rows[0].meta)
      && /7 句台词 · 已阅/.test(out.review.rows[0].meta)
      && /卷一 · 后山采药/.test(out.review.rows[1].meta) && /8 句台词 · 未阅/.test(out.review.rows[1].meta)
@@ -554,7 +556,8 @@ try {
      && /魔道入侵/.test(out.review.rows[23].meta) && /26 句台词/.test(out.review.rows[23].meta)
      && /魔道入侵/.test(out.review.rows[24].meta) && /46 句台词/.test(out.review.rows[24].meta)
      && /风雷翅/.test(out.review.rows[25].meta) && /70 句台词/.test(out.review.rows[25].meta)
-     && /慕兰边界/.test(out.review.rows[26].meta) && /32 句台词/.test(out.review.rows[26].meta)
+     && /掩月宗/.test(out.review.rows[26].meta) && /困心术/.test(out.review.rows[26].meta) && /90 句台词/.test(out.review.rows[26].meta)
+     && /慕兰边界/.test(out.review.rows[27].meta) && /32 句台词/.test(out.review.rows[27].meta)
      && out.review.overflow === false, out.review);
   ok('52 Cutscene.meta() 返回章节卡/地点/拍数/时长，与分镜表同源',
      out.review.meta && out.review.meta.title === '卷一 · 后山采药'
@@ -594,7 +597,7 @@ try {
   });
   ok('55 播完只收层回洞府：账本一字不改、列表仍在、不进战斗',
      out.reviewEnd.active === false && out.reviewEnd.display === 'none'
-     && out.reviewEnd.state === 'cave' && out.reviewEnd.rows === 27
+     && out.reviewEnd.state === 'cave' && out.reviewEnd.rows === 28
      && JSON.stringify(out.reviewEnd.seen) === JSON.stringify(['scene:qixuan']), out.reviewEnd);
 
   out.reviewQX = await page.evaluate(() => {
@@ -618,7 +621,7 @@ try {
              overflow: b.scrollWidth > b.clientWidth + 2 };
   });
   ok('57 墨皮下剧情回顾列表仍完整、无横向溢出',
-     out.reviewInk.rows === 27 && out.reviewInk.ink === true && out.reviewInk.overflow === false, out.reviewInk);
+     out.reviewInk.rows === 28 && out.reviewInk.ink === true && out.reviewInk.overflow === false, out.reviewInk);
 
   // ---- 逐拍审片回归（2026-11-10）：矮视口不裁、印章不裁、场景元素不落进字幕区 ----
   await page.setViewportSize({ width: 1280, height: 720 });

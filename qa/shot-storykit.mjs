@@ -184,6 +184,17 @@ const shots = [
   ['waihai', '盘膝坐下', 0.45, 'wh-cell'],
   ['waihai', '一对丈许大小、白骨磷磷的骨翅', 0.45, 'wh-wing'],
   ['waihai', '五道彩光汇成一点，罩了下来', 0.45, 'wh-dome'],
+  ['yanyue', '山门沿着灵脉一层层砌上去', 0.45, 'yw-gate'],
+  ['yanyue', '他盯着那张脸看了很久，才掐诀', 0.45, 'yw-face'],
+  ['yanyue', '她别过头去', 0.45, 'yw-wan'],
+  ['yanyue', '第四面阵旗落下', 0.45, 'yw-array'],
+  ['yanyue', '少女诡异一笑，没入青石地下', 0.45, 'yw-sister'],
+  ['yanyue', '她反手抓向身后', 0.45, 'yw-token'],
+  ['yanyue_out', '墙壁、屋顶、青石地面同时浮起一层光幕', 0.45, 'yw-seal'],
+  ['yanyue_out', '紫网收紧', 0.45, 'yw-net'],
+  ['yanyue_out', '红晕一圈圈荡开，满厅都是迷离的月影', 0.45, 'yw-moon'],
+  ['yanyue_out', '一样东西飞进掌心，是一枚乌黑指环', 0.45, 'yw-ring'],
+  ['yanyue_out', '掩月宗的钟声，响了十七下', 0.45, 'yw-dawn'],
 ];
 
 const b = await chromium.launch({ channel: 'chrome' });
@@ -206,7 +217,7 @@ for (const [mapId, label, hold, name] of picked) {
     F.clearProgress(); F.unlockAll(); F.setLevel(40);
     F.muteStory(true);
     F.enterMap(enterId);
-  }, ENTER_MAP[mapId] || mapId);
+  }, ENTER_MAP[mapId] || mapId.replace(/_out$/, ''));
   await page.waitForTimeout(900);
 
   const r = await page.evaluate(async ({ mapId, label, hold }) => {
@@ -231,6 +242,12 @@ for (const [mapId, label, hold, name] of picked) {
       if (e) e.style.display = 'none';
     }
     S.force = true;
+    // 收尾段（xxx_out）不在进图流程里：进图只会播 intro，所以手动起这一段。
+    // 剧情层要重开一次，演员才按 outp 段的 zones/actors 重新登场。
+    if (/_out$/.test(mapId) && window.MAP_STORIES[mapId]) {
+      if (S.state().active) S.stop();
+      S.start(mapId, window.MAP_STORIES[mapId], function () {});
+    }
     // 按「第几拍」定位，不按 label 字面比对：weather / actor / prop 这些零时长步靠
     // setTimeout(0) 一拍拍往下推，一轮事件循环里偶尔能连推两三拍 —— 用 label 相等去等，
     // 被跳过的那一拍（比如「严氏坐在椅上」）就永远等不到，机位随机 MISS。

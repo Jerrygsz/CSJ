@@ -73,7 +73,7 @@ vm.runInNewContext(fs.readFileSync(join(root, 'js', 'maps.js'), 'utf8'), sandbox
   // 从 late.js / late2.js 里按 [ ] 配平切出数组字面量（跳过单引号字符串里的括号）。
   // 每加一段后期台词就把它加到这个清单里 —— 漏一个，对应的段在沙箱里就是空的，
   // 断言会报「stories.xxx 为空」，看起来像台词没写。
-  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'bianjie', 'bianjie_out'];
+  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'bianjie', 'bianjie_out'];
   const CUT_SRC = [join(root, 'js', 'late.js'), join(root, 'js', 'late2.js')];
   for (const file of CUT_SRC) {
     const src = fs.readFileSync(file, 'utf8');
@@ -102,7 +102,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'bianjie']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'bianjie']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -1044,6 +1044,80 @@ for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', '
       ok(/巨大灵石/.test(whTxt) && /光罩|罩子/.test(whTxt),
          '收口停在「只是被当成一块巨大灵石在用」，翅还在天上 —— 留钩子给 boss 战', null);
     }
+  } else if (id === 'yanyue') {
+    // 主线第十九图（顺序在 bianjie 之前）：掩月宗（五卷 ch711/714/715/717）。两条 band：山门 / 洞府大厅。
+    ok(['ground', 'inkbg', 'sectgate', 'boulder', 'mist', 'hall', 'screen', 'table', 'lamp', 'banner', 'silverball', 'sealglow'].every(k => kinds.includes(k)),
+       '山门 草坡 ground + 天幕 inkbg + 门楼 sectgate + 碎石 boulder，大厅 hall + 折屏 + 木几 + 壁灯，阵旗 banner（带 glow）+ 噬金虫 silverball + 禁制 sealglow 都在', kinds);
+    const yyGate = st.zones.filter(z => z.kind === 'sectgate');
+    ok(yyGate.length === 1 && yyGate[0].block === true,
+       '山门是硬阻挡（block），人从阶下走过不会穿门而过', yyGate.map(z => z.block));
+    const yyHall = st.zones.filter(z => z.kind === 'hall');
+    ok(yyHall.length === 1 && yyHall[0].speed > 0,
+       '大厅用独立 hall（后壁 + 厅柱 + 青石地），并给了 speed', yyHall.map(z => ({ f: z.floorFrac, s: z.speed })));
+    const yyCams = st.steps.filter(s => s.t === 'cam').map(s => s.dx);
+    ok(yyCams.length >= 1 && yyCams.indexOf(800) >= 0,
+       '山门（cam 0）→ 洞府大厅（cam 800）两段靠 cam 交镜', yyCams);
+    const yySpr = st.actors.map(a => a.spr).filter(Boolean);
+    ok(['hanli', 'nangongwan', 'yanyue', 'nvxiu', 'yinyuepet'].every(x => yySpr.includes(x)),
+       '韩立 / 南宫婉 / 掩月宗大长老 / 黄衫女修 / 银月五张精灵上场', yySpr);
+    const yyProps = st.steps.filter(s => s.t === 'prop' && s.n).map(s => s.n);
+    ok(['box', 'token7'].every(x => yyProps.includes(x)),
+       '剑匣 box 与禁制令牌 token7 都有实物', yyProps);
+    {
+      const yyTxt = (stories.yanyue || []).map(l => l[1]).join('');
+      ok(/玲珑山/.test(yyTxt) && /北凉国/.test(yyTxt) && /灵脉/.test(yyTxt),
+         '开场按 ch711：玲珑山 / 北凉国最西 / 沿灵脉砌山门', null);
+      ok(/掐诀/.test(yyTxt) && /真容/.test(yyTxt),
+         '韩立是「掐诀显出真容」，不是化形混进去（ch714）', null);
+      ok(/叫我婉儿/.test(yyTxt),
+         '「叫我婉儿就行了」这句原著原话必须在', null);
+      ok(/南宫屏/.test(yyTxt) && /易容/.test(yyTxt),
+         '南宫屏 = 易容的南宫婉，这条旧事要讲（ch715）', null);
+      ok(/魏离辰/.test(yyTxt) && /魏无涯/.test(yyTxt) && /采阴补阳/.test(yyTxt),
+         '魏离辰 / 魏无涯 / 采阴补阳三件按 ch715 写全', null);
+      ok(/困心术/.test(yyTxt) && /令牌/.test(yyTxt) && /轮回/.test(yyTxt),
+         '困心术绑在禁制令牌上，且发生在素女轮回期内', null);
+      ok(/土遁|没入青石/.test(yyTxt) && /巨剑/.test(yyTxt),
+         '黄衫女修土遁 + 青色巨剑拦门（ch717）', null);
+      ok(!/化形混进|坐在冰上|先破他的阵/.test(yyTxt),
+         '不写旧版三处偏差：化形混进 / 后山冰上 / 先破他的阵', null);
+      ok(/先断了她催动令牌的工夫/.test(yyTxt),
+         '收口停在「先断了她催动令牌的工夫」—— 斗法留给 boss 战', null);
+    }
+    const yyOut = (stories.yanyue_out || []).map(l => l[1]).join('');
+    ok(/凝光宝镜/.test(yyOut) && /轮回神光/.test(yyOut) && /紫/.test(yyOut),
+       'outro 才写凝光宝镜 / 轮回神光 / 紫铖兜（ch718~720）', yyOut.slice(0, 40));
+    ok(/指环/.test(yyOut) && /一模一样|一样/.test(yyOut),
+       '那枚乌黑指环与玉盒里那枚一模一样（后续大晋线的伏笔）', null);
+    ok(/十七下/.test(yyOut),
+       '收在下山时钟声十七下', null);
+  } else if (id === 'yanyue_out') {
+    // 掩月宗收尾（ch718~720）：斗法收网 → 取令牌 → 乌黑指环 → 下山。
+    const yoSel = st.zones.filter(z => z.kind === 'sealglow');
+    ok(yoSel.length === 1 && yoSel[0].on === 0
+       && st.steps.some(s => s.t === 'zone' && s.name === '洞府隐秘禁制' && s.on === 1),
+       '隐秘禁制开场不亮（on 0），南宫婉甩红旗下地那一拍才 on 1', yoSel.map(z => z.on));
+    const yoNet = st.zones.filter(z => z.kind === 'purplenet');
+    ok(yoNet.length === 1 && yoNet[0].hidden === true
+       && st.steps.some(s => s.t === 'zone' && s.name === '紫铖兜' && s.tight >= 0.9),
+       '紫铖兜藏着，银月从厅顶现身才放出，最后收紧（tight ≥ 0.9）', yoNet.map(z => z.tight));
+    const yoMoon = st.zones.filter(z => z.kind === 'redmoon');
+    ok(yoMoon.length === 1 && yoMoon[0].hidden === true
+       && st.steps.some(s => s.t === 'zone' && s.name === '轮回神光' && s.show === true),
+       '轮回神光开场藏着，南宫婉「不要害她性命」之后才升月', yoMoon.map(z => z.hidden));
+    const yoProps = st.steps.filter(s => s.t === 'prop' && s.n).map(s => s.n);
+    ok(['token7', 'ring', 'box'].every(x => yoProps.includes(x)),
+       '困心术令牌 token7 / 乌黑指环 ring / 玉盒 box 三件都有实物', yoProps);
+    const yoEnd = st.steps.filter(s => s.t === 'cam').map(s => s.dx);
+    ok(yoEnd.indexOf(0) >= 0, '收尾把镜头交回山门（cam 0）', yoEnd);
+    {
+      const yoTxt = (stories.yanyue_out || []).map(l => l[1]).join('');
+      ok(/凝光宝镜/.test(yoTxt) && /轮回神光/.test(yoTxt) && /紫/.test(yoTxt),
+         'outro 才写凝光宝镜 / 轮回神光 / 紫铖兜（ch718~720）', yoTxt.slice(0, 40));
+      ok(/指环/.test(yoTxt) && /一模一样|一样/.test(yoTxt),
+         '那枚乌黑指环与玉盒里那枚一模一样（后续大晋线的伏笔）', null);
+      ok(/十七下/.test(yoTxt), '收在下山时钟声十七下', null);
+    }
   } else if (id === 'bianjie') {
     // 主线第十九图：慕兰边界大战（五卷 ch758~776）。四条 band + 血罗罩 + 九盏元明灯。
     ok(['ground', 'house', 'stele', 'banner', 'blooddome', 'lamprack', 'boulder'].every(k => kinds.includes(k)),
@@ -1125,7 +1199,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'bianjie']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'bianjie']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }

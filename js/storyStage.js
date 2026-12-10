@@ -11423,6 +11423,307 @@
         { t: 'fade', from: 0, to: 1, dur: 0.85, label: '收场，接毒蛟战' }
       ]
     },
+    yanyue: {
+      canon: '原著第五卷·掩月宗（第711章 韩立的决心：六派退入九国盟后在北凉国最西的玲珑山重立山门，'
+        + '掩月宗为六派最强、占一处灵脉；第714章 昔日之心：黄衫女修引路，南宫婉抚银剑入匣，'
+        + '韩立掐诀显出真容，一句「叫我婉儿就行了」；第715章 困心术：南宫婉讲血色试炼旧事、'
+        + '心魔、南宫屏易容救人、魏离辰与魏无涯、师姐当上大长老、素女轮回期被制、'
+        + '困心术与禁制令牌、已放出双修消息筹备庆典；第716~717章 设伏：南宫婉引师姐来洞府，'
+        + '韩立布阵、银月埋伏、噬金虫上顶，黄衫女修土遁，师姐持令牌入厅）。'
+        + '考据锚：ch711 玲珑山/北凉国；ch714 银剑入匣、掐诀显真容、侍妾、二百多年结婴；'
+        + 'ch715 朱雀环旧事、魔障两条路、南宫屏、魏无涯、师姐、困心术与令牌、庆典；'
+        + 'ch717 假玉儿土遁、青色巨剑、禁制令牌。'
+        + '抢令牌之后的斗法（血魔剑 / 凝光宝镜 / 轮回神光 / 紫铖兜 / 指环）全留 yanyue_out（ch718~720），'
+        + 'intro 收在「先断了她催动令牌的工夫」这个钩子上，接 boss 战。',
+      title: '北凉国 · 玲珑山掩月宗',
+      // 两条 band，cam 0（山门）/ 800（洞府大厅）。
+      // 屏幕位 ≈ 世界 x + 240 − cam.dx；站立的人 y≈110，脚落 sy≈505，对白框顶 sy≈575。
+      opaque: '#171b19',
+      tone: 'none',
+      zones: [
+        // ── 场一：玲珑山山门 ──
+        // 顺序即绘制顺序：地面 → 天幕 → 两侧山崖 → 门楼 → 门前石阶 → 松 → 雾。
+        // 只画门楼不铺天与地，实拍就是「一座门浮在黑幕布里」。
+        { kind: 'ground', x: -420, y: -378, w: 1000, h: 900, lit: 1, speed: 0.98, grass: true, dim: 0.34, name: '山门草坡' },
+        { kind: 'inkbg', x: -420, y: -378, w: 1000, h: 380, moonX: 0.72, moonY: 0.26, blend: '104,110,78', name: '玲珑山天幕' },
+        { kind: 'sectgate', x: -190, y: -160, w: 380, h: 300, lit: 1, block: true, mount: false, name: '掩月宗山门' },
+        { kind: 'boulder', x: -120, y: 300, w: 64, h: 38, seed: 11, lit: 0.55, shadowA: 0.22, name: '阶前小石' },
+        { kind: 'boulder', x: -242, y: 340, w: 96, h: 56, seed: 2, lit: 0.55, shadowA: 0.22, name: '草坡碎石·左' },
+        { kind: 'boulder', x: 142, y: 362, w: 78, h: 46, seed: 6, lit: 0.55, shadowA: 0.22, name: '草坡碎石·右' },
+        { kind: 'mist', x: -420, y: 90, w: 1000, h: 110, tint: '160,166,150', a: 0.18, name: '山门薄雾' },
+
+        // ── 场二：洞府大厅（一屏到底，所有对话与斗法都在这里） ──
+        { kind: 'hall', x: 400, y: -378, w: 1000, h: 900, floorFrac: 0.52, doorX: 0.545, lit: 1, speed: 0.96, name: '洞府大厅' },
+        { kind: 'screen', x: 500, y: 70, w: 140, h: 150, name: '厅左折屏' },
+        { kind: 'table', x: 600, y: 148, w: 120, h: 64, block: true, name: '放剑的木几' },
+        { kind: 'lamp', x: 560, y: -120, w: 56, h: 126, name: '左壁灯' },
+        { kind: 'lamp', x: 1030, y: -120, w: 56, h: 126, name: '右壁灯' },
+        { kind: 'banner', x: 620, y: 170, w: 20, h: 72, glow: 0.8, hidden: true, name: '阵旗·一' },
+        { kind: 'banner', x: 750, y: 138, w: 20, h: 72, glow: 0.8, hidden: true, name: '阵旗·二' },
+        { kind: 'banner', x: 880, y: 112, w: 20, h: 72, glow: 0.8, hidden: true, name: '阵旗·三' },
+        { kind: 'banner', x: 1010, y: 156, w: 20, h: 72, glow: 0.8, hidden: true, name: '阵旗·四' },
+        { kind: 'silverball', x: 880, y: -330, w: 64, h: 46, hidden: true, name: '噬金虫·屋顶' },
+        // 红光禁制：ch720「整间大厅红光一闪，墙壁、屋顶和青石地面同时浮起一层光幕」
+        { kind: 'sealglow', x: 560, y: -378, w: 480, h: 900, on: 0, name: '洞府隐秘禁制' }
+      ],
+      actors: [
+        { id: 'hanli', x: -60, y: 110, dir: 1, spr: 'hanli', scale: 3.00, show: true },
+        { id: 'yuer', x: 40, y: 110, dir: -1, spr: 'nvxiu', scale: 2.72, show: true },
+        { id: 'nangongwan', x: 700, y: 110, dir: 1, spr: 'nangongwan', scale: 3.00, show: false },
+        { id: 'yanyue', x: 1120, y: 110, dir: -1, spr: 'yanyue', scale: 2.92, show: false },
+        { id: 'fox', x: 830, y: 132, dir: -1, spr: 'yinyuepet', scale: 2.00, show: false }
+      ],
+      steps: [
+        // ── 场一：玲珑山山门 ──
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '北凉国 · 玲珑山' },
+        { t: 'weather', kind: 'mist', speed: 0.80, label: '山道上浮着一层薄雾' },
+        { t: 'say', li: [0], label: '玲珑山在北凉国最西边' },
+        { t: 'say', li: [1], label: '山门沿着灵脉一层层砌上去' },
+        { t: 'say', li: [2], label: '三个月后的庆典' },
+        { t: 'walk', who: 'hanli', to: [-90, 110], speed: 60, dur: 1.6, label: '韩立走到阶前' },
+        { t: 'say', li: [3], label: '他换了张脸，从侧门进去' },
+        { t: 'act', who: 'yuer', anim: 'bow', dur: 0.9, dir: -1, label: '黄衫女修引路' },
+        { t: 'say', li: [4], label: '师祖在厅里，只许你一个人进去' },
+        { t: 'say', li: [5], label: '她知道我要来' },
+        { t: 'fade', from: 0, to: 1, dur: 0.5, label: '阶上一层一层往上' },
+        { t: 'cam', dx: 800, dy: 0, dur: 0.4, label: '镜头交到厅内' },
+        { t: 'fade', from: 1, to: 0, dur: 0.5, label: '厅门在身后合上' },
+        { t: 'actor', who: 'hanli', x: 950, y: 110, dir: -1, act: '', label: '韩立进了大厅' },
+        { t: 'actor', who: 'yuer', x: 1010, y: 110, dir: -1, act: '', label: '黄衫女修随在门边' },
+        { t: 'actor', who: 'nangongwan', show: true, label: '白衣女子在厅中等他' },
+        { t: 'say', li: [6], label: '阶尽头那道山门收得很窄' },
+        { t: 'say', li: [7], label: '白衣女子正把银剑放回木匣' },
+        { t: 'prop', x: 640, y: 150, n: 'box', s: 1.0, label: '木几上放着剑匣' },
+        { t: 'say', li: [8], label: '玉儿，你先下去' },
+        { t: 'walk', who: 'yuer', to: [1120, 110], speed: 90, dur: 1.2, label: '黄衫女修退出厅去' },
+        { t: 'actor', who: 'yuer', show: false, label: '厅门合上' },
+        { t: 'prop', clear: true, label: '木几上的剑匣' },
+        { t: 'say', li: [9], label: '四下静得能听见青石地面上的脚步声' },
+        { t: 'say', li: [10], label: '他盯着那张脸看了很久，才掐诀' },
+        { t: 'act', who: 'hanli', anim: 'seal', dur: 1.3, dir: -1, label: '面上青光一晃，显出真容' },
+        { t: 'say', li: [11], label: '真的是你，韩立' },
+        { t: 'say', li: [12], label: '你……你知道我会来' },
+        { t: 'say', li: [13], label: '叫我婉儿就行了' },
+        { t: 'walk', who: 'nangongwan', to: [850, 110], speed: 80, dur: 2.0, label: '她走近两步' },
+        { t: 'say', li: [14], label: '婉儿' },
+        { t: 'say', li: [15], label: '难道比你那位新收的侍妾还耐看' },
+        { t: 'say', li: [16], label: '侍妾。这你也知道' },
+        { t: 'say', li: [17], label: '落云宗的新进长老，二百多年就结婴' },
+        { t: 'say', li: [18], label: '唐师侄的传音符' },
+        { t: 'say', li: [19], label: '我自己不也要嫁人了吗' },
+        { t: 'say', li: [20], label: '这到底怎么回事' },
+        { t: 'say', li: [21], label: '你是来阻止我嫁人，还是只想看看我' },
+        { t: 'say', li: [22], label: '我要你做我韩立的妻子' },
+        { t: 'act', who: 'hanli', anim: 'fist', dur: 1.0, dir: -1, label: '韩立一句话砸下来' },
+        { t: 'say', li: [23], label: '你想得倒美' },
+        { t: 'act', who: 'nangongwan', anim: 'refuse', dur: 0.9, dir: 1, label: '她别过头去' },
+        { t: 'say', li: [24], label: '脸上红了一下，神情才正回来' },
+        { t: 'say', li: [25], label: '当年在血色试炼，我第一个念头是把你斩成无数截' },
+        { t: 'say', li: [26], label: '这么说，我当年还真差点一命呜呼' },
+        { t: 'say', li: [27], label: '要不是我鬼使神差心软' },
+        { t: 'actor', who: 'nangongwan', act: '', dir: -1, label: '她转过身去' },
+        { t: 'say', li: [28], label: '无论修炼还是打坐，总摆脱不掉你的影子' },
+        { t: 'say', li: [29], label: '你成了我命中的魔障' },
+        { t: 'actor', who: 'nangongwan', act: '', dir: 1, label: '她转回来' },
+        { t: 'say', li: [30], label: '消除魔障只有两条路' },
+        { t: 'say', li: [31], label: '所以那时候，她对我动过杀心' },
+        { t: 'say', li: [32], label: '后来魔道六宗来犯' },
+        { t: 'say', li: [33], label: '灵兽山背叛，七派大败' },
+        { t: 'say', li: [34], label: '我心里只剩一个念头，回去救你' },
+        { t: 'say', li: [35], label: '这世上并没有南宫屏' },
+        { t: 'say', li: [36], label: '她特意回来救我，还取走了我大半修为' },
+        { t: 'say', li: [37], label: '你只要点一下头，我就会显出真容' },
+        { t: 'say', li: [38], label: '你硬是只要了点灵石就算了' },
+        { t: 'say', li: [39], label: '原来那一趟，我错过了这个' },
+        { t: 'walk', who: 'nangongwan', to: [790, 110], speed: 60, dur: 1.4, label: '她退回原处' },
+        { t: 'say', li: [40], label: '等本宗在北凉国站稳脚，又潜入越国找过你' },
+        { t: 'say', li: [41], label: '只知道你被鬼灵门追杀过一次' },
+        { t: 'say', li: [42], label: '我不得不退回九国盟' },
+        { t: 'say', li: [43], label: '我以为你陨落了' },
+        { t: 'say', li: [44], label: '她说得平静，这些年她一个人走过来的' },
+        { t: 'say', li: [45], label: '那魏离辰是怎么回事' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dur: 1.1, dir: -1, label: '韩立盯着她' },
+        { t: 'say', li: [46], label: '数年前外出游历，无意中遇见的' },
+        { t: 'say', li: [47], label: '光女弟子就有七八名，还修过采阴补阳' },
+        { t: 'say', li: [48], label: '回绝了？那现在怎会变成这样' },
+        { t: 'say', li: [49], label: '你知不知道天南三大修士' },
+        { t: 'say', li: [50], label: '我们九国盟，是一对精通联手术的夫妇' },
+        { t: 'say', li: [51], label: '魏离辰的亲叔祖，就是魏无涯' },
+        { t: 'say', li: [52], label: '九国盟太上长老，毒道功法' },
+        { t: 'act', who: 'hanli', anim: 'clench', dur: 1.0, dir: -1, label: '韩立攥紧了手' },
+        { t: 'say', li: [53], label: '大长老换上了我昔日的一位师姐' },
+        { t: 'say', li: [54], label: '这位师姐修为不低，利心却重' },
+        { t: 'say', li: [55], label: '竟请动了魏无涯，找上我这位师姐' },
+        { t: 'say', li: [56], label: '在我轮回期内，她出手制住了我' },
+        { t: 'say', li: [57], label: '用这种手段对付同门的元婴修士' },
+        { t: 'say', li: [58], label: '魏无涯提的条件，确实很难拒绝' },
+        { t: 'say', li: [59], label: '一箭双雕，难怪她不惜一切手段' },
+        { t: 'say', li: [60], label: '先放出消息，还要办庆典' },
+        { t: 'say', li: [61], label: '原来她从来没答应过' },
+        { t: 'say', li: [62], label: '我虽然被软禁，但知道的只有几个高层' },
+        { t: 'say', li: [63], label: '他们在我身上下了好几种禁制' },
+        { t: 'say', li: [64], label: '唯有师姐亲手下的困心术' },
+        { t: 'say', li: [65], label: '这禁制的关键，在一块令牌上' },
+        { t: 'say', li: [66], label: '除了毁掉令牌，没有别的解法' },
+        { t: 'say', li: [67], label: '我原想趁他们最松懈时逃掉' },
+        { t: 'say', li: [68], label: '不就是一块令牌，我去取来' },
+        { t: 'act', who: 'hanli', anim: 'point', dur: 0.9, dir: -1, label: '韩立一挥手' },
+        { t: 'say', li: [69], label: '我只是试试你的心意' },
+        { t: 'say', li: [70], label: '试试看再说，我带你冲出去' },
+        { t: 'say', li: [71], label: '我把她引到这里来，借禁制擒下她' },
+        { t: 'say', li: [72], label: '不过你这洞府的禁制还能用吗' },
+        { t: 'say', li: [73], label: '还有一道隐秘禁制，没被她发现' },
+        { t: 'say', li: [74], label: '我身上带了几套布阵器具' },
+        { t: 'say', li: [75], label: '先给我小半日，你先布阵' },
+        // 布阵：韩立绕厅走一圈，四角阵旗逐面落下
+        { t: 'walk', who: 'hanli', to: [1010, 112], speed: 120, dur: 1.5, label: '韩立绕到大厅另一侧' },
+        { t: 'say', li: [76], label: '阵旗阵盘不停飞射而出' },
+        { t: 'zone', name: '阵旗·一', show: true, label: '第一面阵旗落下' },
+        { t: 'zone', name: '阵旗·二', show: true, label: '第二面阵旗落下' },
+        { t: 'zone', name: '阵旗·三', show: true, label: '第三面阵旗落下' },
+        { t: 'zone', name: '阵旗·四', show: true, label: '第四面阵旗落下' },
+        { t: 'say', li: [77], label: '一道白光落地，化出白狐' },
+        { t: 'actor', who: 'fox', show: true, label: '银月现形' },
+        { t: 'zone', name: '噬金虫·屋顶', show: true, label: '三色飞虫飞上屋顶' },
+        { t: 'say', li: [78], label: '主人，就不怕南宫女主人吃醋' },
+        { t: 'say', li: [79], label: '你一个器灵，吃什么醋' },
+        { t: 'walk', who: 'hanli', to: [900, 110], speed: 90, dur: 1.3, label: '韩立回到厅中' },
+        { t: 'say', li: [80], label: '半日之后，厅门被人推开' },
+        { t: 'actor', who: 'yanyue', show: true, label: '冰冷的女子走进来' },
+        { t: 'walk', who: 'yanyue', to: [1000, 110], speed: 95, dur: 1.5, label: '她走到厅心' },
+        { t: 'actor', who: 'yuer', show: true, x: 1010, y: 110, dir: -1, act: '', label: '黄衫女修跟在她身后' },
+        { t: 'say', li: [81], label: '少女诡异一笑，没入青石地下' },
+        { t: 'actor', who: 'yuer', y: 168, label: '黄衫女修土遁而去' },
+        { t: 'actor', who: 'yuer', show: false, label: '地上只剩一件黄色衣衫' },
+        { t: 'say', li: [82], label: '这人和假冒玉儿的女子，是谁' },
+        { t: 'act', who: 'yanyue', anim: 'point', dur: 1.0, dir: -1, label: '她反手抓向身后' },
+        { t: 'say', li: [83], label: '一块红色令牌出现在手中' },
+        { t: 'prop', who: 'yanyue', n: 'token7', hand: 1, s: 1.7, label: '她掌中扣着禁制令牌' },
+        { t: 'say', li: [84], label: '禁制令牌' },
+        { t: 'say', li: [85], label: '这是我们掩月宗门内之事' },
+        { t: 'say', li: [86], label: '你以为我会给你发动令牌的时间吗' },
+        { t: 'say', li: [87], label: '一柄数丈长的青色巨剑从门外飞来' },
+        { t: 'act', who: 'hanli', anim: 'slash', dur: 0.9, dir: 1, label: '韩立一道剑光迎头斩下' },
+        { t: 'say', li: [88], label: '巨剑散成数十口飞剑' },
+        { t: 'prop', clear: true, label: '令牌收回袖中' },
+        { t: 'say', li: [89], label: '令牌在她手上，先断了她催动令牌的工夫' },
+        { t: 'fade', from: 0, to: 1, dur: 0.85, label: '收场，接掩月宗大长老之战' }
+      ]
+    },
+    yanyue_out: {
+      canon: '原著第五卷·掩月宗（第718章 凝光宝镜与轮回神光：黑白阴阳冰火剑化双层光罩、'
+        + '朱雀环被五色光柱所收、诛邪刺、千重峰；第719~720章 指环：师姐以银纹符破厅顶、'
+        + '三色噬金虫聚盾、南宫婉甩红旗发动洞府隐秘禁制、银月以紫铖兜罩住、'
+        + '轮回神光迷魂留她一命、取出困心术令牌；韩立从储物袋杂物里捡到一枚乌黑指环，'
+        + '与玉盒中那一枚一模一样）。'
+        + '本段为实时场景演绎：intro 收在「先断了她催动令牌的工夫」，斗法收网与下山全落这一镜。',
+      title: '玲珑山 · 掩月宗洞府',
+      opaque: '#151917',
+      tone: 'none',
+      zones: [
+        { kind: 'hall', x: 400, y: -378, w: 1000, h: 900, floorFrac: 0.52, doorX: 0.545, lit: 0.92, speed: 0.96, name: '洞府大厅' },
+        { kind: 'screen', x: 500, y: 70, w: 140, h: 150, name: '厅左折屏' },
+        { kind: 'table', x: 600, y: 148, w: 120, h: 64, block: true, name: '放剑的木几' },
+        { kind: 'lamp', x: 560, y: -120, w: 56, h: 126, name: '左壁灯' },
+        { kind: 'lamp', x: 1030, y: -120, w: 56, h: 126, name: '右壁灯' },
+        { kind: 'wardome', x: 860, y: -110, w: 240, h: 330, five: false, hidden: true, name: '阴阳冰火光罩' },
+        { kind: 'spiritburst', x: 630, y: 150, w: 220, h: 170, a: 0.52, hidden: true, name: '朱雀环·火团' },
+        { kind: 'spiritburst', x: 860, y: 30, w: 140, h: 280, a: 0.62, hidden: true, name: '凝光宝镜·五色光柱' },
+        { kind: 'silverball', x: 890, y: -340, w: 120, h: 90, hidden: true, name: '噬金虫·厅顶虫盾' },
+        { kind: 'sealglow', x: 560, y: -378, w: 480, h: 900, on: 0, name: '洞府隐秘禁制' },
+        { kind: 'purplenet', x: 880, y: -140, w: 130, h: 320, tight: 0.5, hidden: true, name: '紫铖兜' },
+        { kind: 'redmoon', x: 790, y: -300, w: 230, h: 260, hidden: true, name: '轮回神光' },
+
+        // ── 收尾：天亮下山（cam 0） ──
+        // 收尾：天亮了，两人下到阶前。与场一同一套构图（草坡 + 天幕 + 门楼 + 碎石 + 晨雾），
+        // 只换光。一坑：之前是 cliff×2 + stair + pine×2 —— 实拍出来是「两块黑板夹一道
+        // 斜锯齿台阶」，松树又缩成三个浮着的浅色三角。
+        { kind: 'ground', x: -420, y: -378, w: 1000, h: 900, lit: 1, speed: 0.98, grass: true, name: '山门草坡' },
+        { kind: 'inkbg', x: -420, y: -378, w: 1000, h: 380, moonX: 0.74, moonY: 0.18, moonR: 0.028, blend: '168,172,140', name: '晨光天幕' },
+        { kind: 'sectgate', x: -190, y: -160, w: 380, h: 300, lit: 1.15, block: true, mount: false, name: '掩月宗山门' },
+        { kind: 'boulder', x: -120, y: 300, w: 64, h: 38, seed: 11, shadowA: 0.28, name: '阶前小石' },
+        { kind: 'boulder', x: -242, y: 340, w: 96, h: 56, seed: 2, shadowA: 0.28, name: '草坡碎石·左' },
+        { kind: 'boulder', x: 142, y: 362, w: 78, h: 46, seed: 6, shadowA: 0.28, name: '草坡碎石·右' },
+        { kind: 'mist', x: -420, y: 60, w: 820, h: 130, tint: '210,214,200', a: 0.26, name: '晨雾' }
+      ],
+      actors: [
+        { id: 'hanli', x: 830, y: 110, dir: -1, spr: 'hanli', scale: 3.00, show: true },
+        { id: 'nangongwan', x: 690, y: 110, dir: 1, spr: 'nangongwan', scale: 3.00, show: true },
+        { id: 'yanyue', x: 960, y: 110, dir: -1, spr: 'yanyue', scale: 2.92, show: true },
+        { id: 'fox', x: 780, y: 132, dir: -1, spr: 'yinyuepet', scale: 2.00, show: false }
+      ],
+      steps: [
+        // 收尾段沿用场二的机位（cam dx 800 = 大厅那一屏）。开场不先把镜头搬回厅里，
+        // baseCam + cam 0 算出来的是山门那一屏，整场斗法会演在空山道上。
+        { t: 'cam', dx: 800, dy: 0, dur: 0.01, label: '镜头仍在厅内' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '战后 · 厅中一片狼藉' },
+        { t: 'say', li: [0], label: '大长老倒在阵眼上' },
+        { t: 'zone', name: '阴阳冰火光罩', show: true, label: '黑白双剑化出阴阳光罩' },
+        { t: 'say', li: [1], label: '银钟的音波落进去，像泥牛入海' },
+        { t: 'act', who: 'hanli', anim: 'palm', dur: 0.9, dir: 1, label: '韩立祭出银钟' },
+        { t: 'zone', name: '朱雀环·火团', show: true, label: '朱雀环炸成一团火' },
+        { t: 'say', li: [2], label: '火里射出一道碗口粗的五色光柱' },
+        { t: 'zone', name: '凝光宝镜·五色光柱', show: true, label: '凝光宝镜' },
+        { t: 'say', li: [3], label: '凝光宝镜' },
+        { t: 'act', who: 'yanyue', anim: 'climb', dur: 0.9, dir: -1, label: '她要往厅顶遁走' },
+        { t: 'zone', name: '噬金虫·厅顶虫盾', show: true, label: '三色飞虫聚成一面巨盾' },
+        { t: 'say', li: [4], label: '顶上忽然嗡的一声，把路堵死' },
+        { t: 'act', who: 'nangongwan', anim: 'seal', dur: 0.8, dir: 1, label: '南宫婉甩出一面红色小旗' },
+        { t: 'zone', name: '洞府隐秘禁制', on: 1, label: '整间大厅红光一闪' },
+        { t: 'say', li: [5], label: '墙壁、屋顶、青石地面同时浮起一层光幕' },
+        { t: 'act', who: 'yanyue', anim: 'block', dur: 0.8, dir: -1, label: '黄光撞上光幕' },
+        { t: 'say', li: [6], label: '一道白色剑芒破开禁制，钻进厅顶' },
+        { t: 'actor', who: 'yanyue', y: 82, label: '她半身钻进厅顶' },
+        { t: 'actor', who: 'fox', show: true, label: '厅顶浮现一名白衫少妇' },
+        { t: 'zone', name: '紫铖兜', show: true, tight: 0.55, label: '一张紫网罩下' },
+        { t: 'say', li: [7], label: '紫光一闪，把她从厅顶硬拽回来' },
+        { t: 'say', li: [8], label: '银月：收' },
+        { t: 'zone', name: '紫铖兜', tight: 0.92, label: '紫网收紧' },
+        { t: 'actor', who: 'yanyue', y: 110, act: '', rot: 0, label: '她被勒得动弹不得' },
+        { t: 'say', li: [9], label: '她周身灵光暴涨，目中泛起血色' },
+        { t: 'act', who: 'nangongwan', anim: 'beckon', dur: 0.9, dir: 1, label: '南宫婉抬手一引' },
+        { t: 'say', li: [10], label: '不要害她性命，交给我就行了' },
+        { t: 'zone', name: '轮回神光', show: true, label: '一轮赤红圆月跃出' },
+        { t: 'say', li: [11], label: '红晕一圈圈荡开，满厅都是迷离的月影' },
+        { t: 'wait', dur: 1.2, label: '月影荡了一盏茶' },
+        { t: 'say', li: [12], label: '轮回神光，怪不得她这么忌惮' },
+        { t: 'say', li: [13], label: '红月溃散成星光' },
+        { t: 'zone', name: '轮回神光', show: false, label: '红月散去' },
+        { t: 'zone', name: '紫铖兜', show: false, label: '紫网松开' },
+        { t: 'zone', name: '洞府隐秘禁制', on: 0.10, label: '光幕落回墙里' },
+        { t: 'zone', name: '阴阳冰火光罩', show: false, label: '双剑光罩散尽' },
+        { t: 'zone', name: '朱雀环·火团', show: false, label: '火团熄灭' },
+        { t: 'zone', name: '凝光宝镜·五色光柱', show: false, label: '光柱收回宝镜' },
+        { t: 'zone', name: '噬金虫·厅顶虫盾', show: false, label: '飞虫散回屋顶' },
+        { t: 'actor', who: 'yanyue', act: 'fall', rot: 1.45, label: '她昏迷着倒在青石地上' },
+        { t: 'say', li: [14], label: '被轮回神光困住的人，元婴也逃不出去' },
+        { t: 'say', li: [15], label: '若不是要留她一命，何必这么麻烦' },
+        { t: 'say', li: [16], label: '灭杀大长老，掩月宗就散了' },
+        { t: 'act', who: 'nangongwan', anim: 'kneel', dur: 1.0, dir: 1, label: '南宫婉俯身去摸储物袋' },
+        { t: 'say', li: [17], label: '袋口朝下一抖，一大堆东西落在地上' },
+        { t: 'say', li: [18], label: '困心术的令牌，一下就被翻了出来' },
+        { t: 'prop', x: 770, y: 150, n: 'token7', s: 0.95, label: '困心术令牌' },
+        { t: 'walk', who: 'hanli', to: [800, 110], speed: 70, dur: 1.0, label: '韩立上前一步' },
+        // 道具要跟台词同一拍落地：写在 say 之后，实拍永远只截到「还没飞进掌心」。
+        { t: 'prop', x: 800, y: 158, n: 'ring', s: 1.0, label: '乌黑无光的小指环' },
+        { t: 'say', li: [19], label: '一样东西飞进掌心，是一枚乌黑指环' },
+        { t: 'say', li: [20], label: '你拿此物做什么，只是件普通法器' },
+        { t: 'say', li: [21], label: '从腰间取出一只玉盒' },
+        { t: 'prop', x: 830, y: 152, n: 'box', s: 1.0, label: '玉盒打开' },
+        { t: 'say', li: [22], label: '里面放着一枚一模一样的乌黑指环' },
+        { t: 'say', li: [23], label: '他把两枚指环一同收进玉盒' },
+        { t: 'prop', clear: true, label: '指环收进玉盒' },
+        { t: 'actor', who: 'nangongwan', act: '', label: '南宫婉站起身' },
+        { t: 'say', li: [24], label: '走吧，下山' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '天亮了' },
+        { t: 'cam', dx: 0, dy: 0, dur: 0.3, label: '镜头交到山门' },
+        { t: 'actor', who: 'hanli', x: -70, y: 110, dir: 1, act: '', label: '两人下到阶前' },
+        { t: 'actor', who: 'nangongwan', x: 20, y: 110, dir: -1, act: '', label: '南宫婉随在他身侧' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '晨光落在石阶上' },
+        { t: 'say', li: [25], label: '掩月宗的钟声，响了十七下' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
     bianjie: {
       canon: '原著第五卷·慕兰边界大战。第758章（慕兰下挑战书、七日后决战）'
         + ' + 第759章（十场生死赌战同时开、每场押百余名俘虏、至阳与魏无涯各出一块庚精参战）'
@@ -13365,8 +13666,11 @@
       // 改场上某一块东西的参数（按 zone 的 name 找）。
       // 没有这一条，「低阶灵石闪一下就灭 → 换中阶灵石 → 黄芒冲顶」只能靠
       // 两座阵叠着演（会同时亮）或黑场硬切（因果就断了）。
-      // 目前只放六个开关：lit（亮度）/ show（显不显示）/ a（浓度）/ broken（阵缺角多大）
-      // / glow（霞光强度，tribulation 结丹天劫收尾的五色霞光用）/ out（九盏灯灭了几盏）。
+      // 目前只放八个开关：lit（亮度）/ show（显不显示）/ a（浓度）/ broken（阵缺角多大）
+      // / glow（霞光强度，tribulation 结丹天劫收尾的五色霞光用）/ out（九盏灯灭了几盏）
+      // / on（sealglow 禁制发动）/ tight（purplenet 网口收紧）。
+      // 一坑：on 与 tight 一开始没接进来，yanyue_out 的「整间大厅红光一闪」「紫网收紧」
+      // 两拍实拍出来什么都没变 —— 命令行里写了参数，处理器不认，等于没写。
       for (var zi = 0; zi < P.zones.length; zi++) {
         var zn = P.zones[zi];
         if (!s.name || zn.name !== s.name) continue;
@@ -13376,6 +13680,8 @@
         if (s.a != null) zn.a = s.a;
         if (s.broken != null) zn.broken = s.broken;
         if (s.hole != null) zn.hole = s.hole;
+        if (s.on != null) zn.on = s.on;
+        if (s.tight != null) zn.tight = s.tight;
         if (s.show != null) zn.hidden = !s.show;
       }
       zoneDirty = true;   // zone 改过样式，重烘离屏布景
@@ -14832,6 +15138,13 @@
           c.beginPath(); c.ellipse(blx, bly, 34 + (bi2 % 3) * 14, 7 + (bi2 % 2) * 3, 0, 0, 6.283); c.fill();
         }
       }
+      // 夜色压暗（dim 0~1）：草皮原色是按晴天调的，暮色/夜里那片草比天还亮，
+      // 一眼就是「一块平铺的绿板子」。整片压暗，斑驳与碎石的层次还在。
+      if (z.dim) {
+        c.globalAlpha = clamp(+z.dim, 0, 1);
+        c.fillStyle = z.dimTint || 'rgba(14,17,14,1)';
+        c.fillRect(x, y, z.w, z.h);
+      }
     } else if (z.kind === 'lane') {
       // 城中小巷的地面（黑水巷 ch101）。夯土压实 + 几块半埋的石头 + 墙根潮气。
       // 不要铺满方砖：满格青砖夹在两道暖色砖墙中间会亮成一块冷板子，像泳池不像巷子。
@@ -14914,6 +15227,14 @@
         for (var pxx = 0; pxx < z.w; pxx += 30) {
           c.beginPath(); c.moveTo(x + pxx, y); c.lineTo(x + pxx, y + z.h); c.stroke();
         }
+      }
+      // 夜色压暗（dim 0~1）：青砖广场在暗场里是整幅最亮的一整块，
+      // 30px 方格会读成一张瓷砖地，把山门与人都抢掉。压暗是整片压，
+      // 不能只降砖缝 alpha——砖面本身也亮。
+      if (z.dim) {
+        c.globalAlpha = clamp(+z.dim, 0, 1);
+        c.fillStyle = z.dimTint || 'rgba(11,14,13,1)';
+        c.fillRect(x, y, z.w, z.h);
       }
     } else if (z.kind === 'table') {
       // 案几：一条实木桌面 + 两条腿，侧视才像桌子（不要用 pillar 的椭圆，会像一摊水）
@@ -15640,6 +15961,23 @@
       for (var bnI = 0; bnI < 5; bnI++) {
         var bnFx = bnX + 6 + bnI * (bnW - 8) / 4;
         c.beginPath(); c.moveTo(bnFx, bnTop + bnH); c.lineTo(bnFx, bnTop + bnH + 7); c.stroke();
+      }
+      // glow：阵旗一类的灵光小旗。夜里插在厅中的旗，只有杆和布就成了一件小道具，
+      // 得罩一层淡光才看得出「这东西在放灵光」，才不必另加一层光点布景。
+      if (z.glow) {
+        c.save();
+        c.globalCompositeOperation = 'lighter';
+        var bnGx = bnX + bnW * 0.5, bnGy = bnTop + bnH * 0.55;
+        var bnGr = Math.max(z.w * 0.9, z.h * 0.7);
+        var bnGg = c.createRadialGradient(bnGx, bnGy, 1, bnGx, bnGy, bnGr);
+        var bnGa = clamp(+z.glow, 0, 1);
+        bnGg.addColorStop(0, 'rgba(186,232,226,' + (0.34 * bnGa).toFixed(3) + ')');
+        bnGg.addColorStop(0.55, 'rgba(160,214,210,' + (0.13 * bnGa).toFixed(3) + ')');
+        bnGg.addColorStop(1, 'rgba(150,206,204,0)');
+        c.globalAlpha = 1;
+        c.fillStyle = bnGg;
+        c.beginPath(); c.arc(bnGx, bnGy, bnGr, 0, 6.283); c.fill();
+        c.restore();
       }
     } else if (z.kind === 'wardome') {
       // 竞武场的光罩（ch247「在他们的四周则有一个巨型的白色光罩，若有如无的闪烁着」）。
@@ -16777,6 +17115,9 @@
                     y + z.h * 0.5 + Math.sin(ba) * z.h * 0.5 * br]);
       }
       var boCx = x + z.w * 0.5, boCy = y + z.h * 0.5;
+      // lit：夜景里的石头不能跟白天一样亮。逐面明暗是按「左上受光」算的，
+      // 夜色下那圈受光面会亮成一道白描边，实拍读成贴纸。
+      var boLit = z.lit == null ? 1 : clamp(+z.lit, 0, 1);
       // 石头的投影：它挡在洞口前面，身后那圈光被它压掉一块，不然石头是「贴」上去的
       // （露天场景阴影给淡一点：地面本来就暗，0.42 压下去石头成了地上的一个坑）
       c.globalAlpha = z.shadowA == null ? 0.42 : +z.shadowA;
@@ -16796,7 +17137,7 @@
         var bmx = (bp0[0] + bp1[0]) * 0.5 - boCx;
         var bmy = (bp0[1] + bp1[1]) * 0.5 - boCy;
         var blit = (-bmx * 0.55 - bmy) / (z.h * 0.5 + 1);
-        c.globalAlpha = blit > 0 ? 0.06 + blit * 0.30 : 0.06 + (-blit) * 0.30;
+        c.globalAlpha = (blit > 0 ? 0.06 + blit * 0.30 : 0.06 + (-blit) * 0.30) * boLit;
         c.fillStyle = blit > 0 ? 'rgba(232,220,196,.95)' : 'rgba(10,9,9,.95)';
         c.beginPath();
         c.moveTo(boCx, boCy);
@@ -19098,6 +19439,535 @@
       c.globalAlpha = 1;
       c.fillStyle = jgg;
       c.fillRect(x - z.w * 0.4, y - z.h * 0.4, z.w * 1.8, z.h * 1.8);
+      c.restore();
+    } else if (z.kind === 'sectgate') {
+      // 掩月宗山门（ch711「在北凉国最西边的玲珑山……施法修建起无数的楼阁殿堂」）。
+      // 一坑：只画两根竖线 + 一条横梁，实拍读成「路口的指示牌」。
+      // 门楼必须有檐、有柱础、有匾额、门内一点暖光，并且两侧要压山影，
+      // 山门才是「嵌在山里的一道门」，不是立在空地上的一块牌子。
+      var sgl = clamp(z.lit == null ? 1 : +z.lit, 0, 1);
+      var sgTop = y + z.h * 0.08;                        // 檐口上沿
+      var sgBase = y + z.h;                              // 门槛落地
+      var sgL = x + z.w * 0.15, sgR = x + z.w * 0.85;     // 两柱外缘
+      // 两侧山影：一块外低内高的楔形，不是两根竖到地的黑柱。
+      // 一坑：写成「上沿近乎水平、外缘垂直、一路填到门槛」的矩形，实拍就是两片黑板；
+      // 二坑：内缘一路收到 0.8h，只有 57px 宽的一块，实拍读成「两把竖着的尖刀」。
+      // 山影的顶边要缓、要有起伏、外缘要往外斜下去，门才像「嵌在山坳里」。
+      // mount:false —— 门本身占满画幅时（掩月宗场一），山影只会挤掉门楼，直接不画。
+      if (z.mount !== false) {
+      c.globalAlpha = 0.96;
+      var sgMg = c.createLinearGradient(x, 0, x + z.w, 0);
+      sgMg.addColorStop(0, 'rgba(26,32,30,1)');
+      sgMg.addColorStop(0.30, 'rgba(38,45,40,1)');
+      sgMg.addColorStop(0.50, 'rgba(30,36,32,1)');
+      sgMg.addColorStop(0.70, 'rgba(38,45,40,1)');
+      sgMg.addColorStop(1, 'rgba(26,32,30,1)');
+      c.fillStyle = sgMg;
+      for (var sgSide = 0; sgSide < 2; sgSide++) {
+        var sgOut = sgSide ? x + z.w : x;                  // 外缘
+        var sgIn = sgSide ? sgR + z.w * 0.03 : sgL - z.w * 0.03;   // 内缘（贴门柱）
+        var sgDir = sgSide ? -1 : 1;
+        c.beginPath();
+        c.moveTo(sgOut, sgBase - z.h * 0.12);                        // 外缘低，只到山根
+        c.lineTo(sgOut + sgDir * z.w * 0.030, sgBase - z.h * 0.30);
+        c.lineTo(sgOut + sgDir * z.w * 0.048, sgBase - z.h * 0.24);  // 一个起伏，别一条斜线
+        c.lineTo(sgIn, sgBase - z.h * 0.46);                         // 内缘缓收到柱腰
+        c.lineTo(sgIn, sgBase);
+        c.lineTo(sgOut, sgBase);
+        c.closePath(); c.fill();
+        // 山脊一道天光回边：没有这条，山影还是纯黑一片
+        c.globalAlpha = 0.22 * sgl;
+        c.strokeStyle = 'rgba(168,178,160,.95)';
+        c.lineWidth = 1.1;
+        c.beginPath();
+        c.moveTo(sgOut, sgBase - z.h * 0.12);
+        c.lineTo(sgOut + sgDir * z.w * 0.030, sgBase - z.h * 0.30);
+        c.lineTo(sgOut + sgDir * z.w * 0.048, sgBase - z.h * 0.24);
+        c.lineTo(sgIn, sgBase - z.h * 0.46);
+        c.stroke();
+        c.globalAlpha = 0.96;
+      }
+      }
+      c.globalAlpha = 1;
+      // 台阶：底部四级，踏面横、踢面竖；越靠下越宽（透视收）
+      for (var sgS = 0; sgS < 4; sgS++) {
+        var sgSy = sgBase - z.h * 0.145 + sgS * z.h * 0.036;
+        var sgInset = z.w * (0.10 - sgS * 0.018);
+        c.globalAlpha = 0.94;
+        c.fillStyle = sgS % 2 ? 'rgba(74,78,74,1)' : 'rgba(88,92,86,1)';
+        c.fillRect(x + sgInset, sgSy, z.w - sgInset * 2, z.h * 0.022);
+        c.globalAlpha = 0.34;
+        c.fillStyle = 'rgba(20,24,22,1)';
+        c.fillRect(x + sgInset, sgSy + z.h * 0.022, z.w - sgInset * 2, z.h * 0.014);
+      }
+      // 门楼主体：两柱之间那块石墙，先铺底再挖门洞
+      c.globalAlpha = 1;
+      var sgWall = c.createLinearGradient(0, sgTop, 0, sgBase);
+      sgWall.addColorStop(0, 'rgba(96,94,86,1)');
+      sgWall.addColorStop(0.55, 'rgba(78,76,70,1)');
+      sgWall.addColorStop(1, 'rgba(56,56,52,1)');
+      c.fillStyle = sgWall;
+      c.fillRect(sgL, sgTop + z.h * 0.10, sgR - sgL, sgBase - sgTop - z.h * 0.10);
+      // 石墙的横缝：不画缝，整块就是一堵水泥墙
+      c.globalAlpha = 0.16;
+      c.strokeStyle = 'rgba(18,20,18,1)';
+      c.lineWidth = 1;
+      for (var sgJ = 1; sgJ <= 7; sgJ++) {
+        var sgJy = sgTop + z.h * 0.10 + (sgBase - sgTop - z.h * 0.10) * (sgJ / 8);
+        c.beginPath(); c.moveTo(sgL, sgJy); c.lineTo(sgR, sgJy); c.stroke();
+      }
+      // 门洞：拱形，内部暗，底下一线暖光（大厅的灯火从门里漏出来）
+      var sgDoorW = (sgR - sgL) * 0.46;
+      var sgDoorX = x + z.w * 0.5;
+      var sgDoorT = sgTop + z.h * 0.18;
+      c.globalAlpha = 1;
+      var sgDg = c.createLinearGradient(0, sgDoorT, 0, sgBase);
+      sgDg.addColorStop(0, 'rgba(10,12,12,1)');
+      sgDg.addColorStop(0.72, 'rgba(14,16,14,1)');
+      sgDg.addColorStop(1, 'rgba(46,38,26,1)');
+      c.fillStyle = sgDg;
+      c.beginPath();
+      c.moveTo(sgDoorX - sgDoorW / 2, sgBase);
+      c.lineTo(sgDoorX - sgDoorW / 2, sgDoorT + z.h * 0.05);
+      c.quadraticCurveTo(sgDoorX, sgDoorT - z.h * 0.012, sgDoorX + sgDoorW / 2, sgDoorT + z.h * 0.05);
+      c.lineTo(sgDoorX + sgDoorW / 2, sgBase);
+      c.closePath(); c.fill();
+      // 门内的暖光：只铺在门洞下半截，往上就吃掉拱顶了
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      var sgWg = c.createLinearGradient(0, sgBase, 0, sgDoorT + (sgBase - sgDoorT) * 0.42);
+      sgWg.addColorStop(0, 'rgba(238,186,112,' + (0.50 * sgl).toFixed(3) + ')');
+      sgWg.addColorStop(1, 'rgba(238,186,112,0)');
+      c.globalAlpha = 1;
+      c.fillStyle = sgWg;
+      c.fillRect(sgDoorX - sgDoorW / 2, sgDoorT, sgDoorW, sgBase - sgDoorT);
+      // 门前青石上一摊暖光：灯火漏出来总要落在门槛外头，
+      // 少了它，两个人就是站在一块黑地毯前面。椭圆用 translate+scale 画正圆再压扁，
+      // 直接拿椭圆渐变会出同心灰环。
+      c.save();
+      c.translate(sgDoorX, sgBase + z.h * 0.020);
+      c.scale(1, 0.30);
+      var sgPool = c.createRadialGradient(0, 0, 2, 0, 0, sgDoorW * 1.05);
+      sgPool.addColorStop(0, 'rgba(236,182,108,' + (0.34 * sgl).toFixed(3) + ')');
+      sgPool.addColorStop(0.55, 'rgba(226,168,96,' + (0.12 * sgl).toFixed(3) + ')');
+      sgPool.addColorStop(1, 'rgba(226,168,96,0)');
+      c.fillStyle = sgPool;
+      c.beginPath(); c.arc(0, 0, sgDoorW * 1.05, 0, 6.283); c.fill();
+      c.restore();
+      c.restore();
+      // 门框：拱顶一圈亮边 + 两侧门柱
+      c.globalAlpha = 0.44 * sgl;
+      c.strokeStyle = 'rgba(196,188,164,.95)';
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.moveTo(sgDoorX - sgDoorW / 2, sgBase);
+      c.lineTo(sgDoorX - sgDoorW / 2, sgDoorT + z.h * 0.05);
+      c.quadraticCurveTo(sgDoorX, sgDoorT - z.h * 0.012, sgDoorX + sgDoorW / 2, sgDoorT + z.h * 0.05);
+      c.lineTo(sgDoorX + sgDoorW / 2, sgBase);
+      c.stroke();
+      // 檐：挑出墙外，檐下一条暗影；没有檐，门楼就是一块立起来的砖
+      var sgEavY = sgTop + z.h * 0.10;
+      c.globalAlpha = 1;
+      c.fillStyle = 'rgba(46,44,40,1)';
+      c.beginPath();
+      c.moveTo(sgL - z.w * 0.055, sgEavY + z.h * 0.030);
+      c.lineTo(sgL + (sgR - sgL) * 0.5, sgEavY - z.h * 0.030);
+      c.lineTo(sgR + z.w * 0.055, sgEavY + z.h * 0.030);
+      c.lineTo(sgR, sgEavY + z.h * 0.048);
+      c.lineTo(sgL, sgEavY + z.h * 0.048);
+      c.closePath(); c.fill();
+      c.globalAlpha = 0.46;
+      c.fillStyle = 'rgba(10,10,8,1)';
+      c.fillRect(sgL, sgEavY + z.h * 0.046, sgR - sgL, z.h * 0.022);
+      // 檐口的亮线：一条淡白，给屋顶一点天光回边
+      c.globalAlpha = 0.30 * sgl;
+      c.strokeStyle = 'rgba(228,226,208,.95)';
+      c.lineWidth = 1.2;
+      c.beginPath();
+      c.moveTo(sgL - z.w * 0.055, sgEavY + z.h * 0.030);
+      c.lineTo(sgL + (sgR - sgL) * 0.5, sgEavY - z.h * 0.030);
+      c.lineTo(sgR + z.w * 0.055, sgEavY + z.h * 0.030);
+      c.stroke();
+      // 匾额：压在门楣正中，深底 + 两道淡金横痕（不写字，像素字认不出）
+      var sgPx = sgDoorX - z.w * 0.16, sgPy = sgEavY + z.h * 0.054;
+      c.globalAlpha = 1;
+      c.fillStyle = 'rgba(34,30,26,1)';
+      c.fillRect(sgPx, sgPy, z.w * 0.32, z.h * 0.050);
+      c.globalAlpha = 0.30;
+      c.strokeStyle = 'rgba(196,164,96,1)';
+      c.lineWidth = 1;
+      c.strokeRect(sgPx + 1, sgPy + 1, z.w * 0.32 - 2, z.h * 0.050 - 2);
+      c.globalAlpha = 0.20 * sgl;
+      c.strokeStyle = 'rgba(214,186,120,1)';
+      c.lineWidth = 2.2;
+      c.beginPath();
+      c.moveTo(sgPx + z.w * 0.075, sgPy + z.h * 0.024);
+      c.lineTo(sgPx + z.w * 0.105, sgPy + z.h * 0.024);
+      c.moveTo(sgPx + z.w * 0.135, sgPy + z.h * 0.016);
+      c.lineTo(sgPx + z.w * 0.135, sgPy + z.h * 0.034);
+      c.stroke();
+      // 两柱：柱身一道竖亮边 + 柱础
+      for (var sgC = 0; sgC < 2; sgC++) {
+        var sgCx = sgC ? sgR - z.w * 0.055 : sgL;
+        c.globalAlpha = 0.98;
+        var sgCg = c.createLinearGradient(sgCx, 0, sgCx + z.w * 0.055, 0);
+        sgCg.addColorStop(0, 'rgba(58,58,54,1)');
+        sgCg.addColorStop(0.42, 'rgba(92,90,82,1)');
+        sgCg.addColorStop(1, 'rgba(48,48,44,1)');
+        c.fillStyle = sgCg;
+        c.fillRect(sgCx, sgEavY + z.h * 0.03, z.w * 0.055, sgBase - sgEavY - z.h * 0.03);
+        c.globalAlpha = 0.30;
+        c.fillStyle = 'rgba(10,10,8,1)';
+        c.fillRect(sgCx, sgEavY + z.h * 0.03, z.w * 0.012, sgBase - sgEavY - z.h * 0.03);
+        c.globalAlpha = 0.22 * sgl;
+        c.fillStyle = 'rgba(206,204,186,1)';
+        c.fillRect(sgCx + z.w * 0.030, sgEavY + z.h * 0.04, 2, sgBase - sgEavY - z.h * 0.08);
+      }
+      // 天光：从右上方斜压下来一片，晴日的山门不该是平的
+      // 一坑：拿 fillRect 铺一片斜向 linearGradient，左/上两条边停在 0.10 的实色上，
+      // 实拍就是画面上多出一个半透明矩形（门楼上方一道硬横边）。改成径向，
+      // 光心落在右上、半径收到界内，四边一起淡出。
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      var sgSg = c.createRadialGradient(x + z.w * 0.78, y + z.h * 0.20, 2,
+                                       x + z.w * 0.78, y + z.h * 0.20, z.w * 0.72);
+      sgSg.addColorStop(0, 'rgba(236,236,208,' + (0.11 * sgl).toFixed(3) + ')');
+      sgSg.addColorStop(0.55, 'rgba(236,236,208,' + (0.045 * sgl).toFixed(3) + ')');
+      sgSg.addColorStop(1, 'rgba(236,236,208,0)');
+      c.globalAlpha = 1;
+      c.fillStyle = sgSg;
+      c.fillRect(x, y, z.w, z.h);
+      c.restore();
+    } else if (z.kind === 'hall') {
+      // 掩月宗洞府大厅（ch714「看着光洁的青石地面」、ch720「整间大厅红光一闪」）。
+      // 要有：后壁 + 顶梁 + 两对厅柱 + 光洁的青石地 + 侧门。
+      // 只有后壁与地面，实拍读成「一间刷了漆的空房」；柱与梁是唯一的尺度参照。
+      var hll = clamp(z.lit == null ? 1 : +z.lit, 0, 1);
+      var hlFloorY = y + z.h * (z.floorFrac == null ? 0.62 : +z.floorFrac);
+      var hlBot = y + z.h;
+      // 后壁
+      c.globalAlpha = 1;
+      var hlWg = c.createLinearGradient(0, y, 0, hlFloorY);
+      hlWg.addColorStop(0, 'rgba(40,46,48,1)');
+      hlWg.addColorStop(0.42, 'rgba(56,62,62,1)');
+      hlWg.addColorStop(1, 'rgba(44,48,46,1)');
+      c.fillStyle = hlWg;
+      c.fillRect(x, y, z.w, hlFloorY - y);
+      // 错缝石砌：横缝 + 交错竖缝。等距方格读成瓷砖，砖缝要有长短
+      c.globalAlpha = 0.13;
+      c.strokeStyle = 'rgba(12,14,14,1)';
+      c.lineWidth = 1;
+      var hlRowH = z.h * 0.028;
+      for (var hlR = 1; hlR * hlRowH < (hlFloorY - y); hlR++) {
+        var hlRy = y + hlR * hlRowH;
+        c.beginPath(); c.moveTo(x, hlRy); c.lineTo(x + z.w, hlRy); c.stroke();
+        var hlOff = hlR % 2 ? z.w * 0.045 : z.w * 0.015;
+        for (var hlC = 0; hlC < 13; hlC++) {
+          var hlCx = x + hlOff + hlC * z.w * 0.078;
+          c.beginPath(); c.moveTo(hlCx, hlRy - hlRowH); c.lineTo(hlCx, hlRy); c.stroke();
+        }
+      }
+      // 顶梁：一条深木横梁压住上缘，下面挂两块斗拱；没有它，墙上半截空着
+      c.globalAlpha = 1;
+      var hlBeamH = z.h * 0.042;
+      c.fillStyle = 'rgba(38,30,24,1)';
+      c.fillRect(x, y + z.h * 0.012, z.w, hlBeamH);
+      c.globalAlpha = 0.38;
+      c.fillStyle = 'rgba(146,126,92,1)';
+      c.fillRect(x, y + z.h * 0.012, z.w, 1.6);
+      for (var hlD = 0; hlD < 4; hlD++) {
+        var hlDx = x + z.w * (0.14 + hlD * 0.24);
+        c.globalAlpha = 0.94;
+        c.fillStyle = 'rgba(52,42,32,1)';
+        c.fillRect(hlDx, y + z.h * 0.012 + hlBeamH, z.w * 0.028, z.h * 0.030);
+        c.globalAlpha = 0.26;
+        c.fillStyle = 'rgba(10,8,6,1)';
+        c.fillRect(hlDx, y + z.h * 0.012 + hlBeamH + z.h * 0.026, z.w * 0.028, z.h * 0.006);
+      }
+      // 地面：青石方砖，横缝按透视递增；一道水平反光带 —— 原著写的是「光洁」
+      // 一坑：只有横缝、没有竖缝，整片地读成「一堵打了横线的墙」，人像站在墙根。
+      // 补上收向灭点的竖缝，地面才有纵深。
+      c.globalAlpha = 1;
+      var hlFg = c.createLinearGradient(0, hlFloorY, 0, hlBot);
+      hlFg.addColorStop(0, 'rgba(62,70,70,1)');
+      hlFg.addColorStop(0.30, 'rgba(78,86,84,1)');
+      hlFg.addColorStop(1, 'rgba(54,61,61,1)');
+      c.fillStyle = hlFg;
+      c.fillRect(x, hlFloorY, z.w, hlBot - hlFloorY);
+      c.globalAlpha = 0.16;
+      c.strokeStyle = 'rgba(14,18,18,1)';
+      c.lineWidth = 1;
+      var hlAcc = (hlBot - hlFloorY) * 0.06;
+      for (var hlF = 1; hlF <= 8; hlF++) {
+        var hlFy = hlFloorY + hlAcc;
+        c.beginPath(); c.moveTo(x, hlFy); c.lineTo(x + z.w, hlFy); c.stroke();
+        hlAcc += (hlBot - hlFloorY - hlAcc) * 0.30;
+      }
+      // 竖缝：收向灭点（灭点压在厅门高度），近宽远窄
+      var hlVpx = x + z.w * 0.52, hlVpy = hlFloorY - z.h * 0.26;
+      c.globalAlpha = 0.13;
+      for (var hlVx = x; hlVx <= x + z.w; hlVx += z.w * 0.095) {
+        c.beginPath();
+        c.moveTo(hlVpx + (hlVx - hlVpx) * 0.26, hlFloorY);
+        c.lineTo(hlVx, hlBot);
+        c.stroke();
+      }
+      // 反光带：一条横贯的淡光 + 柱脚附近更亮的两小段
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      var hlRg = c.createLinearGradient(0, hlFloorY + (hlBot - hlFloorY) * 0.10, 0, hlFloorY + (hlBot - hlFloorY) * 0.46);
+      hlRg.addColorStop(0, 'rgba(196,206,196,0)');
+      hlRg.addColorStop(0.44, 'rgba(196,206,196,' + (0.11 * hll).toFixed(3) + ')');
+      hlRg.addColorStop(1, 'rgba(196,206,196,0)');
+      c.globalAlpha = 1;
+      c.fillStyle = hlRg;
+      c.fillRect(x, hlFloorY, z.w, hlBot - hlFloorY);
+      c.restore();
+      // 墙脚暗影：地墙不分开，整间就糊成一片
+      c.globalAlpha = 0.42;
+      c.fillStyle = 'rgba(8,10,10,1)';
+      c.fillRect(x, hlFloorY - 5, z.w, 9);
+      // 侧门：右侧一道门洞，门框亮边；黄衫女修从这里退出去
+      // 尺度坑：按 z.w*0.085 宽、z.h*0.30 高画，实拍是一块 270px 高的黑板
+      // （人只有 46px 高，门有六个他高）。门要比人高一头多一点，宽收窄。
+      var hlDoorX = x + z.w * (z.doorX == null ? 0.90 : +z.doorX);
+      var hlDoorW = z.w * 0.045;
+      var hlDoorT = hlFloorY - z.h * 0.115;
+      c.globalAlpha = 1;
+      var hlDg2 = c.createLinearGradient(0, hlDoorT, 0, hlFloorY);
+      hlDg2.addColorStop(0, 'rgba(16,18,18,1)');
+      hlDg2.addColorStop(1, 'rgba(30,30,26,1)');
+      c.fillStyle = hlDg2;
+      c.fillRect(hlDoorX, hlDoorT, hlDoorW, hlFloorY - hlDoorT);
+      c.globalAlpha = 0.34 * hll;
+      c.strokeStyle = 'rgba(178,176,158,.9)';
+      c.lineWidth = 1.2;
+      c.strokeRect(hlDoorX, hlDoorT, hlDoorW, hlFloorY - hlDoorT);
+      // 厅柱：左右各一近柱（宽、亮）+ 一远柱（细、暗）。柱脚落在同一地面线。
+      // 一坑：柱位按 0.055 / 0.215 / 0.760 / 0.925 排，镜头在 dx=800 时只看得见 world
+      // 560~1040（即 z.w 的 16%~64%），四根柱里三根在窗外，实拍成「一整面墙 + 一根水管」。
+      // 柱距必须按「看得见的那一段」排：两根近柱压在画幅左右边缘当框，两根远柱进厅心。
+      function hlPost(px, pw, lit2) {
+        c.globalAlpha = 0.98 * lit2;
+        var pg2 = c.createLinearGradient(px, 0, px + pw, 0);
+        pg2.addColorStop(0, 'rgba(24,26,26,1)');
+        pg2.addColorStop(0.36, 'rgba(84,84,76,1)');
+        pg2.addColorStop(0.62, 'rgba(96,94,84,1)');
+        pg2.addColorStop(1, 'rgba(28,28,26,1)');
+        c.fillStyle = pg2;
+        c.fillRect(px, y + z.h * 0.05, pw, hlFloorY - y - z.h * 0.05);
+        // 柱础
+        c.globalAlpha = 0.96 * lit2;
+        c.fillStyle = 'rgba(70,72,68,1)';
+        c.fillRect(px - pw * 0.22, hlFloorY - z.h * 0.026, pw * 1.44, z.h * 0.026);
+        c.globalAlpha = 0.30;
+        c.fillStyle = 'rgba(8,10,10,1)';
+        c.fillRect(px - pw * 0.22, hlFloorY - z.h * 0.004, pw * 1.44, 3);
+        // 柱头
+        c.globalAlpha = 0.9 * lit2;
+        c.fillStyle = 'rgba(60,54,44,1)';
+        c.fillRect(px - pw * 0.30, y + z.h * 0.022, pw * 1.60, z.h * 0.030);
+      }
+      hlPost(x + z.w * 0.14, z.w * 0.058, 1);
+      hlPost(x + z.w * 0.21, z.w * 0.032, 0.58);
+      hlPost(x + z.w * 0.58, z.w * 0.032, 0.58);
+      hlPost(x + z.w * 0.66, z.w * 0.058, 1);
+      // 柱上的烛：一点暖光，室内才有人气
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      for (var hlK = 0; hlK < 2; hlK++) {
+        var hlKx = x + z.w * (hlK ? 0.66 : 0.14) + z.w * 0.029;
+        var hlKy = y + z.h * 0.16;
+        var hlFl = 0.66 + 0.34 * Math.abs(Math.sin((P.clock || 0) * 2.3 + hlK));
+        var hlKg = c.createRadialGradient(hlKx, hlKy, 1, hlKx, hlKy, z.w * 0.10);
+        hlKg.addColorStop(0, 'rgba(250,206,140,' + (0.30 * hlFl * hll).toFixed(3) + ')');
+        hlKg.addColorStop(1, 'rgba(250,206,140,0)');
+        c.globalAlpha = 1;
+        c.fillStyle = hlKg;
+        c.fillRect(hlKx - z.w * 0.10, hlKy - z.w * 0.10, z.w * 0.20, z.w * 0.20);
+      }
+      c.restore();
+    } else if (z.kind === 'sealglow') {
+      // 洞府隐秘禁制（ch720「整间大厅红光一闪，一层红光耀目的光幕浮现在墙壁上，
+      // 就连屋顶和青石地面也同样闪耀不止」）。
+      // z.on 0→1 是发动的一瞬；面要淡、边要亮 —— 面一厚就成了整块红布，
+      // 人站在里面会被糊掉，只剩一块色。
+      var slOn = clamp(z.on == null ? 1 : +z.on, 0, 1);
+      var slClk = P.clock || 0;
+      var slPulse = 0.78 + 0.22 * Math.abs(Math.sin(slClk * 1.6));
+      if (slOn > 0.01) {
+        c.save();
+        c.globalCompositeOperation = 'lighter';
+        // 墙面：上下淡、中段稍实
+        var slW = c.createLinearGradient(0, y, 0, y + z.h);
+        slW.addColorStop(0, 'rgba(232,60,52,' + (0.09 * slOn).toFixed(3) + ')');
+        slW.addColorStop(0.38, 'rgba(238,72,60,' + (0.30 * slOn * slPulse).toFixed(3) + ')');
+        slW.addColorStop(0.74, 'rgba(206,44,40,' + (0.20 * slOn).toFixed(3) + ')');
+        slW.addColorStop(1, 'rgba(196,40,36,0)');
+        c.globalAlpha = 1;
+        c.fillStyle = slW;
+        c.fillRect(x, y, z.w, z.h);
+        // 地面那一层：椭圆，压在下半截
+        var slF = c.createRadialGradient(x + z.w * 0.5, y + z.h * 0.86, 4, x + z.w * 0.5, y + z.h * 0.86, z.w * 0.62);
+        slF.addColorStop(0, 'rgba(240,86,66,' + (0.30 * slOn * slPulse).toFixed(3) + ')');
+        slF.addColorStop(1, 'rgba(240,86,66,0)');
+        c.fillStyle = slF;
+        c.beginPath(); c.ellipse(x + z.w * 0.5, y + z.h * 0.86, z.w * 0.62, z.h * 0.10, 0, 0, 6.283); c.fill();
+        // 边缘：四道亮边。光幕靠「边」认出来，靠「面」认不出来
+        c.globalAlpha = 0.68 * slOn * slPulse;
+        c.strokeStyle = 'rgba(255,138,110,.95)';
+        c.lineWidth = 1.8;
+        c.strokeRect(x + 1, y + 1, z.w - 2, z.h - 2);
+        c.globalAlpha = 0.30 * slOn;
+        c.strokeStyle = 'rgba(255,190,150,.8)';
+        c.lineWidth = 1;
+        c.strokeRect(x + 5, y + 5, z.w - 10, z.h - 10);
+        // 墙上游走的符线：短竖道，位置散列；没有它，光幕是一块渐变
+        for (var slI = 0; slI < 14; slI++) {
+          var slHx = Math.sin(slI * 7.31 + 1.7) * 0.5 + 0.5;
+          var slHy = Math.sin(slI * 3.17 + 4.1) * 0.5 + 0.5;
+          var slX = x + slHx * z.w;
+          var slY = y + z.h * (0.16 + slHy * 0.62);
+          var slFade = 0.30 + 0.70 * Math.abs(Math.sin(slClk * 1.1 + slI * 0.9));
+          c.globalAlpha = 0.34 * slOn * slFade;
+          c.strokeStyle = 'rgba(255,214,170,.9)';
+          c.lineWidth = 1;
+          c.beginPath();
+          c.moveTo(slX, slY);
+          c.lineTo(slX, slY + z.h * (0.016 + (slI % 3) * 0.008));
+          c.stroke();
+        }
+        c.restore();
+      }
+    } else if (z.kind === 'purplenet') {
+      // 紫铖兜（ch720「一张散发紫色莹光的网兜……若有若无，忽隐忽现」）。
+      // z.tight 0 松 → 1 收紧；z.netLine 是顶端那根紫线（拉到画面上方）。
+      var pnT = clamp(z.tight == null ? 0.55 : +z.tight, 0, 1);
+      var pnClk = P.clock || 0;
+      var pnPulse = 0.72 + 0.28 * Math.abs(Math.sin(pnClk * 1.3));
+      var pnCx = x + z.w * 0.5;
+      var pnTop = y + z.h * 0.10;
+      var pnRy = z.h * (0.46 - pnT * 0.06);
+      var pnRx = z.w * (0.50 - pnT * 0.16);
+      var pnCy = pnTop + pnRy * 0.92;
+      // 网线入地之前先给一层紫雾：紫网本身太细，缩到 480 宽就看不见了
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      var pnG = c.createRadialGradient(pnCx, pnCy, 4, pnCx, pnCy, pnRx * 1.5);
+      pnG.addColorStop(0, 'rgba(158,116,224,' + (0.16 * pnPulse).toFixed(3) + ')');
+      pnG.addColorStop(1, 'rgba(158,116,224,0)');
+      c.globalAlpha = 1;
+      c.fillStyle = pnG;
+      c.beginPath(); c.ellipse(pnCx, pnCy, pnRx * 1.5, pnRy * 1.4, 0, 0, 6.283); c.fill();
+      c.restore();
+      // 网兜轮廓
+      c.globalAlpha = 0.72 * pnPulse;
+      c.strokeStyle = 'rgba(206,178,255,.95)';
+      c.lineWidth = 1.4;
+      c.beginPath(); c.ellipse(pnCx, pnCy, pnRx, pnRy, 0, 0, 6.283); c.stroke();
+      // 菱形网：经线 + 纬线，越往下越疏（罩住人之后是兜住的形状）
+      c.globalAlpha = 0.40 * pnPulse;
+      c.lineWidth = 1;
+      for (var pnI = 0; pnI < 9; pnI++) {
+        var pnA = Math.PI + (pnI / 8) * Math.PI;
+        c.beginPath();
+        c.moveTo(pnCx + Math.cos(pnA) * pnRx, pnCy + Math.sin(pnA) * pnRy * 0.26);
+        c.quadraticCurveTo(
+          pnCx + Math.cos(pnA) * pnRx * 1.06, pnCy + pnRy * 0.52,
+          pnCx + Math.cos(pnA) * pnRx * 0.34, pnCy + pnRy
+        );
+        c.stroke();
+      }
+      for (var pnJ = 1; pnJ <= 4; pnJ++) {
+        var pnF = pnJ / 5;
+        var pnRW = pnRx * (1 - pnF * 0.62);
+        var pnYy = pnCy + pnRy * (pnF * 1.9 - 0.42);
+        c.beginPath();
+        c.ellipse(pnCx, pnYy, pnRW, pnRy * 0.16, 0, Math.PI, 6.283);
+        c.stroke();
+      }
+      // 收口 + 紫线：线要拉到画面外，才看得出「有人在上面牵着」
+      var pnNozzleY = pnCy - pnRy * 0.42;
+      c.globalAlpha = 0.8 * pnPulse;
+      c.strokeStyle = 'rgba(224,196,255,.95)';
+      c.lineWidth = 1.2;
+      c.beginPath();
+      c.moveTo(pnCx, pnNozzleY);
+      c.lineTo(pnCx + z.w * 0.12, y - z.h * 0.30);
+      c.stroke();
+      c.globalAlpha = 0.9;
+      c.fillStyle = 'rgba(214,186,255,1)';
+      c.beginPath(); c.arc(pnCx, pnNozzleY, 2.0, 0, 6.283); c.fill();
+    } else if (z.kind === 'redmoon') {
+      // 轮回神光（ch718/720「一轮火红圆月」「一圈圈红晕以红月为中心荡漾开来，迷光月影」）。
+      // 一坑：画成一块纯色圆盘就是「一个红太阳」。月面要有暗斑、边缘要有亮边，
+      // 外面要有荡开的红晕，下面要有落到人身上的光柱。
+      var rmL = clamp(z.lit == null ? 1 : +z.lit, 0, 1);
+      var rmClk = P.clock || 0;
+      var rmCx = x + z.w * 0.5;
+      var rmCy = y + z.h * 0.42;
+      var rmR = Math.min(z.w, z.h) * 0.40;
+      // 月下的光柱：先画，压在月后面
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      var rmPg = c.createLinearGradient(0, rmCy, 0, y + z.h * 1.04);
+      rmPg.addColorStop(0, 'rgba(246,96,72,' + (0.20 * rmL).toFixed(3) + ')');
+      rmPg.addColorStop(1, 'rgba(246,96,72,0)');
+      c.globalAlpha = 1;
+      c.fillStyle = rmPg;
+      c.beginPath();
+      c.moveTo(rmCx - rmR * 0.86, rmCy + rmR * 0.24);
+      c.lineTo(rmCx + rmR * 0.86, rmCy + rmR * 0.24);
+      c.lineTo(rmCx + rmR * 1.42, y + z.h * 1.04);
+      c.lineTo(rmCx - rmR * 1.42, y + z.h * 1.04);
+      c.closePath(); c.fill();
+      c.restore();
+      // 月面
+      c.globalAlpha = 0.94 * rmL;
+      var rmMg = c.createRadialGradient(rmCx - rmR * 0.18, rmCy - rmR * 0.20, rmR * 0.10, rmCx, rmCy, rmR);
+      rmMg.addColorStop(0, 'rgba(255,168,126,1)');
+      rmMg.addColorStop(0.46, 'rgba(228,74,58,1)');
+      rmMg.addColorStop(0.86, 'rgba(158,36,40,1)');
+      rmMg.addColorStop(1, 'rgba(120,24,32,1)');
+      c.fillStyle = rmMg;
+      c.beginPath(); c.arc(rmCx, rmCy, rmR, 0, 6.283); c.fill();
+      // 月面暗斑：四块，大小不一
+      c.globalAlpha = 0.16 * rmL;
+      c.fillStyle = 'rgba(96,18,26,1)';
+      for (var rmB = 0; rmB < 4; rmB++) {
+        var rmBx = rmCx + (Math.sin(rmB * 2.7 + 1.1) * 0.52) * rmR;
+        var rmBy = rmCy + (Math.sin(rmB * 4.1 + 2.3) * 0.48) * rmR;
+        var rmBr = rmR * (0.13 + (rmB % 3) * 0.05);
+        c.beginPath(); c.arc(rmBx, rmBy, rmBr, 0, 6.283); c.fill();
+      }
+      // 边缘亮边：月轮靠它立住
+      c.globalAlpha = 0.62 * rmL;
+      c.strokeStyle = 'rgba(255,190,150,.95)';
+      c.lineWidth = 1.6;
+      c.beginPath(); c.arc(rmCx, rmCy, rmR, 0, 6.283); c.stroke();
+      // 红晕：三圈，各自相位往外荡
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      for (var rmH = 0; rmH < 3; rmH++) {
+        var rmPh = (rmClk * 0.42 + rmH / 3) % 1;
+        var rmHr = rmR * (1.06 + rmPh * 0.62);
+        c.globalAlpha = (0.30 * (1 - rmPh) * rmL).toFixed(3) * 1;
+        c.strokeStyle = 'rgba(255,124,96,1)';
+        c.lineWidth = 1.4 + (1 - rmPh) * 1.2;
+        c.beginPath();
+        c.ellipse(rmCx, rmCy + rmR * 0.06, rmHr, rmHr * 0.92, 0, 0, 6.283);
+        c.stroke();
+      }
+      c.restore();
+      // 迷魂的光斑：月心往外撒一层淡光，把半个厅罩住
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      var rmBg = c.createRadialGradient(rmCx, rmCy, rmR * 0.4, rmCx, rmCy, rmR * 2.4);
+      rmBg.addColorStop(0, 'rgba(255,128,104,' + (0.14 * rmL).toFixed(3) + ')');
+      rmBg.addColorStop(1, 'rgba(255,128,104,0)');
+      c.globalAlpha = 1;
+      c.fillStyle = rmBg;
+      c.fillRect(x - z.w, y - z.h, z.w * 3, z.h * 3);
       c.restore();
     }
     c.restore();

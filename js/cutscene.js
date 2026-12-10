@@ -718,6 +718,27 @@
           cam:{ z:[1.18,1.24], x:[-2,-6], y:[-1,-3] } }
       ]
     },
+    // 7 拍，台词索引对齐 MAP_STORIES.yanyue（90 句）；山门用 gate、洞府大厅用 hut。
+    // 这只是「主画布剧情层不可用时」的旧插画兜底，正常玩家走 StoryStage 的 yanyue 段。
+    yanyue: {
+      title: '卷五 · 玲珑山', sub: '掩月宗 · 昔日之心 · 困心术', seal: '显真',
+      shots: [
+        { id:0, t:0,    dur:2.6, kind:'chapter', scene:'gate', fx:'unroll',
+          cam:{ z:[1.00,1.04], x:[0,-4], y:[0,0] }, label:'卷五 · 玲珑山掩月宗' },
+        { id:1, t:2.6,  dur:3.2, scene:'gate', actors:[['hanli','L'],['nvxiu','R']], fx:'ink', li: 3,
+          cam:{ z:[1.04,1.08], x:[-4,-8], y:[0,-3] } },
+        { id:2, t:5.8,  dur:3.2, scene:'hut', actors:[['hanli','R'],['nangongwan','L']], fx:'dim', li: 8,
+          cam:{ z:[1.08,1.12], x:[-8,-4], y:[-3,-5] } },
+        { id:3, t:9.0,  dur:3.4, scene:'hut', actors:[['hanli','R'],['nangongwan','L']], fx:'glow', li: 22,
+          cam:{ z:[1.12,1.16], x:[-4,0], y:[-5,-2] } },
+        { id:4, t:12.4, dur:3.2, scene:'hut', actors:[['nangongwan','L']], fx:'ink', li: 35,
+          cam:{ z:[1.16,1.20], x:[0,4], y:[-2,-4] } },
+        { id:5, t:15.6, dur:3.4, scene:'hut', actors:[['nangongwan','L'],['yanyue','R']], fx:'dim', li: 64,
+          cam:{ z:[1.20,1.16], x:[4,-2], y:[-4,-1] } },
+        { id:6, t:19.0, dur:3.8, scene:'hut', actors:[['hanli','L'],['yanyue','R']], fx:'roll', li: 87,
+          cam:{ z:[1.16,1.22], x:[-2,-6], y:[-1,-3] } }
+      ]
+    },
     // 7 拍，台词索引对齐 MAP_STORIES.bianjie（32 句）；草原边界整段用 hill 底景。
     // 这只是「主画布剧情层不可用时」的旧插画兜底，正常玩家走 StoryStage 的 bianjie 段。
     bianjie: {
