@@ -9874,6 +9874,176 @@
         { t: 'fade', from: 0, to: 1, dur: 0.3, label: '收场' }
       ]
     },
+    // 七玄门收场（第96~99章《缺陷》《背后交易》《回村》《离开》）。
+    // 三屏一条带，靠 cam 平移切：山门（0，与 intro 同一套布景，接着上一场）→
+    // 落日峰（940，殿门外那场交易 + 崖边远望）→ 村口（1740/1780，小妹出阁）。
+    // 一坑：outro 不走进图流程，P.cam 从 0 起算 —— 这里正好场一就在 cam 0，
+    // 但换屏必须自己写 cam 步，不能指望进场就有正确机位。
+    yelang_out: {
+      canon: '第一卷·七玄门收场（第96~99章：灰芒符箓三处缺陷 / 落日峰背后的交易 / 厉飞雨的小瓶与笑脸 / 回村看小妹出阁、转身离开）',
+      title: '七玄门 · 离开',
+      zones: [
+        // 场一 · 山门。一坑：照抄 STAGES.yelang 的 house/wall/gate 三件（门垛 18 宽、
+        // 门框只两根斜线、没有地面）在 480 宽的舞台上一拍出来是「两根黑条 + 一个歪架子」，
+        // 人物 scale 1.7 又小得像一个点。这里改用 sectgate 门楼（墙垛/拱门/匾额/暖光一体）
+        // 配 ground + inkbg，人物放到 2.6 倍，才读得出「夜里一座山门」。
+        { kind: 'ground',   x: -420, y: -378, w: 1000, h: 900, lit: 1, speed: 0.98, grass: true, dim: 0.56, name: '山门草坡' },
+        { kind: 'inkbg',    x: -420, y: -378, w: 1000, h: 340, moonX: 0.74, moonY: 0.22, mode: 'night', blend: '58,64,45', name: '彩霞山天幕' },
+        { kind: 'sectgate', x: -190, y: -170, w: 380, h: 300, lit: 0.92, block: true, mount: false, name: '七玄门山门' },
+        { kind: 'stele',    x: -258, y: 40,   w: 34,  h: 74,  block: true, name: '断碑' },
+        { kind: 'rock',     x: -296, y: 132,  w: 72,  h: 40,  name: '阶前碎石·左' },
+        { kind: 'rock',     x: 232,  y: 146,  w: 62,  h: 34,  name: '阶前碎石·右' },
+        { kind: 'pine',     x: 210,  y: -186, w: 78,  h: 212, name: '山门老松·右' },
+        // 场二 · 落日峰（王门主居所 + 崖顶）。人 y=110 站立，脚落 sy≈505。
+        // 一坑（实拍踩到）：cliffedge 在 480 宽里读成「一洼水塘 + 一排栏杆」；这一屏原先又没有
+        // ground，下半直接露战斗地图，中间留一块宣纸白死角；房基在 sy 528、人脚在 488，
+        // 也不在同一条地平线上。改成与场一同构：草坡铺地、天幕接到草色、
+        // 房基对齐脚线（站立 y=110 → sy 488，房基 sy≈505 即 y=127）。
+        { kind: 'ground',    x: 640,  y: -378, w: 560, h: 900, lit: 1, speed: 0.98, grass: true, dim: 0.30, name: '峰顶草坡' },
+        { kind: 'inkbg',     x: 640,  y: -378, w: 560, h: 340, mode: 'night', blend: '62,68,50', moonX: 0.26, moonY: 0.18, name: '落日峰夜空' },
+        { kind: 'house',     x: 726,  y: -46,  w: 144, h: 172, block: true, fill: 'rgba(96,88,76,1)', roof: 'rgba(56,50,42,1)', name: '王门主居所' },
+        { kind: 'rock',      x: 902,  y: 106,  w: 50,  h: 28,  name: '门前石·右' },
+        { kind: 'rock',      x: 706,  y: 118,  w: 58,  h: 32,  name: '阶前石' },
+        // 场三 · 山边小村（韩家土院 + 邻家 + 院门红绸 + 村口大树）
+        // 一坑（实拍踩到）：ground + lane 只铺 560 宽，右缘和上下缘三条硬边全露出来，
+        // 上半是宣纸白；两座房子并排同高、村民按同一条 y 排成一行，读成「一队兵」。
+        // 改成 ground/inkbg 铺满整屏（x 1380~2100），房基对齐脚线（y≈127 → sy 505），
+        // 人物 y 各差几像素、前后错开，才像一院子的乡邻。
+        { kind: 'ground',    x: 1240, y: -378, w: 860, h: 900, lit: 1, speed: 0.98, grass: false, dim: 0.16, name: '村口黄土' },
+        { kind: 'inkbg',     x: 1240, y: -378, w: 860, h: 322, blend: '150,152,132', name: '山村天色' },
+        { kind: 'house',     x: 1660, y: -33,  w: 132, h: 160, block: true, fill: 'rgba(150,132,104,1)', roof: 'rgba(88,70,54,1)', name: '韩家土院' },
+        { kind: 'house',     x: 1830, y: -40,  w: 108, h: 152, block: true, fill: 'rgba(138,120,96,1)', roof: 'rgba(80,64,50,1)', name: '邻家瓦房' },
+        { kind: 'banner',    x: 1698, y: 30,   w: 24,  h: 96,  red: true, name: '院门红绸·左' },
+        { kind: 'banner',    x: 1766, y: 30,   w: 24,  h: 96,  red: true, name: '院门红绸·右' },
+        { kind: 'flowertree',x: 1546, y: -84,  w: 118, h: 238, name: '村口大树' }
+      ],
+      actors: [
+        // 场一
+        { id: 'hanli',     x: -30,  y: 110, dir: 1,  spr: 'hanli',      scale: 2.6, show: true },
+        { id: 'jinguang',  x: -66,  y: 110, dir: 1,  spr: 'jinguangshangren', scale: 2.2, show: false },
+        { id: 'jialong',   x: -150, y: 110, dir: -1, spr: 'jiatianlong', scale: 2.4, show: false,
+          prop: { n: 'blade', hand: 1, s: 1.1 } },
+        { id: 'wangqinxin',x: 150,  y: 110, dir: -1, spr: 'wangqinxin',  scale: 2.4, show: false,
+          prop: { n: 'token7', hand: 1, s: 1 } },
+        // 场二
+        { id: 'wangjuechu',x: 760,  y: 110, dir: 1,  spr: 'wangjuechu',  scale: 2.4, show: false },
+        { id: 'lifeiyu',   x: 1070, y: 110, dir: 1,  spr: 'lifeiyu',     scale: 2.3, show: false },
+        // 场三 · 路上
+        { id: 'chefu',     x: 1478, y: 110, dir: 1,  spr: 'chefu',       scale: 2.1, show: false },
+        { id: 'quhun',     x: 1452, y: 116, dir: 1,  spr: 'quhun',       scale: 2.5, show: false },
+        // 场三 · 村里（亲眷 + 村民）
+        { id: 'xiaomei',   x: 1758, y: 110, dir: -1, spr: 'hanxiaomei',  scale: 2.2, show: false },
+        { id: 'sanshu',    x: 1726, y: 112, dir: -1, spr: 'sanshu',      scale: 2.1, show: false },
+        { id: 'hanfu',     x: 1782, y: 114, dir: -1, spr: 'cunfu',       scale: 2.0, show: false },
+        { id: 'hanmu',     x: 1746, y: 118, dir: -1, spr: 'cunpo',       scale: 2.0, show: false },
+        { id: 'xiucai',    x: 1818, y: 108, dir: -1, spr: 'shusheng',    scale: 2.0, show: false },
+        { id: 'vill1',     x: 1626, y: 122, dir: 1,  spr: 'cunfu',       scale: 1.8, show: false },
+        { id: 'vill2',     x: 1662, y: 130, dir: 1,  spr: 'cunpo',       scale: 1.8, show: false },
+        { id: 'vill3',     x: 1886, y: 120, dir: -1, spr: 'cunfu',       scale: 1.8, show: false },
+        { id: 'vill4',     x: 1930, y: 128, dir: -1, spr: 'cunpo',       scale: 1.8, show: false }
+      ],
+      steps: [
+        // ---- 场一 · 山门：焦尸、升仙令、三处缺陷、许官 ----
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '战后 · 山门前' },
+        { t: 'actor', who: 'jinguang', show: true, label: '金光上人还在地上烧' },
+        { t: 'act', who: 'jinguang', anim: 'fall', dir: 1, dur: 0.9, label: '金光上人栽倒' },
+        { t: 'actor', who: 'jinguang', rot: -1.52, label: '只剩一截焦骨' },
+        { t: 'prop', x: -72, y: 150, n: 'ember', s: 1.8, label: '身下余火未熄' },
+        { t: 'say', li: [0], label: '金光上人整个人烧了起来' },
+        { t: 'say', li: [1], label: '修仙者也会死' },
+        { t: 'walk', who: 'hanli', to: [-46, 110], speed: 60, dur: 1.2, label: '韩立走近焦尸' },
+        { t: 'act', who: 'hanli', anim: 'kneel', dir: -1, dur: 0.9, label: '俯身翻检' },
+        { t: 'say', li: [2], label: '翻出一枚青黑令牌' },
+        { t: 'prop', who: 'hanli', n: 'token7', hand: 1, s: 1.6, label: '正面刻着升仙二字' },
+        { t: 'say', li: [3], label: '升仙大会的升仙？' },
+        { t: 'say', li: [4], label: '小剑符箓、金符、族谱' },
+        { t: 'act', who: 'hanli', anim: 'seal', dir: -1, dur: 1.1, label: '把遗物一样样收好' },
+        { t: 'say', li: [5], label: '灰芒吃法力，二十丈就僵' },
+        { t: 'actor', who: 'wangqinxin', show: true, label: '王门主传令亲信赶到' },
+        { t: 'walk', who: 'wangqinxin', to: [96, 110], speed: 66, dur: 1.5, label: '亲信上前传话' },
+        { t: 'say', li: [6], label: '长老之位、田产宅院' },
+        { t: 'act', who: 'hanli', anim: 'refuse', dir: 1, dur: 0.9, label: '韩立只摇了下头' },
+        { t: 'say', li: [7], label: '鸟尽弓藏，过河拆桥' },
+
+        // ---- 场二 · 落日峰：那场交易 + 崖边远望 ----
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '入夜' },
+        { t: 'cam', dx: 940, dy: 0, dur: 0.01, label: '镜头移到落日峰' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '天没亮 · 落日峰' },
+        { t: 'actor', who: 'jinguang', show: false, label: '焦尸留在山门' },
+        { t: 'actor', who: 'wangqinxin', show: false, label: '亲信回山复命' },
+        { t: 'actor', who: 'hanli', x: 830, y: 110, dir: -1, scale: 2.3, label: '韩立在峰上等着' },
+        { t: 'actor', who: 'wangjuechu', show: true, label: '王绝楚推门出来' },
+        { t: 'say', li: [8], label: '韩立天没亮就上了落日峰' },
+        { t: 'say', li: [9], label: '王绝楚：说好的是午时' },
+        { t: 'say', li: [10], label: '韩立：早上头脑清醒些' },
+        { t: 'say', li: [11], label: '王绝楚：几个败类已拿下' },
+        { t: 'say', li: [12], label: '他露了马脚' },
+        { t: 'say', li: [13], label: '我就此离开，走前做一笔交易' },
+        { t: 'say', li: [14], label: '门主许长老之位、田产' },
+        { t: 'act', who: 'hanli', anim: 'refuse', dir: -1, dur: 0.9, label: '韩立摇头' },
+        { t: 'say', li: [15], label: '只提了三件事' },
+        { t: 'actor', who: 'hanli', show: false, label: '韩立已经上路' },
+        { t: 'actor', who: 'wangjuechu', show: false, label: '王绝楚退回屋里' },
+        { t: 'actor', who: 'lifeiyu', show: true, label: '厉飞雨跑上最近的山头' },
+        { t: 'say', li: [16], label: '厉飞雨收作关门弟子' },
+        { t: 'say', li: [17], label: '三叔被保了下来' },
+        { t: 'say', li: [18], label: '王门主靠瓶中药丸撑过来' },
+        { t: 'say', li: [19], label: '屋里多了小瓶和纸条' },
+        { t: 'say', li: [20], label: '纸条上画着一张笑脸' },
+        { t: 'act', who: 'lifeiyu', anim: 'gaze', dir: 1, dur: 1.4, label: '厉飞雨朝山门方向望' },
+        { t: 'say', li: [21], label: '一片葱绿，哪里还有人影' },
+        { t: 'say', li: [22], label: '希望你保重，一路走好' },
+
+        // ---- 场三 · 古道与村口：小妹出阁，转身离开 ----
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '古道' },
+        { t: 'cam', dx: 1740, dy: 0, dur: 0.01, label: '镜头移到村外' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '五天后' },
+        { t: 'actor', who: 'wangjuechu', show: false, label: '落日峰留在身后' },
+        { t: 'actor', who: 'lifeiyu', show: false, label: '山头也留在身后' },
+        { t: 'actor', who: 'hanli', show: true, x: 1560, y: 110, dir: 1, scale: 2.2, label: '篷车停在村外' },
+        { t: 'actor', who: 'chefu', show: true, label: '车夫守在外头' },
+        { t: 'actor', who: 'quhun', show: true, label: '曲魂留在车上' },
+        { t: 'walk', who: 'hanli', to: [1600, 110], speed: 54, dur: 2.0, label: '韩立下车走向村口' },
+        { t: 'say', li: [23], label: '一辆四轮篷车在古道上往东去' },
+        { t: 'say', li: [24], label: '三两碎银包下整辆车' },
+        { t: 'say', li: [25], label: '爹娘的样子都模糊了' },
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '五日路程' },
+        { t: 'cam', dx: 1780, dy: 0, dur: 0.01, label: '镜头移到村口' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '黄土路尽头' },
+        { t: 'actor', who: 'chefu', show: false, label: '车留在村外' },
+        { t: 'actor', who: 'quhun', show: false, label: '曲魂留在车上' },
+        { t: 'actor', who: 'hanli', x: 1600, y: 110, dir: 1, label: '韩立退到树后' },
+        { t: 'actor', who: 'vill1', show: true, label: '院外站着村民' },
+        { t: 'actor', who: 'vill2', show: true, label: '几个村妇凑在一处' },
+        { t: 'actor', who: 'vill3', show: true, label: '院右还有一堆人' },
+        { t: 'actor', who: 'vill4', show: true, label: '孩子在人堆里挤' },
+        { t: 'actor', who: 'sanshu', show: true, label: '三叔守在院门' },
+        { t: 'actor', who: 'hanfu', show: true, label: '父亲站在人群里' },
+        { t: 'actor', who: 'hanmu', show: true, label: '母亲挨着父亲' },
+        { t: 'say', li: [26], label: '矮泥墙、稻草堆的小村出现了' },
+        { t: 'say', li: [27], label: '锣鼓声从村心传来' },
+        { t: 'say', li: [28], label: '全村人都去凑热闹了' },
+        { t: 'say', li: [29], label: '院门前贴着两个大红喜字' },
+        { t: 'say', li: [30], label: '韩家四丫头真有福气' },
+        { t: 'actor', who: 'xiaomei', show: true, label: '小妹一身花红嫁衣出来' },
+        { t: 'act', who: 'xiaomei', anim: 'bow', dir: -1, dur: 1.0, label: '小妹向爹娘行礼' },
+        { t: 'say', li: [31], label: '花红嫁衣的少女' },
+        { t: 'say', li: [32], label: '女大十八变' },
+        { t: 'say', li: [33], label: '一眼认出三叔和大哥' },
+        { t: 'say', li: [34], label: '目光落在一对白发老人身上' },
+        { t: 'say', li: [35], label: '娘两鬓灰白，爹的腰躬下去了' },
+        { t: 'actor', who: 'xiucai', show: true, label: '骑青马的书生候在门外' },
+        { t: 'walk', who: 'xiaomei', to: [1970, 110], speed: 48, dur: 2.6, label: '小妹上了彩车' },
+        { t: 'walk', who: 'xiucai', to: [2000, 108], speed: 48, dur: 2.4, label: '书生随车而去' },
+        { t: 'say', li: [36], label: '彩车远远去了' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.4, label: '韩立在树后看了一眼' },
+        { t: 'actor', who: 'hanli', dir: -1, label: '韩立背过身去' },
+        { t: 'say', li: [37], label: '把父母至亲的面容刻在心里' },
+        { t: 'walk', who: 'hanli', to: [1500, 110], speed: 52, dur: 2.2, label: '韩立转身向村口走去' },
+        { t: 'say', li: [38], label: '再走出这个村口，交集就到此为止' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
     xuesestory: {
       canon: '第二卷·血色试炼（约第170~211章：七派禁地混战，向之礼攒弱者联盟、封岳黄雀、钟吾 ch193 换中心区资料；约第231~247章：出禁地后李化元收徒，于坤/宋蒙/武炫为绿波洞同门）',
       title: '血色禁地 · 中心区',

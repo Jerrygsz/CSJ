@@ -195,6 +195,16 @@ const shots = [
   ['yanyue_out', '红晕一圈圈荡开，满厅都是迷离的月影', 0.45, 'yw-moon'],
   ['yanyue_out', '一样东西飞进掌心，是一枚乌黑指环', 0.45, 'yw-ring'],
   ['yanyue_out', '掩月宗的钟声，响了十七下', 0.45, 'yw-dawn'],
+  // 七玄门收场（yelang_out，ch96~99）：三屏一条带，机位锚点必须落在换屏之后。
+  ['yelang_out', '金光上人整个人烧了起来', 0.45, 'yo-body'],
+  ['yelang_out', '正面刻着升仙二字', 0.45, 'yo-token'],
+  ['yelang_out', '我就此离开，走前做一笔交易', 0.45, 'yo-deal'],
+  ['yelang_out', '一片葱绿，哪里还有人影', 0.45, 'yo-farewell'],
+  ['yelang_out', '一辆四轮篷车在古道上往东去', 0.45, 'yo-road'],
+  ['yelang_out', '院门前贴着两个大红喜字', 0.45, 'yo-village'],
+  ['yelang_out', '花红嫁衣的少女', 0.45, 'yo-bride'],
+  ['yelang_out', '娘两鬓灰白，爹的腰躬下去了', 0.45, 'yo-parents'],
+  ['yelang_out', '把父母至亲的面容刻在心里', 0.45, 'yo-leave'],
 ];
 
 const b = await chromium.launch({ channel: 'chrome' });

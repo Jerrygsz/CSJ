@@ -102,7 +102,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'bianjie']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'bianjie']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -156,6 +156,53 @@ for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', '
        '王门主亲信归七玄门一侧，不站进野狼帮列阵', { wq, wqStep });
     ok(st.actors.filter(a => a.id !== 'hanli').every(a => a.show === false),
        '群众演员默认隐匿，按分镜依次现身，不抢开场', null);
+  } else if (id === 'yelang_out') {
+    // 七玄门收场（ch96~99）：山门焦尸与升仙令 → 落日峰那场交易 → 峰顶远望 → 村口小妹出阁。
+    ok(kinds.filter(k => k === 'ground').length >= 3 && kinds.filter(k => k === 'inkbg').length >= 3,
+       '三屏各自铺地铺天（ground×3 / inkbg×3）——少一屏的天，那屏上半就是宣纸白', kinds);
+    ok(kinds.includes('sectgate') && kinds.includes('stele'),
+       '场一山门用 sectgate 门楼 + 断碑；旧 yelang 那套 house/wall/gate 在 480 宽里只剩两根黑条', kinds);
+    ok(kinds.includes('house') && kinds.includes('banner') && kinds.includes('flowertree'),
+       '场二王门主居所、场三土院与院门红绸 banner、村口大树都在', kinds);
+    const yoSpr = st.actors.map(a => a.spr).filter(Boolean);
+    ok(['jinguangshangren', 'wangjuechu', 'lifeiyu', 'chefu', 'quhun', 'hanxiaomei', 'sanshu', 'shusheng'].every(x => yoSpr.includes(x)),
+       '金光上人焦尸 / 王绝楚 / 厉飞雨 / 车夫 / 曲魂 / 嫁衣小妹 / 三叔 / 书生都上场', yoSpr);
+    ok(yoSpr.includes('cunfu') && yoSpr.includes('cunpo'),
+       '父母与村民用 cunfu / cunpo 群演，不另造精灵', yoSpr);
+    // 焦尸：倒地动作 + 绕脚底旋转，缺任一项都只是「站着的人被点暗」
+    const yoFall = st.steps.some(s => s.t === 'act' && s.who === 'jinguang' && s.anim === 'fall');
+    const yoRot = st.steps.some(s => s.t === 'actor' && s.who === 'jinguang' && typeof s.rot === 'number');
+    ok(yoFall && yoRot, '金光上人 fall + rot 倒地成焦尸（只调暗不转，读成站着）', { yoFall, yoRot });
+    const yoProps = st.steps.filter(s => s.t === 'prop' && s.n).map(s => s.n);
+    ok(yoProps.includes('ember') && yoProps.includes('token7'),
+       '身下余火 ember 与升仙令 token7 两件实物都有', yoProps);
+    const yoCams = st.steps.filter(s => s.t === 'cam').map(s => s.dx);
+    ok(yoCams.indexOf(940) >= 0 && yoCams.indexOf(1740) >= 0 && yoCams.indexOf(1780) >= 0,
+       '三屏各自搬镜头（940 落日峰 / 1740 古道 / 1780 村口）——outro 的 P.cam 从 0 起，不写就整段演在山门', yoCams);
+    {
+      const yoTxt = (stories.yelang_out || []).map(l => l[1]).join('');
+      ok(/升仙/.test(yoTxt), '升仙令「正面刻着升仙二字」（ch96 收遗物）', yoTxt.slice(0, 30));
+      ok(/二十丈/.test(yoTxt) && /吃法力|法力/.test(yoTxt),
+         '灰芒符箓三处缺陷点出「太吃法力、二十丈外发僵」（ch96）', null);
+      ok(/鸟尽弓藏/.test(yoTxt) && /过河拆桥/.test(yoTxt),
+         '背后交易前先提醒自己「鸟尽弓藏、过河拆桥」（ch97）', null);
+      ok(/厉飞雨/.test(yoTxt) && /张袖儿/.test(yoTxt) && /三叔/.test(yoTxt),
+         '三件事：厉飞雨升堂主、张家亲事、照看三叔（ch97~98）', null);
+      ok(/一路走好/.test(yoTxt), '厉飞雨在峰顶那句「希望你保重，一路走好」（ch98）', null);
+      ok(/韩家四丫头/.test(yoTxt) && /女大十八变/.test(yoTxt),
+         '村口村民那句「韩家四丫头」与「女大十八变」（ch99）', null);
+      ok(/两鬓灰白/.test(yoTxt) && /腰/.test(yoTxt),
+         '父母苍老落在「两鬓灰白」与「腰躬下去」两处（ch99）', null);
+      ok(/再走出这个村口/.test(yoTxt) && /不后悔/.test(yoTxt),
+         '收在「再走出这个村口」与「是祸是福都不后悔」', null);
+    }
+    {
+      const smShow = st.steps.findIndex(s => s.t === 'actor' && s.who === 'xiaomei' && s.show);
+      const smWalk = st.steps.findIndex(s => s.t === 'walk' && s.who === 'xiaomei');
+      ok(smShow > 0 && smWalk > smShow, '小妹先现身行礼、再上彩车走远（时间线不倒错）', { smShow, smWalk });
+      const hli2 = st.steps.filter(s => s.t === 'walk' && s.who === 'hanli').map(s => s.to[0]);
+      ok(hli2.some(x => x < 1500), '韩立最后往回走（离开村子，不是往院里凑）', hli2);
+    }
   } else if (id === 'xuesestory') {
     const spr = st.actors.map(a => a.spr);
     ok(['xiangzhili','fengyue','zhongwu','yukun','songmeng','wuxuan'].every(x => spr.includes(x)),
@@ -1199,7 +1246,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'bianjie']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'bianjie']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }
