@@ -2385,6 +2385,14 @@
       '...KSSSSK...', '..KGGGGGGK..', '.KGgGGGGgGK.', '.KGgBBBBgGK.', '..KgGGGGgK..',
       '..KGGKKGGK..', '..KGK..KGK..', '..KGK..KGK..', '..KKK..KKK..'
     ] },
+    // 突兀人（ch880「头戴火红狐皮帽，腰间束一条三色锦带」）：天澜草原的部族，
+    // 三十年圣战打垮慕兰人，占了整片草原。皮袍土黄、帽檐一圈狐毛 —— 与慕兰法士的
+    // 深青/银腰封一眼分开。长老、上阶仙师、呼大仙师、苍鹭部族长共用这一张。
+    { name: 'tuwu', label: '突兀人·皮袍狐帽', pal: { K, H: '#b8452c', S: '#d8a878', G: '#8a6a44', g: '#5e4529', B: '#c9a227' }, rows: [
+      '..KKKKKKKK..', '..KHHHHHHK..', '..KHHHHHHK..', '..KBBBBBBK..', '..KSSSSSSK..',
+      '..KSKSSKSK..', '...KSSSSK...', '..KGGGGGGK..', '.KGgGGGGgGK.', '.KGgBBBBgGK.',
+      '..KgGGGGgK..', '..KGGKKGGK..', '..KGK..KGK..', '..KKK..KKK..'
+    ] },
     { name: 'daoshi', label: '散修道士', pal: { K, H: '#d0d3d8', S: '#dfb892', G: '#b8bcb4', g: '#8a8e88', B: '#6a5a3a' }, rows: [
       '....KKKK....', '...KHTHHK...', '..KHHHHHHK..', '..KSSSSSSK..', '..KSKSSKSK..',
       '...KSSSSK...', '..KGGGGGGK..', '.KGgGGGGgGK.', '.KGgGBBGgGK.', '..KgGGGGgK..',

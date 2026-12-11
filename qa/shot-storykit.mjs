@@ -217,6 +217,19 @@ const shots = [
   ['huanglong_out', '滚圆的山石堆了一沟', 0.45, 'hl-gully'],
   ['huanglong_out', '韩立盘膝坐下', 0.45, 'hl-cave'],
   ['huanglong_out', '青虹起处，人已在数十里外', 0.45, 'hl-out'],
+
+  // 天澜草原重伤（ch879~884）：四屏 —— 草原荒野 / 夜追 / 灌木丛 / 官道车队。
+  ['mulan_out', '像撒了一把碎金', 0.45, 'ml-bugs'],
+  ['mulan_out', '追它的那个人落了下来', 0.45, 'ml-fashi'],
+  ['mulan_out', '一道钻进土里，没了', 0.45, 'ml-yuanying'],
+  ['mulan_out', '一个接一个，全是高阶仙师', 0.45, 'ml-chase'],
+  ['mulan_out', '一掌落在背心', 0.45, 'ml-strike'],
+  ['mulan_out', '只扫到一缕散开的血雾', 0.45, 'ml-blood'],
+  ['mulan_out', '五鬼锁神大法', 0.45, 'ml-seal'],
+  ['mulan_out', '啊——！', 0.45, 'ml-tumeng'],
+  ['mulan_out', '二十五块灵石，是我们能出的极限', 0.45, 'ml-yinglu'],
+  ['mulan_out', '一道白芒、一道红光在低空来回掠', 0.45, 'ml-search'],
+  ['mulan_out', '车队继续往南，车帘一动没动', 0.45, 'ml-out'],
 ];
 
 const b = await chromium.launch({ channel: 'chrome' });

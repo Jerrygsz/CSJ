@@ -73,7 +73,7 @@ vm.runInNewContext(fs.readFileSync(join(root, 'js', 'maps.js'), 'utf8'), sandbox
   // 从 late.js / late2.js 里按 [ ] 配平切出数组字面量（跳过单引号字符串里的括号）。
   // 每加一段后期台词就把它加到这个清单里 —— 漏一个，对应的段在沙箱里就是空的，
   // 断言会报「stories.xxx 为空」，看起来像台词没写。
-  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'bianjie', 'bianjie_out'];
+  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'mulan_out', 'bianjie', 'bianjie_out'];
   const CUT_SRC = [join(root, 'js', 'late.js'), join(root, 'js', 'late2.js')];
   for (const file of CUT_SRC) {
     const src = fs.readFileSync(file, 'utf8');
@@ -102,7 +102,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'bianjie']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'mulan_out', 'bianjie']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -1204,6 +1204,68 @@ for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', '
       ok(/三口精血/.test(hlTxt) && /名声|名头/.test(hlTxt),
          '收在「三口精血换来的名声」——不是白捡的', null);
     }
+  } else if (id === 'mulan_out') {
+    // 天澜草原重伤（六卷 ch879~884）：噬金虫露相 → 众仙师追杀 → 呼大仙师一掌 →
+    // 五鬼锁神大法 → 苍鹭部车队。四屏一条带，最难的是「七个必写瞬间」全要用雾与暗场交代。
+    ok(kinds.filter(k => k === 'ground').length >= 4 && kinds.filter(k => k === 'inkbg').length >= 4,
+       '四屏野外各自铺地铺天（ground×4 / inkbg×4）——少一屏的天，那屏上半就是宣纸白', kinds);
+    const mlCams = st.steps.filter(s => s.t === 'cam').map(s => s.dx);
+    ok([940, 1740, 2340].every(d => mlCams.indexOf(d) >= 0),
+       '四屏各自搬镜头（940 夜追 / 1740 灌木 / 2340 官道）——不写就整段演在草原上', mlCams);
+    ok(!kinds.includes('tuft'),
+       '荒草一律 reeds：`tuft` 是战斗地图的 decor，剧情层没有分支，写了不画', kinds);
+    ok(kinds.filter(k => k === 'reeds').length >= 5,
+       '过人高的荒草 / 一人来高的灌木 / 路边草全用 reeds 立起来', kinds);
+    const mlCav = st.zones.filter(z => z.kind === 'cavalry');
+    ok(mlCav.length === 1 && mlCav[0].a === 0
+       && st.steps.some(s => s.t === 'zone' && s.name === '地平线上的骑队' && s.a >= 0.8),
+       '追兵骑队从 a=0 由 zone 步推起来（常驻的话「跑没几日」那一屏先有人了）', mlCav.map(z => z.a));
+    const mlSwarm = st.zones.filter(z => z.kind === 'swarm').map(z => z.name);
+    ok(['噬金虫群·外', '噬金虫群·芯', '木遁绿气', '煞气'].every(n => mlSwarm.indexOf(n) >= 0),
+       '虫群两层 + 木遁绿气 + 煞气全用 swarm 点云（mist 的三条叠带在短距离里读成色块，不是气）', mlSwarm);
+    const mlMist = st.zones.filter(z => z.kind === 'mist').map(z => z.name);
+    ok(['血影遁血雾'].every(n => mlMist.indexOf(n) >= 0),
+       '血影遁那一摊仍用 mist（夜色里 a 只到 .26，叠带看不出来）', mlMist);
+    ok(st.zones.filter(z => z.kind === 'mist').every(z => z.a === 0),
+       '五层雾平时全 a=0，各自由 zone 步推到位置（雾先摆着＝整段都在冒）', null);
+    const mlSpr = st.actors.map(a => a.spr).filter(Boolean);
+    ok(mlSpr.filter(x => x === 'tuwu').length >= 5,
+       '突兀人一张精灵演五角：长老 / 上阶仙师 / 呼大仙师 / 土猛 / 英鹭', mlSpr);
+    ok(!mlSpr.includes('yunchi'),
+       '被追的妖禽只写台词不上场：yunchi 那张是七玄门的小宠，放半空读成一只浮着的黄面具', mlSpr);
+    ok(mlSpr.filter(x => x === 'hanli').length >= 4,
+       '四屏各备一个韩立（换屏不换人，靠 show 切换）', mlSpr);
+    ok(kinds.includes('shed') && kinds.includes('crate') && st.zones.filter(z => z.block).length >= 1,
+       '篷车用 shed（两道立柱 + 一张席篷）才像车；crate 是烂筐，铺一排就是滚了一地的木桶', kinds);
+    const mlProps = st.steps.filter(s => s.t === 'prop' && s.n).map(s => s.n);
+    ok(['chest', 'talisman'].every(n => mlProps.indexOf(n) >= 0) && mlProps.indexOf('stone') < 0,
+       '玉盒 / 盒上几道白光符箓都落地；灵石不用 stone 摆 —— 那枚菱形搁在空地上就是一枚浮着的准星', mlProps);
+    ok(st.steps.some(s => s.t === 'actor' && s.who === 'hanli4' && s.show === false)
+       && mlProps.indexOf('chest') >= 0,
+       '他上了车就没再下来：人从场上撤掉，只剩车与那双盒（ch881~883 全在车里）', null);
+    ok(st.steps.some(s => s.t === 'act' && s.who === 'hanli3' && s.anim === 'meditate')
+       && st.steps.some(s => s.t === 'act' && s.who === 'tuwu4' && s.anim === 'refuse'),
+       '灌木里盘坐掐诀 + 土猛倒退三步（ch881 分开灌木那一下）', null);
+    {
+      const mlTxt = (stories.mulan_out || []).map(l => l[1]).join('');
+      const mlWho = (stories.mulan_out || []).map(l => l[0]).join('|');
+      ok(/噬金虫/.test(mlTxt) && /圣女/.test(mlTxt),
+         '噬金虫露相、长老要他「随我去见圣女」（ch882 原文）', null);
+      ok(/一分为七/.test(mlTxt) && /木遁/.test(mlTxt),
+         '元婴一分为七、个个通木遁，只逃出一枚（ch882 原文）', null);
+      ok(/万年灵液/.test(mlTxt) && /血影遁/.test(mlTxt) && /三次/.test(mlTxt),
+         '万年灵液灌下去、血影遁连施三次（ch882 原文）', null);
+      ok(/五鬼锁神大法/.test(mlTxt) && /十之八九/.test(mlTxt) && /筑基/.test(mlTxt),
+         '五鬼锁神大法（大衍神君所传）封去十之八九修为、只剩筑基中期（ch881~882）', null);
+      ok(/苍鹭部/.test(mlTxt) && /英鹭/.test(mlTxt) && /二十五块灵石/.test(mlTxt),
+         '苍鹭部英鹭以二十五块灵石雇佣（ch881 原文数目）', null);
+      ok(/天澜圣殿/.test(mlTxt) && /大晋/.test(mlTxt),
+         '收在「天澜圣殿正好在往大晋的路上」——最危险的地方最安全（ch882）', null);
+      ok(/呼大仙师/.test(mlWho) && /突兀人长老/.test(mlWho) && /土猛/.test(mlWho) && /黎仙师/.test(mlWho),
+         '具名角色都有台词身份：呼大仙师 / 突兀人长老 / 土猛 / 黎仙师', mlWho);
+      ok(!/慕兰/.test(mlTxt),
+         '天澜草原段不写「慕兰」——这片草原已经是突兀人的（ch880）', null);
+    }
   } else if (id === 'bianjie') {
     // 主线第十九图：慕兰边界大战（五卷 ch758~776）。四条 band + 血罗罩 + 九盏元明灯。
     ok(['ground', 'house', 'stele', 'banner', 'blooddome', 'lamprack', 'boulder'].every(k => kinds.includes(k)),
@@ -1285,7 +1347,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'bianjie']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'mulan_out', 'bianjie']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }
@@ -1342,6 +1404,18 @@ await page.evaluate(() => {
     return F.storyStage();
   };
 });
+
+// 布景 kind 必须有实现分支：写了却不认的 kind 是静默死代码，闸门与实拍都看不出来。
+// 一坑（全库级）：`rock` 三十多处、`tuft` 两处从来没有分支 —— 摆与不摆一个样，
+// 只有实拍里「少了一块石头」时才会觉得哪里不对。now rock 已补实现，一律 reeds 顶 tuft。
+{
+  const handledKinds = new Set([...stageSrc.matchAll(/\.kind === '([a-zA-Z0-9_]+)'/g)].map(m => m[1]));
+  const usedKinds = [];
+  for (const id2 in DATA) for (const z2 of (DATA[id2].zones || [])) usedKinds.push(z2.kind);
+  const deadKinds = [...new Set(usedKinds)].filter(k => !handledKinds.has(k));
+  ok(deadKinds.length === 0, '每个布景 kind 都有实现分支（写错名字不会静默消失）', deadKinds);
+  ok(handledKinds.has('rock'), 'rock（散落碎石）已实现：扁、无天光回边、只贴脚一圈落地影', null);
+}
 
 console.log('\n== 3. qixuan 主画布演出 ==');
 await page.evaluate(() => {

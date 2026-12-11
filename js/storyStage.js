@@ -11944,8 +11944,9 @@
         { kind: 'inkbg',   x: 520,  y: -378, w: 1000, h: 330, mode: 'night', blend: '88,84,72', name: '四天四夜的天' },
         { kind: 'rock',    x: 700,  y: 118,  w: 124, h: 58, name: '荒野卧石' },
         { kind: 'rock',    x: 1120, y: 148,  w: 96,  h: 46, name: '荒野碎石' },
-        { kind: 'tuft',    x: 880,  y: 196,  w: 72,  h: 34, name: '坡上枯草·左' },
-        { kind: 'tuft',    x: 1000, y: 204,  w: 64,  h: 30, name: '坡上枯草·右' },
+        // 枯草用 reeds（有实现分支）—— `tuft` 是战斗地图的 decor，剧情层不认，写了等于没写。
+        { kind: 'reeds',   x: 838,  y: 128,  w: 122, h: 66, a: 0.24, col: 'rgba(44,42,32,.92)', name: '坡上枯草·左' },
+        { kind: 'reeds',   x: 988,  y: 138,  w: 110, h: 58, a: 0.22, col: 'rgba(44,42,32,.92)', name: '坡上枯草·右' },
         // 血影遁那团血雾：平时 a=0 不画，第三遁时用 zone 步推到 0.34 ——
         // 不能一上来就摆着，否则「四天四夜」这一路都在冒血。
         { kind: 'mist',    x: 800,  y: 96,   w: 330, h: 92,  tint: '152,42,44', a: 0, name: '血影遁血雾' },
@@ -12132,6 +12133,230 @@
         { t: 'walk', who: 'hanli4', to: [2560, 110], speed: 56, dur: 2.2, label: '他走出石室' },
         { t: 'actor', who: 'hanli4', show: false, label: '石室里只剩一地石粉' },
         { t: 'say', li: [54], label: '青虹起处，人已在数十里外' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+
+    // ── 收场：天澜草原重伤（第六卷 ch879~884）──────────────────────────
+    // 四屏一条带：草原荒野暮色 cam 0 → 夜追 940 → 灌木丛 1740 → 官道车队 2340。
+    // 这是「坠魔谷 → 天澜草原 → 大晋」那条线唯一一段能把「重伤」讲清楚的地方：
+    // 打赢了也留不住，杀干净了也跑不掉 —— 全靠四天四夜的追杀与封修为换一条命。
+    mulan_out: {
+      canon: '原著第六卷·天澜草原（第879章：第二元婴炼成、离云梦山远游，此后百余年音讯全无；'
+        + '第880章：天澜草原即突兀人对慕兰草原的称呼、三十年前圣战打垮慕兰人占尽草原、'
+        + '苍鹭部七八万人、族长英鹭带贡队走三个月去天澜圣殿赴二十年一次的开灵日；'
+        + '第881章：韩立扮白袍「寒仙师」以二十五块灵石受雇、土猛分开灌木被鬼脸吓得倒退、'
+        + '大衍神君所传五鬼锁神大法把修为封去十之八九只剩筑基中期；'
+        + '第882章：草原南部荒野放虫催育撞见突兀人元婴中期长老、其元婴一分为七皆通木遁、'
+        + '逃出一枚后引来众高阶仙师追杀、呼大仙师趁其分神亲自出手击成重伤、'
+        + '万年灵液连施血影遁脱身、煞气提早反噬；第883章：车厢内以阴罗幡炼化成熟体噬金虫、'
+        + '黎仙师与秀仙师被上阶仙师施引魂术当弃子、只做样子搜寻便回圣殿驻地）。',
+      title: '天澜草原 · 重伤',
+      opaque: '#221d17',
+      tone: 'none',
+      zones: [
+        // ── 场一：草原荒野 · 暮色（噬金虫露相的那片草地）──
+        // 三坑沿用 huanglong_out 的结论：mist 压 h/w/a 才成雾、inkbg 底边要 blend 到地面色、
+        // 前景草用 reeds（`tuft` 是战斗地图的 decor，StoryStage 不认，写了等于没写）。
+        { kind: 'ground',  x: -420, y: -378, w: 1000, h: 900, lit: 1, speed: 0.98, grass: true, dim: 0.42, name: '草原荒野' },
+        { kind: 'inkbg',   x: -420, y: -378, w: 1000, h: 330, blend: '74,78,56', name: '草原暮色' },
+        { kind: 'reeds',   x: -240, y: -46, w: 480, h: 172, a: 0.30, col: 'rgba(44,50,32,.92)', name: '过人高的荒草·远' },
+        { kind: 'reeds',   x: -240, y: -6,  w: 480, h: 146, a: 0.34, col: 'rgba(48,54,34,.92)', name: '过人高的荒草·中' },
+        { kind: 'reeds',   x: -240, y: 128, w: 480, h: 92,  a: 0.26, col: 'rgba(38,44,26,.92)', name: '脚下草浪' },
+        { kind: 'rock',    x: -198, y: 148, w: 86,  h: 44,  name: '荒野卧石' },
+        { kind: 'rock',    x: 168,  y: 174, w: 62,  h: 32,  name: '荒野碎石' },
+        // 噬金虫群：一万多只金虫浮在草上 —— 用 swarm（小点云）不用 mist：
+        // mist 自带三条叠带，实拍就是三道横贯全幅的黄光，读成「挂了灯」，不是「一片虫」。
+        { kind: 'swarm',   x: -200, y: -34, w: 428, h: 176, tint: '206,168,86', a: 0, name: '噬金虫群·外' },
+        { kind: 'swarm',   x: -112, y: 4,   w: 302, h: 132, tint: '238,208,132', a: 0, name: '噬金虫群·芯' },
+        // 七道木遁绿气：元婴一分为七那一下，只画「钻进土里」的这一道。
+        { kind: 'swarm',   x: 52,   y: 62,  w: 250, h: 108, tint: '96,168,98', a: 0, name: '木遁绿气' },
+
+        // ── 场二：夜追（地平线上全是追兵的骑队）──
+        // 坐标口径：屏幕位 = 世界 x + 240 − cam.dx；cam 940 可见 x 是 [700, 1180]，
+        // 人贴到 700 / 1180 就是左右各切一半（huanglong_out 踩过）。
+        { kind: 'ground',  x: 520,  y: -378, w: 1000, h: 900, lit: 1, speed: 0.96, grass: true, dim: 0.58, name: '夜色草原' },
+        { kind: 'inkbg',   x: 520,  y: -378, w: 1000, h: 320, mode: 'night', blend: '58,62,45', name: '夜空' },
+        { kind: 'cavalry', x: 540,  y: -124, w: 480, h: 96,  a: 0, dust: false, name: '地平线上的骑队' },
+        { kind: 'reeds',   x: 560,  y: 40,   w: 620, h: 120, a: 0.26, col: 'rgba(22,28,20,.94)', name: '夜草·后' },
+        { kind: 'reeds',   x: 700,  y: 148,  w: 480, h: 84,  a: 0.20, col: 'rgba(18,24,16,.94)', name: '夜草·前' },
+        { kind: 'rock',    x: 1122, y: 166,  w: 62,  h: 32,  name: '草间碎石' },
+        { kind: 'mist',    x: 872,  y: 34,   w: 316, h: 80,  tint: '150,40,42', a: 0, name: '血影遁血雾' },
+
+        // ── 场三：荒草灌木（一人来高，钻进去就看不见人）──
+        { kind: 'ground',  x: 1320, y: -378, w: 1000, h: 900, lit: 1, speed: 0.96, grass: true, dim: 0.66, name: '灌木丛地面' },
+        { kind: 'inkbg',   x: 1320, y: -378, w: 1000, h: 310, mode: 'night', blend: '50,54,40', name: '夜色' },
+        { kind: 'reeds',   x: 1476, y: -54,  w: 528, h: 192, a: 0.34, col: 'rgba(22,28,20,.95)', name: '一人来高的灌木·远' },
+        { kind: 'reeds',   x: 1480, y: -26,  w: 520, h: 168, a: 0.38, col: 'rgba(20,26,18,.95)', name: '一人来高的灌木·后' },
+        { kind: 'reeds',   x: 1478, y: 30,   w: 524, h: 130, a: 0.34, col: 'rgba(18,24,16,.95)', name: '一人来高的灌木·中' },
+        { kind: 'reeds',   x: 1480, y: 126,  w: 520, h: 100, a: 0.26, col: 'rgba(16,22,14,.95)', name: '脚下乱草' },
+        { kind: 'rock',    x: 1900, y: 152,  w: 74,  h: 38,  name: '灌木边碎石' },
+        // 煞气：暗红的细点从经脉里翻出来，压在灌木里 —— 五鬼锁神催到最烈那一拍才推上去。
+        // 不用 mist：mist 自带三条叠带，在这个高度就是三块暗红砖。
+        { kind: 'swarm',   x: 1576, y: 30,   w: 240, h: 150, tint: '150,44,46', a: 0, name: '煞气' },
+
+        // ── 场四：草原官道 · 日头偏西（苍鹭部的贡队）──
+        // 车厢用 crate（破烂红桦木车，ch880「所有车辆表面看起来都破破烂烂」），
+        // 部旗用 banner；人不摆到车外 —— 他上了车就没再下来。
+        { kind: 'ground',  x: 2100, y: -378, w: 1000, h: 900, lit: 1, speed: 0.97, grass: true, dim: 0.34, name: '草原官道' },
+        { kind: 'inkbg',   x: 2100, y: -378, w: 1000, h: 330, blend: '82,86,62', name: '偏西的日头' },
+        // 车厢不用 crate —— crate 是「烂筐破袋」，按 w/34 平铺成一排木桶，当车厢读成滚了一地的桶。
+        // 篷车用 shed（两道立柱 + 一张席篷），ch880「红桦木车、表面破破烂烂」正是一辆篷车。
+        { kind: 'shed',    x: 2136, y: 44,   w: 130, h: 98,  block: true, speed: 0.9, lit: 0.52, name: '破烂贡车·一' },
+        { kind: 'shed',    x: 2392, y: 58,   w: 114, h: 86,  block: true, lit: 0.46, name: '破烂贡车·二' },
+        { kind: 'crate',   x: 2258, y: 106,  w: 68,  h: 32,  name: '车上卸下的货筐' },
+        { kind: 'banner',  x: 2322, y: -58,  w: 38,  h: 192, red: true, name: '苍鹭部旗' },
+        { kind: 'reeds',   x: 2100, y: 132,  w: 480, h: 86,  a: 0.22, col: 'rgba(58,64,42,.92)', name: '路边草' },
+        { kind: 'rock',    x: 2506, y: 148,  w: 76,  h: 42,  name: '道旁石' }
+      ],
+      actors: [
+        // 场一 · 草原荒野（cam 0 时可见 x [-240, 240]）
+        { id: 'hanli',  x: -70,  y: 110, dir: 1,  spr: 'hanli', scale: 2.9, show: true },
+        { id: 'tuwu',   x: 118,  y: 110, dir: -1, spr: 'tuwu',  scale: 2.8, show: false },
+        // 场二 · 夜追
+        { id: 'hanli2', x: 828,  y: 110, dir: -1, spr: 'hanli', scale: 2.5, show: false },
+        { id: 'tuwu2',  x: 1006, y: 110, dir: -1, spr: 'tuwu',  scale: 2.8, show: false },
+        { id: 'tuwu3',  x: 1112, y: 106, dir: -1, spr: 'tuwu',  scale: 3.1, show: false },
+        // 场三 · 灌木丛
+        { id: 'hanli3', x: 1690, y: 118, dir: 1,  spr: 'hanli', scale: 2.8, show: false },
+        { id: 'tuwu4',  x: 1796, y: 116, dir: -1, spr: 'tuwu',  scale: 2.5, show: false },
+        // 场四 · 官道
+        { id: 'hanli4', x: 2206, y: 110, dir: 1,  spr: 'hanli', scale: 2.7, show: false },
+        { id: 'yinglu', x: 2350, y: 114, dir: -1, spr: 'tuwu',  scale: 2.5, show: false },
+        { id: 'li',     x: 2436, y: -196, dir: -1, spr: 'tuwu', scale: 1.5, show: false },
+        { id: 'xiu',    x: 2516, y: -142, dir: -1, spr: 'tuwu', scale: 1.4, show: false }
+      ],
+      steps: [
+        // ── 场一 · 草原荒野 · 噬金虫露相（ch882）──
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '天澜草原 · 暮色' },
+        { t: 'say', li: [0], label: '天澜草原的南半部' },
+        { t: 'say', li: [1], label: '没有部落的地方才好催育' },
+        { t: 'zone', name: '噬金虫群·外', a: 0.90, label: '上万只金虫散开' },
+        { t: 'zone', name: '噬金虫群·芯', a: 0.95, label: '草上一层碎金' },
+        { t: 'say', li: [2], label: '像撒了一把碎金' },
+        { t: 'act', who: 'hanli', anim: 'seal', dir: 1, dur: 0.9, label: '韩立掐诀催熟霓裳草' },
+        { t: 'say', li: [3], label: '一只一只挑最壮的' },
+        { t: 'say', li: [4], label: '妖禽正被什么追着' },
+        { t: 'actor', who: 'tuwu', show: true, label: '追它的人落了下来' },
+        { t: 'walk', who: 'tuwu', to: [96, 110], speed: 28, dur: 0.9, label: '仙师落下，往前一步' },
+        { t: 'say', li: [5], label: '追它的那个人落了下来' },
+        { t: 'say', li: [6], label: '你头顶上这些虫，哪里来的' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '韩立看清了他的皮袍' },
+        { t: 'say', li: [7], label: '他认得噬金虫' },
+        { t: 'say', li: [8], label: '随我去见圣女' },
+        { t: 'say', li: [9], label: '这一句听完，他就活不成了' },
+        { t: 'act', who: 'hanli', anim: 'seal', dir: 1, dur: 0.8, label: '数种大神通一齐落下' },
+        { t: 'say', li: [10], label: '连第二元婴都放了出来' },
+        { t: 'act', who: 'tuwu', anim: 'fall', dir: -1, dur: 0.7, hold: true, label: '肉身被击得飞灰湮灭' },
+        { t: 'say', li: [11], label: '元婴却一分为七' },
+        { t: 'zone', name: '木遁绿气', a: 0.85, label: '七道绿光四散' },
+        { t: 'say', li: [12], label: '木遁' },
+        { t: 'say', li: [13], label: '一道钻进土里，没了' },
+        { t: 'actor', who: 'tuwu', show: false, label: '草地上只剩一摊灰' },
+        { t: 'say', li: [14], label: '跑了一个' },
+        { t: 'say', li: [15], label: '他认得我，也知道我往哪去' },
+        { t: 'say', li: [16], label: '青虹一起，连夜往南' },
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '暮色合拢' },
+
+        // ── 场二 · 夜追 · 大仙师一掌（ch882）──
+        { t: 'cam', dx: 940, dy: 0, dur: 0.01, label: '镜头移到草原夜路' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '连夜南逃' },
+        { t: 'actor', who: 'hanli', show: false, label: '草原上再无人影' },
+        { t: 'actor', who: 'hanli2', show: true, label: '青虹落在草上' },
+        { t: 'say', li: [17], label: '跑了没几日，草上就冒出遁光' },
+        { t: 'actor', who: 'tuwu2', show: true, label: '一个元婴期的高阶仙师拦在前头' },
+        { t: 'say', li: [18], label: '一个接一个，全是高阶仙师' },
+        { t: 'zone', name: '地平线上的骑队', a: 0.85, label: '地平线上排开骑队' },
+        { t: 'say', li: [19], label: '他们之间有联络的法子' },
+        { t: 'act', who: 'hanli2', anim: 'slash', dir: -1, dur: 0.7, label: '青竹蜂云剑出手' },
+        { t: 'say', li: [20], label: '追兵在草原上排出很远' },
+        { t: 'act', who: 'tuwu2', anim: 'fall', dir: -1, dur: 0.6, hold: true, label: '又一位上阶仙师倒下' },
+        { t: 'say', li: [21], label: '连战数场，耗掉半身元气' },
+        { t: 'say', li: [22], label: '前面还有一个' },
+        { t: 'actor', who: 'tuwu3', show: true, label: '呼大仙师立在草头' },
+        { t: 'say', li: [23], label: '那位大仙师一直不近身' },
+        { t: 'act', who: 'hanli2', anim: 'seal', dir: -1, dur: 0.8, label: '韩立分神去收第二元婴' },
+        { t: 'say', li: [24], label: '背后就空了一寸' },
+        { t: 'act', who: 'tuwu3', anim: 'palm', dir: -1, dur: 0.6, label: '大仙师一掌按下' },
+        { t: 'say', li: [25], label: '外族道友，不必走了' },
+        { t: 'act', who: 'hanli2', anim: 'fall', dir: 1, dur: 0.7, hold: true, label: '一掌落在背心' },
+        { t: 'say', li: [26], label: '一掌落在背心' },
+        { t: 'say', li: [27], label: '骨头断了，血往喉咙里涌' },
+        { t: 'zone', name: '血影遁血雾', a: 0.26, label: '三口精血喷出' },
+        { t: 'act', who: 'hanli2', anim: 'swallow', dir: 1, dur: 0.7, label: '万年灵液灌下去' },
+        { t: 'say', li: [28], label: '血影遁连施三次' },
+        { t: 'say', li: [29], label: '一次百里。三次，三百里' },
+        { t: 'actor', who: 'hanli2', show: false, label: '人已不在原地' },
+        { t: 'zone', name: '血影遁血雾', a: 0.06, label: '血雾散开' },
+        { t: 'say', li: [30], label: '只扫到一缕散开的血雾' },
+        { t: 'act', who: 'tuwu3', anim: 'refuse', dir: -1, dur: 0.9, label: '大仙师摇了摇头' },
+        { t: 'say', li: [31], label: '逃了' },
+        { t: 'say', li: [32], label: '还是让一个元婴初期走了' },
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '草原退到身后' },
+
+        // ── 场三 · 灌木丛 · 五鬼锁神大法（ch881~882）──
+        { t: 'cam', dx: 1740, dy: 0, dur: 0.01, label: '镜头移到灌木丛' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '一人来高的灌木' },
+        { t: 'actor', who: 'hanli3', show: true, label: '韩立一头落进灌木' },
+        { t: 'act', who: 'hanli3', anim: 'meditate', dir: 1, dur: 1.1, hold: true, label: '连护阵都来不及布' },
+        { t: 'zone', name: '煞气', a: 0.55, label: '煞气从经脉里翻上来' },
+        { t: 'say', li: [33], label: '人才落地，煞气就反噬了' },
+        { t: 'say', li: [34], label: '比坠魔谷那次凶得多' },
+        { t: 'say', li: [35], label: '一头落进这片灌木' },
+        { t: 'say', li: [36], label: '前辈，还有别的法子么' },
+        { t: 'say', li: [37], label: '五鬼锁神大法' },
+        { t: 'act', who: 'hanli3', anim: 'seal', dir: 1, dur: 1.0, label: '以煞气为引' },
+        { t: 'say', li: [38], label: '用煞气做引，引五鬼附身' },
+        { t: 'say', li: [39], label: '锁住煞气，也锁住修为' },
+        { t: 'zone', name: '煞气', a: 0.80, label: '五鬼附身，煞气被压回去' },
+        { t: 'say', li: [40], label: '只剩筑基中期能动' },
+        { t: 'say', li: [41], label: '能动用的只剩噬金虫和第二元婴' },
+        { t: 'say', li: [42], label: '脸正在幻化成五鬼之一' },
+        { t: 'actor', who: 'tuwu4', show: true, label: '有人分开了灌木' },
+        { t: 'act', who: 'tuwu4', anim: 'refuse', dir: -1, dur: 0.6, label: '土猛倒退三步' },
+        { t: 'say', li: [43], label: '啊——！' },
+        { t: 'say', li: [44], label: '差点坐到地上' },
+        { t: 'act', who: 'hanli3', anim: 'gaze', dir: 1, dur: 0.8, label: '韩立抬眼看了他一下' },
+        { t: 'say', li: [45], label: '……凡人' },
+        { t: 'say', li: [46], label: '也好。省得我解释' },
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '灌木合拢' },
+
+        // ── 场四 · 草原官道 · 寒仙师（ch880~883）──
+        { t: 'cam', dx: 2340, dy: 0, dur: 0.01, label: '镜头移到官道' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '一支贡队的官道' },
+        { t: 'actor', who: 'hanli3', show: false, label: '灌木里没人了' },
+        { t: 'actor', who: 'tuwu4', show: false, label: '土猛跑回车队' },
+        { t: 'actor', who: 'hanli4', show: true, label: '一个白袍人挡在道边' },
+        { t: 'actor', who: 'yinglu', show: true, label: '骑黄马的族长勒住缰绳' },
+        { t: 'say', li: [47], label: '三十几人的车队，孤零零地走' },
+        { t: 'say', li: [48], label: '苍鹭部，七八万人，去天澜圣殿朝贡' },
+        { t: 'walk', who: 'yinglu', to: [2300, 114], speed: 26, dur: 1.2, label: '英鹭翻身下马，快步上前' },
+        { t: 'act', who: 'yinglu', anim: 'bow', dir: -1, dur: 0.8, hold: true, label: '英鹭深深一礼' },
+        { t: 'say', li: [49], label: '在下苍鹭部族长英鹭' },
+        { t: 'say', li: [50], label: '不知大人是哪个部落的供奉' },
+        { t: 'say', li: [51], label: '我刚出师，还没受供奉' },
+        { t: 'say', li: [52], label: '二十五块灵石，是我们能出的极限' },
+        { t: 'say', li: [53], label: '二十五块。一个部落的极限' },
+        { t: 'act', who: 'yinglu', anim: 'give', dir: -1, dur: 0.7, label: '先付一半' },
+        { t: 'say', li: [54], label: '到了地方，再付另一半' },
+        { t: 'actor', who: 'hanli4', show: false, label: '他上了那辆腾出来的马车' },
+        { t: 'prop', x: 2196, y: 118, n: 'chest', s: 3.2, label: '车里一只玉盒' },
+        { t: 'prop', x: 2242, y: 120, n: 'talisman', s: 2.8, label: '盒上贴着几道白光符箓' },
+        { t: 'say', li: [55], label: '帘子一放，就没再出来' },
+        { t: 'say', li: [56], label: '阴罗幡裹住一只玉盒' },
+        { t: 'say', li: [57], label: '成熟体的噬金虫，得趁现在炼了' },
+        { t: 'say', li: [58], label: '五鬼锁神，锁不住这杆幡' },
+        { t: 'actor', who: 'li',  show: true, label: '一道白芒从低空掠过' },
+        { t: 'actor', who: 'xiu', show: true, label: '一道红光从另一头斜射过来' },
+        { t: 'say', li: [59], label: '一道白芒、一道红光在低空来回掠' },
+        { t: 'say', li: [60], label: '两千里都搜遍了，连个影子也没有' },
+        { t: 'act', who: 'li', anim: 'refuse', dir: 1, dur: 0.8, label: '黎仙师收了遁光' },
+        { t: 'say', li: [61], label: '做做样子就回去' },
+        { t: 'actor', who: 'li',  show: false, label: '两道遁光往南去了' },
+        { t: 'actor', who: 'xiu', show: false, label: '低空再无人影' },
+        { t: 'say', li: [62], label: '最危险的地方最安全' },
+        { t: 'say', li: [63], label: '天澜圣殿，正好在往大晋的路上' },
+        { t: 'say', li: [64], label: '车队继续往南，车帘一动没动' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
@@ -15100,6 +15325,11 @@
       c.globalAlpha = 1;
       c.fillStyle = ikb;
       c.fillRect(x, y + z.h - 110, z.w, 110);
+      // 收边：最后一行常留 1px 缝（离屏布景按 bbox 取整，小数坐标落不到整行上），
+      // 缝里透出来的是底色，实拍就是横贯全幅的一条黑线（kit-hl-chase / kit-ml-bugs 都有）。
+      // 往下多铺 4px 同色 —— 底下就是地面，多铺的部分看不出来。
+      c.fillStyle = 'rgba(' + ikBlend + ',1)';
+      c.fillRect(x, y + z.h - 1, z.w, 4);
     } else if (z.kind === 'bloodpool') {
       // 血水洼（ch781「地面已经被血水淹没」）：暗红水面 + 灯焰的青色倒影。
       var bpA = z.a == null ? 1 : clamp(+z.a, 0, 1);
@@ -15425,9 +15655,11 @@
           c.moveTo(hx + 4 * hs, hy - 14 * hs); c.lineTo(hx + 20 * hs, hy - 24 * hs);
           c.stroke();
         }
-        c.globalAlpha = cvA * 0.34;
+        // 扬尘默认照画；z.dust === false 可关 —— 七个又扁又宽的椭圆并排，
+        // 在 480 宽里读成一条横贯全幅的浅色带子，比不画更假。
+        c.globalAlpha = cvA * (z.dust === false ? 0 : 0.34);
         c.fillStyle = 'rgba(150,132,108,.95)';
-        for (var du = 0; du < 7; du++) {
+        for (var du = 0; du < (z.dust === false ? 0 : 7); du++) {
           c.beginPath();
           c.ellipse(x + z.w * (0.06 + du * 0.14), y + z.h * (0.84 + (du % 2) * 0.04),
             z.w * 0.09, z.h * 0.035, 0, 0, 6.283);
@@ -15954,17 +16186,25 @@
       // 竹棚：ch100「码头上搭建的唯一两座竹棚内，各站着数十名精壮的汉子」。
       // 只画一个三角形就是一面旗 —— 必须有填充、有檐口厚边、柱子顶到檐下。
       var rh2 = z.h * 0.40, top2 = y - 14, eave = y + rh2;
+      // lit：暗场里席篷的米色是全画最亮的一块，不压就像贴了两张纸。
+      // 一坑：不能拿一块 dim 矩形盖 bbox —— 那矩形自己就是两个更显眼的黑方块（实拍踩过），
+      // 只能把棚子自己的三个色标按 lit 调暗。
+      var shL = z.lit == null ? 1 : clamp(+z.lit, 0, 1);
+      var shC = function (r, g2, b2, aa) {
+        return 'rgba(' + Math.round(r * shL) + ',' + Math.round(g2 * shL) + ','
+          + Math.round(b2 * shL) + ',' + aa + ')';
+      };
       c.globalAlpha = 0.9;
-      c.strokeStyle = 'rgba(96,80,58,.95)';
+      c.strokeStyle = shC(96, 80, 58, .95);
       c.beginPath(); c.moveTo(x + 8, y + z.h); c.lineTo(x + 8, eave); c.stroke();
       c.beginPath(); c.moveTo(x + z.w - 8, y + z.h); c.lineTo(x + z.w - 8, eave); c.stroke();
-      c.fillStyle = 'rgba(178,154,114,.95)';
+      c.fillStyle = shC(178, 154, 114, .95);
       c.beginPath();
       c.moveTo(x - 12, eave); c.lineTo(x + z.w / 2, top2);
       c.lineTo(x + z.w + 12, eave); c.closePath();
       c.fill(); c.stroke();
       c.globalAlpha = 0.74;
-      c.fillStyle = 'rgba(146,124,90,.95)';
+      c.fillStyle = shC(146, 124, 90, .95);
       c.beginPath(); c.rect(x - 12, eave, z.w + 24, 5); c.fill(); c.stroke();
       // 席纹：顺着斜面横压四道
       c.globalAlpha = 0.22;
@@ -15977,7 +16217,7 @@
       }
       // 棚下挂的一块破幔
       c.globalAlpha = 0.20;
-      c.fillStyle = 'rgba(208,194,166,.9)';
+      c.fillStyle = shC(208, 194, 166, .9);
       c.beginPath();
       c.moveTo(x + 12, eave + 7); c.lineTo(x + z.w * 0.54, eave + 7);
       c.lineTo(x + z.w * 0.48, eave + 27); c.lineTo(x + 14, eave + 23);
@@ -17593,6 +17833,96 @@
       c.clip();
       c.fillRect(boCx - z.w * 0.62, boCy + z.h * 0.06, z.w * 1.24, z.h * 0.62);
       c.restore();
+    } else if (z.kind === 'swarm') {
+      // 固定整数哈希 → [0,1)：同一帧永远同一片虫，不会逐帧乱跳，也不是规则网格。
+      var swRand = function (n) {
+        n = Math.imul(n ^ (n >>> 15), 0x2c1b3c6d);
+        n = Math.imul(n ^ (n >>> 12), 0x297a2d39);
+        return ((n ^ (n >>> 15)) >>> 0) / 4294967296;
+      };
+      // 虫群（噬金虫 / 金蚕）：一片密集小点，稠在中间、稀在边沿。
+      // 一坑：这一层最初拿 mist 顶 —— mist 自带三条叠带，h 一压就是三道横贯全幅的黄光，
+      // 实拍读成「天上挂了三盏灯」，一点都不像虫。虫群必须是「点」，不是「带」。
+      var swA = z.a == null ? 1 : clamp(+z.a, 0, 1);
+      if (swA > 0.02) {
+        var swCol = z.tint || '226,196,110';
+        var swN = Math.max(30, Math.round(z.w * z.h / 150));
+        var swCx = x + z.w * 0.5, swCy = y + z.h * 0.5;
+        // 底面一层极淡的暖光：一万只虫挤在一起，整体是「一团发亮的东西」，不是一把芝麻。
+        c.globalAlpha = 1;
+        var swg = c.createRadialGradient(swCx, swCy, 2, swCx, swCy, Math.max(z.w, z.h) * 0.52);
+        swg.addColorStop(0, 'rgba(' + swCol + ',' + (0.07 * swA) + ')');
+        swg.addColorStop(0.55, 'rgba(' + swCol + ',' + (0.04 * swA) + ')');
+        swg.addColorStop(1, 'rgba(' + swCol + ',0)');
+        c.fillStyle = swg;
+        c.beginPath(); c.ellipse(swCx, swCy, z.w * 0.54, z.h * 0.54, 0, 0, 6.283); c.fill();
+        c.globalAlpha = swA;
+        for (var swi = 0; swi < swN; swi++) {
+          // 角和半径各用一条整数哈希：黄金角 + sqrt(frac) 会连成螺旋（一盘蚊香），
+          // (i*97)%360 这种取模序列又会连成弧线 —— 只有哈希撒出来才是「一片」。
+          var swa = swRand(swi * 2 + 1) * 6.283;
+          var swr = Math.sqrt(swRand(swi * 2 + 2));
+          var swp = swCx + Math.cos(swa) * swr * z.w * 0.46;
+          var swq = swCy + Math.sin(swa) * swr * z.h * 0.42;
+          var sws = 0.7 + ((swi * 7) % 5) * 0.22;
+          c.fillStyle = 'rgba(' + swCol + ',' + (0.34 + ((swi * 13) % 6) * 0.10) + ')';
+          c.beginPath(); c.ellipse(swp, swq, sws, sws * 0.8, 0, 0, 6.283); c.fill();
+        }
+        // 游离的十几只：云的边沿不能是一条干净的椭圆
+        for (var swj = 0; swj < 16; swj++) {
+          var swa2 = (swj * 2.13 + 1.1) % 6.283;
+          var swr2 = 0.86 + ((swj * 17) % 9) * 0.04;
+          var swp2 = swCx + Math.cos(swa2) * swr2 * z.w * 0.50;
+          var swq2 = swCy + Math.sin(swa2) * swr2 * z.h * 0.50;
+          c.fillStyle = 'rgba(' + swCol + ',' + (0.26 + (swj % 4) * 0.08) + ')';
+          c.beginPath(); c.arc(swp2, swq2, 1.1 + (swj % 3) * 0.4, 0, 6.283); c.fill();
+        }
+        c.globalAlpha = 1;
+      }
+    } else if (z.kind === 'rock') {
+      // 散落碎石（不可阻挡）：草原 / 山沟 / 道边那一层「地面上的石头」。
+      // 一坑（全库级）：这个 kind 从前根本没有实现分支 —— 三十多处 { kind:'rock' } 静默
+      // 不画，摆与不摆一个样（huanglong_out 山沟的「滚石」实拍里只剩一块）。
+      // 与 boulder 的区别有三条，缺一条就又被读成巨石：
+      // ① 扁：h 只有 w 的一半上下，重心低；
+      // ② 没有「洞外天光回边」那道亮沿 —— 露天场景里它就是一张垫在白底上的纸；
+      // ③ 落地影只紧贴石脚，铺开成一片就是地上的坑。
+      var rkN = 9, rkPts = [];
+      var rkSeed = z.seed == null ? 3 : +z.seed;
+      for (var rki = 0; rki < rkN; rki++) {
+        var rka = (rki + (Math.sin(rki * 2.9 + rkSeed) * 0.32)) / rkN * 6.283 - 0.6;
+        var rkr = 0.70 + Math.abs(Math.sin(rki * 1.93 + rkSeed)) * 0.30;
+        rkPts.push([x + z.w * 0.5 + Math.cos(rka) * z.w * 0.5 * rkr,
+                    y + z.h * 0.56 + Math.sin(rka) * z.h * 0.56 * rkr]);
+      }
+      var rkCx = x + z.w * 0.5, rkCy = y + z.h * 0.56;
+      var rkLit = z.lit == null ? 1 : clamp(+z.lit, 0, 1);
+      c.globalAlpha = z.shadowA == null ? 0.30 : clamp(+z.shadowA, 0, 1);
+      c.fillStyle = 'rgba(14,13,11,.95)';
+      c.beginPath();
+      c.ellipse(rkCx + z.w * 0.05, y + z.h * 0.97, z.w * 0.48, z.h * 0.17, 0, 0, 6.283);
+      c.fill();
+      c.globalAlpha = 1;
+      c.fillStyle = z.pale ? 'rgba(126,119,106,1)' : 'rgba(92,86,74,1)';
+      c.beginPath();
+      c.moveTo(rkPts[0][0], rkPts[0][1]);
+      for (var rkp = 1; rkp < rkN; rkp++) c.lineTo(rkPts[rkp][0], rkPts[rkp][1]);
+      c.closePath(); c.fill();
+      // 逐面明暗：朝左上受光、朝右下背光，棱就出来了，不用描边
+      for (var rkf = 0; rkf < rkN; rkf++) {
+        var rq0 = rkPts[rkf], rq1 = rkPts[(rkf + 1) % rkN];
+        var rqx = (rq0[0] + rq1[0]) * 0.5 - rkCx;
+        var rqy = (rq0[1] + rq1[1]) * 0.5 - rkCy;
+        var rql = (-rqx * 0.55 - rqy) / (z.h * 0.5 + 1);
+        c.globalAlpha = (0.06 + Math.abs(rql) * 0.28) * rkLit;
+        c.fillStyle = rql > 0 ? 'rgba(226,216,194,.95)' : 'rgba(10,9,9,.95)';
+        c.beginPath();
+        c.moveTo(rkCx, rkCy);
+        c.lineTo(rq0[0], rq0[1]);
+        c.lineTo(rq1[0], rq1[1]);
+        c.closePath(); c.fill();
+      }
+      c.globalAlpha = 1;
     } else if (z.kind === 'boat') {
       // 顾家巨舟（ch365「长达数丈的巨鱼」「船体竟然没有一根桅杆和一条船帆，
       // 而在船头处，有十几只…巨大鱼类，在拉着此船飞驰前进」）。
