@@ -11894,6 +11894,248 @@
         { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
       ]
     },
+
+    // ── 收场：黄龙山逃亡（第五卷 ch746~748）──────────────────────────
+    // 四屏一条带：山顶雾海 cam 0 → 荒野追逐 940 → 荒山山沟 1740 → 山腹石室 2340。
+    // 一坑（yelang_out 踩过）：outro 的 P.cam 从 0 起，每条换屏都要自己写 cam，
+    // 少写一条，后面整场都演在第一屏。
+    huanglong_out: {
+      canon: '原著第五卷·黄龙山（第746章：银月以紫铖兜夺青铜古灯 / 马长老断臂报信「慕兰人的神师来了，'
+        + '陆道友已被灭杀」/ 仲神师银手抓走紫铖兜、隔十余丈虚空一击重创银月 / 韩立风雷翅雷遁救人、'
+        + '仲神师左右银光一闪现出两具化身；第747章：连逃四天四夜、三次血影遁甩掉元婴后期神识锁定、'
+        + '三百里外狂服丹药、飞一天一夜落荒山山沟、银月土遁入山腹、剑气劈石室、闭关半年；'
+        + '第748章：黄龙山一破法士半月推到阗天城、阗天城失守、九国盟退北凉国、落云宗韩长老名声大起）。',
+      title: '黄龙山 · 逃亡',
+      opaque: '#2a2320',
+      tone: 'none',
+      zones: [
+        // ── 场一：黄龙山顶 · 千音幻化阵里 ──
+        // 绿雾是这一场的题眼：原著「整座黄龙山四周弥漫浓浓的绿色怪雾，方圆数十里化为碧绿雾海」。
+        // 三条坑（第一版全踩了）：
+        // ① mist 自带三条叠带（各占 z.h*0.38），h 给到 236 就是一层几乎不透明的绿板，
+        //    横切地平线，画面成了「天空 / 绿带 / 土 / 青石格」四色条 —— h 收到 100 上下才成雾；
+        // ② mist 左右各 20% 淡出，w 给到 1000 时两端的淡出全在画外，看到的就是一块纯色；
+        //    每条雾的 w 压在 500~560，淡出才落在画内；
+        // ③ paved 的青石方格在暗场里仍是整幅最亮的一块，30px 方格一眼是瓷砖 —— 整块撤掉，
+        //    山顶地面就用 ground 本身，靠楼阁与阵旗交代「琼台楼阁」。
+        { kind: 'ground',  x: -420, y: -378, w: 1000, h: 900, lit: 1, speed: 0.98, grass: false, dim: 0.62, name: '黄龙山顶石地' },
+        { kind: 'inkbg',   x: -420, y: -378, w: 1000, h: 340, mode: 'night', blend: '58,55,46', name: '黄龙山顶夜' },
+        // 两侧各留一角楼阁（house 在这个暗度里就是一堵侧墙 + 一扇门）：
+        // 左座露得全、右座只露一道墙边，一近一远，才不是「对称两块棕色板」。
+        { kind: 'house',   x: -300, y: -164, w: 172, h: 244, block: true, fill: 'rgba(70,56,48,1)', roof: 'rgba(38,29,25,1)', name: '山顶楼阁·左' },
+        { kind: 'house',   x: 214,  y: -132, w: 176, h: 212, block: true, fill: 'rgba(62,50,44,1)', roof: 'rgba(34,26,23,1)', name: '山顶楼阁·右' },
+        { kind: 'banner',  x: -196, y: -84,  w: 30,  h: 130, dark: true, name: '阵旗·左' },
+        { kind: 'banner',  x: 146,  y: -74,  w: 28,  h: 120, red: true,  name: '阵旗·右' },
+        { kind: 'mist',    x: -230, y: -90,  w: 500, h: 110, tint: '104,164,104', a: 0.17, name: '千音幻化阵·远雾' },
+        { kind: 'mist',    x: -262, y: 420,  w: 540, h: 104, tint: '92,146,92',  a: 0.18, name: '脚下绿雾' },
+        { kind: 'mist',    x: 46,   y: 176,  w: 380, h: 92,  tint: '110,170,108', a: 0.10, name: '阵中游雾' },
+        // 「银色大手」：silverball 的银球 + 外晕正好当那只手，平时藏着，
+        // palm 那一拍 show、击中银月后 hide —— 只写动作不画银光，实拍就是「儒生抬了下手」。
+        { kind: 'silverball', x: 56, y: -56, w: 66, h: 66, lit: 0, hidden: true, name: '银色大手' },
+        { kind: 'rock',    x: -306, y: 132,  w: 82,  h: 44, name: '台边碎石·左' },
+        { kind: 'rock',    x: 214,  y: 158,  w: 68,  h: 36, name: '台边碎石·右' },
+
+        // ── 场二：荒野上空追了四天四夜 ──
+        // 不管荒山荒草，只要「一眼望不到头的土坡」：地面铺满、天幕接色，
+        // 中间不放任何建筑 —— 这场戏的压力全在「后面有人」。
+        // 坐标口径：屏幕位 = 世界 x + 240 − cam.dx；cam 940 时可见 x 是 [700, 1180]，
+        // 人放 700 / 1180 就是贴着左右画框站（第一版实拍就只露半个身子）。
+        { kind: 'ground',  x: 520,  y: -378, w: 1000, h: 900, lit: 1, speed: 0.96, grass: false, dim: 0.42, name: '荒野土坡' },
+        { kind: 'inkbg',   x: 520,  y: -378, w: 1000, h: 330, mode: 'night', blend: '88,84,72', name: '四天四夜的天' },
+        { kind: 'rock',    x: 700,  y: 118,  w: 124, h: 58, name: '荒野卧石' },
+        { kind: 'rock',    x: 1120, y: 148,  w: 96,  h: 46, name: '荒野碎石' },
+        { kind: 'tuft',    x: 880,  y: 196,  w: 72,  h: 34, name: '坡上枯草·左' },
+        { kind: 'tuft',    x: 1000, y: 204,  w: 64,  h: 30, name: '坡上枯草·右' },
+        // 血影遁那团血雾：平时 a=0 不画，第三遁时用 zone 步推到 0.34 ——
+        // 不能一上来就摆着，否则「四天四夜」这一路都在冒血。
+        { kind: 'mist',    x: 800,  y: 96,   w: 330, h: 92,  tint: '152,42,44', a: 0, name: '血影遁血雾' },
+
+        // ── 场三：荒山山沟（两座荒山夹一沟，滚圆山石堆了一沟）──
+        // 一坑（yelang_out 的 cliffedge 教训）：不用 cliffedge 当山沟 ——
+        // 480 宽里它读成「一洼水塘 + 一排栏杆」。两侧用 cliff 立壁、沟底用 boulder 滚石，
+        // 山石圆而不尖，才合原著「滚圆的山石堆得山沟中到处都是」。
+        // 二坑（第一版实拍）：两座 cliff 写在 x 1330 / 2106，cam 1740 时正好全在画框外，
+        // 「两座荒山之间」只剩一片空土 + 两块石头。山壁要压到画框内缘：屏幕 0~146 与 430~480。
+        { kind: 'ground',  x: 1320, y: -378, w: 1000, h: 900, lit: 1, speed: 0.96, grass: false, dim: 0.50, name: '山沟乱石地' },
+        { kind: 'inkbg',   x: 1320, y: -378, w: 1000, h: 320, mode: 'night', blend: '74,70,58', name: '沟顶天光' },
+        { kind: 'cliff',   x: 1496, y: -330, w: 152, h: 528, block: true, name: '左荒山' },
+        { kind: 'cliff',   x: 1928, y: -318, w: 146, h: 512, block: true, name: '右荒山' },
+        { kind: 'boulder', x: 1614, y: 128,  w: 112, h: 70,  block: true, name: '沟中滚石·大' },
+        { kind: 'rock',    x: 1802, y: 158,  w: 92,  h: 48,  name: '沟中滚石·中' },
+        { kind: 'rock',    x: 1734, y: 196,  w: 56,  h: 28,  name: '沟中碎石·小' },
+
+        // ── 场四：山腹石室（剑气劈出来的那一间）──
+        // 石室是「掏出来」的，不是砌出来的：岩腔打底、湿岩压地、顶上两枚石笋。
+        // 不放桌案床榻 —— 原著只有「数丈大小的简陋石室」和十余个药瓶。
+        { kind: 'cavern',  x: 2100, y: -378, w: 1000, h: 900, lit: 1, block: true, speed: 0.96, name: '山腹石室' },
+        { kind: 'cavefloor', x: 2100, y: -46, w: 1000, h: 568, name: '石室湿岩地' },
+        { kind: 'stalactite', x: 2564, y: -230, w: 34, h: 78, name: '顶角石笋' },
+                { kind: 'rock',    x: 2216, y: 158, w: 66, h: 34, name: '石室碎岩·左' },
+        { kind: 'rock',    x: 2502, y: 176, w: 56, h: 30, name: '石室碎岩·右' }
+      ],
+      actors: [
+        // 场一 · 雾海（屏幕位 = x + 240；cam 0 时可见 x 是 [-240, 240]）
+        { id: 'hanli',     x: -60,  y: 110, dir: 1,  spr: 'hanli',       scale: 2.9, show: true },
+        { id: 'yinyue',    x: 10,   y: 110, dir: -1, spr: 'yanruyan',    scale: 2.6, show: false },
+        { id: 'leshanshi', x: 62,   y: 122, dir: -1, spr: 'leshanshi',   scale: 2.9, show: false },
+        { id: 'mashibo',   x: -166, y: 120, dir: 1,  spr: 'rushishu',    scale: 2.3, show: false },
+        { id: 'zhong',     x: 150,  y: 104, dir: -1, spr: 'zhongshenshi', scale: 3.1, show: false },
+        // 两具化身分站本体左右各 50px：贴太近（第一版 36px）三个人挤成一团，看不出「三个一样的人」。
+        { id: 'zhong2',    x: 212,  y: 108, dir: -1, spr: 'zhongshenshi', scale: 3.0, show: false },
+        { id: 'zhong3',    x: 88,   y: 108, dir: -1, spr: 'zhongshenshi', scale: 3.0, show: false },
+        // 场二 · 荒野
+        { id: 'hanli2',    x: 868,  y: 110, dir: -1, spr: 'hanli',       scale: 2.5, show: false },
+        { id: 'fox',       x: 824,  y: 132, dir: -1, spr: 'yinyuepet',   scale: 2.0, show: false },
+        { id: 'zhong4',    x: 1052, y: 104, dir: -1, spr: 'zhongshenshi', scale: 2.6, show: false },
+        // 场三 · 山沟
+        { id: 'hanli3',    x: 1746, y: 110, dir: 1,  spr: 'hanli',       scale: 2.6, show: false },
+        { id: 'fox2',      x: 1798, y: 138, dir: 1,  spr: 'yinyuepet',   scale: 2.6, show: false },
+        // 场四 · 石室
+        { id: 'hanli4',    x: 2320, y: 110, dir: 1,  spr: 'hanli',       scale: 2.6, show: false }
+      ],
+      steps: [
+        // ── 场一 · 黄龙山顶雾海 ──
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '黄龙山顶 · 绿雾' },
+        { t: 'actor', who: 'leshanshi', show: true, label: '乐上师托着灯站在雾里' },
+        { t: 'prop', who: 'leshanshi', n: 'bronzelamp', hand: 1, s: 2.4, label: '青铜古灯在乐上师手里' },
+        { t: 'say', li: [0], label: '黄龙山顶的雾是绿的' },
+        { t: 'say', li: [1], label: '青铜古灯，慕兰人的传承之宝' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立盯着那盏灯' },
+        { t: 'say', li: [2], label: '灯上沾着她的灵识' },
+        { t: 'actor', who: 'yinyue', show: true, label: '银月绕到乐上师身后' },
+        { t: 'act', who: 'yinyue', anim: 'throw', dir: -1, dur: 0.8, label: '银月抛出紫铖兜' },
+        { t: 'say', li: [3], label: '紫网落下，灯被兜了进去' },
+        { t: 'prop', who: 'leshanshi', label: '乐上师手里空了' },
+        { t: 'prop', who: 'yinyue', n: 'bronzelamp', hand: 1, s: 2.4, label: '灯落到银月手里' },
+        { t: 'act', who: 'yinyue', anim: 'lift', dir: -1, dur: 0.9, label: '银月提起花篮古宝' },
+        { t: 'say', li: [4], label: '主人，灯到手了' },
+        { t: 'actor', who: 'mashibo', show: true, rot: 0.12, label: '马长老断臂跌进雾里' },
+        { t: 'say', li: [5], label: '披头散发，少了一条手臂' },
+        { t: 'act', who: 'mashibo', anim: 'fall', dir: 1, dur: 0.7, hold: true, label: '马长老扑倒在地' },
+        { t: 'say', li: [6], label: '慕兰人的神师来了' },
+        { t: 'say', li: [7], label: '神师。元婴后期' },
+        { t: 'actor', who: 'zhong', show: true, label: '一名中年儒生站在绿雾里' },
+        { t: 'say', li: [8], label: '话音还在原处，人已到近前' },
+        { t: 'say', li: [9], label: '晚了。本神师已经找到这里了' },
+        { t: 'say', li: [10], label: '舍弃一条手臂，才让你逃过一劫' },
+        { t: 'act', who: 'zhong', anim: 'gaze', dir: -1, dur: 1.0, label: '儒生看向银月手里的灯' },
+        { t: 'say', li: [11], label: '这不是我们慕兰的元明灯么' },
+        { t: 'act', who: 'zhong', anim: 'palm', dir: -1, dur: 0.7, label: '银色大手探出' },
+        { t: 'zone', name: '银色大手', show: true, label: '一只银色大手凭空出现' },
+        { t: 'say', li: [12], label: '紫铖兜被银手抓走' },
+        { t: 'prop', who: 'yinyue', label: '银月手里空了' },
+        { t: 'prop', who: 'zhong', n: 'bronzelamp', hand: 1, s: 2.4, label: '花篮古宝落在儒生手上' },
+        { t: 'actor', who: 'yinyue', x: 60, y: 110, label: '银月退了一步' },
+        { t: 'act', who: 'zhong', anim: 'palm', dir: -1, dur: 0.6, label: '银手五指一握，虚空一击' },
+        { t: 'say', li: [13], label: '隔着十余丈，虚空一击' },
+        { t: 'act', who: 'yinyue', anim: 'fall', dir: -1, dur: 0.7, hold: true, label: '银月从半空跌下来' },
+        { t: 'zone', name: '银色大手', show: false, label: '银光敛去' },
+        { t: 'actor', who: 'yinyue', rot: 1.35, y: 138, label: '一团银光砸在她身上' },
+        { t: 'say', li: [14], label: '连法力都提不动了' },
+        { t: 'say', li: [15], label: '走' },
+        { t: 'act', who: 'hanli', anim: 'sneak', dir: 1, dur: 0.5, label: '风雷翅一展' },
+        { t: 'actor', who: 'hanli', x: 12, y: 110, label: '韩立一把搂住银月' },
+        { t: 'actor', who: 'yinyue', show: false, label: '银月缩进他袖里' },
+        { t: 'say', li: [16], label: '雷鸣一响，两人从原地消失' },
+        { t: 'say', li: [17], label: '雷遁术' },
+        { t: 'actor', who: 'leshanshi', show: false, label: '乐上师转向断了臂的那一个' },
+        { t: 'say', li: [18], label: '你是她的主人，那就一齐上路好了' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: -1, dur: 1.0, label: '韩立横剑在手' },
+        { t: 'say', li: [19], label: '就算没拿那铜灯，你会放我离去' },
+        { t: 'actor', who: 'zhong2', show: true, label: '左右银光一闪' },
+        { t: 'actor', who: 'zhong3', show: true, label: '多出两个一模一样的人' },
+        { t: 'say', li: [20], label: '两个一模一样的化身' },
+        { t: 'say', li: [21], label: '三个。气息、修为，全一样' },
+        { t: 'say', li: [22], label: '想走。你能逃到哪里' },
+        { t: 'actor', who: 'zhong', x: 166, label: '三个人一齐迈步' },
+        { t: 'say', li: [23], label: '银光三步，三个人一起消失' },
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '雾海合拢' },
+
+        // ── 场二 · 荒野 · 四天四夜 ──
+        { t: 'cam', dx: 940, dy: 0, dur: 0.01, label: '镜头移到荒野' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '四天四夜' },
+        { t: 'actor', who: 'hanli', show: false, label: '雾海留在身后' },
+        { t: 'actor', who: 'zhong', show: false, label: '儒生也留在身后' },
+        { t: 'actor', who: 'zhong2', show: false, label: '两具化身收了' },
+        { t: 'actor', who: 'zhong3', show: false, label: '雾里再无人影' },
+        { t: 'actor', who: 'leshanshi', show: false, label: '乐上师追马长老去了' },
+        { t: 'actor', who: 'mashibo', show: false, label: '马长老只剩元婴遁走' },
+        { t: 'actor', who: 'hanli2', show: true, label: '青虹掠过低空' },
+        { t: 'actor', who: 'fox', show: true, label: '银月缩成小狐伏在他怀里' },
+        { t: 'say', li: [24], label: '四天四夜，他不敢落' },
+        { t: 'act', who: 'hanli2', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立回头看了一眼' },
+        { t: 'say', li: [25], label: '真的甩不掉神识锁定吗' },
+        { t: 'say', li: [26], label: '元婴后期的神识能锁几百里' },
+        { t: 'say', li: [27], label: '大衍诀没学全' },
+        { t: 'walk', who: 'hanli2', to: [912, 110], speed: 40, dur: 2.0, label: '青虹又往南掠去' },
+        { t: 'say', li: [28], label: '辟邪神雷剩得不多了' },
+        { t: 'say', li: [29], label: '一次血影遁逃百里，那就连施三次' },
+        { t: 'act', who: 'hanli2', anim: 'seal', dir: 1, dur: 1.0, label: '韩立掐诀' },
+        { t: 'zone', name: '血影遁血雾', a: 0.26, label: '三口精血喷出' },
+        { t: 'say', li: [30], label: '血雾裹住青虹' },
+        { t: 'say', li: [31], label: '第一遁。第二遁。第三遁' },
+        { t: 'actor', who: 'hanli2', show: false, label: '青虹在百里外重新凝出' },
+        { t: 'actor', who: 'fox', show: false, label: '小狐跟着走了' },
+        { t: 'actor', who: 'zhong4', show: true, label: '三团银光赶到' },
+        { t: 'zone', name: '血影遁血雾', a: 0.06, label: '血雾散开' },
+        { t: 'say', li: [32], label: '原地只剩一缕散开的血雾' },
+        { t: 'say', li: [33], label: '竟跑到了百里之外' },
+        { t: 'act', who: 'zhong4', anim: 'gaze', dir: -1, dur: 1.4, label: '儒生闭目放出神识' },
+        { t: 'say', li: [34], label: '找到，又丢了。再找到，又丢了' },
+        { t: 'act', who: 'zhong4', anim: 'refuse', dir: -1, dur: 0.9, label: '儒生摇了摇头' },
+        { t: 'say', li: [35], label: '罢了' },
+        { t: 'actor', who: 'zhong4', dir: 1, label: '他转过身' },
+        { t: 'say', li: [36], label: '堂堂慕兰神师，追丢了一名元婴初期' },
+        { t: 'actor', who: 'zhong4', dir: 1, label: '银虹向来处飞去' },
+        { t: 'say', li: [37], label: '三百里外，他一把一把往嘴里倒丹药' },
+        { t: 'say', li: [38], label: '第三次要是再慢半分' },
+        { t: 'say', li: [39], label: '精血亏了，丹药补得回来' },
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '再飞一天一夜' },
+        { t: 'actor', who: 'zhong4', show: false, label: '荒野上再无人影' },
+
+        // ── 场三 · 荒山山沟 ──
+        { t: 'cam', dx: 1740, dy: 0, dur: 0.01, label: '镜头移到山沟' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '两座荒山之间' },
+        { t: 'actor', who: 'hanli3', show: true, label: '韩立落在沟底' },
+        { t: 'actor', who: 'fox2', show: true, label: '银月也落下来' },
+        { t: 'say', li: [40], label: '滚圆的山石堆了一沟' },
+        { t: 'walk', who: 'hanli3', to: [1860, 110], speed: 44, dur: 1.8, label: '他朝一侧山壁走去' },
+        { t: 'say', li: [41], label: '这里没有灵脉，也没有人。正好' },
+        { t: 'act', who: 'fox2', anim: 'dig', dir: 1, dur: 1.0, label: '银月化出小狐本体' },
+        { t: 'say', li: [42], label: '黄霞一卷，带着他钻进山壁' },
+        { t: 'actor', who: 'hanli3', show: false, label: '一人一狐没入石中' },
+        { t: 'actor', who: 'fox2', show: false, label: '沟底人影全无' },
+        { t: 'say', li: [43], label: '石腹里劈出一间石室' },
+        { t: 'fade', from: 0, to: 1, dur: 0.7, label: '山腹' },
+
+        // ── 场四 · 山腹石室 · 闭关半年 ──
+        { t: 'cam', dx: 2340, dy: 0, dur: 0.01, label: '镜头进山腹' },
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '数丈见方的石室' },
+        { t: 'actor', who: 'hanli4', show: true, label: '韩立盘膝坐下' },
+        { t: 'act', who: 'hanli4', anim: 'meditate', dir: 1, dur: 1.2, hold: true, label: '闭目调息' },
+        { t: 'say', li: [44], label: '剑上还沾着那盏灯的青色灯焰' },
+        { t: 'prop', x: 2280, y: 196, n: 'bottle', s: 2.2, label: '十余个药瓶摆在面前' },
+        { t: 'say', li: [45], label: '他把药瓶摆在面前' },
+        { t: 'say', li: [46], label: '这一坐，就是半年' },
+        { t: 'fade', from: 0, to: 1, dur: 0.8, label: '半年' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '半年后' },
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '石室里落满石粉' },
+        { t: 'act', who: 'hanli4', anim: 'lift', dir: 1, dur: 1.0, hold: true, label: '他睁开眼' },
+        { t: 'say', li: [47], label: '黄龙山一破，法士推到阗天城下' },
+        { t: 'say', li: [48], label: '阗天城丢了，九国盟退到北凉国' },
+        { t: 'say', li: [49], label: '落云宗韩长老的名头传遍天南' },
+        { t: 'say', li: [50], label: '有人说我神通胜元婴中期' },
+        { t: 'say', li: [51], label: '他们不知道，这是三口精血换的' },
+        { t: 'act', who: 'hanli4', anim: 'sit', dir: 1, dur: 0.6, label: '他起身' },
+        { t: 'say', li: [52], label: '石门开了' },
+        { t: 'say', li: [53], label: '阗天城没了，边界还在打' },
+        { t: 'walk', who: 'hanli4', to: [2560, 110], speed: 56, dur: 2.2, label: '他走出石室' },
+        { t: 'actor', who: 'hanli4', show: false, label: '石室里只剩一地石粉' },
+        { t: 'say', li: [54], label: '青虹起处，人已在数十里外' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+
     bianjie: {
       canon: '原著第五卷·慕兰边界大战。第758章（慕兰下挑战书、七日后决战）'
         + ' + 第759章（十场生死赌战同时开、每场押百余名俘虏、至阳与魏无涯各出一块庚精参战）'

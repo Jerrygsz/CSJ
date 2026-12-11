@@ -43,7 +43,7 @@ const REN_NAMES = ['sanshu','wuyan','yuetangzhu','wanghufa','zhangjun','wumingru
   'yeshishu','yanling','chenpangzi',
   'wangchangqing','gudongzhu','jinqing',
   'jiyin','qingyi','xinggong',
-  'leshanshi','tongjia','shengqin'];
+  'leshanshi','tongjia','shengqin','zhongshenshi'];
 const CROWD_NAMES = ['cunfu','cunpo','zayi','xiaofan','tanzhu','huojie','kuli','chefu','chuanfu',
   'shusheng','daoshi','heshang','tongzi','jintongzi','tiewei','peijiu1','peijiu2'];
 const REN1 = REN_NAMES.slice(0, 25), REN2 = REN_NAMES.slice(25, 37), REN3 = REN_NAMES.slice(37, 43);
@@ -88,8 +88,10 @@ ok(REN10.every(n => src.includes("name: '" + n + "'")) && REN10.length === 3,
    '第十一批 3 位虚天殿人物全部登记（ch431–436 考据）', REN10);
 // 第十二批：慕兰边界大战（五卷 ch774~776）。乐上师（燃九盏元明灯召圣禽）、
 // 铜甲炼尸（陆夫人座下）、圣禽青孔雀 —— 三张都要能上场，拿路人图顶会把阵营读错。
-ok(REN11.every(n => src.includes("name: '" + n + "'")) && REN11.length === 3,
-   '第十二批 3 位慕兰边界人物 / 炼尸 / 圣禽全部登记（ch774–776 考据）', REN11);
+// 第十三批：黄龙山（五卷 ch746）。仲神师是慕兰三大神师之一，「一名中年儒生模样的法士」，
+// 元婴后期、带两具一模一样的化身 —— 拿书生那张路人图顶，三化身就分不出本体。
+ok(REN11.every(n => src.includes("name: '" + n + "'")) && REN11.length === 4,
+   '第十二批 3 位慕兰边界人物 / 炼尸 / 圣禽 + 仲神师全部登记（ch746 / ch774–776 考据）', REN11);
 ok(CROWD_NAMES.every(n => src.includes("name: '" + n + "'")) && CROWD_NAMES.length === 17,
    '第一批 15 类路人 / 群众 + 2 名陪酒女子全部登记', null);
 ok(!REN_NAMES.concat(CROWD_NAMES).some(n => ['wangxia','wulong','maliang'].includes(n))
@@ -139,9 +141,9 @@ const probe = await page.evaluate(() => {
   const meanDrop = jinSat.reduce((a, b) => a + b, 0) / jinSat.length - inkSat.reduce((a, b) => a + b, 0) / inkSat.length;
   return { count: all.length, same, blanks, dimSame: JSON.stringify(dimJin) === JSON.stringify(dimInk), meanDrop };
 });
-ok(probe.count === 87, '图鉴 87 项（70 具名 + 17 路人）', probe.count);
+ok(probe.count === 88, '图鉴 88 项（71 具名 + 17 路人）', probe.count);
 ok(probe.same.length === 0, '金皮 / 墨皮取到两份不同画布', probe.same.slice(0, 4));
-ok(probe.blanks.length === 0, '87 张全部非空白（墨皮也画得出）', probe.blanks.slice(0, 6));
+ok(probe.blanks.length === 0, '88 张全部非空白（墨皮也画得出）', probe.blanks.slice(0, 6));
 ok(probe.dimSame, '墨化不改像素尺寸', null);
 ok(probe.meanDrop > 0.04, '墨皮平均饱和度显著下降（墨阶重绘真生效）', probe.meanDrop.toFixed(3));
 

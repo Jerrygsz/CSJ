@@ -205,6 +205,18 @@ const shots = [
   ['yelang_out', '花红嫁衣的少女', 0.45, 'yo-bride'],
   ['yelang_out', '娘两鬓灰白，爹的腰躬下去了', 0.45, 'yo-parents'],
   ['yelang_out', '把父母至亲的面容刻在心里', 0.45, 'yo-leave'],
+
+  // 黄龙山逃亡（ch746~748）：四屏 —— 山顶雾海 / 荒野 / 山沟 / 山腹石室。
+  ['huanglong_out', '黄龙山顶的雾是绿的', 0.45, 'hl-fog'],
+  ['huanglong_out', '这不是我们慕兰的元明灯么', 0.45, 'hl-face'],
+  ['huanglong_out', '隔着十余丈，虚空一击', 0.45, 'hl-palm'],
+  ['huanglong_out', '多出两个一模一样的人', 0.45, 'hl-three'],
+  ['huanglong_out', '四天四夜，他不敢落', 0.45, 'hl-chase'],
+  ['huanglong_out', '三口精血喷出', 0.45, 'hl-blood'],
+  ['huanglong_out', '三团银光赶到', 0.45, 'hl-giveup'],
+  ['huanglong_out', '滚圆的山石堆了一沟', 0.45, 'hl-gully'],
+  ['huanglong_out', '韩立盘膝坐下', 0.45, 'hl-cave'],
+  ['huanglong_out', '青虹起处，人已在数十里外', 0.45, 'hl-out'],
 ];
 
 const b = await chromium.launch({ channel: 'chrome' });

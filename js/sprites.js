@@ -2378,6 +2378,13 @@
       '...KSSSSK...', '..KGGGGGGK..', '.KGgGGGGgGK.', '.KGgGBBGgGK.', '..KgGGGGgK..',
       '..KGGKKGGK..', '..KGK..KGK..', '..KGK..KGK..', '..KKK..KKK..'
     ] },
+    // 仲神师（ch746「一名中年儒生模样的法士」）：慕兰三大神师之一，元婴后期。
+    // 深青儒衫 + 银腰封，与书生（灰蓝）分开；银光靠 storyStage 的 silverball / 动作光表现。
+    { name: 'zhongshenshi', label: '仲神师·慕兰三大神师', pal: { K, H: '#1a1e26', S: '#e4c49c', G: '#3c4652', g: '#28303a', B: '#c8d4dc' }, rows: [
+      '..KKKKKKKK..', '..KHHHHHHK..', '..KHHHHHHK..', '..KHSSSSHK..', '..KSKSSKSK..',
+      '...KSSSSK...', '..KGGGGGGK..', '.KGgGGGGgGK.', '.KGgBBBBgGK.', '..KgGGGGgK..',
+      '..KGGKKGGK..', '..KGK..KGK..', '..KGK..KGK..', '..KKK..KKK..'
+    ] },
     { name: 'daoshi', label: '散修道士', pal: { K, H: '#d0d3d8', S: '#dfb892', G: '#b8bcb4', g: '#8a8e88', B: '#6a5a3a' }, rows: [
       '....KKKK....', '...KHTHHK...', '..KHHHHHHK..', '..KSSSSSSK..', '..KSKSSKSK..',
       '...KSSSSK...', '..KGGGGGGK..', '.KGgGGGGgGK.', '.KGgGBBGgGK.', '..KgGGGGgK..',

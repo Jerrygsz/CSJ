@@ -73,7 +73,7 @@ vm.runInNewContext(fs.readFileSync(join(root, 'js', 'maps.js'), 'utf8'), sandbox
   // 从 late.js / late2.js 里按 [ ] 配平切出数组字面量（跳过单引号字符串里的括号）。
   // 每加一段后期台词就把它加到这个清单里 —— 漏一个，对应的段在沙箱里就是空的，
   // 断言会报「stories.xxx 为空」，看起来像台词没写。
-  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'bianjie', 'bianjie_out'];
+  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'bianjie', 'bianjie_out'];
   const CUT_SRC = [join(root, 'js', 'late.js'), join(root, 'js', 'late2.js')];
   for (const file of CUT_SRC) {
     const src = fs.readFileSync(file, 'utf8');
@@ -102,7 +102,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'bianjie']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'bianjie']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -1165,6 +1165,45 @@ for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', '
          '那枚乌黑指环与玉盒里那枚一模一样（后续大晋线的伏笔）', null);
       ok(/十七下/.test(yoTxt), '收在下山时钟声十七下', null);
     }
+  } else if (id === 'huanglong_out') {
+    // 黄龙山逃亡（ch746~748）：雾海夺灯 → 神师现身 → 四天四夜 → 三次血影遁 → 山腹闭关半年。
+    ok(kinds.filter(k => k === 'ground').length >= 3 && kinds.filter(k => k === 'inkbg').length >= 3,
+       '三处野外屏各自铺地铺天（ground×3 / inkbg×3）——少一屏的天，那屏上半就是宣纸白', kinds);
+    ok(kinds.includes('cavern') && kinds.includes('cavefloor') && kinds.includes('stalactite'),
+       '山腹石室用 cavern 岩腔 + cavefloor 湿岩地 + stalactite 石笋，不拿砖地当石室', kinds);
+    ok(kinds.filter(k => k === 'mist').length >= 3,
+       '绿雾两层（远雾 / 脚下）+ 血影遁血雾一摊 —— 绿雾是这一场的题眼', kinds);
+    const hlCams = st.steps.filter(s => s.t === 'cam').map(s => s.dx);
+    ok([940, 1740, 2340].every(d => hlCams.indexOf(d) >= 0),
+       '四屏各自搬镜头（940 荒野 / 1740 山沟 / 2340 山腹）——不写就整段演在山顶', hlCams);
+    const hlSpr = st.actors.map(a => a.spr).filter(Boolean);
+    ok(hlSpr.filter(x => x === 'zhongshenshi').length >= 4,
+       '仲神师本体 + 两具化身 + 荒野追兵用四张同精灵（ch746「左右银光一闪，多出两个一模一样的人」）', hlSpr);
+    ok(hlSpr.includes('leshanshi') && hlSpr.includes('rushishu'),
+       '乐上师（夺灯对手）与马长老（断臂报信）都上场', hlSpr);
+    const hlLamp = st.steps.filter(s => s.t === 'prop' && (s.n === 'bronzelamp' || s.n === 'lamp') && s.who).map(s => s.who);
+    ok(hlLamp.join('>') === 'leshanshi>yinyue>zhong',
+       '古灯三次转手：乐上师 → 银月（紫铖兜） → 仲神师（银手抓走）', hlLamp);
+    ok(kinds.includes('silverball') && st.steps.some(s => s.t === 'zone' && s.name === '银色大手' && s.show === true),
+       '虚空一击要有具体的银光（silverball 银球 + 外晕），只写 act palm 实拍就是「抬了下手」', kinds);
+    ok(st.steps.some(s => s.t === 'zone' && s.name === '血影遁血雾' && s.a >= 0.2),
+       '血影遁那团血雾由 zone 步推起来（平时 a=0），不常驻在四天四夜那一路上', null);
+    const hlFall = st.steps.some(s => s.t === 'act' && s.who === 'yinyue' && s.anim === 'fall');
+    const hlRot = st.steps.some(s => s.t === 'actor' && s.who === 'yinyue' && typeof s.rot === 'number');
+    ok(hlFall && hlRot, '银月被虚空一击打倒：fall + 绕脚底旋转，缺一项都只是「站着的女人被点暗」', { hlFall, hlRot });
+    {
+      const hlTxt = (stories.huanglong_out || []).map(l => l[1]).join('');
+      ok(/元明灯/.test(hlTxt) && /紫铖兜|紫网/.test(hlTxt),
+         '元明灯与紫铖兜（ch746 原物）', null);
+      ok(/虚空一击/.test(hlTxt) && /雷遁/.test(hlTxt),
+         '虚空一击与雷遁术（ch746 原文）', null);
+      ok(/四天四夜/.test(hlTxt) && /血影遁/.test(hlTxt) && /三次|第三遁/.test(hlTxt),
+         '四天四夜 + 连施三次血影遁甩掉神识锁定（ch747）', null);
+      ok(/阗天城/.test(hlTxt) && /北凉国/.test(hlTxt),
+         '半年后阗天城失守、九国盟退北凉国（ch748）', null);
+      ok(/三口精血/.test(hlTxt) && /名声|名头/.test(hlTxt),
+         '收在「三口精血换来的名声」——不是白捡的', null);
+    }
   } else if (id === 'bianjie') {
     // 主线第十九图：慕兰边界大战（五卷 ch758~776）。四条 band + 血罗罩 + 九盏元明灯。
     ok(['ground', 'house', 'stele', 'banner', 'blooddome', 'lamprack', 'boulder'].every(k => kinds.includes(k)),
@@ -1246,7 +1285,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'bianjie']) {
+for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'bianjie']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }
