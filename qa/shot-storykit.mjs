@@ -240,6 +240,15 @@ const shots = [
   ['lin_out', '「中了蛊毒宗的蛊毒」', 0.45, 'lx-corpse'],
   ['lin_out', '「这洞府太简陋了」', 0.45, 'lx-hall'],
   ['lin_out', '青光大盛，什么都探不到了', 0.45, 'lx-seal'],
+  // 筑基收场六条分支：主线的丹房与掌事厅必须都拍到（李化元第一次上台）
+  ['zhuji_out', '炉底剩一枚丹，圆得没有一丝纹', 0.45, 'zt-pill'],
+  ['zhuji_out', '「《青元剑诀》你拿去」', 0.45, 'zt-master'],
+  ['zhuji_out', '往后是内门弟子的名分', 0.45, 'zt-name'],
+  ['zhuji_out_ready', '「省了我一番口舌」', 0.45, 'zt-ready'],
+  ['zhuji_out_ask', '这一步，现在就走？', 0.45, 'zt-ask'],
+  ['zhuji_out_lock_lv', '石门没有开', 0.45, 'zt-locklv'],
+  ['zhuji_out_lock', '再来冲这一关', 0.45, 'zt-lock'],
+  ['zhuji_out_fail', '火光散尽', 0.42, 'zt-fail'],
 ];
 
 const b = await chromium.launch({ channel: 'chrome' });
@@ -248,7 +257,11 @@ const allErrs = [];
 const ONLY = (process.env.ONLY || '').split(',').map(s => s.trim()).filter(Boolean);
 const picked = ONLY.length ? shots.filter(s => ONLY.some(k => s[3].indexOf(k) === 0)) : shots;
 // 剧目 id 与地图 id 不同名时（血色禁地 / 松林小溪 / 墨府小楼），进图要换成能承载它的那张
-const ENTER_MAP = { lin_out: 'linxiong', linxiong: 'linxiong', xuesestory: 'xuese', chuisui: 'houshan', wagang: 'tainan', mofu: 'jiayuan', xiaoxiang: 'jiayuan', duba: 'tainan', yaoyuan: 'yaoyuan' };
+const ENTER_MAP = { lin_out: 'linxiong', linxiong: 'linxiong', xuesestory: 'xuese', chuisui: 'houshan', wagang: 'tainan', mofu: 'jiayuan', xiaoxiang: 'jiayuan', duba: 'tainan', yaoyuan: 'yaoyuan',
+  zhuji_out: 'zhuji', zhuji_out_ready: 'zhuji', zhuji_out_ask: 'zhuji', zhuji_out_lock: 'zhuji', zhuji_out_lock_lv: 'zhuji', zhuji_out_fail: 'zhuji' };
+// 收场分支不一定以 _out 结尾（zhuji 那六条是 _out / _out_ready / _out_ask / _out_lock …），
+// 不在进图流程里的段要单独列出来，进图之后手动起。
+const MANUAL_START = { zhuji_out_ready: 1, zhuji_out_ask: 1, zhuji_out_lock: 1, zhuji_out_lock_lv: 1, zhuji_out_fail: 1 };
 
 for (const [mapId, label, hold, name] of picked) {
   const page = await b.newPage({ viewport: { width: 480, height: 900 }, deviceScaleFactor: 2 });
@@ -265,7 +278,8 @@ for (const [mapId, label, hold, name] of picked) {
   }, ENTER_MAP[mapId] || mapId.replace(/_out$/, ''));
   await page.waitForTimeout(900);
 
-  const r = await page.evaluate(async ({ mapId, label, hold }) => {
+  const r = await page.evaluate(async ({ mapId, label, hold, manual }) => {
+    window.__KIT_MANUAL__ = !!manual;
     const F = window.__FR, S = window.StoryStage, g = F.G;
     F.skipStory();
     // 清场：剧情层只该看到剧情演员
@@ -289,7 +303,7 @@ for (const [mapId, label, hold, name] of picked) {
     S.force = true;
     // 收尾段（xxx_out）不在进图流程里：进图只会播 intro，所以手动起这一段。
     // 剧情层要重开一次，演员才按 outp 段的 zones/actors 重新登场。
-    if (/_out$/.test(mapId) && window.MAP_STORIES[mapId]) {
+    if ((/_out$/.test(mapId) || window.__KIT_MANUAL__) && window.MAP_STORIES[mapId]) {
       if (S.state().active) S.stop();
       S.start(mapId, window.MAP_STORIES[mapId], function () {});
     }
@@ -345,7 +359,7 @@ for (const [mapId, label, hold, name] of picked) {
     }
     const st = S.state();
     return { ok: true, map: g && g.mapId, step: st.step + '/' + st.total, label: st.label, want: label, hero: st.hero };
-  }, { mapId, label, hold });
+  }, { mapId, label, hold, manual: !!MANUAL_START[mapId] });
 
   await page.waitForTimeout(60);
   await page.screenshot({ path: path.join(OUT, 'kit-' + name + '.png') });

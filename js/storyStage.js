@@ -10448,7 +10448,7 @@
         // ── 场二 ──
         { t: 'actor', who: 'hanli', x: 1180, y: 30, dir: 1, scale: 2.05, label: '韩立立在圆敦前' },
         { t: 'cam', dx: 1300, dy: -50, dur: 0.2, label: '镜头交到石屋' },
-        { t: 'prop', x: 1256, y: -108, n: 'cauldron', s: 2.0, label: '银丝鼎悬在圆敦上方' },
+        { t: 'prop', x: 1256, y: -96, n: 'cauldron', s: 2.4, label: '银丝鼎悬在圆敦上方' },
         { t: 'prop', x: 1160, y: 48, n: 'box', s: 1.2, label: '装废丹的玉盒搁在脚边' },
         { t: 'prop', x: 1134, y: 52, n: 'pouch', s: 1.1, label: '储物袋放在地上' },
         { t: 'fade', from: 1, to: 0, dur: 0.6, label: '石屋里只有地火的紫光' },
@@ -10468,6 +10468,237 @@
         { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 1.0, label: '横剑挡在炉前' },
         { t: 'say', li: [11], label: '丹在炉里，炉在我身后' },
         { t: 'fade', from: 0, to: 1, dur: 0.55, label: '收场，接战' }
+      ]
+    },
+    // ── 地火之屋收场：六条分支共用两套布景 ──────────────────────────────
+    // 原著这一章的结局不是一个：玩家不一定真备齐了破境之物，也不一定一次就成。
+    // game.js 先按「已筑基 / 可冲关 / 修为没满 / 材料没齐」分流，玩家选了
+    // 「就此进阶」之后成败再分两条 —— 一共六个 key，六种收场。
+    // 布景只做两套：十九号石屋（丹房，世界 x 980 起，cam 1300/dy −50，抄 STAGES.zhuji
+    // 场二的实测坐标）与掌事厅（世界 x 1880 起，cam 2200）。四张短信只看丹房，
+    // 成与已筑基才走到掌事厅 —— 免得为一两句台词单开一间屋子。
+    zhuji_out: {
+      canon: '第三卷·筑基收场（第215章《炼丹与筑基》：就地服丹、「灵液在丹田里化开」、'
+        + '炼气十三层到此为止；筑基之后李化元召见，赐《青元剑诀》，原著里这剑诀本就是'
+        + '残卷，台词那句「残缺的那几处，自己补」即原文之意；内门洞府归他收拾、'
+        + '越国将乱「魔道的探子近来在山门外头转得勤」。本段未补写原著之外的情节）',
+      title: '岳麓殿 · 筑基之后',
+      opaque: '#1c1a18',
+      tone: 'indoor',
+      zones: [
+        /* ── 场一：十九号石屋（cam dx=1300，dy=−50）── */
+        { kind: 'wall',      x: 980,  y: -420, w: 900,  h: 300, name: '石屋后壁' },
+        { kind: 'rockfloor', x: 980,  y: -120, w: 900,  h: 1400, speed: 0.94, name: '十九号石屋' },
+        { kind: 'firemouth', x: 1200, y: -100, w: 112,  h: 74,  lit: 0, name: '八龙首地火口（已熄）' },
+        { kind: 'stoneDoor', x: 1440, y: -268, w: 96,   h: 148, pale: true, name: '十九号屋门（开了）' },
+        /* ── 场二：掌事厅（cam dx=2200，可见世界 x 1960~2440）── */
+        { kind: 'wall',      x: 1880, y: -420, w: 980,  h: 300, name: '掌事厅石壁' },
+        { kind: 'rockfloor', x: 1880, y: -120, w: 980,  h: 1400, speed: 0.96, name: '掌事厅地面' },
+        { kind: 'rack',      x: 1970, y: 96,   w: 74,   h: 92,  name: '架上几卷旧册' },
+        { kind: 'table',     x: 2140, y: 170,  w: 120,  h: 32,  block: true, name: '厅中石案' },
+        { kind: 'candle',    x: 2160, y: 142,  w: 52,   h: 24,  name: '案上两支残烛' },
+        { kind: 'stonelamp', x: 2044, y: 112,    w: 32,   h: 62,  name: '石灯' },
+        { kind: 'stoneDoor', x: 2332, y: -268, w: 96,   h: 148, pale: true, name: '厅门' },
+        { kind: 'mist',      x: 2060, y: 40,   w: 480,  h: 200, tint: '128,102,64', a: 0.12, name: '烛下暖光' }
+      ],
+      actors: [
+        { id: 'hanli', x: 1180, y: 30,  dir: 1,  spr: 'hanli',     scale: 2.05, show: true },
+        { id: 'lihua', x: 2264, y: 186, dir: -1, spr: 'lihuayuan', scale: 2.35, show: false }
+      ],
+      steps: [
+        { t: 'weather', kind: 'clear', speed: 1, label: '屋里只剩余温' },
+        // xxx_out 不进进图流程，P.cam 从 0 起 —— 第一屏的机位必须自己写，
+        // 否则开场对着世界 x −240~240 的一片空，石屋在 980 外。
+        { t: 'cam', dx: 1300, dy: -50, dur: 0.2, label: '镜头交到十九号石屋' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '地火退了' },
+        { t: 'prop', x: 1160, y: 48, n: 'box', s: 1.2, label: '玉盒里全是废丹' },
+        { t: 'prop', x: 1256, y: -96, n: 'cauldron', s: 2.4, label: '银丝鼎还立在圆敦上' },
+        { t: 'say', li: [0], label: '炉底剩一枚丹，圆得没有一丝纹' },
+        { t: 'act', who: 'hanli', anim: 'pickup', dir: 1, dur: 0.9, label: '韩立探手取丹' },
+        { t: 'prop', who: 'hanli', n: 'pill', hand: 1, s: 1.5, label: '那枚丹捏在指间' },
+        { t: 'say', li: [1], label: '吞下去第三天' },
+        { t: 'act', who: 'hanli', anim: 'sit', hold: true, dir: 1, dur: 1.2, label: '就地盘坐' },
+        { t: 'say', li: [2], label: '炼气期十三层，到此为止' },
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '出关' },
+        // ── 场二：掌事厅 ──
+        { t: 'cam', dx: 2200, dy: 0, dur: 0.2, label: '镜头交到掌事厅' },
+        { t: 'actor', who: 'hanli', x: 2020, y: 190, dir: 1, scale: 2.20, label: '韩立进厅' },
+        { t: 'walk', who: 'hanli', to: [2098, 190], speed: 52, dur: 1.5, label: '走到案前' },
+        { t: 'actor', who: 'lihua', show: true, label: '李化元坐在案后' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '李化元抬眼' },
+        { t: 'say', li: [3], label: '出关那日，李化元召他去了一趟' },
+        { t: 'say', li: [4], label: '「筑基了？」' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 0.9, label: '韩立躬身' },
+        { t: 'say', li: [5], label: '「托师父的福」' },
+        { t: 'prop', who: 'lihua', n: 'jade', hand: 1, s: 1.4, label: '一卷残册递过来' },
+        { t: 'say', li: [6], label: '「《青元剑诀》你拿去」' },
+        { t: 'say', li: [7], label: '残卷。也好——残卷没人盯着' },
+        { t: 'say', li: [8], label: '「内门那间洞府空着」' },
+        { t: 'say', li: [9], label: '往后是内门弟子的名分' },
+        { t: 'say', li: [10], label: '越国要变天了' },
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '收场' }
+      ]
+    },
+    // 已自行筑基（level ≥ 36）：跳过突破那一炉，直接从「被发现已筑基」说起。
+    zhuji_out_ready: {
+      canon: '第三卷·筑基收场·已在别处筑基（原著里李化元当场点破「你已筑基」，'
+        + '省去一番口舌；《青元剑诀》与内门洞府照旧归他。台词未补写原著之外的情节）',
+      title: '岳麓殿 · 已筑基',
+      opaque: '#1c1a18',
+      tone: 'indoor',
+      zones: [
+        { kind: 'wall',      x: 980,  y: -420, w: 900,  h: 300, name: '石屋后壁' },
+        { kind: 'rockfloor', x: 980,  y: -120, w: 900,  h: 1400, speed: 0.94, name: '十九号石屋' },
+        { kind: 'firemouth', x: 1200, y: -100, w: 112,  h: 74,  lit: 0, name: '八龙首地火口（已熄）' },
+        { kind: 'stoneDoor', x: 1440, y: -268, w: 96,   h: 148, pale: true, name: '十九号屋门（开了）' },
+        { kind: 'wall',      x: 1880, y: -420, w: 980,  h: 300, name: '掌事厅石壁' },
+        { kind: 'rockfloor', x: 1880, y: -120, w: 980,  h: 1400, speed: 0.96, name: '掌事厅地面' },
+        { kind: 'rack',      x: 1970, y: 96,   w: 74,   h: 92,  name: '架上几卷旧册' },
+        { kind: 'table',     x: 2140, y: 170,  w: 120,  h: 32,  block: true, name: '厅中石案' },
+        { kind: 'candle',    x: 2160, y: 142,  w: 52,   h: 24,  name: '案上两支残烛' },
+        { kind: 'stonelamp', x: 2044, y: 112,    w: 32,   h: 62,  name: '石灯' },
+        { kind: 'stoneDoor', x: 2452, y: -268, w: 96,   h: 148, pale: true, name: '厅门' },
+        { kind: 'mist',      x: 2060, y: 40,   w: 480,  h: 200, tint: '128,102,64', a: 0.12, name: '烛下暖光' }
+      ],
+      actors: [
+        { id: 'hanli', x: 1180, y: 30,  dir: 1,  spr: 'hanli',     scale: 2.05, show: true },
+        { id: 'lihua', x: 2264, y: 186, dir: -1, spr: 'lihuayuan', scale: 2.35, show: false }
+      ],
+      steps: [
+        { t: 'cam', dx: 1300, dy: -50, dur: 0.2, label: '镜头交到十九号石屋' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '地火退了' },
+        { t: 'say', li: [0], label: '灵气凝而不散' },
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '出关' },
+        { t: 'cam', dx: 2200, dy: 0, dur: 0.2, label: '镜头交到掌事厅' },
+        { t: 'actor', who: 'hanli', x: 2020, y: 190, dir: 1, scale: 2.20, label: '韩立进厅' },
+        { t: 'walk', who: 'hanli', to: [2098, 190], speed: 52, dur: 1.5, label: '走到案前' },
+        { t: 'actor', who: 'lihua', show: true, label: '李化元坐在案后' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '李化元抬眼' },
+        { t: 'say', li: [1], label: '「这小子……竟已自行筑基了」' },
+        { t: 'say', li: [2], label: '「筑基了？」' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 0.9, label: '韩立躬身' },
+        { t: 'say', li: [3], label: '「托师父的福」' },
+        { t: 'prop', who: 'lihua', n: 'jade', hand: 1, s: 1.4, label: '一卷残册递过来' },
+        { t: 'say', li: [4], label: '「省了我一番口舌」' },
+        { t: 'say', li: [5], label: '越国要变天了' },
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '收场' }
+      ]
+    },
+    // 已备齐破境之物：播完就弹「要不要就此破境」，不替玩家做决定。
+    zhuji_out_ask: {
+      canon: '第三卷·筑基收场·临门一问（原著此处是「万事俱备、只欠这一炉」，'
+        + '成则筑基、败则丹毁功亏；游戏把这句问交给玩家自己答，未补写原著之外的情节）',
+      title: '岳麓殿 · 临门',
+      opaque: '#1c1a18',
+      tone: 'indoor',
+      zones: [
+        { kind: 'wall',      x: 980,  y: -420, w: 900,  h: 300, name: '石屋后壁' },
+        { kind: 'rockfloor', x: 980,  y: -120, w: 900,  h: 1400, speed: 0.94, name: '十九号石屋' },
+        { kind: 'firemouth', x: 1200, y: -100, w: 112,  h: 74,  lit: 0, name: '八龙首地火口（已熄）' },
+        { kind: 'stoneDoor', x: 1440, y: -268, w: 96,   h: 148, pale: true, block: true, name: '十九号屋门' }
+      ],
+      actors: [
+        { id: 'hanli', x: 1180, y: 30, dir: 1, spr: 'hanli', scale: 2.05, show: true }
+      ],
+      steps: [
+        { t: 'cam', dx: 1300, dy: -50, dur: 0.2, label: '镜头交到十九号石屋' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '地火已熄' },
+        { t: 'prop', x: 1256, y: -96, n: 'cauldron', s: 2.4, label: '炉心那枚丹温润如玉' },
+        { t: 'walk', who: 'hanli', to: [1216, 30], speed: 45, dur: 0.8, label: '走到炉边' },
+        { t: 'say', li: [0], label: '三味主药、三百灵石，件件都在身上' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立看着炉心' },
+        { t: 'say', li: [1], label: '这一步，现在就走？' },
+        { t: 'say', li: [2], label: '石门外还没开' },
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '收场，问一句' }
+      ]
+    },
+    // 修为没站满炼气十三层：丹药齐也冲不动。
+    zhuji_out_lock_lv: {
+      canon: '第三卷·筑基收场·修为未到门槛（原著里这一炉要靠「最起码也要花费数年的光景」'
+        + '备料、更要把炼气十三层坐稳；修为不到，丹药再齐也是白搭。台词未补写原著之外的情节）',
+      title: '岳麓殿 · 根基未稳',
+      opaque: '#1c1a18',
+      tone: 'indoor',
+      zones: [
+        { kind: 'wall',      x: 980,  y: -420, w: 900,  h: 300, name: '石屋后壁' },
+        { kind: 'rockfloor', x: 980,  y: -120, w: 900,  h: 1400, speed: 0.94, name: '十九号石屋' },
+        { kind: 'stoneDoor', x: 1440, y: -268, w: 96,   h: 148, pale: true, block: true, name: '十九号屋门（未开）' }
+      ],
+      actors: [
+        { id: 'hanli', x: 1180, y: 30, dir: 1, spr: 'hanli', scale: 2.05, show: true }
+      ],
+      steps: [
+        { t: 'cam', dx: 1300, dy: -50, dur: 0.2, label: '镜头交到十九号石屋' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '地火退了' },
+        { t: 'say', li: [0], label: '炉里的火，终究还差最后一把' },
+        { t: 'say', li: [1], label: '这身子骨托不住筑基的气象' },
+        { t: 'walk', who: 'hanli', to: [1330, 30], speed: 75, dur: 2.0, label: '走到石门前' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立看向石门' },
+        { t: 'say', li: [2], label: '修为没到，丹药再齐也是白搭' },
+        { t: 'say', li: [3], label: '石门没有开' },
+        { t: 'say', li: [4], label: '先回去厚实根基' },
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '收场' }
+      ]
+    },
+    // 破境之物不齐：修为到了也冲不动。
+    zhuji_out_lock: {
+      canon: '第三卷·筑基收场·破境之物不齐（原著这一炉要三味主药、筑基丹与大量灵石，'
+        + '少一样这一关就过不去；石门不开、内门洞府仍锁着。台词未补写原著之外的情节）',
+      title: '岳麓殿 · 炉料不齐',
+      opaque: '#1c1a18',
+      tone: 'indoor',
+      zones: [
+        { kind: 'wall',      x: 980,  y: -420, w: 900,  h: 300, name: '石屋后壁' },
+        { kind: 'rockfloor', x: 980,  y: -120, w: 900,  h: 1400, speed: 0.94, name: '十九号石屋' },
+        { kind: 'stoneDoor', x: 1440, y: -268, w: 96,   h: 148, pale: true, block: true, name: '十九号屋门（未开）' }
+      ],
+      actors: [
+        { id: 'hanli', x: 1180, y: 30, dir: 1, spr: 'hanli', scale: 2.05, show: true }
+      ],
+      steps: [
+        { t: 'cam', dx: 1300, dy: -50, dur: 0.2, label: '镜头交到十九号石屋' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '地火退了' },
+        { t: 'prop', x: 1160, y: 48, n: 'box', s: 1.2, label: '玉盒里只剩几颗废丹' },
+        { t: 'say', li: [0], label: '炉底那枚丹，终究没能成' },
+        { t: 'say', li: [1], label: '还差几样，差一样就过不去' },
+        { t: 'walk', who: 'hanli', to: [1280, 30], speed: 50, dur: 2.0, label: '走到石门前' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立看向石门' },
+        { t: 'say', li: [2], label: '人到不了筑基，后头的路就走不出去' },
+        { t: 'say', li: [3], label: '石门没有开' },
+        { t: 'say', li: [4], label: '再来冲这一关' },
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '收场' }
+      ]
+    },
+    // 丹毁：这一炉炸了。
+    zhuji_out_fail: {
+      canon: '第三卷·筑基收场·丹毁（原著里前二十几次凝丹不成都是常事，废丹倒进玉盒收着；'
+        + '灵力冲撞之下丹碎并非奇事。根基还在、回去再炼几炉 —— 台词未补写原著之外的情节）',
+      title: '岳麓殿 · 丹毁',
+      opaque: '#1c1a18',
+      tone: 'indoor',
+      zones: [
+        { kind: 'wall',      x: 980,  y: -420, w: 900,  h: 300, name: '石屋后壁' },
+        { kind: 'rockfloor', x: 980,  y: -120, w: 900,  h: 1400, speed: 0.94, name: '十九号石屋' },
+        { kind: 'firemouth', x: 1200, y: -100, w: 112,  h: 74,  name: '八龙首地火口（倒卷）' },
+        { kind: 'stoneDoor', x: 1440, y: -268, w: 96,   h: 148, pale: true, block: true, name: '十九号屋门（未开）' },
+        { kind: 'spiritburst', x: 1230, y: -80, w: 96,  h: 96,  a: 0, tint: '240,150,96', name: '炉口炸开的一团火光' }
+      ],
+      actors: [
+        { id: 'hanli', x: 1180, y: 30, dir: 1, spr: 'hanli', scale: 2.05, show: true }
+      ],
+      steps: [
+        { t: 'cam', dx: 1300, dy: -50, dur: 0.2, label: '镜头交到十九号石屋' },
+        { t: 'fade', from: 1, to: 0, dur: 0.5, label: '丹房' },
+        { t: 'prop', x: 1256, y: -96, n: 'cauldron', s: 2.4, label: '银丝鼎立在圆敦上' },
+        { t: 'walk', who: 'hanli', to: [1240, 30], speed: 60, dur: 1.0, label: '走到炉前' },
+        { t: 'zone', name: '炉口炸开的一团火光', a: 1, label: '火舌倒卷' },
+        { t: 'say', li: [0], label: '丹在灵力冲撞中碎成齑粉' },
+        { t: 'act', who: 'hanli', anim: 'block', dir: 1, dur: 1.0, label: '韩立抬臂挡火' },
+        { t: 'zone', name: '炉口炸开的一团火光', a: 0, label: '火光散尽' },
+        { t: 'say', li: [1], label: '功亏一篑' },
+        { t: 'say', li: [2], label: '回去再炼几炉' },
+        { t: 'say', li: [3], label: '石门未开' },
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '收场，退回洞府' }
       ]
     },
     // 主线第十一图：燕家堡（燕翎堡）。
@@ -16695,6 +16926,8 @@
       var frx = z.w * 0.46, fry = z.h * 0.20;            // 台面椭圆半径
       var fmcy = fmyb - z.h * 0.30;                      // 台面椭圆中心
       var clock = P.clock || 0;
+      // lit:0 是「地火退了」——熔口只剩暗红，八道火苗与热晕全收（这一章的收场全靠这个画面）
+      var fLit = (z.lit === 0) ? 0 : 1;
       // 落脚暗影
       c.globalAlpha = 0.3;
       c.fillStyle = 'rgba(10,8,7,1)';
@@ -16719,7 +16952,7 @@
       c.beginPath(); c.ellipse(fmx, fmcy, frx * 0.99, fry * 0.97, 0, Math.PI * 1.05, Math.PI * 1.95); c.stroke();
       // 中心熔口：烧穿的一圈，内红外黑
       var mrx = frx * 0.34, mry = fry * 0.52;
-      c.globalAlpha = 1;
+      c.globalAlpha = fLit ? 1 : 0.5;
       var mgl = c.createRadialGradient(fmx, fmcy, 1, fmx, fmcy, mrx);
       mgl.addColorStop(0, 'rgba(255,232,186,1)');
       mgl.addColorStop(0.32, 'rgba(246,150,58,1)');
@@ -16741,6 +16974,7 @@
         // 火苗：一道细紫火，随时间抖动；越靠中心越高
         // 火苗长度要跟着 z.h 走：写死 10~18px 时，台子一缩小就只剩几根白线贴着台面。
         var fh = z.h * (0.40 + (di % 3) * 0.10) * (1 + Math.sin(clock * 2.4 + di * 1.1) * 0.22);
+        if (!fLit) continue;
         c.globalAlpha = 0.80;
         var fgr = c.createLinearGradient(0, dly - 2, 0, dly - 2 - fh);
         fgr.addColorStop(0, 'rgba(232,180,255,.95)');

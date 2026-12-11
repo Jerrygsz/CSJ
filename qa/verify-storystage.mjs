@@ -73,7 +73,7 @@ vm.runInNewContext(fs.readFileSync(join(root, 'js', 'maps.js'), 'utf8'), sandbox
   // 从 late.js / late2.js 里按 [ ] 配平切出数组字面量（跳过单引号字符串里的括号）。
   // 每加一段后期台词就把它加到这个清单里 —— 漏一个，对应的段在沙箱里就是空的，
   // 断言会报「stories.xxx 为空」，看起来像台词没写。
-  const CUT_KEYS = ['lin', 'lin_out', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'mulan_out', 'bianjie', 'bianjie_out'];
+  const CUT_KEYS = ['lin', 'lin_out', 'zhuji', 'zhuji_out', 'zhuji_out_ready', 'zhuji_out_ask', 'zhuji_out_lock', 'zhuji_out_lock_lv', 'zhuji_out_fail', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'mulan_out', 'bianjie', 'bianjie_out'];
   const CUT_SRC = [join(root, 'js', 'late.js'), join(root, 'js', 'late2.js')];
   for (const file of CUT_SRC) {
     const src = fs.readFileSync(file, 'utf8');
@@ -102,7 +102,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['linxiong', 'lin_out', 'qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'mulan_out', 'bianjie']) {
+for (const id of ['linxiong', 'lin_out', 'qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'zhuji_out', 'zhuji_out_ready', 'zhuji_out_ask', 'zhuji_out_lock', 'zhuji_out_lock_lv', 'zhuji_out_fail', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'mulan_out', 'bianjie']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -1314,7 +1314,33 @@ for (const id of ['linxiong', 'lin_out', 'qixuan', 'houshan', 'chuisui', 'mishi'
        '大厅那几句是雷万鹤与韩立对答，不是旁白转述', loWho);
     ok(st.steps.some(s => s.t === 'prop' && s.n === 'jade')
        && st.steps.some(s => s.t === 'prop' && s.n === 'chest'),
-       '册子（jade）与大衍诀之外的玉盒（chest）各要落地一次', null);
+       '册子（jade）与玉诀之外的玉盒（chest）各要落地一次', null);
+  } else if (id === 'zhuji_out') {
+    // 筑基收场主线：第215章就地服丹 → 出关 → 李化元赐《青元剑诀》残卷、指内门洞府。
+    const zoTxt = (stories[id] || []).map(x => x[1]).join('');
+    const zoWho = (stories[id] || []).map(x => x[0]).join('|');
+    const zoSpr = st.actors.map(a => a.spr).filter(Boolean);
+    ok(zoSpr.includes('lihuayuan'),
+       '李化元要有自己的精灵（玉冠灰发白须赭黄袍）—— 这一场是他第一次站到台上', zoSpr);
+    ok(kinds.includes('firemouth') && kinds.includes('table'),
+       '丹房那座八龙首地火口与掌事厅石案都要落地', kinds);
+    ok(/青元剑诀/.test(zoTxt) && /残卷/.test(zoTxt) && /内门/.test(zoTxt),
+       '《青元剑诀》残卷 / 内门洞府两样赏赐都在（原著里这剑诀本就是残卷）', null);
+    ok(zoWho.indexOf('李化元') >= 0 && zoWho.indexOf('韩立') >= 0,
+       '召见那几句是李化元与韩立对答，不是旁白转述', zoWho);
+    ok(st.steps.some(s => s.t === 'prop' && s.who === 'lihua' && s.n === 'jade'),
+       '剑诀要递到李化元手上（prop 挂手），不能只写一句台词', null);
+    const zoCams = st.steps.filter(s => s.t === 'cam').map(s => s.dx);
+    ok(zoCams.includes(1300) && zoCams.includes(2200),
+       '丹房（cam 1300）与掌事厅（cam 2200）两屏都要有 —— 别让李化元在石屋门口说话', zoCams);
+  } else if (/^zhuji_out_(ready|ask|lock|lock_lv|fail)$/.test(id)) {
+    // 四条分支短信：同一间丹房，各自一句结论。重点不是布景多细，是「别只剩文字」。
+    const zbTxt = (stories[id] || []).map(x => x[1]).join('');
+    ok(st.steps.length >= 6 && st.steps.some(s => s.t === 'fade'),
+       id + ' 不能只有 say —— 起幕收幕都要有 fade', st.steps.length);
+    ok(st.steps[0].t === 'cam' && st.steps[0].dx === 1300,
+       id + ' 第一拍要自己写机位（_out 不进进图流程，cam 从 0 起，石屋在 980 外）', st.steps[0]);
+    ok(zbTxt.length > 0, id + ' 台词非空', null);
   } else if (id === 'bianjie') {
     // 主线第十九图：慕兰边界大战（五卷 ch758~776）。四条 band + 血罗罩 + 九盏元明灯。
     ok(['ground', 'house', 'stele', 'banner', 'blooddome', 'lamprack', 'boulder'].every(k => kinds.includes(k)),
@@ -1828,6 +1854,22 @@ const J2 = await page.evaluate(() => {
   return { active: !!(s && s.active), state: window.__FR.G.state };
 });
 ok(!J2.active, '跳过之后剧情层收干净，不留残影', J2);
+
+// 筑基收场的两条接线路：光有 STAGES 不够 —— 走不到段上，玩家看到的还是纯文字。
+// 1) 玩家在 _ask 里选「就此进阶」→ zhujiCommitBreak → breakSceneThen → 成功/失败两条都要起情节层；
+// 2) startOutro 的 stage 分支不能无条件 finishMap —— 那等于替玩家答了「要不要破境」。
+{
+  const gsrc = fs.readFileSync(join(root, 'js', 'game.js'), 'utf8');
+  ok(/StoryStage\.start\(outKey, outLines/.test(gsrc),
+     '「就此进阶」成功那条主路径也走剧情层（原先直接 showLines，玩家看不到分镜）', null);
+  ok(/outKey = ok \? 'zhuji_out' : 'zhuji_out_fail'/.test(gsrc),
+     '破境成败两条各自对应一个段（成 zhuji_out / 败 zhuji_out_fail）', null);
+  ok(/const afterStage = askBreak[\s\S]{0,200}zhujiAskBreak\(m\)/.test(gsrc),
+     '剧情层收场后按分支走：抉择那条要弹 zhujiAskBreak，不能 finishMap 替玩家决定', null);
+  ok(!/StoryStage\.start\(key, lines, \(\) => \{ storyMarkSeen\(outroKey\); finishMap\(m\); \}\);/.test(gsrc),
+     '旧的无条件 finishMap 收场已经拆掉（只剩一条真走不通的路径）', null);
+}
+
 
 ok(errs.length === 0, '全程零报错', errs.slice(0, 4));
 await b.close(); server.close();

@@ -11972,7 +11972,12 @@
         && (window.StoryStage.force || !(window.__CSJ_QA__ || (typeof navigator !== 'undefined' && navigator.webdriver)))
         && !G.storyMute;
       if (stageOutro) {
-        window.StoryStage.start(key, lines, () => { storyMarkSeen(outroKey); finishMap(m); });
+        // 抉择那一条不能直接 finishMap —— 那等于替玩家答了「要不要就此破境」。
+        // 剧情层收干净之后再弹面板；askBreak 照旧不 markSeen（每次都要问）。
+        const afterStage = askBreak
+          ? () => zhujiAskBreak(m)
+          : () => { storyMarkSeen(outroKey); finishMap(m); };
+        window.StoryStage.start(key, lines, afterStage);
         return;
       }
       G.state = 'dialog';
@@ -12000,13 +12005,23 @@
   function zhujiCommitBreak(m, gate) {
     if (!gate) { finishMap(m); return; }
     breakSceneThen(gate, (g, ok) => {
-      if (ok) {
-        // 成功：播「筑基已成」对白，再结算并解锁下一章
-        showLines(MAP_STORIES['zhuji_out'], () => finishMap(m), 'zhuji:success');
-      } else {
-        // 失败：勉励玩家厚实根基，为下次破境做准备，然后退回洞府
-        showLines(MAP_STORIES['zhuji_out_fail'], () => gotoZhujiCave(), 'zhuji:fail');
-      }
+      // 成败两条收场都走剧情层（STAGES 里有段才走）。原先这里直接 showLines ——
+      // 玩家在 _ask 里选了「就此进阶」，也就是主线唯一那条通关路，反倒看不到分镜。
+      const outKey = ok ? 'zhuji_out' : 'zhuji_out_fail';
+      const outLines = MAP_STORIES[outKey];
+      const outNext = ok ? () => finishMap(m) : () => gotoZhujiCave();
+      const canStage = outLines && window.StoryStage && window.StoryStage.canPlay(outKey)
+        && window.StoryStage.available()
+        && (window.StoryStage.force || !(window.__CSJ_QA__ || (typeof navigator !== 'undefined' && navigator.webdriver)))
+        && !G.storyMute;
+      if (canStage) {
+        window.StoryStage.start(outKey, outLines, () => {
+          storyMarkSeen('outro:' + outKey);
+          outNext();
+        });
+      } else if (outLines) {
+        showLines(outLines, outNext, ok ? 'zhuji:success' : 'zhuji:fail');
+      } else outNext();
       G.breakCaveId = null;   // 破境结算后清空「出关洞府」上下文
     });
   }
