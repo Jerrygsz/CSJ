@@ -2393,6 +2393,16 @@
       '..KSKSSKSK..', '...KSSSSK...', '..KGGGGGGK..', '.KGgGGGGgGK.', '.KGgBBBBgGK.',
       '..KgGGGGgK..', '..KGGKKGGK..', '..KGK..KGK..', '..KKK..KKK..'
     ] },
+    // 雷万鹤（ch233「肥肉满身的大胖子……两眼被挤得只剩下了两条细缝，下巴垂挂的皮肉
+    // 一层叠一层……粗如巨桶的腰部」）：黄枫谷结丹师伯，异灵根雷属性，一道银光分六七道。
+    // 靠三处认人：头巾压到眉、眼睛只剩一道横缝、下巴多出一格（双下巴顶掉脖子）——
+    // 只把袍子加宽，会和宋蒙那种「宽肩厚背」的壮汉撞剪影。
+    { name: 'leiwanhe', label: '雷万鹤·黄枫谷结丹师伯', pal: { K, H: '#232a30', S: '#e8bc94', G: '#4c5a66', g: '#333f49', B: '#a8bcc8' }, rows: [
+      '...KKKKKK...', '..KHHHHHHK..', '.KHHHHHHHHK.', '.KSSSSSSSSK.',
+      '.KSSKSSKSSK.', '.KSSSSSSSSK.', '..KSSSSSSK..', '.KSSSSSSSSK.',
+      'KGgGGGGGGgGK', 'KGgGBBGGGgGK', 'KGgGGGGGGgGK', '.KGGKKKKGGK.',
+      '..KGK..KGK..', '..KKK..KKK..'
+    ] },
     { name: 'daoshi', label: '散修道士', pal: { K, H: '#d0d3d8', S: '#dfb892', G: '#b8bcb4', g: '#8a8e88', B: '#6a5a3a' }, rows: [
       '....KKKK....', '...KHTHHK...', '..KHHHHHHK..', '..KSSSSSSK..', '..KSKSSKSK..',
       '...KSSSSK...', '..KGGGGGGK..', '.KGgGGGGgGK.', '.KGgGBBGgGK.', '..KgGGGGgK..',

@@ -13,7 +13,8 @@ const req = createRequire('C:/Users/92997/.workbuddy/binaries/node/workspace/');
 const { chromium } = req('playwright');
 const here = dirname(fileURLToPath(import.meta.url));
 const root = dirname(here);
-const PORT = 9337;
+// 9337 常被系统出站连接占作本地端口（EACCES），允许用环境变量换一个
+const PORT = +(process.env.QA_REN_PORT || 9337);
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png' };
 const server = http.createServer((rq, rs) => {
   let p = decodeURIComponent(rq.url.split('?')[0]); if (p === '/') p = '/index.html';
@@ -43,7 +44,7 @@ const REN_NAMES = ['sanshu','wuyan','yuetangzhu','wanghufa','zhangjun','wumingru
   'yeshishu','yanling','chenpangzi',
   'wangchangqing','gudongzhu','jinqing',
   'jiyin','qingyi','xinggong',
-  'leshanshi','tongjia','shengqin','zhongshenshi','tuwu'];
+  'leshanshi','tongjia','shengqin','zhongshenshi','tuwu','leiwanhe'];
 const CROWD_NAMES = ['cunfu','cunpo','zayi','xiaofan','tanzhu','huojie','kuli','chefu','chuanfu',
   'shusheng','daoshi','heshang','tongzi','jintongzi','tiewei','peijiu1','peijiu2'];
 const REN1 = REN_NAMES.slice(0, 25), REN2 = REN_NAMES.slice(25, 37), REN3 = REN_NAMES.slice(37, 43);
@@ -92,8 +93,10 @@ ok(REN10.every(n => src.includes("name: '" + n + "'")) && REN10.length === 3,
 // 元婴后期、带两具一模一样的化身 —— 拿书生那张路人图顶，三化身就分不出本体。
 // 第十四批：天澜草原（六卷 ch880）。突兀人是草原部族，「头戴火红狐皮帽、腰间束三色锦带」，
 // 与慕兰法士的深青衫银腰封一眼要分得开；长老 / 上阶仙师 / 呼大仙师 / 土猛 / 英鹭 共用一张。
-ok(REN11.every(n => src.includes("name: '" + n + "'")) && REN11.length === 5,
-   '第十二批 3 位慕兰边界人物 / 炼尸 / 圣禽 + 仲神师 + 突兀人全部登记（ch746 / ch774–776 / ch880 考据）', REN11);
+// 第十五批：洞府夜变收场（第二卷 ch233）。雷万鹤是黄枫谷结丹师伯，「肥肉满身……两眼被挤
+// 得只剩下了两条细缝，下巴垂挂的皮肉一层叠一层」；拿陈胖子那张摊主图顶，一开口就成了市井人。
+ok(REN11.every(n => src.includes("name: '" + n + "'")) && REN11.length === 6,
+   '第十二批 3 位慕兰边界人物 / 炼尸 / 圣禽 + 仲神师 + 突兀人 + 雷万鹤全部登记（ch746 / ch774–776 / ch880 / ch233 考据）', REN11);
 ok(CROWD_NAMES.every(n => src.includes("name: '" + n + "'")) && CROWD_NAMES.length === 17,
    '第一批 15 类路人 / 群众 + 2 名陪酒女子全部登记', null);
 ok(!REN_NAMES.concat(CROWD_NAMES).some(n => ['wangxia','wulong','maliang'].includes(n))
@@ -143,9 +146,9 @@ const probe = await page.evaluate(() => {
   const meanDrop = jinSat.reduce((a, b) => a + b, 0) / jinSat.length - inkSat.reduce((a, b) => a + b, 0) / inkSat.length;
   return { count: all.length, same, blanks, dimSame: JSON.stringify(dimJin) === JSON.stringify(dimInk), meanDrop };
 });
-ok(probe.count === 89, '图鉴 89 项（72 具名 + 17 路人）', probe.count);
+ok(probe.count === 90, '图鉴 90 项（73 具名 + 17 路人）', probe.count);
 ok(probe.same.length === 0, '金皮 / 墨皮取到两份不同画布', probe.same.slice(0, 4));
-ok(probe.blanks.length === 0, '89 张全部非空白（墨皮也画得出）', probe.blanks.slice(0, 6));
+ok(probe.blanks.length === 0, '90 张全部非空白（墨皮也画得出）', probe.blanks.slice(0, 6));
 ok(probe.dimSame, '墨化不改像素尺寸', null);
 ok(probe.meanDrop > 0.04, '墨皮平均饱和度显著下降（墨阶重绘真生效）', probe.meanDrop.toFixed(3));
 

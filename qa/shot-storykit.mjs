@@ -230,6 +230,16 @@ const shots = [
   ['mulan_out', '二十五块灵石，是我们能出的极限', 0.45, 'ml-yinglu'],
   ['mulan_out', '一道白芒、一道红光在低空来回掠', 0.45, 'ml-search'],
   ['mulan_out', '车队继续往南，车帘一动没动', 0.45, 'ml-out'],
+
+  // 洞府夜变（ch231~234）：场一卧室 / 场二洞府门口 / 收场大厅。
+  ['linxiong', '韩立在石床上盘坐', 0.45, 'lx-bed'],
+  ['linxiong', '绿光直扑面门', 0.45, 'lx-soul'],
+  ['linxiong', '右手白光一闪，一把攥住', 0.45, 'lx-grip'],
+  ['linxiong', '白光与绿光撞在一处', 0.40, 'lx-clash'],
+  ['lin_out', '怀里一本没有字的册子', 0.45, 'lx-book'],
+  ['lin_out', '「中了蛊毒宗的蛊毒」', 0.45, 'lx-corpse'],
+  ['lin_out', '「这洞府太简陋了」', 0.45, 'lx-hall'],
+  ['lin_out', '青光大盛，什么都探不到了', 0.45, 'lx-seal'],
 ];
 
 const b = await chromium.launch({ channel: 'chrome' });
@@ -238,7 +248,7 @@ const allErrs = [];
 const ONLY = (process.env.ONLY || '').split(',').map(s => s.trim()).filter(Boolean);
 const picked = ONLY.length ? shots.filter(s => ONLY.some(k => s[3].indexOf(k) === 0)) : shots;
 // 剧目 id 与地图 id 不同名时（血色禁地 / 松林小溪 / 墨府小楼），进图要换成能承载它的那张
-const ENTER_MAP = { xuesestory: 'xuese', chuisui: 'houshan', wagang: 'tainan', mofu: 'jiayuan', xiaoxiang: 'jiayuan', duba: 'tainan', yaoyuan: 'yaoyuan' };
+const ENTER_MAP = { lin_out: 'linxiong', linxiong: 'linxiong', xuesestory: 'xuese', chuisui: 'houshan', wagang: 'tainan', mofu: 'jiayuan', xiaoxiang: 'jiayuan', duba: 'tainan', yaoyuan: 'yaoyuan' };
 
 for (const [mapId, label, hold, name] of picked) {
   const page = await b.newPage({ viewport: { width: 480, height: 900 }, deviceScaleFactor: 2 });

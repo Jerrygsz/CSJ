@@ -73,7 +73,7 @@ vm.runInNewContext(fs.readFileSync(join(root, 'js', 'maps.js'), 'utf8'), sandbox
   // 从 late.js / late2.js 里按 [ ] 配平切出数组字面量（跳过单引号字符串里的括号）。
   // 每加一段后期台词就把它加到这个清单里 —— 漏一个，对应的段在沙箱里就是空的，
   // 断言会报「stories.xxx 为空」，看起来像台词没写。
-  const CUT_KEYS = ['zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'mulan_out', 'bianjie', 'bianjie_out'];
+  const CUT_KEYS = ['lin', 'lin_out', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'mulan_out', 'bianjie', 'bianjie_out'];
   const CUT_SRC = [join(root, 'js', 'late.js'), join(root, 'js', 'late2.js')];
   for (const file of CUT_SRC) {
     const src = fs.readFileSync(file, 'utf8');
@@ -102,11 +102,14 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'mulan_out', 'bianjie']) {
+for (const id of ['linxiong', 'lin_out', 'qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'mulan_out', 'bianjie']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
-  const n = (stories[id] || []).length;
+  // linxiong 是地图 id（linxiong），台词真源仍挂在 m.intro 的 key（lin）上 ——
+  // 一个舞台两个名字，闸门这里补一行映射，别为了对齐去复制一份台词。
+  const SK = { linxiong: 'lin' };
+  const n = (stories[SK[id] || id] || []).length;
   ok(!!st && !!st.canon && /原著|第一卷|第二卷/.test(st.canon), id + ' 标注原著卷章锚', st && st.canon);
   ok(n > 0 && li.length === n && li.every((x, i) => x === i),
      id + ' 的 ' + n + ' 句按 0..' + (n - 1) + ' 顺序引用，无自写台词', { li, n });
@@ -1266,6 +1269,52 @@ for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', '
       ok(!/慕兰/.test(mlTxt),
          '天澜草原段不写「慕兰」——这片草原已经是突兀人的（ch880）', null);
     }
+  } else if (id === 'linxiong') {
+    // 支线：洞府夜变（第二卷 ch231《惹祸上门》/ ch232《大衍诀》）。
+    const lsTxt = (stories[SK[id]] || []).map(x => x[1]).join('');
+    const lsWho = (stories[SK[id]] || []).map(x => x[0]).join('|');
+    ok(kinds.includes('stoneDoor') && kinds.includes('cavern') && kinds.includes('cavefloor'),
+       '洞府夜变：石门 / 岩腔 / 湿岩地三件都在（白天野外那套布景不能拿来演石室）', kinds);
+    const lsPop = st.zones.filter(z => z.kind === 'spiritburst' && /爆点/.test(z.name || ''));
+    ok(lsPop.length >= 2 && lsPop.every(z => z.a === 0),
+       '光箭砸在阵上的爆点平时 a=0、由 zone 步点起来（护府大阵不画实体罩：wardome 一圈套一圈，mist 又是一条横带）', lsPop);
+    const lsSoul = st.zones.filter(z => z.kind === 'spiritburst' && /元神|绿光/.test(z.name || ''));
+    ok(lsSoul.length >= 2 && lsSoul.every(z => z.a === 0) && /15[0-9],2[0-9][0-9],1[0-9][0-9]/.test(lsSoul[0].tint || ''),
+       '元神是「绿幽幽的一团」，平时 a=0、由 zone 步点起来 —— 一上场就摆着，整场在冒绿光', lsSoul);
+    ok(st.steps.some(s => s.t === 'zone' && s.name === '林师兄元神' && s.show === true)
+       && st.steps.some(s => s.t === 'zone' && s.name === '攥在手里的绿光' && s.show === true),
+       '绿光从怀里窜出、被攥进手里两步都要有（只写一句「一把攥住」，实拍就是原地站着）', null);
+    const lsLin = st.actors.find(a => a.spr === 'linmo');
+    ok(!!lsLin && lsLin.rot != null,
+       '尸体是躺着的（linmo 带 rot）；立着摆就成了「林师兄站在门口跟你聊天」', lsLin);
+    ok(st.steps.some(s => s.t === 'actor' && s.who === 'linmo' && s.rot < 0),
+       '还要从脸朝下翻成脸朝天 —— 原著是「翻过来才看见满脸乌黑七窍流血」', null);
+    ok(/大衍诀/.test(lsTxt) && /前四层/.test(lsTxt) && /结丹/.test(lsTxt) && /金南天/.test(lsTxt),
+       '大衍诀 / 前四层 / 结丹 / 金南天 四个考据点都在（ch232 的三层设定与教中流言）', null);
+    ok(/林师兄/.test(lsWho) && /韩立/.test(lsWho),
+       '谈判是林师兄的元神与韩立两个人，不是旁白自说自话', lsWho);
+    ok(!/石门被人从外头推开/.test(lsTxt),
+       '不能写成「石门被推开、林师兄走进来」—— 原著里他是毒发身亡、元神出体扑脸的（ch231）', null);
+  } else if (id === 'lin_out') {
+    // 支线收场：ch233《雷万鹤》/ ch234《禁制、灵药》。
+    const loTxt = (stories[id] || []).map(x => x[1]).join('');
+    const loWho = (stories[id] || []).map(x => x[0]).join('|');
+    const loSpr = st.actors.map(a => a.spr).filter(Boolean);
+    ok(loSpr.includes('leiwanhe'),
+       '雷万鹤要有自己的精灵（肥肉满身 / 两眼只剩两条细缝）—— 拿陈胖子顶，一开口就是「摊主」', loSpr);
+    ok(kinds.includes('silverball') && kinds.includes('spiritburst'),
+       '六七道银光灭敌要落到画面上（十余丈银光 + 炸开的银点），只写台词实拍就是黑天', kinds);
+    ok(/蛊毒宗/.test(loTxt) && /雷万鹤/.test(loTxt) && /金大教主/.test(loTxt),
+       '蛊毒宗验尸 / 雷万鹤报名 / 金大教主 三处原著细节都在（ch233）', null);
+    ok(/元神/.test(loTxt) && /迷失在阵里/.test(loTxt),
+       '雷万鹤问元神、韩立一口咬定没见过、胖子说「大概自己迷失在阵里散了」（ch234）', null);
+    ok(/禁断神识/.test(loTxt) && /药草/.test(loTxt),
+       '禁断神识掩住储藏室与灵眼之泉、拿六七百年的药草把师伯请进大厅（ch234）', null);
+    ok(loWho.indexOf('雷万鹤') >= 0 && loWho.indexOf('韩立') >= 0,
+       '大厅那几句是雷万鹤与韩立对答，不是旁白转述', loWho);
+    ok(st.steps.some(s => s.t === 'prop' && s.n === 'jade')
+       && st.steps.some(s => s.t === 'prop' && s.n === 'chest'),
+       '册子（jade）与大衍诀之外的玉盒（chest）各要落地一次', null);
   } else if (id === 'bianjie') {
     // 主线第十九图：慕兰边界大战（五卷 ch758~776）。四条 band + 血罗罩 + 九盏元明灯。
     ok(['ground', 'house', 'stele', 'banner', 'blooddome', 'lamprack', 'boulder'].every(k => kinds.includes(k)),

@@ -9362,6 +9362,279 @@
         { t: 'fade', from: 0, to: 1, dur: 0.35, label: '收场' }
       ]
     },
+    // 内门洞府·洞府夜变（支线 linxiong 的进图演出）。
+    // 场一 = 卧室内（石床、药架、储藏室石门、一盏石灯）：半夜石床剧震、洞府外爆响。
+    // 场二 = 洞府门口（山壁里嵌着石门，外头罩着颠倒五行阵的五色光幕）：
+    //        阵中一人趴着、翻过来是七窍流血的林师兄、摸怀时绿光团扑脸、一把攥住。
+    // 一坑预告：五色光幕（wardome five）比人还高，摆太远就只剩一条弧；摆太近就套在
+    // 人身上像个气泡 —— 要让它落在石门背后半屏处。
+    linxiong: {
+      canon: '第三卷·洞府夜变（第231章《惹祸上门》：回洞府先布颠倒五行阵、一半身家换中阶'
+        + '灵石、罩住数十亩地；半夜石床剧震、洞府外光箭光柱与成群机关傀儡、黄龙喊话'
+        + '「把逃至这里的人交出来」、阵中一人脸朝下趴在洞门口、翻过来满脸乌黑七窍流血'
+        + '已经断气、摸怀时绿光团扑脸、右手白光一把攥住、元神求饶。第232章《大衍诀》：'
+        + '大衍诀强神识修分神、教众只修第一层简化版、林师兄修到第三层控三百余具、'
+        + '三层以上只有教主与继承人有资格、其父被金南天暗算全本被夺、他诈死逃来越国'
+        + '只带走前四层并汇订成上册、教中流言修到高层者结丹更易（父说三成他说五六成）、'
+        + '韩立白光大放五指一合把元神捏散。本段唯一的演绎：让元神在神魂上挣一次再撞进'
+        + '战斗 —— 原著是一把捏碎，游戏要接一场 boss 战，只能给它一次反扑。）',
+      title: '太岳山脉 · 洞府夜变',
+      opaque: '#0e1013',
+      // 场调同时决定「谁画韩立」：没有场调、也没有实色地面的段落，主角交回主画布，
+      // 剧情层只画别的演员 —— 实拍就是韩立整场不见人影（他站在地图出生点）。
+      tone: 'cave',
+      zones: [
+        /* ── 场一：卧室内（cam dx=0，可见世界 x -240~240）── */
+        // 洞府是「在山体里掏出来的」，不是砖砌的：岩腔 + 湿黑岩地。一坑：用 wall + rockfloor
+        // 时两者的错缝砖纹上下连成一片，整屏读成一整面砖墙，人就贴在砖上。
+        { kind: 'cavern',    x: -420, y: -378, w: 1000, h: 1000, ceil: 0.26, seed: 9, name: '洞府石室' },
+        { kind: 'cavefloor', x: -420, y: 46,   w: 1000, h: 840, speed: 0.97, name: '石室地面' },
+        { kind: 'stoneDoor', x: -206, y: -156, w: 96,   h: 160, pale: true, name: '储藏室石门' },
+        { kind: 'stalactite', x: -330, y: -376, w: 34, h: 96, name: '顶上钟乳·左' },
+        { kind: 'stalactite', x: 250,  y: -376, w: 30, h: 78, name: '顶上钟乳·右' },
+        { kind: 'rack',      x: -108, y: -34,  w: 74,   h: 92,  name: '药架' },
+        { kind: 'bed',       x: 76,   y: 136,  w: 152,  h: 76,  block: true, name: '石床' },
+        { kind: 'table',     x: -186, y: 176,  w: 92,   h: 30,  block: true, name: '石桌' },
+        { kind: 'stonelamp', x: 18,   y: 4,    w: 32,   h: 62,  name: '石灯' },
+        { kind: 'mist',      x: -180, y: 40,   w: 430,  h: 200, tint: '128,102,64', a: 0.12, name: '灯下暖光' },
+
+        /* ── 场二：洞府门口 · 阵内（cam dx=900，可见世界 x 660~1140）── */
+        // 站在阵里往外看：脚下是坞石坪，头顶是五色阵幕。
+        // 一坑：阵幕按「一顶帐篷」的尺寸摆（w=760 h=560），上下两道弧边同时在画内，
+        // 实拍是一大一小两个彩虹圈；要把它放大到只露顶上一道弧，才像笼罩在头上。
+        { kind: 'inkbg',    x: 620,  y: -378, w: 1000, h: 320, mode: 'night', blend: '56,55,52', name: '山坳夜色' },
+        // 洞府开在山体里：石门背后得有一段真岩体（cliff 只是几道淡横线，夜里等于没画）。
+        // 岩体要铺满整屏宽，否则它自己的右边就是一条硬竖边，硬边外头又露出阵幕 ——
+        // 实拍右上角一块突兀的深色矩形。
+        { kind: 'cavern',   x: 600,  y: -378, w: 680,  h: 620, ceil: 0.30, seed: 5, name: '洞口岩体' },
+        { kind: 'rockfloor', x: 620, y: -56,  w: 1000, h: 940, speed: 0.96, name: '洞府外石坪' },
+        // 阵幕不画实体：wardome 画小了是上下两个圈（像飞碟），画大了罩底那道横边从画面中间
+        // 切过去；补一层 mist 又成了横贯全幅的一条青色带子。三次实拍都不成立 ——
+        // 索性让「阵」只以结果出现：两道打在空处的爆点（下面那两块 spiritburst），
+        // 配合台词「硬砸禁制」，比画一只罩子更省事，也不出错。
+
+        { kind: 'stoneDoor', x: 742, y: -150, w: 108,  h: 172, pale: true, name: '洞府石门' },
+        { kind: 'rock',     x: 1090, y: 200,  w: 86,   h: 42,  name: '坪上碎石·一' },
+        { kind: 'rock',     x: 1128, y: 224,  w: 62,   h: 30,  name: '坪上碎石·二' },
+        // 光箭光柱砸在阵幕上炸开的两点（只交代「他们在硬砸」，不画傀儡；
+        // 傀儡一画就是几团黑方块盘在天上，读成鸟群）
+        { kind: 'spiritburst', x: 736,  y: -246, w: 70, h: 70, a: 0, tint: '150,214,240', name: '阵上的爆点·左' },
+        { kind: 'spiritburst', x: 1062, y: -212, w: 62, h: 62, a: 0, tint: '150,214,240', name: '阵上的爆点·右' },
+        // 林师兄的元神：「绿幽幽的光团」——默认青色会读成灯焰，必须换绿
+        { kind: 'spiritburst', x: 924,  y: 112,  w: 84, h: 84, a: 0, tint: '150,242,158', name: '林师兄元神' },
+        { kind: 'spiritburst', x: 992,  y: 30,   w: 60, h: 60, a: 0, tint: '150,242,158', name: '攥在手里的绿光' }
+      ],
+      actors: [
+        { id: 'hanli', x: 150, y: 212, dir: 1,  spr: 'hanli', scale: 2.10, show: true },
+        { id: 'linmo', x: 940, y: 206, dir: -1, spr: 'linmo', scale: 3.00, rot: 1.50, show: false }
+      ],
+      steps: [
+        { t: 'weather', kind: 'clear', speed: 1, label: '石室里没有风' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '洞府的夜' },
+        { t: 'say', li: [0], label: '太岳山脉外围，才修了几日的洞府' },
+        { t: 'say', li: [1], label: '筑基之后头一件正事是布阵' },
+        // hold:true —— 精灵只有站姿，不按住的话这一拍过完他就站起来，坐在床沿变成站在床上
+        { t: 'act', who: 'hanli', anim: 'sit', dir: 1, hold: true, label: '韩立在石床上盘坐' },
+        { t: 'say', li: [2], label: '八面阵旗，一块阵盘' },
+        { t: 'say', li: [3], label: '数十亩地全罩住' },
+        { t: 'act', who: 'hanli', anim: 'writhe', dir: 1, dur: 0.7, label: '石床猛地一震' },
+        { t: 'say', li: [4], label: '半夜，石床一震' },
+        { t: 'say', li: [5], label: '不是错觉' },
+        { t: 'actor', who: 'hanli', x: 168, y: 190, dir: 1, label: '他下床抓起阵旗' },
+        { t: 'walk', who: 'hanli', to: [-90, 186], speed: 150, dur: 1.3, label: '他冲出卧室' },
+        { t: 'say', li: [6], label: '第二下震得更狠' },
+        { t: 'say', li: [7], label: '有人硬砸禁制' },
+        { t: 'say', li: [8], label: '光箭光柱，成群傀儡' },
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '推开洞府门' },
+        // ── 场二 ──
+        { t: 'cam', dx: 900, dy: 0, dur: 0.2, label: '镜头交到洞府门口' },
+        { t: 'tone', v: 'night', label: '洞外是夜' },
+        { t: 'actor', who: 'hanli', x: 1052, y: 168, dir: -1, scale: 2.20, label: '韩立立在门口' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '洞府外一片光雨' },
+        { t: 'zone', name: '阵上的爆点·左', a: 0.85, label: '光柱打在阵幕上炸开' },
+        { t: 'zone', name: '阵上的爆点·右', a: 0.7, label: '另一侧也炸开一点' },
+        { t: 'say', li: [9], label: '千竹教追到洞府上来了' },
+        { t: 'say', li: [10], label: '「把逃到这儿的人交出来」' },
+        { t: 'say', li: [11], label: '交人？我这儿哪来的人' },
+        { t: 'say', li: [12], label: '阵中一人趴在门口' },
+        { t: 'actor', who: 'linmo', show: true, label: '脸朝下，一动不动' },
+        { t: 'say', li: [13], label: '林师兄' },
+        { t: 'walk', who: 'hanli', to: [1008, 176], speed: 90, dur: 1.2, label: '他分开阵旗走过去' },
+        { t: 'say', li: [14], label: '韩立把人翻过来' },
+        { t: 'act', who: 'hanli', anim: 'kneel', dir: -1, dur: 1.0, label: '俯身去翻' },
+        { t: 'actor', who: 'linmo', rot: -1.35, label: '脸朝天，七窍流血' },
+        { t: 'say', li: [15], label: '早断气了' },
+        { t: 'act', who: 'hanli', anim: 'pickup', dir: -1, dur: 0.9, label: '伸手去摸怀里' },
+        { t: 'say', li: [16], label: '傀儡袋，他很感兴趣' },
+        { t: 'say', li: [17], label: '以多欺少，这法子值得学' },
+        { t: 'zone', name: '林师兄元神', show: true, a: 0.95, label: '一团绿光从怀里窜出' },
+        { t: 'say', li: [18], label: '绿光直扑面门' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 0.5, label: '韩立往后一仰' },
+        { t: 'say', li: [19], label: '夺舍' },
+        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.6, label: '右手白光一闪，一把攥住' },
+        { t: 'zone', name: '林师兄元神', a: 0, label: '光团被攥进手里' },
+        { t: 'zone', name: '攥在手里的绿光', show: true, a: 0.9, label: '手里那团绿光吱吱直响' },
+        { t: 'say', li: [20], label: '将触未触的一瞬被攥住' },
+        { t: 'say', li: [21], label: '「师弟饶命！」' },
+        { t: 'say', li: [22], label: '「刚才想夺舍的，是你吧」' },
+        { t: 'say', li: [23], label: '「林某只是一时糊涂」' },
+        { t: 'say', li: [24], label: '「你会不会放我一马」' },
+        { t: 'say', li: [25], label: '「给你绝世的功法」' },
+        { t: 'say', li: [26], label: '大衍诀' },
+        { t: 'zone', name: '攥在手里的绿光', a: 1, label: '绿光一下乱闪' },
+        { t: 'say', li: [27], label: '绿光结巴起来' },
+        { t: 'say', li: [28], label: '「你就是昨日偷看的那人」' },
+        { t: 'say', li: [29], label: '说吧，别想着拖' },
+        { t: 'say', li: [30], label: '专强神识、修分神之术' },
+        { t: 'say', li: [31], label: '人人可修，还抢什么' },
+        { t: 'say', li: [32], label: '教众修的是简化版' },
+        { t: 'say', li: [33], label: '第三层，三百余具' },
+        { t: 'say', li: [34], label: '我父被金南天暗算' },
+        { t: 'say', li: [35], label: '前四层，上册' },
+        { t: 'say', li: [36], label: '破第三层心急了' },
+        { t: 'say', li: [37], label: '「你说的秘密」' },
+        { t: 'say', li: [38], label: '修到高层，结丹比旁人容易' },
+        { t: 'say', li: [39], label: '结丹' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 0.8, label: '韩立低头看着手里那点绿' },
+        { t: 'say', li: [40], label: '「替我寻个躯体」' },
+        { t: 'say', li: [41], label: '五六成，他说得太顺了' },
+        { t: 'say', li: [42], label: '韩立低头想了一会儿' },
+        { t: 'say', li: [43], label: '资质一塌糊涂，剑诀又修不得' },
+        { t: 'say', li: [44], label: '增神识，不增法力' },
+        { t: 'say', li: [45], label: '没有全本，还要对上教派' },
+        { t: 'say', li: [46], label: '「这是结丹啊！」' },
+        { t: 'say', li: [47], label: '最恨别人对我夺舍' },
+        { t: 'zone', name: '攥在手里的绿光', a: 1, label: '绿光暴涨' },
+        { t: 'act', who: 'hanli', anim: 'writhe', dir: 1, dur: 0.6, label: '绿光顺着手臂往上蹿' },
+        { t: 'say', li: [48], label: '绿光暴涨' },
+        { t: 'say', li: [49], label: '「你不放我，我便自己进去」' },
+        { t: 'say', li: [50], label: '看谁的神魂先散' },
+        { t: 'say', li: [51], label: '白光与绿光撞在一处' },
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '接战' }
+      ]
+    },
+    // 洞府夜变·收场（ch233《雷万鹤》/ ch234《禁制、灵药》）。
+    // 场一 = 洞口：册子、雷鸣巨吼、六七道银光把阵外绞成灰、胖子落地、验尸、问元神。
+    // 场二 = 大厅：嫌简陋、听见「药草」才笑、禁断神识、请进大厅。
+    lin_out: {
+      canon: '第三卷·洞府夜变收尾（第233章：千竹教轰了一个多时辰、大阵只闪青光、'
+        + '一声雷鸣般的巨吼「胆敢在太岳山脉放肆，还攻击本门弟子的洞府」、十余丈银光'
+        + '分作六七道把阵外之人绞成灰、肥肉满身两眼只剩两条细缝的结丹修士雷万鹤、'
+        + '韩立掐头去尾讲一遍并庆幸没动过储物袋、雷万鹤验尸「中了极西之地蛊毒宗的'
+        + '蛊毒」随即问元神；第234章：韩立一口咬定没见过、胖子似笑非笑看了一会儿说'
+        + '「大概自己迷失在阵里散了」、又嫌洞府简陋「这样怎么招待外人」、一听有上年份'
+        + '的药草才动容、韩立发动颠倒五行阵的禁断神识变化掩住储藏室与灵眼之泉。'
+        + '台词里「大衍诀上册」即原著「将前四层汇订成一本」的那一册）',
+      title: '太岳山脉 · 夺舍之后',
+      opaque: '#0e1013',
+      tone: 'night',
+      zones: [
+        /* ── 场一：洞府门口（cam dx=0）── */
+        { kind: 'inkbg',     x: -420, y: -378, w: 1000, h: 320, mode: 'night', blend: '56,55,52', name: '山坳夜色' },
+        { kind: 'cavern',    x: -420, y: -378, w: 680,  h: 620, ceil: 0.30, seed: 5, name: '洞口岩体' },
+        { kind: 'rockfloor', x: -420, y: -56,  w: 1000, h: 940, speed: 0.96, name: '洞府外石坪' },
+
+        { kind: 'stoneDoor', x: -196, y: -150, w: 108,  h: 172, pale: true, name: '洞府石门' },
+        { kind: 'rock',      x: 150,  y: 178,  w: 92,   h: 46,  name: '坪上碎石' },
+        { kind: 'rock',      x: 240,  y: 202,  w: 66,   h: 32,  name: '坪上碎石·小' },
+        { kind: 'silverball', x: -80, y: -312, w: 104,  h: 104, lit: 0, hidden: true, name: '十余丈银光' },
+        { kind: 'spiritburst', x: 30, y: -258, w: 88,   h: 88,  a: 0, tint: '212,226,244', name: '银光分作六七道' },
+
+        /* ── 场二：大厅（cam dx=900，可见 660~1140）── */
+        { kind: 'cavern',    x: 620,  y: -378, w: 1000, h: 1000, ceil: 0.26, seed: 13, name: '大厅岩腔' },
+        { kind: 'cavefloor', x: 620,  y: 46,   w: 1000, h: 840, speed: 0.97, name: '大厅石地' },
+        { kind: 'stoneDoor', x: 690,  y: -156, w: 96,   h: 160, name: '通往储藏室的门' },
+        { kind: 'table',     x: 924,  y: 178,  w: 120,  h: 32,  block: true, name: '大厅石桌' },
+        { kind: 'candle',    x: 930,  y: 150,  w: 52,   h: 24,  name: '桌上两支残烛' },
+        { kind: 'stonelamp', x: 1086, y: 4,    w: 32,   h: 62,  name: '石灯' },
+        { kind: 'mist',      x: 780,  y: 40,   w: 430,  h: 210, tint: '128,102,64', a: 0.12, name: '灯下暖光' }
+      ],
+      actors: [
+        { id: 'hanli', x: 96,   y: 192, dir: -1, spr: 'hanli',    scale: 2.10, show: true },
+        { id: 'lei',   x: 206,  y: 188, dir: -1, spr: 'leiwanhe', scale: 2.60, show: false },
+        // 尸体的 z 序排在雷万鹤之后：否则「托在手上」会被那身肥肉整个盖住，只剩半张脸探出来
+        { id: 'linmo', x: 150,  y: 208, dir: -1, spr: 'linmo',    scale: 3.00, rot: -1.35, show: true }
+      ],
+      steps: [
+        { t: 'weather', kind: 'clear', speed: 1, label: '阵外还没停' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '星光落尽' },
+        { t: 'say', li: [0], label: '那团绿光散了' },
+        { t: 'say', li: [1], label: '先摸储物袋' },
+        { t: 'act', who: 'hanli', anim: 'kneel', dir: -1, dur: 0.9, label: '韩立俯身去摸' },
+        { t: 'prop', who: 'hanli', n: 'jade', hand: 1, s: 1.5, label: '怀里一本没有字的册子' },
+        { t: 'say', li: [2], label: '蝇头小楷，全是口诀与图' },
+        { t: 'act', who: 'hanli', anim: 'read', dir: -1, dur: 1.2, label: '韩立翻看' },
+        { t: 'say', li: [3], label: '大衍诀·上册' },
+        { t: 'say', li: [4], label: '养神、分神、御傀儡' },
+        { t: 'say', li: [5], label: '阵外忽然静了' },
+        { t: 'say', li: [6], label: '轰了一个多时辰' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.8, label: '他抬头' },
+        { t: 'say', li: [7], label: '远处一声巨吼，像打雷' },
+        { t: 'say', li: [8], label: '结丹期' },
+        { t: 'zone', name: '十余丈银光', show: true, label: '一道十余丈长的银光' },
+        { t: 'say', li: [9], label: '银光眨眼就到' },
+        { t: 'zone', name: '十余丈银光', show: false, label: '银光散开' },
+        { t: 'zone', name: '银光分作六七道', a: 1, label: '一分六七道' },
+        { t: 'say', li: [10], label: '一道追一个，往中间一绞' },
+        { t: 'say', li: [11], label: '几声轻雷，全成了灰' },
+        { t: 'say', li: [12], label: '连手都没抬' },
+        { t: 'zone', name: '银光分作六七道', a: 0, label: '银光汇拢' },
+        { t: 'actor', who: 'lei', show: true, x: 206, y: 188, dir: -1, label: '落下一个大胖子' },
+        { t: 'say', li: [13], label: '肥肉满身，两眼只剩两条细缝' },
+        { t: 'say', li: [14], label: '这就是结丹期的修士' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: 1, dur: 0.9, label: '韩立起身施礼' },
+        { t: 'say', li: [15], label: '「师侄韩立，拜见师伯」' },
+        { t: 'walk', who: 'lei', to: [168, 188], speed: 46, dur: 1.1, label: '胖子踱过来' },
+        { t: 'say', li: [16], label: '「我是你师伯雷万鹤」' },
+        { t: 'say', li: [17], label: '「为什么无缘无故攻你的洞府」' },
+        { t: 'say', li: [18], label: '一句话就问在要紧处' },
+        { t: 'say', li: [19], label: '韩立掐头去尾讲了一遍' },
+        { t: 'act', who: 'hanli', anim: 'fist', dir: 1, dur: 0.7, label: '韩立垂手' },
+        { t: 'say', li: [20], label: '「原来是千竹教那小子」' },
+        { t: 'say', li: [21], label: '「金大教主的心胸」' },
+        { t: 'say', li: [22], label: '「尸体在哪，带我去看」' },
+        { t: 'say', li: [23], label: '「师伯这边请」' },
+        { t: 'say', li: [24], label: '幸亏储物袋一样没动过' },
+        { t: 'prop', clear: true, label: '册子收进袖里' },
+        { t: 'say', li: [25], label: '「你这大阵不一般」' },
+        { t: 'say', li: [26], label: '「花重金收的一套阵旗罢了」' },
+        { t: 'say', li: [27], label: '「我要硬闯，也得费一番手脚」' },
+        { t: 'actor', who: 'linmo', x: 188, y: 180, scale: 3.20, rot: 1.55, label: '尸体被他扬手托起' },
+        { t: 'say', li: [28], label: '尸体落到蒲扇大的手上' },
+        { t: 'say', li: [29], label: '「中了蛊毒宗的蛊毒」' },
+        { t: 'say', li: [30], label: '连中的什么毒都看得出来' },
+        { t: 'say', li: [31], label: '「他元神该脱体了，你见着没有」' },
+        { t: 'say', li: [32], label: '「弟子没见着什么元神」' },
+        { t: 'act', who: 'lei', anim: 'gaze', dir: -1, dur: 1.2, label: '似笑非笑地看了一会儿' },
+        { t: 'say', li: [33], label: '胖子看了他一会儿' },
+        { t: 'say', li: [34], label: '「大概自己迷失在阵里，散了」' },
+        { t: 'say', li: [35], label: '他知道，只是懒得问' },
+        { t: 'say', li: [36], label: '除了我这儿，还能去哪' },
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '进大厅' },
+        // ── 场二：大厅 ──
+        { t: 'cam', dx: 900, dy: 0, dur: 0.2, label: '镜头交到大厅' },
+        { t: 'tone', v: 'cave', label: '大厅里只有烛火' },
+        { t: 'actor', who: 'hanli', x: 892, y: 190, dir: 1, scale: 2.30, label: '韩立立在石桌边' },
+        { t: 'actor', who: 'lei', x: 1062, y: 196, dir: -1, scale: 2.60, label: '雷万鹤踱到桌前' },
+        { t: 'actor', who: 'linmo', show: false, label: '尸体留在坪上' },
+        // 道具 y 是顶边：搁在桌上就要让它的底贴住桌面（桌 y=178），摆在 132 是浮在桌上一尺
+        { t: 'prop', x: 1002, y: 175, n: 'chest', s: 2.6, label: '桌上一只玉盒' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '极空旷的大厅' },
+        { t: 'say', li: [37], label: '「这洞府太简陋了」' },
+        { t: 'say', li: [38], label: '几日里赶出来的' },
+        { t: 'say', li: [39], label: '「有几株上年份的药草」' },
+        { t: 'act', who: 'lei', anim: 'gaze', dir: -1, dur: 0.9, label: '细眼里挤出一点笑' },
+        { t: 'say', li: [40], label: '听到「药草」两个字' },
+        { t: 'say', li: [41], label: '「药材？那进去说」' },
+        { t: 'say', li: [42], label: '请他进大厅，得先断了神识' },
+        { t: 'act', who: 'hanli', anim: 'seal', dir: 1, dur: 1.1, label: '韩立掐诀转阵' },
+        { t: 'say', li: [43], label: '青光大盛，什么都探不到了' },
+        { t: 'say', li: [44], label: '这半部，今夜起归我' },
+        { t: 'say', li: [45], label: '结丹这两个字，头一回这么近' },
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '石门在身后落下' },
+        { t: 'say', li: [46], label: '这一夜之后，神识厚了一层' }
+      ]
+    },
     huangfeng: {
       canon: '第二卷·入黄枫谷（第144~145章原著：王师弟引见叶姓老者——黄枫谷实权筑基修士，掌门钟灵道'
         + '让出一粒筑基丹，叶师叔以灵石法器换丹、许韩立自择一门差事，韩立挑了人人躲着走的青石岭'
@@ -15375,20 +15648,28 @@
       c.stroke();
     } else if (z.kind === 'spiritburst') {
       // 九朵灯焰汇成的一团青焰 / 圣禽溃散的青光：加色光晕 + 放射光丝。
+      // tint（r,g,b）可换色：林师兄出体的那团「绿幽幽的光」用默认青色会读成灯焰，
+      // 银光 / 金光同法 —— 一种颜色不必再写一个 kind。
       var sbA0 = z.a == null ? 0 : clamp(+z.a, 0, 1);
       if (sbA0 > 0.01) {
         var sbc = (P && P.clock) || 0;
         var sbA = sbA0 * (0.66 + Math.abs(Math.sin(sbc * 2.1)) * 0.34);
+        var sbT = String(z.tint || '170,244,232').split(',');
+        var sbR = +sbT[0] || 0, sbG = +sbT[1] || 0, sbB = +sbT[2] || 0;
+        var sbMix = function (k) {
+          var mc = function (v) { return Math.max(0, Math.min(255, Math.round(v))); };
+          return mc(sbR * k[0]) + ',' + mc(sbG * k[1]) + ',' + mc(sbB * k[2]);
+        };
         c.save();
         c.globalCompositeOperation = 'lighter';
         var bcx = x + z.w * 0.5, bcy = y + z.h * 0.5;
         var bgr = c.createRadialGradient(bcx, bcy, 2, bcx, bcy, Math.max(z.w, z.h) * 0.55);
-        bgr.addColorStop(0, 'rgba(170,244,232,' + (0.34 * sbA) + ')');
-        bgr.addColorStop(0.42, 'rgba(90,206,196,' + (0.14 * sbA) + ')');
-        bgr.addColorStop(1, 'rgba(60,150,150,0)');
+        bgr.addColorStop(0, 'rgba(' + sbMix([1, 1, 1]) + ',' + (0.34 * sbA) + ')');
+        bgr.addColorStop(0.42, 'rgba(' + sbMix([0.53, 0.84, 0.84]) + ',' + (0.14 * sbA) + ')');
+        bgr.addColorStop(1, 'rgba(' + sbMix([0.35, 0.61, 0.65]) + ',0)');
         c.fillStyle = bgr;
         c.beginPath(); c.arc(bcx, bcy, Math.max(z.w, z.h) * 0.55, 0, 6.283); c.fill();
-        c.strokeStyle = 'rgba(186,248,238,' + (0.30 * sbA) + ')';
+        c.strokeStyle = 'rgba(' + sbMix([1.06, 1.02, 1.02]) + ',' + (0.30 * sbA) + ')';
         c.lineWidth = 1.1;
         for (var sb = 0; sb < 12; sb++) {
           var ang = (sb / 12) * 6.283 + sbc * 0.22;
