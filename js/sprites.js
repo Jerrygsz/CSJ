@@ -2403,6 +2403,15 @@
       'KGgGGGGGGgGK', 'KGgGBBGGGgGK', 'KGgGGGGGGgGK', '.KGGKKKKGGK.',
       '..KGK..KGK..', '..KKK..KKK..'
     ] },
+    // 陆泓（ch729「一名年约四十余岁的秃眉大汉，脸上有些凶恶」）：黄龙山守将，元婴中期，
+    // 九国盟派他独守一面。靠三处认人：**眉骨上一条毛都没有**（眼上一行全是肤色）、
+    // 短须只在唇下一点、颧骨外撑（颊不内收）—— 只把袍子换深，会和络腮胡老者撞剪影。
+    { name: 'luohong', label: '陆泓·黄龙山守将', pal: { K: '#1b1b2a', H: '#2a2a30', S: '#dcb188', G: '#6a5240', g: '#47372a', B: '#8a7a58' }, rows: [
+      '...KKKKKK...', '..KHHHHHHK..', '.KHHHHHHHHK.', '.KSSSSSSSSK.',
+      '.KSSSSSSSSK.', '.KSSKSSKSSK.', '.KSSSSSSSSK.', '..KSKKSKSK..',
+      'KGgGGGGGGgGK', 'KGgGBBGGGgGK', 'KGgGGGGGGgGK', '.KGGKKKKGGK.',
+      '..KGK..KGK..', '..KKK..KKK..'
+    ] },
     { name: 'daoshi', label: '散修道士', pal: { K, H: '#d0d3d8', S: '#dfb892', G: '#b8bcb4', g: '#8a8e88', B: '#6a5a3a' }, rows: [
       '....KKKK....', '...KHTHHK...', '..KHHHHHHK..', '..KSSSSSSK..', '..KSKSSKSK..',
       '...KSSSSK...', '..KGGGGGGK..', '.KGgGGGGgGK.', '.KGgGBBGgGK.', '..KgGGGGgK..',

@@ -2240,7 +2240,7 @@
         { id: 'zhangtie', x: 0, y: 112, dir: 1, spr: 'zhangtie', scale: 2.20, show: false },
         { id: 'wanghufa', x: 900, y: 112, dir: -1, spr: 'wanghufa', scale: 2.20, show: false },
         { id: 'yuetangzhu', x: 1720, y: 112, dir: -1, spr: 'yuetangzhu', scale: 2.20, show: false },
-        { id: 'mo', x: 2400, y: 112, dir: -1, spr: 'mo', scale: 2.50, show: false }
+        { id: 'mo', x: 2400, y: 112, dir: -1, spr: 'mo', scale: 2.80, show: false }
       ],
       steps: [
         // 场一：五里沟村口（ch1）
@@ -5865,7 +5865,7 @@
       zones: SY_ZONES,
       actors: [
         { id: 'hanli',    x: -170, y: 118, dir: 1,  spr: 'hanli',    scale: 2.30, show: true },
-        { id: 'mojianli', x: -20,  y: 112, dir: 1,  spr: 'hermit',   scale: 2.35, show: false },
+        { id: 'mojianli', x: -20,  y: 112, dir: 1,  spr: 'hermit',   scale: 2.60, show: false },
         { id: 'aoxiao',   x: 50,   y: 108, dir: 1,  spr: 'aoxiao',   scale: 2.60, show: false },
         { id: 'hekang',   x: 126,  y: 106, dir: -1, spr: 'hermit',   scale: 2.45, show: false },
         { id: 'mingchong', x: 88,  y: 104, dir: -1, spr: 'mingchong', scale: 3.60, show: false }
@@ -5897,7 +5897,7 @@
       actors: [
         { id: 'hanli',    x: -170, y: 118, dir: 1,  spr: 'hanli',    scale: 2.30, show: true },
         { id: 'mojianli', x: -100, y: 112, dir: 1,  spr: 'hermit',   scale: 2.35, show: true },
-        { id: 'aoxiao',   x: -40,  y: 108, dir: 1,  spr: 'aoxiao',   scale: 2.60, show: true },
+        { id: 'aoxiao',   x: -40,  y: 108, dir: 1,  spr: 'aoxiao',   scale: 2.95, show: true },
         { id: 'mingchong', x: 30,  y: 104, dir: -1, spr: 'mingchong', scale: 3.60, show: true },
         { id: 'hekang',   x: 100,  y: 106, dir: -1, spr: 'hermit',   scale: 2.45, show: true },
         { id: 'baohua',   x: 160,  y: 110, dir: -1, spr: 'baohua',   scale: 2.55, show: false },
@@ -5954,7 +5954,7 @@
       zones: XXL_ZONES,
       actors: [
         { id: 'hanli',      x: -170, y: 118, dir: 1,  spr: 'hanli',       scale: 2.30, show: true },
-        { id: 'yingxianzi', x: 40,   y: 112, dir: -1, spr: 'nvxiu',       scale: 2.35, show: false },
+        { id: 'yingxianzi', x: 40,   y: 112, dir: -1, spr: 'nvxiu',       scale: 2.60, show: false },
         { id: 'xiuluo',     x: 118,  y: 110, dir: -1, spr: 'xiuluo',      scale: 2.70, show: true },
         { id: 'guishou',    x: 196,  y: 108, dir: -1, spr: 'moyuanbeast', scale: 3.30, show: false },
         { id: 'lanyao',     x: 88,   y: 124, dir: 1,  spr: 'nvxiu',       scale: 1.60, show: false }
@@ -6016,7 +6016,7 @@
       zones: QYG_ZONES,
       actors: [
         { id: 'hanli',  x: -170, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
-        { id: 'yinyue', x: 40,   y: 112, dir: -1, spr: 'nvxiu',  scale: 2.35, show: false }
+        { id: 'yinyue', x: 40,   y: 112, dir: -1, spr: 'nvxiu',  scale: 2.60, show: false }
       ],
       steps: [
         { t: 'fade', from: 1, to: 0, dur: 0.9, label: '无涯海 · 元合岛' },
@@ -6045,7 +6045,7 @@
       zones: MH2_ZONES,
       actors: [
         { id: 'hanli',      x: -170, y: 118, dir: 1,  spr: 'hanli',       scale: 2.30, show: true },
-        { id: 'qingyuanzi', x: 10,   y: 112, dir: 1,  spr: 'qingyuanzi',  scale: 2.50, show: false },
+        { id: 'qingyuanzi', x: 10,   y: 112, dir: 1,  spr: 'qingyuanzi',  scale: 2.80, show: false },
         { id: 'huangyuanzi', x: 92,  y: 110, dir: -1, spr: 'huangyuanzi', scale: 2.70, show: false },
         { id: 'bumie',      x: 152,  y: 108, dir: -1, spr: 'bumietianzun', scale: 2.80, show: false },
         { id: 'sanquan',    x: 206,  y: 108, dir: -1, spr: 'hermit',      scale: 2.30, show: false },
@@ -6083,7 +6083,7 @@
         { id: 'huangyuanzi', x: 92,  y: 110, dir: -1, spr: 'huangyuanzi', scale: 2.70, rot: 1.6, show: true },
         { id: 'bumie',      x: 152,  y: 108, dir: -1, spr: 'bumietianzun', scale: 2.80, rot: 1.6, show: true },
         { id: 'sanquan',    x: 206,  y: 108, dir: -1, spr: 'hermit',      scale: 2.30, show: false },
-        { id: 'chongwang',  x: 54,   y: 118, dir: 1,  spr: 'shijin',      scale: 2.60, show: true }
+        { id: 'chongwang',  x: 54,   y: 118, dir: 1,  spr: 'shijin',      scale: 2.95, show: true }
       ],
       steps: [
         { t: 'fade', from: 1, to: 0, dur: 0.9, label: '冥河 · 劫散' },
@@ -6143,7 +6143,7 @@
       zones: TDG_ZONES,
       actors: [
         { id: 'hanli',  x: -170, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
-        { id: 'bingpo', x: 46,   y: 112, dir: -1, spr: 'nvxiu',  scale: 2.35, show: false },
+        { id: 'bingpo', x: 46,   y: 112, dir: -1, spr: 'nvxiu',  scale: 2.60, show: false },
         { id: 'kui1',   x: -60,  y: 116, dir: -1, spr: 'guixiu', scale: 2.60, show: false },
         { id: 'kui2',   x: 148,  y: 112, dir: -1, spr: 'guixiu', scale: 2.70, show: false }
       ],
@@ -6420,7 +6420,7 @@
       zones: XS_ZONES,
       actors: [
         { id: 'hanli', x: -170, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
-        { id: 'yundan', x: 30,  y: 112, dir: -1, spr: 'hermit', scale: 2.35, show: false },
+        { id: 'yundan', x: 30,  y: 112, dir: -1, spr: 'hermit', scale: 2.60, show: false },
         { id: 'yueshu', x: 92,  y: 110, dir: -1, spr: 'nvxiu',  scale: 2.30, show: false }
       ],
       steps: [
@@ -6700,7 +6700,7 @@
         { id: 'hanli',  x: -170, y: 118, dir: 1,  spr: 'hanli',         scale: 2.30, show: true },
         { id: 'jin',    x: 120,  y: 112, dir: -1, spr: 'hermit',        scale: 2.40, show: false },
         { id: 'xiang',  x: 40,   y: 110, dir: -1, spr: 'beast4big',    scale: 3.30, show: false },
-        { id: 'seng',   x: 40,   y: 112, dir: -1, spr: 'mo',            scale: 2.35, show: false }
+        { id: 'seng',   x: 40,   y: 112, dir: -1, spr: 'mo',            scale: 2.60, show: false }
       ],
       steps: [
         { t: 'fade', from: 1, to: 0, dur: 0.9, label: '禁制山林' },
@@ -6940,7 +6940,7 @@
       zones: SS2_ZONES,
       actors: [
         { id: 'hanli',  x: -170, y: 118, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
-        { id: 'shizhe', x: 60,   y: 112, dir: -1, spr: 'hermit', scale: 2.35, show: false }
+        { id: 'shizhe', x: 60,   y: 112, dir: -1, spr: 'hermit', scale: 2.60, show: false }
       ],
       steps: [
         { t: 'fade', from: 1, to: 0, dur: 0.9, label: '荒原 · 尸首旁' },
@@ -7248,7 +7248,7 @@
       zones: LY2_ZONES,
       actors: [
         { id: 'hanli', x: -150, y: 120, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
-        { id: 'hufa',  x: 200,  y: 106, dir: -1, spr: 'guard', scale: 2.35, show: false }
+        { id: 'hufa',  x: 200,  y: 106, dir: -1, spr: 'guard', scale: 2.60, show: false }
       ],
       steps: [
         { t: 'fade', from: 1, to: 0, dur: 0.9, label: '典籍到手' },
@@ -8446,7 +8446,7 @@
         { id: 'hanli',  x: -170, y: 132, dir: 1,  spr: 'hanli',    scale: 2.30, show: true },
         { id: 'xiaobai', x: -240, y: 110, dir: 1, spr: 'shusheng', scale: 2.20, show: true },
         { id: 'jintong', x: -100, y: 152, dir: 1, spr: 'jintongzi', scale: 2.10, show: true },
-        { id: 'miaofa', x: 200,  y: 20,  dir: -1, spr: 'lufuren',  scale: 2.35, show: false }
+        { id: 'miaofa', x: 200,  y: 20,  dir: -1, spr: 'lufuren',  scale: 2.60, show: false }
       ],
       steps: [
         { t: 'fade', from: 1, to: 0, dur: 1.3, label: '冰封百里' },
@@ -9304,7 +9304,7 @@
       actors: [
         { id: 'hanli', x: 0,   y: 20,  dir: 1,  spr: 'hanli',     scale: 2.30, show: true },
         { id: 'chen',  x: 65,  y: 20,  dir: 1,  spr: 'chenruyan', scale: 2.10, show: false },
-        { id: 'luxiong', x: 175, y: 10, dir: -1, spr: 'luxiong', scale: 2.50, show: false }
+        { id: 'luxiong', x: 175, y: 10, dir: -1, spr: 'luxiong', scale: 2.80, show: false }
       ],
       steps: [
         { t: 'weather', kind: 'mist', speed: 0.85, label: '林间暮霭' },
@@ -9339,7 +9339,7 @@
       actors: [
         { id: 'hanli', x: 0,   y: 20,  dir: 1,  spr: 'hanli',     scale: 2.30, show: true },
         { id: 'chen',  x: 65,  y: 20,  dir: 1,  spr: 'chenruyan', scale: 2.10, show: false },
-        { id: 'luxiong', x: 175, y: 10, dir: -1, spr: 'luxiong', scale: 2.50, show: false }
+        { id: 'luxiong', x: 175, y: 10, dir: -1, spr: 'luxiong', scale: 2.80, show: false }
       ],
       steps: [
         { t: 'weather', kind: 'clear', speed: 1, label: '岔道已静' },
@@ -10503,7 +10503,7 @@
       ],
       actors: [
         { id: 'hanli', x: 1180, y: 30,  dir: 1,  spr: 'hanli',     scale: 2.05, show: true },
-        { id: 'lihua', x: 2264, y: 186, dir: -1, spr: 'lihuayuan', scale: 2.35, show: false }
+        { id: 'lihua', x: 2264, y: 186, dir: -1, spr: 'lihuayuan', scale: 2.60, show: false }
       ],
       steps: [
         { t: 'weather', kind: 'clear', speed: 1, label: '屋里只剩余温' },
@@ -10562,7 +10562,7 @@
       ],
       actors: [
         { id: 'hanli', x: 1180, y: 30,  dir: 1,  spr: 'hanli',     scale: 2.05, show: true },
-        { id: 'lihua', x: 2264, y: 186, dir: -1, spr: 'lihuayuan', scale: 2.35, show: false }
+        { id: 'lihua', x: 2264, y: 186, dir: -1, spr: 'lihuayuan', scale: 2.60, show: false }
       ],
       steps: [
         { t: 'cam', dx: 1300, dy: -50, dur: 0.2, label: '镜头交到十九号石屋' },
@@ -11735,7 +11735,7 @@
         { id: 'xuangu', x: 1620, y: 96, dir: 1, spr: 'xuangu', scale: 2.30, show: false },
         { id: 'qingyi', x: 1876, y: 104, dir: -1, spr: 'qingyi', scale: 2.20, show: false },
         { id: 'wenfuren', x: 1948, y: 100, dir: -1, spr: 'yanruyan', scale: 2.15, show: false },
-        { id: 'manhuzi', x: 1586, y: 92, dir: 1, spr: 'mo2', scale: 2.35, show: false },
+        { id: 'manhuzi', x: 1586, y: 92, dir: 1, spr: 'mo2', scale: 2.60, show: false },
         { id: 'sanxiu1', x: 1660, y: 86, dir: 1, spr: 'daoshi', scale: 2.00, show: false },
         { id: 'sanxiu2', x: 2004, y: 84, dir: -1, spr: 'shusheng', scale: 1.95, show: false },
         // 场四：极阴祖师（附身乌丑）+ 星宫两位执法长老
@@ -12141,7 +12141,7 @@
         { kind: 'sealglow', x: 560, y: -378, w: 480, h: 900, on: 0, name: '洞府隐秘禁制' }
       ],
       actors: [
-        { id: 'hanli', x: -60, y: 110, dir: 1, spr: 'hanli', scale: 3.00, show: true },
+        { id: 'hanli', x: -60, y: 110, dir: 1, spr: 'hanli', scale: 3.40, show: true },
         { id: 'yuer', x: 40, y: 110, dir: -1, spr: 'nvxiu', scale: 2.72, show: true },
         { id: 'nangongwan', x: 700, y: 110, dir: 1, spr: 'nangongwan', scale: 3.00, show: false },
         { id: 'yanyue', x: 1120, y: 110, dir: -1, spr: 'yanyue', scale: 2.92, show: false },
@@ -12321,8 +12321,8 @@
         { kind: 'mist', x: -420, y: 60, w: 820, h: 130, tint: '210,214,200', a: 0.26, name: '晨雾' }
       ],
       actors: [
-        { id: 'hanli', x: 830, y: 110, dir: -1, spr: 'hanli', scale: 3.00, show: true },
-        { id: 'nangongwan', x: 690, y: 110, dir: 1, spr: 'nangongwan', scale: 3.00, show: true },
+        { id: 'hanli', x: 830, y: 110, dir: -1, spr: 'hanli', scale: 3.40, show: true },
+        { id: 'nangongwan', x: 690, y: 110, dir: 1, spr: 'nangongwan', scale: 3.40, show: true },
         { id: 'yanyue', x: 960, y: 110, dir: -1, spr: 'yanyue', scale: 2.92, show: true },
         { id: 'fox', x: 780, y: 132, dir: -1, spr: 'yinyuepet', scale: 2.00, show: false }
       ],
@@ -12403,6 +12403,179 @@
     // 四屏一条带：山顶雾海 cam 0 → 荒野追逐 940 → 荒山山沟 1740 → 山腹石室 2340。
     // 一坑（yelang_out 踩过）：outro 的 P.cam 从 0 起，每条换屏都要自己写 cam，
     // 少写一条，后面整场都演在第一屏。
+    // ── 黄龙山进图（ch729《黄龙山》~ch732《火灵化蛟》）──────────────────
+    // 这张图原来**根本没有 intro** —— 点进黄龙山直接开打，一句交代都没有；
+    // 而它后面接的 huanglong_out（132 拍四屏）是从「已经夺了青铜古灯」讲起的。
+    // 中间那段因果（人怎么来的、守将怎么看待这位「新进同道」、法士为什么敢压上来）
+    // 一直是空的。这一段只补开场，收在拜火部叫阵、马长老先出 —— 正好接上战斗，
+    // 也不重演 outro 已经演过的斗法与夺灯。
+    //
+    // 三屏口径（屏幕位 = 世界 x + 240 − cam.dx）：
+    //   场一 大阵外，cam 0，理论可见 x −240~240 —— 直接沿用 huanglong_out 场一的
+    //        实测坐标（ground/inkbg/house/mist 一整套），两段同在这块地上，
+    //        玩家进图那一屏和收场那一屏是同一片绿雾海，接得上；
+    //   场二 大厅，cam 940，可见 x 700~1180；
+    //   场三 雾海外，cam 1740，可见 x 1500~1980。
+    huanglong: {
+      canon: '原著第五卷·黄龙山（第729章《黄龙山》：秃眉大汉陆姓修士独守黄龙山、'
+        + '传音符红光入厅、卜驼子重伤、溃败修士与追兵将到、三人日夜兼程先走一步、'
+        + '绿雾裂开通道、清虚门冲云子与黄枫谷慕容兄弟、化刀坞李姓女修出迎、'
+        + '韩立问「聂道友还好吧」而慕容兄弟想不起旧识、马姓老者是浩然阁元婴修士；'
+        + '第730章《昔日缨宁》：小半日溃兵就到、马姓老者包揽接应、慕容兄弟雷系法术；'
+        + '第731章《紫罗极火》：「哦，原来是新进的同道啊」后面上闪过一丝失望、'
+        + '天台谷已破、法士携皮糙肉厚身披战甲且加禁法的上古巨兽、一旦闯入大阵破阵只是迟早、'
+        + '谷双蒲提议五名元婴一齐出手、卜云鹤说还有一名黑袍的陌生法士气息诡异、'
+        + '战鼓声如晴天雷鸣、七道遁光出阵；第732章《火灵化蛟》：'
+        + '拜火部大上师窟耀化火球停在五六十丈外、一句「一对一，生死各由天定」、'
+        + '马姓老者化白光先出。本段未补写原著之外的情节：'
+        + '「陆泓」之名为原著未具名处所补，慕容兄弟与李缨宁只到出迎、点到即止）',
+      title: '黄龙山 · 入阵',
+      opaque: '#241d1a',
+      tone: 'none',
+      zones: [
+        // ── 场一 · 大阵外（与 huanglong_out 场一同坐标，同一片雾海）──
+        // 这一屏的顺序是一坑一坑试出来的：
+        // ① 地面 dim 0.58 时整屏是一张灰绿土坡，雾只是几条贴地的横纹 —— 压到 0.30 才让雾浮在暗处；
+        // ② house 排在 mist 之前时被雾整个糊住，画面上是两块半透明板 + 一条竖直硬边 ——
+        //    **数组序就是绘制序**，楼阁必须排在雾之后才是实体剪影；
+        // ③ 雾的 w 给到 520~560，左右淡出全在画框外，读成一条两端切齐的绿横带。w 压 400~420。
+        { kind: 'ground',  x: -420, y: -378, w: 1000, h: 900, lit: 1, speed: 0.98, grass: false, dim: 0.54, name: '黄龙山外石坡' },
+        { kind: 'inkbg',   x: -420, y: -378, w: 1000, h: 340, mode: 'night', blend: '40,46,38', name: '大阵外的天' },
+        { kind: 'mist',    x: -200, y: -70,  w: 400, h: 108, tint: '96,150,96',  a: 0.30, name: '绿雾海·远' },
+        { kind: 'mist',    x: -20,  y: 10,   w: 430, h: 104, tint: '104,164,104', a: 0.26, name: '绿雾海·中' },
+        // 「通道」不硬画：挡在正中的那片雾浓一点，剧本那一拍把它的 a 推下来，
+        // 雾就是「一阵翻滚后裂开」。合拢时再推回去 —— 这一进一出，比画一条发光的路实在。
+        { kind: 'mist',    x: -180, y: 96,   w: 400, h: 100, tint: '110,170,108', a: 0.36, name: '阵门雾' },
+        { kind: 'house',   x: -330, y: -150, w: 196, h: 208, block: true, fill: 'rgba(38,32,28,1)', roof: 'rgba(22,17,15,1)', name: '山顶楼阁·左' },
+        // 雾要贴着地平线翻，不能一路铺到脚下：五片从 y −60 铺到 330 的那一版，整屏下半染成
+        // 一片绿褐色的「草地」，雾海一个都看不出来（mist 是半透明加色，压在地面上就是染地）。
+        // 现在只留地平线附近的四层，最下一条压到 0.12 收尾。
+
+        { kind: 'rock',    x: -306, y: 132,  w: 82,  h: 44, name: '台边碎石·左' },
+        { kind: 'rock',    x: 214,  y: 158,  w: 68,  h: 36, name: '台边碎石·右' },
+
+        // ── 场二 · 琼台楼阁 · 大厅 ──
+        // 用 hall 而不是「wall + rockfloor」：这一间是砌起来的楼阁，不是掏出来的石屋，
+        // 顶梁、两对厅柱、侧门、青石地是它唯一的尺度参照（zhuji_out 掌事厅的
+        // wall+rockfloor 配方在暖调里会连成一面大砖墙，实拍里地面还透出底图树影）。
+        { kind: 'hall',    x: 520,  y: -378, w: 1000, h: 900, floorFrac: 0.52, doorX: 0.545, lit: 0.94, speed: 0.96, name: '黄龙山大厅' },
+        { kind: 'table',   x: 1064, y: 150,  w: 96,   h: 30,  block: true, name: '厅中长案' },
+        { kind: 'candle',  x: 1092, y: 122,  w: 44,   h: 24,  name: '案上残烛' },
+        { kind: 'mist',    x: 780,  y: 30,   w: 460,  h: 180, tint: '128,102,64', a: 0.10, name: '烛下暖光' },
+
+        // ── 场三 · 雾海外 · 对阵 ──
+        { kind: 'ground',  x: 1420, y: -378, w: 1000, h: 900, lit: 1, speed: 0.96, grass: false, dim: 0.56, name: '雾海外土坡' },
+        { kind: 'inkbg',   x: 1420, y: -378, w: 1000, h: 320, mode: 'night', blend: '78,74,62', name: '雾海外的天' },
+        { kind: 'mist',    x: 1500, y: 208,  w: 520, h: 104, tint: '100,158,100', a: 0.16, name: '阵外绿雾·近' },
+        { kind: 'mist',    x: 1640, y: -40,  w: 500, h: 96,  tint: '92,146,92',  a: 0.13, name: '阵外绿雾·远' },
+        // 法士大军的灵光：三点暖光，摆到远处缩小 —— 一团一团的光，比画一排人像更像「黑压压一片」。
+        { kind: 'spiritburst', x: 1752, y: -150, w: 46, h: 46, a: 0.40, tint: '236,168,96',  name: '法士灵光·一' },
+        { kind: 'spiritburst', x: 1826, y: -176, w: 40, h: 40, a: 0.32, tint: '236,150,88',  name: '法士灵光·二' },
+        { kind: 'spiritburst', x: 1934, y: -134, w: 52, h: 52, a: 0.36, tint: '224,140,84',  name: '法士灵光·三' },
+        { kind: 'spiritburst', x: 1706, y: -218, w: 34, h: 34, a: 0.22, tint: '214,226,238', name: '法士灵光·四' },
+        { kind: 'spiritburst', x: 1790, y: -246, w: 32, h: 32, a: 0.20, tint: '214,226,238', name: '法士灵光·五' },
+        { kind: 'spiritburst', x: 1872, y: -224, w: 36, h: 36, a: 0.24, tint: '232,176,108', name: '法士灵光·六' },
+        { kind: 'spiritburst', x: 1952, y: -250, w: 34, h: 34, a: 0.22, tint: '214,226,238', name: '法士灵光·七' },
+        { kind: 'spiritburst', x: 2012, y: -204, w: 30, h: 30, a: 0.18, tint: '232,176,108', name: '法士灵光·八' }
+      ],
+      actors: [
+        // 场一：屏幕位 = x + 240
+        // y 110 是「山顶全景」的站位（人是画面中央的一个小点，下半屏全是空地面）。
+        // 这一屏是三人刚到阵外，要近景：往画面前压到 250 上下、放大到 3.0~4.2，
+        // 人才站在坡上、雾在身后翻。
+        { id: 'hanli',  x: -110, y: 190, dir: 1,  spr: 'hanli',    scale: 4.20, show: true },
+        { id: 'ma',     x: -30,  y: 194, dir: 1,  spr: 'rushishu', scale: 3.50, show: true },
+        { id: 'gu',     x: -190, y: 194, dir: 1,  spr: 'luosaihu', scale: 3.50, show: true },
+        { id: 'chong',  x: 40,   y: 198, dir: -1, spr: 'daoshi',   scale: 3.30, show: false },
+        { id: 'mu1',    x: 100,  y: 202, dir: -1, spr: 'daoshi',   scale: 3.00, show: false },
+        { id: 'mu2',    x: 136,  y: 202, dir: -1, spr: 'daoshi',   scale: 3.00, show: false },
+        // 场二、场三各一组（同一段里换屏只能挪人，不能换精灵，所以按屏分开建）
+        { id: 'hanli2', x: 800,  y: 196, dir: 1,  spr: 'hanli',    scale: 2.80, show: false },
+        { id: 'ma2',    x: 882,  y: 200, dir: 1,  spr: 'rushishu', scale: 2.55, show: false },
+        { id: 'gu2',    x: 742,  y: 200, dir: 1,  spr: 'luosaihu', scale: 2.55, show: false },
+        { id: 'luo',    x: 1046, y: 192, dir: -1, spr: 'luohong',  scale: 3.05, show: false },
+        { id: 'chong2', x: 960,  y: 202, dir: -1, spr: 'daoshi',   scale: 2.30, show: false },
+        { id: 'hanli3', x: 1566, y: 164, dir: 1,  spr: 'hanli',    scale: 3.20, show: false },
+        { id: 'ma3',    x: 1688, y: 168, dir: 1,  spr: 'rushishu', scale: 2.80, show: false },
+        { id: 'kuyao',  x: 1900, y: 162, dir: -1, spr: 'rehuo',    scale: 3.10, show: false }
+      ],
+      steps: [
+        // ── 场一 · 大阵外 ──
+        { t: 'weather', kind: 'clear', speed: 1, label: '雾海无风' },
+        { t: 'cam', dx: 0, dy: 0, dur: 0.2, label: '镜头在大阵外' },
+        { t: 'fade', from: 1, to: 0, dur: 0.85, label: '虞国离州 · 黄龙山外' },
+        { t: 'say', li: [0], label: '大半个月后，虞国离州' },
+        { t: 'say', li: [1], label: '方圆数十里全是绿雾' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立倒背双手看着雾海' },
+        { t: 'say', li: [2], label: '韩某是落云宗长老' },
+        { t: 'say', li: [3], label: '日夜兼程，赶在大军之前' },
+        { t: 'say', li: [4], label: '一座大阵，一片雾海' },
+        { t: 'say', li: [5], label: '绿雾裂开一条通道' },
+        { t: 'zone', name: '阵门雾', a: 0.05, label: '阵门雾让开' },
+        { t: 'actor', who: 'mu1', show: true, label: '两道惊虹先到' },
+        { t: 'actor', who: 'mu2', show: true, label: '一模一样的一对兄弟' },
+        { t: 'actor', who: 'chong', show: true, label: '冲云子走在最前' },
+        { t: 'say', li: [6], label: '四道惊虹从通道深处射出' },
+        { t: 'say', li: [7], label: '晚辈清虚门冲云子' },
+        { t: 'act', who: 'mu1', anim: 'bow', dir: -1, dur: 0.8, label: '慕容兄弟抱手' },
+        { t: 'say', li: [8], label: '聂道友还好吧' },
+        { t: 'say', li: [9], label: '先惊后疑，到底没想起来' },
+        { t: 'say', li: [10], label: '通道在身后合拢' },
+        { t: 'zone', name: '阵门雾', a: 0.26, label: '绿雾重新弥合' },
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '入阵' },
+
+        // ── 场二 · 大厅 ──
+        { t: 'cam', dx: 940, dy: 0, dur: 0.2, label: '镜头交到大厅' },
+        { t: 'actor', who: 'hanli', show: false, label: '场一的人退下' },
+        { t: 'actor', who: 'ma',    show: false, label: '马长老退下' },
+        { t: 'actor', who: 'gu',    show: false, label: '谷双蒲退下' },
+        { t: 'actor', who: 'chong', show: false, label: '冲云子退下' },
+        { t: 'actor', who: 'mu1',   show: false, label: '慕容兄退下' },
+        { t: 'actor', who: 'mu2',   show: false, label: '慕容弟退下' },
+        { t: 'actor', who: 'hanli2', show: true, label: '韩立进厅' },
+        { t: 'actor', who: 'ma2',    show: true, label: '马长老随在侧后' },
+        { t: 'actor', who: 'gu2',    show: true, label: '谷双蒲落在最后' },
+        { t: 'actor', who: 'luo',    show: true, label: '秃眉大汉迎上来' },
+        { t: 'actor', who: 'chong2', show: true, label: '冲云子随在末位' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '琼台楼阁 · 大厅' },
+        { t: 'walk', who: 'hanli2', to: [846, 196], speed: 40, dur: 1.2, label: '韩立上前两步' },
+        { t: 'say', li: [11], label: '厅里迎上来一个四十余岁的秃眉大汉' },
+        { t: 'say', li: [12], label: '马兄、谷道友' },
+        { t: 'say', li: [13], label: '韩道友，近几年才凝的元婴' },
+        { t: 'say', li: [14], label: '哦，原来是新进的同道啊' },
+        { t: 'say', li: [15], label: '那一丝失望，一闪就收了' },
+        { t: 'say', li: [16], label: '新进的。这三个字值不了几斤信任' },
+        { t: 'say', li: [17], label: '天台谷已经破了' },
+        { t: 'say', li: [18], label: '皮糙肉厚、身披战甲，还加了禁法' },
+        { t: 'say', li: [19], label: '一旦闯进大阵，破阵只是迟早' },
+        { t: 'say', li: [20], label: '元婴修为、法宝全力一击，也只是伤到' },
+        { t: 'say', li: [21], label: '趁他们没站稳，五个元婴一齐出手' },
+        { t: 'say', li: [22], label: '还有一个黑袍的，气息诡异得很' },
+        { t: 'say', li: [23], label: '一阵战鼓从远处压过来' },
+        { t: 'say', li: [24], label: '前脚回来，后脚就到' },
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '众人出厅' },
+
+        // ── 场三 · 雾海外 ──
+        { t: 'cam', dx: 1740, dy: 0, dur: 0.2, label: '镜头交到雾海外' },
+        { t: 'actor', who: 'hanli2', show: false, label: '厅里的人撤下' },
+        { t: 'actor', who: 'ma2',    show: false, label: '马长老撤下' },
+        { t: 'actor', who: 'gu2',    show: false, label: '谷双蒲撤下' },
+        { t: 'actor', who: 'luo',    show: false, label: '陆泓撤下' },
+        { t: 'actor', who: 'hanli3', show: true, label: '韩立立在阵外' },
+        { t: 'actor', who: 'ma3',    show: true, label: '马长老在他身侧' },
+        { t: 'fade', from: 1, to: 0, dur: 0.6, label: '雾海外 · 法士列阵' },
+        { t: 'say', li: [25], label: '黑压压的法士列在高空' },
+        { t: 'say', li: [26], label: '一人火蛇缠身，一人瘦如竹竿，一人黑袍罩体' },
+        { t: 'actor', who: 'kuyao', show: true, label: '那团火球压下来' },
+        { t: 'say', li: [27], label: '火光一闪，火球停在五六十丈外' },
+        { t: 'say', li: [28], label: '在下拜火部大上师窟耀' },
+        { t: 'walk', who: 'ma3', to: [1734, 168], speed: 40, dur: 1.0, label: '马长老前出一步' },
+        { t: 'act', who: 'ma3', anim: 'lift', dir: 1, dur: 0.7, label: '马长老抢先起身' },
+        { t: 'say', li: [29], label: '马长老化成一道白光' },
+        { t: 'say', li: [30], label: '那只火蟒，不是灵兽' },
+        { t: 'fade', from: 0, to: 1, dur: 0.55, label: '收场，接战' }
+      ]
+    },
     huanglong_out: {
       canon: '原著第五卷·黄龙山（第746章：银月以紫铖兜夺青铜古灯 / 马长老断臂报信「慕兰人的神师来了，'
         + '陆道友已被灭杀」/ 仲神师银手抓走紫铖兜、隔十余丈虚空一击重创银月 / 韩立风雷翅雷遁救人、'
@@ -12930,12 +13103,12 @@
         { id: 'hanli', x: -40, y: 112, dir: 1, spr: 'hanli', scale: 2.30, show: true },
         { id: 'zhiyang', x: -150, y: 110, dir: 1, spr: 'zhiyang', scale: 2.55, show: true },
         { id: 'guard', x: 60, y: 112, dir: -1, spr: 'guard', scale: 2.20, show: true },
-        { id: 'mo2', x: 930, y: 110, dir: -1, spr: 'mo2', scale: 2.50, show: false },
+        { id: 'mo2', x: 930, y: 110, dir: -1, spr: 'mo2', scale: 2.80, show: false },
         { id: 'guixiu', x: 1740, y: 110, dir: -1, spr: 'guixiu', scale: 2.40, show: false },
         { id: 'lufuren', x: 2280, y: 110, dir: -1, spr: 'lufuren', scale: 2.60, show: false },
         { id: 'tongjia1', x: 2360, y: 110, dir: -1, spr: 'tongjia', scale: 2.70, show: false },
         { id: 'tongjia2', x: 2400, y: 108, dir: -1, spr: 'tongjia', scale: 2.70, show: false },
-        { id: 'leshanshi', x: 2520, y: 110, dir: 1, spr: 'leshanshi', scale: 2.50, show: false },
+        { id: 'leshanshi', x: 2520, y: 110, dir: 1, spr: 'leshanshi', scale: 2.80, show: false },
         { id: 'shengqin', x: 2470, y: -190, dir: 1, spr: 'shengqin', scale: 3.20, show: false }
       ],
       steps: [
@@ -13300,7 +13473,7 @@
         { id: 'hanli', x: -110, y: 112, dir: 1, spr: 'hanli', scale: 2.30, show: true },
         { id: 'yinluo4', x: 165, y: -20, dir: -1, spr: 'mo', scale: 2.55, show: true,
           prop: { n: 'jade', hand: 1, s: 1 } },
-        { id: 'guixiu1', x: 224, y: 62, dir: -1, spr: 'guixiu', scale: 2.35, show: false, ghost: true },
+        { id: 'guixiu1', x: 224, y: 62, dir: -1, spr: 'guixiu', scale: 2.60, show: false, ghost: true },
         { id: 'guixiu2', x: 206, y: 150, dir: -1, spr: 'guixiu', scale: 2.25, show: false, ghost: true }
       ],
       steps: [
@@ -13840,7 +14013,7 @@
         { kind: 'mist', x: 552, y: 180, w: 620, h: 900, tint: '44,54,66', a: 0.88, name: '下层云海' }
       ],
       actors: [
-        { id: 'hanli', x: -150, y: 118, dir: 1, spr: 'hanli', scale: 3.00, show: true },
+        { id: 'hanli', x: -150, y: 118, dir: 1, spr: 'hanli', scale: 3.40, show: true },
         { id: 'g1', x: 152, y: 58, dir: -1, spr: 'bandit', scale: 2.75, show: true },
         { id: 'g2', x: 108, y: 222, dir: -1, spr: 'bandit', scale: 2.70, show: true },
         // 空中四人（x 已落在第二 band 内，地面镜头下在画面外）

@@ -249,6 +249,12 @@ const shots = [
   ['zhuji_out_lock_lv', '石门没有开', 0.45, 'zt-locklv'],
   ['zhuji_out_lock', '再来冲这一关', 0.45, 'zt-lock'],
   ['zhuji_out_fail', '火光散尽', 0.42, 'zt-fail'],
+  // 黄龙山进图（ch729~732）：大阵外 → 通道 → 出迎 → 大厅 → 雾海外 → 叫阵
+  ['huanglong', '方圆数十里全是绿雾', 0.45, 'hl-fog'],
+  ['huanglong', '晚辈清虚门冲云子', 0.45, 'hl-meet'],
+  ['huanglong', '哦，原来是新进的同道啊', 0.45, 'hl-hall'],
+  ['huanglong', '黑压压的法士列在高空', 0.45, 'hl-array'],
+  ['huanglong', '在下拜火部大上师窟耀', 0.45, 'hl-drum'],
 ];
 
 const b = await chromium.launch({ channel: 'chrome' });

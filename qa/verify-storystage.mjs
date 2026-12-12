@@ -73,7 +73,7 @@ vm.runInNewContext(fs.readFileSync(join(root, 'js', 'maps.js'), 'utf8'), sandbox
   // 从 late.js / late2.js 里按 [ ] 配平切出数组字面量（跳过单引号字符串里的括号）。
   // 每加一段后期台词就把它加到这个清单里 —— 漏一个，对应的段在沙箱里就是空的，
   // 断言会报「stories.xxx 为空」，看起来像台词没写。
-  const CUT_KEYS = ['lin', 'lin_out', 'zhuji', 'zhuji_out', 'zhuji_out_ready', 'zhuji_out_ask', 'zhuji_out_lock', 'zhuji_out_lock_lv', 'zhuji_out_fail', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'mulan_out', 'bianjie', 'bianjie_out'];
+  const CUT_KEYS = ['lin', 'lin_out', 'zhuji', 'zhuji_out', 'zhuji_out_ready', 'zhuji_out_ask', 'zhuji_out_lock', 'zhuji_out_lock_lv', 'zhuji_out_fail', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong', 'huanglong_out', 'mulan_out', 'bianjie', 'bianjie_out'];
   const CUT_SRC = [join(root, 'js', 'late.js'), join(root, 'js', 'late2.js')];
   for (const file of CUT_SRC) {
     const src = fs.readFileSync(file, 'utf8');
@@ -102,7 +102,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['linxiong', 'lin_out', 'qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'zhuji_out', 'zhuji_out_ready', 'zhuji_out_ask', 'zhuji_out_lock', 'zhuji_out_lock_lv', 'zhuji_out_fail', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'mulan_out', 'bianjie']) {
+for (const id of ['linxiong', 'lin_out', 'huanglong', 'qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'zhuji_out', 'zhuji_out_ready', 'zhuji_out_ask', 'zhuji_out_lock', 'zhuji_out_lock_lv', 'zhuji_out_fail', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'mulan_out', 'bianjie']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -1269,6 +1269,53 @@ for (const id of ['linxiong', 'lin_out', 'qixuan', 'houshan', 'chuisui', 'mishi'
       ok(!/慕兰/.test(mlTxt),
          '天澜草原段不写「慕兰」——这片草原已经是突兀人的（ch880）', null);
     }
+  } else if (id === 'huanglong') {
+    // 进图：ch729《黄龙山》~ ch732《火灵化蛟》。原来这张图连 intro 都没有。
+    const hlTxt = (stories[id] || []).map(x => x[1]).join('');
+    const hlWho = (stories[id] || []).map(x => x[0]).join('|');
+    const hlSpr = st.actors.map(a => a.spr).filter(Boolean);
+    ok(kinds.includes('hall'),
+       '大厅用 hall（顶梁 + 两对厅柱 + 侧门 + 青石地）—— 琼台楼阁是砌起来的，不是掏出来的石屋', kinds);
+    {
+      // 绿雾的判定按通道比大小，不按色值字面 —— 写死 1xx,1xx,1xx 会把 96,150,96 这种也算漏。
+      const hlGreen = st.zones.filter(z => {
+        if (z.kind !== 'mist') return false;
+        const t = String(z.tint || '').split(',').map(Number);
+        return t.length === 3 && t[1] > t[0] + 20 && t[1] > t[2] + 20;
+      });
+      ok(st.zones.filter(z => z.kind === 'mist').length >= 4 && hlGreen.length >= 3,
+         '绿雾海是这个场景的题眼，至少三片绿 tint 的 mist（一片一色块，整屏读成一块绿板）', hlGreen.map(z => z.name));
+    }
+    const hlDoor = st.steps.filter(s => s.t === 'zone' && s.name === '阵门雾').map(s => s.a);
+    ok(hlDoor.length >= 2 && hlDoor[0] < 0.1 && hlDoor[hlDoor.length - 1] > 0.2,
+       '通道要靠「阵门雾」的浓度一开一合 —— 只写「绿雾裂开一条通道」，实拍就是原地站着看雾', hlDoor);
+    ok(hlSpr.includes('luohong'),
+       '陆泓要有自己的精灵（秃眉大汉）—— 拿络腮胡老者顶，「秃眉」这个唯一的记忆点就没了', hlSpr);
+    ok(/新进的同道/.test(hlTxt) && /失望/.test(hlTxt),
+       '「哦，原来是新进的同道啊」+ 脸上一丝失望 —— 这一章最有人味的一笔（ch731）', null);
+    ok(/天台谷/.test(hlTxt) && /巨兽/.test(hlTxt) && /禁法/.test(hlTxt),
+       '天台谷已破、上古巨兽皮糙肉厚还加了禁法（ch731 的形势交代，战斗强度的由来）', null);
+    ok(/拜火部/.test(hlTxt) && /窟耀/.test(hlTxt) && /一对一/.test(hlTxt),
+       '拜火部大上师窟耀一句「一对一」叫阵（ch732 原话，也是这场追击战的开场）', null);
+    ok(hlWho.indexOf('陆泓') >= 0 && hlWho.indexOf('马长老') >= 0
+       && hlWho.indexOf('冲云子') >= 0 && hlWho.indexOf('窟耀') >= 0,
+       '四个具名角色各要有台词身份：陆泓 / 马长老 / 冲云子 / 窟耀', hlWho);
+    ok(!/仲神师/.test(hlTxt) && !/青铜古灯/.test(hlTxt) && !/血影遁/.test(hlTxt),
+       '进图不能提前抖 outro 的包袱：仲神师现身、夺青铜古灯、血影遁三遁都是 huanglong_out 的戏', null);
+    {
+      const cams = st.steps.filter(s => s.t === 'cam').map(s => s.dx);
+      ok(cams.indexOf(940) >= 0 && cams.indexOf(1740) >= 0,
+         '三屏各要自己写机位（大阵外 0 / 大厅 940 / 雾海外 1740）—— 不写就是对着世界 x −240~240 的一片空', cams);
+    }
+    {
+      // 接线：地图上真的有 intro 字段，否则铺了段玩家也看不到（lin 那一轮的老坑）。
+      const late2Src = fs.readFileSync(join(root, 'js', 'late2.js'), 'utf8');
+      const hlAt = late2Src.indexOf("id: 'huanglong'");
+      const hlNext = late2Src.indexOf("id: '", hlAt + 12);
+      const hlBlk = late2Src.slice(hlAt, hlNext > hlAt ? hlNext : hlAt + 2000);
+      ok(/intro: 'huanglong'/.test(hlBlk),
+         'huanglong 地图必须声明 intro: \'huanglong\' —— 这张图原来一句交代都没有，点进去直接开打', null);
+    }
   } else if (id === 'linxiong') {
     // 支线：洞府夜变（第二卷 ch231《惹祸上门》/ ch232《大衍诀》）。
     const lsTxt = (stories[SK[id]] || []).map(x => x[1]).join('');
@@ -1422,7 +1469,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'mulan_out', 'bianjie']) {
+for (const id of ['huanglong', 'qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'mulan_out', 'bianjie']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }
