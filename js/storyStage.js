@@ -1962,19 +1962,25 @@
 
   // 灵界·风元大陆 黑隐山脉：他在这片半岛住了百年，山腹里埋着一根金雷竹；
   // 玄天果实熟的那夜，血云从四面压来，血祭大阵要把玄天之宝唤走。
-  // 开场七句读 MAP_STORIES.heiyin，收尾五句读 heiyin_out。
+  // 开场七句读 MAP_STORIES.heiyin（台词 key），收尾五句读 heiyin_out。
+  //
+  // 布景按「黄昏山顶 + 山腹洞口」重排（2026-12-12）：早先两团 400×320 的 boulder
+  // 压在画幅正中，实拍就是两个占满屏的透明大圆球；石门未开 pale 时是一整块灰板。
+  // 山体收进画外两角只露一道边，门开 pale 才读成门；天上补 inkbg，否则上半屏是
+  // opaque 的土褐色，看不出「天色压低」。
   var HY_ZONES = [
-    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1060, speed: 0.95, name: '黑隐山坡' },
-    { kind: 'boulder',  x: -420, y: -250, w: 400,  h: 320,  seed: 5,  name: '黑隐山壁·左' },
-    { kind: 'boulder',  x: 40,   y: -260, w: 400,  h: 330,  seed: 12, name: '黑隐山壁·右' },
-    { kind: 'stoneDoor', x: -60, y: -120, w: 130,  h: 200,  name: '山腹洞府石门' },
-    { kind: 'array',    x: -150, y: 50,  w: 280,  h: 170,  lit: 0.12, name: '灵脉剑阵' },
-    { kind: 'stonelamp', x: -230, y: -40, w: 36,  h: 76,   name: '洞府石灯·左' },
-    { kind: 'stonelamp', x: 150,  y: -40, w: 36,  h: 76,   name: '洞府石灯·右' },
-    { kind: 'spiritburst', x: -140, y: -120, w: 300, h: 260, a: 0, hidden: true, name: '玄天果实光' },
-    { kind: 'mist',     x: -420, y: 60,  w: 1000, h: 190,  tint: '170,178,190', a: 0.10, name: '山岚' },
-    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0, hidden: true, top: '190,62,52', bot: '54,18,16', name: '血云' },
-    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1060, a: 0.16, top: '96,104,116', bot: '34,40,46', name: '山头压光' }
+    { kind: 'ground',   x: -420, y: -378, w: 1000, h: 1000, speed: 0.95, grass: false, dim: 0.55, name: '黑隐山坡' },
+    { kind: 'inkbg',    x: -420, y: -378, w: 1000, h: 300,  mode: 'dusk', blend: '52,58,50', name: '黑隐山脉的天' },
+    // 山腹不立门板：cliff / stoneDoor / boulder 在 480 宽里先后试过——cliff 是一条带排线的
+    // 灰板，stoneDoor 孤立在空地上是块碑，boulder 160×130 与地面同色，读成一块浮着的灰玻璃。
+    // 台词只给「山腹里埋着金雷竹」，地面那圈剑阵就是它；阻挡区挂在剑阵上（走上阵心＝撞阵）。
+    { kind: 'array',    x: -150, y: 50,  w: 280,  h: 170,  lit: 0.12, block: true, name: '灵脉剑阵' },
+    { kind: 'stonelamp', x: -220, y: 60,  w: 34,  h: 72,   name: '洞府石灯·左' },
+    { kind: 'stonelamp', x: 150,  y: 60,  w: 34,  h: 72,   name: '洞府石灯·右' },
+    { kind: 'spiritburst', x: -120, y: -140, w: 300, h: 260, a: 0, hidden: true, name: '玄天果实光' },
+    { kind: 'mist',     x: -220, y: 40,  w: 420,  h: 104,  tint: '160,168,178', a: 0.16, name: '山岚' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1000, a: 0, hidden: true, top: '190,62,52', bot: '54,18,16', name: '血云' },
+    { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 1000, a: 0.16, top: '96,104,116', bot: '34,40,46', name: '山头压光' }
   ];
 
   // 天南·云梦山 落云宗山门：云台石地、山门石柱、护宗旗。
@@ -4469,12 +4475,15 @@
         { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
       ]
     },
-    heiyin: {
+    // 键名必须是地图 id，不是台词 key。game.js 进图走 start(m.id, MAP_STORIES[m.intro])，
+    // STAGES 取的是第一个参数 m.id（fengyuan）；台词仍读 MAP_STORIES.heiyin。
+    // 早先这里叫 heiyin，两条链撞名看着像一对，实际进图永远取不到 —— 玩家只看到纯文字。
+    fengyuan: {
       canon: '原著灵界篇（黑隐山脉的风里有铁腥味，这片半岛他住了百年，山腹里埋着金雷竹；'
         + '种剑百年等的就是今日，储物袋里那枚棍状果实自行飞起，墨绿纹路一层层亮；'
         + '山外天色忽然压低，血云从四面聚来，云里翻着妖兽、异族、飞灵人的影子；'
         + '血云中央浮出一枚血色符文，照着果实顶门压下来）。'
-        + '开场七句直接读 MAP_STORIES.heiyin。',
+        + '开场七句读 MAP_STORIES.heiyin（台词 key），舞台键跟随地图 id fengyuan。',
       title: '黑隐山脉 · 玄天果实',
       opaque: '#5a6258',
       tone: 'day',
@@ -4489,8 +4498,9 @@
         { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '他往山腹看了一眼' },
         { t: 'say', li: [1], label: '种剑百年，等的就是今日' },
         { t: 'zone', name: '玄天果实光', show: true, a: 0.45, label: '果实自行飞起' },
-        { t: 'prop', x: 20, y: 40, n: 'ore', s: 2.2, label: '悬在半空的果实' },
+        { t: 'prop', x: 20, y: 40, n: 'fruit', s: 1.6, label: '悬在半空的果实' },
         { t: 'say', li: [2], label: '果皮上的墨绿纹路一层层亮起来' },
+        { t: 'walk', who: 'hanli', to: [-70, 118], speed: 46, dur: 1.1, label: '他朝果实走近一步' },
         { t: 'act', who: 'hanli', anim: 'point', dir: 1, dur: 0.9, label: '韩立抬手' },
         { t: 'say', li: [3], label: '绿液催了几百年' },
         { t: 'zone', name: '玄天果实光', a: 0.70, label: '果实的光压不住' },
@@ -4525,10 +4535,18 @@
         { t: 'zone', name: '血云', a: 0.18, label: '血雾还在飘' },
         { t: 'say', li: [0], label: '果实已不在原处' },
         { t: 'zone', name: '玄天果实光', show: false, label: '果实的光灭了' },
-        { t: 'prop', x: -20, y: 120, n: 'sword', s: 1.4, label: '巴掌长的小剑，剑身无光' },
+        { t: 'prop', x: -20, y: 120, n: 'sword', s: 2.0, label: '巴掌长的小剑，剑身无光' },
         { t: 'say', li: [1], label: '玄天斩灵剑，它自己认了主' },
-        { t: 'walk', who: 'hanli', to: [-40, 118], speed: 46, dur: 1.2, label: '他走过去' },
+        { t: 'walk', who: 'hanli', to: [-30, 118], speed: 58, dur: 1.3, label: '他走过去' },
+        // 落点再钉一次：walk 的位移靠逐帧插值，跳过台词时可能一帧都没跑（实拍三张都这样），
+        // 人会停在 -100 而剑在 -20 —— 「拾在掌心」拍出来是伸手够不着。真播放兜底也无害。
+        { t: 'actor', who: 'hanli', x: -30, y: 118, label: '在剑旁站定' },
         { t: 'act', who: 'hanli', anim: 'lift', dir: 1, dur: 1.0, label: '把小剑拾在掌心' },
+        // 拾起之后地上那把必须收走、改挂手上：实拍第一版「拾在掌心」这句，剑还躺在阵心 ——
+        // 人已经走到剑旁，画面里却有两把剑（地上一把、手里一把都没有）。
+        { t: 'prop', clear: true, label: '剑离了地' },
+        { t: 'prop', who: 'hanli', n: 'sword', hand: 1, s: 1.1, label: '剑收在掌心' },
+        { t: 'cam', dx: 10, dy: -6, dur: 1.0, label: '镜头收到掌心小剑' },
         { t: 'say', li: [2], label: '远处的血云还在聚' },
         { t: 'zone', name: '血云', a: 0.34, label: '更多影子从海里赶来' },
         { t: 'say', li: [3], label: '这剑一现世，灵界就没有我站的地方' },
@@ -21685,6 +21703,33 @@
       ctx.globalAlpha *= 0.62;
       ctx.strokeStyle = 'rgba(158,212,236,.85)';
       ctx.beginPath(); ctx.arc(3.6 + sway, -6, 8, 0, 6.283); ctx.stroke();
+    },
+    fruit: function (t) {           // 玄天果实：棍状果，墨绿纹路一层层亮（heiyin 进图的核心道具）
+      // 台词：「储物袋里那枚棍状的果实忽然自行飞起……果皮上的墨绿纹路一层层亮起来」。
+      // 原先这一段拿 ore 凑数，实拍就是半空飘着三块碎铁，读不出「果实」。
+      // 形要窄长（棍状），不能画成正圆珠；光从果皮里透出来，不围着它转。
+      var g2 = 0.5 + Math.abs(Math.sin(t * 1.5)) * 0.5;
+      var vy = -30, frx = 7, fry = 15;
+      ctx.globalAlpha *= 0.26 + g2 * 0.20;
+      var fg = ctx.createRadialGradient(0, vy, 2, 0, vy, 34);
+      fg.addColorStop(0, 'rgba(126,196,132,.90)');
+      fg.addColorStop(0.42, 'rgba(78,140,88,.34)');
+      fg.addColorStop(1, 'rgba(60,110,70,0)');
+      ctx.fillStyle = fg;
+      ctx.beginPath(); ctx.arc(0, vy, 34, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = 'rgba(30,46,34,.96)';
+      ctx.strokeStyle = 'rgba(150,204,152,.95)';
+      ctx.beginPath(); ctx.ellipse(0, vy, frx, fry, 0, 0, 6.283); ctx.fill(); ctx.stroke();
+      // 纹路一轮一轮往下走：三圈横弧的亮度错开相位，才像「一层层亮起来」
+      ctx.lineWidth = 1.2;
+      for (var fi = 0; fi < 3; fi++) {
+        var fk = (t * 0.7 + fi * 0.33) % 1;
+        ctx.globalAlpha = 0.30 + (1 - Math.abs(fk - 0.5) * 2) * 0.62;
+        ctx.strokeStyle = 'rgba(168,224,166,.95)';
+        var fyy = vy - fry * 0.5 + fry * 0.5 * fi;
+        ctx.beginPath(); ctx.ellipse(0, fyy, frx * 0.86, 2.2, 0, 0.15, 3.0); ctx.stroke();
+      }
     },
     ore: function (t, o) {          // 玄铁 / 寒铁：几块压手的黑铁；o.cold = 那块寒铁
       // 散修摊上不许明着摆的东西。黑铁在暖褐的摊布上要压出「沉」的感觉：

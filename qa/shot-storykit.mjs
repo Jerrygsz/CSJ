@@ -255,6 +255,22 @@ const shots = [
   ['huanglong', '哦，原来是新进的同道啊', 0.45, 'hl-hall'],
   ['huanglong', '黑压压的法士列在高空', 0.45, 'hl-array'],
   ['huanglong', '在下拜火部大上师窟耀', 0.45, 'hl-drum'],
+
+  // 黑隐山脉进图（ch1530~1535）：山头 → 玄天果实自行飞起 → 绿光 → 血云压顶 → 符文落。
+  // 这一段的舞台键是地图 id fengyuan（台词 key 才是 heiyin），实拍按地图走。
+  ['fengyuan', '风里有铁腥味', 0.45, 'fy-land'],
+  ['fengyuan', '悬在半空的果实', 0.45, 'fy-fruit'],
+  // 血云压顶与剑阵亮起在 say 连片区，skipStory 会连跳 7~11 拍，三张机位只能拍到同一帧
+  // 「韩立挡在果实前」；砍掉两张，只留 act 拍这一张当压顶画面。
+  ['fengyuan', '韩立挡在果实前', 0.45, 'fy-glow'],
+  ['fengyuan', '符文压到顶门', 0.45, 'fy-rune'],
+  // 黑隐山脉收场（果实化剑 · 空间裂缝）：不在进图流程里，脚本按 _out 结尾手动起。
+  // label 一律挑 say / act 拍：say 连片区会让 skipStory 连跳 7~11 拍，停在道具/zone 拍上
+  // 只会拍出下一拍的背影（first-pass 就抓到三张差一拍的）。
+  ['heiyin_out', '巴掌长的小剑，剑身无光', 0.45, 'fyo-sword'],
+  ['heiyin_out', '把小剑拾在掌心', 0.45, 'fyo-hand'],
+  ['heiyin_out', '远处的血云还在聚', 0.45, 'fyo-gone'],
+  ['heiyin_out', '他一步踏空', 0.45, 'fyo-rift'],
 ];
 
 const b = await chromium.launch({ channel: 'chrome' });
@@ -263,7 +279,7 @@ const allErrs = [];
 const ONLY = (process.env.ONLY || '').split(',').map(s => s.trim()).filter(Boolean);
 const picked = ONLY.length ? shots.filter(s => ONLY.some(k => s[3].indexOf(k) === 0)) : shots;
 // 剧目 id 与地图 id 不同名时（血色禁地 / 松林小溪 / 墨府小楼），进图要换成能承载它的那张
-const ENTER_MAP = { lin_out: 'linxiong', linxiong: 'linxiong', xuesestory: 'xuese', chuisui: 'houshan', wagang: 'tainan', mofu: 'jiayuan', xiaoxiang: 'jiayuan', duba: 'tainan', yaoyuan: 'yaoyuan',
+const ENTER_MAP = { lin_out: 'linxiong', linxiong: 'linxiong', heiyin_out: 'fengyuan', xuesestory: 'xuese', chuisui: 'houshan', wagang: 'tainan', mofu: 'jiayuan', xiaoxiang: 'jiayuan', duba: 'tainan', yaoyuan: 'yaoyuan',
   zhuji_out: 'zhuji', zhuji_out_ready: 'zhuji', zhuji_out_ask: 'zhuji', zhuji_out_lock: 'zhuji', zhuji_out_lock_lv: 'zhuji', zhuji_out_fail: 'zhuji' };
 // 收场分支不一定以 _out 结尾（zhuji 那六条是 _out / _out_ready / _out_ask / _out_lock …），
 // 不在进图流程里的段要单独列出来，进图之后手动起。
