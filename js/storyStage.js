@@ -2564,7 +2564,7 @@
         // scale 1.8 实拍只有二十来像素，两具尸体读成两只趴在地上的虫子 —— 放大到 3.2 才认得出人。
         { id: 'mo',       x: 56,  y: 72,  dir: -1, spr: 'mo',       scale: 3.20, show: true, rot: -1.44 },
         { id: 'quhun',    x: 156, y: 78,  dir: -1, spr: 'quhun',    scale: 3.40, show: true, rot: 1.40 },
-        { id: 'yuzitong', x: 30,  y: 4,   dir: 1,  spr: 'yuzitong', scale: 2.40, show: false, ghost: true }
+        { id: 'yuzitong', x: 66,  y: -34, dir: 1,  spr: 'yuzitong', scale: 2.00, show: false, ghost: true }
       ],
       steps: [
         { t: 'fade', from: 1, to: 0, dur: 0.9, label: '灯还亮着，人已经倒了' },
@@ -2574,7 +2574,7 @@
         { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.2, label: '韩立低头看那张脸' },
         { t: 'prop', x: 206, y: 128, n: 'mask', s: 2.6, label: '铁面具脱在地上' },
         { t: 'say', li: [1], label: '张铁，被人连魂魄一起抹了' },
-        { t: 'actor', who: 'yuzitong', show: true, x: 30, y: 4, dir: 1, label: '一缕残魂从眉心溢出来' },
+        { t: 'actor', who: 'yuzitong', show: true, x: 66, y: -34, dir: 1, label: '一缕残魂从眉心溢出来' },
         { t: 'act', who: 'yuzitong', anim: 'guard', dir: 1, dur: 1.0, label: '残魂想逃' },
         { t: 'say', li: [2], label: '七毒水泼在脸上，散了' },
         { t: 'prop', who: 'hanli', n: 'vial', hand: -1, s: 1.3, label: '手里那瓶七毒水' },
