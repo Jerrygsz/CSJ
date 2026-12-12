@@ -102,7 +102,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['linxiong', 'lin_out', 'huanglong', 'qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'zhuji_out', 'zhuji_out_ready', 'zhuji_out_ask', 'zhuji_out_lock', 'zhuji_out_lock_lv', 'zhuji_out_fail', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'fengyuan', 'heiyin_out', 'mulan_out', 'bianjie']) {
+for (const id of ['linxiong', 'lin_out', 'huanglong', 'qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'zhuji_out', 'zhuji_out_ready', 'zhuji_out_ask', 'zhuji_out_lock', 'zhuji_out_lock_lv', 'zhuji_out_fail', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'fengyuan', 'heiyin_out', 'mulan_out', 'bianjie', 'houtro', 'moutro', 'yooutro', 'xsoutro']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -209,11 +209,18 @@ for (const id of ['linxiong', 'lin_out', 'huanglong', 'qixuan', 'houshan', 'chui
     }
   } else if (id === 'xuesestory') {
     const spr = st.actors.map(a => a.spr);
-    ok(['xiangzhili','fengyue','zhongwu','yukun','songmeng','wuxuan'].every(x => spr.includes(x)),
-       '血色试炼 6 人全部上场（禁地三人 + 黄枫谷三师兄）', spr);
+    ok(['xiangzhili','fengyue','zhongwu'].every(x => spr.includes(x)),
+       '禁地试炼三人上场（绿波洞三师兄不在这半场）', spr);
     const show = st.steps.filter(s => s.t === 'actor' && s.show).map(s => s.who);
-    ok(['xiangzhili','fengyue','zhongwu'].every(x => show.indexOf(x) < show.indexOf('yukun')),
-       '禁地试炼者先出场，绿波洞同门收场才露面（时间线不倒错）', show);
+    ok(['xiangzhili','fengyue','zhongwu'].every(x => show.includes(x)),
+       '禁地试炼者三人依次露面', show);
+    // 收徒在出禁地之后（xsoutro），进图这半场不能提前演 —— 原先这里 yukun/songmeng/wuxuan
+    // 全上了场、li10/li11 还把「记名弟子」说完了，玩家进禁地前就被收了一次徒。
+    ok(!show.some(x => ['yukun','songmeng','wuxuan'].includes(x)),
+       '绿波洞三师兄不在进图段露面（原著收徒在出禁地之后）', show);
+    const xst = (stories.xuesestory || []).map(l => l[1]).join('');
+    ok(!/记名弟子|你叫什么名字/.test(xst),
+       '进图段不得把「收徒」提前说出口（收场 xsoutro 才收）', xst.slice(-46));
   } else if (id === 'chuisui') {
     const spr = st.actors.map(a => a.spr);
     ok(spr.includes('hanli') && spr.includes('lifeiyu'),
@@ -1470,7 +1477,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['huanglong', 'qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'fengyuan', 'heiyin_out', 'mulan_out', 'bianjie']) {
+for (const id of ['huanglong', 'qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'fengyuan', 'heiyin_out', 'mulan_out', 'bianjie', 'houtro', 'moutro', 'yooutro', 'xsoutro']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }
@@ -1556,6 +1563,38 @@ await page.evaluate(() => {
   ok(S.canPlay('heiyin_out') && stories.heiyin_out.length === 5,
      '收场能取到舞台：STAGES.heiyin_out 与 m.outro 同名，五句台词齐全', stories.heiyin_out && stories.heiyin_out.length);
   ok(!S.canPlay('heiyin'), '不留 heiyin 孤儿键（同名撞车会让后来人以为台词 key 就是舞台键）', null);
+}
+
+// 四条旧字段收场：houshan / mishi / yaoyuan / xuese 的地图数据里没有 outro，收场 key 由
+// game.js startOutro 的一串三元表达式兜出来（houtro / moutro / yooutro / xsoutro）。
+// 这条链一直只走 showLines —— 玩家打完看到的是结算底图上的纯文字。补上同名 STAGES 之后，
+// startOutro 里 stageOutro 那段会自动接过去，不需要再改 game.js。
+{
+  const S = sandbox.window.StoryStage;
+  for (const [k, mapId] of [['houtro', 'houshan'], ['moutro', 'mishi'], ['yooutro', 'yaoyuan'], ['xsoutro', 'xuese']]) {
+    ok(S.canPlay(k) && (stories[k] || []).length > 0,
+       '旧字段收场 ' + mapId + ' → ' + k + '：台词与舞台同名（缺一样就退回纯文字）',
+       { canPlay: S.canPlay(k), lines: (stories[k] || []).length });
+  }
+  ok(/m\.id === 'houshan' \? 'houtro'/.test(game) && /m\.id === 'xuese' \? 'xsoutro'/.test(game),
+     'startOutro 的旧字段取键还在（这里改名，上面四段就白铺）', null);
+  // 收场这几段最容易被做成「人站着、尸体没躺下」：站姿精灵不 rot 就只是被点暗。
+  ok(stages.houtro.actors.some(a => a.spr === 'wolf' && typeof a.rot === 'number'),
+     '后山收场：狼妖横躺（rot 缺了就是一匹站着的狼）',
+     stages.houtro.actors.map(a => ({ spr: a.spr, rot: a.rot })));
+  ok(stages.moutro.actors.some(a => a.spr === 'quhun' && typeof a.rot === 'number'),
+     '密室收场：铁奴软倒（rot 缺了就是一个笔直立着的傀儡）',
+     stages.moutro.actors.map(a => ({ spr: a.spr, rot: a.rot })));
+  ok(stages.moutro.steps.some(s => s.t === 'prop' && s.n === 'mask'),
+     '密室收场：那张脱落的铁面具在画面里（否则「面具脱落」只剩台词）', null);
+  ok(stages.yooutro.steps.some(s => s.t === 'prop' && s.n === 'snakecarcass'),
+     '百药园收场：蟒尸用手绘道具（snake 精灵放大十倍是一块绿斑）', null);
+  const xoSpr = stages.xsoutro.actors.map(a => a.spr);
+  ok(['hanli', 'lihuayuan', 'yukun', 'songmeng', 'wuxuan'].every(x => xoSpr.includes(x)),
+     '禁地口收场：李化元与绿波洞三师兄都在（收徒在这里发生）', xoSpr);
+  const xoShow = stages.xsoutro.steps.filter(s => s.t === 'actor' && s.show).map(s => s.who);
+  ok(['lihua', 'yukun', 'songmeng', 'wuxuan'].every(x => xoShow.includes(x)),
+     '李化元与三位师兄依次露面', xoShow);
 }
 
 console.log('\n== 3. qixuan 主画布演出 ==');

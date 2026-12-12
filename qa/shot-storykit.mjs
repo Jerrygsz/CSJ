@@ -271,6 +271,28 @@ const shots = [
   ['heiyin_out', '把小剑拾在掌心', 0.45, 'fyo-hand'],
   ['heiyin_out', '远处的血云还在聚', 0.45, 'fyo-gone'],
   ['heiyin_out', '他一步踏空', 0.45, 'fyo-rift'],
+
+  // 四条旧字段收场（houshan/mishi/yaoyuan/xuese 的地图数据没有 outro，key 由 game.js 兜出）：
+  // 都不以 _out 结尾，走 MANUAL_START 手动起；进图用各自那张战斗图当底。
+  ['houtro', '韩立收手站稳', 0.45, 'hs-wolf'],
+  ['houtro', '人参够数了', 0.45, 'hs-count'],
+  ['houtro', '夜里得看看墨大夫在做什么', 0.45, 'hs-gaze'],
+
+  ['moutro', '墨居仁倒下，傀儡也软了', 0.45, 'ms-dead'],
+  ['moutro', '张铁，被人连魂魄一起抹了', 0.45, 'ms-mask'],
+  ['moutro', '残魂想逃', 0.45, 'ms-ghost'],
+  ['moutro', '角落压着一封信', 0.45, 'ms-letter'],
+  ['moutro', '把铁奴收进储物袋', 0.45, 'ms-quhun'],
+
+  ['yooutro', '鳞甲裂开，身子松了劲', 0.45, 'yy-dead'],
+  ['yooutro', '药园保住了', 0.45, 'yy-safe'],
+  ['yooutro', '记下了一份功劳', 0.45, 'yy-credit'],
+
+  ['xsoutro', '灵药被采了个干净', 0.45, 'xs-clear'],
+  ['xsoutro', '三味主药，都齐了', 0.45, 'xs-herbs'],
+  ['xsoutro', '七派在禁地口点验所得', 0.45, 'xs-check'],
+  ['xsoutro', '你叫什么名字', 0.45, 'xs-name'],
+  ['xsoutro', '头一回有人在我名字后头加两个字', 0.45, 'xs-disciple'],
 ];
 
 const b = await chromium.launch({ channel: 'chrome' });
@@ -280,10 +302,13 @@ const ONLY = (process.env.ONLY || '').split(',').map(s => s.trim()).filter(Boole
 const picked = ONLY.length ? shots.filter(s => ONLY.some(k => s[3].indexOf(k) === 0)) : shots;
 // 剧目 id 与地图 id 不同名时（血色禁地 / 松林小溪 / 墨府小楼），进图要换成能承载它的那张
 const ENTER_MAP = { lin_out: 'linxiong', linxiong: 'linxiong', heiyin_out: 'fengyuan', xuesestory: 'xuese', chuisui: 'houshan', wagang: 'tainan', mofu: 'jiayuan', xiaoxiang: 'jiayuan', duba: 'tainan', yaoyuan: 'yaoyuan',
+  houtro: 'houshan', moutro: 'mishi', yooutro: 'yaoyuan', xsoutro: 'xuese',
   zhuji_out: 'zhuji', zhuji_out_ready: 'zhuji', zhuji_out_ask: 'zhuji', zhuji_out_lock: 'zhuji', zhuji_out_lock_lv: 'zhuji', zhuji_out_fail: 'zhuji' };
 // 收场分支不一定以 _out 结尾（zhuji 那六条是 _out / _out_ready / _out_ask / _out_lock …），
 // 不在进图流程里的段要单独列出来，进图之后手动起。
-const MANUAL_START = { zhuji_out_ready: 1, zhuji_out_ask: 1, zhuji_out_lock: 1, zhuji_out_lock_lv: 1, zhuji_out_fail: 1 };
+// houtro / moutro / yooutro / xsoutro 同理：它们是旧字段名，永远不进进图流程。
+const MANUAL_START = { zhuji_out_ready: 1, zhuji_out_ask: 1, zhuji_out_lock: 1, zhuji_out_lock_lv: 1, zhuji_out_fail: 1,
+  houtro: 1, moutro: 1, yooutro: 1, xsoutro: 1 };
 
 for (const [mapId, label, hold, name] of picked) {
   const page = await b.newPage({ viewport: { width: 480, height: 900 }, deviceScaleFactor: 2 });

@@ -2485,6 +2485,118 @@
         { t: 'fade', from: 0, to: 1, dur: 0.35, label: '收场' }
       ]
     },
+    // 后山收场（第10~12章）：狼妖伏地，人参够数，山里还有别的东西在动。
+    // 这一段之前一直只读 showLines —— 玩家打完狼妖看到的是一张战斗结算底图上的三行字。
+    // 收场只有三句，就别铺第二屏：一屏山林、一具狼尸、一个人转身，够了。
+    houtro: {
+      canon: '第一卷·后山药庐（第10~12章：韩立在神手谷外的林坡猎狼妖、采够人参回药庐交差；'
+        + '回程察觉山里另有东西在动，想着夜里回去要看墨大夫在做什么）。'
+        + '收尾三句读 MAP_STORIES.houtro。',
+      title: '七玄门 · 后山林坡',
+      opaque: '#2a3724',
+      tone: 'dusk',
+      zones: [
+        // 地面压暗一档：黄昏林坡不加 dim，实拍是一片发亮的米黄，跟「山林」不搭。
+        { kind: 'ground',  x: -340, y: -40,  w: 680, h: 900, speed: 0.95, grass: false, dim: 0.34, name: '后山林坡' },
+        // inkbg 的底边要压到 ground 起点（-40）以下：h 320 只画到 -58，实拍在半空留了一条
+        // 切齐的硬横线 —— 上半是天、下半是地，中间一道缝。
+        { kind: 'inkbg',   x: -340, y: -378, w: 680, h: 348, mode: 'dusk', blend: '54,60,46', name: '后山的天' },
+        { kind: 'pine',    x: -260, y: -330, w: 200, h: 290, one: true, name: '林边老松' },
+        { kind: 'pine',    x: 190,  y: -320, w: 180, h: 270, one: true, name: '坡上松' },
+        // 坡石原先 w 130 摆在正中偏右，实拍是一团挂在地面上的灰云（boulder 这个尺寸读不出石）。
+        { kind: 'boulder', x: 246,  y: 96,   w: 96,  h: 58,  seed: 6, block: true, name: '坡石' },
+        { kind: 'reeds',   x: -340, y: 210,  w: 680, h: 100, a: 0.24, name: '坡脚荒草' },
+        // 只有一片平地的话，这一段读起来像「站在一块空画布上」—— 坡上得有几块散石压住前后景。
+        { kind: 'rock',    x: -300, y: 150,  w: 150, h: 62,  name: '坡上散石·左' },
+        { kind: 'rock',    x: 40,   y: 180,  w: 130, h: 56,  name: '坡上散石·右' },
+        // mist 的 w 必须小于画幅（480）：写 680 时两端淡出落在画框外，实拍是一条切齐的灰横带。
+        { kind: 'mist',    x: -210, y: -70,  w: 420, h: 96,  tint: '150,164,150', a: 0.16, name: '林间薄雾' }
+      ],
+      actors: [
+        { id: 'hanli', x: 0,   y: 110, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
+        // 狼妖：站姿精灵，靠 rot 让它真的横躺；不转就只是「一匹站着的狼被点暗」。
+        // scale 2.4 实拍只有三十来像素，读成一块灰斑 —— 这具尸体是全段的叙事主体，得放大。
+        { id: 'wolf',  x: 132, y: 152, dir: -1, spr: 'wolf',  scale: 5.20, show: true, rot: -1.34 }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '林坡上，狼妖伏地' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '山林重归寂静' },
+        { t: 'say', li: [0], label: '狼妖伏地' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 1.0, label: '韩立收手站稳' },
+        { t: 'prop', who: 'hanli', n: 'basket', hand: -1, s: 0.95, label: '背篓里人参够数' },
+        { t: 'say', li: [1], label: '人参够数了' },
+        { t: 'cam', dx: 0, dy: -10, dur: 1.1, label: '镜头抬向林子里' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 1.2, label: '韩立朝林深处看' },
+        { t: 'say', li: [2], label: '夜里得看看墨大夫在做什么' },
+        { t: 'walk', who: 'hanli', to: [-90, 110], speed: 52, dur: 1.6, label: '他转身往回走' },
+        { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    // 密室收场（第57~64章）：墨居仁身死、铁奴软倒、面具脱落露出张铁的脸，
+    // 余子童的残魂被七毒水泼散，角落压着墨大夫那封指向嘉元城墨府的信，铁奴从此改名曲魂。
+    // 这一段一直裸播 —— 玩家打完密室只看到结算底图上的八行字，最该有画面的「面具掉了」成了纯文本。
+    moutro: {
+      canon: '第一卷·墨府密谋（第57~59章：魔银手对罗烟步、铁奴被夺舍失败所累软倒、'
+        + '面具脱落露出张铁的脸、余子童残魂溢出被七毒水泼散、夺舍三大铁则；'
+        + '第64章角落压着墨居仁的信「去嘉元城墨府取暖阳宝玉」解尸虫丸，韩立收张铁躯壳改名曲魂，连夜下彩霞山）。'
+        + '收尾八句读 MAP_STORIES.moutro。',
+      title: '七玄门 · 墨大夫密室（收场）',
+      tone: 'indoor',
+      opaque: '#241d18',
+      zones: [
+        // 室内底子用 cavern + cavefloor，不用 floor + wall：
+        // floor 是「石砖地」，h 960 时铺满整屏，实拍就是一整面砖墙，看不出哪里是地、哪里是墙；
+        // wall 半透明叠在上头，战斗底图的树影还会从砖缝里透上来。岩腔是「掏出来的」，不是砌起来的。
+        { kind: 'cavern',    x: -320, y: -378, w: 640, h: 1000, seed: 7, ceil: 0.26, name: '石屋岩腔' },
+        { kind: 'cavefloor', x: -320, y: -110, w: 640, h: 970, speed: 0.92, name: '石屋地面' },
+        // 地面渐变的顶边在湿黑岩壁上是一条近乎发白的横线（实拍像一根发光横梁）。
+        // 室内不能加天，只能拿一条暗雾压在墙脚把它糊掉。
+        { kind: 'mist', x: -220, y: -160, w: 440, h: 96, tint: '56,50,46', a: 0.5, name: '墙脚潮气' },
+        { kind: 'stoneDoor', x: 196,  y: 20,   w: 52,  h: 54,  block: true, pale: true, name: '半开的石门' },
+        { kind: 'bed',       x: -200, y: 120,  w: 96,  h: 44,  block: true, name: '石床' },
+        { kind: 'rack',      x: -150, y: -40,  w: 96,  h: 40,  block: true, name: '药架' },
+        { kind: 'lamp',      x: -140, y: 96,   w: 250, h: 40,  name: '满屋灯烛' },
+        { kind: 'table',     x: 104,  y: 80,   w: 46,  h: 26,  block: true, name: '石桌' }
+      ],
+      actors: [
+        { id: 'hanli',    x: 0,   y: 60,  dir: 1,  spr: 'hanli',    scale: 2.30, show: true },
+        // 墨居仁：站姿精灵只能靠 rot 躺下；横躺之后 y 要压到地面线，否则像浮在半空。
+        // scale 1.8 实拍只有二十来像素，两具尸体读成两只趴在地上的虫子 —— 放大到 3.2 才认得出人。
+        { id: 'mo',       x: 56,  y: 72,  dir: -1, spr: 'mo',       scale: 3.20, show: true, rot: -1.44 },
+        { id: 'quhun',    x: 156, y: 78,  dir: -1, spr: 'quhun',    scale: 3.40, show: true, rot: 1.40 },
+        { id: 'yuzitong', x: 30,  y: 4,   dir: 1,  spr: 'yuzitong', scale: 2.40, show: false, ghost: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '灯还亮着，人已经倒了' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '满屋灯烛' },
+        { t: 'say', li: [0], label: '墨居仁倒下，傀儡也软了' },
+        { t: 'cam', dx: 16, dy: -10, dur: 1.1, label: '镜头压向两具躯体' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.2, label: '韩立低头看那张脸' },
+        { t: 'prop', x: 206, y: 128, n: 'mask', s: 2.6, label: '铁面具脱在地上' },
+        { t: 'say', li: [1], label: '张铁，被人连魂魄一起抹了' },
+        { t: 'actor', who: 'yuzitong', show: true, x: 30, y: 4, dir: 1, label: '一缕残魂从眉心溢出来' },
+        { t: 'act', who: 'yuzitong', anim: 'guard', dir: 1, dur: 1.0, label: '残魂想逃' },
+        { t: 'say', li: [2], label: '七毒水泼在脸上，散了' },
+        { t: 'prop', who: 'hanli', n: 'vial', hand: -1, s: 1.3, label: '手里那瓶七毒水' },
+        { t: 'act', who: 'hanli', anim: 'throw', dir: 1, dur: 0.8, label: '韩立抬手泼出去' },
+        { t: 'actor', who: 'yuzitong', show: false, label: '残魂散尽' },
+        { t: 'prop', who: 'hanli', n: null, label: '空瓶收回袖中' },
+        { t: 'say', li: [3], label: '余子童，撺掇夺舍的是他' },
+        { t: 'cam', dx: -34, dy: 0, dur: 1.0, label: '镜头扫到墙角' },
+        { t: 'say', li: [4], label: '角落压着一封信' },
+        { t: 'prop', x: -196, y: 116, n: 'map', s: 1.8, label: '墨大夫的字，一笔一划很稳' },
+        { t: 'say', li: [5], label: '去嘉元城墨府取暖阳宝玉' },
+        { t: 'say', li: [6], label: '人都死了，还留一条活路给我' },
+        { t: 'walk', who: 'hanli', to: [140, 66], speed: 46, dur: 1.4, label: '他走到铁奴身边' },
+        // walk 是逐帧插值，跳台词时可能一帧没跑 —— 落点再钉一次，别让人停在原地够不着。
+        { t: 'actor', who: 'hanli', x: 140, y: 66, label: '在铁奴身边站定' },
+        { t: 'act', who: 'hanli', anim: 'lift', dir: -1, dur: 1.0, label: '把铁奴收进储物袋' },
+        { t: 'say', li: [7], label: '改名曲魂，连夜下了彩霞山' },
+        { t: 'actor', who: 'quhun', show: false, label: '铁奴消失' },
+        { t: 'prop', clear: true, label: '面具与信都离了手' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
     chuisui: {
       canon: '第一卷·七玄门中期（第20~21章：韩立在山崖下小溪边救起毒发的厉飞雨；抽髓丸由二十三种罕见物炼成、粉红腥臭、以寿命换功力；韩立自陈也吃过一粒分十份当药引；「给我一个不杀你的理由」「你发个毒誓」；结尾约定明天午时神手谷门口取药）',
       title: '七玄门 · 松林小溪',
@@ -9234,6 +9346,48 @@
         { t: 'fade', from: 0, to: 1, dur: 0.5, label: '收场' }
       ]
     },
+    // 百药园收场（接 yaoyuan 进图最后一句「雾气里，有东西在动」）：
+    // 那头银色巨蟒死在药田里，园子保住，执事记了一份功劳。
+    // 收场只有三句，一屏足够 —— 重点是「尸体还在画里」，别让玩家打完只看到结算底图。
+    yooutro: {
+      canon: '第二卷·黄枫谷（青石岭百药园守园：进图结尾「雾气里，有东西在动」即本图战斗层的银色巨蟒；'
+        + '巨蟒死后药园保住，执事记功）。收尾三句读 MAP_STORIES.yooutro。',
+      title: '黄枫谷 · 百药园（收场）',
+      tone: 'night',
+      opaque: '#2b342c',
+      zones: [
+        // 药田这一夜不铺 herb：herb 在 300×340 这种尺寸下实拍是一块带点阵的绿板，
+        // 两块拼起来像贴了两片草皮（同一张图的进图段就是这个毛病）。
+        // 收场只要「一块被压塌的地 + 几丛荒草 + 一具蟒尸」，地面本身压暗就够了。
+        // dim 别下太重：这一段外面还套着 tone:night，0.44 实拍全黑，台词都快看不清。
+        { kind: 'ground', x: -300, y: -40,  w: 780, h: 900, speed: 0.95, grass: false, dim: 0.24, name: '百药园药田' },
+        // 没有天，上半屏就是一块纯黑（tone:night + opaque 深绿），实拍像画面被裁掉一半。
+        { kind: 'inkbg',  x: -300, y: -378, w: 780, h: 348, mode: 'night', blend: '40,46,42', name: '园子上的夜' },
+        { kind: 'boulder',x: 210,  y: 110,  w: 110, h: 64,  seed: 5, block: true, name: '田埂碎石' },
+        { kind: 'reeds',  x: -300, y: 230,  w: 780, h: 110, a: 0.26, name: '压塌的荒草' },
+        { kind: 'mist',   x: -210, y: -80,  w: 420, h: 100, tint: '150,162,150', a: 0.16, name: '园中夜雾' }
+      ],
+      actors: [
+        { id: 'hanli',  x: -70,  y: 110, dir: 1,  spr: 'hanli',    scale: 2.30, show: true },
+        { id: 'zhishi', x: -205, y: 110, dir: -1, spr: 'yuzhishi', scale: 2.10, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '药田里，巨蟒不动了' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '夜雾退了些' },
+        // 蟒尸放在第一句台词之前：它是「鳞甲裂开」这句话的主语，晚一拍才出现，
+        // 拍这一句时画面里只有一个人和一片空地（first-pass 就是这样）。
+        { t: 'prop', x: 108, y: 200, n: 'snakecarcass', s: 3.4, label: '地上一具蟒尸' },
+        { t: 'say', li: [0], label: '鳞甲裂开，身子松了劲' },
+        { t: 'cam', dx: 0, dy: -8, dur: 1.1, label: '镜头从蟒身抬到人' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 1.0, label: '韩立拄剑喘了口气' },
+        { t: 'say', li: [1], label: '药园保住了' },
+        { t: 'walk', who: 'hanli', to: [16, 110], speed: 44, dur: 1.3, label: '他往园子里走了一步' },
+        { t: 'actor', who: 'zhishi', show: true, x: -205, y: 110, dir: -1, label: '执事从园门那头过来' },
+        { t: 'act', who: 'zhishi', anim: 'bow', dir: -1, dur: 0.9, label: '执事点头' },
+        { t: 'say', li: [2], label: '记下了一份功劳' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
     yaopu: {
       canon: '第二卷·黄枫谷（第212章《恍然》：禁地归来、马师伯「如同见了鬼一样」、百药园重新交予韩立；'
         + '第152章黄铜瓶只能把绿液从一刻钟存到一整天；第25章原文「黄龙草叶子有些发紫，苦莲花竟然开了'
@@ -10357,7 +10511,8 @@
           prop: { n: 'sword', hand: 1, s: 1 } },
         { id: 'zhongwu',    x: 168, y: 12,  dir: -1, spr: 'zhongwu',        scale: 1.6, show: false,
           prop: { n: 'map', hand: 1, s: 1 } },
-        // 绿波洞同门（收场才露面）：于坤 / 宋蒙 / 武炫
+        // 绿波洞同门：进图这半场不露面 —— 原著是出了禁地在禁地口点验时才收徒的，
+        // 那段戏在收场 xsoutro 里演。这几个先挂着，谁把收徒提前回填，闸门会立刻红。
         { id: 'yukun',      x: 262, y: -10, dir: -1, spr: 'yukun',          scale: 1.5, show: false },
         { id: 'songmeng',   x: 284, y: 8,   dir: -1, spr: 'songmeng',       scale: 1.6, show: false },
         { id: 'wuxuan',     x: 306, y: -6,  dir: -1, spr: 'wuxuan',         scale: 1.5, show: false }
@@ -10389,18 +10544,79 @@
         { t: 'say', li: [7], label: '满脸麻子的丑汉' },
         { t: 'say', li: [8], label: '换图' },
         { t: 'say', li: [9], label: '各留一手' },
-        { t: 'weather', kind: 'clear', speed: 1, label: '迷雾散去' },
-        // 收场：镜头掠到禁地口，李化元收徒，三位同门依次露面
-        { t: 'cam', dx: 285, dy: 0, dur: 1.1, label: '镜头回禁地口' },
-        { t: 'actor', who: 'yukun', show: true, label: '于坤引路' },
-        { t: 'act', who: 'yukun', anim: 'beckon', dir: -1, dur: 0.9, label: '于坤招手引路' },
-        { t: 'actor', who: 'songmeng', show: true, label: '宋蒙冷眼' },
-        { t: 'act', who: 'songmeng', anim: 'guard', dir: -1, dur: 1.0, label: '宋蒙抱剑不语' },
-        { t: 'actor', who: 'wuxuan', show: true, label: '武炫别过脸' },
-        { t: 'act', who: 'wuxuan', anim: 'refuse', dir: -1, dur: 0.9, label: '武炫摆手别过脸' },
-        { t: 'say', li: [10], label: '记名弟子韩立' },
-        { t: 'say', li: [11], label: '黄枫谷的门开了' },
+        // 收徒不在这半场：原著是出了禁地、在禁地口点验时才收的（xsoutro 才演）。
+        // 原先这里把「李化元清点、记名弟子念名字、三位师兄露面」提前演完，
+        // 玩家进禁地之前就被收了一次徒，打完收场再收一次 —— 时间线倒错。
+        // 进图收在「雾又起来了，药在袋里，人还在雾里」，把战斗交回主画布。
+        { t: 'weather', kind: 'mist', speed: 0.92, label: '雾又起来了' },
+        { t: 'cam', dx: 0, dy: -6, dur: 1.0, label: '镜头收回中心区' },
+        { t: 'say', li: [10], label: '雾重新合拢' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 0.9, label: '他把储物袋按紧' },
+        { t: 'say', li: [11], label: '活着出去才算到手' },
         { t: 'fade', from: 0, to: 1, dur: 0.3, label: '收场' }
+      ]
+    },
+    // 血色禁地收场（约第231~247章）：出禁地、在禁地口点验所得，黄枫谷采得最多，
+    // 李化元当场问名字并收作记名弟子。
+    // 这一段一直裸播 —— 而且进图那半场把「点验收徒」提前演了一遍（见 xuesestory 尾注），
+    // 玩家等于在进禁地之前就被收了一次徒，打完再被收一次。这里把收徒归位到收场。
+    xsoutro: {
+      canon: '第二卷·血色试炼（约第231~247章：出禁地后七派在禁地口点验所得，'
+        + '李化元与几位长老赌谁门下采得多，黄枫谷这一趟采得最多；李化元问「你叫什么名字」，'
+        + '「从今日起，你是我记名弟子」；于坤引他进绿波洞，宋蒙冷眼打量，武炫别过脸去）。'
+        + '收尾十句读 MAP_STORIES.xsoutro。',
+      title: '血色禁地 · 禁地口',
+      opaque: '#4a5048',
+      tone: 'dusk',
+      zones: [
+        { kind: 'ground',  x: -300, y: -40,  w: 780, h: 900, speed: 0.95, grass: false, name: '禁地口石坡' },
+        // 灰白迷雾铺天：禁地没有夜色可用（inkbg 只有 dusk / night 两档），
+        // 用大块 mist 压住上半屏，比让它透出战斗底图干净。w 小于画幅，两端淡出才落在画框里。
+        { kind: 'mist',    x: -210, y: -378, w: 420, h: 250, tint: '196,200,196', a: 0.30, name: '残留的灰白雾' },
+        { kind: 'house',   x: -236, y: -110, w: 112, h: 86,  block: true, name: '禁地口石屋' },
+        // wall w 26 在 480 宽里是一根立在地上的深色柱子（实拍），不是墙；石壁交给雾，删掉。
+        // gate / pillar 在这个尺寸也退化：gate 是地上一块灰水洼、pillar 是一枚圆点，一并删掉。
+        { kind: 'boulder', x: 226,  y: 76,   w: 116, h: 68,  seed: 8, name: '坡脚卧石' }
+      ],
+      actors: [
+        { id: 'hanli',    x: 40,   y: 110, dir: 1,  spr: 'hanli',     scale: 2.30, show: true },
+        { id: 'lihua',    x: -150, y: 110, dir: 1,  spr: 'lihuayuan', scale: 2.40, show: false },
+        // 绿波洞三位师兄：收场才露面，进图那半场不该有他们。
+        // 世界 x 只有 -240~240：236 那样的站位第三个就出画了，三个挤在右缘还会互相压住。
+        { id: 'yukun',    x: 128,  y: 110, dir: -1, spr: 'yukun',     scale: 2.10, show: false },
+        { id: 'songmeng', x: 176,  y: 112, dir: -1, spr: 'songmeng',  scale: 2.10, show: false },
+        { id: 'wuxuan',   x: 220,  y: 108, dir: -1, spr: 'wuxuan',    scale: 2.00, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '迷雾散去' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '禁地口的雾散尽' },
+        // 李化元开场就在场：这一段是「出禁地时点验已经在进行」，等他第 13 拍才登场，
+        // 前半段画面里只有韩立一个人站在空地上（实拍两轮都是）。
+        { t: 'actor', who: 'lihua', show: true, x: -150, y: 110, dir: 1, label: '李化元在石屋前点验' },
+        { t: 'say', li: [0], label: '灵药被采了个干净' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立低头清点储物袋' },
+        { t: 'prop', who: 'hanli', n: 'pouch', hand: -1, s: 1.0, label: '袋里三味主药' },
+        { t: 'say', li: [1], label: '三味主药，都齐了' },
+        { t: 'prop', who: 'hanli', n: 'map', hand: 1, s: 1.3, label: '还有那一页银书' },
+        { t: 'say', li: [2], label: '杀巨剑门那人时掉出来的' },
+        { t: 'prop', who: 'hanli', n: null, label: '银书收回袋里' },
+        { t: 'say', li: [3], label: '南宫道友的事，就当没发生过' },
+        { t: 'cam', dx: 0, dy: -10, dur: 1.1, label: '镜头掠向禁地口' },
+        { t: 'say', li: [4], label: '七派在禁地口点验所得' },
+        { t: 'walk', who: 'hanli', to: [-52, 110], speed: 58, dur: 1.6, label: '韩立走到点验处' },
+        { t: 'say', li: [5], label: '黄枫谷这一趟采得最多' },
+        { t: 'act', who: 'lihua', anim: 'gaze', dir: 1, dur: 1.0, label: '李化元抬眼打量他' },
+        { t: 'say', li: [6], label: '你叫什么名字' },
+        { t: 'act', who: 'hanli', anim: 'bow', dir: -1, dur: 0.9, label: '韩立躬身' },
+        { t: 'say', li: [7], label: '弟子韩立' },
+        { t: 'act', who: 'lihua', anim: 'point', dir: 1, dur: 0.9, label: '李化元抬手一点' },
+        { t: 'say', li: [8], label: '从今日起，你是我记名弟子' },
+        { t: 'actor', who: 'yukun', show: true, x: 128, y: 110, dir: -1, label: '于坤上前引路' },
+        { t: 'act', who: 'yukun', anim: 'beckon', dir: -1, dur: 0.9, label: '于坤招手' },
+        { t: 'actor', who: 'songmeng', show: true, x: 176, y: 112, dir: -1, label: '宋蒙抱着剑' },
+        { t: 'actor', who: 'wuxuan', show: true, x: 220, y: 108, dir: -1, label: '武炫别过脸' },
+        { t: 'say', li: [9], label: '头一回有人在我名字后头加两个字' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
     // 主线第十图：黄枫谷·地火之屋（筑基）。
@@ -21730,6 +21946,66 @@
         var fyy = vy - fry * 0.5 + fry * 0.5 * fi;
         ctx.beginPath(); ctx.ellipse(0, fyy, frx * 0.86, 2.2, 0, 0.15, 3.0); ctx.stroke();
       }
+    },
+    snakecarcass: function (t) {    // 巨蟒尸身：横躺、松了劲的一条（yooutro）
+      // 不走像素精灵：snake 只有 7 行点阵，放大十倍就是地上一块绿斑（实拍两轮都是）。
+      // 手绘一条折线蛇身 + 背脊亮线 + 几道鳞纹 + 头 + 身下血泊，s 放大才不变形。
+      var pts = [[-20, 1], [-11, -3], [-2, 2], [7, -2], [15, 2]];
+      ctx.lineCap = 'round';
+      // 身下血泊：先画，免得盖住蛇身
+      ctx.fillStyle = 'rgba(104,26,28,.44)';
+      ctx.beginPath(); ctx.ellipse(2, 7, 20, 3.4, 0, 0, 6.283); ctx.fill();
+      // 蛇身：一道深绿粗线，尾巴收细
+      ctx.strokeStyle = 'rgba(44,70,42,.97)';
+      ctx.lineWidth = 8.4;
+      ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+      for (var si = 1; si < pts.length; si++) ctx.lineTo(pts[si][0], pts[si][1]);
+      ctx.stroke();
+      ctx.lineWidth = 3.6;
+      ctx.strokeStyle = 'rgba(40,64,38,.97)';
+      ctx.beginPath(); ctx.moveTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
+      ctx.lineTo(pts[pts.length - 1][0] + 7, pts[pts.length - 1][1] + 2);
+      ctx.stroke();
+      // 背脊亮线
+      ctx.strokeStyle = 'rgba(104,146,92,.72)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1] - 2.4);
+      for (var sj = 1; sj < pts.length; sj++) ctx.lineTo(pts[sj][0], pts[sj][1] - 2.4);
+      ctx.stroke();
+      // 鳞纹：几道横过身子的暗弧
+      ctx.strokeStyle = 'rgba(24,40,24,.62)';
+      ctx.lineWidth = 1.1;
+      for (var sk2 = -16; sk2 < 12; sk2 += 4) {
+        ctx.beginPath(); ctx.moveTo(sk2, -4.6); ctx.quadraticCurveTo(sk2 + 1.4, 0, sk2, 4.2); ctx.stroke();
+      }
+      // 头：比身子宽一截，靠左
+      ctx.fillStyle = 'rgba(38,62,36,.98)';
+      ctx.beginPath(); ctx.ellipse(-23, 0.6, 5.6, 3.6, -0.16, 0, 6.283); ctx.fill();
+      ctx.fillStyle = 'rgba(150,40,36,.9)';
+      ctx.beginPath(); ctx.arc(-25.4, -0.9, 0.9, 0, 6.283); ctx.fill();
+    },
+    mask: function (t) {            // 铁面具：从铁奴脸上一侧脱下来的那一张（moutro）
+      // 台词「墨居仁倒下时，那具傀儡也跟着软了。面具脱落，露出张铁的脸」——
+      // 没有这半张面具，画面里只有两具横躺的人，看不出「壳子掉了」。
+      // 画成正面偏侧的面甲：椭圆壳 + 两个透空的眼孔 + 一道颧骨裂缝。
+      ctx.fillStyle = 'rgba(78,84,86,.95)';
+      ctx.strokeStyle = 'rgba(146,154,152,.9)';
+      // 上宽下尖的蛋形面甲：正圆在实拍里读成一面小圆盾，下巴收窄才像扣在脸上的东西。
+      ctx.beginPath();
+      ctx.moveTo(0, -11.0);
+      ctx.bezierCurveTo(6.2, -11.0, 7.0, -4.2, 4.8, 1.4);
+      ctx.quadraticCurveTo(0, 5.0, -4.8, 1.4);
+      ctx.bezierCurveTo(-7.0, -4.2, -6.2, -11.0, 0, -11.0);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(18,22,24,.96)';
+      ctx.beginPath(); ctx.ellipse(-2.3, -6.6, 1.5, 1.2, 0.16, 0, 6.283); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(2.4, -6.4, 1.5, 1.2, 0.16, 0, 6.283); ctx.fill();
+      // 鼻梁：一道竖脊，别让它只剩两个洞
+      ctx.strokeStyle = 'rgba(150,158,156,.6)';
+      ctx.lineWidth = 1.0;
+      ctx.beginPath(); ctx.moveTo(0.2, -6.0); ctx.lineTo(0.6, 1.0); ctx.stroke();
+      ctx.strokeStyle = 'rgba(138,144,142,.72)';
+      ctx.beginPath(); ctx.moveTo(-4.2, 0.6); ctx.lineTo(-2.0, 2.6); ctx.stroke();
     },
     ore: function (t, o) {          // 玄铁 / 寒铁：几块压手的黑铁；o.cold = 那块寒铁
       // 散修摊上不许明着摆的东西。黑铁在暖褐的摊布上要压出「沉」的感觉：
