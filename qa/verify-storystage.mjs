@@ -75,6 +75,28 @@ vm.runInNewContext(fs.readFileSync(join(root, 'js', 'maps.js'), 'utf8'), sandbox
   // 断言会报「stories.xxx 为空」，看起来像台词没写。
   const CUT_KEYS = ['heiyin', 'heiyin_out', 'lin', 'lin_out', 'zhuji', 'zhuji_out', 'zhuji_out_ready', 'zhuji_out_ask', 'zhuji_out_lock', 'zhuji_out_lock_lv', 'zhuji_out_fail', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong', 'huanglong_out', 'mulan_out', 'bianjie', 'bianjie_out', 'lianxu', 'lianxu_lock', 'huohu', 'huohu_out', 'heti_guan', 'heti_guan_lock'];
   const CUT_SRC = [join(root, 'js', 'late.js'), join(root, 'js', 'late2.js'), join(root, 'js', 'lingjie.js')];
+  // 仙界篇的台词不写在对象字面量里，是逐条挂上去的（window.MAP_STORIES.taiyi = [ ... ]）。
+  // 单列一份键：两种写法都要能被沙箱按源码原样取到，否则断言只会看到「台词是空的」。
+  const XJ_KEYS = ['taiyi', 'taiyi_lock', 'daluo', 'daluo_lock'];
+  const xjSrc = fs.readFileSync(join(root, 'js', 'xianjie.js'), 'utf8');
+  for (const key of XJ_KEYS) {
+    if (sandbox.window.MAP_STORIES[key]) continue;
+    const KEY = 'window.MAP_STORIES.' + key + ' = [';
+    const at = xjSrc.indexOf(KEY);
+    if (at < 0) continue;
+    let i = at + KEY.length - 1, depth = 0, quote = false, end = -1;
+    for (let j = i; j < xjSrc.length; j++) {
+      const ch = xjSrc[j];
+      if (quote) { if (ch === "'" && xjSrc[j - 1] !== '\\') quote = false; continue; }
+      if (ch === "'") { quote = true; continue; }
+      if (ch === '[') depth++;
+      else if (ch === ']') { depth--; if (depth === 0) { end = j; break; } }
+    }
+    if (end > i) {
+      const arr = vm.runInNewContext('(' + xjSrc.slice(i, end + 1) + ')', {});
+      sandbox.window.MAP_STORIES[key] = arr;
+    }
+  }
   for (const file of CUT_SRC) {
     const src = fs.readFileSync(file, 'utf8');
     for (const key of CUT_KEYS) {
@@ -102,7 +124,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['linxiong', 'lin_out', 'huanglong', 'qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'zhuji_out', 'zhuji_out_ready', 'zhuji_out_ask', 'zhuji_out_lock', 'zhuji_out_lock_lv', 'zhuji_out_fail', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'fengyuan', 'heiyin_out', 'mulan_out', 'bianjie', 'lianxu', 'huohu', 'huohu_out', 'heti_guan', 'houtro', 'moutro', 'yooutro', 'xsoutro']) {
+for (const id of ['linxiong', 'lin_out', 'huanglong', 'qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'zhuji_out', 'zhuji_out_ready', 'zhuji_out_ask', 'zhuji_out_lock', 'zhuji_out_lock_lv', 'zhuji_out_fail', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'fengyuan', 'heiyin_out', 'mulan_out', 'bianjie', 'lianxu', 'huohu', 'huohu_out', 'heti_guan', 'taiyi', 'daluo', 'houtro', 'moutro', 'yooutro', 'xsoutro']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -1573,7 +1595,7 @@ await page.evaluate(() => {
   ok(S.canPlay('lianxu') && S.canPlay('heti_guan') && S.canPlay('huohu') && S.canPlay('huohu_out'),
      'P2 三段舞台齐全（lianxu / heti_guan / huohu / huohu_out）',
      { lianxu: S.canPlay('lianxu'), heti: S.canPlay('heti_guan'), huohu: S.canPlay('huohu'), huohuOut: S.canPlay('huohu_out') });
-  for (const [id, n] of [['lianxu', 9], ['heti_guan', 10]]) {
+  for (const [id, n] of [['lianxu', 9], ['heti_guan', 10], ['taiyi', 10], ['daluo', 9]]) {
     const full = S.steps(id), lock = S.steps(id, true);
     ok((stories[id] || []).length === n && (stories[id + '_lock'] || []).length === n,
        id + '：正剧与 lock 台词各 ' + n + ' 句（少一句，分镜就空演一拍）',
@@ -1583,12 +1605,36 @@ await page.evaluate(() => {
     // 破境异象只该出现在正剧：lock 里出现任何一条，就是「没成也天雷滚滚」
     const bad = lock.filter(s => s.t === 'zone' && /灵气冲顶|压在城头的雷云|被雷掀开的屋顶/.test(s.name || ''));
     ok(bad.length === 0, id + '：lock 版不演破境异象（灵气冲顶 / 雷云 / 掀屋顶）', bad.map(s => s.name));
-    const need = id === 'lianxu' ? '山腹灵脉' : '压在城头的雷云';
+    const need = id === 'lianxu' ? '山腹灵脉'
+      : id === 'heti_guan' ? '压在城头的雷云'
+      : id === 'taiyi' ? '仙灵白莲'
+      : '山脊五色惊雷';
     ok(full.some(s => s.t === 'zone' && s.name === need),
        id + '：正剧有破境异象的开关（' + need + '）', null);
   }
   ok(S.steps('lianxu').some(s => s.t === 'prop' && s.n === 'bamboo'),
      '炼虚：种剑要有剑胚实体（道具名写错就是空手站着）', null);
+  // P3 两段（仙界两张破境图）：布景与配角都得真在——莲苞 / 血湖 / 残尸、光门 / 云龙卷 / 银光。
+  // 这两张图原先台词为零，「说好要演」却一条也播不出来（进图直接结算）。
+  {
+    const ty = stages.taiyi, dl = stages.daluo;
+    const tyKinds = ty.zones.map(z => z.kind), dlKinds = dl.zones.map(z => z.kind);
+    ok(tyKinds.includes('bloodlake') && tyKinds.includes('lotusbud') && tyKinds.includes('inkbg'),
+       '太乙：血湖 + 仙灵白莲 + 天幕三样齐（少一样「湖心漂着莲苞」就只剩台词）', tyKinds);
+    ok(ty.steps.some(s => s.t === 'prop' && s.n === 'carcass'),
+       '太乙：谷里要有异兽残尸（道具名写错就是一片空地）', null);
+    ok(ty.steps.some(s => s.t === 'zone' && s.name === '仙灵白莲' && s.open === 1),
+       '太乙：莲苞由 zone 步 open 0→1 开（拿 lit 代开会把「开」演成「变亮」）', null);
+    ok(dlKinds.includes('silvergate') && dlKinds.includes('swarm') && dlKinds.includes('bamboo'),
+       '大罗：银色光门 + 云雾龙卷 + 竹林三样齐', dlKinds);
+    ok(S.steps('daluo').some(s => s.t === 'zone' && s.name === '银色的光门' && s.lit === 1)
+       && !S.steps('daluo', true).some(s => s.t === 'zone' && s.name === '银色的光门' && s.lit > 0.5),
+       '大罗：正剧光门大开、lock 版不许开（没备齐却门开，等于替玩家把「成了」说出口）', null);
+    ok(ty.actors.some(a => a.spr === 'lunhui') && ty.actors.some(a => a.spr === 'xiedaoren'),
+       '太乙：石穿空与蟹道人都在台上（谷口那句「剩下的交给我」才有人接）',
+       ty.actors.map(a => a.spr));
+  }
+
   // 火瑚群岛是 story 图，不走 startOutro —— huohu_out 那四句必须由进图分支显式接上
   ok(/StoryStage\.start\('huohu_out'/.test(game),
      '火瑚群岛收场接进进图流程（没人起就是四句死台词）', null);

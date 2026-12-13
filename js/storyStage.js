@@ -1953,6 +1953,50 @@
     { kind: 'duskmask',    x: -360, y: -378, w: 760,  h: 1060, a: 0.12, top: '38,42,50', bot: '8,9,12', name: '洞府无光' }
   ];
 
+  // 仙界·青黑山谷（taiyi 进阶太乙）：谷里遍地异兽残尸，乌血汇成近百里的湖，湖心一朵
+  // 白莲合着瓣。天不给碧蓝 —— inkbg 的夜调 + blood 土 + 乌血湖三层压住，整场才叫「青黑」。
+  // 莲苞单独立一块 zone（open 0→1 由 zone 步开），人要坐在它前面，瓣才开在头顶。
+  var TY_ZONES = [
+    { kind: 'inkbg',     x: -520, y: -378, w: 1200, h: 300, mode: 'night', moonX: 0.15, moonY: 0.24, moonR: 0.030, blend: '20,28,26', name: '青黑山谷的天' },
+    { kind: 'ground',    x: -520, y: -140, w: 1200, h: 700, dim: 0.42, dimTint: 'rgba(20,16,14,1)', speed: 0.95, name: '谷底血土' },
+    { kind: 'bloodlake', x: -520, y: -96,  w: 1200, h: 200, a: 1, name: '近百里血湖' },
+    // 远岸的雾：把湖的上沿糊进天色里（不压这一道，湖就是一块贴在地上的红椭圆）
+    { kind: 'mist',      x: -460, y: -120, w: 920,  h: 150, tint: '58,30,30', a: 0.26, name: '远岸血雾' },
+    // 近岸：铺在血湖之后，盖掉湖的下沿 —— 人站在岸上，湖在身后
+    { kind: 'ground',    x: -520, y: 66,   w: 1200, h: 660, blood: true, dim: 0.26, dimTint: 'rgba(18,14,12,1)', speed: 0.96, name: '血湖近岸' },
+    // 岸线那道接缝：两块 ground 一接就是一条硬横线（实拍一次）。压一层低雾把它糊开。
+    { kind: 'mist',      x: -460, y: 30,   w: 920,  h: 140, tint: '44,28,24', a: 0.38, name: '岸边血雾' },
+    { kind: 'lotusbud',  x: 4,    y: -84, w: 116, h: 124, open: 0, lit: 0.5, name: '仙灵白莲' },
+    { kind: 'spiritburst', x: -10, y: -116, w: 200, h: 180, a: 0.10, tint: '226,244,240', name: '莲苞灵光' },
+    // 谷口两块山脚巨石：真挡路（block），人要绕过去才到湖心
+    { kind: 'boulder',   x: -400, y: 96,  w: 140, h: 76, seed: 5,  block: true, name: '谷口巨石·左' },
+    { kind: 'boulder',   x: 330,  y: 118, w: 150, h: 80, seed: 11, block: true, name: '谷口巨石·右' },
+    // 谷外的寒气 / 白影：雪蟾不在画面里，但那股白雾压上来又散开，台词才落得住
+    { kind: 'swarm',     x: -520, y: -20, w: 200, h: 200, tint: '206,226,236', a: 0, name: '谷外寒气' },
+    { kind: 'mist',      x: -420, y: 60,  w: 840, h: 110, tint: '86,38,36', a: 0.14, name: '谷底血气' },
+    { kind: 'duskmask',  x: -520, y: -378, w: 1200, h: 1060, a: 0.22, top: '18,26,24', bot: '6,8,8', name: '谷底无光' }
+  ];
+
+  // 仙界·花枝洞天外（daluo 进阶大罗）：蛮荒界域一道银色光门，门里是花枝空间（灵竹、灵田），
+  // 门外万里云海。光门 lit 0 = 关着，1 = 大开；云龙卷用 swarm 竖着立起来，
+  // 不是 mist —— mist 自带三条横带，立不成「龙卷」。
+  var DL_ZONES = [
+    { kind: 'inkbg',      x: -520, y: -378, w: 1200, h: 300, moonX: 0.14, moonY: 0.18, moonR: 0.026, blend: '100,106,88', name: '蛮荒界域的天' },
+    // 五色惊雷：两个现成的画法都不能用 —— tribulation 自带碧空底（铺半空是一块亮蓝板，
+    // 铺满就把天改成白天）；spiritburst 的放射光丝叠在云上读成一团灰星（实拍一次）。
+    // 只剩点云：山脊上一片冷白的雷屑，随台词炸开。五色交给台词说，画面只需「雷在山上」。
+    { kind: 'swarm', x: -360, y: -330, w: 470, h: 130, tint: '228,238,252', a: 0, name: '山脊五色惊雷' },
+    { kind: 'mist',       x: -420, y: -250, w: 900,  h: 130, tint: '228,232,238', a: 0.10, name: '万里云海' },
+    { kind: 'swarm',      x: -40,  y: -300, w: 170,  h: 320, tint: '236,240,246', a: 0, name: '云雾龙卷' },
+    { kind: 'ground',     x: -520, y: -120, w: 1200, h: 880, grass: true, dim: 0.24, dimTint: 'rgba(16,22,16,1)', speed: 0.94, name: '洞天外的草地' },
+    { kind: 'bamboo',     x: -250, y: -170, w: 180,  h: 300, block: true, name: '竹林·左' },
+    { kind: 'bamboo',     x: 250,  y: -160, w: 180,  h: 290, block: true, name: '竹林·右' },
+    { kind: 'silvergate', x: 62,   y: -224, w: 128,  h: 300, lit: 0, name: '银色的光门' },
+    { kind: 'spiritburst', x: 52,  y: -200, w: 120,  h: 220, a: 0, tint: '226,238,255', name: '门内银光' },
+    { kind: 'reeds',      x: -520, y: 176,  w: 1200, h: 120, a: 0.22, name: '山门前的荒草' },
+    { kind: 'duskmask',   x: -520, y: -378, w: 1200, h: 1060, a: 0.16, top: '42,48,42', bot: '10,12,10', name: '蛮荒暮色' }
+  ];
+
   // 仙界·十方万仙阵：龙渊海面上四道银光柱从东南西北打向天幕，碎镜般的银色光幕与海底光阵
   // 相合，方圆百万里化作绝地；神识扩到千万里只见一面巨大空间壁垒——被围在牢笼里。
   // 阵外四名道祖悬在结界之外；漆黑天幕上开着十扇巨大天窗，每一扇后面都是一座仙域。
@@ -5225,6 +5269,161 @@
         { t: 'say', li: [7], label: '这三样不齐，雷落下来就是灰' },
         { t: 'say', li: [8], label: '石门重新开了一条缝' },
         { t: 'say', li: [9], label: '合体。这一次，先不叫它' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    // 键名必须是地图 id。taiyi 是破境图（endLevel 520），两版台词各十句：备齐演正剧
+    // （莲苞开、仙灵力灌体、太乙落地），没备齐演 taiyi_lock（点检行囊，莲苞合着）。
+    // 破境异象（莲苞开 / 莲苞灵光）只在正剧里，lock 版一瓣都不许开。
+    taiyi: {
+      canon: '原著仙界篇（X3C775《进阶太乙》：青黑山谷遍地异兽残尸，乌黑的血汇成一片'
+        + '方圆近百里的血湖，浮尸无数；湖心漂着一朵白色莲苞，叶瓣合拢，精纯的仙灵力在瓣上流转；'
+        + '谷外异兽轮番冲击，雪蟾跃上半空，极寒风暴压下来；莲苞一瓣一瓣地开，'
+        + '进阶太乙，法则入门）。正剧十句读 MAP_STORIES.taiyi，没备齐十句读 taiyi_lock。',
+      title: '青黑山谷 · 太乙',
+      opaque: '#141a18',
+      zones: TY_ZONES,
+      actors: [
+        { id: 'hanli',    x: 0,    y: 118, dir: 1,  spr: 'hanli',     scale: 2.30, show: true },
+        // 石穿空：符箓与阵盘都打空了，仍守在谷口（轮回殿少主，仙界篇的同行者）
+        { id: 'shichuankong', x: 168, y: 112, dir: 1,  spr: 'lunhui', scale: 2.26, show: false },
+        // 蟹道人：一柄长刀还在滴血
+        { id: 'xiedaoren', x: -172, y: 108, dir: -1, spr: 'xiedaoren', scale: 2.24, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '青黑山谷 · 血湖' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '谷里没有风' },
+        { t: 'say', li: [0], label: '遍地是支离破碎的异兽残尸' },
+        { t: 'prop', x: -96, y: 116, n: 'carcass', s: 1.5, label: '脚边一具残尸' },
+        { t: 'prop', x: 138, y: 140, n: 'snakecarcass', s: 1.9, label: '岸上又一具' },
+        { t: 'prop', x: -196, y: 146, n: 'snakecarcass', s: 1.6, label: '碎石间还有一具' },
+        { t: 'cam', dx: 22, dy: -8, dur: 1.2, label: '镜头压向湖心' },
+        { t: 'say', li: [1], label: '乌黑的血汇成近百里的湖' },
+        { t: 'zone', name: '莲苞灵光', a: 0.16, label: '莲瓣上精纯仙灵力在流转' },
+        { t: 'say', li: [2], label: '莲苞替我挡着' },
+        { t: 'walk', who: 'hanli', to: [44, 64], speed: 44, dur: 1.5, label: '踏水走向湖心' },
+        { t: 'actor', who: 'hanli', x: 44, y: 64, label: '在莲前站定' },
+        { t: 'act', who: 'hanli', anim: 'sit', dir: 1, dur: 1.0, hold: true, label: '盘膝坐进莲瓣' },
+        { t: 'say', li: [3], label: '他踏水走到湖心' },
+        { t: 'actor', who: 'shichuankong', show: true, label: '石穿空守在谷口' },
+        { t: 'act', who: 'shichuankong', anim: 'guard', dir: 1, dur: 0.9, label: '石穿空抬起手结阵' },
+        { t: 'say', li: [4], label: '你只管冲关，剩下的交给我' },
+        { t: 'say', li: [5], label: '差的是法则两个字' },
+        { t: 'zone', name: '谷外寒气', show: true, a: 0.16, label: '谷外一声闷响' },
+        { t: 'say', li: [6], label: '百丈雪蟾跃上半空' },
+        { t: 'zone', name: '谷外寒气', a: 0.44, label: '极寒风暴从背脊卷下来' },
+        { t: 'actor', who: 'xiedaoren', show: true, label: '蟹道人横刀在谷口' },
+        { t: 'act', who: 'xiedaoren', anim: 'slash', dir: -1, dur: 0.9, label: '一刀把寒气剖开' },
+        { t: 'say', li: [7], label: '刀还在，轮不到它进谷' },
+        { t: 'zone', name: '谷外寒气', a: 0.12, label: '寒气散回去一半' },
+        { t: 'zone', name: '仙灵白莲', open: 0.45, lit: 0.75, label: '莲苞一瓣一瓣地开' },
+        { t: 'say', li: [8], label: '血湖在抖，山谷在响' },
+        { t: 'zone', name: '仙灵白莲', open: 1, lit: 1, label: '莲苞完全绽开' },
+        { t: 'zone', name: '莲苞灵光', a: 0.62, label: '仙灵力灌进四肢百骸' },
+        { t: 'cam', dx: 22, dy: -18, dur: 1.2, label: '镜头抬向莲顶' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他睁开眼' },
+        { t: 'say', li: [9], label: '太乙。法则入门' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ],
+      // 没备齐：同一片谷、同一朵莲，只是莲苞合着，人在水边点检行囊，没有一瓣开过。
+      stepsLock: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '青黑山谷 · 血湖' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '谷里没有风' },
+        { t: 'say', li: [0], label: '遍地是支离破碎的异兽残尸' },
+        { t: 'prop', x: -96, y: 104, n: 'carcass', s: 2.0, label: '脚边一具残尸' },
+        { t: 'prop', x: 132, y: 128, n: 'carcass', s: 1.7, label: '岸上又一具' },
+        { t: 'cam', dx: 18, dy: -6, dur: 1.2, label: '镜头压向湖心' },
+        { t: 'say', li: [1], label: '白莲合着瓣，一动不动' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '他望着那朵合着的莲' },
+        { t: 'say', li: [2], label: '莲苞护得住人，护不住一双空手' },
+        { t: 'walk', who: 'hanli', to: [-18, 96], speed: 40, dur: 1.2, label: '他走到水边' },
+        { t: 'actor', who: 'hanli', x: -18, y: 96, label: '在水边站定' },
+        { t: 'prop', who: 'hanli', n: 'bag', hand: 1, s: 1.0, label: '储物袋拎在手里' },
+        { t: 'act', who: 'hanli', anim: 'read', dir: 1, dur: 1.1, label: '他把袋里的东西一样样点过' },
+        { t: 'say', li: [3], label: '把东西一样一样点过去' },
+        { t: 'prop', who: 'hanli', n: null, label: '东西收了回去' },
+        { t: 'actor', who: 'shichuankong', show: true, label: '石穿空还守在谷口' },
+        { t: 'say', li: [4], label: '你要在这儿等，我就陪你等' },
+        { t: 'say', li: [5], label: '太乙要的是法则，不是石头堆出来的' },
+        { t: 'zone', name: '谷外寒气', show: true, a: 0.14, label: '谷外的白影退回去半里' },
+        { t: 'zone', name: '谷外寒气', a: 0.30, label: '又在雾里压上来' },
+        { t: 'say', li: [6], label: '白影在雾里压上来' },
+        { t: 'actor', who: 'xiedaoren', show: true, label: '蟹道人把刀收回鞘里' },
+        { t: 'act', who: 'xiedaoren', anim: 'guard', dir: -1, dur: 1.0, label: '他横刀挡在谷口' },
+        { t: 'say', li: [7], label: '刀先收着，今日不冲关' },
+        { t: 'zone', name: '仙灵白莲', open: 0, lit: 0.22, label: '莲瓣合得更紧' },
+        { t: 'say', li: [8], label: '只剩湖心一线细纹在打转' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他睁开眼' },
+        { t: 'say', li: [9], label: '太乙。再等等' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    // 键名必须是地图 id。daluo 也是破境图（endLevel 580），两版台词各九句：
+    // 正剧演「云海龙卷 → 光门大开 → 五色惊雷」，lock 版只演「门关着、云转不起来」。
+    daluo: {
+      canon: '原著仙界篇（X4C1194《进阶大罗》/ X4C1195《天人境》：蛮荒界域，花枝洞天外'
+        + '银色光门二十年没响，一朝打开，万里的云海被搅成一道巨大的云雾龙卷从高空垂落；'
+        + '天地元气如蛟龙过境，龙吟阵阵；花枝空间的灵竹、灵药、金莲池一齐动了；'
+        + '大罗天人境）。正剧九句读 MAP_STORIES.daluo，没备齐九句读 daluo_lock。',
+      title: '花枝洞天 · 大罗',
+      opaque: '#1a201c',
+      zones: DL_ZONES,
+      actors: [
+        { id: 'hanli',  x: -20, y: 118, dir: 1, spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'xiaobai', x: 236, y: 114, dir: -1, spr: 'shusheng', scale: 2.24, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '花枝洞天 · 光门外' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '蛮荒界域的暮色' },
+        { t: 'say', li: [0], label: '那扇银色光门二十年没有响过' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '他望着门缝' },
+        { t: 'say', li: [1], label: '时间法则不是攒出来的' },
+        { t: 'cam', dx: 60, dy: -10, dur: 1.3, label: '镜头搬到光门前' },
+        { t: 'zone', name: '云雾龙卷', a: 0.30, label: '云海被搅成一道龙卷' },
+        { t: 'say', li: [2], label: '云雾龙卷从高空垂落' },
+        { t: 'say', li: [3], label: '门里门外，隔的是什么' },
+        { t: 'walk', who: 'xiaobai', to: [216, 112], speed: 46, dur: 1.2, label: '小白走近两步' },
+        { t: 'actor', who: 'xiaobai', x: 216, y: 112, label: '小白在门边站定' },
+        { t: 'say', li: [4], label: '灵竹灵药金莲，都替我记着' },
+        { t: 'zone', name: '银色的光门', lit: 0.30, label: '门缝里透出一线银' },
+        { t: 'zone', name: '门内银光', a: 0.16, label: '门里亮起来' },
+        { t: 'say', li: [5], label: '银色光门大开，元气如蛟龙过境' },
+        { t: 'zone', name: '银色的光门', lit: 1, label: '光门大开' },
+        { t: 'zone', name: '门内银光', a: 0.26, label: '银光涌到门外' },
+        { t: 'say', li: [6], label: '今天就在门里面' },
+        { t: 'zone', name: '山脊五色惊雷', a: 0.55, label: '山脊上五色惊雷连炸' },
+        { t: 'say', li: [7], label: '云龙散了，山门还是那座山门' },
+        { t: 'zone', name: '云雾龙卷', a: 0.06, label: '云龙散了' },
+        { t: 'zone', name: '山脊五色惊雷', a: 0.16, label: '雷光落回去' },
+        { t: 'zone', name: '山脊五色惊雷', a: 0.85, label: '雷屑压到山脊' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他抬眼看门' },
+        { t: 'say', li: [8], label: '大罗。这天地间有我一个位置' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ],
+      // 没备齐：门关着，云海压在山脊上转不起来，天地元气到了门外又散回去。
+      // 光门（lit）最多透一线，惊雷与龙卷一样都不许演。
+      stepsLock: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '花枝洞天 · 光门外' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '蛮荒界域的暮色' },
+        { t: 'say', li: [0], label: '那扇银色光门二十年没有响过' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '他望着门缝' },
+        { t: 'say', li: [1], label: '门不开，是里面还没成形' },
+        { t: 'cam', dx: 56, dy: -8, dur: 1.3, label: '镜头搬到光门前' },
+        { t: 'zone', name: '云雾龙卷', a: 0.08, label: '云海压在山脊上' },
+        { t: 'say', li: [2], label: '云转不起来，元气散回去' },
+        { t: 'say', li: [3], label: '再多等几年又怎样' },
+        { t: 'act', who: 'xiaobai', anim: 'gaze', dir: -1, dur: 0.9, label: '小白抬头看他' },
+        { t: 'walk', who: 'xiaobai', to: [212, 112], speed: 44, dur: 1.1, label: '小白走近一步' },
+        { t: 'actor', who: 'xiaobai', x: 212, y: 112, label: '小白在门边站定' },
+        { t: 'say', li: [4], label: '急的不是我，是外头这些东西' },
+        { t: 'act', who: 'hanli', anim: 'point', dir: 1, dur: 0.9, label: '他把手按在门框上' },
+        { t: 'say', li: [5], label: '光门一动不动，掌心一层凉' },
+        { t: 'zone', name: '银色的光门', lit: 0.04, label: '门缝里连一线银都没有' },
+        { t: 'say', li: [6], label: '靠的是那点悟，不是仙元石' },
+        { t: 'zone', name: '云雾龙卷', show: false, label: '云散了一半' },
+        { t: 'say', li: [7], label: '山门还是那座山门，关着' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他收回手' },
+        { t: 'say', li: [8], label: '大罗。这一扇门得自己开' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
@@ -15520,6 +15719,9 @@
         if (s.hole != null) zn.hole = s.hole;
         if (s.on != null) zn.on = s.on;
         if (s.tight != null) zn.tight = s.tight;
+        // open：花瓣 / 门扇这类「开合」的进度（0 合上 → 1 全开）。莲苞与光门都不是亮度问题，
+        // 拿 lit 代开会把「开」演成「变亮」，所以单列一个数。
+        if (s.open != null) zn.open = s.open;
         if (s.show != null) zn.hidden = !s.show;
       }
       zoneDirty = true;   // zone 改过样式，重烘离屏布景
@@ -21923,6 +22125,207 @@
       c.fillStyle = rmBg;
       c.fillRect(x - z.w, y - z.h, z.w * 3, z.h * 3);
       c.restore();
+    } else if (z.kind === 'bloodlake') {
+      // 近百里血湖（X3C775《进阶太乙》「乌黑的血液到处横流，汇成一片方圆近百里的血湖，
+      // 浮尸无数」）。一坑：bloodpool 是「脚边那摊血水」，椭圆小、还带灯焰倒影 ——
+      // 拉到千像素宽就成了「一块紫红的毯子」。湖要三样：黑得发亮的湖心、贴岸一圈暗红浮沫、
+      // 水面零散的浮尸与碎光；再加一道远岸线，湖才不会浮在天上。
+      var blA = z.a == null ? 1 : clamp(+z.a, 0, 1);
+      var blT = (P && P.clock) || 0;
+      var blCx = x + z.w * 0.5, blCy = y + z.h * 0.52;
+      var blRx = z.w * 0.52, blRy = z.h * 0.5;
+      // 远岸：湖对岸的暗岸线，比水面更黑
+      c.globalAlpha = 0.74 * blA;
+      c.fillStyle = 'rgba(32,18,18,.95)';
+      c.beginPath(); c.ellipse(blCx, blCy - blRy * 0.05, blRx, blRy, 0, 0, 6.283); c.fill();
+      // 湖面：远处收光近处泛红，别一整块同色
+      var blG = c.createLinearGradient(0, blCy - blRy, 0, blCy + blRy);
+      blG.addColorStop(0, 'rgba(24,10,12,.98)');
+      blG.addColorStop(0.55, 'rgba(46,14,16,.97)');
+      blG.addColorStop(1, 'rgba(72,20,20,.96)');
+      c.globalAlpha = blA;
+      c.fillStyle = blG;
+      c.beginPath(); c.ellipse(blCx, blCy, blRx * 0.985, blRy * 0.95, 0, 0, 6.283); c.fill();
+      // 岸线浮沫：贴椭圆上沿三圈暗红，一圈比一圈深
+      c.strokeStyle = 'rgba(148,58,54,.95)';
+      for (var blRim = 0; blRim < 3; blRim++) {
+        c.globalAlpha = (0.22 - blRim * 0.06) * blA;
+        c.lineWidth = 1.2 + blRim * 0.9;
+        c.beginPath();
+        c.ellipse(blCx, blCy - blRy * (0.02 + blRim * 0.035),
+          blRx * (0.99 - blRim * 0.025), blRy * (0.95 - blRim * 0.035), 0, 0, 6.283);
+        c.stroke();
+      }
+      // 浮尸：十几块大小不一的暗影，只撒在偏上的水面，别排成行
+      c.globalAlpha = 0.58 * blA;
+      c.fillStyle = 'rgba(16,9,9,.95)';
+      for (var blK = 0; blK < 16; blK++) {
+        var blPx = blCx + Math.sin(blK * 2.3 + 0.7) * blRx * (0.16 + (blK % 5) * 0.14);
+        var blPy = blCy - blRy * (0.10 + (blK % 4) * 0.16);
+        var blR = 4 + (blK % 4) * 3.4;
+        c.beginPath();
+        c.ellipse(blPx, blPy, blR, blR * 0.34, 0.2 * ((blK % 3) - 1), 0, 6.283);
+        c.fill();
+      }
+      // 水面碎光：几道极淡的横线，随水慢慢晃
+      c.globalAlpha = 0.15 * blA;
+      c.strokeStyle = 'rgba(212,172,162,.85)';
+      c.lineWidth = 1;
+      for (var blL = 0; blL < 6; blL++) {
+        var blLy = blCy - blRy * 0.28 + blL * blRy * 0.19;
+        var blW2 = blRx * (0.10 + (blL % 3) * 0.07);
+        var blX0 = blCx - blW2 + Math.sin(blT * 0.5 + blL) * 6;
+        c.beginPath(); c.moveTo(blX0, blLy); c.lineTo(blX0 + blW2 * 1.4, blLy); c.stroke();
+      }
+    } else if (z.kind === 'lotusbud') {
+      // 仙灵白莲（X3C775「湖心漂着一朵白莲，叶瓣合拢，精纯的仙灵力在瓣上流转」
+      // 「莲苞一瓣一瓣地开」）。open 0 = 合着的苞，1 = 全开，由 zone 步推。
+      // 一坑：只画一层圆瓣，远看是一只白碗；瓣要一瓣压一瓣，外三层开得大、内层收得紧。
+      var lbT = (P && P.clock) || 0;
+      var lbO = clamp(z.open == null ? 0 : +z.open, 0, 1);
+      var lbLit = clamp(z.lit == null ? 0.6 : +z.lit, 0, 1);
+      var lbCx = x + z.w * 0.5, lbBy = y + z.h;
+      var lbH = z.h * 0.88, lbW = z.w * 0.46;
+      // 花茎：一根细线扎进水里
+      c.globalAlpha = 0.46;
+      c.strokeStyle = 'rgba(150,190,164,.9)';
+      c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(lbCx, lbBy); c.lineTo(lbCx, lbBy - lbH * 0.30); c.stroke();
+      // 三层瓣，每层三片；open 决定外张角与瓣心高度。瓣按「根在一处、各自转身」画，
+      // 不用固定控制点硬掰 —— 硬掰出来的三片是三条白刺（实拍第一版）。
+      var lbTiers = [
+        { r: 1.00, ang: 0.95, hh: 0.66, col: 'rgba(232,240,238,.90)', edge: 'rgba(192,218,224,.95)' },
+        { r: 0.80, ang: 0.60, hh: 0.82, col: 'rgba(244,249,247,.94)', edge: 'rgba(206,230,234,.95)' },
+        { r: 0.56, ang: 0.24, hh: 0.94, col: 'rgba(252,254,252,.96)', edge: 'rgba(220,238,240,.95)' }
+      ];
+      var lbBaseY = lbBy - lbH * 0.14;
+      for (var lt = 0; lt < lbTiers.length; lt++) {
+        var LT = lbTiers[lt];
+        var spread = LT.ang * (0.16 + lbO * 0.84);
+        var pW = lbW * 0.62 * LT.r;
+        var pH = lbH * 0.62 * LT.hh;
+        for (var lp = -1; lp <= 1; lp++) {
+          c.save();
+          c.globalAlpha = 0.92 * lbLit;
+          c.fillStyle = LT.col;
+          c.strokeStyle = LT.edge;
+          c.lineWidth = 1.0;
+          c.translate(lbCx, lbBaseY);
+          c.rotate(lp * spread);
+          c.beginPath();
+          c.moveTo(0, 0);
+          c.bezierCurveTo(-pW, -pH * 0.34, -pW * 0.62, -pH * 0.88, 0, -pH);
+          c.bezierCurveTo(pW * 0.62, -pH * 0.88, pW, -pH * 0.34, 0, 0);
+          c.closePath(); c.fill(); c.stroke();
+          c.restore();
+        }
+      }
+      // 花托：瓣根压在一片青白的萼上，别让三片瓣悬空长在水里
+      c.globalAlpha = 0.7 * lbLit;
+      c.fillStyle = 'rgba(176,204,186,.85)';
+      c.beginPath();
+      c.ellipse(lbCx, lbBaseY + 2, lbW * 0.42, lbH * 0.055, 0, 0, 6.283);
+      c.fill();
+      // 仙灵力：瓣心一团极淡的白气，随呼吸明灭
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      var lbG = c.createRadialGradient(lbCx, lbBy - lbH * 0.52, 2, lbCx, lbBy - lbH * 0.52, lbH * 0.92);
+      lbG.addColorStop(0, 'rgba(226,246,244,' + (0.15 * lbLit) + ')');
+      lbG.addColorStop(1, 'rgba(226,246,244,0)');
+      c.globalAlpha = 1;
+      c.fillStyle = lbG;
+      c.beginPath(); c.arc(lbCx, lbBy - lbH * 0.52, lbH * 0.92, 0, 6.283); c.fill();
+      c.restore();
+    } else if (z.kind === 'silvergate') {
+      // 银色光门（X4C1194《进阶大罗》「银色光门大开」）。lit 0 = 关着（门缝里连一线银都没有），
+      // 1 = 大开。一坑（实拍第一版）：只画一块银白渐变，读成「墙上开了个影院银幕」——
+      // 门之所以是门，要有**石门框**（两侧门柱 + 门楣 + 门槛）和一条离地的亮缝；
+      // 银光只是门里透出来的东西，不能比石头框还实。
+      var sgLit = clamp(z.lit == null ? 0 : +z.lit, 0, 1);
+      var sgT = (P && P.clock) || 0;
+      var sgX = x + z.w * 0.5, sgB = y + z.h;
+      var sgW = z.w * 0.33, sgH = z.h * 0.86;
+      var sgTop = sgB - sgH;
+      // 门里的光：合着时近乎黑，开着也只是「亮得发银」，不给纯白
+      c.globalAlpha = 1;
+      var sgg = c.createLinearGradient(0, sgTop, 0, sgB);
+      sgg.addColorStop(0, 'rgba(188,200,214,' + (0.08 + sgLit * 0.40).toFixed(3) + ')');
+      sgg.addColorStop(0.58, 'rgba(236,242,250,' + (0.10 + sgLit * 0.56).toFixed(3) + ')');
+      sgg.addColorStop(1, 'rgba(208,220,234,' + (0.09 + sgLit * 0.48).toFixed(3) + ')');
+      c.fillStyle = sgg;
+      c.fillRect(sgX - sgW, sgTop, sgW * 2, sgH);
+      // 门里的进深：左右内缘压一圈暗。不压这一道，门洞和门外的天同色 ——
+      // 读成「墙上开了个窗，窗外还是天」（实拍一次）。
+      var sgIn = c.createLinearGradient(sgX - sgW, 0, sgX + sgW, 0);
+      sgIn.addColorStop(0, 'rgba(20,24,26,.55)');
+      sgIn.addColorStop(0.26, 'rgba(20,24,26,.06)');
+      sgIn.addColorStop(0.74, 'rgba(20,24,26,.06)');
+      sgIn.addColorStop(1, 'rgba(20,24,26,.55)');
+      c.fillStyle = sgIn;
+      c.fillRect(sgX - sgW, sgTop, sgW * 2, sgH);
+      // 门心：一道偏冷的白芯，光是从里头往外透的，不是一块平白
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      var sgCore = c.createLinearGradient(0, sgTop + sgH * 0.18, 0, sgB - sgH * 0.10);
+      sgCore.addColorStop(0, 'rgba(236,246,255,' + (0.04 + sgLit * 0.30).toFixed(3) + ')');
+      sgCore.addColorStop(0.55, 'rgba(246,252,255,' + (0.06 + sgLit * 0.44).toFixed(3) + ')');
+      sgCore.addColorStop(1, 'rgba(214,232,248,' + (0.02 + sgLit * 0.16).toFixed(3) + ')');
+      c.globalAlpha = 1;
+      c.fillStyle = sgCore;
+      c.fillRect(sgX - sgW * 0.52, sgTop + sgH * 0.18, sgW * 1.04, sgH * 0.72);
+      c.restore();
+      // 门里三道横的光带：银雾是往里流的，横纹才看得出「深处还有东西」
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      for (var sgl = 0; sgl < 3; sgl++) {
+        var sgly = sgTop + sgH * (0.26 + sgl * 0.21);
+        var sglf = 0.55 + Math.abs(Math.sin(sgT * 0.7 + sgl * 1.7)) * 0.45;
+        c.globalAlpha = (0.05 + sgLit * 0.26) * sglf;
+        c.fillStyle = 'rgba(246,250,255,.95)';
+        c.fillRect(sgX - sgW * 0.92, sgly, sgW * 1.84, 2.2 + sgLit * 2.6);
+      }
+      c.restore();
+      // 关着：门缝一道竖线 + 一道极淡的缝光（不写这一笔，关着的门就是一块黑板）
+      if (sgLit < 0.08) {
+        c.globalAlpha = 0.62;
+        c.strokeStyle = 'rgba(206,220,236,.95)';
+        c.lineWidth = 1.2;
+        c.beginPath(); c.moveTo(sgX, sgB - 1); c.lineTo(sgX, sgTop + 2); c.stroke();
+        c.globalAlpha = 0.16;
+        c.strokeStyle = 'rgba(236,246,255,1)';
+        c.lineWidth = 3.4;
+        c.beginPath(); c.moveTo(sgX, sgB - 1); c.lineTo(sgX, sgTop + 2); c.stroke();
+      }
+      // 石门框：两侧门柱 + 门楣 + 门槛。石头压在最外，光在里 —— 顺序就是「门」的读法
+      var sgJw = Math.max(8, z.w * 0.10);
+      c.globalAlpha = 0.96;
+      c.fillStyle = 'rgba(62,62,58,1)';
+      c.fillRect(sgX - sgW - sgJw, sgTop - sgJw * 0.9, sgJw, sgH + sgJw * 0.9);
+      c.fillRect(sgX + sgW, sgTop - sgJw * 0.9, sgJw, sgH + sgJw * 0.9);
+      c.fillRect(sgX - sgW - sgJw, sgTop - sgJw * 1.5, sgW * 2 + sgJw * 2, sgJw * 1.5);
+      // 石面的凿痕：两道淡横线，门柱才不是两条灰条
+      c.globalAlpha = 0.22;
+      c.strokeStyle = 'rgba(198,198,186,.9)';
+      c.lineWidth = 1;
+      for (var sgj = 0; sgj < 4; sgj++) {
+        var sgjy = sgTop + sgH * (0.18 + sgj * 0.22);
+        c.beginPath(); c.moveTo(sgX - sgW - sgJw + 2, sgjy); c.lineTo(sgX - sgW - 2, sgjy); c.stroke();
+        c.beginPath(); c.moveTo(sgX + sgW + 2, sgjy); c.lineTo(sgX + sgW + sgJw - 2, sgjy); c.stroke();
+      }
+      // 门槛：一道压地的石条，光到这儿就断了
+      c.globalAlpha = 0.92;
+      c.fillStyle = 'rgba(74,72,64,1)';
+      c.fillRect(sgX - sgW - sgJw, sgB - 2, sgW * 2 + sgJw * 2, 6);
+      // 门外的晕：开着才往外溢，关着只剩一线
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      var sggr = c.createRadialGradient(sgX, sgB - sgH * 0.55, 4, sgX, sgB - sgH * 0.55, sgH * 0.95);
+      sggr.addColorStop(0, 'rgba(226,238,255,' + (0.05 + sgLit * 0.30).toFixed(3) + ')');
+      sggr.addColorStop(1, 'rgba(226,238,255,0)');
+      c.globalAlpha = 1;
+      c.fillStyle = sggr;
+      c.beginPath(); c.arc(sgX, sgB - sgH * 0.55, sgH * 0.95, 0, 6.283); c.fill();
+      c.restore();
     }
     c.restore();
   }
@@ -22273,6 +22676,50 @@
       ctx.beginPath(); ctx.ellipse(-23, 0.6, 5.6, 3.6, -0.16, 0, 6.283); ctx.fill();
       ctx.fillStyle = 'rgba(150,40,36,.9)';
       ctx.beginPath(); ctx.arc(-25.4, -0.9, 0.9, 0, 6.283); ctx.fill();
+    },
+    carcass: function (t, o) {      // 异兽残尸：横躺在血土上的一具兽身（taiyi 谷里遍地都是）
+      // 不走精灵：beast4 之类是整只活兽，放大读成一团色斑。残尸只画「塌下去的脊背 +
+      // 折在前头的头 + 断成两截的腿 + 身下摊开的血」，够读出「死了」就停手。
+      // tint 可换色（'r,g,b'）：雪蟾用冷白，异兽用青灰 —— 一种画法两种死物。
+      var ccol = (o && o.tint) ? String(o.tint) : '78,76,66';
+      // 身下血：先画，免得盖住兽身
+      ctx.fillStyle = 'rgba(96,22,24,.46)';
+      ctx.beginPath(); ctx.ellipse(1, 6.5, 22, 3.8, 0, 0, 6.283); ctx.fill();
+      // 兽身：一道压塌的脊背弧，前高后低 —— 脊不能拱成半圆，拱起来就是一只甲虫壳
+      ctx.fillStyle = 'rgba(' + ccol + ',.96)';
+      ctx.strokeStyle = 'rgba(26,26,22,.9)';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(-24, 4.6);
+      ctx.quadraticCurveTo(-18, -4.4, -4, -5.4);
+      ctx.quadraticCurveTo(10, -5.6, 19, 2.4);
+      ctx.lineTo(19, 5);
+      ctx.quadraticCurveTo(0, 7.4, -24, 5.4);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // 背脊亮线：一条淡过身子的边，尸身才有「翻过来朝天」的姿态
+      ctx.globalAlpha *= 0.55;
+      ctx.strokeStyle = 'rgba(206,214,198,.65)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(-17, -4.4);
+      ctx.quadraticCurveTo(-4, -7.4, 14, -0.6);
+      ctx.stroke();
+      ctx.globalAlpha /= 0.55;
+      // 头：垂在前头，比肩低一截
+      ctx.fillStyle = 'rgba(' + ccol + ',1)';
+      ctx.beginPath(); ctx.ellipse(-26, 7.2, 6.4, 3.0, 0.34, 0, 6.283); ctx.fill();
+      // 折断的腿：两根短桩翘着（死物的腿不会撑地）
+      ctx.strokeStyle = 'rgba(' + ccol + ',1)';
+      ctx.lineWidth = 3.0;
+      ctx.beginPath(); ctx.moveTo(-6, 3); ctx.lineTo(-13, -1.4); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(9, 2.6); ctx.lineTo(16, -1.8); ctx.stroke();
+      ctx.lineWidth = 1.4;
+      // 肋：三道极淡的白骨纹，短、贴着脊线，别画成一条梯子（实拍第一版就是一排白栅栏）
+      ctx.strokeStyle = 'rgba(196,190,170,.26)';
+      ctx.lineWidth = 1;
+      for (var cr = -8; cr < 12; cr += 7) {
+        ctx.beginPath(); ctx.moveTo(cr, -3.2); ctx.lineTo(cr + 0.8, 1.6); ctx.stroke();
+      }
     },
     mask: function (t) {            // 铁面具：从铁奴脸上一侧脱下来的那一张（moutro）
       // 台词「墨居仁倒下时，那具傀儡也跟着软了。面具脱落，露出张铁的脸」——

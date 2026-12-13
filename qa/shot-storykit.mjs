@@ -318,6 +318,20 @@ const shots = [
   ['heti_guan', '合体', 0.45, 'hg-done'],
   ['heti_guan@lock', '玉瓶搁在案上，没有开', 0.45, 'hgk-bottle'],
   ['heti_guan@lock', '合体。这一次，先不叫它', 0.45, 'hgk-end'],
+
+  // 太乙（青黑山谷血湖）：正剧三张 + 没备齐两张（@lock 走 stepsLock）
+  ['taiyi', '乌黑的血汇成近百里的湖', 0.45, 'ty-lake'],
+  ['taiyi', '盘膝坐进莲瓣', 0.45, 'ty-sit'],
+  ['taiyi', '莲苞完全绽开', 0.45, 'ty-open'],
+  ['taiyi@lock', '白莲合着瓣，一动不动', 0.45, 'tyk-close'],
+  ['taiyi@lock', '太乙。再等等', 0.45, 'tyk-end'],
+
+  // 大罗（花枝洞天外的光门）：正剧三张 + 没备齐两张
+  ['daluo', '云海被搅成一道龙卷', 0.45, 'dl-cloud'],
+  ['daluo', '光门大开', 0.45, 'dl-open'],
+  ['daluo', '云龙散了，山门还是那座山门', 0.45, 'dl-apex'],
+  ['daluo@lock', '云转不起来，元气散回去', 0.45, 'dlk-cloud'],
+  ['daluo@lock', '大罗。这一扇门得自己开', 0.45, 'dlk-end'],
 ];
 
 const b = await chromium.launch({ channel: 'chrome' });
@@ -382,7 +396,7 @@ for (const [shotId, label, hold, name] of picked) {
     // 剧情层要重开一次，演员才按 outp 段的 zones/actors 重新登场。
     if ((/_out$/.test(mapId) || window.__KIT_MANUAL__) && window.MAP_STORIES[mapId]) {
       if (S.state().active) S.stop();
-      S.start(mapId, window.MAP_STORIES[mapId], function () {}, { lock: useLock });
+      S.start(mapId, window.MAP_STORIES[mapId + (useLock ? '_lock' : '')] || window.MAP_STORIES[mapId], function () {}, { lock: useLock });
     }
     // 按「第几拍」定位，不按 label 字面比对：weather / actor / prop 这些零时长步靠
     // setTimeout(0) 一拍拍往下推，一轮事件循环里偶尔能连推两三拍 —— 用 label 相等去等，
@@ -408,7 +422,7 @@ for (const [shotId, label, hold, name] of picked) {
     let hit = -1;
     try {
       if (S.state().active) S.stop();
-      S.start(mapId, window.MAP_STORIES[mapId], () => {}, { lock: useLock });
+      S.start(mapId, window.MAP_STORIES[mapId + (useLock ? '_lock' : '')] || window.MAP_STORIES[mapId], () => {}, { lock: useLock });
       for (let i = 0; i < 4000; i++) {
         const st = S.state();
         if (!st.active) break;
