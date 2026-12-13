@@ -311,8 +311,7 @@ const shots = [
   ['huohu_out', '传送阵亮起，光柱直冲天上', 0.45, 'huo-pillar'],
 
   // 合体（天渊城石壁洞府）：正剧五张 + 没备齐两张
-  ['heti_guan', '窗外的城墙，还是旧时的颜色', 0.45, 'hg-room'],
-  ['heti_guan', '第一层只有一句：神在，则形在', 0.45, 'hg-scroll'],
+  ['heti_guan', '窗外的城墙，还是旧时的颜色', 0.45, 'hg-room'],  ['heti_guan', '第一层只有一句：神在，则形在', 0.45, 'hg-scroll'],
   ['heti_guan', '三千年一次的大天劫。来', 0.45, 'hg-cloud'],
   ['heti_guan', '第一道雷落下，屋顶掀了', 0.45, 'hg-roof'],
   ['heti_guan', '合体', 0.45, 'hg-done'],
@@ -332,6 +331,9 @@ const shots = [
   ['daluo', '云龙散了，山门还是那座山门', 0.45, 'dl-apex'],
   ['daluo@lock', '云转不起来，元气散回去', 0.45, 'dlk-cloud'],
   ['daluo@lock', '大罗。这一扇门得自己开', 0.45, 'dlk-end'],
+
+  // 十方万仙阵（龙渊海面 + 三扇天窗）：只留一张看天窗与海水
+  ['shifang', '碎镜般的银色光幕，方圆百万里化作绝地', 0.45, 'sf-dome'],
 ];
 
 const b = await chromium.launch({ channel: 'chrome' });

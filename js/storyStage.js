@@ -1946,12 +1946,13 @@
     { kind: 'lamp',        x: -170, y: 60,   w: 260,  h: 40,   name: '洞府灯烛' },
     { kind: 'table',       x: -110, y: 104,  w: 110,  h: 34,   block: true, name: '蒲团前的石台' },
     { kind: 'rack',        x: 170,  y: 86,   w: 96,   h: 46,   block: true, name: '贴壁的药架' },
-    { kind: 'spiritburst', x: -40,  y: -90,  w: 260,  h: 220,  a: 0, tint: '196,226,255', name: '神魂凝形' },
+    { kind: 'spiritburst', x: -150, y: -90,  w: 260,  h: 220,  a: 0, tint: '196,226,255', soft: true, name: '神魂凝形' },
     // 顺序：雷云在前、破口在后。破口只画岩口 + 进深 + 光柱（sky:false），
     // 「天」由雷云裁进这口洞里画 —— 反过来就是「天光一块、雷云一块」两层硬贴
     // （实拍里上半屏惨白天，岩口和雷谁也不在谁里面）。
     { kind: 'tribulation', x: -360, y: -378, w: 760,  h: 420,  lit: 0, seed: 71, storm: true,
-      hole: { x: -105, y: -336, w: 210, h: 170, seed: 5 }, hidden: true, name: '压在城头的雷云' },
+      hole: { x: -105, y: -336, w: 210, h: 170, seed: 5 }, holeFor: '被雷掀开的屋顶',
+      hidden: true, name: '压在城头的雷云' },
     { kind: 'skylight',    x: -105, y: -336, w: 210,  h: 170,  lit: 0.5, sky: false, cold: true,
       beamTo: 118, ledge: 0.46, hidden: true, name: '被雷掀开的屋顶' },
     { kind: 'mist',        x: -210, y: -60,  w: 420,  h: 120,  tint: '120,126,132', a: 0.10, name: '洞府浮尘' },
@@ -16816,14 +16817,29 @@
         c.beginPath(); c.arc(bcx, bcy, Math.max(z.w, z.h) * 0.55, 0, 6.283); c.fill();
         c.strokeStyle = 'rgba(' + sbMix([1.06, 1.02, 1.02]) + ',' + (0.30 * sbA) + ')';
         c.lineWidth = 1.1;
-        for (var sb = 0; sb < 12; sb++) {
-          var ang = (sb / 12) * 6.283 + sbc * 0.22;
-          var r1 = Math.min(z.w, z.h) * 0.16;
-          var r2 = Math.max(z.w, z.h) * (0.30 + (sb % 3) * 0.07);
+        // soft：只留一团晕，不画十二道放射光丝。
+        // 光丝适合「灯焰炸开 / 禽鸟溃散」，拿去画「神魂凝形」就是一颗带刺的假星星
+        // （合体那场实拍里，人背后那团星芒比人还抢眼）。
+        if (!z.soft) {
+          for (var sb = 0; sb < 12; sb++) {
+            var ang = (sb / 12) * 6.283 + sbc * 0.22;
+            var r1 = Math.min(z.w, z.h) * 0.16;
+            var r2 = Math.max(z.w, z.h) * (0.30 + (sb % 3) * 0.07);
+            c.beginPath();
+            c.moveTo(bcx + Math.cos(ang) * r1, bcy + Math.sin(ang) * r1 * 0.7);
+            c.lineTo(bcx + Math.cos(ang) * r2, bcy + Math.sin(ang) * r2 * 0.7);
+            c.stroke();
+          }
+        } else {
+          // 柔光版补一层内芯：没有光丝撑着，外晕太散会读成「镜头脏了」
+          var sbcore = c.createRadialGradient(bcx, bcy, 1, bcx, bcy, Math.min(z.w, z.h) * 0.22);
+          sbcore.addColorStop(0, 'rgba(' + sbMix([1, 1, 1]) + ',' + (0.30 * sbA) + ')');
+          sbcore.addColorStop(1, 'rgba(' + sbMix([0.8, 0.9, 0.95]) + ',0)');
+          c.globalAlpha = 1;
+          c.fillStyle = sbcore;
           c.beginPath();
-          c.moveTo(bcx + Math.cos(ang) * r1, bcy + Math.sin(ang) * r1 * 0.7);
-          c.lineTo(bcx + Math.cos(ang) * r2, bcy + Math.sin(ang) * r2 * 0.7);
-          c.stroke();
+          c.arc(bcx, bcy, Math.min(z.w, z.h) * 0.22, 0, 6.283);
+          c.fill();
         }
         c.restore();
       }
@@ -18352,7 +18368,9 @@
         var cvY = y + z.h * (0.22 + (ci2 % 5) * 0.13);
         var cvW2 = z.w * (0.06 + (ci2 % 3) * 0.03);
         c.lineWidth = 5 + (ci2 % 3) * 3;
-        c.globalAlpha = 0.16;
+        // 岩层的高光压到 0.10：洞府里常常只有一片黑，0.16 的那道亮边会孤零零浮在
+        // 半空像一条粉笔痕（合体场实拍一次）。石头靠暗缝认，亮边只是辅助。
+        c.globalAlpha = 0.10;
         c.strokeStyle = 'rgba(96,91,86,.95)';
         c.beginPath();
         c.moveTo(cvX, cvY);
@@ -18645,20 +18663,30 @@
       var skSky = z.sky !== false, skCold = !!z.cold;
       var skCY = y + skH * 0.045, skRx = skW * 0.38, skRy = skH * 0.145;
       // 破口轮廓：一圈带随机起伏的椭圆（种子固定，每帧不能抖）
+      // 破口轮廓：按**角度**做三档低频起伏（3 / 5 / 9 瓣）。
+      // 旧版按点索引做 sin(2.7*i)，每点前进 2.7 弧度 —— 26 个点各偏一次，连起来是一枚 26 齿齿轮
+      // （实拍里那圈亮边读成「贴了一个多边形的描边」）。崩口是「塌了一大块」：三瓣大的、几处小的。
+      // 同一套公式在 tribulation 的 hole 裁切里也要用（两边对不上，岩口就露一条缝）。
       var skPts = [], skN = 26;
+      var skSeed = z.seed == null ? 5 : +z.seed;
       for (var spi = 0; spi < skN; spi++) {
         var spa = spi / skN * 6.283;
-        var spr = 1 + (Math.sin(spi * 2.7 + (z.seed || 5)) * 0.10)
-                    + (Math.sin(spi * 1.13 + (z.seed || 5) * 2) * 0.07);
+        var spr = 1 + Math.sin(spa * 3 + skSeed * 1.3) * 0.17
+                    + Math.sin(spa * 5.3 + skSeed * 2.1) * 0.08
+                    + Math.sin(spa * 9.1 + skSeed * 0.6) * 0.045;
         skPts.push([skX + Math.cos(spa) * skRx * spr, skCY + Math.sin(spa) * skRy * spr]);
       }
-      // 天：上暖下冷的日光，正中偏上压一颗日头（cold 时整块不给，天由雷云来画）
+      // 天：上面浅蓝、下面近白的日光（cold 时整块不给，天由雷云来画）。
+      // 旧版三档全是 250 上下的白 —— 洞口小的时候（合体场那一口只有 160×50）
+      // 整块是一片死白，收场「天光重新灌下来」看着像在洞顶打了个白纸补丁。
+      // 天要读得出来，靠的是上冷下暖、上下差三十级。
       if (skSky) {
         c.globalAlpha = 1;
         var skSky2 = c.createLinearGradient(0, skCY - skRy, 0, skCY + skRy);
-        skSky2.addColorStop(0, 'rgba(255,253,240,1)');
-        skSky2.addColorStop(0.46, 'rgba(250,252,255,1)');
-        skSky2.addColorStop(1, 'rgba(206,224,240,1)');
+        skSky2.addColorStop(0, 'rgba(148,180,214,1)');
+        skSky2.addColorStop(0.34, 'rgba(198,222,244,1)');
+        skSky2.addColorStop(0.72, 'rgba(240,246,250,1)');
+        skSky2.addColorStop(1, 'rgba(230,232,222,1)');
         c.fillStyle = skSky2;
         c.beginPath();
         c.moveTo(skPts[0][0], skPts[0][1]);
@@ -18666,22 +18694,30 @@
         c.closePath(); c.fill();
       }
       if (skSky) {
-        // 日头：破口里那团白 —— 没有它，天上就是一块灰板
-        var skSunX = skX - skRx * 0.10, skSunY = skCY - skRy * 0.34;
-        var skSun = c.createRadialGradient(skSunX, skSunY, 2, skSunX, skSunY, skRx * 0.46);
-        skSun.addColorStop(0, 'rgba(255,255,255,1)');
-        skSun.addColorStop(0.30, 'rgba(255,252,232,.85)');
-        skSun.addColorStop(1, 'rgba(255,250,226,0)');
+        // 日头：破口里那团白 —— 没有它，天上就是一块灰板。
+        // 收小一圈（0.46→0.34）并补一层外晕：光晕铺满整个洞口，日头就没了、只剩一片白。
+        var skSunX = skX - skRx * 0.10, skSunY = skCY - skRy * 0.30;
+        var skHalo = c.createRadialGradient(skSunX, skSunY, 2, skSunX, skSunY, skRx * 0.72);
+        skHalo.addColorStop(0, 'rgba(255,250,232,.32)');
+        skHalo.addColorStop(0.45, 'rgba(255,248,224,.12)');
+        skHalo.addColorStop(1, 'rgba(255,246,216,0)');
+        c.fillStyle = skHalo;
+        c.beginPath(); c.ellipse(skSunX, skSunY, skRx * 0.72, skRy * 1.05, 0, 0, 6.283); c.fill();
+        var skSun = c.createRadialGradient(skSunX, skSunY, 1, skSunX, skSunY, skRx * 0.34);
+        skSun.addColorStop(0, 'rgba(255,255,252,1)');
+        skSun.addColorStop(0.42, 'rgba(255,250,230,.72)');
+        skSun.addColorStop(1, 'rgba(255,246,214,0)');
         c.fillStyle = skSun;
-        c.beginPath(); c.ellipse(skSunX, skSunY, skRx * 0.46, skRy * 0.78, 0, 0, 6.283); c.fill();
-        // 云：两三道横着的淡白带。没有云，破口里就是一整块灰板 ——
-        // 「天」是靠云和日头认出来的，不是靠颜色。
-        c.globalAlpha = 0.55;
-        c.fillStyle = 'rgba(255,255,255,.9)';
+        c.beginPath(); c.ellipse(skSunX, skSunY, skRx * 0.34, skRy * 0.62, 0, 0, 6.283); c.fill();
+        // 云：两三道横着的淡带。没有云，破口里就是一整块灰板 ——
+        // 「天」是靠云和日头认出来的，不是靠颜色。云要比天**暗**一档才看得见
+        // （原来是白色的云压在白色的天上，等于没画）。
+        c.globalAlpha = 0.5;
+        c.fillStyle = 'rgba(216,228,242,.9)';
         for (var cl = 0; cl < 3; cl++) {
-          var clx = skX + (cl - 1) * skRx * 0.44, cly = skCY - skRy * (0.06 + cl * 0.20);
+          var clx = skX + (cl - 1) * skRx * 0.44, cly = skCY - skRy * (0.10 + cl * 0.22);
           c.beginPath();
-          c.ellipse(clx, cly, skRx * (0.30 - cl * 0.05), skRy * (0.14 - cl * 0.02), 0, 0, 6.283);
+          c.ellipse(clx, cly, skRx * (0.30 - cl * 0.05), skRy * (0.13 - cl * 0.02), 0, 0, 6.283);
           c.fill();
         }
       }
@@ -18690,9 +18726,12 @@
       if (skCold) {
         c.save();
         c.globalCompositeOperation = 'lighter';
-        var skGlow = c.createRadialGradient(skX, skCY + skRy * 0.10, 2, skX, skCY + skRy * 0.10, skRx * 0.92);
-        skGlow.addColorStop(0, 'rgba(206,224,252,.34)');
-        skGlow.addColorStop(0.5, 'rgba(186,208,244,.16)');
+        // 旧版这团光是 0.34、半径 0.92 —— 它把洞外那层云整个洗平了，剪进洞里就是一块
+        // 均匀的亮片（雷也看不见，云也看不见）。压到 0.13、收进上半孔，
+        // 只当「云层底下透出来的一点光」；真正的亮交给雷。
+        var skGlow = c.createRadialGradient(skX, skCY - skRy * 0.22, 2, skX, skCY - skRy * 0.22, skRx * 0.74);
+        skGlow.addColorStop(0, 'rgba(206,224,252,.13)');
+        skGlow.addColorStop(0.5, 'rgba(186,208,244,.06)');
         skGlow.addColorStop(1, 'rgba(180,202,240,0)');
         c.globalAlpha = 1;
         c.fillStyle = skGlow;
@@ -18702,38 +18741,57 @@
         c.closePath(); c.fill();
         c.restore();
       }
-      // 破口的进深阴影：贴着一圈内缘压暗，天才是「在上头、有距离」，不是一张贴纸。
-      // 雷雨那版压到 .34 —— 洞外的天本来就暗，照原样压 .55 就把那一孔压成一块黑斑。
+      // 破口的进深阴影：沿着**四条边**往里压（一横一竖两道线性渐变裁在洞里）。
+      // 旧版用一圈径向渐变：半径是 skRx（≈80），而破口只有 50 高 —— 竖直方向压根没落下来，
+      // 洞里是「一块平色板 + 一圈描边」，怎么调浓度都像贴纸。边压住了，天才有「在后面」的距离。
       c.globalAlpha = 1;
-      var skIn = c.createRadialGradient(skX, skCY, Math.min(skRx, skRy) * 0.55, skX, skCY, skRx * 1.04);
-      skIn.addColorStop(0, 'rgba(40,40,44,0)');
-      skIn.addColorStop(1, skCold ? 'rgba(30,34,42,.34)' : 'rgba(26,26,30,.55)');
-      c.fillStyle = skIn;
+      c.save();
       c.beginPath();
       c.moveTo(skPts[0][0], skPts[0][1]);
       for (var sp4 = 1; sp4 < skN; sp4++) c.lineTo(skPts[sp4][0], skPts[sp4][1]);
-      c.closePath(); c.fill();
+      c.closePath(); c.clip();
+      var skInA = skCold ? 0.46 : 0.55;
+      var skInV = c.createLinearGradient(0, skCY - skRy, 0, skCY + skRy);
+      skInV.addColorStop(0, 'rgba(14,16,20,' + skInA.toFixed(2) + ')');
+      skInV.addColorStop(0.34, 'rgba(14,16,20,0)');
+      skInV.addColorStop(0.70, 'rgba(14,16,20,0)');
+      skInV.addColorStop(1, 'rgba(14,16,20,' + (skInA * 0.72).toFixed(2) + ')');
+      c.fillStyle = skInV;
+      c.fillRect(skX - skRx * 1.6, skCY - skRy * 1.5, skRx * 3.2, skRy * 3);
+      var skInH = c.createLinearGradient(skX - skRx, 0, skX + skRx, 0);
+      skInH.addColorStop(0, 'rgba(14,16,20,' + skInA.toFixed(2) + ')');
+      skInH.addColorStop(0.22, 'rgba(14,16,20,0)');
+      skInH.addColorStop(0.78, 'rgba(14,16,20,0)');
+      skInH.addColorStop(1, 'rgba(14,16,20,' + skInA.toFixed(2) + ')');
+      c.fillStyle = skInH;
+      c.fillRect(skX - skRx * 1.6, skCY - skRy * 1.5, skRx * 3.2, skRy * 3);
+      c.restore();
       // 岩口：沿轮廓压一条厚暗边（岩层的厚度），再怎么往内带一条受光的石口。
       // 之前每段轮廓都压一个朝内扎的小黑三角，26 段连起来是一枚齿轮；
       // 破口是「崩」的，不是「切」的 —— 齿要少、要大、长短错开。
       c.globalAlpha = 1;
       c.strokeStyle = 'rgba(13,12,14,1)';
-      c.lineWidth = 10;
+      // 岩口厚度按洞口大小走：固定 10 像素在 150 宽的天窗上是「剪出来的纸边」，
+      // 在 420 宽的塌口上又只是薄薄一圈。按宽度 6% 取，封顶 14。
+      c.lineWidth = Math.max(4, Math.min(z.w * 0.06, 14));
       c.beginPath();
       c.moveTo(skPts[0][0], skPts[0][1]);
       for (var sp3 = 1; sp3 < skN; sp3++) c.lineTo(skPts[sp3][0], skPts[sp3][1]);
       c.closePath(); c.stroke();
-      // 崩口断面：贴着内缘的一道窄亮边（太阳照亮了上方的断面），
-      // 只描下半圈 —— 上半圈的断面背光，描了就成了一个发亮的环。
-      c.globalAlpha = 0.34;
-      c.strokeStyle = 'rgba(150,142,126,.95)';
-      c.lineWidth = 2.2;
-      c.beginPath();
-      for (var sh = 0; sh <= skN / 2; sh++) {
-        var shp = skPts[(sh + Math.round(skN * 0.0)) % skN];
-        if (sh === 0) c.moveTo(shp[0] + 2, shp[1] + 4); else c.lineTo(shp[0] + 2, shp[1] + 4);
+      // 崩口断面：贴着内缘的一道窄亮边（天光擦着断面往下走），只描下半圈 ——
+      // 上半圈的断面背光，描了就是一个发亮的环。亮边还必须**一段一段断**：
+      // 连续描一圈，实拍里那圈土黄线是「多边形描边」，比羊皮纸还平。
+      c.strokeStyle = 'rgba(146,150,152,.9)';
+      c.lineWidth = 1.8;
+      for (var sh = 0; sh < skN / 2; sh++) {
+        var sa1 = skPts[sh], sa2 = skPts[(sh + 1) % skN];
+        var swgt = 0.5 + 0.5 * Math.sin(sh * 1.9 + skSeed);
+        c.globalAlpha = 0.04 + 0.14 * swgt;
+        c.beginPath();
+        c.moveTo(sa1[0] + 2, sa1[1] + 4);
+        c.lineTo(sa2[0] + 2, sa2[1] + 4);
+        c.stroke();
       }
-      c.stroke();
       // 崩落的岩檐：两块大的一块小的，从轮廓往破口里插
       c.globalAlpha = 1;
       c.fillStyle = 'rgba(15,14,16,1)';
@@ -18762,47 +18820,60 @@
         }
         c.closePath(); c.fill();
       }
-      // 光柱：从破口斜着切到地面偏左，越往下越淡（叠加混合）。
-      // 顶边必须是淡出的 —— 从破口下沿硬切一刀，破口底下就多一条水平直线。
-      // 横向也必须是软的：三层宽窄不同的梯形叠出来是一节一节的「玻璃板」，
-      // 改成六层等浓度叠加，叠加混合会把中轴加亮、两侧留薄，边缘才化开。
+      // 光柱：从破口斜着切到地面，越往下越淡（叠加混合）。
+      // 横向的淡出只能靠**切片**做：旧版是六层宽窄不同的梯形套在一起，中央被叠了六遍、
+      // 每层边界又是一条竖直硬线 —— 实拍里是一块「玻璃板 / 半透明电梯门」。
+      // 现在改成 30 片并排（互不重叠，相邻片共用同一条边界线，接缝不露），
+      // 每片浓度按它离中轴的距离给钟形，横向才是渐隐的；竖向浓度复用同一个渐变对象。
       var skPrev = c.globalCompositeOperation;
       c.globalCompositeOperation = 'lighter';
-      var skBx0 = skX - skW * 0.30, skBx1 = skX + skW * 0.16;
-      var skLx0 = skX - skW * 0.52, skLx1 = skX - skW * 0.12;
-      var skTopY = skCY - skRy * 0.30;
+      // 出洞时窄（贴着洞口），落地时宽 —— 上下等宽就是一根柱子，光没有「散开」
+      var skTopCx = skX, skTopHw = skW * 0.13;
+      var skBotCx = skX - skW * 0.145, skBotHw = skW * 0.25;
+      // 光柱的顶端必须压在**洞口下缘**（skCY+0.82·ry），不能顶到洞里：
+      // 原来从洞心起，柱子的加色光直接盖在天上，破口里永远是一块发白的奶色
+      // （收场那一张最明显：天是白天，可谁也看不出那是天）。
+      var skTopY = skCY + skRy * 0.82;
       // beamTo：光要落在**地面**上。默认落到 zone 底边，可洞里那口破口开在画面顶上，
       // 底边还在半空 —— 光斑就浮在黑暗里（实拍一次）。给一个世界 y，柱子和亮斑才落地。
       // 坑：drawZone 里的 y 已经是**屏幕**坐标（sy(z.y)），直接拿 z.beamTo 当屏幕 y
       // 会把光柱截在画面顶上 —— 必须按 (y + 目标世界 y - z.y) 换算。
       var skBotY = (z.beamTo == null) ? (y + skH) : (y + (+z.beamTo - z.y));
-      var skBands = [1.00, 0.86, 0.72, 0.58, 0.44, 0.30];
       // 冷光（雷雨天）用月白，浓度再压三成 —— 雷光不是日照，别把石室照成晴天
-      var skBeamA = skCold ? 0.068 : 0.095;
+      var skBeamA = skCold ? 0.20 : 0.27;
       var skMist = skCold
         ? ['rgba(226,238,255,0)', 'rgba(220,234,255,.62)', 'rgba(198,218,246,.36)', 'rgba(184,206,240,0)']
         : ['rgba(255,252,230,0)', 'rgba(255,252,230,.62)', 'rgba(252,244,208,.38)', 'rgba(246,234,196,0)'];
-      for (var sbi = 0; sbi < skBands.length; sbi++) {
-        var sbW = skBands[sbi];
-        c.globalAlpha = skBeamA;
-        var skBeam = c.createLinearGradient(0, skTopY, 0, skBotY);
-        skBeam.addColorStop(0, skMist[0]);
-        skBeam.addColorStop(0.16, skMist[1]);
-        skBeam.addColorStop(0.55, skMist[2]);
-        skBeam.addColorStop(1, skMist[3]);
-        c.fillStyle = skBeam;
+      var skBeam = c.createLinearGradient(0, skTopY, 0, skBotY);
+      skBeam.addColorStop(0, skMist[0]);
+      skBeam.addColorStop(0.12, skMist[1]);
+      skBeam.addColorStop(0.60, skMist[2]);
+      skBeam.addColorStop(1, skMist[3]);
+      c.fillStyle = skBeam;
+      var skSl = 30;
+      for (var sbi = 0; sbi < skSl; sbi++) {
+        var sw0 = sbi / skSl, sw1 = (sbi + 1) / skSl;
+        var suc = (sw0 + sw1) * 0.5;
+        // 离中轴多远（0 中心 → 0.5 边）：边上一圈压到几乎没有，中轴才是一道光
+        var sedge = Math.min(suc, 1 - suc) / 0.20;
+        var sst = Math.min(1, sedge);
+        var sbell = sst * sst * (3 - 2 * sst);
+        c.globalAlpha = skBeamA * (0.05 + 0.95 * sbell);
         c.beginPath();
-        c.moveTo(skX + (skBx0 - skX) * sbW, skTopY);
-        c.lineTo(skX + (skBx1 - skX) * sbW, skTopY);
-        c.lineTo(skX + (skLx1 - skX) * sbW, skBotY);
-        c.lineTo(skX + (skLx0 - skX) * sbW, skBotY);
+        c.moveTo(skTopCx + (sw0 - 0.5) * 2 * skTopHw, skTopY);
+        c.lineTo(skTopCx + (sw1 - 0.5) * 2 * skTopHw, skTopY);
+        c.lineTo(skBotCx + (sw1 - 0.5) * 2 * skBotHw, skBotY);
+        c.lineTo(skBotCx + (sw0 - 0.5) * 2 * skBotHw, skBotY);
         c.closePath(); c.fill();
-      }      // 落地的亮斑：光要有落点，否则柱子悬在半空。
+      }
+      // 落地的亮斑：光要有落点，否则柱子悬在半空。
       // 别用「一个椭圆 + 径向渐变」：径向渐变是正圆、椭圆是扁的，两边先归零、上下还亮，
       // 画出来是一圈边缘清楚的灰环；也别用「若干同心椭圆叠」——那是梯田。
       // 正解是把画布按扁率缩一下，再画正圆渐变，晕开的形状就跟着变椭圆。
-      var skPoolX = (skLx0 + skLx1) / 2;
-      var skPoolRx = skW * 0.50, skPoolRy = skH * 0.072;
+      // 亮斑必须与柱脚同轴：柱心在 173、亮斑在 173 才是「一束光落地」，
+      // 差 30 像素就读成「一个人站在光斑旁边」。
+      var skPoolX = skBotCx;
+      var skPoolRx = skW * 0.46, skPoolRy = skH * 0.072;
       c.save();
       c.translate(skPoolX, skBotY);
       c.scale(1, skPoolRy / skPoolRx);
@@ -18822,15 +18893,22 @@
       c.fillStyle = skPool;
       c.beginPath(); c.arc(0, 0, skPoolRx, 0, 6.283); c.fill();
       c.restore();
-      // 光里的浮尘
-      c.globalAlpha = skCold ? 0.36 : 0.55;
+      // 光里的浮尘：旧版 26 颗按同一个参数推 x/y，结果是**一串大小一样的圆点**
+      // 从洞口斜挂到地面（实拍里像一串珍珠 / 一场下得很齐的雨）。改成各自错开的散点：
+      // 上密下疏、越小越淡、每颗再抖一两像素。
       c.fillStyle = skCold ? 'rgba(226,238,255,.95)' : 'rgba(255,252,236,.95)';
       var skClk = P.clock || 0;
-      for (var di = 0; di < 26; di++) {
-        var df = (di * 0.37 + skClk * 0.06) % 1;
-        var ddx = skBx1 - skW * 0.62 * df + Math.sin(di * 2.1 + skClk) * 5;
-        var ddy = skTopY + (skBotY - skTopY) * (0.10 + df * 0.86);
-        c.beginPath(); c.arc(ddx, ddy, 0.9 + (di % 3) * 0.5, 0, 6.283); c.fill();
+      for (var di = 0; di < 18; di++) {
+        var dh = (di * 0.618 + 0.11) % 1;                          // 纵向落点（黄金分割，避免等距）
+        var dside = (((di * 0.377 + 0.29) % 1) - 0.5) * 2;         // -1..1 横向（片段内）
+        var dcx = skTopCx + (skBotCx - skTopCx) * dh;
+        var dhw = skTopHw + (skBotHw - skTopHw) * dh;
+        var ddx = dcx + dside * dhw * 0.78 + Math.sin(di * 3.1 + skClk * 0.55) * 2.2;
+        var ddy = skTopY + (skBotY - skTopY) * (0.08 + dh * 0.88);
+        c.globalAlpha = (skCold ? 0.30 : 0.46) * (0.35 + 0.65 * (1 - dh));
+        c.beginPath();
+        c.arc(ddx, ddy, 0.5 + ((di * 7) % 5) * 0.22, 0, 6.283);
+        c.fill();
       }
       c.globalCompositeOperation = skPrev;
     } else if (z.kind === 'sea') {
@@ -19609,18 +19687,35 @@
       // 「天」谁也不在「洞」里。轮廓用与 skylight 同一套起伏公式，差值几像素被岩口暗边吃掉。
       // 同时把云底抬到 h*0.13：破口里要露出云下的天与雷，不能整孔都是云。
       var trHole = z.hole || null;
+      // holeFor：这口天只在「那个洞开着」的时候才看得见。
+      // 屋顶还没被掀开的几步（台词是「窗外的天开始压云」），云如果照旧裁进洞口，
+      // 就成了一块浮在完整洞顶上的天片 —— 屋里没窗，天上不该有洞。
+      if (trHole && z.holeFor) {
+        var hfGate = null;
+        for (var hfi = 0; hfi < P.zones.length; hfi++) {
+          if (P.zones[hfi].name === z.holeFor) { hfGate = P.zones[hfi]; break; }
+        }
+        if (hfGate && hfGate.hidden) return;      // 此刻还没这个洞：整块云不画
+      }
+      // 洞口几何提出来：剪裁和「雷要落在孔里」两处都要用。
+      // 坑：hole 给的是**世界**坐标，而 drawZone 里的 x/y 已是 zone 自己的坐标系。
+      // 直接拿 hole.x 当 x 用，洞口就整块错位，洞里一片漆黑（实拍两次都是）。
+      // 一律按「相对本 zone 的偏移」算：两个坐标系差一个常量，差值不变。
+      var hpX = trHole ? (x + (trHole.x + trHole.w * 0.5 - z.x)) : 0;
+      var hpCY = trHole ? (y + (trHole.y + trHole.h * 0.045 - z.y)) : 0;
+      var hpRx = trHole ? trHole.w * 0.38 : 0;
+      var hpRy = trHole ? trHole.h * 0.145 : 0;
+      // seed 默认值必须与 skylight 的默认值一致（那边是 5）：两边差一个相位，
+      // 剪出来的洞和画出来的岩口就差几像素 —— 岩口内侧露一条灰缝，像两层贴纸没对齐。
+      var hpSeed = trHole && trHole.seed != null ? +trHole.seed : 5;
       if (trHole) {
-        // 坑：hole 给的是**世界**坐标，而 drawZone 里的 x/y 已是 zone 自己的坐标系。
-        // 直接拿 hole.x 当 x 用，洞口就整块错位，洞里一片漆黑（实拍两次都是）。
-        // 一律按「相对本 zone 的偏移」算：两个坐标系差一个常量，差值不变。
-        var hpX = x + (trHole.x + trHole.w * 0.5 - z.x);
-        var hpCY = y + (trHole.y + trHole.h * 0.045 - z.y);
-        var hpRx = trHole.w * 0.38, hpRy = trHole.h * 0.145, hpSeed = trHole.seed || 0;
         c.save();
         c.beginPath();
         for (var hpi = 0; hpi < 26; hpi++) {
           var hpa = hpi / 26 * 6.283;
-          var hpr = 1 + Math.sin(hpi * 2.7 + hpSeed) * 0.10 + Math.sin(hpi * 1.13 + hpSeed * 2) * 0.07;
+          var hpr = 1 + Math.sin(hpa * 3 + hpSeed * 1.3) * 0.17
+                      + Math.sin(hpa * 5.3 + hpSeed * 2.1) * 0.08
+                      + Math.sin(hpa * 9.1 + hpSeed * 0.6) * 0.045;
           var hx = hpX + Math.cos(hpa) * hpRx * hpr, hy = hpCY + Math.sin(hpa) * hpRy * hpr;
           if (hpi === 0) c.moveTo(hx, hy); else c.lineTo(hx, hy);
         }
@@ -19628,14 +19723,18 @@
         c.clip();
       }
       var trCloud = y + z.h * (trHole ? 0.13 : 0.34);      // 云底的高度（漩涡从这里往下旋）
+      var trRng = function (s2) { return Math.abs(Math.sin(s2 * 12.9898) * 43758.5453) % 1; };
       // 碧空底色：异象来之前是「万里无云」，来了以后也被云和霞光压着，只在边缘露一点。
       // storm：雷雨里那口天是铅灰的，不能还是白天那种亮蓝（否则破口像晒着太阳）。
       var trStorm = !!z.storm;
       c.globalAlpha = 1;
       var trSky = c.createLinearGradient(0, y, 0, y + z.h);
-      trSky.addColorStop(0, trStorm ? 'rgba(92,104,122,1)' : 'rgba(120,168,204,1)');
-      trSky.addColorStop(0.55, trStorm ? 'rgba(116,130,148,1)' : 'rgba(172,204,222,1)');
-      trSky.addColorStop(1, trStorm ? 'rgba(142,154,168,1)' : 'rgba(224,234,232,1)');
+      // storm 的「天」是**云缝里透出来的那点天光**，比云亮一档才分得开：
+      // 旧版给 92~142 的铅灰，云底又是 58~108 的灰蓝 —— 两者差不到二十级，
+      // 洞里剪出来是一块均匀的灰板，云和天谁也看不见（实拍里就是个灰片）。
+      trSky.addColorStop(0, trStorm ? 'rgba(78,88,104,1)' : 'rgba(120,168,204,1)');
+      trSky.addColorStop(0.55, trStorm ? 'rgba(96,106,122,1)' : 'rgba(172,204,222,1)');
+      trSky.addColorStop(1, trStorm ? 'rgba(120,130,146,1)' : 'rgba(224,234,232,1)');
       c.fillStyle = trSky;
       c.fillRect(x, y, z.w, z.h);
       // 乌云：一层层叠上去，由外向内加深。云底参差（种子固定）。
@@ -19649,63 +19748,129 @@
       }
       c.globalAlpha = 0.30 + trLit * 0.70;
       var trCloudG = c.createLinearGradient(0, trTop, 0, trCloud);
-      trCloudG.addColorStop(0, trStorm ? 'rgba(58,66,82,1)' : 'rgba(22,22,30,1)');
-      trCloudG.addColorStop(0.55, trStorm ? 'rgba(80,90,106,1)' : 'rgba(34,32,42,1)');
-      trCloudG.addColorStop(1, trStorm ? 'rgba(108,118,134,1)' : 'rgba(56,50,60,1)');
+      trCloudG.addColorStop(0, trStorm ? 'rgba(32,38,50,1)' : 'rgba(22,22,30,1)');
+      trCloudG.addColorStop(0.55, trStorm ? 'rgba(44,51,64,1)' : 'rgba(34,32,42,1)');
+      // 云底必须比「云缝里的天」更暗：反过来云的下缘就比天还亮，洞口里那层云
+      // 读成一条被人剪齐的浅灰带（实拍第三次）。翻白只留给不裁洞的整片天。
+      trCloudG.addColorStop(1, trStorm ? 'rgba(54,62,76,1)' : 'rgba(56,50,60,1)');
       c.fillStyle = trCloudG;
       c.beginPath();
       c.moveTo(x, trTop); c.lineTo(x + z.w, trTop);
       for (var tj = trLip.length - 1; tj >= 0; tj--) c.lineTo(trLip[tj][0], trLip[tj][1]);
       c.closePath(); c.fill();
-      // 云底受光的亮边：压在参差下缘，云才「翻着白」
-      c.globalAlpha = (0.20 + trLit * 0.30);
-      c.strokeStyle = 'rgba(214,214,226,.9)';
-      c.lineWidth = 1.6;
-      c.beginPath();
-      for (var tk = 0; tk < trLip.length; tk++) {
-        if (tk === 0) c.moveTo(trLip[tk][0], trLip[tk][1]);
-        else c.lineTo(trLip[tk][0], trLip[tk][1]);
+      // 云底受光的亮边：压在参差下缘，云才「翻着白」。
+      // 剪进洞口时**不描** —— 这条线是给整片天写的，1.6 像素；在五十像素高的洞里
+      // 它只是几根斜穿过去的白线（实拍里像玻璃被划伤）。
+      if (!trHole) {
+        c.globalAlpha = (0.20 + trLit * 0.30);
+        c.strokeStyle = 'rgba(214,214,226,.9)';
+        c.lineWidth = 1.6;
+        c.beginPath();
+        for (var tk = 0; tk < trLip.length; tk++) {
+          if (tk === 0) c.moveTo(trLip[tk][0], trLip[tk][1]);
+          else c.lineTo(trLip[tk][0], trLip[tk][1]);
+        }
+        c.stroke();
       }
-      c.stroke();
       c.lineWidth = 1.2;
+      // 洞里的云：一条从上往下的暗渐变压在洞口上半，下缘化开 ——
+      // 这个尺寸下「云」只能靠明暗读：上暗下亮＝云压在缝上，配一道雷光才认得出是雷雨天。
+      if (trHole) {
+        c.globalAlpha = 1;
+        var tcH = c.createLinearGradient(0, hpCY - hpRy * 1.25, 0, hpCY + hpRy * 0.42);
+        tcH.addColorStop(0, 'rgba(20,25,36,.95)');
+        tcH.addColorStop(0.52, 'rgba(24,30,42,.62)');
+        tcH.addColorStop(1, 'rgba(28,34,46,0)');
+        c.fillStyle = tcH;
+        c.fillRect(hpX - hpRx * 1.4, hpCY - hpRy * 1.4, hpRx * 2.8, hpRy * 1.9);
+      }
+      // 云絮那三团软色块试过一版：这个洞口只有五十像素高，色块叠上去是几处亮斑，
+      // 反而不如「一条暗渐变 + 一道雷光」干净。删掉，明暗只留上面那道。
       // 灵气漩涡：云下中心一个旋转的漏斗，几道螺旋弧往下收。lighter 叠加，alpha 乘 lit。
+      // 剪进洞口的版本不画：它是「整片天」的漩涡，洞只露五十像素，剪下来剩几根孤弧。
       var trPrev = c.globalCompositeOperation;
       c.globalCompositeOperation = 'lighter';
-      var trSpin = 0.28 + trLit * 0.72;
       var trClk = P.clock || 0;
-      for (var ts = 0; ts < 4; ts++) {
-        var tsa = trClk * 0.7 + ts * 1.57;
-        c.globalAlpha = (0.10 + 0.06 * ts) * trLit;
-        c.strokeStyle = 'rgba(196,222,236,.95)';
-        c.lineWidth = 2.0 - ts * 0.3;
-        c.beginPath();
-        var trR0 = z.w * 0.06, trR1 = z.w * (0.34 - ts * 0.05);
-        c.moveTo(trCX + Math.cos(tsa) * trR0, trCloud + Math.sin(tsa) * trR0 * 0.35);
-        c.quadraticCurveTo(
-          trCX + Math.cos(tsa + 0.8) * trR1 * 0.6, trCloud + trR1 * 0.30,
-          trCX + Math.cos(tsa + 1.5) * trR1, trCloud + trR1 * 0.82);
-        c.stroke();
+      if (!trHole) {
+        for (var ts = 0; ts < 4; ts++) {
+          var tsa = trClk * 0.7 + ts * 1.57;
+          c.globalAlpha = (0.10 + 0.06 * ts) * trLit;
+          c.strokeStyle = 'rgba(196,222,236,.95)';
+          c.lineWidth = 2.0 - ts * 0.3;
+          c.beginPath();
+          var trR0 = z.w * 0.06, trR1 = z.w * (0.34 - ts * 0.05);
+          c.moveTo(trCX + Math.cos(tsa) * trR0, trCloud + Math.sin(tsa) * trR0 * 0.35);
+          c.quadraticCurveTo(
+            trCX + Math.cos(tsa + 0.8) * trR1 * 0.6, trCloud + trR1 * 0.30,
+            trCX + Math.cos(tsa + 1.5) * trR1, trCloud + trR1 * 0.82);
+          c.stroke();
+        }
       }
       // 银雷：云底到地面的几道乱舞折线，只在异象最盛时亮。
-      // 裁进破口时，雷要往**孔里**落：按全场宽度撒，五道里能有一道正好落在孔里已是运气，
-      // 实拍就是一口黑洞、一道雷也没有。改成绕着孔心撒。
-      var trRng = function (s2) { return Math.abs(Math.sin(s2 * 12.9898) * 43758.5453) % 1; };
-      var trBoltCx = trHole ? (x + (trHole.x + trHole.w * 0.5 - z.x)) : trCX;
-      var trBoltW = trHole ? trHole.w * 0.62 : z.w * 0.8;
-      c.lineWidth = 1.4;
-      for (var tl = 0; tl < 5; tl++) {
-        var tlx = trBoltCx + (trRng(tl * 7 + 3) - 0.5) * trBoltW;
-        var tly = trCloud + trRng(tl * 13 + 1) * z.h * 0.1;
-        var flick = 0.5 + 0.5 * Math.sin(trClk * 9 + tl * 2.4);
-        c.globalAlpha = (0.35 + 0.45 * flick) * trLit;
-        c.strokeStyle = 'rgba(226,236,248,.95)';
-        c.beginPath();
-        c.moveTo(tlx, tly);
-        var tlx2 = tlx + (trRng(tl * 5 + 2) - 0.5) * z.w * 0.16;
-        var tly2 = tly + z.h * 0.30;
-        c.lineTo(tlx2, tly2);
-        c.lineTo(tlx2 + (trRng(tl * 9 + 4) - 0.5) * z.w * 0.10, tly2 + z.h * 0.22);
-        c.stroke();
+      if (trHole && trLit > 0.12) {
+        // 洞里的雷：从云底劈到洞口下缘，三段折线 + 一圈晕。
+        // 旧版是「按 zone 全场撒、每道往下走 z.h*0.30」—— 洞口只露五十来像素，
+        // 剪完之后剩下两条斜着的短划痕（实拍里就是两根划伤玻璃的白线，谁也不认那是雷）。
+        c.lineWidth = 1.35;
+        for (var tb = 0; tb < 2; tb++) {
+          var tbFlick = 0.45 + 0.55 * Math.abs(Math.sin(trClk * 8.5 + tb * 3.7));
+          var tbx = hpX + (trRng(tb * 11 + 5) - 0.5) * hpRx * 1.10;
+          var tby = hpCY - hpRy * 0.80;
+          // 折线要**近乎竖直**：横向抖动一大会成一条斜着的闪电符号（实拍里像画上去的闪电贴纸）
+          var tbp = [[tbx, tby]];
+          for (var tbi = 1; tbi <= 3; tbi++) {
+            tbp.push([
+              tbp[tbi - 1][0] + (trRng(tb * 31 + tbi * 7) - 0.5) * hpRx * 0.26,
+              tby + hpRy * (0.62 * tbi)
+            ]);
+          }
+          // 晕：一圈给云照亮的冷光 —— 洞口这块之所以像「灰板」，就是洞里没有一处比别处亮。
+          var tbGlow = c.createRadialGradient(tbp[0][0], tbp[0][1], 1, tbp[0][0], tbp[0][1], hpRx * 0.66);
+          tbGlow.addColorStop(0, 'rgba(198,220,255,' + (0.30 * tbFlick * trLit).toFixed(3) + ')');
+          tbGlow.addColorStop(0.45, 'rgba(176,204,244,' + (0.11 * tbFlick * trLit).toFixed(3) + ')');
+          tbGlow.addColorStop(1, 'rgba(170,198,240,0)');
+          c.globalAlpha = 1;
+          c.fillStyle = tbGlow;
+          c.beginPath();
+          c.arc(tbp[0][0], tbp[0][1], hpRx * 0.66, 0, 6.283);
+          c.fill();
+          // 宽的笔触：让雷「发出来」，不是一根白线
+          c.globalAlpha = 0.13 * tbFlick * trLit;
+          c.strokeStyle = 'rgba(196,220,255,.95)';
+          c.lineWidth = 5.0;
+          c.beginPath();
+          c.moveTo(tbp[0][0], tbp[0][1]);
+          for (var tbj = 1; tbj < tbp.length; tbj++) c.lineTo(tbp[tbj][0], tbp[tbj][1]);
+          c.stroke();
+          // 芯：逐段变细变淡 —— 等宽等亮的折线读成一根塑料软管，雷是越往下越散
+          c.strokeStyle = 'rgba(250,253,255,.98)';
+          for (var tbk = 1; tbk < tbp.length; tbk++) {
+            var tbfr = tbk / (tbp.length - 1);
+            c.globalAlpha = (0.62 + 0.38 * tbFlick) * trLit * (1 - 0.42 * tbfr);
+            c.lineWidth = 1.6 - 0.6 * tbfr;
+            c.beginPath();
+            c.moveTo(tbp[tbk - 1][0], tbp[tbk - 1][1]);
+            c.lineTo(tbp[tbk][0], tbp[tbk][1]);
+            c.stroke();
+          }
+        }
+      } else {
+        var trBoltCx = trCX, trBoltW = z.w * 0.8;
+        c.lineWidth = 1.4;
+        for (var tl = 0; tl < 5; tl++) {
+          var tlx = trBoltCx + (trRng(tl * 7 + 3) - 0.5) * trBoltW;
+          var tly = trCloud + trRng(tl * 13 + 1) * z.h * 0.1;
+          var flick = 0.5 + 0.5 * Math.sin(trClk * 9 + tl * 2.4);
+          c.globalAlpha = (0.35 + 0.45 * flick) * trLit;
+          c.strokeStyle = 'rgba(226,236,248,.95)';
+          c.beginPath();
+          c.moveTo(tlx, tly);
+          var tlx2 = tlx + (trRng(tl * 5 + 2) - 0.5) * z.w * 0.16;
+          var tly2 = tly + z.h * 0.30;
+          c.lineTo(tlx2, tly2);
+          c.lineTo(tlx2 + (trRng(tl * 9 + 4) - 0.5) * z.w * 0.10, tly2 + z.h * 0.22);
+          c.stroke();
+        }
       }
       c.globalCompositeOperation = trPrev;
       // 五色霞光：异象收尾（lit 接近收束时由 step 单独控制）。此处只画「崩散后」的霞 ——
