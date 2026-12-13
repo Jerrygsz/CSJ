@@ -23,7 +23,9 @@
     { lv: 48, name: '筑基后期', hp: 120, dmg: 0.16, atk: 0.12, spd: 0.04, skill: 'nova',  note: '神识大进，御器成阵' },
     { lv: 56, name: '结丹初期', hp: 200, dmg: 0.22, atk: 0.14, spd: 0.04, skill: 'frost', note: '丹成之日，一方称尊' },
     { lv: 64, name: '结丹中期', hp: 240, dmg: 0.24, atk: 0.15, spd: 0.04, skill: 'fire',  note: '金丹运转，法力不绝' },
-    { lv: 72, name: '结丹后期', hp: 300, dmg: 0.26, atk: 0.16, spd: 0.05, skill: 'mingwang', note: '金丹圆满，只待凝婴' }
+    // 结丹后期不再「得授明王诀」：明王诀是 V6 元婴期在大晋佛宗才得的法诀（minLv 82），
+    // 这里授的是同段公认的结丹杀招血灵钻（V3C325）。
+    { lv: 72, name: '结丹后期', hp: 300, dmg: 0.26, atk: 0.16, spd: 0.05, skill: 'xueling', note: '金丹圆满，只待凝婴' }
   );
 
   // ========================= 二、材料 =========================
@@ -449,7 +451,7 @@
       elites: ['魔道执事', '矿脉傀儡'],
       mats: ['m_xuantie', 'm_hantie', 'm_yusui', 'm_jingtie', 'm_xueyu'],
       // 原著魔道六宗在各处矿脉设「执事」管事（「矿监」全书 0 次）
-      boss: { kind: 'swarm', name: '魔道执事', hp: 4400, spd: 44, dmg: 26, r: 19, spr: 'kui', scale: 4.6 },
+      boss: { kind: 'mo', name: '魔道执事', hp: 4400, spd: 44, dmg: 26, r: 19, spr: 'kui', scale: 4.6 },
       reward: { stones: 560, items: ['t_dayi'], mats: [['m_xuantie', 3], ['m_zhizhu', 1]] },
       outro: 'shiku_out',
       clearTitle: '矿场已夺',

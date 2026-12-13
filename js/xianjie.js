@@ -198,7 +198,7 @@
       enemies: ['lh_lingzhu', 'lh_hanbing', 'lh_xiongshou'],
       elites: ['天鬼·分魂', '凶兽'],
       mats: ['m_xianyuanshi', 'm_xuanhuang'],
-      boss: { kind: 'mo', name: '百目天鬼', hp: 88000, spd: 74, dmg: 268, r: 25, spr: 'baimu', scale: 5.8 },
+      boss: { kind: 'ghost', name: '百目天鬼', hp: 88000, spd: 74, dmg: 268, r: 25, spr: 'baimu', scale: 5.8 },
       reward: { stones: 200000, items: ['t_xuanhuangs', 't_lingyingjianfu'], mats: [['m_xianyuanshi', 5], ['m_xuanhuang', 3]] },
       clearTitle: '天鬼认主',
       clearDesc: '玄黄之索缠上去，百目天鬼不再挣扎。连同那具大乘傀儡，一起收进了袖里。'
@@ -356,7 +356,7 @@
       elites: ['九幽族长老', '九幽族修士'],
       mats: ['m_xianyuanshi', 'm_shijian'],
       // 鬼木：九幽族大罗。八张黑色符箓化八根漆黑巨兵，「每一根散发的气息，都不逊于一件入品仙器」。
-      boss: { kind: 'mo', name: '鬼木', hp: 440000, spd: 92, dmg: 440, r: 27, spr: 'guimu', scale: 8.2 },
+      boss: { kind: 'ghost', name: '鬼木', hp: 440000, spd: 92, dmg: 440, r: 27, spr: 'guimu', scale: 8.2 },
       // 原著（X3C725–754）：鬼木、阴栝（煞雷法则大罗）、幽络（本命法则强者）三位九幽族
       // 大罗同时围住韩立一行；啼魂与柳岐老祖是友军，不做敌人。两位同场强敌按主将派生。
       coBoss: [
@@ -428,7 +428,7 @@
       enemies: ['xj_shimei', 'xj_xuechi', 'xj_linv'],
       elites: ['大墟炼尸', '血门守卫'],
       mats: ['m_xianyuanshi', 'm_shijian'],
-      boss: { kind: 'mo', name: '血池·鳞犼像', hp: 420000, spd: 94, dmg: 400, r: 29, spr: 'beast4', scale: 6.2 },
+      boss: { kind: 'beast', name: '血池·鳞犼像', hp: 420000, spd: 94, dmg: 400, r: 29, spr: 'beast4', scale: 6.2 },
       reward: { stones: 560000, mats: [['m_xianyuanshi', 14], ['m_shijian', 4]] },
       clearTitle: '大墟',
       clearDesc: '血池见了底，五座石像的鳞纹还红着。真正的门在它们身后。'
@@ -512,7 +512,7 @@
       enemies: ['x4_huosui', 'x4_yingwei', 'x5_guiwu'],
       elites: ['火岁萤虫', '十八层守卫'],
       mats: ['m_xianyuanshi', 'm_shijian'],
-      boss: { kind: 'mo', name: '大罗鬼王', hp: 620000, spd: 100, dmg: 470, r: 32, spr: 'guixiu', scale: 8.6 },
+      boss: { kind: 'ghost', name: '大罗鬼王', hp: 620000, spd: 100, dmg: 470, r: 32, spr: 'guixiu', scale: 8.6 },
       reward: { stones: 840000, mats: [['m_xianyuanshi', 18], ['m_shijian', 5]] },
       clearTitle: '虫巢',
       clearDesc: '虫群停在洞口，一步也不敢进。他回头看了一眼，把这件事记住了。'
@@ -585,7 +585,7 @@
       enemies: ['x5_guiwu', 'x5_guibing', 'x4_yingwei'],
       elites: ['鬼阵·鬼兵', '九元城守卫'],
       mats: ['m_xianyuanshi', 'm_shijian'],
-      boss: { kind: 'mo', name: '鬼灵子', hp: 880000, spd: 106, dmg: 540, r: 33, spr: 'guilingzi', scale: 9.4 },
+      boss: { kind: 'ghost', name: '鬼灵子', hp: 880000, spd: 106, dmg: 540, r: 33, spr: 'guilingzi', scale: 9.4 },
       reward: { stones: 1300000, items: ['t_yanluozhiding'], mats: [['m_xianyuanshi', 22], ['m_shijian', 10]] },
       clearTitle: '阎罗之府',
       clearDesc: '墙上那张脸笑起来的时候很像人。笑完，把他的青竹蜂云剑也一起笑进去了。'
@@ -645,7 +645,7 @@
       enemies: ['x5_guiwu', 'x5_guibing', 'x5_huanghun'],
       elites: ['鬼将', '骨皇卫士'],
       mats: ['m_xianyuanshi', 'm_shijian'],
-      boss: { kind: 'mo', name: '骨皇', hp: 1150000, spd: 110, dmg: 600, r: 34, spr: 'guhuang', scale: 11.4 },
+      boss: { kind: 'ghost', name: '骨皇', hp: 1150000, spd: 110, dmg: 600, r: 34, spr: 'guhuang', scale: 11.4 },
       reward: { stones: 1800000, mats: [['m_xianyuanshi', 24], ['m_shijian', 12]] },
       clearTitle: '轮回之争',
       clearDesc: '轮回大阵顶得住骨皇，不是因为阵有多强——是阵里站的那两个人，谁也没打算先走。'

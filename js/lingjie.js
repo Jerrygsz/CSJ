@@ -455,7 +455,7 @@
       enemies: ['yaoshou2', 'yaoxiu', 'dajinxiu'],
       elites: ['海王族祭师', '角蚩族血卫'],
       mats: ['m_zhenlingxue', 'm_zhenlinglin', 'm_yaodan'],
-      boss: { kind: 'mo', name: '血云·血祭大阵', hp: 64000, spd: 66, dmg: 100, r: 23, spr: 'neimen', scale: 6.0 },
+      boss: { kind: 'blood', name: '血云·血祭大阵', hp: 64000, spd: 66, dmg: 100, r: 23, spr: 'neimen', scale: 6.0 },
       reward: { stones: 26000, items: ['t_xuantianjian'], mats: [['m_zhenlingxue', 2], ['m_zhenlinglin', 2]] },
       clearTitle: '玄天剑现',
       clearDesc: '血云散尽，一柄巴掌大的小剑落在掌心。身后裂开一道空间缝隙，把他扔去了雷鸣大陆。'
@@ -493,10 +493,11 @@
       startLevel: 150, startSkills: { sword: 6, fire: 6, orb: 6, nova: 6, frost: 6 },
       unlock: 'shisan', next: 'guanghan',
       diff: 3.6, bossAt: 0, intro: 'mojin', outro: 'mojin_out',
-      enemies: ['kui2', 'dajinxiu', 'zhengdao'],
+      // 魔金山脉是魔猿的地盘：巡山的是魔兽与妖修，不会站着正道散修。
+      enemies: ['kui2', 'yaoshou2', 'yaoxiu'],
       elites: ['魔金魔兽', '守山魔猿'],
       mats: ['m_zhenlingxue', 'm_yaodan', 'm_zhenlinglin'],
-      boss: { kind: 'beast', name: '魔金山脉·魔猿', hp: 70000, spd: 68, dmg: 108, r: 24, spr: 'moyuanbeast', scale: 4.0 },
+      boss: { kind: 'beast', name: '魔金山脉·魔猿', hp: 70000, spd: 68, dmg: 108, r: 24, spr: 'moyuanbeast', scale: 4.0, summon: 'yaoshou2' },
       reward: { stones: 30000, mats: [['m_zhenlingxue', 3], ['m_zhenlinglin', 2]] },
       clearTitle: '巨猿真血',
       clearDesc: '魔猿倒下，山岳巨猿的真血凝成一滴赤金。那半截残刃在他手里震了一下——远处，有人醒了。'
@@ -611,7 +612,7 @@
       enemies: ['kui2', 'dajinxiu', 'zhengdao'],
       elites: ['世家子弟', '万灵台死士'],
       mats: ['m_zhenlingxue', 'm_zhenlinglin', 'm_zhenlingpo'],
-      boss: { kind: 'beast', name: '万灵台·万灵兽', hp: 96000, spd: 72, dmg: 142, r: 25, spr: 'beast4big', scale: 5.4 },
+      boss: { kind: 'beast', name: '万灵台·万灵兽', hp: 96000, spd: 72, dmg: 142, r: 25, spr: 'beast4big', scale: 5.4, summon: 'yaoshou2' },
       reward: { stones: 52000, mats: [['m_zhenlingxue', 3], ['m_zhenlingpo', 1]] },
       clearTitle: '万灵台上一场',
       clearDesc: '血槽流了三日。他代谷家上台，走下来的时候，陇家老祖在台下等着，只说了一句：魔界的门，一起去看。'
@@ -640,7 +641,7 @@
       enemies: ['gui2', 'kui2', 'dajinxiu'],
       elites: ['地渊凶兽', '冥河阴魂'],
       mats: ['m_zhenlingxue', 'm_yaodan', 'm_gangyin'],
-      boss: { kind: 'beast', name: '地渊·刑兽', hp: 100000, spd: 74, dmg: 146, r: 25, spr: 'beast4low', scale: 5.4 },
+      boss: { kind: 'beast', name: '地渊·刑兽', hp: 100000, spd: 74, dmg: 146, r: 25, spr: 'beast4low', scale: 5.4, summon: 'gui2' },
       reward: { stones: 56000, mats: [['m_mingheshenru', 2], ['m_zhenlingxue', 2]] },
       clearTitle: '冥河神乳',
       clearDesc: '刑兽伏在河边不动了。青元子把一壶冥河神乳推过来，另附一册《育虫王之法》——他要的东西，韩立带来了。'
@@ -737,7 +738,7 @@
       startLevel: 240, startSkills: { sword: 6, fire: 6, orb: 6, nova: 6, frost: 6 },
       unlock: 'xueya', next: 'moyuan',
       diff: 4.25, bossAt: 0, intro: 'huanxiao', outro: 'huanxiao_out',
-      enemies: ['gui2', 'moxiu2', 'moxiu2'],
+      enemies: ['gui2', 'moxiu2', 'guixiu'],
       elites: ['兽尊殿魔修', '沙兽'],
       mats: ['m_yimojin', 'm_zhenlingxue', 'm_yaodan'],
       boss: { kind: 'mo', name: '兽尊殿·魔尊', hp: 140000, spd: 76, dmg: 172, r: 26, spr: 'shouzun', scale: 6.8 },
@@ -796,7 +797,7 @@
       enemies: ['gui2', 'moxiu2', 'guixiu'],
       elites: ['矿脉魔修', '磁光兽'],
       mats: ['m_yimojin', 'm_xueyami', 'm_zhenlingxue'],
-      boss: { kind: 'beast', name: '矿脉·磁光兽', hp: 175000, spd: 76, dmg: 190, r: 26, spr: 'beast4low', scale: 5.6 },
+      boss: { kind: 'beast', name: '矿脉·磁光兽', hp: 175000, spd: 76, dmg: 190, r: 26, spr: 'beast4low', scale: 5.6, summon: 'kui2' },
       reward: { stones: 98000, mats: [['m_wuxingzhenguang', 1], ['m_xueyami', 3], ['m_yimojin', 4]] },
       clearTitle: '阴阳大五行真光',
       clearDesc: '磁光兽倒在矿脉底下，五色真光收进玉瓶。紫灵在斋门口站着，只说：等我脱了身，你得来接我。'
@@ -966,7 +967,7 @@
       enemies: ['guixiu', 'gui2', 'dajinxiu'],
       elites: ['天鼎宫傀儡', '守鼎尸傀'],
       mats: ['m_zhenlingxue', 'm_zhenlinglin', 'm_yaodan'],
-      boss: { kind: 'mo', name: '天鼎宫·守鼎傀儡', hp: 210000, spd: 72, dmg: 208, r: 27, spr: 'guixiu', scale: 7.0 },
+      boss: { kind: 'puppet', name: '天鼎宫·守鼎傀儡', hp: 210000, spd: 72, dmg: 208, r: 27, spr: 'guixiu', scale: 7.0 },
       reward: { stones: 108000, mats: [['m_zhenlingxue', 4], ['m_xuantianteng', 1]] },
       clearTitle: '提炼雷之力',
       clearDesc: '冰魄仙子把玉简递来。第九重殿的鼎转了一格，宫外的天已经红了——那不是晚霞。'
@@ -2362,7 +2363,7 @@
 
   // 法诀道具（teach 类：拿到要回洞府学，学了才进功法位）
   window.ITEMS.push(
-    { id: 'sk_baimai', name: '百脉炼宝诀·法诀', rarity: 4, icon: '📕', req: 132, teach: 'baimai',
+    { id: 'sk_baimai', name: '百脉炼宝诀·法诀', rarity: 4, icon: '📕', req: 150, teach: 'baimai',
       desc: '习得《百脉炼宝诀》。V8C1351 天渊城所得，炼的是身上这一副皮囊' },
     { id: 'sk_jingzhe', name: '惊蛰十二变·法诀', rarity: 4, icon: '📕', req: 165, teach: 'jingzhe',
       desc: '习得《惊蛰十二变》。V9C1425 风元大陆所得，十二形轮转，身形如蛰虫乍醒' },
@@ -2394,12 +2395,13 @@
   // 注意：玄天仙藤**不上货架**。260/330/420 三关要它，能买就等于把大乘之后的进度变成攒钱。
   // 原著里这两门功法都不是买来的：《百脉炼宝诀》出自金阙玉书外七十二页（灵地图），
   // 《惊蛰十二变》出自天鹏族地渊试炼（天鹏圣地）。货架上只留真灵材料与常规丹药符箓。
-  const TY_SHOP = ['m_zhenlinglin', 'm_zhenlingxue', 'huiqi', 'qiannian', 'jipin'];
+  // 洞漩金光：灵界法诀，只在天渊城坊市出现（原著 V9C1737 梵圣金身显出）
+  const TY_SHOP = ['m_zhenlinglin', 'm_zhenlingxue', 'huiqi', 'qiannian', 'jipin', 'sk_tongbao'];
   const TY_PRICE = {
-    m_zhenlinglin: 9000, m_zhenlingxue: 30000, huiqi: 150, qiannian: 3000, jipin: 45000
+    m_zhenlinglin: 9000, m_zhenlingxue: 30000, huiqi: 150, qiannian: 3000, jipin: 45000, sk_tongbao: 26000
   };
   const TY_CAT = {
-    m_zhenlinglin: 'cai', m_zhenlingxue: 'cai', huiqi: 'dan', qiannian: 'fu', jipin: 'dan'
+    m_zhenlinglin: 'cai', m_zhenlingxue: 'cai', huiqi: 'dan', qiannian: 'fu', jipin: 'dan', sk_tongbao: 'skill'
   };
   for (const id of TY_SHOP) {
     if (window.SHOP_STOCK.some(s => s.id === id)) continue;   // 已被别处上架的不重复挂

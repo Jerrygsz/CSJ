@@ -68,22 +68,26 @@ window.SKILLS = [
   { id: 'xueling', name: '血灵钻', icon: '💢', max: 6, minLv: 60, type: 'ranged',
     atk: { kind: 'beam', base: 26, perLv: 10, cd: 2.4, countBase: 1, countPerLv: 0.34, range: 520, pierceBase: 3, life: 1.2, vfx: 'drill' },
     desc: '煞丹术体系的杀招：精血凝成一枚钻，指劲打出，专破护体灵光' },
-  { id: 'mingwang', name: '明王诀', icon: '🧘', max: 5, minLv: 64, type: 'passive',
+  // 原著 V6C914–915《明王诀》：大晋佛宗冯家先祖的玉简，韩立元婴期才得、参研数年。
+  { id: 'mingwang', name: '明王诀', icon: '🧘', max: 5, minLv: 82, type: 'passive',
     effect: { armor: 0.05, maxhp: 60 },
     desc: '佛门炼体之法，借煞气淬身、化煞不伤神。痛是真痛，扛过去肉身就是一重法宝' },
-  { id: 'jifeng', name: '疾风九变', icon: '🌪️', max: 5, minLv: 60, type: 'passive',
+  // 原著 V5C605《血影遁》：乱星海兽皮书上的妖族身法，韩立元婴期才得。
+  { id: 'jifeng', name: '疾风九变', icon: '🌪️', max: 5, minLv: 82, type: 'passive',
     effect: { spd: 0.07, atkSpd: 0.04 },
     desc: '妖族禽修的身法：九转之间身形如风，配风雷翅可再快一线' },
   { id: 'xuelian', name: '血炼神光', icon: '🩸', max: 6, minLv: 56, type: 'ranged',
     atk: { kind: 'beam', base: 18, perLv: 7, cd: 1.8, countBase: 1, countPerLv: 0.34, range: 480, pierceBase: 2, life: 1.3, leech: 0.35, vfx: 'blood' },
     desc: '越皇所修的血炼之法：一道血光打出去，沾者精血被夺，三成五化回己身' },
-  { id: 'sanyan', name: '三焰扇', icon: '🪭', max: 6, minLv: 56, type: 'ranged_aoe',
+  // 原著 V6C861《重返落云》：大衍神君改制三十一种材料，韩立**元婴后期**才炼成 —— 结丹期学不到。
+  { id: 'sanyan', name: '三焰扇', icon: '🪭', max: 6, minLv: 82, type: 'ranged_aoe',
     atk: { kind: 'spread', base: 11, perLv: 4, cd: 2.6, countBase: 3, countPerLv: 0.5, range: 480, home: false, life: 1.2, spread: 0.5, pierceBase: 1, vfx: 'fan' },
     desc: '虚天殿所得古宝扇形仿法，三色火扇一扇到底，正面一片都过不去' },
   { id: 'fenglei', name: '风雷翅', icon: '🪽', max: 6, minLv: 56, type: 'passive',
     effect: { spd: 0.12 },
     desc: '乱星海炼器所得飞行翼，背生双翼，闪转腾挪都快人一线' },
-  { id: 'tongbao', name: '洞漩金光', icon: '🕳️', max: 6, minLv: 56, type: 'aura',
+  // 原著 V9C1737《戎族》：梵圣金身的金光神通，要到炼虚之后才由金身显出 —— 结丹期不该有。
+  { id: 'tongbao', name: '洞漩金光', icon: '🕳️', max: 6, minLv: 150, type: 'aura',
     atk: { kind: 'field', base: 14, perLv: 6, radBase: 70, radPerLv: 10, slow: 0.6, cdHit: 0.45, vfx: 'gold' },
     desc: '梵圣金身的神通：掌中一团金色漩涡，四周空气一紧，遁光都动不得。被吸住的，多半出不来' },
 
@@ -94,7 +98,8 @@ window.SKILLS = [
   { id: 'tiandu', name: '天都尸火', icon: '🔥', max: 7, minLv: 82, type: 'ranged_aoe',
     atk: { kind: 'burst', base: 22, perLv: 9, cdBase: 5.0, cdPerLv: 0.3, cdMin: 3.0, radBase: 110, radPerLv: 12, range: 9999, vfx: 'corpsefire' },
     desc: '魔道尸火，焚的是魂不是身。一团绿黑阴火落下去，方圆十丈自燃' },
-  { id: 'cuigu', name: '淬骨诀', icon: '🦴', max: 5, minLv: 82, type: 'passive',
+  // 原著 V7C1255《力压二妖》：金蛟王身上夺来，韩立化神之后才炼（元婴期拿不到）。
+  { id: 'cuigu', name: '淬骨诀', icon: '🦴', max: 5, minLv: 112, type: 'passive',
     effect: { maxhp: 130, regen: 0.6 },
     desc: '金蛟王身上夺来的炼体法：把骨头当法宝淬，淬成了，单臂举万斤' },
   { id: 'tuotian', name: '托天魔功', icon: '🗿', max: 5, minLv: 86, type: 'passive',
@@ -119,7 +124,8 @@ window.SKILLS = [
   { id: 'huashen', name: '身外化身', icon: '👥', max: 5, minLv: 110, type: 'passive',
     effect: { dmg: 0.04 }, avatar: true,
     desc: '玄阴经里的分神之法：以曲魂养出一具化身，替你出手。它打它的，你打你的' },
-  { id: 'jzhen', name: '青蟠剑阵', icon: '🐍', max: 7, minLv: 112, type: 'aura',
+  // 原著 V9C1526 / V10C1755《念剑诀》：青元剑诀最后一门剑阵，韩立**合体期**才布得出。
+  { id: 'jzhen', name: '青蟠剑阵', icon: '🐍', max: 7, minLv: 200, type: 'aura',
     atk: { kind: 'orbit', base: 12, perLv: 5, rad: 78, countBase: 4, countPerLv: 0.5, cdHit: 0.35, vfx: 'swordarray' },
     desc: '青蟠剑阵成了：四柄飞剑绕身不急不缓，进圈的就挨剑。剑阵一圆，人便是一处绝地' },
   { id: 'heisha', name: '黑煞修罗功', icon: '👹', max: 7, minLv: 102, type: 'ranged_aoe',
@@ -137,7 +143,8 @@ window.SKILLS = [
   { id: 'huanxing', name: '换形诀', icon: '🎭', max: 5, minLv: 112, type: 'passive',
     effect: { armor: 0.05, spd: 0.08 },
     desc: '换一副皮相行走：气息身形都能改。只是术一施开，一身法力只动得七成' },
-  { id: 'fansheng', name: '梵圣真魔功', icon: '🕉️', max: 6, minLv: 112, type: 'passive',
+  // 原著 V8C1351《百脉炼宝诀》：佛魔同源的炼体法，灵界才见（人界大晋佛宗只有金刚诀一脉）。
+  { id: 'fansheng', name: '梵圣真魔功', icon: '🕉️', max: 6, minLv: 150, type: 'passive',
     enlighten: true, prereq: 'mingwang',  // 原著：明王诀走到尽头的模样，可由明王诀顿悟进阶
     effect: { armor: 0.06, maxhp: 110, dmg: 0.03 },
     desc: '明王诀走到尽头的模样：佛魔同体，肉身与法力一起压进骨头里' },

@@ -202,12 +202,13 @@ window.MAPS = [
     // 接管百药园 = 入住草庐，此图通关后即为主角洞府
     cave: 'huangfeng',
     diff: 1.35, bossAt: 140,
-    enemies: ['bat', 'snake', 'assassin', 'ghoul', 'bandit'],
-    elites: ['巨蟒', '尸傀'],
+    // 原著百药园闹的是山兽与偷药的灵猿，园子里没有死士、尸傀与马贼（那是墨府/野狼帮的人）。
+    enemies: ['bat', 'snake', 'boar', 'wolf'],
+    elites: ['巨蟒', '百年灵猿'],
     // 旧园只长马师伯留下的那几畦：子夜花/黄球草/白鹤芝/望月草/化龙草。
     // 原著明写主药三味「园里一株都没有」，故不在旧园池里。
     mats: ['m_ziyehua', 'm_huangqiucao', 'm_baihezhi', 'm_wangyuecao', 'm_hualongcao', 'm_lingzhi', 'm_chongjing', 'm_fuzhi'],
-    boss: { kind: 'swarm', name: '银色巨蟒', hp: 2100, spd: 38, dmg: 15, r: 18, spr: 'blacklord', scale: 3.0 },
+    boss: { kind: 'beast', name: '银色巨蟒', hp: 2100, spd: 38, dmg: 15, r: 18, spr: 'blacklord', scale: 3.0 },
     reward: { stones: 200, items: ['qiannian'] },
     clearTitle: '守夜已毕',
     clearDesc: '药苗保住了。巨蟒的鳞下压着一枚聚灵的珠子。管园弟子把钥匙往土里一插：西北角那半畦，往后归你。'
@@ -219,7 +220,8 @@ window.MAPS = [
     startLevel: 28, startSkills: { sword: 5, fire: 3, orb: 2, nova: 1 },
     unlock: 'yaoyuan', next: 'zhuji',
     diff: 1.6, bossAt: 170,
-    enemies: ['assassin', 'ghoul', 'boar', 'bandit', 'assassin'],
+    // 原著血色禁地：七派弟子互相厮杀，魔道六宗也派人混进来；禁地里没有马贼。
+    enemies: ['assassin', 'ghoul', 'boar', 'moxiu', 'guiling'],
     elites: ['魔修', '傀儡兽'],
     mats: ['m_yusuizhi', 'm_tianling', 'm_zihua', 'm_longlin', 'm_xuantie', 'm_xuesha', 'm_yusui'],
     // 原著禁地里真正该打的是一只未成年的墨蛟（二等妖兽，南宫婉取其元神做器灵）
@@ -264,7 +266,8 @@ window.MAPS = [
     startLevel: 9, startSkills: { sword: 3, fire: 1 },
     unlock: null, next: null,
     diff: 1.1, bossAt: 80,
-    enemies: ['disciple', 'bandit'],
+    // 演武场是同门切磋，不请外头的马贼进来。
+    enemies: ['disciple'],
     elites: ['外门弟子'],
     mats: ['m_jingtie', 'm_chitong'],
     boss: { kind: 'mo', name: '厉飞雨（切磋）', hp: 1900, spd: 58, dmg: 13, r: 18, spr: 'lifeiyu', scale: 2.4 },
@@ -285,8 +288,9 @@ window.MAPS = [
     cave: 'huangfeng',
     outro: 'yaopu_out',
     diff: 1.3, bossAt: 120,
-    enemies: ['snake', 'bat', 'ghoul', 'assassin'],
-    elites: ['灵猿'],
+    // 绿液区仍是一片药园：只有虫、蛇、山兽与偷药的灵猿，不摆死士与尸傀。
+    enemies: ['snake', 'bat', 'boar', 'wolf'],
+    elites: ['碧睛灵猿'],
     // 绿液区：韩立埋瓶催熟的那一角，滴过绿液的高年份药只在这里出
     mats: ['m_huanglongcao', 'm_kulianhua', 'm_wangyouguo', 'm_sanwucao', 'm_qixingcao',
       'm_qianjiehua', 'm_heishaocao', 'm_jinjingshen', 'm_fuyaobao', 'm_huangjingzhi'],
@@ -313,11 +317,12 @@ window.MAPS = [
     startLevel: 24, startSkills: { sword: 5, fire: 3, orb: 2, nova: 1 },
     unlock: null, next: null,
     diff: 1.5, bossAt: 150,
-    enemies: ['assassin', 'ghoul', 'bandit'],
+    // 血池是禁地北侧洼地：守池的是炼尸与魔修，没有凡俗马贼。
+    enemies: ['assassin', 'ghoul', 'moxiu'],
     elites: ['傀儡'],
     // 血池同在血色禁地之内：筑基丹三主药此处亦有，与正图同源
     mats: ['m_xuesha', 'm_yusuizhi', 'm_zihua', 'm_tianling', 'm_longlin', 'm_yusui'],
-    boss: { kind: 'blood', name: '傀儡兽', hp: 3200, spd: 46, dmg: 18, r: 19, spr: 'ghoul', scale: 3.0 },
+    boss: { kind: 'puppet', name: '傀儡兽', hp: 3200, spd: 46, dmg: 18, r: 19, spr: 'ghoul', scale: 3.0 },
     reward: { stones: 260, items: [], mats: [['m_xuesha', 2], ['m_yusuizhi', 1]] },
     clearTitle: '血池已涸',
     clearDesc: '池底只剩一层暗红的泥。玉髓芝长在池边的石缝里，一朵要长几百年。'

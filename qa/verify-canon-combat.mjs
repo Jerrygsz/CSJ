@@ -1,0 +1,187 @@
+// 战斗配置守原著（20261211Q 新增）
+//
+// 动机：171 张图的 Boss / 小怪 / 掉落 / 功法此前分散在五个地图文件与两张招式表里，
+// 没有人从「原著这一阶段该有什么」的角度把它们放在一起看过。于是攒下三类偏差：
+//   ① 功法越阶 —— 结丹期就能学灵界才有的洞漩金光、青蟠剑阵；
+//   ② 招式族错配 —— 傀儡用飞剑与遁光、魔族矿场执事用虫海、血云血祭用御剑；
+//   ③ 小怪错位 —— 百药园里站岗的是死士与尸傀，三派试剑台上混进魔修。
+// 本闸门把这三类钉死，改回旧口径必红。
+//
+// 五组：
+//   A 功法 minLv ≥ 原著首现卷的境界（表里逐条写卷章，改数值不查原著会红）
+//   B 法诀物品（书）的门槛不得低于它教的功法（书能买、技能不能运是最绕的坑）
+//   C 小怪：不重复、引用存在、人界九种基础怪不得跨到灵界/仙界
+//   D Boss 族与身份一致（傀儡不御剑、血云不飞剑、鬼物不走魔修那套）
+//   E 召群不跨境界（大乘 Boss 不能从地下唤出 9 血的恶狼）
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import http from 'node:http'; import fs from 'node:fs';
+
+const req = createRequire('C:/Users/92997/.workbuddy/binaries/node/workspace/');
+const { chromium } = req('playwright');
+const here = dirname(fileURLToPath(import.meta.url)); const root = dirname(here);
+const PORT = 9161;
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.png': 'image/png' };
+const server = http.createServer((rq, rs) => {
+  let p = decodeURIComponent(rq.url.split('?')[0]); if (p === '/') p = '/index.html';
+  const f = join(root, p);
+  if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { rs.writeHead(404); rs.end(); return; }
+  rs.writeHead(200, { 'Content-Type': MIME[f.substring(f.lastIndexOf('.'))] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+  fs.createReadStream(f).pipe(rs);
+});
+await new Promise(r => server.listen(PORT, '127.0.0.1', r));
+
+const b = await chromium.launch({ channel: 'chrome' });
+const page = await b.newPage({ viewport: { width: 430, height: 900 } });
+const errs = [];
+page.on('pageerror', e => errs.push(String(e)));
+await page.goto(`http://127.0.0.1:${PORT}/index.html?test=1`, { waitUntil: 'load' });
+await page.waitForFunction(() => !!window.__FR);
+
+let pass = 0, fail = 0;
+const ok = (cond, name, detail) => {
+  if (cond) { pass++; console.log('  ✓ ' + name); }
+  else { fail++; console.log('  ✗ ' + name + (detail !== undefined ? '  → ' + JSON.stringify(detail) : '')); }
+};
+
+const D = await page.evaluate(() => {
+  const E = window.ENEMY_TYPES || {};
+  const skill = {}; for (const s of window.SKILLS || []) skill[s.id] = s.minLv;
+  return {
+    enemies: Object.keys(E).map(k => ({ id: k, name: E[k].name, hp: E[k].hp })),
+    skills: (window.SKILLS || []).map(s => ({ id: s.id, name: s.name, minLv: s.minLv })),
+    items: (window.ALL_ITEMS || []).filter(i => i.teach).map(i => ({ id: i.id, req: i.req || 1, teach: i.teach })),
+    maps: (window.MAPS || []).map(m => ({ id: m.id, arc: m.arc || 'A', lv: m.startLevel, type: m.type,
+      enemies: m.enemies || [], boss: m.boss || null, reward: (m.reward && m.reward.items) || [] })),
+    layers: (window.REALM_LAYERS || []).filter(r => r.skill).map(r => ({ lv: r.lv, skill: r.skill, name: r.name })),
+    kinds: Object.keys(window.BOSS_KIT_KIND || {}),
+    kindSkills: Object.fromEntries(Object.entries(window.BOSS_KIT_KIND || {}).map(([k, v]) => [k, (v.skills || []).map(s => s.n)])),
+    kits: Object.keys(window.BOSS_KITS || {}).concat(Object.keys(window.BOSS_KIT_MORE || {})),
+  };
+});
+
+// ---------- A 功法不越阶 ----------
+console.log('\n【A · 功法 minLv 不早于原著首现卷】');
+// 每条都是「原著首现 → 该卷境界 → 游戏下限」。下限取自 canon/progression.md 的境界等级。
+const FLOOR = [
+  ['mingwang', 82, 'V6C914《入密窟》元婴期才得明王诀'],
+  ['jifeng', 82, 'V5C605《血影遁》乱星海兽皮书，元婴期'],
+  ['sanyan', 82, 'V6C861《重返落云》元婴后期才炼成三焰扇'],
+  ['cuigu', 112, 'V7C1255《力压二妖》化神期夺自金蛟王'],
+  ['tongbao', 150, 'V9C1737《戎族》梵圣金身的神通，炼虚之后'],
+  ['fansheng', 150, 'V8C1351《百脉炼宝诀》灵界佛魔同源'],
+  ['jzhen', 200, 'V9C1526/V10C1755 青蟠剑阵，合体期才布得出'],
+];
+const getMin = id => (D.skills.find(s => s.id === id) || {}).minLv;
+for (const [id, floor, note] of FLOOR) {
+  const v = getMin(id);
+  ok(v !== undefined && v >= floor, `${id} minLv ≥ ${floor}（${note}）`, v);
+}
+// 反例哨兵：这几门本来就该在人界低阶（别为了对齐把整表抬平）
+ok(getMin('changchun') === 1 && getMin('sword') === 1 && getMin('fire') === 5,
+  '炼气期根基三门仍从 lv1~5 起（不是整体抬平）', [getMin('changchun'), getMin('sword'), getMin('fire')]);
+// 境界升级不得「送」一门本境界还没到的功法：REALM_LAYERS.skill 的 minLv 必须 ≤ 该层 lv
+const earlyGift = D.layers.filter(r => getMin(r.skill) !== undefined && getMin(r.skill) > r.lv);
+ok(earlyGift.length === 0, '境界升级授予的功法都已到 minLv（不越过原著阶段送法）',
+  earlyGift.map(r => `${r.lv}${r.name}→${r.skill}(${getMin(r.skill)})`));
+
+// ---------- B 书与功法同门槛 ----------
+console.log('\n【B · 法诀物品门槛不得低于功法】');
+const bookEarly = D.items.filter(i => getMin(i.teach) !== undefined && i.req < getMin(i.teach));
+ok(bookEarly.length === 0, '法诀物品的 req 不低于它教的功法的 minLv（书能买、技能不能运是坑）',
+  bookEarly.map(i => `${i.id}(${i.req})<${i.teach}(${getMin(i.teach)})`));
+const bookLate = D.items.filter(i => getMin(i.teach) !== undefined && i.req > getMin(i.teach));
+ok(bookLate.length === 0, '法诀物品的门槛与功法一致（不出现「书要 200、技能 150」的错位）',
+  bookLate.map(i => `${i.id}(${i.req})>${i.teach}(${getMin(i.teach)})`));
+
+// ---------- C 小怪 ----------
+console.log('\n【C · 小怪不重复、不跨境界】');
+const dupEnemy = [];
+for (const m of D.maps) {
+  const seen = {};
+  for (const t of m.enemies) { if (seen[t]) dupEnemy.push(m.id + ':' + t); seen[t] = 1; }
+}
+ok(dupEnemy.length === 0, '同一张图的小怪列表没有重复项（重复会静默改变刷怪比例）', dupEnemy);
+const eSet = new Set(D.enemies.map(e => e.id));
+const miss = [];
+for (const m of D.maps) for (const t of m.enemies) if (!eSet.has(t)) miss.push(m.id + ':' + t);
+ok(miss.length === 0, '小怪引用的 id 都真实存在', miss);
+// 人界基础九种（七玄门/越国那批）不该出现在灵界与仙界
+const HUMAN_BASE = ['wolf', 'snake', 'bat', 'boar', 'bandit', 'assassin', 'ghoul', 'disciple', 'shigui'];
+const LATE_ARCS = ['I', 'J', 'K', 'L', 'M'];
+const cross = [];
+for (const m of D.maps) {
+  if (LATE_ARCS.indexOf(m.arc) < 0) continue;
+  for (const t of m.enemies) if (HUMAN_BASE.indexOf(t) >= 0) cross.push(m.id + '@' + m.arc + ':' + t);
+}
+ok(cross.length === 0, '灵界/仙界地图不刷人界基础怪（后山恶狼/马贼不会走到天渊城）', cross.slice(0, 8));
+
+// ---------- D Boss 族与身份 ----------
+console.log('\n【D · Boss 招式族与身份一致】');
+const LEGAL = ['mo', 'beast', 'swarm', 'blood', 'puppet', 'ghost'];
+const bosses = D.maps.filter(m => m.boss);
+const badKind = bosses.filter(m => LEGAL.indexOf(m.boss.kind) < 0);
+ok(badKind.length === 0, 'Boss 族只用六种（mo / beast / swarm / blood / puppet / ghost）',
+  badKind.map(m => m.id + ':' + m.boss.kind));
+// 招式表真源在 bgiskit + arts 两处：先按名找专属表，找不到才按族走通用表。
+// 所以「Boss 用了原著没有的功法」只在两处可能出错：专属表写错，或走通用表时族选错。
+// 下面三组分别钉：覆盖（不许有哑巴）→ 身份与族 → 傀儡/血云/鬼类的招名不得沾剑与遁。
+const named = new Set(D.kits);
+const bossKit = await page.evaluate(() => {
+  const out = {};
+  for (const m of window.MAPS || []) {
+    if (!m.boss) continue;
+    const n = m.boss.name;
+    const k = (window.BOSS_KITS || {})[n] || (window.BOSS_KIT_MORE || {})[n]
+      || (window.BOSS_KIT_KIND || {})[m.boss.kind] || null;
+    out[m.id] = { name: n, kind: m.boss.kind, skills: k ? (k.skills || []).map(s => s.n) : [], named: !!((window.BOSS_KITS || {})[n] || (window.BOSS_KIT_MORE || {})[n]) };
+  }
+  return out;
+});
+const rows = Object.values(bossKit);
+const mute = rows.filter(r => !r.skills.length);
+ok(mute.length === 0, '每个 Boss 都解析得出招式表（没有哑巴关底）', mute.map(r => r.name));
+const thin = rows.filter(r => r.skills.length > 0 && r.skills.length < 2);
+ok(thin.length === 0, '每张招式表至少 2 招（一招到底的 Boss 打不出原著那种来回）', thin.map(r => r.name));
+
+// 身份与族：只看没有专属表的那一只（有专属表的，族名已经无所谓，招式是手写的）
+const generic = rows.filter(r => !r.named);
+function wantKind(name) {
+  const t = /·/.test(name) ? name.split('·').pop() : name;
+  if (/傀儡|傀/.test(t)) return ['puppet'];
+  if (/鬼王|骨皇|天鬼|鬼灵子|鬼木|阴魂|鬼将/.test(t)) return ['ghost'];
+  if (/血云|血祭/.test(t)) return ['blood'];
+  if (/兽|猿|蟒|蛟|蛛|蟾|虫|犼|鲤|鹏/.test(t)) return ['beast'];
+  if (/执事|长老|修士|真人|上人|老祖|散修|弟子|魔|圣祖|尊者|夫人|王|将|僧|子/.test(t)) return ['mo', 'blood'];
+  return null;
+}
+const badIdentity = generic.filter(r => {
+  const want = wantKind(r.name);
+  return want && want.indexOf(r.kind) < 0;
+});
+ok(badIdentity.length === 0, '走通用表的 Boss：族与身份对得上（傀儡不御剑、鬼王不走魔修、执事不下虫海）',
+  badIdentity.map(r => r.name + '=' + r.kind + ' 应为 ' + wantKind(r.name).join('/')));
+
+// 傀儡 / 血云 / 鬼道这三类，原著里都不出飞剑、不踩遁光 —— 招名沾「剑」「遁」就是穿帮
+const KITRULE = [
+  [/傀儡|傀/, /剑|遁/, '傀儡不御剑、不遁光（原著只动禁制/灵光/机关）'],
+  [/血云|血祭/, /剑|遁/, '血祭大阵不飞剑、不遁光（血柱、血雾、吸元）'],
+  [/鬼王|骨皇|天鬼|鬼灵子|鬼木/, /飞剑|遁光|剑/, '鬼物不出飞剑（阴气、鬼爪、召魂）'],
+];
+for (const [who, forbid, label] of KITRULE) {
+  const hit = rows.filter(r => who.test(r.name) && r.skills.some(n => forbid.test(n)));
+  ok(hit.length === 0, label, hit.map(r => r.name + '：' + r.skills.join('/')));
+}
+
+// 新增的两族必须真有分支，不许「登记了族却没招式」
+ok(D.kinds.indexOf('puppet') >= 0 && (D.kindSkills.puppet || []).length >= 3,
+  '傀儡族有 ≥3 招（否则静默退回旧四系）', D.kindSkills.puppet);
+ok(D.kinds.indexOf('ghost') >= 0 && (D.kindSkills.ghost || []).length >= 3,
+  '鬼道族有 ≥3 招', D.kindSkills.ghost);
+
+ok(errs.length === 0, '全程无 JS 报错', errs.slice(0, 3));
+
+console.log('\n通过 ' + pass + '　失败 ' + fail);
+await b.close(); server.close();
+process.exit(fail ? 1 : 0);

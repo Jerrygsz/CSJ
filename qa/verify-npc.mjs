@@ -49,7 +49,7 @@ const D = await page.evaluate(() => {
 });
 
 console.log('\n【A · 普通怪】');
-ok(D.enemies.length === 45, '敌人共 45 种', D.enemies.length);
+ok(D.enemies.length === 49, '敌人共 49 种', D.enemies.length);
 ok(D.enemies.every(e => e.name && e.hp > 0 && e.dmg > 0), '每种怪都有名字、血量、伤害',
   D.enemies.filter(e => !(e.name && e.hp > 0 && e.dmg > 0)).map(e => e.id));
 const dupName = {};
@@ -75,12 +75,12 @@ ok(missE.length === 0, '地图 enemies 引用的怪都存在（没有拼错的 i
 
 console.log('\n【D · Boss】');
 const bosses = D.maps.filter(m => m.boss);
-ok(bosses.length === 61, 'Boss 共 61 个（每张有 boss 的图一个）', bosses.length);
+ok(bosses.length === 81, 'Boss 共 81 个（每张有 boss 的图一个）', bosses.length);
 ok(bosses.every(m => m.boss.name && m.boss.hp > 0 && m.boss.dmg > 0 && m.boss.kind),
   '每个 Boss 都有名字 / 血量 / 伤害 / 打法', bosses.filter(m => !(m.boss.name && m.boss.hp > 0 && m.boss.dmg > 0 && m.boss.kind)).map(m => m.id));
-const KINDS = ['mo', 'beast', 'swarm', 'blood'];
+const KINDS = ['mo', 'beast', 'swarm', 'blood', 'puppet', 'ghost'];
 const badKind = bosses.filter(m => KINDS.indexOf(m.boss.kind) < 0);
-ok(badKind.length === 0, 'Boss 打法只用四种（mo / beast / swarm / blood），没有野值',
+ok(badKind.length === 0, 'Boss 打法只用六种（mo / beast / swarm / blood / puppet / ghost），没有野值',
   badKind.map(m => m.id + ':' + m.boss.kind));
 // 主名（「·」之前）不重复：同一角色的分阶段关底允许共存（如「古或今」/「古或今·混沌之身」），
 // 但两张不相干的图不能出现同一个关底。
@@ -107,14 +107,14 @@ ok(noSummonName.length === 0, '「百年狼妖」只出现在它自己的图上�
 
 console.log('\n【E · 精英】');
 const eliteMaps = D.maps.filter(m => m.elites.length);
-ok(eliteMaps.length === 63, '有精英的图 63 张', eliteMaps.length);
+ok(eliteMaps.length === 83, '有精英的图 83 张', eliteMaps.length);
 const eliteN = eliteMaps.reduce((s, m) => s + m.elites.length, 0);
-ok(eliteN === 124, '精英名合计 124 个', eliteN);
+ok(eliteN === 163, '精英名合计 163 个', eliteN);
 ok(eliteMaps.every(m => m.elites.every(x => x && x.trim())), '没有空名字的精英',
   eliteMaps.filter(m => m.elites.some(x => !x || !x.trim())).map(m => m.id));
 
 console.log('\n【F · 际遇】');
-ok(D.enc.length === 32, '际遇 32 条', D.enc.length);
+ok(D.enc.length === 34, '际遇 34 条', D.enc.length);
 const mSet = new Set(D.maps.map(m => m.id));
 const badEncMap = D.enc.filter(e => !mSet.has(e.map));
 ok(badEncMap.length === 0, '际遇挂的地图都存在', badEncMap.map(e => e.id + '@' + e.map));

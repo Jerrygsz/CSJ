@@ -1953,14 +1953,32 @@
     guang: { yin: 1.25 },               // 金光罩是护体神通，压阴物
     xue:   { ren: 1.25 }                // 血炼神光夺精血，对人最利
   };
-  // 小怪属性：全库就这十种（js/enemies.js），一张小表说清，不去猜关键字。
+  // 小怪属性：十种基础（js/enemies.js）+ 中后期各族。
+  // 以前只登记了前十种，灵界/仙界的小怪全落成「无属性」——辟邪神雷克制魔道这一条
+  // 到了后期等于白练。这里按原著各族的路数补齐（魔修=魔、鬼物=阴、傀儡/虫=灵、妖兽=兽、修士=人）。
   const ENEMY_ATTR = {
     wolf: 'shou', snake: 'shou', bat: 'shou', boar: 'shou',
     bandit: 'ren', assassin: 'ren', disciple: 'ren',
-    ghoul: 'yin', shigui: 'wu', wolfking: 'shou', blacklord: 'mo'
+    ghoul: 'yin', shigui: 'wu', wolfking: 'shou', blacklord: 'mo',
+    // 人界中后期
+    guiling: 'ren', moxiu: 'mo', haishou: 'shou', yuyao: 'shou',
+    guixiu: 'yin', kui: 'ling', dujiao: 'shou',
+    guiwu: 'yin', shixiao: 'yin', moxiu2: 'mo', fashi: 'ren', dajinxiu: 'ren',
+    yaoshou2: 'shou', yaoxiu: 'shou', gui2: 'mo', kui2: 'ling',
+    zhengdao: 'ren', jianxiu: 'ren',
+    // 仙界篇
+    xj_lunhui: 'mo', xj_tianwei: 'ling', xj_daozhu: 'ren', xj_shimei: 'yin', xj_xuechi: 'ling',
+    xj_linv: 'shou', xj_yizhou: 'ling', lh_xiongshou: 'shou', lh_hanbing: 'ren', lh_lingzhu: 'ling',
+    lh_baishi: 'ren', lh_tiangui: 'yin', x4_yingwei: 'ren', x4_tianyin: 'ren', x4_huosui: 'ling',
+    x4_daobing: 'ling', x5_guiwu: 'yin', x5_guibing: 'yin', x5_huanghun: 'yin',
+    yj_guhai: 'yin', jy_younu: 'mo', jy_xiushi: 'ren'
   };
   function bossAttr(kind) {
-    return kind === 'beast' ? 'shou' : kind === 'blood' ? 'xue' : kind === 'swarm' ? 'ling' : 'mo';
+    if (kind === 'beast') return 'shou';
+    if (kind === 'blood') return 'xue';
+    if (kind === 'swarm' || kind === 'puppet') return 'ling';   // 虫群与傀儡都算灵体/灵物
+    if (kind === 'ghost') return 'yin';                         // 鬼道归阴
+    return 'mo';
   }
   function attrOf(e) {
     if (!e) return 'wu';
@@ -5399,7 +5417,7 @@
       attr: cfg.attr || bossAttr(cfg.kind)
     };
     {
-      const base = { mo: 0.10, blood: 0.12, beast: 0.06, swarm: 0.08 }[G.boss.kind] || 0.08;
+      const base = { mo: 0.10, blood: 0.12, beast: 0.06, swarm: 0.08, puppet: 0.08, ghost: 0.07 }[G.boss.kind] || 0.08;
       const add = (G.affix && G.affix.wardAll) ? (G.affix.wardFrac || 0.14) * 0.5 : 0;
       G.boss.wardMax = bhp * (base + add);
       G.boss.ward = G.boss.wardMax;
@@ -5473,7 +5491,7 @@
         attr: c.attr || bossAttr(kind)
       };
       // 护罩：按族给，和真 Boss 一个口径（同场强敌也该有「先破罩」这一层）
-      const base = { mo: 0.10, blood: 0.12, beast: 0.06, swarm: 0.08 }[kind] || 0.08;
+      const base = { mo: 0.10, blood: 0.12, beast: 0.06, swarm: 0.08, puppet: 0.08, ghost: 0.07 }[kind] || 0.08;
       e.wardMax = hp * base; e.ward = e.wardMax;
       // 招式：按名找专属表，没有就按族走通用表（两者都在 bosskit.js 里）
       const named = namedKitOf(c.name);
@@ -5559,7 +5577,24 @@
       G.ebullets.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r: 7, dmg, life: 5, k: kind || 'shard', a: a });
     }
   }
+  // 召群：Boss 召来的必须是「这个境界该有的东西」。
+  // 以前通用妖兽表固定召 wolf（恶狼 9 血），于是一头大乘级的噬金仙/修罗蛛族母
+  // 也会从地底唤出人界后山的恶狼 —— 原著里妖兽召的是同族爪牙，不是跨境界的低阶野兽。
+  // 口径：召唤物血量低于本图小怪最低档的 1/4 时，换成这张图自己的爪牙（同族同档）。
+  function summonPick(type) {
+    const raw = window.ENEMY_TYPES && window.ENEMY_TYPES[type];
+    const pool = (G.map && G.map.enemies) || [];
+    if (!raw || !pool.length) return type;
+    let ref = Infinity;
+    for (const k of pool) {
+      const t = window.ENEMY_TYPES[k];
+      if (t && t.hp < ref) ref = t.hp;
+    }
+    if (!isFinite(ref) || raw.hp >= ref * 0.25) return type;
+    return U.pick(pool) || type;
+  }
   function summonAt(b, type, cnt, cap) {
+    type = summonPick(type);
     const live = G.enemies.filter(e => e.type === type).length;
     if (live >= cap) return false;
     for (let k = 0; k < cnt; k++) {
@@ -17087,6 +17122,8 @@
   // ---------- 调试 API ----------
   window.__FR = {
     G: G,
+    // 召群挑怪：给闸门验「后期 Boss 不会召出人界恶狼」用
+    summonPick: t => summonPick(t),
     inkify: c => inkify(c),
     start: () => openWorldMap(),
     fullscreen: () => toggleFullscreen(),

@@ -22,7 +22,9 @@
     { lv: 92,  name: '元婴中期', hp: 560,  dmg: 0.34, atk: 0.20, spd: 0.06, skill: 'nova',  note: '婴变日熟，神通渐成' },
     { lv: 102, name: '元婴后期', hp: 720,  dmg: 0.38, atk: 0.22, spd: 0.06, skill: 'frost', note: '大修士之列，一方称雄' },
     { lv: 112, name: '化神初期', hp: 1000, dmg: 0.45, atk: 0.26, spd: 0.07, skill: 'fire',  note: '可调天地元气，呼风唤雨' },
-    { lv: 122, name: '化神中期', hp: 1300, dmg: 0.50, atk: 0.28, spd: 0.07, skill: 'fansheng', note: '神念化虚，隔空取物' },
+    // 化神中期不再「得授梵圣真魔功」：那是 V8 灵界才见的佛魔同源炼体法（minLv 150）。
+    // 这里授禁神术（元婴期禁制类，V4C406 一脉），不越过人界该有的法门。
+    { lv: 122, name: '化神中期', hp: 1300, dmg: 0.50, atk: 0.28, spd: 0.07, skill: 'jinshen', note: '神念化虚，隔空取物' },
     { lv: 132, name: '化神后期', hp: 1700, dmg: 0.56, atk: 0.30, spd: 0.08, skill: 'nova',  note: '人界之巅，只待飞升' }
   );
 
@@ -108,7 +110,9 @@
     kui2:    { name: '傀儡', hp: 1100, spd: 40, dmg: 58, r: 14, xp: 22, spr: 'kui',      drop: 0.12, tier: 0, mats: ['m_gangyin', 'm_xuantie'] },
     // 天南本土修士：落云宗 / 天阙堡 / 御灵宗 / 掩月宗 / 元武付家 等，
     // 与「慕兰法士」「散修」区分开，免得天南地图冒出外域修士
-    zhengdao:{ name: '修士', hp: 880, spd: 66, dmg: 48, r: 11, xp: 17, spr: 'neimen',   drop: 0.09, tier: 0, mats: ['m_yusui', 'm_xuantie'] }
+    zhengdao:{ name: '修士', hp: 880, spd: 66, dmg: 48, r: 11, xp: 17, spr: 'neimen',   drop: 0.09, tier: 0, mats: ['m_yusui', 'm_xuantie'] },
+    // 剑修：三派试剑那种场合的对手（古剑门一脉最盛）。剑修只御剑，不带符箓与尸傀的那套东西。
+    jianxiu:{ name: '剑修', hp: 920, spd: 72, dmg: 50, r: 10, xp: 18, spr: 'disciple', drop: 0.09, tier: 0, mats: ['m_yusui', 'm_xuantie'] }
   });
 
   // ========================= 七、洞府 =========================
@@ -258,7 +262,8 @@
       startLevel: 81, startSkills: { sword: 6, fire: 5, orb: 4, nova: 4, frost: 4 },
       unlock: 'yinyue', next: 'jieying',
       diff: 2.5, bossAt: 100,
-      enemies: ['zhengdao', 'moxiu2', 'assassin'],
+      // 三派试剑是正道三派的切磋：台上只有三派弟子，没有魔修与死士混进来。
+      enemies: ['zhengdao', 'jianxiu'],
       elites: ['古剑门剑修', '百巧院弟子'],
       mats: ['m_yusui', 'm_xuantie', 'm_lingmo'],
       // 原著第 618-620 章：试剑大会由落云宗/古剑门/百巧院三派新进弟子参加，古剑门剑修历来夺冠；韩立只求进前十，取明清灵水
@@ -313,7 +318,8 @@
       startLevel: 86, startSkills: { sword: 6, fire: 5, orb: 5, nova: 5, frost: 5 },
       unlock: 'cangkun', next: 'huanglong',
       diff: 2.7, bossAt: 120, intro: 'yanyue', outro: 'yanyue_out',
-      enemies: ['zhengdao', 'moxiu2', 'assassin'],
+      // 掩月宗是魔道六宗之一：守山的是本宗魔修与附庸，不是正道修士。
+      enemies: ['moxiu2', 'guiling', 'assassin'],
       elites: ['掩月宗执事', '化意门护卫'],
       mats: ['m_yusui', 'm_xuantie', 'm_hanhuo'],
       boss: { kind: 'mo', name: '掩月宗大长老', hp: 16000, spd: 60, dmg: 52, r: 21, spr: 'yanyue', scale: 5.4 },
@@ -1471,28 +1477,28 @@
     { id: 'sk_jianfen',   name: '剑影分光术·法诀', rarity: 4, icon: '📕', req: 56,  teach: 'jianfen', desc: '习得《剑影分光术》。青元剑诀第三层神通，一剑化数影' },
     { id: 'sk_shayao',    name: '煞妖诀·法诀',     rarity: 4, icon: '📕', req: 56,  teach: 'shayao',  desc: '习得《煞妖诀》。玄阴经里炼煞气为攻杀的一路，煞气绕身触者即伤' },
     { id: 'sk_xueling',   name: '血灵钻·法诀',     rarity: 4, icon: '📕', req: 60,  teach: 'xueling', desc: '习得《血灵钻》。精血凝钻，指劲破体，专破护体灵光' },
-    { id: 'sk_mingwang',  name: '明王诀·法诀',     rarity: 4, icon: '📕', req: 64,  teach: 'mingwang', desc: '习得《明王诀》。佛门炼体，借煞气淬身，肉身自成一重法宝' },
-    { id: 'sk_jifeng',    name: '疾风九变·法诀',   rarity: 4, icon: '📕', req: 60,  teach: 'jifeng',  desc: '习得《疾风九变》。妖族禽修身法，九转身形如风' },
+    { id: 'sk_mingwang',  name: '明王诀·法诀',     rarity: 4, icon: '📕', req: 82,  teach: 'mingwang', desc: '习得《明王诀》。佛门炼体，借煞气淬身，肉身自成一重法宝' },
+    { id: 'sk_jifeng',    name: '疾风九变·法诀',   rarity: 4, icon: '📕', req: 82,  teach: 'jifeng',  desc: '习得《疾风九变》。妖族禽修身法，九转身形如风' },
     { id: 'sk_xuelian', name: '血炼神光·法诀', rarity: 4, icon: '📕', req: 56,  teach: 'xuelian', desc: '习得《血炼神光》。越皇所修血炼之法，血光沾身即夺精血，三成五回补己身' },
     { id: 'sk_dageng',  name: '大庚剑阵·法诀', rarity: 4, icon: '📕', req: 82,  teach: 'dageng',  desc: '习得《大庚剑阵》。庚精为骨、青竹蜂云剑为引，五道剑气齐出' },
     { id: 'sk_tiandu',  name: '天都尸火·法诀', rarity: 4, icon: '📕', req: 82,  teach: 'tiandu',  desc: '习得《天都尸火》。魔道阴火，焚魂不焚身' },
-    { id: 'sk_cuigu',   name: '淬骨诀·法诀',   rarity: 4, icon: '📕', req: 82,  teach: 'cuigu',   desc: '习得《淬骨诀》。骨如法宝，气血与自愈俱增' },
+    { id: 'sk_cuigu',   name: '淬骨诀·法诀',   rarity: 4, icon: '📕', req: 112,  teach: 'cuigu',   desc: '习得《淬骨诀》。骨如法宝，气血与自愈俱增' },
     { id: 'sk_tuotian', name: '托天魔功·法诀', rarity: 4, icon: '📕', req: 86,  teach: 'tuotian', desc: '习得《托天魔功》。皮下覆金鳞，硬抗寻常法宝' },
     { id: 'sk_xueying', name: '血影遁·法诀',   rarity: 4, icon: '📕', req: 86,  teach: 'xueying', desc: '习得《血影遁》。燃血一遁百里，逃命第一' },
     { id: 'sk_shishen', name: '失神刺·法诀', rarity: 4, icon: '📕', req: 102, teach: 'shishen', desc: '习得《失神刺》。参照惊神刺自创的简化版，一击扎进识海，之后自己也头晕' },
     { id: 'sk_huashen', name: '身外化身·法诀', rarity: 4, icon: '📕', req: 110, teach: 'huashen', desc: '习得《身外化身》。玄阴经分神之法，养出一具化身替你出手' },
-    { id: 'sk_jzhen',    name: '青蟠剑阵·法诀',   rarity: 4, icon: '📕', req: 112, teach: 'jzhen',    desc: '习得《青蟠剑阵》。青元剑诀最后一门剑阵，飞剑绕身成绝地' },
+    { id: 'sk_jzhen',    name: '青蟠剑阵·法诀',   rarity: 4, icon: '📕', req: 200, teach: 'jzhen',    desc: '习得《青蟠剑阵》。青元剑诀最后一门剑阵，飞剑绕身成绝地' },
     { id: 'sk_heisha',   name: '黑煞修罗功·法诀', rarity: 4, icon: '📕', req: 102, teach: 'heisha',   desc: '习得《黑煞修罗功》。黑煞鼓到极处炸开，三尺内成血雾' },
     { id: 'sk_jinshen',  name: '禁神术·法诀',     rarity: 4, icon: '📕', req: 112, teach: 'jinshen',  desc: '习得《禁神术》。锁神不伤身，念头动不了' },
     { id: 'sk_lihun',    name: '离魂术·法诀',     rarity: 4, icon: '📕', req: 102, teach: 'lihun',    desc: '习得《离魂术》。勾魂一把，对方愣神' },
     { id: 'sk_mengyin',  name: '梦引术·法诀',     rarity: 4, icon: '📕', req: 110, teach: 'mengyin',  desc: '习得《梦引术》。玄阴经秘功，一缕引梦之气过去，把对方这一段记忆悄悄抹了' },
     { id: 'sk_huanxing', name: '换形诀·法诀',     rarity: 4, icon: '📕', req: 112, teach: 'huanxing', desc: '习得《换形诀》。换一副皮相行走，气息身形俱改；只是施术时法力只动得七成' },
-    { id: 'sk_fansheng', name: '梵圣真魔功·法诀', rarity: 4, icon: '📕', req: 112, teach: 'fansheng', desc: '习得《梵圣真魔功》。佛魔同体，肉身与法力压进骨里' },
+    { id: 'sk_fansheng', name: '梵圣真魔功·法诀', rarity: 4, icon: '📕', req: 150, teach: 'fansheng', desc: '习得《梵圣真魔功》。佛魔同体，肉身与法力压进骨里' },
     { id: 'sk_shadan',   name: '煞丹术·法诀',     rarity: 4, icon: '📕', req: 112, teach: 'shadan',   desc: '习得《煞丹术》。以煞凝丹的备用法门' },
     { id: 'sk_sanzhuan',  name: '三转重元功·法诀', rarity: 4, icon: '📕', req: 50,  teach: 'sanzhong',  desc: '习得《三转重元功》。青元剑诀附带的辅助法门，散功重修三轮，把真元压实' },
     { id: 'sk_fenglei',   name: '风雷翅·炼法',     rarity: 4, icon: '📕', req: 56,  teach: 'fenglei',   desc: '习得《风雷翅》。乱星海炼器所得飞行翼，移速大增' },
-    { id: 'sk_tongbao',   name: '洞漩金光·法诀',   rarity: 4, icon: '📕', req: 82,  teach: 'tongbao',   desc: '习得《洞漩金光》。梵圣金身的金光神通——掌中一团金色漩涡，四周空气一紧，被吸住的不容易出来' },
-    { id: 'sk_leishen',   name: '辟邪神雷·雷诀',   rarity: 4, icon: '📕', req: 56,  teach: 'leishen',   desc: '习得《辟邪神雷》。青竹蜂云剑以金雷竹炼成，剑身自蕴此雷，专克魔道鬼道' },
+    { id: 'sk_tongbao',   name: '洞漩金光·法诀',   rarity: 4, icon: '📕', req: 150,  teach: 'tongbao',   desc: '习得《洞漩金光》。梵圣金身的金光神通——掌中一团金色漩涡，四周空气一紧，被吸住的不容易出来' },
+    { id: 'sk_leishen',   name: '辟邪神雷·雷诀',   rarity: 4, icon: '📕', req: 82,  teach: 'leishen',   desc: '习得《辟邪神雷》。青竹蜂云剑以金雷竹炼成，剑身自蕴此雷，专克魔道鬼道' },
     { id: 'sk_qinxian',   name: '惊神刺·阵图',   rarity: 4, icon: '📕', req: 82,  teach: 'qinxian',   desc: '习得《惊神刺》。大衍诀的神识杀招——神念凝成尖刺扎进识海，余波远近皆受' },
     { id: 'sk_xuanyin',   name: '玄阴经·残卷',     rarity: 4, icon: '📕', req: 56,  teach: 'xuanyin',   desc: '习得《玄阴经》。乱星海顶级魔道功法，玄骨、极阴一脉所修' },
     { id: 'sk_wuzi',      name: '五子同心魔·魔诀', rarity: 4, icon: '📕', req: 102, teach: 'wuzi',      desc: '习得《五子同心魔》。昆吾山所得子母魔头操控法' },
@@ -1538,7 +1544,8 @@
       // 高阶符箓与灵石（元婴身家）
       'bichen', 'chuansong', 'baoliebao', 'tishen', 'jipin', 'lianqi',   // 破禁符：太南小会撤柜后，落到这里
       // 元婴期法诀（原著：交易会是功法与情报的核心平台）
-      'sk_sanyan', 'sk_sanzhuan', 'sk_fenglei', 'sk_xuanyin', 'sk_tongbao', 'sk_leishen', 'sk_qinxian',
+      // 洞漩金光不在这里：那是灵界梵圣金身的神通（V9C1737），人界交易会不卖灵界法诀
+      'sk_sanyan', 'sk_sanzhuan', 'sk_fenglei', 'sk_xuanyin', 'sk_leishen', 'sk_qinxian',
       // 元婴级灵物与法宝料：韩立此行要换的庚精、换到的三千年赤精芝
       'm_gengjing', 'm_chijingzhi', 'm_yaodan',
       // 镇宗灵丹

@@ -129,12 +129,17 @@
   addTo('xinggong', { items: ['sk_huashen'] });   // 玄阴经分神之法
 
   // ---------- 三·九、化神余下诸门 ----------
-  addTo('luoyun',   { items: ['sk_jzhen'] });                      // 青元剑诀圆满
+  // 青蟠剑阵：原著 V9C1526 才提「需要提炼过的飞剑才能布」，V10C1755 韩立**合体期**才真正炼成。
+  // 它不能挂在人界的落云宗（lv80）—— 那里最多补全青元剑诀第三层（剑影分光术）。
+  // 改成进阶合体那一关（天渊城·heti_guan）才给法诀，minLv 200 与原著同阶。
+  addTo('heti_guan', { items: ['sk_jzhen'] });
   addTo('xinggong', { items: ['sk_heisha', 'sk_jinshen', 'sk_shadan'] });  // 玄阴经诸术
   addTo('kunwu',    { items: ['sk_lihun'] });
   addTo('yinming',  { items: ['sk_mengyin'] });
   addTo('yinluo',   { items: ['sk_huanxing'] });
-  addTo('dajin',    { items: ['sk_fansheng'] });                   // 大晋佛魔同源
+  // 梵圣真魔功：原著 V8C1351《百脉炼宝诀》与百脉炼宝诀同一段（灵界金阙玉书），
+  // 人界大晋佛宗那一路是金刚诀，不是这一门。改挂灵地·金阙玉书。
+  addTo('lingdi',   { items: ['sk_fansheng'] });
 
   // ---------- 五、破境药材：一局地图的保底产量 ----------
   // 为什么单开这一块：破境丹的成算本来就低（原著口径——宗师炼拿手的那味也只有一半，
