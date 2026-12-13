@@ -11481,6 +11481,73 @@
   const STORY_REPLAY_MAP = { xuesestory: 'xuese', chuisui: 'houshan', wagang: 'tainan', mofu: 'jiayuan', xiaoxiang: 'jiayuan', duba: 'tainan', yaoyuan: 'yaoyuan', yaopu: 'yaopu', huangfeng: 'huangfeng', zhangtie: 'zhangtie', heixiang: 'heixiang' };
   // 剧目 id → 回顾列表显示名；不在 MAPS 里的剧目必须在这里给名字。
   const STORY_REPLAY_NAME = { xuesestory: '血色禁地·中心区', chuisui: '七玄门·松林小溪', wagang: '太南山下·怪坡', tainan: '太南谷·青砖广场', jiayuan: '嘉元城·小码头与黑水巷', mofu: '嘉元城·墨府小楼', xiaoxiang: '嘉元城·潇湘院', duba: '独霸山庄·赏月夜袭（回述）', yaoyuan: '黄枫谷·百药园', yaopu: '黄枫谷·百药园绿液区', huangfeng: '黄枫谷·山门与换丹', zhangtie: '彩霞山北麓·张铁的练功石', heixiang: '太南山·小会后巷', zhuji: '岳麓殿·地火之屋', yanjia: '燕翎堡·竞武场', jingu: '金鼓原·七派营垒', guchuan: '灵石矿底·古传送阵', kuixing: '乱星海·魁星岛孤岛', haian: '乱星海·海猿岛闭关', guxiu: '乱星海·古修遗址', xutian: '乱星海·虚天殿', waihai: '外星海·磷火潭与风希洞府', yanyue: '北凉国·玲珑山掩月宗', bianjie: '天南·慕兰草原边界' };
+  // ---------- 回顾剧目：真源是 StoryStage 的实际分镜 ----------
+  // 旧版列表枚举的是 Cutscene 的「剧目登记表」（28 段），那只是早年独立过场层的遗留：
+  // 它不覆盖后来铺的百来段主画布剧情，拍数/时长也停在那份旧分镜上。
+  // 玩家点「回看」看到的东西，必须和进图时看到的是同一份数据，所以改成读 STAGES。
+  // 舞台键与台词键不同名的两处（与 qa/verify-storystage.mjs 的 SK 同一口径）：
+  // linxiong 的台词挂在 lin，fengyuan 的挂在 heiyin。两边都改时一并改。
+  const STAGE_LINES_KEY = { linxiong: 'lin', fengyuan: 'heiyin' };
+  // 只作别人收场的段：不进列表，回看时接在正剧后面
+  const STORY_ONLY_TAIL = /^(houtro|moutro|yooutro|xsoutro)$/;
+  // 破境另一版 / 分支版：不进列表（回顾恒播「已成」那一版）
+  const STORY_SEG_VARIANT = /_(lock|ready|ask|fail|dead|lv)(_|$)/;
+  function stageKeyOf(id) { return STAGE_LINES_KEY[id] || id; }
+  function stageLinesOf(id) { return MAP_STORIES[stageKeyOf(id)] || []; }
+  // 收场键：与 startOutro 同一口径 —— 四张图的 outro 名字对不上地图名，
+  // 以前这串三元式只写在 startOutro 里，回顾要串收场就得抄一份，干脆抽出来共用。
+  function outroKeyOf(m) {
+    if (!m) return null;
+    return m.outro || (m.id === 'houshan' ? 'houtro' : m.id === 'mishi' ? 'moutro'
+      : m.id === 'yaoyuan' ? 'yooutro' : m.id === 'xuese' ? 'xsoutro' : null);
+  }
+  // 剧目 → 铺哪张战斗地图。剧目同名地图直接命中；挂在别人图上的几段查 STORY_REPLAY_MAP。
+  function stageHomeOf(id) {
+    if (STORY_REPLAY_MAP[id]) return STORY_REPLAY_MAP[id];
+    if (MAPS.some(m => m.id === id)) return id;
+    const byIntro = MAPS.find(m => m.intro === stageKeyOf(id));
+    return byIntro ? byIntro.id : null;
+  }
+  // 回看要播的段序列：正剧 + 收场（`X_out` 优先，其次地图自己的 outro）。
+  function replaySegsOf(id) {
+    const S = window.StoryStage, segs = [id];
+    if (!S || typeof S.canPlay !== 'function') return segs;
+    const tail = stageKeyOf(id) + '_out';
+    if (S.canPlay(tail)) { segs.push(tail); return segs; }
+    const m = MAPS.find(x => x.id === stageHomeOf(id));
+    const ok = outroKeyOf(m);
+    if (ok && ok !== id && S.canPlay(ok)) segs.push(ok);
+    return segs;
+  }
+  function storyReplayItems() {
+    const S = window.StoryStage;
+    if (!S || typeof S.stages !== 'function') return [];
+    const stages = S.stages();
+    const ordOf = id => { const i = MAPS.findIndex(m => m.id === id); return i < 0 ? MAPS.length : i; };
+    const out = [];
+    for (const id in stages) {
+      if (STORY_ONLY_TAIL.test(id) || /_out$/.test(id) || STORY_SEG_VARIANT.test(id)) continue;
+      const lines = stageLinesOf(id);
+      if (!lines.length) continue;                 // 没台词的不成戏（调试壳 / 未接词的舞台）
+      const home = stageHomeOf(id);
+      if (!home) continue;                         // 归不了属地就排不进进度序
+      const hm = MAPS.find(m => m.id === home) || null;
+      const lv = (hm && hm.startLevel) || 1;
+      out.push({
+        id: id, home: home, lv: lv, realm: bigRealmOf(lv), ord: ordOf(home),
+        // 同一张图上挂了好几段时，本图那一段排前面（进图先演它）
+        seq: (id === home || id === stageKeyOf(home)) ? 0 : 1,
+        name: STORY_REPLAY_NAME[id] || (hm && hm.name) || stages[id].title || id,
+        title: stages[id].title || '',
+        steps: S.steps(id).length,
+        lines: lines.length,
+        chain: replaySegsOf(id),
+        seen: storySeen('scene:' + id) || storySeen('scene:' + stageKeyOf(id)) || storySeen(CUTSCENE_SEEN[id] || '')
+      });
+    }
+    out.sort((a, b) => (a.ord - b.ord) || (a.seq - b.seq) || a.id.localeCompare(b.id));
+    return out;
+  }
 
   function startMap(id, diffId) {
     const m = MAPS.find(x => x.id === id);
@@ -11949,7 +12016,8 @@
   }
   function startOutro() {
     const m = G.map; if (!m) return;
-    let key = m.outro || (m.id === 'houshan' ? 'houtro' : m.id === 'mishi' ? 'moutro' : m.id === 'yaoyuan' ? 'yooutro' : m.id === 'xuese' ? 'xsoutro' : null);
+    // 收场键与洞府回顾共用一份（outroKeyOf）：两边各写一份三元式，改一边就会串场
+    let key = outroKeyOf(m);
     // 地火之屋：击败 Boss 后的台词按「是否已具备筑基条件」分流。
     // 原著里地火之屋是筑基门槛，玩家到此未必真到了筑基 —— 不能一概说「筑基已成」。
     // 已具备筑基之物（或早已筑基）→ 正常结局台词；否则 → 勉励台词，且下一章依旧锁着。
@@ -13099,7 +13167,7 @@
     const S = window.StoryStage;
     // 剧目 id 与背景地图 id 分离：血色试炼段是禁地地图上的一段独立剧情，剧目叫 xuesestory，
     // 背景仍取 xuese 这张图；其余剧目同名。
-    const mapId = STORY_REPLAY_MAP[id] || id;
+    const mapId = stageHomeOf(id) || STORY_REPLAY_MAP[id] || id;
     const m = MAPS.find(x => x.id === mapId);
     if (!S || !m || !S.canPlay(id)) return false;
     // 回放要看到目标图自己的战斗地图背景，不能只把剧情人物叠在上一张图上。
@@ -13113,11 +13181,25 @@
     if (!S.available()) return false;
     hideAllOverlays();
     const back = function () {
+      // 链条走完时把层收干净：正常收场时 finish 已经把 active 置 false，这里是兜底
+      // （某一段开不出来、或调用方直接结束链时，不能让剧情层压在洞府面板上）。
+      if (S.active && S.active()) S.stop();
       G.state = 'cave';
       G.mapId = prevMapId; G.map = prevMap;
       if (elCave) { elCave.style.display = 'flex'; renderCave(); }
     };
-    if (!S.replay(id, back)) { back(); return false; }
+    // 一段剧目 = 正剧 + 收场。原先只 start(id)，收场那几句就永远看不到：
+    // 进图时是「演完正剧接 outro」，回顾也得照同一条链走，否则重温的是半场戏。
+    // 点「跳过」一次收整条链 —— 不该让玩家为了同一场戏再点一遍。
+    const segs = replaySegsOf(id);
+    let k = 0;
+    const step = function (kind) {
+      if (kind === 'skip' || k >= segs.length) { back(); return; }
+      const seg = segs[k++];
+      // start 在开不出来时也会回调 onDone，链条自己会往前走，不必再判返回值
+      S.start(seg, stageLinesOf(seg), step, { replay: true });
+    };
+    step();
     return true;
   }
   function replayStoryLive(id) {
@@ -13166,37 +13248,57 @@
   }
 
   // ==================== 洞府「剧情回顾」 ====================
-  // 列出 CUTSCENES 里所有已接入动画的地图，点「回看」由 replayStoryLive 分流：
-  // 前两张图在战斗地图演小人剧情，其余图仍走旧 Cutscene.replay(id)。
+  // 列表读 StoryStage 的实际分镜（见 storyReplayItems），不再枚举旧 Cutscene 的登记表。
+  // 点「回看」一律走主画布剧情层（replayStoryLive → replayStoryFromCave），
+  // 正剧演完接自己的收场 —— 与进图时同一条链。
   // 与 caveStory「重温此段」的区别：那个按洞府归属只播本图，这个跨全部地图，
   // 所以没有洞府的图（如后山）也有回看入口。
   // 纯播放：不重进地图、不弹难度面板、不写 save.seen、不吞奖励、不改修行进度。
   function renderCaveStory() {
-    const C = window.Cutscene;
-    const ids = (C && typeof C.cutscenes === 'function') ? C.cutscenes() : [];
-    if (!ids.length) return '<div class="cave-sec empty"><div class="cs-empty">尚无已录的剧情过场</div></div>';
-    // 回顾段数已经过十：只写到「拾」时，第 11 段起会突然变成阿拉伯数字，
+    const items = storyReplayItems();
+    if (!items.length) return '<div class="cave-sec empty"><div class="cs-empty">尚无已接入动画的剧情</div></div>';
+    // 回顾段数早已过百：只写到「拾」时，第 11 段起会突然变成阿拉伯数字，
     // 一列序号前十个是汉字、后面全是 11 12 13，像两种清单拼在一起。
     const CN = ['壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖', '拾',
                 '拾壹', '拾贰', '拾叁', '拾肆', '拾伍', '拾陆', '拾柒', '拾捌', '拾玖', '贰拾',
                 '贰拾壹', '贰拾贰', '贰拾叁', '贰拾肆', '贰拾伍', '贰拾陆', '贰拾柒', '贰拾捌'];
-    let h = '<div class="cave-sec"><div class="cs-title">剧情回顾 · ' + ids.length + ' 段</div>'
-          + '<div class="cs-note">只在战斗地图重播走位对白，不重进地图、不领奖励、不改修行进度；老存档亦能看。人物衣着仍是当前护甲。</div>'
-          + '<div class="brk-list">';
-    ids.forEach((id, i) => {
-      const m = MAPS.find(x => x.id === id);
-      const meta = (typeof C.meta === 'function') ? C.meta(id) : null;
-      const lines = (MAP_STORIES[id] || []).length;
-      const seen = storySeen(CUTSCENE_SEEN[id] || ('scene:' + id));
-      h += '<div class="brk-row cs-row">'
-         + '<i>' + (CN[i] || (i + 1)) + '</i>'
-         + '<span><span class="cs-nm">' + (STORY_REPLAY_NAME[id] || (m ? m.name : id)) + '</span>'
-         + '<span class="cs-meta">' + (meta ? meta.title + ' · ' + meta.sub + ' · ' : '')
-         + (meta ? meta.shots + ' 拍 / ' + meta.dur.toFixed(1) + 's · ' : '')
-         + lines + ' 句台词 · ' + (seen ? '已阅' : '未阅') + '</span></span>'
-         + '<button class="btn small" data-story="' + id + '">回看 ▸</button>'
-         + '</div>';
-    });
+    // 一百多段平铺是一堵墙，按大境界收成手风琴 —— 与功法/炼制页签同一套交互，
+    // 默认展开玩家眼下这一档，前后要找的都在邻组。
+    const groups = {};
+    for (const it of items) (groups[it.realm] = groups[it.realm] || []).push(it);
+    const keys = Object.keys(groups).sort((a, b) => bigRealmIdx(a) - bigRealmIdx(b));
+    const openKey = foldOpenOf('story', keys, bigRealmOf(Math.max(1, save.cultivate.level || 1)));
+    let h = '<div class="cave-sec"><div class="cs-title">剧情回顾 · ' + items.length + ' 段</div>'
+          + '<div class="cs-note">重播进图时的那一套分镜与对白，正剧演完接着演收场。只演不记账：不重进地图、不领奖励、不改修行进度。序号金底＝已阅。</div>';
+    // 序号按组内重编：一百多段的全局序号会写成「壹佰贰拾叁」，那枚徽记比名字还宽。
+    // 每组最多二十段，汉字够用，也不用把 CN 表一路写到一百。
+    const norm = s => String(s || '').replace(/[\s·•\-—_—]/g, '');
+    for (const k of keys) {
+      let n = 0;
+      const body = groups[k].map(it => {
+        n += 1;
+        // 副行只放短的：拍 / 句 / 有没有收场，最后才是章节卡。
+        // 章节卡常常与主名一字不差（「彩霞山北麓·张铁的练功石」），重复时省掉；
+        // 放不下的部分交给 CSS 省略 —— 拍数在前，截掉的只会是地名。
+        const nt = norm(it.title), nn = norm(it.name);
+        const showTitle = !!nt && nt !== nn && nn.indexOf(nt) < 0 && nt.indexOf(nn) < 0;
+        return '<div class="brk-row cs-row' + (it.seen ? ' seen' : '') + '">'
+          + '<i>' + (CN[n - 1] || n) + '</i>'
+          + '<span><span class="cs-nm">' + (STORY_REPLAY_NAME[it.id] || it.name) + '</span>'
+          + '<span class="cs-meta">' + it.steps + ' 拍 · ' + it.lines + ' 句'
+          + (it.chain.length > 1 ? ' · 连收场' : '')
+          + (showTitle ? ' · ' + it.title : '') + '</span></span>'
+          + '<button class="btn small" data-story="' + it.id + '">回看 ▸</button>'
+          + '</div>';
+      }).join('');
+      // 整组都没走到过的，组头挂「未至」：数据仍全列（老存档也能回看），
+      // 但不给刚进药庐的玩家一个「后头谁死了」的目录。
+      const reached = id => save.mapId === id
+        || (Array.isArray(save.cleared) && save.cleared.indexOf(id) >= 0)
+        || (Array.isArray(save.unlocked) && save.unlocked.indexOf(id) >= 0);
+      const allAhead = groups[k].every(it => !reached(it.home));
+      h += foldGroup('story', k, realmGroupName(k) + (allAhead ? ' · 未至' : ''), groups[k].length, body, openKey);
+    }
     return h + '</div></div>';
   }
 

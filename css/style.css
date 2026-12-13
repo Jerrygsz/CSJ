@@ -1279,11 +1279,18 @@ body[data-skin="guigu"] .jn-row.full .jn-st { color: #8f4f2e; }
 .cs-empty { color: var(--text-4); font-size: var(--fs-cap); text-align: center; padding: var(--sp-6) 0; }
 .cave-sec.empty { flex: 1; justify-content: center; }
 .cave-sec.empty .cs-empty { padding: 0; }
-/* 剧情回顾：一段一行，复用突破清单的行底，右端挂「回看」按钮 */
+/* 剧情回顾：一段一行，复用突破清单的行底，右端挂「回看」按钮。
+   一百多段排下来，序号不能是「壹佰贰拾叁」那种长徽记 —— 组内重编，最多二十。
+   已阅与否改由徽记底色区分（金＝读过、暗＝没读过），副行只留拍数/句数，
+   否则一行要塞下「地名 · 拍数 · 句数 · 已阅」，在 390 宽上必然折成两行、末字孤悬。 */
 .cs-row > span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.cs-row .cs-nm { color: var(--accent); font-size: var(--fs-cap); letter-spacing: .5px; }
-.cs-row .cs-meta { color: var(--text-3); font-size: var(--fs-micro); line-height: 1.5; }
-.cs-row .btn { flex: none; }
+.cs-row .cs-nm { color: var(--accent); font-size: var(--fs-cap); letter-spacing: .5px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs-row .cs-meta { color: var(--text-3); font-size: var(--fs-micro); line-height: 1.5;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs-row .btn { flex: none; white-space: nowrap; }
+.cs-row > i { background: rgba(0,0,0,0.40); color: var(--text-3); border: 1px solid rgba(201,162,74,0.30); }
+.cs-row.seen > i { background: var(--line-gold); color: var(--ink); border-color: transparent; }
 .statgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-1); }
 .statcell { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-2); background: rgba(255,255,255,0.04); border: 1px solid rgba(201,162,74,0.16); border-radius: var(--r-md); padding: 4px 8px; }
 .statcell i { font-style: normal; color: var(--text-3); font-size: var(--fs-micro); }

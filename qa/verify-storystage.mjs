@@ -1906,6 +1906,43 @@ await page.click('#storyStageSkipBtn');
 await page.waitForTimeout(120);
 ok(await seenOf() === SEEN0, '新增剧目回看仍不写账本', null);
 
+// 回顾列表已改成读 StoryStage 的分镜（不再是旧 Cutscene 登记表）：
+// ①列表里每一个「回看」都必须真有分镜（混进没铺台的空 id 会静默点不动）；
+// ②点一段带收场的剧目，正剧自然演完后要自己接上收场，收完回洞府 —— 只演半场戏是回归。
+const RP = await page.evaluate(async () => {
+  const F = window.__FR, S = window.StoryStage;
+  F.cave('qixuan'); F.caveTab('story');
+  const btns = [...document.querySelectorAll('#caveBody button[data-story]')];
+  const ids = btns.map(b => b.getAttribute('data-story'));
+  const dead = btns.filter(b => !S.canPlay(b.getAttribute('data-story')))
+    .map(b => b.getAttribute('data-story'));
+  // 变体段（破境另一版 / 收场 / 成败分支）不该单独出一条：回顾恒播「已成」的正剧
+  const badIds = ids.filter(id => /_(lock|out|ready|ask|fail|dead|lv)$/.test(id)).slice(0, 6);
+  const segs = [];
+  const before = F.G.mapId;
+  document.querySelector('#caveBody button[data-story="mkuang"]').click();
+  const t0 = Date.now();
+  while (Date.now() - t0 < 70000) {
+    const s = F.storyStage();
+    if (!s.active) break;
+    if (segs[segs.length - 1] !== s.mapId) segs.push(s.mapId);
+    if (s.kind === 'say') F.advanceDialog();
+    await new Promise(r => setTimeout(r, 50));
+  }
+  return { total: btns.length, dead: dead.slice(0, 6), deadN: dead.length, segs: segs,
+           badIds: badIds,
+           active: F.storyStage().active, state: F.G.state, before: before,
+           cave: document.getElementById('cave') ? document.getElementById('cave').style.display : '',
+           mapId: F.G.mapId };
+});
+ok(RP.total === 157 && RP.deadN === 0,
+   '回顾列表里每一段都真有分镜（没有点不动的死条目）', { total: RP.total, dead: RP.dead });
+ok(RP.badIds.length === 0,
+   '回顾列表不混入破境另一版/收场/成败分支（每段只出一条正剧）', RP.badIds);
+ok(RP.segs.join(',') === 'mkuang,mkuang_out' && !RP.active && RP.state === 'cave'
+   && RP.cave === 'flex' && RP.mapId === RP.before,
+   '回看一段带收场的剧目：正剧自然演完自动接收场，演完回洞府、地图复原', RP);
+
 // 太南小会：独霸山庄回述 duba（ch126 补述）→ 谷外 wagang → 谷内 tainan 的三段链式。
 // market 分支不走 showLines 通道，只有真进图才验得到「先放回述、再演怪坡、再演广场、
 // 中间不弹商店」这条路径。

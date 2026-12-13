@@ -482,82 +482,46 @@ try {
     const tabs = F.caveTabsOf('qixuan');
     F.caveTab('story');
     const body = document.getElementById('caveBody');
+    const rows = [...body.querySelectorAll('.cs-row')].map(r => ({
+      nm: (r.querySelector('.cs-nm') || {}).textContent,
+      meta: (r.querySelector('.cs-meta') || {}).textContent,
+      id: (r.querySelector('button[data-story]') || {}).getAttribute('data-story'),
+      seen: r.classList.contains('seen')
+    }));
     return {
       tabs, title: (body.querySelector('.cs-title') || {}).textContent,
-      rows: [...body.querySelectorAll('.cs-row')].map(r => ({
-        nm: (r.querySelector('.cs-nm') || {}).textContent,
-        meta: (r.querySelector('.cs-meta') || {}).textContent,
-        id: (r.querySelector('button[data-story]') || {}).getAttribute('data-story')
+      rows: rows, ids: rows.map(r => r.id),
+      folds: [...body.querySelectorAll('.fold')].map(f => ({
+        key: (f.querySelector('.fh-name') || {}).textContent,
+        n: (f.querySelector('.fh-n') || {}).textContent,
+        open: f.classList.contains('open')
       })),
-      ids: window.Cutscene.cutscenes(), meta: window.Cutscene.meta('houshan'),
+      meta: window.Cutscene.meta('houshan'),
       overflow: body.scrollWidth > body.clientWidth + 2, state: F.G.state
     };
   });
-  ok('50 洞府新增「剧情回顾」页签，列表跨全部地图（含没有洞府的后山 / 松林小溪 / 太南山下 / 太南谷 / 嘉元城三场[码头·墨府·潇湘院] / 百药园 / 百药园绿液区 / 黄枫谷山门 / 张铁练功石 / 太南后巷 / 独霸山庄回述 / 墨府密室 / 野狼帮之围 / 血色试炼 / 地火之屋 / 燕家堡 / 金鼓原 / 古传送阵 / 魁星岛 / 海猿岛 / 古修遗址 / 虚天殿 / 外星海 / 掩月宗）',
-     out.review.tabs.indexOf('story') >= 0 && out.review.ids.length === 28
-     && out.review.rows.length === 28 && out.review.rows[0].id === 'qixuan'
-     && out.review.rows[1].id === 'houshan' && out.review.rows[2].id === 'mishi'
-     && out.review.rows[3].id === 'chuisui'
-     && out.review.rows[4].id === 'wagang' && out.review.rows[5].id === 'tainan'
-     && out.review.rows[6].id === 'jiayuan' && out.review.rows[7].id === 'mofu'
-     && out.review.rows[8].id === 'xiaoxiang' && out.review.rows[9].id === 'duba' && out.review.rows[10].id === 'yaoyuan'
-     && out.review.rows[11].id === 'yaopu'
-     && out.review.rows[12].id === 'huangfeng' && out.review.rows[13].id === 'zhangtie'
-     && out.review.rows[14].id === 'heixiang' && out.review.rows[15].id === 'yelang' && out.review.rows[16].id === 'xuesestory'
-     && out.review.rows[17].id === 'zhuji' && out.review.rows[18].id === 'yanjia'
-     && out.review.rows[19].id === 'jingu' && out.review.rows[20].id === 'guchuan'
-     && out.review.rows[21].id === 'kuixing' && out.review.rows[22].id === 'haian' && out.review.rows[23].id === 'guxiu'
-     && out.review.rows[24].id === 'xutian' && out.review.rows[25].id === 'waihai'
-     && out.review.rows[26].id === 'yanyue'
-     && out.review.rows[27].id === 'bianjie'
-     && /七玄门·后山/.test(out.review.rows[1].nm) && /墨大夫·密室/.test(out.review.rows[2].nm)
-     && /松林小溪/.test(out.review.rows[3].nm)
-     && /怪坡/.test(out.review.rows[4].nm) && /青砖广场/.test(out.review.rows[5].nm)
-     && /小码头/.test(out.review.rows[6].nm) && /墨府小楼/.test(out.review.rows[7].nm)
-     && /潇湘院/.test(out.review.rows[8].nm)
-     && /独霸山庄/.test(out.review.rows[9].nm) && /百药园/.test(out.review.rows[10].nm)
-     && /百药园绿液区/.test(out.review.rows[11].nm)
-     && /山门与换丹/.test(out.review.rows[12].nm)
-     && /张铁的练功石/.test(out.review.rows[13].nm) && /小会后巷/.test(out.review.rows[14].nm)
-     && /野狼帮之围/.test(out.review.rows[15].nm)
-     && /血色禁地/.test(out.review.rows[16].nm) && /地火之屋/.test(out.review.rows[17].nm) && /竞武场/.test(out.review.rows[18].nm)
-     && /七派营垒/.test(out.review.rows[19].nm) && /古传送阵/.test(out.review.rows[20].nm)
-     && /魁星岛/.test(out.review.rows[21].nm) && /海猿岛/.test(out.review.rows[22].nm) && /古修遗址/.test(out.review.rows[23].nm)
-     && /虚天殿/.test(out.review.rows[24].nm) && /外星海/.test(out.review.rows[25].nm)
-     && /玲珑山/.test(out.review.rows[26].nm)
-     && /慕兰草原/.test(out.review.rows[27].nm)
+  ok('50 洞府「剧情回顾」列表读 StoryStage 实际分镜：157 段按大境界收成手风琴、按推进序排',
+     out.review.tabs.indexOf('story') >= 0 && out.review.rows.length === 157
+     && out.review.rows[0].id === 'qixuan' && out.review.rows[1].id === 'zhangtie'
+     && out.review.rows[2].id === 'houshan' && out.review.rows[3].id === 'chuisui'
+     && out.review.rows[4].id === 'mkuang'
+     && /七玄门·山门/.test(out.review.rows[0].nm) && /张铁的练功石/.test(out.review.rows[1].nm)
+     && /七玄门·后山/.test(out.review.rows[2].nm) && /松林小溪/.test(out.review.rows[3].nm)
+     && out.review.folds.length === 14 && out.review.folds[0].key === '炼气期'
+     && out.review.folds[0].n === '20'
+     // 默认只开玩家当前大境界那一组（存档在哪一境就开哪一组，不硬编码组名）
+     && out.review.folds.filter(f => f.open).length === 1
+     && out.review.folds.find(f => f.open).n !== '0'
+     && out.review.rows.every(r => /\d+ 拍 · \d+ 句/.test(r.meta))
      && out.review.state === 'cave', out.review);
-  ok('51 列表元数据取自分镜表与 MAP_STORIES，已阅/未阅按 save.seen 显示',
-     /28 段/.test(out.review.title)
-     && /卷一 · 七玄门/.test(out.review.rows[0].meta) && /8 拍 \/ 24\.6s/.test(out.review.rows[0].meta)
-     && /7 句台词 · 已阅/.test(out.review.rows[0].meta)
-     && /卷一 · 后山采药/.test(out.review.rows[1].meta) && /8 句台词 · 未阅/.test(out.review.rows[1].meta)
-     && /墨府密谋/.test(out.review.rows[2].meta) && /19 句台词/.test(out.review.rows[2].meta)
-     && /松林小溪/.test(out.review.rows[3].meta) && /18 句台词/.test(out.review.rows[3].meta)
-     && /太南山下/.test(out.review.rows[4].meta) && /18 句台词/.test(out.review.rows[4].meta)
-     && /太南小会/.test(out.review.rows[5].meta) && /18 句台词/.test(out.review.rows[5].meta)
-     && /卷二 · 嘉元城/.test(out.review.rows[6].meta) && /24 句台词/.test(out.review.rows[6].meta)
-     && /卷二 · 墨府/.test(out.review.rows[7].meta) && /28 句台词/.test(out.review.rows[7].meta)
-     && /卷二 · 潇湘院/.test(out.review.rows[8].meta) && /49 句台词/.test(out.review.rows[8].meta)
-     && /独霸山庄/.test(out.review.rows[9].meta) && /14 句台词/.test(out.review.rows[9].meta)
-     && /百药园/.test(out.review.rows[10].meta) && /17 句台词/.test(out.review.rows[10].meta)
-     && /百药园绿液区/.test(out.review.rows[11].meta) && /12 句台词/.test(out.review.rows[11].meta)
-     && /黄枫谷山门/.test(out.review.rows[12].meta) && /20 句台词/.test(out.review.rows[12].meta)
-     && /张铁的练功石/.test(out.review.rows[13].meta) && /7 句台词/.test(out.review.rows[13].meta)
-     && /太南小会后巷/.test(out.review.rows[14].meta) && /5 句台词/.test(out.review.rows[14].meta)
-     && /野狼帮之围/.test(out.review.rows[15].meta) && /11 句台词/.test(out.review.rows[15].meta)
-     && /血色试炼/.test(out.review.rows[16].meta)
-     && /地火之屋/.test(out.review.rows[17].meta) && /12 句台词/.test(out.review.rows[17].meta)
-     && /燕家堡/.test(out.review.rows[18].meta) && /17 句台词/.test(out.review.rows[18].meta)
-     && /金鼓原/.test(out.review.rows[19].meta) && /13 句台词/.test(out.review.rows[19].meta)
-     && /古传送阵/.test(out.review.rows[20].meta) && /17 句台词/.test(out.review.rows[20].meta)
-     && /乱星海/.test(out.review.rows[21].meta) && /23 句台词/.test(out.review.rows[21].meta)
-     && /风起海外/.test(out.review.rows[22].meta) && /46 句台词/.test(out.review.rows[22].meta)
-     && /魔道入侵/.test(out.review.rows[23].meta) && /26 句台词/.test(out.review.rows[23].meta)
-     && /魔道入侵/.test(out.review.rows[24].meta) && /46 句台词/.test(out.review.rows[24].meta)
-     && /风雷翅/.test(out.review.rows[25].meta) && /70 句台词/.test(out.review.rows[25].meta)
-     && /掩月宗/.test(out.review.rows[26].meta) && /困心术/.test(out.review.rows[26].meta) && /90 句台词/.test(out.review.rows[26].meta)
-     && /慕兰边界/.test(out.review.rows[27].meta) && /32 句台词/.test(out.review.rows[27].meta)
+  ok('51 副行是实际拍数/句数与收场标记，已阅改由序号徽记区分（不再抄旧分镜表的拍数时长）',
+     /157 段/.test(out.review.title)
+     && /53 拍 · 7 句/.test(out.review.rows[0].meta) && /越国 · 彩霞山/.test(out.review.rows[0].meta)
+     && /24 拍 · 7 句/.test(out.review.rows[1].meta)
+     && /43 拍 · 8 句 · 连收场/.test(out.review.rows[2].meta)
+     && /43 拍 · 18 句/.test(out.review.rows[3].meta)
+     && !/句台词/.test(out.review.rows[0].meta) && !/[0-9.]+s ·/.test(out.review.rows[0].meta)
+     && out.review.rows[0].seen === true && out.review.rows[1].seen === false
      && out.review.overflow === false, out.review);
   ok('52 Cutscene.meta() 返回章节卡/地点/拍数/时长，与分镜表同源',
      out.review.meta && out.review.meta.title === '卷一 · 后山采药'
@@ -597,7 +561,7 @@ try {
   });
   ok('55 播完只收层回洞府：账本一字不改、列表仍在、不进战斗',
      out.reviewEnd.active === false && out.reviewEnd.display === 'none'
-     && out.reviewEnd.state === 'cave' && out.reviewEnd.rows === 28
+     && out.reviewEnd.state === 'cave' && out.reviewEnd.rows === 157
      && JSON.stringify(out.reviewEnd.seen) === JSON.stringify(['scene:qixuan']), out.reviewEnd);
 
   out.reviewQX = await page.evaluate(() => {
@@ -621,7 +585,7 @@ try {
              overflow: b.scrollWidth > b.clientWidth + 2 };
   });
   ok('57 墨皮下剧情回顾列表仍完整、无横向溢出',
-     out.reviewInk.rows === 28 && out.reviewInk.ink === true && out.reviewInk.overflow === false, out.reviewInk);
+     out.reviewInk.rows === 157 && out.reviewInk.ink === true && out.reviewInk.overflow === false, out.reviewInk);
 
   // ---- 逐拍审片回归（2026-11-10）：矮视口不裁、印章不裁、场景元素不落进字幕区 ----
   await page.setViewportSize({ width: 1280, height: 720 });
