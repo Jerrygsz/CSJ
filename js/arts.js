@@ -60,6 +60,8 @@
     fashi:     { n: '慕兰咒印',   f: 'ghost', c: '#7fc4a8' },
     dajinxiu:  { n: '散修飞剑',   f: 'blade', c: '#9fd0e8' },
     zhengdao:  { n: '御剑斩',     f: 'blade', c: '#bfe0f0' },
+    // 剑修：三派试剑那种场合的对手（古剑门一脉）。只出剑，不带符箓与尸傀那一套
+    jianxiu:   { n: '三派剑式',   f: 'blade', c: '#cfe6f4', t: 'dash' },
 
     // ---- 仙界 ----
     xj_lunhui: { n: '轮回牵引',   f: 'ghost', c: '#9f86e0', t: 'cast', k: 0.32, cd: 6.5 },

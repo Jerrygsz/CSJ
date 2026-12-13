@@ -56,6 +56,8 @@ const D = await page.evaluate(() => {
       enemies: m.enemies || [], boss: m.boss || null, reward: (m.reward && m.reward.items) || [] })),
     layers: (window.REALM_LAYERS || []).filter(r => r.skill).map(r => ({ lv: r.lv, skill: r.skill, name: r.name })),
     kinds: Object.keys(window.BOSS_KIT_KIND || {}),
+    // 小怪手法表（js/arts.js 的 TRASH_ARTS）的键要在页面里取，Node 侧没有 window
+    trashArts: Object.keys(window.TRASH_ARTS || {}),
     kindSkills: Object.fromEntries(Object.entries(window.BOSS_KIT_KIND || {}).map(([k, v]) => [k, (v.skills || []).map(s => s.n)])),
     kits: Object.keys(window.BOSS_KITS || {}).concat(Object.keys(window.BOSS_KIT_MORE || {})),
   };
@@ -116,6 +118,11 @@ for (const m of D.maps) {
   for (const t of m.enemies) if (HUMAN_BASE.indexOf(t) >= 0) cross.push(m.id + '@' + m.arc + ':' + t);
 }
 ok(cross.length === 0, '灵界/仙界地图不刷人界基础怪（后山恶狼/马贼不会走到天渊城）', cross.slice(0, 8));
+// 每种小怪都要有一门「贴身怎么打」的手法（js/arts.js 的 TRASH_ARTS）：
+// 没有手法的怪只会撞人，画面上没有招——新增怪种最容易漏这一步。
+const artSet = new Set(D.trashArts);
+const noArt = D.enemies.filter(e => !artSet.has(e.id)).map(e => e.id);
+ok(noArt.length === 0, '每种小怪都登记了攻击手法（不会只剩碰撞伤害）', noArt);
 
 // ---------- D Boss 族与身份 ----------
 console.log('\n【D · Boss 招式族与身份一致】');
