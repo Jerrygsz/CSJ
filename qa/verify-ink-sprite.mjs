@@ -101,14 +101,68 @@ ok(tile && tile.w === 96 && tile.h === 96, '地面 tile 96×96（旧版 48×48�
 ok(tile && tile.med < 10 && tile.p90 < 26, 'tile 内无竖向渐变（顶底同色，平铺不出现接缝暗带）', tile);
 
 
-// 场地底色是纸（亮），不是土褐
-const ground = await page.evaluate(() => {
-  const cv = document.getElementById('game');
-  const d = cv.getContext('2d').getImageData(Math.round(cv.width * 0.5), Math.round(cv.height * 0.55), 1, 1).data;
-  return { r: d[0], g: d[1], b: d[2], lum: (d[0] + d[1] + d[2]) / 3 };
+// 场地底色是纸（亮），不是土褐。
+// 这条原先在**合成画面的正中间**（50%, 55%）采一个像素 —— 那个点不是「地面底色」：
+// qixuan 是黄昏草野，55% 高处正好落在远山与田野的交界，压着草丛与暗角，采出来是
+// (110,117,80) 的草绿。于是「地面是宣纸」这条从第97轮地图优化起就一直红，
+// 谁也没重跑（闸门红着没人看，见 verify-all 开头那段话）。
+// 守的不变式没错，错的是判据的对象：纸底的真源是 buildGrass 出的那张 tile，不是屏幕上某一点。
+//
+// 纸色不是一个值，是 xianjie.js 按篇章推进序分的 7 档（#e9e3d4 一路沉到 #979075）。
+// 全量 171 张实测：有 inkBg 的 148 张 tile 落在 136~223，无 inkBg 的 23 张 tile 是
+// 原生深底（33~79）、纸由视觉层 sc3BakePaper 后铺。所以这里分三段守，不拿一个阈值通吃。
+const tileStats = async (id) => {
+  await page.evaluate((mid) => {
+    try { window.__FR.enterMap(mid); window.__FR.G.state = 'play'; } catch (e) {}
+  }, id);
+  await page.waitForTimeout(350);
+  return page.evaluate(() => {
+    const c = window.__FR.grassTile();
+    if (!c) return null;
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    let R = 0, G = 0, B = 0, n = 0;
+    for (let i = 0; i < d.length; i += 4) { R += d[i]; G += d[i + 1]; B += d[i + 2]; n++; }
+    R /= n; G /= n; B /= n;
+    return {
+      r: +R.toFixed(1), g: +G.toFixed(1), b: +B.toFixed(1),
+      lum: +((R + G + B) / 3).toFixed(1),
+      chroma: +(Math.max(R, G, B) - Math.min(R, G, B)).toFixed(1)
+    };
+  });
+};
+const paperLight = await tileStats('qixuan');   // 第 2 档 #ddd6c3：主路径的浅纸
+const paperDeep = await tileStats('daluo');     // 第 7 档 #979075：7 档里最沉的一张，守下限
+ok(paperLight && paperLight.lum >= 180 && paperLight.chroma <= 45 && paperLight.r > paperLight.b,
+   '有 inkBg 的图（浅档）：地面 tile 是宣纸（亮度 ≥ 180、色度 ≤ 45、R > B）', paperLight);
+// 最沉一档实测 136（diyi / chongchao / daluo / jiuyuan / zhanshi / leihai / shifang / daoyi 共 8 张）。
+// 这条专门盯下限：有人把 PALETTE 末档再往下调，或把纸色换回土褐（#6b4a2a ≈ 74），这里立刻红，
+// 而浅档那条未必红 —— 两条不能互相顶替。
+ok(paperDeep && paperDeep.lum >= 120 && paperDeep.chroma <= 45 && paperDeep.r > paperDeep.b,
+   '有 inkBg 的图（最沉档）：仍是纸不是土褐（亮度 ≥ 120、色度 ≤ 45）', paperDeep);
+
+// 无 inkBg 的增补图：buildGrass 出的是原生深底（实测 33~61），纸是视觉层 sc3BakePaper
+// 后铺上去的。这一层一旦失效，那些图会退回深底 —— 屏幕上就再看不到纸，而 tile 断言
+// 又只测有 inkBg 的图，正好漏掉。取四角：补铺是全屏同款 tile，四角本就该是同一块纸；
+// 避开中央对白框，免得采到白框把亮度虚抬。
+await page.evaluate(() => {
+  try { window.__FR.enterMap('luxiong'); window.__FR.G.state = 'play'; window.__FR.skipStory(); window.__FR.muteStory(true); } catch (e) {}
 });
-ok(ground.lum > 150, '场地底色是宣纸（亮度 > 150，不再是土褐）', ground);
-ok(ground.r > ground.b, '纸底偏暖（R > B，宣纸而非冷灰）', ground);
+await page.waitForTimeout(800);
+const paperOverlay = await page.evaluate(() => {
+  const cv = document.getElementById('game');
+  const g = cv.getContext('2d');
+  const lum = (px, py) => {
+    const d = g.getImageData(Math.round(cv.width * px), Math.round(cv.height * py), 1, 1).data;
+    return Math.round((d[0] + d[1] + d[2]) / 3);
+  };
+  return [lum(0.10, 0.12), lum(0.90, 0.12), lum(0.10, 0.90), lum(0.90, 0.90)].sort((a, b) => a - b);
+});
+ok(paperOverlay[1] >= 165, '无 inkBg 的图：视觉层补铺宣纸生效（四角中位亮度 ≥ 165）', paperOverlay);
+// 切回 qixuan：后面 wash 那节要在这张图上量晕墨层
+await page.evaluate(() => {
+  try { window.__FR.enterMap('qixuan'); window.__FR.G.state = 'play'; window.__FR.skipStory(); window.__FR.muteStory(true); } catch (e) {}
+});
+await page.waitForTimeout(600);
 
 // ---------- 3) 快捷栏：纸印 ----------
 const qb = await page.evaluate(() => {
