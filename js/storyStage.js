@@ -1899,6 +1899,60 @@
     { kind: 'duskmask', x: -420, y: -378, w: 1100, h: 1060, a: 0.26, top: '40,50,62', bot: '8,10,14', name: '海上暮色' }
   ];
 
+  // 灵界·黑隐山脉洞府内（lianxu 种剑百年 → 炼虚）。山腹里凿出来的石室：
+  // 灵脉口就是地上那圈剑阵，「种剑」种下去的东西写进阵心，一百年后再从阵里拔出来。
+  // 只在室内演，天光一概不给 —— 靠石灯与阵光两处光源，别让人以为站在野地里。
+  var LXU_ZONES = [
+    { kind: 'cavern',      x: -360, y: -378, w: 760,  h: 1000, ceil: 0.28, seed: 13, name: '洞府穹顶' },
+    // rockfloor 在 760~1000 宽下是满屏砖纹（实拍两次都是），室内石地只能用 cavefloor。
+    { kind: 'cavefloor',   x: -360, y: -40,  w: 760,  h: 900,  speed: 0.94, name: '洞府石地' },
+    { kind: 'lamp',        x: -230, y: 60,   w: 250,  h: 40,   name: '洞府灯烛' },
+    { kind: 'rack',        x: -300, y: 30,   w: 96,   h: 46,   block: true, name: '药架' },
+    { kind: 'table',       x: 108,  y: 104,  w: 100,  h: 34,   block: true, name: '石台' },
+    { kind: 'array',       x: -150, y: 60,   w: 300,  h: 180,  lit: 0.10, name: '山腹灵脉' },
+    { kind: 'spiritburst', x: -120, y: -70,  w: 320,  h: 270,  a: 0, hidden: true, name: '灵气冲顶' },
+    { kind: 'mist',        x: -210, y: -40,  w: 420,  h: 110,  tint: '112,132,112', a: 0.14, name: '洞府湿气' },
+    { kind: 'duskmask',    x: -360, y: -378, w: 760,  h: 1060, a: 0.16, top: '34,42,38', bot: '8,10,9', name: '山腹无光' }
+  ];
+
+  // 灵界·火瑚群岛（huohu 进图 + 收场）：雷鸣大陆外的一片热海，岛一座座沉下去，
+  // 只剩最后一座。海是暖的、浪头带火星 —— 天色压成黄昏暖褐，别给它碧蓝。
+  // 传送阵（火阳族的出岛之路）压在礁台右后方，收场才点亮。
+  // 灵界·火瑚群岛（huohu 进图 + 收场）：雷鸣大陆外的一片热海，岛一座座沉下去，
+  // 只剩最后一座。sea 是硬编码的碧蓝，暖色只能靠一层暖调 duskmask 压 —— 压到 0.45
+  // 才像「落日烧着的海」，压轻了整片还是蓝的（实拍一次）。日头压在海面、碎金 22 条、
+  // 脚下白浪，三样齐了海才读得出「海」而不是一块色板。
+  var HUH_ZONES = [
+    { kind: 'sea',         x: -420, y: -378, w: 1000, h: 1060, horizon: 0.26, sun: 0.74, glitter: 8, surf: 1, name: '火瑚群岛海面' },
+    // sea 的天是硬编码的冷蓝，duskmask 顶部又恒为 0 —— 两层都压不到这片天（实拍一次）。
+    // 热海的天只能拿 inkbg 直接盖掉，美术上「落日烧着的天」比「碧蓝的天」重要。
+    { kind: 'inkbg',       x: -420, y: -378, w: 1000, h: 290,  mode: 'dusk', blend: '136,82,58', name: '热海的天' },
+    { kind: 'cavefloor',   x: -360, y: 150,  w: 760,  h: 780,  speed: 0.95, name: '礁台' },
+    { kind: 'rock',        x: -300, y: 220,  w: 160,  h: 70,   block: true, name: '礁石·左' },
+    { kind: 'rock',        x: 170,  y: 258,  w: 170,  h: 74,   block: true, name: '礁石·右' },
+    { kind: 'spiritburst', x: 110,  y: -30,  w: 340,  h: 200,  a: 0.16, tint: '236,128,72', name: '海面热光' },
+    { kind: 'array',       x: -170, y: 196,  w: 280,  h: 150,  lit: 0, hidden: true, name: '火阳族传送阵' },
+    { kind: 'spiritburst', x: -70,  y: -170, w: 260,  h: 330,  a: 0, hidden: true, tint: '255,226,160', name: '传送光柱' },
+    { kind: 'mist',        x: -210, y: 100,  w: 420,  h: 110,  tint: '226,176,150', a: 0.14, name: '海面热气' },
+    { kind: 'duskmask',    x: -420, y: -378, w: 1000, h: 1060, a: 0.45, top: '176,102,66', bot: '40,20,14', name: '热海的黄昏' }
+  ];
+
+  // 灵界·天渊城东面石壁的洞府内（heti_guan 进阶合体）。关上门的半年，到三千年一次的大天劫。
+  // 洞顶的破口（skylight）开场不显，第一道雷落下才开 —— 「屋顶掀了」是这一场唯一的
+  // 空间变化，不靠它，雷劫就只能写成台词。雷云同样默认藏起来，压云之前是干净的夜。
+  var HTG_ZONES = [
+    { kind: 'cavern',      x: -360, y: -378, w: 760,  h: 1000, ceil: 0.28, seed: 6, name: '洞府穹顶' },
+    { kind: 'cavefloor',   x: -360, y: -40,  w: 760,  h: 900,  speed: 0.96, name: '洞府石地' },
+    { kind: 'lamp',        x: -170, y: 60,   w: 260,  h: 40,   name: '洞府灯烛' },
+    { kind: 'table',       x: -110, y: 104,  w: 110,  h: 34,   block: true, name: '蒲团前的石台' },
+    { kind: 'rack',        x: 170,  y: 86,   w: 96,   h: 46,   block: true, name: '贴壁的药架' },
+    { kind: 'spiritburst', x: -40,  y: -90,  w: 260,  h: 220,  a: 0, tint: '196,226,255', name: '神魂凝形' },
+    { kind: 'skylight',    x: -150, y: -378, w: 176,  h: 142,  lit: 0.5, hidden: true, name: '被雷掀开的屋顶' },
+    { kind: 'tribulation', x: -360, y: -378, w: 760,  h: 420,  lit: 0, seed: 71, hidden: true, name: '压在城头的雷云' },
+    { kind: 'mist',        x: -210, y: -60,  w: 420,  h: 120,  tint: '120,126,132', a: 0.10, name: '洞府浮尘' },
+    { kind: 'duskmask',    x: -360, y: -378, w: 760,  h: 1060, a: 0.12, top: '38,42,50', bot: '8,9,12', name: '洞府无光' }
+  ];
+
   // 仙界·十方万仙阵：龙渊海面上四道银光柱从东南西北打向天幕，碎镜般的银色光幕与海底光阵
   // 相合，方圆百万里化作绝地；神识扩到千万里只见一面巨大空间壁垒——被围在牢笼里。
   // 阵外四名道祖悬在结界之外；漆黑天幕上开着十扇巨大天窗，每一扇后面都是一座仙域。
@@ -4164,7 +4218,7 @@
       tone: 'day',
       zones: LJG_ZONES,
       actors: [
-        { id: 'hanli', x: -120, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+        { id: 'hanli', x: -100, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true }
       ],
       steps: [
         { t: 'fade', from: 1, to: 0, dur: 0.9, label: '灵地 · 药圃' },
@@ -4587,6 +4641,85 @@
         { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
       ]
     },
+    // 键名必须是地图 id。lianxu 是破境图（endLevel 150），台词有两版：
+    // 备齐演正剧（九句，含炼虚），没备齐演 lianxu_lock（九句，苦守）——
+    // 两版都是九句，stepsLock 只换分镜（正剧的雷/灵气冲顶 lock 版不该有）。
+    lianxu: {
+      canon: '原著灵界篇（回黑隐山脉洞府，把那根万年金雷竹削成剑胚埋进山腹灵脉；'
+        + '腾龙丹入腹，春去秋来一百多年，那道卡了三十年的关口自己松开，进阶炼虚初期；'
+        + '真元第一次摸到「无穷」的边，寿元不再是悬在头顶的刀）。'
+        + '正剧九句读 MAP_STORIES.lianxu，没备齐九句读 lianxu_lock。',
+      title: '黑隐山脉 · 种剑',
+      opaque: '#201f1a',
+      tone: 'cave',
+      zones: LXU_ZONES,
+      actors: [
+        { id: 'hanli', x: -120, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '黑隐山脉 · 洞府' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '山腹里没有风' },
+        { t: 'say', li: [0], label: '他把金雷竹削成剑胚' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '他环视石室' },
+        { t: 'walk', who: 'hanli', to: [-46, 110], speed: 52, dur: 1.2, label: '走到灵脉口' },
+        { t: 'act', who: 'hanli', anim: 'dig', dir: 1, dur: 1.3, label: '往灵脉口按下去' },
+        { t: 'prop', x: 2, y: 150, n: 'bamboo', s: 1.6, label: '剑胚插进灵脉里' },
+        { t: 'say', li: [1], label: '种剑。一百年' },
+        { t: 'zone', name: '山腹灵脉', lit: 0.44, label: '阵纹吃住了剑胚' },
+        { t: 'act', who: 'hanli', anim: 'sit', dir: 1, dur: 1.0, hold: true, label: '他在阵边盘坐下来' },
+        { t: 'cam', dx: 0, dy: -8, dur: 1.2, label: '镜头压向阵心' },
+        { t: 'weather', kind: 'snow', speed: 1, label: '一年年过去' },
+        { t: 'say', li: [2], label: '洞外的果实还挂在枝上' },
+        { t: 'zone', name: '山腹灵脉', lit: 0.30, label: '阵光暗下去一点' },
+        { t: 'say', li: [3], label: '这一步得靠它自己松' },
+        { t: 'prop', who: 'hanli', n: 'bottle', hand: 1, s: 1.0, label: '腾龙丹托在指间' },
+        { t: 'say', li: [4], label: '腾龙丹入腹，药力烧成一条线' },
+        { t: 'act', who: 'hanli', anim: 'drink', dir: 1, dur: 0.9, label: '仰头服下' },
+        { t: 'prop', who: 'hanli', n: null, label: '丹瓶收了' },
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, dur: 1.0, hold: true, label: '盘坐冲关' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '雪停了' },
+        { t: 'zone', name: '山腹灵脉', lit: 1, label: '灵脉全亮' },
+        { t: 'zone', name: '灵气冲顶', show: true, a: 0.55, label: '灵气往上冲' },
+        { t: 'say', li: [5], label: '第一百一十年的春天，关口裂开' },
+        { t: 'zone', name: '灵气冲顶', a: 0.95, label: '灵气冲到顶' },
+        { t: 'say', li: [6], label: '五行归一' },
+        { t: 'cam', dx: 0, dy: -14, dur: 1.0, label: '镜头抬向洞顶' },
+        { t: 'say', li: [7], label: '真元第一次摸到无穷的边' },
+        { t: 'zone', name: '灵气冲顶', a: 0.30, label: '灵气一口气抽空' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他睁开眼' },
+        { t: 'say', li: [8], label: '炼虚。寿元不再是悬在头顶的刀' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ],
+      // 没备齐：同一间石室、同一圈灵脉，只是剑胚立在阵口没埋下去，阵光试了一夜又暗回来。
+      // 一句都不许说「成了」—— 这一版演完，下一章照旧锁着。
+      stepsLock: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '黑隐山脉 · 洞府' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '山腹里没有风' },
+        { t: 'say', li: [0], label: '他把金雷竹削成剑胚，摆在灵脉口' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '他环视石室' },
+        { t: 'walk', who: 'hanli', to: [-46, 110], speed: 52, dur: 1.2, label: '走到灵脉口' },
+        { t: 'prop', x: -132, y: 150, n: 'bamboo', s: 1.6, label: '剑胚立在灵脉口，还没埋下去' },
+        { t: 'say', li: [1], label: '这一次还埋不下去' },
+        { t: 'act', who: 'hanli', anim: 'sit', dir: 1, dur: 1.0, hold: true, label: '他在阵边坐下' },
+        { t: 'cam', dx: 0, dy: -6, dur: 1.2, label: '镜头压向阵心' },
+        { t: 'weather', kind: 'snow', speed: 1, label: '一年又过去' },
+        { t: 'say', li: [2], label: '洞外的果实还挂在枝上' },
+        { t: 'say', li: [3], label: '竹子能长，寿元不会等它' },
+        { t: 'prop', who: 'hanli', n: 'map', hand: 1, s: 1.0, label: '腾龙丹的丹方摊在指间' },
+        { t: 'act', who: 'hanli', anim: 'read', dir: 1, dur: 1.1, label: '他把丹方又看了一遍' },
+        { t: 'say', li: [4], label: '丹房空了，主药还没凑齐' },
+        { t: 'prop', who: 'hanli', n: null, label: '丹方收了' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '雪停了' },
+        { t: 'zone', name: '山腹灵脉', lit: 0.56, label: '阵纹亮了一夜' },
+        { t: 'say', li: [5], label: '到天亮，那道关口一丝没松' },
+        { t: 'zone', name: '山腹灵脉', lit: 0.16, label: '阵光暗回去' },
+        { t: 'say', li: [6], label: '缺的那一味，才是这一关的钥匙' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他睁开眼' },
+        { t: 'say', li: [7], label: '石门开着，山风一直吹到天亮' },
+        { t: 'say', li: [8], label: '炼虚。再等等' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
     // 键名必须是地图 id，不是台词 key。game.js 进图走 start(m.id, MAP_STORIES[m.intro])，
     // STAGES 取的是第一个参数 m.id（fengyuan）；台词仍读 MAP_STORIES.heiyin。
     // 早先这里叫 heiyin，两条链撞名看着像一对，实际进图永远取不到 —— 玩家只看到纯文字。
@@ -4666,6 +4799,79 @@
         { t: 'act', who: 'hanli', anim: 'guard', dir: -1, dur: 0.9, label: '他退了半步' },
         { t: 'say', li: [4], label: '他一步踏空' },
         { t: 'zone', name: '血云', a: 0.60, label: '身后裂开一道缝' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    // 键名是地图 id。huohu 这张图没有 outro 字段，收场要 game.js 里显式接一段
+    // （startOutro 只给战斗图用，剧情图不会自己走到），所以 huohu_out 单独成一个舞台。
+    huohu: {
+      canon: '原著灵界篇（玄天斩灵剑现世后被空间裂缝抛到亿万里外，睁眼躺在雷鸣大陆外的礁石上；'
+        + '海是热的，浪头带着火星；岛上火阳族的岛一座接一座沉掉，只剩最后一座，'
+        + '乌罗族的战船正压在海面上；他替火阳族赶走乌罗族，换那座出岛的传送阵）。'
+        + '开场七句直接读 MAP_STORIES.huohu。',
+      title: '火瑚群岛 · 热海',
+      opaque: '#3a2b22',
+      tone: 'day',
+      zones: HUH_ZONES,
+      actors: [
+        { id: 'hanli',    x: 20,   y: 190, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        // 火阳族长老：火属性异族的长者，四句台词全靠他撑
+        { id: 'laozhang', x: -88,  y: 184, dir: 1,  spr: 'hermit', scale: 2.26, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.0, label: '火瑚群岛 · 热海' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '浪头拍上来带着火星' },
+        { t: 'act', who: 'hanli', anim: 'sit', dir: 1, dur: 1.0, hold: true, label: '他撑坐在礁石上' },
+        { t: 'say', li: [0], label: '醒来时躺在礁石上' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '他抬头看了看海' },
+        { t: 'say', li: [1], label: '空间裂缝把我扔到这儿了' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 0.8, label: '他拄着剑站起来' },
+        { t: 'say', li: [2], label: '岛上的人自称火阳族' },
+        { t: 'actor', who: 'laozhang', show: true, x: -88, y: 184, dir: 1, label: '火阳族长老从礁石后转出来' },
+        { t: 'say', li: [3], label: '你身上有炼虚的气息' },
+        { t: 'act', who: 'laozhang', anim: 'point', dir: 1, dur: 0.9, label: '长老抬手往外一指' },
+        { t: 'say', li: [4], label: '乌罗族的战船我看了' },
+        { t: 'walk', who: 'hanli', to: [-14, 190], speed: 50, dur: 1.0, label: '他往前走了一步' },
+        { t: 'actor', who: 'hanli', x: -14, y: 190, label: '站定' },
+        { t: 'act', who: 'hanli', anim: 'fist', dir: -1, dur: 0.9, label: '韩立抱了抱拳' },
+        { t: 'say', li: [5], label: '我替你们把乌罗族赶走' },
+        { t: 'act', who: 'laozhang', anim: 'gaze', dir: 1, dur: 1.3, label: '长老看了他很久' },
+        { t: 'say', li: [6], label: '当夜，海面下浮起一层金光' },
+        { t: 'zone', name: '火阳族传送阵', show: true, lit: 0.7, label: '海面下浮起一层金光' },
+        { t: 'zone', name: '传送光柱', show: true, a: 0.34, label: '金光从水下透上来' },
+        { t: 'cam', dx: 0, dy: -8, dur: 1.1, label: '镜头抬到海面' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ]
+    },
+    huohu_out: {
+      canon: '原著灵界篇（乌罗族的战船沉了半边，剩下的掉头往深海退，火阳族跪了一片礁石；'
+        + '传送阵亮起光柱直冲天上，他站在光里，头顶就是雷鸣大陆；'
+        + '十三个族群结成的盟，中枢在天云城）。'
+        + '收尾四句直接读 MAP_STORIES.huohu_out。',
+      title: '火瑚群岛 · 传送阵',
+      opaque: '#33241c',
+      tone: 'day',
+      zones: HUH_ZONES,
+      actors: [
+        { id: 'hanli',    x: 20,   y: 190, dir: 1,  spr: 'hanli',  scale: 2.30, show: true },
+        { id: 'laozhang', x: -120, y: 186, dir: 1,  spr: 'hermit', scale: 2.24, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 1.0, label: '火瑚群岛 · 战后的礁台' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '海面上还浮着焦黑' },
+        { t: 'zone', name: '火阳族传送阵', show: true, lit: 0.9, label: '传送阵已经亮着' },
+        { t: 'zone', name: '海面热光', a: 0.32, label: '远处海面烧着一片' },
+        { t: 'say', li: [0], label: '乌罗族的战船沉了半边' },
+        { t: 'act', who: 'hanli', anim: 'guard', dir: 1, dur: 1.0, label: '韩立拄剑站着' },
+        { t: 'actor', who: 'laozhang', show: true, x: -120, y: 186, dir: 1, act: 'kneel', label: '火阳族的人跪了一片礁石' },
+        { t: 'say', li: [1], label: '这一趟的真正彩头，是那座传送阵' },
+        { t: 'walk', who: 'hanli', to: [-12, 190], speed: 40, dur: 1.0, label: '他往阵心走了两步' },
+        { t: 'actor', who: 'hanli', x: -12, y: 190, label: '在阵边站定' },
+        { t: 'zone', name: '传送光柱', show: true, a: 0.9, label: '传送阵亮起，光柱直冲天上' },
+        { t: 'cam', dx: 0, dy: -16, dur: 1.2, label: '镜头跟着光柱往上' },
+        { t: 'say', li: [2], label: '他站在光里' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他抬头看光柱' },
+        { t: 'say', li: [3], label: '雷鸣大陆。十三个族结成的盟' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
@@ -4937,6 +5143,89 @@
         { t: 'zone', name: '灵光', show: false, label: '最后一点灵光灭尽' },
         { t: 'cam', dx: -10, dy: -6, dur: 1.0, label: '镜头退到看台上' },
         { t: 'fade', from: 0, to: 1, dur: 0.9, label: '收场' }
+      ]
+    },
+    // 键名是地图 id。heti_guan 也是破境图（endLevel 200），两版台词各十句：
+    // 正剧演「压云 → 雷落 → 屋顶掀 → 合体」，lock 版只演「炼神诀摊在膝上、玉瓶没开」。
+    heti_guan: {
+      canon: '原著灵界篇（V10C1752《炼神一层》/ C1756《进阶合体》：自雷鸣大陆经跨大陆传送阵'
+        + '回风元大陆，走了近百年才见着天渊城的城墙；洞府门一关闭关半年，修成炼神术第一层，'
+        + '识海里那缕神魂第一次稳住形；三千年一次的天劫压下，万妙丹入腹、真灵之血入骨，'
+        + '身与神合一，进阶合体初期）。正剧十句读 MAP_STORIES.heti_guan，没备齐读 heti_guan_lock。',
+      title: '天渊城 · 进阶合体',
+      opaque: '#1b1d20',
+      tone: 'cave',
+      zones: HTG_ZONES,
+      actors: [
+        { id: 'hanli', x: -110, y: 118, dir: 1, spr: 'hanli', scale: 2.30, show: true }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '天渊城 · 东面石壁' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '洞府外是城里的风' },
+        { t: 'say', li: [0], label: '窗外的城墙，还是旧时的颜色' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '他在石门前站了一会' },
+        { t: 'walk', who: 'hanli', to: [-30, 110], speed: 50, dur: 1.2, label: '走进洞府' },
+        { t: 'actor', who: 'hanli', x: -30, y: 110, label: '站定' },
+        { t: 'say', li: [1], label: '出去一趟，走了近百年' },
+        { t: 'act', who: 'hanli', anim: 'sit', dir: 1, dur: 1.0, hold: true, label: '他在石台前盘坐下来' },
+        { t: 'prop', who: 'hanli', n: 'map', hand: 1, s: 1.0, label: '炼神诀摊在膝上' },
+        { t: 'say', li: [2], label: '第一层只有一句：神在，则形在' },
+        { t: 'act', who: 'hanli', anim: 'read', dir: 1, dur: 1.1, label: '他低头看卷' },
+        { t: 'say', li: [3], label: '要把这两条路拧回一条' },
+        { t: 'prop', who: 'hanli', n: null, label: '卷收了' },
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, dur: 1.0, hold: true, label: '闭目' },
+        { t: 'cam', dx: 0, dy: -8, dur: 1.2, label: '镜头压向石台' },
+        { t: 'zone', name: '神魂凝形', show: true, a: 0.42, label: '识海里那缕神魂稳住形' },
+        { t: 'say', li: [4], label: '三年后，神魂第一次稳住了形' },
+        { t: 'zone', name: '压在城头的雷云', show: true, lit: 0.35, label: '窗外的天，开始压云' },
+        { t: 'say', li: [5], label: '三千年一次的大天劫。来' },
+        { t: 'zone', name: '压在城头的雷云', lit: 0.88, label: '雷云压到城头' },
+        { t: 'zone', name: '被雷掀开的屋顶', show: true, label: '洞顶被雷掀开' },
+        { t: 'say', li: [6], label: '第一道雷落下，屋顶掀了' },
+        { t: 'zone', name: '压在城头的雷云', lit: 1, label: '第二道雷落下' },
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, dur: 1.2, hold: true, label: '他连头都没抬' },
+        { t: 'say', li: [7], label: '万妙丹入腹，真灵之血入骨' },
+        { t: 'prop', who: 'hanli', n: 'pill', hand: 1, s: 1.2, label: '万妙丹在指间' },
+        { t: 'act', who: 'hanli', anim: 'drink', dir: 1, dur: 0.9, label: '仰头服下' },
+        { t: 'prop', who: 'hanli', n: null, label: '药收了' },
+        { t: 'zone', name: '神魂凝形', a: 1, label: '身与神，今日合一' },
+        { t: 'cam', dx: 0, dy: -18, dur: 1.2, label: '镜头抬到破开的洞顶' },
+        { t: 'say', li: [8], label: '雷云散尽' },
+        { t: 'zone', name: '压在城头的雷云', show: false, label: '雷云散尽' },
+        { t: 'zone', name: '神魂凝形', a: 0.18, label: '光收进识海' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '洞府里站着一个人' },
+        { t: 'say', li: [9], label: '合体' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
+      ],
+      // 没备齐：同一间洞府，炼神诀摊开了、玉瓶搁在案上没有开，窗外始终没压云。
+      // 雷、屋顶、合体一样都不许演 —— 这一版收场，合体那道门照旧闭着。
+      stepsLock: [
+        { t: 'fade', from: 1, to: 0, dur: 0.9, label: '天渊城 · 东面石壁' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '洞府外是城里的风' },
+        { t: 'say', li: [0], label: '窗外的城墙，还是旧时的颜色' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '他在石门前站了一会' },
+        { t: 'walk', who: 'hanli', to: [-30, 110], speed: 50, dur: 1.2, label: '走进洞府' },
+        { t: 'actor', who: 'hanli', x: -30, y: 110, label: '站定' },
+        { t: 'say', li: [1], label: '出去一趟，走了近百年' },
+        { t: 'act', who: 'hanli', anim: 'sit', dir: 1, dur: 1.0, hold: true, label: '他在石台前盘坐下来' },
+        { t: 'prop', who: 'hanli', n: 'map', hand: 1, s: 1.0, label: '炼神诀摊在膝上' },
+        { t: 'say', li: [2], label: '第一层只有一句：神在，则形在' },
+        { t: 'act', who: 'hanli', anim: 'read', dir: 1, dur: 1.1, label: '他低头看卷' },
+        { t: 'say', li: [3], label: '这一步，我还没走完' },
+        { t: 'prop', who: 'hanli', n: null, label: '卷收了' },
+        { t: 'act', who: 'hanli', anim: 'meditate', dir: 1, dur: 1.0, hold: true, label: '闭目' },
+        { t: 'cam', dx: 0, dy: -6, dur: 1.2, label: '镜头压向石台' },
+        { t: 'zone', name: '神魂凝形', show: true, a: 0.22, label: '识海里那缕神魂散了又聚' },
+        { t: 'say', li: [4], label: '散了又聚，聚了又散' },
+        { t: 'zone', name: '神魂凝形', a: 0.06, label: '神魂又散回去' },
+        { t: 'say', li: [5], label: '天劫不会等一个没准备好的人' },
+        { t: 'prop', x: -62, y: 104, n: 'bottle', s: 1.3, label: '万妙丹的玉瓶放在案上' },
+        { t: 'say', li: [6], label: '玉瓶搁在案上，没有开' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '他睁开眼' },
+        { t: 'say', li: [7], label: '这三样不齐，雷落下来就是灰' },
+        { t: 'say', li: [8], label: '石门重新开了一条缝' },
+        { t: 'say', li: [9], label: '合体。这一次，先不叫它' },
+        { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
     },
     liangzu: {
@@ -14368,7 +14657,8 @@
     },
     stages: function () { return STAGES; },
     zones: function (id) { return (STAGES[id] && STAGES[id].zones) || []; },
-    steps: function (id) { return (STAGES[id] && STAGES[id].steps) || []; },
+    // lock=1 取「没备齐」那一版的分镜（破境图才有 stepsLock）。实拍/闸门要看两版时用。
+    steps: function (id, lock) { var st = STAGES[id]; return (st && ((lock && st.stepsLock) || st.steps)) || []; },
     // 这张图是否有「剧情同款战斗背板」。game.js 只有拿到 true 才把战斗底图换成剧情 zones。
     battleScenery: function (id) { return !!(STAGES[id] && STAGES[id].battleScenery); },
     start: start,
@@ -22007,6 +22297,35 @@
       ctx.strokeStyle = 'rgba(138,144,142,.72)';
       ctx.beginPath(); ctx.moveTo(-4.2, 0.6); ctx.lineTo(-2.0, 2.6); ctx.stroke();
     },
+    bamboo: function (t) {          // 金雷竹剑胚：万年金雷竹削成的窄长竹片，节间走着一道金丝
+      // lianxu 的核心道具，要读得出「这是竹子削的剑」，不是一根铁条：
+      // 竹身两道边线夹一片青黄芯、四道节横线、上端削成斜尖；金雷纹是本体的元灵气，
+      // 沿竹身走 Z 字，明灭比竹身慢一档 —— 光在竹子里走，不在外面绕。
+      var g2 = 0.35 + Math.abs(Math.sin(t * 1.25)) * 0.65;
+      ctx.fillStyle = 'rgba(126,142,88,.62)';
+      ctx.strokeStyle = 'rgba(190,200,136,.96)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(-3.2, 0); ctx.lineTo(-3.2, -38); ctx.lineTo(0.6, -50);
+      ctx.lineTo(3.2, -38); ctx.lineTo(3.2, 0);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // 竹节：间距略不均，才像天然长成的
+      ctx.strokeStyle = 'rgba(152,168,106,.82)';
+      ctx.lineWidth = 1.0;
+      for (var i = 1; i <= 4; i++) {
+        var yy = i * 9.4 - 47 + (i % 2) * 1.1;
+        ctx.beginPath(); ctx.moveTo(-3.1, yy); ctx.lineTo(3.1, yy); ctx.stroke();
+      }
+      // 金雷纹：只在竹身内走，别越到边线外
+      ctx.globalAlpha *= 0.30 + g2 * 0.62;
+      ctx.strokeStyle = 'rgba(246,214,122,.95)';
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.moveTo(-1.2, -5); ctx.lineTo(1.4, -13); ctx.lineTo(-1.2, -21);
+      ctx.lineTo(1.4, -29); ctx.lineTo(-1.0, -37);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    },
     ore: function (t, o) {          // 玄铁 / 寒铁：几块压手的黑铁；o.cold = 那块寒铁
       // 散修摊上不许明着摆的东西。黑铁在暖褐的摊布上要压出「沉」的感觉：
       // 每块先铺实底，再在朝上的一边留一道亮棱 —— 只描轮廓就是几片碎纸。
@@ -22909,7 +23228,11 @@
       mapId: mapId,
       stage: st,
       lines: lines || (window.MAP_STORIES && window.MAP_STORIES[mapId]) || [],
-      steps: st.steps,
+      // 破境图的「料没备齐」那一版：台词是苦守不是破境，分镜也不能照正剧演 ——
+      // 同一套 steps 里「雷落屋顶掀 / 灵气冲顶」在 lock 版会拍出「没成也天雷滚滚」。
+      // 舞台可选配 stepsLock，由 game.js 的 sc.lock 决定走哪一套（replay 恒走正剧）。
+      steps: (opts.lock && st.stepsLock) || st.steps,
+      lockNow: !!(opts.lock && st.stepsLock),
       zones: st.zones.map(cloneZone),
       actors: st.actors.map(function (a) {
         var o = {}; for (var k in a) if (Object.prototype.hasOwnProperty.call(a, k)) o[k] = a[k];

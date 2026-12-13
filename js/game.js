@@ -11682,7 +11682,19 @@
           window.StoryStage.start('yaoyuan', MAP_STORIES.yaoyuan, () => { storyMarkSeen('cut:yaoyuan'); onStoryMapDone(m); });
           return;
         }
-        window.StoryStage.start(id, sc.lines, () => { storyMarkSeen(sc.key); onStoryMapDone(m); });
+        // 火瑚群岛：这一图没有战斗（乌罗族那一战本来就不在战斗层里），进图七句说完
+        // 「当夜海面浮起金光」，接着就是战后的收场四句 —— 两场连播，中间黑场当「一战之后」。
+        // 单独留个 huohu_out 台词却没人起，等于四句白写（story 图不走 startOutro）。
+        if (id === 'huohu' && window.StoryStage.canPlay('huohu_out') && MAP_STORIES.huohu_out) {
+          window.StoryStage.start('huohu', sc.lines, () => {
+            storyMarkSeen(sc.key);
+            window.StoryStage.start('huohu_out', MAP_STORIES.huohu_out, () => {
+              storyMarkSeen('cut:huohu_out'); onStoryMapDone(m);
+            });
+          });
+          return;
+        }
+        window.StoryStage.start(id, sc.lines, () => { storyMarkSeen(sc.key); onStoryMapDone(m); }, { lock: !!sc.lock });
         return;
       }
       G.state = 'dialog';
@@ -11925,11 +11937,15 @@
   // 料没齐时那段中性兜底（「还差着…」）不是正剧，不记账 —— 备齐了还要再演一次正剧。
   function storySceneOf(m, id) {
     const lines = storyLinesOf(m, id);
-    if (!m || !m.endLevel) return { lines: lines, key: 'scene:' + id };
+    if (!m || !m.endLevel) return { lines: lines, key: 'scene:' + id, lock: false };
     const g = breakReqFor(m.endLevel);
-    if (!g || breakReadyNow(g)) return { lines: lines, key: 'scene:' + id };
+    if (!g || breakReadyNow(g)) return { lines: lines, key: 'scene:' + id, lock: false };
     const lockKey = id + '_lock';
-    return MAP_STORIES[lockKey] ? { lines: lines, key: 'scene:' + lockKey } : { lines: lines, key: null };
+    // lock 一并交出去：这一段不但台词是「没备齐」那一版，分镜也不该演破境异象
+    // （雷落屋顶掀、灵气冲顶）。两条链共用一套 steps 会拍出「没成也天雷滚滚」，
+    // 舞台另有 stepsLock 时按这个开关换。
+    return MAP_STORIES[lockKey] ? { lines: lines, key: 'scene:' + lockKey, lock: true }
+      : { lines: lines, key: null, lock: true };
   }
   function startOutro() {
     const m = G.map; if (!m) return;

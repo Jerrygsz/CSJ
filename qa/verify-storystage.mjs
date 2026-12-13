@@ -73,7 +73,7 @@ vm.runInNewContext(fs.readFileSync(join(root, 'js', 'maps.js'), 'utf8'), sandbox
   // 从 late.js / late2.js 里按 [ ] 配平切出数组字面量（跳过单引号字符串里的括号）。
   // 每加一段后期台词就把它加到这个清单里 —— 漏一个，对应的段在沙箱里就是空的，
   // 断言会报「stories.xxx 为空」，看起来像台词没写。
-  const CUT_KEYS = ['heiyin', 'heiyin_out', 'lin', 'lin_out', 'zhuji', 'zhuji_out', 'zhuji_out_ready', 'zhuji_out_ask', 'zhuji_out_lock', 'zhuji_out_lock_lv', 'zhuji_out_fail', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong', 'huanglong_out', 'mulan_out', 'bianjie', 'bianjie_out'];
+  const CUT_KEYS = ['heiyin', 'heiyin_out', 'lin', 'lin_out', 'zhuji', 'zhuji_out', 'zhuji_out_ready', 'zhuji_out_ask', 'zhuji_out_lock', 'zhuji_out_lock_lv', 'zhuji_out_fail', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong', 'huanglong_out', 'mulan_out', 'bianjie', 'bianjie_out', 'lianxu', 'lianxu_lock', 'huohu', 'huohu_out', 'heti_guan', 'heti_guan_lock'];
   const CUT_SRC = [join(root, 'js', 'late.js'), join(root, 'js', 'late2.js'), join(root, 'js', 'lingjie.js')];
   for (const file of CUT_SRC) {
     const src = fs.readFileSync(file, 'utf8');
@@ -102,7 +102,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['linxiong', 'lin_out', 'huanglong', 'qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'zhuji_out', 'zhuji_out_ready', 'zhuji_out_ask', 'zhuji_out_lock', 'zhuji_out_lock_lv', 'zhuji_out_fail', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'fengyuan', 'heiyin_out', 'mulan_out', 'bianjie', 'houtro', 'moutro', 'yooutro', 'xsoutro']) {
+for (const id of ['linxiong', 'lin_out', 'huanglong', 'qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'zhuji_out', 'zhuji_out_ready', 'zhuji_out_ask', 'zhuji_out_lock', 'zhuji_out_lock_lv', 'zhuji_out_fail', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'fengyuan', 'heiyin_out', 'mulan_out', 'bianjie', 'lianxu', 'huohu', 'huohu_out', 'heti_guan', 'houtro', 'moutro', 'yooutro', 'xsoutro']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -1477,7 +1477,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['huanglong', 'qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'fengyuan', 'heiyin_out', 'mulan_out', 'bianjie', 'houtro', 'moutro', 'yooutro', 'xsoutro']) {
+for (const id of ['huanglong', 'qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'fengyuan', 'heiyin_out', 'mulan_out', 'bianjie', 'lianxu', 'huohu', 'huohu_out', 'heti_guan', 'houtro', 'moutro', 'yooutro', 'xsoutro']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }
@@ -1563,6 +1563,37 @@ await page.evaluate(() => {
   ok(S.canPlay('heiyin_out') && stories.heiyin_out.length === 5,
      '收场能取到舞台：STAGES.heiyin_out 与 m.outro 同名，五句台词齐全', stories.heiyin_out && stories.heiyin_out.length);
   ok(!S.canPlay('heiyin'), '不留 heiyin 孤儿键（同名撞车会让后来人以为台词 key 就是舞台键）', null);
+}
+
+// P2 三段：lianxu / heti_guan 都是破境图，台词有两版 —— 备齐演正剧（含破境），
+// 没备齐演 <id>_lock + stepsLock（只有苦守）。判据要能同时抓到两种半截活：
+// 只做了正剧（lock 时雷落屋顶掀）、只做了 lock（备齐了却什么都没发生）。
+{
+  const S = sandbox.window.StoryStage;
+  ok(S.canPlay('lianxu') && S.canPlay('heti_guan') && S.canPlay('huohu') && S.canPlay('huohu_out'),
+     'P2 三段舞台齐全（lianxu / heti_guan / huohu / huohu_out）',
+     { lianxu: S.canPlay('lianxu'), heti: S.canPlay('heti_guan'), huohu: S.canPlay('huohu'), huohuOut: S.canPlay('huohu_out') });
+  for (const [id, n] of [['lianxu', 9], ['heti_guan', 10]]) {
+    const full = S.steps(id), lock = S.steps(id, true);
+    ok((stories[id] || []).length === n && (stories[id + '_lock'] || []).length === n,
+       id + '：正剧与 lock 台词各 ' + n + ' 句（少一句，分镜就空演一拍）',
+       { full: (stories[id] || []).length, lock: (stories[id + '_lock'] || []).length });
+    ok(lock.length > 0 && JSON.stringify(lock) !== JSON.stringify(full),
+       id + '：stepsLock 已配（没配就照正剧演，没备齐也雷落屋顶掀）', { lock: lock.length, full: full.length });
+    // 破境异象只该出现在正剧：lock 里出现任何一条，就是「没成也天雷滚滚」
+    const bad = lock.filter(s => s.t === 'zone' && /灵气冲顶|压在城头的雷云|被雷掀开的屋顶/.test(s.name || ''));
+    ok(bad.length === 0, id + '：lock 版不演破境异象（灵气冲顶 / 雷云 / 掀屋顶）', bad.map(s => s.name));
+    const need = id === 'lianxu' ? '山腹灵脉' : '压在城头的雷云';
+    ok(full.some(s => s.t === 'zone' && s.name === need),
+       id + '：正剧有破境异象的开关（' + need + '）', null);
+  }
+  ok(S.steps('lianxu').some(s => s.t === 'prop' && s.n === 'bamboo'),
+     '炼虚：种剑要有剑胚实体（道具名写错就是空手站着）', null);
+  // 火瑚群岛是 story 图，不走 startOutro —— huohu_out 那四句必须由进图分支显式接上
+  ok(/StoryStage\.start\('huohu_out'/.test(game),
+     '火瑚群岛收场接进进图流程（没人起就是四句死台词）', null);
+  ok(/steps: function \(id, lock\)/.test(stageSrc),
+     'steps() 支持取 lock 分镜（实拍与闸门看两版都要靠它）', null);
 }
 
 // 四条旧字段收场：houshan / mishi / yaoyuan / xuese 的地图数据里没有 outro，收场 key 由

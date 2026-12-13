@@ -293,6 +293,31 @@ const shots = [
   ['xsoutro', '七派在禁地口点验所得', 0.45, 'xs-check'],
   ['xsoutro', '你叫什么名字', 0.45, 'xs-name'],
   ['xsoutro', '头一回有人在我名字后头加两个字', 0.45, 'xs-disciple'],
+
+  // 炼虚（黑隐山脉洞府）：正剧五张 + 没备齐两张（@lock 走 stepsLock）
+  ['lianxu', '他把金雷竹削成剑胚', 0.45, 'lxu-room'],
+  ['lianxu', '剑胚插进灵脉里', 0.45, 'lxu-plant'],
+  ['lianxu', '阵纹吃住了剑胚', 0.45, 'lxu-sit'],
+  ['lianxu', '灵脉全亮', 0.45, 'lxu-burst'],
+  ['lianxu', '炼虚。寿元不再是悬在头顶的刀', 0.45, 'lxu-done'],
+  ['lianxu@lock', '剑胚立在灵脉口，还没埋下去', 0.45, 'lxuk-stand'],
+  ['lianxu@lock', '到天亮，那道关口一丝没松', 0.45, 'lxuk-dark'],
+
+  // 火瑚群岛：进图三张 + 收场两张（huohu_out 不在进图流程里，MANUAL_START 手动起）
+  ['huohu', '醒来时躺在礁石上', 0.45, 'hh-wake'],
+  ['huohu', '火阳族长老从礁石后转出来', 0.45, 'hh-elder'],
+  ['huohu', '海面下浮起一层金光', 0.45, 'hh-glow'],
+  ['huohu_out', '这一趟的真正彩头，是那座传送阵', 0.45, 'huo-after'],
+  ['huohu_out', '传送阵亮起，光柱直冲天上', 0.45, 'huo-pillar'],
+
+  // 合体（天渊城石壁洞府）：正剧五张 + 没备齐两张
+  ['heti_guan', '窗外的城墙，还是旧时的颜色', 0.45, 'hg-room'],
+  ['heti_guan', '第一层只有一句：神在，则形在', 0.45, 'hg-scroll'],
+  ['heti_guan', '三千年一次的大天劫。来', 0.45, 'hg-cloud'],
+  ['heti_guan', '第一道雷落下，屋顶掀了', 0.45, 'hg-roof'],
+  ['heti_guan', '合体', 0.45, 'hg-done'],
+  ['heti_guan@lock', '玉瓶搁在案上，没有开', 0.45, 'hgk-bottle'],
+  ['heti_guan@lock', '合体。这一次，先不叫它', 0.45, 'hgk-end'],
 ];
 
 const b = await chromium.launch({ channel: 'chrome' });
@@ -302,15 +327,20 @@ const ONLY = (process.env.ONLY || '').split(',').map(s => s.trim()).filter(Boole
 const picked = ONLY.length ? shots.filter(s => ONLY.some(k => s[3].indexOf(k) === 0)) : shots;
 // 剧目 id 与地图 id 不同名时（血色禁地 / 松林小溪 / 墨府小楼），进图要换成能承载它的那张
 const ENTER_MAP = { lin_out: 'linxiong', linxiong: 'linxiong', heiyin_out: 'fengyuan', xuesestory: 'xuese', chuisui: 'houshan', wagang: 'tainan', mofu: 'jiayuan', xiaoxiang: 'jiayuan', duba: 'tainan', yaoyuan: 'yaoyuan',
-  houtro: 'houshan', moutro: 'mishi', yooutro: 'yaoyuan', xsoutro: 'xuese',
+  houtro: 'houshan', moutro: 'mishi', yooutro: 'yaoyuan', xsoutro: 'xuese', huohu_out: 'huohu',
   zhuji_out: 'zhuji', zhuji_out_ready: 'zhuji', zhuji_out_ask: 'zhuji', zhuji_out_lock: 'zhuji', zhuji_out_lock_lv: 'zhuji', zhuji_out_fail: 'zhuji' };
 // 收场分支不一定以 _out 结尾（zhuji 那六条是 _out / _out_ready / _out_ask / _out_lock …），
 // 不在进图流程里的段要单独列出来，进图之后手动起。
 // houtro / moutro / yooutro / xsoutro 同理：它们是旧字段名，永远不进进图流程。
 const MANUAL_START = { zhuji_out_ready: 1, zhuji_out_ask: 1, zhuji_out_lock: 1, zhuji_out_lock_lv: 1, zhuji_out_fail: 1,
-  houtro: 1, moutro: 1, yooutro: 1, xsoutro: 1 };
+  houtro: 1, moutro: 1, yooutro: 1, xsoutro: 1, huohu_out: 1 };
 
-for (const [mapId, label, hold, name] of picked) {
+for (const [shotId, label, hold, name] of picked) {
+  // 「id@lock」= 破境图的「没备齐」那一版：台词与分镜都换成 stepsLock 那套。
+  // 同一个 id 两版混拍必须分开记，否则 steps() 永远取正剧，机位全 MISS。
+  const at = shotId.indexOf('@');
+  const mapId = at < 0 ? shotId : shotId.slice(0, at);
+  const useLock = at >= 0 && shotId.slice(at + 1) === 'lock';
   const page = await b.newPage({ viewport: { width: 480, height: 900 }, deviceScaleFactor: 2 });
   page.on('pageerror', e => allErrs.push(name + ' PAGEERR ' + e.message));
   page.on('console', m => { if (m.type() === 'error') allErrs.push(name + ' CONSOLE ' + m.text()); });
@@ -325,7 +355,7 @@ for (const [mapId, label, hold, name] of picked) {
   }, ENTER_MAP[mapId] || mapId.replace(/_out$/, ''));
   await page.waitForTimeout(900);
 
-  const r = await page.evaluate(async ({ mapId, label, hold, manual }) => {
+  const r = await page.evaluate(async ({ mapId, label, hold, manual, useLock }) => {
     window.__KIT_MANUAL__ = !!manual;
     const F = window.__FR, S = window.StoryStage, g = F.G;
     F.skipStory();
@@ -352,12 +382,12 @@ for (const [mapId, label, hold, name] of picked) {
     // 剧情层要重开一次，演员才按 outp 段的 zones/actors 重新登场。
     if ((/_out$/.test(mapId) || window.__KIT_MANUAL__) && window.MAP_STORIES[mapId]) {
       if (S.state().active) S.stop();
-      S.start(mapId, window.MAP_STORIES[mapId], function () {});
+      S.start(mapId, window.MAP_STORIES[mapId], function () {}, { lock: useLock });
     }
     // 按「第几拍」定位，不按 label 字面比对：weather / actor / prop 这些零时长步靠
     // setTimeout(0) 一拍拍往下推，一轮事件循环里偶尔能连推两三拍 —— 用 label 相等去等，
     // 被跳过的那一拍（比如「严氏坐在椅上」）就永远等不到，机位随机 MISS。
-    const tIdx = S.steps(mapId).findIndex(s => s.label === label);
+    const tIdx = S.steps(mapId, useLock).findIndex(s => s.label === label);
     if (tIdx < 0) return { ok: false, why: 'no such label', map: g && g.mapId };
     // 再把 0ms 的 setTimeout 临时改成同步：一串零时长步在 tick 里一次走完。
     // 推进循环里一律 await 都不要 —— 一让出事件循环，raf 的 frame() 也会推一拍，
@@ -378,7 +408,7 @@ for (const [mapId, label, hold, name] of picked) {
     let hit = -1;
     try {
       if (S.state().active) S.stop();
-      S.start(mapId, window.MAP_STORIES[mapId], () => {});
+      S.start(mapId, window.MAP_STORIES[mapId], () => {}, { lock: useLock });
       for (let i = 0; i < 4000; i++) {
         const st = S.state();
         if (!st.active) break;
@@ -406,7 +436,7 @@ for (const [mapId, label, hold, name] of picked) {
     }
     const st = S.state();
     return { ok: true, map: g && g.mapId, step: st.step + '/' + st.total, label: st.label, want: label, hero: st.hero };
-  }, { mapId, label, hold, manual: !!MANUAL_START[mapId] });
+  }, { mapId, label, hold, manual: !!MANUAL_START[mapId], useLock });
 
   await page.waitForTimeout(60);
   await page.screenshot({ path: path.join(OUT, 'kit-' + name + '.png') });
