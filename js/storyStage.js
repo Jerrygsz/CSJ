@@ -50,6 +50,13 @@
     { kind: 'boulder',  x: -250, y: 90,  w: 120, h: 66, seed: 4,  name: '原矿堆·左' },
     { kind: 'boulder',  x: 120,  y: 150, w: 120, h: 66, seed: 8,  name: '原矿堆·右' },
     { kind: 'crate',    x: -170, y: 60,  w: 86,  h: 36, name: '散落的矿石筐' },
+    // 原著 ch268–270：洞底原矿堆里簇着一座六角传送阵，阵边一具五色骸骨手捧令牌。
+    // 阵纹暗着（lit 0.16）—— 韩立到这时还不知道它能不能用，亮起来是 ch363 之后的事。
+    // 阵不能画大：480 宽里铺到 300 就成了地上一块发光的大圆盘，抢掉整个人。
+    { kind: 'array',    x: 140,  y: 56,  w: 230, h: 118, lit: 0.16, name: '矿底的六角传送阵' },
+    // 骸骨用 bones 不用 skeleton：小尺寸下 skeleton 那具人形骨架读成一只白色的虫（实测），
+    // 反而 bones 的一堆散骨读得出「这儿死过人」。令牌由静态道具浮在骨堆上方补足。
+    { kind: 'bones',    x: 20,   y: 150, w: 170, h: 56,  a: 0.42, seed: 3, name: '阵边的骸骨' },
     { kind: 'mist',     x: -420, y: 60,  w: 1000, h: 170, tint: '132,124,110', a: 0.12, name: '矿尘' }
   ];
 
@@ -2830,9 +2837,10 @@
       ]
     },
     shiku_out: {
-      canon: '第三卷·魔道入侵（第263章「去加强一个储量较大的灵石矿的警备」、第267章地下隧道地动、'
-        + '第268章塌方后爬进「四通八达的钟乳洞」托月光石照明；血玉蜘蛛虫卵见第268章白蜘蛛一段）。'
-        + '矿监的箱子、大挪移令为游戏增补，卵与原著相合。',
+      canon: '第三卷·魔道入侵（第263章「去加强一个储量较大的灵石矿的警备」、第267章隧道地动、'
+        + '第268章塌方后爬进「四通八达的钟乳洞」，洞底灵石原矿堆里簇着一座六角传送阵，'
+        + '阵边一具五色骸骨盘膝悬浮、手捧蓝灿灿令牌；第269章白蜘蛛暴走、吕天蒙腰斩、'
+        + '第270章韩立斩宣乐后走近阵前取令）。收场按此重拍，箱笼取物的旧演法已废。',
       title: '越国边境 · 灵矿脉',
       opaque: '#101011',
       tone: 'cave',
@@ -2843,20 +2851,27 @@
       steps: [
         { t: 'fade', from: 1, to: 0, dur: 0.7, label: '矿洞 · 尘埃落定' },
         { t: 'weather', kind: 'clear', speed: 1, label: '喊杀声退到洞外' },
-        { t: 'say', li: [0], label: '阵旗倒了，原矿堆了半座山' },
-        { t: 'act', who: 'hanli', anim: 'wipe', dir: 1, dur: 0.9, label: '拍掉剑上的矿灰' },
-        { t: 'say', li: [1], label: '正道只管杀人，没人管矿' },
-        { t: 'walk', who: 'hanli', to: [-60, 110], speed: 58, dur: 1.4, label: '走到矿监的箱子前' },
-        { t: 'act', who: 'hanli', anim: 'kneel', dir: 1, dur: 0.9, label: '蹲下去掀开箱盖' },
-        { t: 'prop', x: -115, y: 96, n: 'box', s: 2.4, label: '箱盖开着，里头两样东西' },
-        { t: 'say', li: [2], label: '一枚令牌，一只封着血丝的卵' },
-        { t: 'act', who: 'hanli', anim: 'pickup', dir: 1, dur: 0.8, label: '先拿起令牌' },
-        { t: 'prop', who: 'hanli', n: 'jade', hand: 1, s: 1.8, label: '手里是一枚大挪移令' },
-        { t: 'act', who: 'hanli', anim: 'read', dir: 1, dur: 1.0, label: '凑到月光石下看清铭文' },
-        { t: 'say', li: [3], label: '大挪移令，古传送阵上用得着' },
+        { t: 'say', li: [0], label: '土石埋了半截，傀儡兽挖出一条道' },
+        { t: 'walk', who: 'hanli', to: [-70, 110], speed: 52, dur: 1.5, label: '摸到洞底' },
+        { t: 'say', li: [1], label: '钟乳洞，原矿堆里簇着一座六角阵' },
+        { t: 'cam', dx: 96, dy: 0, dur: 1.1, label: '镜头推向阵心' },
+        { t: 'prop', x: 112, y: 146, n: 'order', s: 1.7, label: '骨堆上悬着一枚蓝令牌' },
+        { t: 'say', li: [2], label: '阵边五色骸骨，手里捧着令牌' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '盯着那枚令牌' },
+        { t: 'say', li: [3], label: '吕天蒙与宣乐，都为了它来的' },
+        { t: 'say', li: [4], label: '白蜘蛛扑出来，吕天蒙半截身子落地' },
+        { t: 'walk', who: 'hanli', to: [30, 110], speed: 48, dur: 1.3, label: '走到阵前' },
+        { t: 'prop', clear: true, label: '骨上那枚令牌被拿走' },
+        { t: 'act', who: 'hanli', anim: 'pickup', dir: 1, dur: 0.9, label: '从骸骨手里取下令牌' },
+        { t: 'prop', who: 'hanli', n: 'jade', hand: 1, s: 1.8, label: '蓝灿灿的一枚令牌' },
+        { t: 'say', li: [5], label: '宣乐的头滚下来，令牌才到手' },
+        { t: 'act', who: 'hanli', anim: 'read', dir: 1, dur: 1.0, label: '凑近月光石看铭文' },
         { t: 'prop', who: 'hanli', n: null, label: '令牌收进储物袋' },
-        { t: 'act', who: 'hanli', anim: 'clench', dir: 1, dur: 0.9, label: '把那只卵也收好' },
-        { t: 'say', li: [4], label: '今日还不知有什么用。收着' },
+        { t: 'act', who: 'hanli', anim: 'kneel', dir: 1, dur: 0.9, label: '蹲下去翻尸身上的储物袋' },
+        { t: 'prop', x: 150, y: 176, n: 'pouch', s: 2.2, label: '地上摆着一只灵兽皮袋' },
+        { t: 'say', li: [6], label: '皮袋里装着两枚蜘蛛卵' },
+        { t: 'say', li: [7], label: '令要带走，卵也要' },
+        { t: 'prop', clear: true, label: '皮袋系回腰间' },
         { t: 'fade', from: 0, to: 1, dur: 0.5, label: '收场' }
       ]
     },

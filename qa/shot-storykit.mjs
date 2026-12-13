@@ -334,6 +334,11 @@ const shots = [
 
   // 十方万仙阵（龙渊海面 + 三扇天窗）：只留一张看天窗与海水
   ['shifang', '碎镜般的银色光幕，方圆百万里化作绝地', 0.45, 'sf-dome'],
+
+  // 灵石矿收场（ch268~271）：塌方后的钟乳洞，洞底六角传送阵 + 五色骸骨 + 灵兽皮袋两枚卵。
+  // 这三样是新补的布景（array / skeleton / pouch），重拍来看「阵摆在哪、骸骨读不读得出人形」。
+  ['shiku_out', '阵边五色骸骨，手里捧着令牌', 0.45, 'sk-array'],
+  ['shiku_out', '皮袋里装着两枚蜘蛛卵', 0.45, 'sk-egg'],
 ];
 
 const b = await chromium.launch({ channel: 'chrome' });

@@ -220,13 +220,20 @@ window.MAPS = [
     startLevel: 28, startSkills: { sword: 5, fire: 3, orb: 2, nova: 1 },
     unlock: 'yaoyuan', next: 'zhuji',
     diff: 1.6, bossAt: 170,
-    // 原著血色禁地：七派弟子互相厮杀，魔道六宗也派人混进来；禁地里没有马贼。
-    enemies: ['assassin', 'ghoul', 'boar', 'moxiu', 'guiling'],
-    elites: ['魔修', '傀儡兽'],
+    // 原著 ch160：禁地五年一开，七派弟子在里头互相抢夺、厮杀，这才叫「血禁试炼」。
+    // 魔道六宗是日后入侵越国，禁地里没有魔道修士、也没有鬼灵门弟子；
+    // 禁地里真正的另一批对手是妖兽（三眼火狼、墨蛟）。
+    enemies: ['jianxiu', 'disciple', 'assassin', 'wolf', 'snake'],
+    // 原著 ch182：韩立在岔口被巨剑门络腮胡与天阙堡修士前后堵住 —— 禁地的敌人是七派同门。
+    // 傀儡兽是韩立自己的（ch270 他放出八只傀儡兽打宣乐），不能当敌方精英。
+    elites: ['巨剑门弟子', '天阙堡修士'],
     mats: ['m_yusuizhi', 'm_tianling', 'm_zihua', 'm_longlin', 'm_xuantie', 'm_xuesha', 'm_yusui'],
     // 原著禁地里真正该打的是一只未成年的墨蛟（二等妖兽，南宫婉取其元神做器灵）
     boss: { kind: 'beast', name: '墨蛟', hp: 3600, spd: 52, dmg: 19, r: 19, spr: 'dujiao', scale: 4.2, summon: 'snake' },
-    reward: { stones: 320, items: ['jinye', 'zhuji', 'qingyuan'] },
+    // 禁地所得：银色书页（金阙玉书残页，ch213 整理禁地收获时翻出来的）+ 一粒筑基丹。
+    // 《青元剑诀》不在这里发 —— 原著 ch239–240 是筑基成功、拜李化元为师之后，
+    // 在藏书室里挑走的那张金色书页，本作放在 zhuji（地火之屋，35→36）通关。
+    reward: { stones: 320, items: ['jinye', 'zhuji'] },
     clearTitle: '禁地已出',
     clearDesc: '墨蛟沉进迷雾。中心区那一战，与他联手的是掩月宗一个姓南宫的女修——墨蛟的淫囊在最后一击破了，那一夜的事，两个人往后谁都没提。杀散时他从一个巨剑门修士的尸身上摸走一片金阙玉书残页，酥黄，看不懂，还是收了。李化元看中他这半篓主药，收作记名弟子，药草取走一半，另授《青元剑诀》。'
   },
@@ -317,12 +324,14 @@ window.MAPS = [
     startLevel: 24, startSkills: { sword: 5, fire: 3, orb: 2, nova: 1 },
     unlock: null, next: null,
     diff: 1.5, bossAt: 150,
-    // 血池是禁地北侧洼地：守池的是炼尸与魔修，没有凡俗马贼。
-    enemies: ['assassin', 'ghoul', 'moxiu'],
-    elites: ['傀儡'],
+    // 血池是禁地北侧洼地，禁地里只有七派弟子与妖兽 —— 魔道六宗是后来才入侵越国的，此处没有魔修。
+    // 守池的是炼尸一类的东西：尸气、阴煞、召魂，不出飞剑。
+    enemies: ['assassin', 'ghoul', 'wolf'],
+    elites: ['守池尸魈'],
     // 血池同在血色禁地之内：筑基丹三主药此处亦有，与正图同源
     mats: ['m_xuesha', 'm_yusuizhi', 'm_zihua', 'm_tianling', 'm_longlin', 'm_yusui'],
-    boss: { kind: 'puppet', name: '傀儡兽', hp: 3200, spd: 46, dmg: 18, r: 19, spr: 'ghoul', scale: 3.0 },
+    // 原「傀儡兽」是韩立自己的傀儡，不能当关底；禁地里的炼尸走鬼道那一套（阴气、鬼爪、召魂）
+    boss: { kind: 'ghost', name: '血池炼尸', hp: 3200, spd: 46, dmg: 18, r: 19, spr: 'ghoul', scale: 3.0 },
     reward: { stones: 260, items: [], mats: [['m_xuesha', 2], ['m_yusuizhi', 1]] },
     clearTitle: '血池已涸',
     clearDesc: '池底只剩一层暗红的泥。玉髓芝长在池边的石缝里，一朵要长几百年。'

@@ -109,7 +109,7 @@ console.log('\n【E · 精英】');
 const eliteMaps = D.maps.filter(m => m.elites.length);
 ok(eliteMaps.length === 83, '有精英的图 83 张', eliteMaps.length);
 const eliteN = eliteMaps.reduce((s, m) => s + m.elites.length, 0);
-ok(eliteN === 163, '精英名合计 163 个', eliteN);
+ok(eliteN === 162, '精英名合计 162 个', eliteN);
 ok(eliteMaps.every(m => m.elites.every(x => x && x.trim())), '没有空名字的精英',
   eliteMaps.filter(m => m.elites.some(x => !x || !x.trim())).map(m => m.id));
 

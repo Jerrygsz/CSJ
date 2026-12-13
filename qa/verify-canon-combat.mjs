@@ -52,8 +52,8 @@ const D = await page.evaluate(() => {
     enemies: Object.keys(E).map(k => ({ id: k, name: E[k].name, hp: E[k].hp })),
     skills: (window.SKILLS || []).map(s => ({ id: s.id, name: s.name, minLv: s.minLv })),
     items: (window.ALL_ITEMS || []).filter(i => i.teach).map(i => ({ id: i.id, req: i.req || 1, teach: i.teach })),
-    maps: (window.MAPS || []).map(m => ({ id: m.id, arc: m.arc || 'A', lv: m.startLevel, type: m.type,
-      enemies: m.enemies || [], boss: m.boss || null, reward: (m.reward && m.reward.items) || [] })),
+    maps: (window.MAPS || []).map(m => ({ id: m.id, arc: m.arc || 'A', lv: m.startLevel, end: m.endLevel || 0, type: m.type,
+      enemies: m.enemies || [], elites: m.elites || [], boss: m.boss || null, reward: (m.reward && m.reward.items) || [] })),
     layers: (window.REALM_LAYERS || []).filter(r => r.skill).map(r => ({ lv: r.lv, skill: r.skill, name: r.name })),
     kinds: Object.keys(window.BOSS_KIT_KIND || {}),
     // 小怪手法表（js/arts.js 的 TRASH_ARTS）的键要在页面里取，Node 侧没有 window
@@ -186,6 +186,35 @@ ok(D.kinds.indexOf('puppet') >= 0 && (D.kindSkills.puppet || []).length >= 3,
   '傀儡族有 ≥3 招（否则静默退回旧四系）', D.kindSkills.puppet);
 ok(D.kinds.indexOf('ghost') >= 0 && (D.kindSkills.ghost || []).length >= 3,
   '鬼道族有 ≥3 招', D.kindSkills.ghost);
+
+// ---------- F 精英与通关奖励不越位 ----------
+console.log('\n【F · 精英不张冠李戴、通关奖励不越阶】');
+// 精英名与同图 Boss 同名 → 图鉴与招式表会撞在一起（shiku 曾有「魔道执事」双重身份）
+const eliteDup = [];
+for (const m of D.maps) {
+  const seen = {};
+  for (const e of m.elites) { if (seen[e]) eliteDup.push(m.id + ':' + e + '（同图重复）'); seen[e] = 1; }
+  if (m.boss && m.elites.indexOf(m.boss.name) >= 0) eliteDup.push(m.id + ':' + m.boss.name + '（精英=关底）');
+}
+ok(eliteDup.length === 0, '同图精英不重名，也不与关底同名', eliteDup);
+
+// 炼气期的图（门槛 < 36 筑基）不许发筑基期以上的法诀书 ——
+// 血色禁地（lv28）曾顺手发《青元剑诀》（req 36）：炼气弟子在禁地里捡到筑基功法，
+// 而原著那张金页是筑基成功、拜李化元为师之后在藏书室挑的（ch239–240），
+// 本作把它放在 zhuji（地火之屋 35→36 通关）。灵界/仙界的图另有一套门槛，不在此列。
+const itemReq = {};
+for (const i of D.items) itemReq[i.id] = { req: i.req, teach: i.teach };
+const qiBook = [];
+for (const m of D.maps) {
+  // 破境图的等级取「打完落地之后」的 endLevel —— 地火之屋打完就是筑基（36），发的正是金页
+  const top = Math.max(m.end || 0, m.lv || 0);
+  if (top >= 36) continue;
+  for (const id of m.reward) {
+    const it = itemReq[id];
+    if (it && it.teach && it.req >= 36) qiBook.push(`${m.id}(lv${top})→${id}(req ${it.req})`);
+  }
+}
+ok(qiBook.length === 0, '炼气期的图不发筑基期以上的法诀书（不在该阶段拿到不该有的功法）', qiBook);
 
 ok(errs.length === 0, '全程无 JS 报错', errs.slice(0, 3));
 
