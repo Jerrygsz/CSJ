@@ -1987,7 +1987,8 @@
     // 五色惊雷：两个现成的画法都不能用 —— tribulation 自带碧空底（铺半空是一块亮蓝板，
     // 铺满就把天改成白天）；spiritburst 的放射光丝叠在云上读成一团灰星（实拍一次）。
     // 只剩点云：山脊上一片冷白的雷屑，随台词炸开。五色交给台词说，画面只需「雷在山上」。
-    { kind: 'swarm', x: -360, y: -330, w: 470, h: 130, tint: '228,238,252', a: 0, name: '山脊五色惊雷' },
+    // 五色惊雷：雷屑要贴着山脊落，飘在半天上就是一把雪花（实拍第六版）
+    { kind: 'swarm', x: -360, y: -196, w: 470, h: 112, tint: '228,238,252', a: 0, name: '山脊五色惊雷' },
     { kind: 'mist',       x: -420, y: -250, w: 900,  h: 130, tint: '228,232,238', a: 0.10, name: '万里云海' },
     { kind: 'swarm',      x: -40,  y: -300, w: 170,  h: 320, tint: '236,240,246', a: 0, name: '云雾龙卷' },
     { kind: 'ground',     x: -520, y: -120, w: 1200, h: 880, grass: true, dim: 0.24, dimTint: 'rgba(16,22,16,1)', speed: 0.94, name: '洞天外的草地' },
@@ -22275,43 +22276,51 @@
       var sgX = x + z.w * 0.5, sgB = y + z.h;
       var sgW = z.w * 0.33, sgH = z.h * 0.86;
       var sgTop = sgB - sgH;
-      // 门里的光：合着时近乎黑，开着也只是「亮得发银」，不给纯白
+      // 门里的光：合着时近乎黑，开着也只是「亮得发银」。一坑（实拍第六版）：一块硬边白芯
+      // 加三道横光带，整扇读成电梯门 / 灯箱，横纹像百叶窗。改成「一团竖直的银雾」——
+      // 芯用压扁的径向渐变（四边自己羽化），深处用竖的雾丝，不用横带。
       c.globalAlpha = 1;
       var sgg = c.createLinearGradient(0, sgTop, 0, sgB);
-      sgg.addColorStop(0, 'rgba(188,200,214,' + (0.08 + sgLit * 0.40).toFixed(3) + ')');
-      sgg.addColorStop(0.58, 'rgba(236,242,250,' + (0.10 + sgLit * 0.56).toFixed(3) + ')');
-      sgg.addColorStop(1, 'rgba(208,220,234,' + (0.09 + sgLit * 0.48).toFixed(3) + ')');
+      sgg.addColorStop(0, 'rgba(188,200,214,' + (0.06 + sgLit * 0.34).toFixed(3) + ')');
+      sgg.addColorStop(0.58, 'rgba(236,242,250,' + (0.07 + sgLit * 0.40).toFixed(3) + ')');
+      sgg.addColorStop(1, 'rgba(208,220,234,' + (0.06 + sgLit * 0.34).toFixed(3) + ')');
       c.fillStyle = sgg;
       c.fillRect(sgX - sgW, sgTop, sgW * 2, sgH);
+      // 银雾芯：径向渐变横向压扁成门形，四边不收硬边
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      c.translate(sgX, sgTop + sgH * 0.56);
+      c.scale((sgW * 1.84) / sgH, 1);
+      var sgCore = c.createRadialGradient(0, 0, 2, 0, 0, sgH * 0.5);
+      sgCore.addColorStop(0, 'rgba(240,248,255,' + (0.10 + sgLit * 0.52).toFixed(3) + ')');
+      sgCore.addColorStop(0.55, 'rgba(232,242,255,' + (0.05 + sgLit * 0.28).toFixed(3) + ')');
+      sgCore.addColorStop(1, 'rgba(226,238,255,0)');
+      c.fillStyle = sgCore;
+      c.beginPath(); c.arc(0, 0, sgH * 0.5, 0, 6.283); c.fill();
+      c.restore();
       // 门里的进深：左右内缘压一圈暗。不压这一道，门洞和门外的天同色 ——
-      // 读成「墙上开了个窗，窗外还是天」（实拍一次）。
+      // 读成「墙上开了个窗，窗外还是天」（实拍一次）。必须压在光**上面**。
       var sgIn = c.createLinearGradient(sgX - sgW, 0, sgX + sgW, 0);
-      sgIn.addColorStop(0, 'rgba(20,24,26,.55)');
-      sgIn.addColorStop(0.26, 'rgba(20,24,26,.06)');
-      sgIn.addColorStop(0.74, 'rgba(20,24,26,.06)');
-      sgIn.addColorStop(1, 'rgba(20,24,26,.55)');
+      sgIn.addColorStop(0, 'rgba(20,24,26,.58)');
+      sgIn.addColorStop(0.24, 'rgba(20,24,26,.05)');
+      sgIn.addColorStop(0.76, 'rgba(20,24,26,.05)');
+      sgIn.addColorStop(1, 'rgba(20,24,26,.58)');
+      c.globalAlpha = 1;
       c.fillStyle = sgIn;
       c.fillRect(sgX - sgW, sgTop, sgW * 2, sgH);
-      // 门心：一道偏冷的白芯，光是从里头往外透的，不是一块平白
+      // 深处的雾丝：三道极淡的竖线，慢移。竖的才是「往里去」，横的永远是百叶窗
       c.save();
       c.globalCompositeOperation = 'lighter';
-      var sgCore = c.createLinearGradient(0, sgTop + sgH * 0.18, 0, sgB - sgH * 0.10);
-      sgCore.addColorStop(0, 'rgba(236,246,255,' + (0.04 + sgLit * 0.30).toFixed(3) + ')');
-      sgCore.addColorStop(0.55, 'rgba(246,252,255,' + (0.06 + sgLit * 0.44).toFixed(3) + ')');
-      sgCore.addColorStop(1, 'rgba(214,232,248,' + (0.02 + sgLit * 0.16).toFixed(3) + ')');
-      c.globalAlpha = 1;
-      c.fillStyle = sgCore;
-      c.fillRect(sgX - sgW * 0.52, sgTop + sgH * 0.18, sgW * 1.04, sgH * 0.72);
-      c.restore();
-      // 门里三道横的光带：银雾是往里流的，横纹才看得出「深处还有东西」
-      c.save();
-      c.globalCompositeOperation = 'lighter';
-      for (var sgl = 0; sgl < 3; sgl++) {
-        var sgly = sgTop + sgH * (0.26 + sgl * 0.21);
-        var sglf = 0.55 + Math.abs(Math.sin(sgT * 0.7 + sgl * 1.7)) * 0.45;
-        c.globalAlpha = (0.05 + sgLit * 0.26) * sglf;
-        c.fillStyle = 'rgba(246,250,255,.95)';
-        c.fillRect(sgX - sgW * 0.92, sgly, sgW * 1.84, 2.2 + sgLit * 2.6);
+      for (var sgm = 0; sgm < 3; sgm++) {
+        var sgmx = sgX + (sgm - 1) * sgW * 0.52 + Math.sin(sgT * 0.35 + sgm) * 3;
+        var sgA = (0.03 + sgLit * 0.11) * (0.6 + 0.4 * Math.abs(Math.sin(sgT * 0.6 + sgm * 1.3)));
+        var sgmG = c.createLinearGradient(0, sgTop, 0, sgB);
+        sgmG.addColorStop(0, 'rgba(240,248,255,0)');
+        sgmG.addColorStop(0.5, 'rgba(240,248,255,' + sgA.toFixed(3) + ')');
+        sgmG.addColorStop(1, 'rgba(240,248,255,0)');
+        c.globalAlpha = 1;
+        c.fillStyle = sgmG;
+        c.fillRect(sgmx - 1.3, sgTop, 2.6, sgH);
       }
       c.restore();
       // 关着：门缝一道竖线 + 一道极淡的缝光（不写这一笔，关着的门就是一块黑板）
@@ -22325,13 +22334,19 @@
         c.lineWidth = 3.4;
         c.beginPath(); c.moveTo(sgX, sgB - 1); c.lineTo(sgX, sgTop + 2); c.stroke();
       }
-      // 石门框：两侧门柱 + 门楣 + 门槛。石头压在最外，光在里 —— 顺序就是「门」的读法
+      // 石门框：两侧门柱 + 门楣 + 门槛。石头压在最外，光在里 —— 顺序就是「门」的读法。
+      // 框色要压到石头（34,36,32）：实拍第六版用的 62,62,58 在草地上读成铝合金。
       var sgJw = Math.max(8, z.w * 0.10);
       c.globalAlpha = 0.96;
-      c.fillStyle = 'rgba(62,62,58,1)';
+      c.fillStyle = 'rgba(34,36,32,1)';
       c.fillRect(sgX - sgW - sgJw, sgTop - sgJw * 0.9, sgJw, sgH + sgJw * 0.9);
       c.fillRect(sgX + sgW, sgTop - sgJw * 0.9, sgJw, sgH + sgJw * 0.9);
       c.fillRect(sgX - sgW - sgJw, sgTop - sgJw * 1.5, sgW * 2 + sgJw * 2, sgJw * 1.5);
+      // 柱面受光的一侧压一道亮边：没有这一道，两根柱子就是两条灰条（实拍第六版）
+      c.globalAlpha = 0.30;
+      c.fillStyle = 'rgba(200,204,196,1)';
+      c.fillRect(sgX - sgW - sgJw, sgTop - sgJw * 0.9, 1.5, sgH + sgJw * 0.9);
+      c.fillRect(sgX + sgW + sgJw - 1.5, sgTop - sgJw * 0.9, 1.5, sgH + sgJw * 0.9);
       // 石面的凿痕：两道淡横线，门柱才不是两条灰条
       c.globalAlpha = 0.22;
       c.strokeStyle = 'rgba(198,198,186,.9)';
@@ -22343,8 +22358,14 @@
       }
       // 门槛：一道压地的石条，光到这儿就断了
       c.globalAlpha = 0.92;
-      c.fillStyle = 'rgba(74,72,64,1)';
+      c.fillStyle = 'rgba(52,52,46,1)';
       c.fillRect(sgX - sgW - sgJw, sgB - 2, sgW * 2 + sgJw * 2, 6);
+      // 门下的影：没有这一片，整扇门是「立在草地上的一块板」
+      c.globalAlpha = 0.34;
+      c.fillStyle = 'rgba(10,12,10,1)';
+      c.beginPath();
+      c.ellipse(sgX, sgB + 3, sgW * 1.15 + sgJw, 6, 0, 0, 6.283);
+      c.fill();
       // 门外的晕：开着才往外溢，关着只剩一线
       c.save();
       c.globalCompositeOperation = 'lighter';
