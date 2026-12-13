@@ -1966,7 +1966,9 @@
     { kind: 'ground',    x: -520, y: 66,   w: 1200, h: 660, blood: true, dim: 0.26, dimTint: 'rgba(18,14,12,1)', speed: 0.96, name: '血湖近岸' },
     // 岸线那道接缝：两块 ground 一接就是一条硬横线（实拍一次）。压一层低雾把它糊开。
     { kind: 'mist',      x: -460, y: 30,   w: 920,  h: 140, tint: '44,28,24', a: 0.38, name: '岸边血雾' },
-    { kind: 'lotusbud',  x: 4,    y: -84, w: 116, h: 124, open: 0, lit: 0.5, name: '仙灵白莲' },
+    // 莲：必须大过人 —— 台词是「盘膝坐进莲瓣之间」，花比人小就只能演成「人在花下面磕头」
+    // （实拍第三版）。花根压在水线上（y+h=104），瓣顶过人头，人才坐得进去。
+    { kind: 'lotusbud',  x: -31,  y: -52, w: 150, h: 150, open: 0, lit: 0.5, name: '仙灵白莲' },
     { kind: 'spiritburst', x: -10, y: -116, w: 200, h: 180, a: 0.10, tint: '226,244,240', name: '莲苞灵光' },
     // 谷口两块山脚巨石：真挡路（block），人要绕过去才到湖心
     { kind: 'boulder',   x: -400, y: 96,  w: 140, h: 76, seed: 5,  block: true, name: '谷口巨石·左' },
@@ -5294,15 +5296,15 @@
         { t: 'fade', from: 1, to: 0, dur: 0.9, label: '青黑山谷 · 血湖' },
         { t: 'weather', kind: 'clear', speed: 1, label: '谷里没有风' },
         { t: 'say', li: [0], label: '遍地是支离破碎的异兽残尸' },
-        { t: 'prop', x: -96, y: 116, n: 'carcass', s: 1.5, label: '脚边一具残尸' },
-        { t: 'prop', x: 138, y: 140, n: 'snakecarcass', s: 1.9, label: '岸上又一具' },
-        { t: 'prop', x: -196, y: 146, n: 'snakecarcass', s: 1.6, label: '碎石间还有一具' },
+        { t: 'prop', x: -96, y: 116, n: 'carcass', s: 1.7, tint: '96,86,70', label: '脚边一具残尸' },
+        { t: 'prop', x: 138, y: 140, n: 'snakecarcass', s: 1.9, tint: '92,82,62', label: '岸上又一具' },
+        { t: 'prop', x: -196, y: 146, n: 'snakecarcass', s: 1.6, tint: '84,78,60', label: '碎石间还有一具' },
         { t: 'cam', dx: 22, dy: -8, dur: 1.2, label: '镜头压向湖心' },
         { t: 'say', li: [1], label: '乌黑的血汇成近百里的湖' },
         { t: 'zone', name: '莲苞灵光', a: 0.16, label: '莲瓣上精纯仙灵力在流转' },
         { t: 'say', li: [2], label: '莲苞替我挡着' },
-        { t: 'walk', who: 'hanli', to: [44, 64], speed: 44, dur: 1.5, label: '踏水走向湖心' },
-        { t: 'actor', who: 'hanli', x: 44, y: 64, label: '在莲前站定' },
+        { t: 'walk', who: 'hanli', to: [44, 26], speed: 44, dur: 1.5, label: '踏水走向湖心' },
+        { t: 'actor', who: 'hanli', x: 44, y: 26, label: '在莲前站定' },
         { t: 'act', who: 'hanli', anim: 'sit', dir: 1, dur: 1.0, hold: true, label: '盘膝坐进莲瓣' },
         { t: 'say', li: [3], label: '他踏水走到湖心' },
         { t: 'actor', who: 'shichuankong', show: true, label: '石穿空守在谷口' },
@@ -5330,8 +5332,8 @@
         { t: 'fade', from: 1, to: 0, dur: 0.9, label: '青黑山谷 · 血湖' },
         { t: 'weather', kind: 'clear', speed: 1, label: '谷里没有风' },
         { t: 'say', li: [0], label: '遍地是支离破碎的异兽残尸' },
-        { t: 'prop', x: -96, y: 104, n: 'carcass', s: 2.0, label: '脚边一具残尸' },
-        { t: 'prop', x: 132, y: 128, n: 'carcass', s: 1.7, label: '岸上又一具' },
+        { t: 'prop', x: -96, y: 104, n: 'carcass', s: 2.0, tint: '96,86,70', label: '脚边一具残尸' },
+        { t: 'prop', x: 132, y: 128, n: 'carcass', s: 1.7, tint: '78,74,62', label: '岸上又一具' },
         { t: 'cam', dx: 18, dy: -6, dur: 1.2, label: '镜头压向湖心' },
         { t: 'say', li: [1], label: '白莲合着瓣，一动不动' },
         { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '他望着那朵合着的莲' },
@@ -22186,55 +22188,82 @@
       var lbLit = clamp(z.lit == null ? 0.6 : +z.lit, 0, 1);
       var lbCx = x + z.w * 0.5, lbBy = y + z.h;
       var lbH = z.h * 0.88, lbW = z.w * 0.46;
-      // 花茎：一根细线扎进水里
-      c.globalAlpha = 0.46;
-      c.strokeStyle = 'rgba(150,190,164,.9)';
-      c.lineWidth = 1.6;
-      c.beginPath(); c.moveTo(lbCx, lbBy); c.lineTo(lbCx, lbBy - lbH * 0.30); c.stroke();
+      // 水面倒影：不能画「花茎」。实拍第三版在瓣底吊了一根灰竖线，读成整朵花悬在半空；
+      // 莲是浮在水上的，只留一片压在水线上的淡影。
+      c.globalAlpha = 0.34 * lbLit;
+      c.fillStyle = 'rgba(198,216,210,.9)';
+      c.beginPath();
+      c.ellipse(lbCx, lbBy + 1.4, lbW * 0.56, lbH * 0.048, 0, 0, 6.283);
+      c.fill();
       // 三层瓣，每层三片；open 决定外张角与瓣心高度。瓣按「根在一处、各自转身」画，
       // 不用固定控制点硬掰 —— 硬掰出来的三片是三条白刺（实拍第一版）。
+      // 外张角上限 0.95rad 时外层三片被掰成两条横躺的浅绿带，整朵读成一颗白菜
+      // （实拍第三版）。压到 0.62rad，瓣才朝上开，花心露出来。
       var lbTiers = [
-        { r: 1.00, ang: 0.95, hh: 0.66, col: 'rgba(232,240,238,.90)', edge: 'rgba(192,218,224,.95)' },
-        { r: 0.80, ang: 0.60, hh: 0.82, col: 'rgba(244,249,247,.94)', edge: 'rgba(206,230,234,.95)' },
-        { r: 0.56, ang: 0.24, hh: 0.94, col: 'rgba(252,254,252,.96)', edge: 'rgba(220,238,240,.95)' }
+        { r: 1.00, ang: 0.62, hh: 0.72, col: 'rgba(226,236,236,.92)', edge: 'rgba(176,204,214,.95)' },
+        { r: 0.82, ang: 0.42, hh: 0.86, col: 'rgba(240,247,247,.94)', edge: 'rgba(196,222,230,.95)' },
+        { r: 0.58, ang: 0.21, hh: 0.96, col: 'rgba(252,254,252,.96)', edge: 'rgba(214,234,240,.95)' }
       ];
       var lbBaseY = lbBy - lbH * 0.14;
       for (var lt = 0; lt < lbTiers.length; lt++) {
         var LT = lbTiers[lt];
         var spread = LT.ang * (0.16 + lbO * 0.84);
-        var pW = lbW * 0.62 * LT.r;
-        var pH = lbH * 0.62 * LT.hh;
-        for (var lp = -1; lp <= 1; lp++) {
+        var pW = lbW * 0.36 * LT.r;
+        var pH = lbH * 0.66 * LT.hh;
+        // 一层五片：三片的时候瓣都挤在根上、尖又圆，整朵连成一个白球（实拍第四版读成菜花）。
+        // 五片各自转身，瓣尖之间才留得下缝 —— 缝就是「这是花不是球」的唯一凭据。
+        for (var lp = -2; lp <= 2; lp++) {
           c.save();
           c.globalAlpha = 0.92 * lbLit;
           c.fillStyle = LT.col;
           c.strokeStyle = LT.edge;
           c.lineWidth = 1.0;
           c.translate(lbCx, lbBaseY);
-          c.rotate(lp * spread);
+          c.rotate(lp * spread * 0.5);
           c.beginPath();
           c.moveTo(0, 0);
-          c.bezierCurveTo(-pW, -pH * 0.34, -pW * 0.62, -pH * 0.88, 0, -pH);
-          c.bezierCurveTo(pW * 0.62, -pH * 0.88, pW, -pH * 0.34, 0, 0);
+          c.bezierCurveTo(-pW, -pH * 0.46, -pW * 0.52, -pH * 0.94, 0, -pH);
+          c.bezierCurveTo(pW * 0.52, -pH * 0.94, pW, -pH * 0.46, 0, 0);
           c.closePath(); c.fill(); c.stroke();
           c.restore();
         }
       }
-      // 花托：瓣根压在一片青白的萼上，别让三片瓣悬空长在水里
-      c.globalAlpha = 0.7 * lbLit;
-      c.fillStyle = 'rgba(176,204,186,.85)';
+      // 花托：瓣根压在一片青白的萼上，别让五片瓣悬空长在水里
+      c.globalAlpha = 0.66 * lbLit;
+      c.fillStyle = 'rgba(190,214,202,.8)';
       c.beginPath();
-      c.ellipse(lbCx, lbBaseY + 2, lbW * 0.42, lbH * 0.055, 0, 0, 6.283);
+      c.ellipse(lbCx, lbBaseY + 2, lbW * 0.62, lbH * 0.07, 0, 0, 6.283);
       c.fill();
-      // 仙灵力：瓣心一团极淡的白气，随呼吸明灭
+      // 萼片：合着的时候，瓣底要有一圈外翻的青萼 —— 没有萼，一朵竖着收拢的白瓣加一团亮心
+      // 就是一只灯笼（实拍第五版）。开瓣时萼自己褪掉。
+      if (lbO < 0.9) {
+        var lbCal = 1 - lbO;
+        c.globalAlpha = 0.72 * lbCal * lbLit;
+        c.fillStyle = 'rgba(178,206,190,.92)';
+        c.strokeStyle = 'rgba(146,180,164,.95)';
+        c.lineWidth = 1.0;
+        for (var lc = -2; lc <= 2; lc++) {
+          c.save();
+          c.translate(lbCx, lbBaseY);
+          c.rotate(lc * 0.30);
+          c.beginPath();
+          c.moveTo(0, 0);
+          c.bezierCurveTo(-lbW * 0.20, -lbH * 0.10, -lbW * 0.17, -lbH * 0.26, 0, -lbH * 0.30);
+          c.bezierCurveTo(lbW * 0.17, -lbH * 0.26, lbW * 0.20, -lbH * 0.10, 0, 0);
+          c.closePath(); c.fill(); c.stroke();
+          c.restore();
+        }
+      }
+      // 仙灵力：瓣心一团极淡的白气，随呼吸明灭。原先是 lbH*0.92 的大半径 + 0.15 浓度，
+      // 合着的时候整朵被糊成一颗发光的灯泡；收到 0.62 / 0.10 才只是「瓣上有光在走」。
       c.save();
       c.globalCompositeOperation = 'lighter';
-      var lbG = c.createRadialGradient(lbCx, lbBy - lbH * 0.52, 2, lbCx, lbBy - lbH * 0.52, lbH * 0.92);
-      lbG.addColorStop(0, 'rgba(226,246,244,' + (0.15 * lbLit) + ')');
+      var lbG = c.createRadialGradient(lbCx, lbBy - lbH * 0.52, 2, lbCx, lbBy - lbH * 0.52, lbH * 0.62);
+      lbG.addColorStop(0, 'rgba(226,246,244,' + (0.10 * lbLit) + ')');
       lbG.addColorStop(1, 'rgba(226,246,244,0)');
       c.globalAlpha = 1;
       c.fillStyle = lbG;
-      c.beginPath(); c.arc(lbCx, lbBy - lbH * 0.52, lbH * 0.92, 0, 6.283); c.fill();
+      c.beginPath(); c.arc(lbCx, lbBy - lbH * 0.52, lbH * 0.62, 0, 6.283); c.fill();
       c.restore();
     } else if (z.kind === 'silvergate') {
       // 银色光门（X4C1194《进阶大罗》「银色光门大开」）。lit 0 = 关着（门缝里连一线银都没有），
@@ -22640,39 +22669,43 @@
         ctx.beginPath(); ctx.ellipse(0, fyy, frx * 0.86, 2.2, 0, 0.15, 3.0); ctx.stroke();
       }
     },
-    snakecarcass: function (t) {    // 巨蟒尸身：横躺、松了劲的一条（yooutro）
+    snakecarcass: function (t, o) {    // 巨蟒尸身：横躺、松了劲的一条（yooutro）
       // 不走像素精灵：snake 只有 7 行点阵，放大十倍就是地上一块绿斑（实拍两轮都是）。
       // 手绘一条折线蛇身 + 背脊亮线 + 几道鳞纹 + 头 + 身下血泊，s 放大才不变形。
+      // tint 可换色（'r,g,b'）：yooutro 是林间活蟒的青绿，血谷里的死蟒要褪成土褐 ——
+      // 摆在一片褐土上还用鲜绿，读成岸边长了一丛草（taiyi 实拍就是）。
+      var scol = (o && o.tint) ? String(o.tint) : '44,70,42';
       var pts = [[-20, 1], [-11, -3], [-2, 2], [7, -2], [15, 2]];
       ctx.lineCap = 'round';
       // 身下血泊：先画，免得盖住蛇身
       ctx.fillStyle = 'rgba(104,26,28,.44)';
       ctx.beginPath(); ctx.ellipse(2, 7, 20, 3.4, 0, 0, 6.283); ctx.fill();
-      // 蛇身：一道深绿粗线，尾巴收细
-      ctx.strokeStyle = 'rgba(44,70,42,.97)';
+      // 蛇身：一道粗线，尾巴收细
+      ctx.strokeStyle = 'rgba(' + scol + ',.97)';
       ctx.lineWidth = 8.4;
       ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
       for (var si = 1; si < pts.length; si++) ctx.lineTo(pts[si][0], pts[si][1]);
       ctx.stroke();
       ctx.lineWidth = 3.6;
-      ctx.strokeStyle = 'rgba(40,64,38,.97)';
+      ctx.strokeStyle = 'rgba(' + scol + ',.97)';
       ctx.beginPath(); ctx.moveTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
       ctx.lineTo(pts[pts.length - 1][0] + 7, pts[pts.length - 1][1] + 2);
       ctx.stroke();
-      // 背脊亮线
-      ctx.strokeStyle = 'rgba(104,146,92,.72)';
+      // 背脊亮线：有 tint 的是血谷里的死蟒，脊线褪成骨白；没 tint 的（yaoyuan 活蟒）
+      // 仍用原来那道偏绿的脊光 —— 别为了 taiyi 把旧场的蟒改样。
+      ctx.strokeStyle = (o && o.tint) ? 'rgba(198,196,172,.42)' : 'rgba(104,146,92,.72)';
       ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1] - 2.4);
       for (var sj = 1; sj < pts.length; sj++) ctx.lineTo(pts[sj][0], pts[sj][1] - 2.4);
       ctx.stroke();
       // 鳞纹：几道横过身子的暗弧
-      ctx.strokeStyle = 'rgba(24,40,24,.62)';
+      ctx.strokeStyle = 'rgba(20,22,18,.58)';
       ctx.lineWidth = 1.1;
       for (var sk2 = -16; sk2 < 12; sk2 += 4) {
         ctx.beginPath(); ctx.moveTo(sk2, -4.6); ctx.quadraticCurveTo(sk2 + 1.4, 0, sk2, 4.2); ctx.stroke();
       }
       // 头：比身子宽一截，靠左
-      ctx.fillStyle = 'rgba(38,62,36,.98)';
+      ctx.fillStyle = 'rgba(' + scol + ',.98)';
       ctx.beginPath(); ctx.ellipse(-23, 0.6, 5.6, 3.6, -0.16, 0, 6.283); ctx.fill();
       ctx.fillStyle = 'rgba(150,40,36,.9)';
       ctx.beginPath(); ctx.arc(-25.4, -0.9, 0.9, 0, 6.283); ctx.fill();
@@ -22681,45 +22714,65 @@
       // 不走精灵：beast4 之类是整只活兽，放大读成一团色斑。残尸只画「塌下去的脊背 +
       // 折在前头的头 + 断成两截的腿 + 身下摊开的血」，够读出「死了」就停手。
       // tint 可换色（'r,g,b'）：雪蟾用冷白，异兽用青灰 —— 一种画法两种死物。
+      // 实拍第四版：原先只有一团拱起的背 + 三道白肋，s1.5 摆在岸上读成一只灰甲虫壳。
+      // 尸身要有**伸出去的东西**才像动物：脖子把头垂到地上、尾巴拖出画面外、腿是翘着的断桩。
       var ccol = (o && o.tint) ? String(o.tint) : '78,76,66';
-      // 身下血：先画，免得盖住兽身
+      // 身下血：先画，免得盖住兽身；比身子长出一截，血是摊开的
       ctx.fillStyle = 'rgba(96,22,24,.46)';
-      ctx.beginPath(); ctx.ellipse(1, 6.5, 22, 3.8, 0, 0, 6.283); ctx.fill();
-      // 兽身：一道压塌的脊背弧，前高后低 —— 脊不能拱成半圆，拱起来就是一只甲虫壳
+      ctx.beginPath(); ctx.ellipse(2, 7.4, 27, 4.4, 0, 0, 6.283); ctx.fill();
+      // 尾：一条拖在血土上的细尾，末梢收细（尸身朝左，尾朝右）
+      ctx.strokeStyle = 'rgba(' + ccol + ',.92)';
+      ctx.lineCap = 'round';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(15, 3.2);
+      ctx.quadraticCurveTo(24, 4.2, 31, 7.0);
+      ctx.stroke();
+      // 断腿：两根翘在半空的短桩（死物的腿不会撑地），先画在身子后面
+      ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.moveTo(-7, 2.2); ctx.lineTo(-12, -3.8); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(7, 2.6); ctx.lineTo(12, -3.0); ctx.stroke();
+      // 兽身：一道压塌的长脊（前低后低，中间只比血面高一线）—— 拱成半圆就是甲虫壳
       ctx.fillStyle = 'rgba(' + ccol + ',.96)';
       ctx.strokeStyle = 'rgba(26,26,22,.9)';
       ctx.lineWidth = 1.1;
       ctx.beginPath();
-      ctx.moveTo(-24, 4.6);
-      ctx.quadraticCurveTo(-18, -4.4, -4, -5.4);
-      ctx.quadraticCurveTo(10, -5.6, 19, 2.4);
-      ctx.lineTo(19, 5);
-      ctx.quadraticCurveTo(0, 7.4, -24, 5.4);
+      ctx.moveTo(-15, 3.0);
+      ctx.quadraticCurveTo(-9, -4.6, 2, -4.8);
+      ctx.quadraticCurveTo(12, -4.6, 17, 2.6);
+      ctx.lineTo(17, 5.2);
+      ctx.quadraticCurveTo(1, 8.0, -15, 5.4);
       ctx.closePath(); ctx.fill(); ctx.stroke();
+      // 脖子：从肩往前探出去，把头送到地上（这一笔是「死兽」与「石头」的分界）
+      ctx.beginPath();
+      ctx.moveTo(-14, 0.6);
+      ctx.quadraticCurveTo(-22, 1.0, -25, 4.6);
+      ctx.lineTo(-24, 7.4);
+      ctx.quadraticCurveTo(-20, 5.0, -14, 5.2);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // 头：侧脸压在地上，吻部更低
+      ctx.fillStyle = 'rgba(' + ccol + ',1)';
+      ctx.beginPath(); ctx.ellipse(-28, 6.6, 5.8, 2.9, 0.30, 0, 6.283); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-33, 7.6); ctx.lineTo(-37, 8.4); ctx.stroke();
       // 背脊亮线：一条淡过身子的边，尸身才有「翻过来朝天」的姿态
       ctx.globalAlpha *= 0.55;
       ctx.strokeStyle = 'rgba(206,214,198,.65)';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.moveTo(-17, -4.4);
-      ctx.quadraticCurveTo(-4, -7.4, 14, -0.6);
+      ctx.moveTo(-13, -2.2);
+      ctx.quadraticCurveTo(1, -4.9, 15, 1.0);
       ctx.stroke();
       ctx.globalAlpha /= 0.55;
-      // 头：垂在前头，比肩低一截
-      ctx.fillStyle = 'rgba(' + ccol + ',1)';
-      ctx.beginPath(); ctx.ellipse(-26, 7.2, 6.4, 3.0, 0.34, 0, 6.283); ctx.fill();
-      // 折断的腿：两根短桩翘着（死物的腿不会撑地）
-      ctx.strokeStyle = 'rgba(' + ccol + ',1)';
-      ctx.lineWidth = 3.0;
-      ctx.beginPath(); ctx.moveTo(-6, 3); ctx.lineTo(-13, -1.4); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(9, 2.6); ctx.lineTo(16, -1.8); ctx.stroke();
-      ctx.lineWidth = 1.4;
-      // 肋：三道极淡的白骨纹，短、贴着脊线，别画成一条梯子（实拍第一版就是一排白栅栏）
-      ctx.strokeStyle = 'rgba(196,190,170,.26)';
+      // 肋：两道极淡的白骨纹，短、贴着脊线，别画成一条梯子（实拍第一版就是一排白栅栏）
+      ctx.strokeStyle = 'rgba(196,190,170,.24)';
       ctx.lineWidth = 1;
-      for (var cr = -8; cr < 12; cr += 7) {
-        ctx.beginPath(); ctx.moveTo(cr, -3.2); ctx.lineTo(cr + 0.8, 1.6); ctx.stroke();
+      for (var cr = -6; cr < 8; cr += 9) {
+        ctx.beginPath(); ctx.moveTo(cr, -3.0); ctx.lineTo(cr + 1.2, 1.4); ctx.stroke();
       }
+      // 腹侧的裂口：不再是一整块完整的壳
+      ctx.strokeStyle = 'rgba(112,26,26,.75)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(3, -1.0); ctx.lineTo(8, 3.4); ctx.stroke();
     },
     mask: function (t) {            // 铁面具：从铁奴脸上一侧脱下来的那一张（moutro）
       // 台词「墨居仁倒下时，那具傀儡也跟着软了。面具脱落，露出张铁的脸」——
