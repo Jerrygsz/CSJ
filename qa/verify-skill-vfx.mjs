@@ -54,26 +54,66 @@ console.log('\n【3】命中色表覆盖全部 vfx');
   const seg = gameSrc.slice(fi, gameSrc.indexOf('};', fi));
   for (const s of actives) {
     if (!s.vfx) continue;
-    ok(seg.includes(`${s.vfx}:`), `VFX_HIT_COLOR 有 ${s.vfx}`);
+    const hasKey = new RegExp(`(^|[\\s,{])${s.vfx}:`).test(seg);
+    ok(hasKey, `VFX_HIT_COLOR 有 ${s.vfx}`);
   }
 }
 
-// ---- 【4】原著依据锁死：这五门的对应关系是逐句核对过原文的，不许改回 ----
+// ---- 【4】原著依据锁死：这几门的对应关系是逐句核对过原文的，不许改回 ----
 console.log('\n【4】原著依据（逐句核对过原文，不许改回）');
 const CANON = [
-  ['shayao', 'shasha', '煞妖诀：「炼煞气为攻杀」——黑煞绕身，不是血红'],
+  ['shayao', 'shasha', '煞妖诀：「炼煞气为攻杀」（V3C330）——黑煞绕身，不是血红'],
   ['heisha', 'shasha', '黑煞修罗功：「一身黑煞鼓到极处炸开，三尺之内尽成血雾」——黑主红辅'],
-  ['xueling', 'drill', '血灵钻：「真元凝练压缩数十倍，暗藏体内出其不意杀人」——钻，不是剑芒'],
-  ['jinshen', 'seal', '禁神术：「施下禁神术」「禁制扣住神识」——金符禁制，不是金珠'],
-  ['mengyin', 'dream', '梦引术：施法时「脸上青气一闪」——青魂光，不与惊神刺同紫'],
-  ['xuelian', 'blood', '血炼神光：「一道血光打出去，沾者精血被夺」——血光成立'],
-  ['leishen', 'thunder', '辟邪神雷：「以金雷竹为引，自天劈落」——金雷成立'],
-  ['tiandu', 'corpsefire', '天都尸火：「绿焰迎头一罩」「黑色尸火」——绿黑阴火成立'],
-  ['sanyan', 'fan', '三焰扇：七焰扇火属仿制，三色火轮成立'],
+  ['xueling', 'drill', '血灵钻：「真元凝练压缩数十倍，暗藏体内出其不意杀人」（V3C326）——钻，不是剑芒'],
+  ['jinshen', 'seal', '禁神术：「施下禁神术」「禁制扣住神识」（V4C406/644）——金符禁制，不是金珠'],
+  ['mengyin', 'dream', '梦引术：施法时「脸上青气一闪」（V5C657）——青魂光，不与惊神刺同紫'],
+  ['xuelian', 'blood', '血炼神光：「一道血光打出去，沾者精血被夺」（V3C330）——血光成立'],
+  ['leishen', 'thunder', '辟邪神雷：青竹蜂云剑剑身自蕴淡金色雷弧（V4C426/444）——金雷成立'],
+  ['tiandu', 'corpsefire', '天都尸火：「绿焰迎头一罩」「黑色尸火」（V4C406/482）——绿黑阴火成立'],
+  ['sanyan', 'fan', '三焰扇：扇面金银红三色，一扇出三色火凤（V6C991）——三色火凤成立'],
+  ['orb', 'gold', '金光罩：黄符拍身、寸许金芒厚如盔甲（V1C88）——暗金护体，不是玄罡绿气'],
+  ['yuanci', 'magnet', '元磁神光：借元磁山修炼，大成后神光转为灰色（V7C1210/1263）——灰色磁域成立'],
 ];
 for (const [id, vfx, why] of CANON) {
   const s = actives.find(x => x.id === id);
   ok(s && s.vfx === vfx, `${id} → ${vfx}（${why}）`, s && s.vfx);
+}
+
+// ---- 【4b】原著特效细节锁死（V 版按原著校正的部分）----
+console.log('\n【4b】原著特效细节（施法形态按原文逐句对过）');
+const fanSeg = gameSrc.slice(gameSrc.indexOf("vfx === 'fan'"), gameSrc.indexOf("vfx === 'gold'", gameSrc.indexOf("vfx === 'fan'")));
+ok(fanSeg.includes("'#ffd76a'") && fanSeg.includes("'#e6ecf2'") && fanSeg.includes("'#ff5a3c'"),
+  '三焰扇火凤用金 / 银 / 红三色（V6C991 扇面金银红三色）');
+ok(fanSeg.includes('const flap') && fanSeg.includes('quadraticCurveTo'), '三焰扇画的是振翅火凤（不是圆火球）');
+ok(!fanSeg.includes("'#a45cff'"), '三焰扇不再用旧紫火轮配色');
+const fieldSeg = gameSrc.slice(gameSrc.indexOf("fd.vfx === 'magnet'"), gameSrc.indexOf("fd.vfx === 'gravity'"));
+ok(fieldSeg.includes("'#d6dae0'") && fieldSeg.includes("'#b8bec6'") && fieldSeg.includes("'#7c8088'"),
+  '元磁神光是灰色磁域（V7C1263 大成后神光转为灰色）');
+ok(!fieldSeg.includes("'#e0d49a'") && fieldSeg.includes('1 - ph * 0.65'), '元磁波纹向内摄拢、不再画成灰金外扩');
+const orbSeg = gameSrc.slice(gameSrc.indexOf("o.vfx === 'gold'"), gameSrc.indexOf("o.vfx === 'shasha'"));
+ok(orbSeg.includes("'#ffe98a'") && orbSeg.includes("'#fff3c0'") && orbSeg.includes('i < 8'),
+  '金光罩画成贴身金芒（8 道短芒），不是透明气泡');
+ok(!orbSeg.includes('arc(o.x, o.y, 10'), '金光罩不再画成半径 10 的气泡圈');
+const tsSeg = gameSrc.slice(gameSrc.indexOf('function thunderStrike'), gameSrc.indexOf('function novaBlast'));
+ok(tsSeg.includes('function thunderStrike(x, y, dmg, target, fromX, fromY)'), 'thunderStrike 接收来源坐标');
+ok(tsSeg.includes('x0: from ? from.x : x') && tsSeg.includes('sky: !from'), '辟邪神雷记下来源（离剑）/ 天落两种轨迹');
+ok(gameSrc.includes('thunderStrike(pool[i].x, pool[i].y, dmg, pool[i], p.x, p.y - 16)'),
+  '玩家施放辟邪神雷从剑身离剑劈出（V4C426/444）');
+const boltSeg = gameSrc.slice(gameSrc.indexOf('function drawBolt'), gameSrc.indexOf('const VFX_HIT_COLOR'));
+ok(boltSeg.includes('pt.x0 != null') && boltSeg.includes('if (pt.sky)'),
+  'drawBolt 支持离剑雷弧，只有天落才画落点光柱');
+const goldSeg = gameSrc.slice(gameSrc.indexOf("vfx === 'gold'", gameSrc.indexOf("vfx === 'fan'")), gameSrc.indexOf("vfx === 'fire'", gameSrc.indexOf("vfx === 'fan'")));
+ok(goldSeg.includes('念剑诀') && goldSeg.includes('rgba(255,250,220') && goldSeg.includes('vfxTrail'),
+  '念剑诀的金色弹道画成金剑光（V10C1755），不是一颗金珠');
+const novaSeg = gameSrc.slice(gameSrc.indexOf('function novaBlast'), gameSrc.indexOf('function updateAuras'));
+ok(novaSeg.includes("'#16321f'") && novaSeg.includes("'#5fe08a'"), '天都尸火爆开有绿焰黑火相间的焰条');
+ok(novaSeg.includes("'#e6d4ff'") && novaSeg.includes("'#b48cff'"), '惊神刺爆开有淡紫神念尖刺');
+ok(!gameSrc.includes("vfx === 'snake'") && !skillsSrc.includes("vfx: 'snake'"), '已清掉原著不存在的「火蛇」弹道');
+{
+  const fi = gameSrc.indexOf('const VFX_HIT_COLOR = {');
+  const seg = gameSrc.slice(fi, gameSrc.indexOf('};', fi));
+  ok(!seg.includes('snake:'), 'VFX_HIT_COLOR 不含 snake');
+  ok(seg.includes("magnet: '#c6cad0'"), '元磁命中色是灰色（#c6cad0）');
 }
 
 // ---- 【5】vfx 与 kind 的组合必须有实际处理 ----
@@ -104,7 +144,7 @@ for (const [vfx, kinds] of Object.entries(KIND_OF)) {
   }
 }
 
-// ---- 【6】禁神术带 stun：锁神的功法必须有锁定时间，否则和伤害功法没差别 ----
+// ---- 【6】锁定类功法必须带 stun：锁神的功法必须有锁定时间，否则和伤害功法没差别 ----
 console.log('\n【6】锁定类功法必须带 stun');
 {
   for (const id of ['shishen', 'jinshen', 'lihun', 'mengyin']) {

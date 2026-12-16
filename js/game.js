@@ -1797,19 +1797,19 @@
       } else if (struck) spawnRune(p.x, p.y, 24, VFX_HIT_COLOR[vfx] || '#ffe98a');
       Sfx.shoot();
     } else if (a.kind === 'homing') {
-      // 远程追踪：火蛇一类，放出去自己找目标
+      // 远程追踪：神识 / 符禁一类（失神刺、离魂术、梦引术、禁神术），放出去自己找目标
       for (let i = 0; i < cnt; i++) {
         const ang = Math.random() * Math.PI * 2;
-        pushBullet({ x: p.x, y: p.y, vx: Math.cos(ang) * 160, vy: Math.sin(ang) * 160, r: 7, dmg, life: homingLife(a, 160, a.life || 3), pierce: 1, hit: new Set(), home: true, fx: a.vfx || 'snake', vfx: a.vfx || 'snake', ang: ang, phase: Math.random() * 6.28, stun: a.stun || 0 });
+        pushBullet({ x: p.x, y: p.y, vx: Math.cos(ang) * 160, vy: Math.sin(ang) * 160, r: 7, dmg, life: homingLife(a, 160, a.life || 3), pierce: 1, hit: new Set(), home: true, fx: a.vfx || 'soul', vfx: a.vfx || 'soul', ang: ang, phase: Math.random() * 6.28, stun: a.stun || 0 });
       }
-      if (struck) spawnRune(p.x, p.y, 22, VFX_HIT_COLOR[a.vfx || 'snake']);
+      if (struck) spawnRune(p.x, p.y, 22, VFX_HIT_COLOR[a.vfx || 'soul']);
       Sfx.fire();
     } else if (a.kind === 'spread') {
-      // 远程扇形：三焰扇一类，正面一片都过不去（三色火轮着扇）
+      // 远程扇形：三焰扇（V6C991）：扇面金银红三色，一扇出三只同色火凤，正面一片都过不去
       const ang0 = Math.atan2(tgt.y - p.y, tgt.x - p.x);
       for (let i = 0; i < cnt; i++) {
         const ang = ang0 + (i - (cnt - 1) / 2) * (a.spread || 0.5);
-        pushBullet({ x: p.x, y: p.y, vx: Math.cos(ang) * 300, vy: Math.sin(ang) * 300, r: 7, dmg, life: bulletLife(ang, a, 300, a.life || 1.2), pierce: 1, hit: new Set(), home: false, fx: a.vfx || 'fan', vfx: a.vfx || 'fan', ang: ang, hue: i % 3 });
+        pushBullet({ x: p.x, y: p.y, vx: Math.cos(ang) * 300, vy: Math.sin(ang) * 300, r: 7, dmg, life: bulletLife(ang, a, 300, a.life || 1.2), pierce: 1, hit: new Set(), home: false, fx: a.vfx || 'fan', vfx: a.vfx || 'fan', ang: ang, hue: i % 3, phase: i * 1.7 });
       }
       if (struck) spawnRune(p.x, p.y, 26, VFX_HIT_COLOR[a.vfx || 'fan']);
       Sfx.fire();
@@ -1818,20 +1818,20 @@
       if (struck) spawnRune(p.x, p.y, 30, VFX_HIT_COLOR[a.vfx || 'gold']);
       novaBlast(p.x, p.y, window.skillAtk.rad(a, lv), dmg, a.vfx || 'gold', a.attr || 'wu');
     } else if (a.kind === 'thunder') {
-      // 天落雷：辟邪神雷劈当面数敌，每一道都要看得见是从天上打下来的
-      // 天雷只在射程椭圆内落雷：看得见的地方才劈得到
+      // 辟邪神雷：青竹蜂云剑以万年金雷竹炼成，剑身自蕴淡金色雷弧（V4C426/444）——
+      // 雷弧离剑而出、劈向射程椭圆内的当面数敌，不是凭空自天劈落
       const pool = allEnemies().filter(x => {
         const nx = (x.x - p.x) / (a._ax || 560), ny = (x.y - p.y) / (a._ay || 560);
         return nx * nx + ny * ny <= 1;
       });
       for (let i = 0; i < Math.min(cnt, pool.length); i++) {
-        thunderStrike(pool[i].x, pool[i].y, dmg, pool[i]);
+        thunderStrike(pool[i].x, pool[i].y, dmg, pool[i], p.x, p.y - 16);
       }
       if (struck) spawnRune(p.x, p.y, 28, '#ffe08a');
       Sfx.nova();
     }
   }
-  // 天雷：先画一道自天而降的折线，再在落点炸开一圈雷光
+  // 辟邪神雷：一道雷弧从剑身（或自天）划到目标，落点炸开一圈雷光与雷网
   // 魔道 / 血道之敌：辟邪神雷见之先矮三分（韩立专修克制魔功的神雷，以金雷竹为引）
   function isEvil(e) { return !!(e && (e.kind === 'mo' || e.kind === 'blood' || e.spr === 'mo' || e.evil === true)); }
   // 雷网：落点处一圈交错的金白电网，魔道身上网更密
@@ -1842,10 +1842,12 @@
       G.parts.push({ web: true, ally: ally || 0, x, y, a0, a1, rad: rad * U.rand(0.6, 1), seed: U.rand(0, 6.28), life: 0.3, maxlife: 0.3, color });
     }
   }
-  function thunderStrike(x, y, dmg, target) {
+  function thunderStrike(x, y, dmg, target, fromX, fromY) {
     const evil = isEvil(target);
     const glow = '#ffe08a', core = '#fff6d8';
-    G.parts.push({ bolt: true, x: x, y0: y - 240, y: y, life: 0.42, maxlife: 0.42, color: glow, seed: Math.random() * 100 });
+    // 给了来源坐标 = 剑身雷弧离剑劈出（V4C426/444）；没给 = 自天而降（其它雷法沿用旧观感）
+    const from = (fromX != null && fromY != null) ? { x: fromX, y: fromY } : null;
+    G.parts.push({ bolt: true, x: x, x0: from ? from.x : x, y0: from ? from.y : y - 240, y: y, sky: !from, life: 0.42, maxlife: 0.42, color: glow, seed: Math.random() * 100 });
     G.parts.push({ ring: true, x: x, y, r: 6, maxr: 40, life: 0.38, maxlife: 0.38, color: glow });
     G.parts.push({ ring: true, x: x, y, r: 2, maxr: 22, life: 0.22, maxlife: 0.22, color: core });
     for (let i = 0; i < 10; i++) G.parts.push({ x: x + U.rand(-8, 8), y: y + U.rand(-8, 8), vx: U.rand(-170, 170), vy: U.rand(-180, 50), life: 0.34, maxlife: 0.34, size: 3, color: i % 2 ? core : glow });
@@ -1875,6 +1877,20 @@
         G.parts.push({ ray: true, x, y, ang, len: rad * 0.88, life: 0.45, maxlife: 0.45, color: i % 2 ? '#2e2038' : '#7a1626' });
       }
     }
+    // 天都尸火：极阴至寒的阴火（V4C406/482）—— 绿焰与黑火相间，不是寻常红火
+    if (vfx === 'corpsefire') {
+      for (let i = 0; i < 12; i++) {
+        const ang = i * Math.PI / 6;
+        G.parts.push({ ray: true, x, y, ang, len: rad * 0.9, life: 0.44, maxlife: 0.44, color: i % 2 ? '#16321f' : '#5fe08a' });
+      }
+    }
+    // 惊神刺：神念凝成尖刺直扎识海（V6C947/V7C1233）—— 淡紫细刺自爆心向外迸出
+    if (vfx === 'soul') {
+      for (let i = 0; i < 10; i++) {
+        const ang = i * Math.PI / 5 + 0.3;
+        G.parts.push({ ray: true, x, y, ang, len: rad * 0.78, life: 0.3, maxlife: 0.3, color: i % 2 ? '#e6d4ff' : '#b48cff' });
+      }
+    }
     for (const e of allEnemies()) if (U.dist(x, y, e.x, e.y) < rad + e.r) damageEnemy(e, dmg, { attr: attr || 'wu' });
     Sfx.nova();
   }
@@ -1894,7 +1910,7 @@
         for (let i = 0; i < cnt; i++) {
           const ang = p.orbAng + i * (Math.PI * 2 / cnt);
           const ox = p.x + Math.cos(ang) * rad, oy = p.y + Math.sin(ang) * rad;
-          // 带上是哪门功法的环绕（玄罡金环 / 大庚剑阵的青碧飞剑，长得不一样）
+          // 带上是哪门功法的环绕（金光罩的贴身金芒 / 剑阵的青碧飞剑 / 煞妖诀的黑煞，长得不一样）
           G.orbPos.push({ x: ox, y: oy, vfx: a.vfx || 'gang', ang: ang, i: i });
           for (const en of allEnemies()) {
             if (!en._orbCd) en._orbCd = {};
@@ -6728,49 +6744,38 @@
       ctx.fillStyle = 'rgba(255,190,190,0.9)';
       ctx.fillRect(-8, -1.2, 22, 2.4);
       ctx.restore();
-    } else if (vfx === 'snake') {
-      // 火蛇：蛇身按相位左右扭，从尾到头由粗到细；外面裹一层暗红火焰
-      const ph = (b.phase || 0) + (G.time || 0) * 13;
-      const N = 8, gap = 6.0;
-      const pts = [];
-      for (let k = 0; k < N; k++) {
-        const off = Math.sin(ph - k * 0.85) * (7.5 - k * 0.55);
-        pts.push([
-          b.x - Math.cos(ang) * (k * gap) - Math.sin(ang) * off,
-          b.y - Math.sin(ang) * (k * gap) + Math.cos(ang) * off
-        ]);
-      }
-      const path = () => {
-        ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
-        for (let k = 1; k < pts.length; k++) {
-          const mx = (pts[k - 1][0] + pts[k][0]) / 2, my = (pts[k - 1][1] + pts[k][1]) / 2;
-          ctx.quadraticCurveTo(pts[k - 1][0], pts[k - 1][1], mx, my);
-        }
-        ctx.stroke();
-      };
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = 'rgba(190,60,20,0.34)'; ctx.lineWidth = 11; path();   // 外焰
-      ctx.strokeStyle = 'rgba(255,140,55,0.95)'; ctx.lineWidth = 5.2; path(); // 蛇身
-      ctx.strokeStyle = 'rgba(255,224,150,0.85)'; ctx.lineWidth = 2.0; path();// 亮芯
-      ctx.lineCap = 'butt';
-      // 蛇头
-      ctx.fillStyle = '#ffb347';
-      ctx.beginPath(); ctx.arc(b.x, b.y, 5.2, 0, 6.28); ctx.fill();
-      ctx.fillStyle = '#fff3c8';
-      ctx.beginPath(); ctx.arc(b.x, b.y, 2.4, 0, 6.28); ctx.fill();
     } else if (vfx === 'fan') {
-      // 三焰扇：三色火轮着来（赤 / 橙 / 紫），越靠里越亮
-      const cols = [['#ff4a2e', '#ffd05a'], ['#ff9a2e', '#fff0b0'], ['#a45cff', '#e6ccff']];
+      // 三焰扇（V6C991）：扇面金银红三色，一扇出三只同色火凤 —— 不是一颗三色火球。
+      // 凤身前引、双翼后掠、尾羽拖长，翅尖随相位微微扑动，靠尾迹读出飞行方向。
+      const cols = [['#ffd76a', '#fff6cc'], ['#e6ecf2', '#ffffff'], ['#ff5a3c', '#ffc2a0']];
       const c = cols[(b.hue || 0) % 3];
-      ctx.globalAlpha = a0 * 0.9;
+      const flap = 0.55 + 0.25 * Math.sin((G.time || 0) * 18 + (b.phase || 0) + (b.hue || 0));
+      ctx.globalAlpha = a0;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(ang);
+      vfxTrail(-5, 0, 0, 24, c[0], a0 * 0.6);                          // 尾羽
       ctx.fillStyle = c[0];
-      ctx.beginPath(); ctx.arc(b.x, b.y, 8.5, 0, 6.28); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(9, 0); ctx.quadraticCurveTo(2, -3.4, -7, 0); ctx.quadraticCurveTo(2, 3.4, 9, 0); ctx.closePath(); ctx.fill();
+      const wy = 3 + flap * 5;
+      ctx.beginPath(); ctx.moveTo(2, -1.5); ctx.lineTo(-6, -wy); ctx.lineTo(-1, -1.5); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(2, 1.5); ctx.lineTo(-6, wy); ctx.lineTo(-1, 1.5); ctx.closePath(); ctx.fill();
       ctx.fillStyle = c[1];
-      ctx.beginPath(); ctx.arc(b.x, b.y, 4.4, 0, 6.28); ctx.fill();
-      vfxTrail(b.x, b.y, ang, 20, c[0], a0 * 0.5);
+      ctx.beginPath(); ctx.arc(5.2, 0, 2.1, 0, 6.28); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(13, -2); ctx.lineTo(10, 0); ctx.lineTo(13, 2); ctx.closePath(); ctx.fill();
+      ctx.restore();
     } else if (vfx === 'gold') {
-      ctx.fillStyle = 'rgba(255,225,120,0.95)';
-      ctx.beginPath(); ctx.arc(b.x, b.y, 6, 0, 6.28); ctx.fill();
+      // 念剑诀（V10C1755）：不掐诀、不抬手，一念起处金色剑光已在人前 —— 是一道金剑光，不是金珠
+      const gp = 0.5 + 0.5 * Math.sin((G.time || 0) * 12 + (b.phase || 0));
+      ctx.globalAlpha = a0 * (0.22 + gp * 0.12);
+      ctx.fillStyle = '#ffe98a';
+      ctx.beginPath(); ctx.arc(b.x, b.y, 10 + gp * 2, 0, 6.28); ctx.fill();
+      ctx.globalAlpha = a0;
+      vfxTrail(b.x, b.y, ang, 26, 'rgba(255,225,120,0.75)', a0 * 0.6);
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(ang);
+      ctx.fillStyle = 'rgba(255,214,110,0.95)';
+      ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(-8, 4); ctx.lineTo(-11, 0); ctx.lineTo(-8, -4); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(255,250,220,0.96)';
+      ctx.fillRect(-7, -1.1, 19, 2.2);
+      ctx.restore();
     } else if (vfx === 'fire') {
       // 火弹术：一团直射的火球（外焰暗红、内芯亮黄），拖一道火星
       ctx.fillStyle = 'rgba(255,96,32,0.55)';
@@ -6865,16 +6870,19 @@
     const p = G.player; if (!p) return;
     const t = (G.time || 0);
     if (fd.vfx === 'magnet') {
-      // 元磁神光：克尽天下五行的磁域 —— 灰金重波一圈圈压下去，压得金属发沉
+      // 元磁神光（V7C1210/1263）：凌玉灵以口诀换元磁山而修，大成后神光转为灰色，
+      // 专克五行之宝、五行之术 —— 灰白磁波一圈圈往内收拢，像把四周五行之物硬摄向中心。
       for (let i = 0; i < 3; i++) {
         const ph = (t * 0.55 + i / 3) % 1;
-        const r = fd.rad * (0.35 + ph * 0.65);
-        ctx.globalAlpha = (1 - ph) * 0.3;
-        ctx.strokeStyle = '#e0d49a'; ctx.lineWidth = 2.4;
+        const r = fd.rad * (1 - ph * 0.65);
+        ctx.globalAlpha = (1 - ph) * 0.34;
+        ctx.strokeStyle = ph < 0.5 ? '#d6dae0' : '#b8bec6'; ctx.lineWidth = 2.4;
         ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.28); ctx.stroke();
       }
-      ctx.globalAlpha = 0.09; ctx.fillStyle = '#8a8050';
+      ctx.globalAlpha = 0.10; ctx.fillStyle = '#7c8088';
       ctx.beginPath(); ctx.arc(p.x, p.y, fd.rad, 0, 6.28); ctx.fill();
+      ctx.globalAlpha = 0.5; ctx.fillStyle = '#eef1f4';
+      ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, 6.28); ctx.fill();
       ctx.globalAlpha = 1;
     } else if (fd.vfx === 'gravity') {
       for (let i = 0; i < 3; i++) {
@@ -6962,13 +6970,22 @@
       ctx.globalAlpha = 0.5; ctx.strokeStyle = '#8ef0cc'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.arc(o.x, o.y, 9, 0, 6.28); ctx.stroke(); ctx.globalAlpha = 1;
     } else if (o.vfx === 'gold') {
-      // 金光罩：原著“金光绕体”，罩体是一层亮金气泡般的护光，不是淡绿的罡气
+      // 金光罩（V1C88）：黄符拍身，浮出寸许金芒、厚如盔甲 —— 不是一颗透明气泡，
+      // 是一圈贴身金芒：内圈护体亮金，外沿 8 道寸许短芒随绕转明灭，读作“金芒裹身”。
+      const gt = G.time || 0, gk = o.i || 0;
+      ctx.save(); ctx.translate(o.x, o.y);
       ctx.globalAlpha = 0.3; ctx.fillStyle = '#ffe98a';
-      ctx.beginPath(); ctx.arc(o.x, o.y, 10, 0, 6.28); ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 0, 7.5, 0, 6.28); ctx.fill();
       ctx.globalAlpha = 0.95; ctx.fillStyle = '#fff3c0';
-      ctx.beginPath(); ctx.arc(o.x, o.y, 4.4, 0, 6.28); ctx.fill();
-      ctx.globalAlpha = 0.55; ctx.strokeStyle = '#ffe98a'; ctx.lineWidth = 1.4;
-      ctx.beginPath(); ctx.arc(o.x, o.y, 9.5, 0, 6.28); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, 3.4, 0, 6.28); ctx.fill();
+      ctx.globalAlpha = 0.78; ctx.strokeStyle = '#ffe98a'; ctx.lineWidth = 1.2;
+      for (let i = 0; i < 8; i++) {
+        const ra = gt * 2.2 + gk * 0.8 + i * Math.PI / 4;
+        const len = 8.5 + 1.8 * Math.sin(gt * 9 + i * 1.3);
+        ctx.beginPath(); ctx.moveTo(Math.cos(ra) * 5, Math.sin(ra) * 5);
+        ctx.lineTo(Math.cos(ra) * len, Math.sin(ra) * len); ctx.stroke();
+      }
+      ctx.restore();
       ctx.globalAlpha = 1;
     } else if (o.vfx === 'shasha') {
       // 煞妖诀：原著是「炼煞气为攻杀」「煞气绕身」—— 黑煞，不是血红。
@@ -6993,15 +7010,21 @@
       ctx.globalAlpha = 1;
     }
   }
-  // 天雷：自天而降的折线，三层描边（蓝辉 / 冷白 / 亮芯），落点炸一圈
+  // 雷弧折线：金辉 / 冷白 / 亮芯三层描边。给了 x0 就是离剑横劈（V4C426/444），
+  // 没给则是自天而降，落点另加一道短光柱炸开。
   function drawBolt(pt) {
     const a = Math.max(0, pt.life / pt.maxlife);
     const seg = 8;
+    const x0 = pt.x0 != null ? pt.x0 : pt.x, y0 = pt.y0;
+    const dx = pt.x - x0, dy = pt.y - y0;
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len, ny = dx / len;
     const pts = [];
     for (let i = 0; i <= seg; i++) {
-      const ny = pt.y0 + (pt.y - pt.y0) * (i / seg);
-      const amp = 16 * (1 - Math.pow(i / seg, 2) * 0.35);
-      pts.push([pt.x + Math.sin(pt.seed + i * 2.7) * amp, ny]);
+      const t = i / seg;
+      const amp = Math.min(16, len * 0.12) * (1 - Math.pow(t, 2) * 0.35);
+      const off = Math.sin(pt.seed + i * 2.7) * amp;
+      pts.push([x0 + dx * t + nx * off, y0 + dy * t + ny * off]);
     }
     const stroke = (w, col, al) => {
       ctx.globalAlpha = a * al; ctx.strokeStyle = col; ctx.lineWidth = w;
@@ -7012,21 +7035,23 @@
     stroke(9, 'rgba(255,200,90,0.55)', 0.4);   // 外围金辉，让雷“亮”出来
     stroke(4.5, '#fff3c8', 0.95);
     stroke(1.8, '#ffffff', 1);
-    // 落点一道短光柱（纯色叠加，不建渐变）
-    ctx.globalAlpha = a * 0.16; ctx.fillStyle = '#ffe9a8';
-    ctx.fillRect(pt.x - 9, pt.y - 46, 18, 52);
-    ctx.globalAlpha = a * 0.10;
-    ctx.fillRect(pt.x - 15, pt.y - 30, 30, 36);
+    // 天落雷才画落点光柱；离剑的雷弧到点即炸，不拖一道天光
+    if (pt.sky) {
+      ctx.globalAlpha = a * 0.16; ctx.fillStyle = '#ffe9a8';
+      ctx.fillRect(pt.x - 9, pt.y - 46, 18, 52);
+      ctx.globalAlpha = a * 0.10;
+      ctx.fillRect(pt.x - 15, pt.y - 30, 30, 36);
+    }
     ctx.globalAlpha = 1;
   }
   // ---------- 打击特效（零素材，全靠画） ----------
-  // 每一门功法的命中颜色不一样：剑气青碧、血魔红、火蛇橙、法术金。
+  // 每一门功法的命中颜色不一样：剑气青碧、血魔红、火弹橙、法术金。
   // 以前所有命中都是白方块，打谁都一样；颜色一分开，不用看飘字也知道是哪门功法打中的。
   const VFX_HIT_COLOR = {
     sword: '#ffffff', qingmang: '#9df0d0', blood: '#ff6a7a',
-    snake: '#ffb347', fan: '#ffd05a', gold: '#ffe98a', ice: '#9ad8ff',
+    fire: '#ff8a3c', fan: '#ffd05a', gold: '#ffe98a', ice: '#9ad8ff',
     gravity: '#b49cff', gang: '#dfefc0', thunder: '#ffe08a',
-    corpsefire: '#7dff9e', soul: '#c9a6ff', magnet: '#e0d49a',
+    corpsefire: '#7dff9e', soul: '#c9a6ff', magnet: '#c6cad0',
     swordarray: '#9df0d0',
     shasha: '#6a4a78', drill: '#ff8090', seal: '#ffd76a', dream: '#8ae8cc'
   };
@@ -18056,14 +18081,14 @@
     },
     // 魔道判定（辟邪神雷克魔逻辑会被直接断言）
     isEvil(e) { return isEvil(e); },
-    // 直接劈一道辟邪神雷，返回可断言的明细（含魔道加伤倍率 ×1.6）
-    thunderOnce(x, y, dmg, target) {
+    // 直接劈一道辟邪神雷，返回可断言的明细（克制倍率走 COUNTER 表：雷对魔/煞/阴/血 1.5 倍）
+    thunderOnce(x, y, dmg, target, fromX, fromY) {
       const g = G;
       const evil = isEvil(target);
       const webBefore = g.parts.filter(p => p.web).length;
       const hpBefore = target && target.hp != null ? target.hp : null;
-      const mult = evil ? 1.6 : 1;
-      thunderStrike(x, y, dmg, target);
+      const mult = counterMul('lei', target);
+      thunderStrike(x, y, dmg, target, fromX, fromY);
       const webAfter = g.parts.filter(p => p.web).length;
       const hpAfter = target && target.hp != null ? target.hp : null;
       return {
@@ -18099,7 +18124,6 @@
       switch (name) {
         case 'qingmang': g.bullets.push({ x, y, vx: 300, vy: 0, r: 6, dmg: 0, life: 1, pierce: 1, hit: new Set(), home: false, vfx: 'qingmang', ang: 0 }); break;
         case 'blood': g.bullets.push({ x, y, vx: 300, vy: 0, r: 6, dmg: 0, life: 1, pierce: 1, hit: new Set(), home: false, vfx: 'blood', ang: 0, phase: 1 }); break;
-        case 'snake': g.bullets.push({ x, y, vx: 160, vy: 0, r: 7, dmg: 0, life: 3, pierce: 1, hit: new Set(), home: true, vfx: 'snake', ang: 0, phase: 0.5 }); break;
         case 'fan': g.bullets.push({ x, y, vx: 300, vy: 0, r: 7, dmg: 0, life: 1, pierce: 1, hit: new Set(), home: false, vfx: 'fan', ang: 0, hue: 0 }); break;
         case 'gold': novaBlast(x, y, 80, 0, 'gold'); g.bullets.push({ x, y, vx: 0, vy: 0, r: 6, dmg: 0, life: 1, pierce: 1, hit: new Set(), vfx: 'gold', ang: 0 }); break;
         case 'ice': g.fieldSlow.push({ rad: 80, slow: 0.45, vfx: 'ice' }); break;

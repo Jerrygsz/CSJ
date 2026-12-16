@@ -53,7 +53,6 @@ const produced = [];
 const shots = [
   ['qingmang', 'fx-qingmang.png', false],
   ['blood', 'fx-blood.png', false],
-  ['snake', 'fx-snake.png', false],
   ['fan', 'fx-fan.png', false],
   ['gold', 'fx-gold.png', false],
   ['ice', 'fx-ice.png', false],

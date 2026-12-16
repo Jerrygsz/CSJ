@@ -3,11 +3,11 @@
 // type 决定这门功法在战斗里怎么走（落实「该近战就近战、该远程就远程」）：
 //   passive    常驻被动：学会即在身上运着，不占装配槽（回血/移速/爆发概率一类）
 //   ranged     远程定向弹道（飞剑、剑气、血煞）—— 瞄准最近之敌打出去
-//   ranged_aoe 远程群攻（追踪火蛇 / 中心爆发 / 扇形喷射 / 天雷）
+//   ranged_aoe 远程群攻（火球 / 中心爆发 / 扇形喷射 / 落雷）
 //   aura       近身领域：环绕护体 或 踏地领域（贴身才生效，真近战）
 //
 // atk   = 进攻参数（只有 ranged / ranged_aoe / aura 用得上）
-//   kind      beam 定向多段 | homing 追踪 | spread 扇形 | burst 中心爆发 | thunder 天落雷 | orbit 环绕 | field 领域
+//   kind      beam 定向多段 | homing 追踪 | spread 扇形 | burst 中心爆发 | thunder 离剑雷弧 | orbit 环绕 | field 领域
 //   base/perLv      伤害 = base + perLv × 层数
 //   cd              间隔秒数；cdBase/cdPerLv/cdMin 用于随层数缩短的间隔
 //   countBase/countPerLv 弹数 / 落雷数；pierceBase/piercePerLv 穿透
@@ -26,145 +26,145 @@ window.SKILLS = [
   // ============ 炼气期：七玄门根基 → 太南小会 → 血色禁地 → 天星城 ============
   { id: 'sword', name: '驱物术', icon: '💫', max: 6, minLv: 1, main: true, type: 'ranged',
     atk: { kind: 'beam', base: 8, perLv: 3, cd: 0.85, countBase: 1, countPerLv: 0.34, pierceBase: 3, piercePerLv: 1 / 3, range: 360, home: false, life: 1.4, vfx: 'qingmang' },
-    desc: '以神念御物，一道青光直取最近的敌人；同一缕神念也顺手把四周的灵物摄来，修得越深，神念所及越广。与御风诀、定神符同属长春功所含的三门基础法术，韩立起步就靠它' },
+    desc: '以神念御物，一道剑光直取最近的敌人；同一缕神念也顺手把四周的灵物摄来，修得越深，神念所及越广。与火弹术、定神符、御风诀、天眼术同属长春功所附五门基础法术（V1C67），韩立起步就靠它' },
   { id: 'fire', name: '火弹术', icon: '☄️', max: 5, minLv: 5, type: 'ranged_aoe',
     atk: { kind: 'beam', base: 14, perLv: 6, cd: 1.5, countBase: 1, countPerLv: 0.5, range: 520, home: false, life: 1.5, pierceBase: 1, vfx: 'fire' },
-    desc: '长春功所含的基础法术：弹出一团红火球，直直打出去。韩立最早会的攻击手段' },
+    desc: '长春功所附五门基础法术之一（V1C67）：弹出一团红火球，以法力催射出去，几乎无物不燃。韩立最早会的攻击手段，还试过只施法一半、把小火球握在掌心当兵器使（V1C75）' },
   { id: 'orb', name: '金光罩', icon: '🌟', max: 5, minLv: 8, type: 'aura',
     atk: { kind: 'orbit', base: 6, perLv: 3, rad: 36, countBase: 0, countPerLv: 1, cdHit: 0.4, vfx: 'gold' },
-    desc: '金光上人那门护体金光：一层金罩绕身流转，本是护体，近身者也要挨一记。韩立夺来改成了自己的' },
+    desc: '金光上人一张黄符拍在身上所化的护体金光：寸许金芒厚如盔甲，罩得风雨不透（V1C88）。韩立观其符光后依样习得，金罩绕身，近身者也要挨一记' },
   { id: 'nova', name: '定神符', icon: '🪬', max: 5, minLv: 12, type: 'ranged_aoe',
     atk: { kind: 'burst', base: 10, perLv: 5, cdBase: 4.5, cdPerLv: 0.3, cdMin: 2.5, radBase: 80, radPerLv: 10, range: 9999, vfx: 'gold' },
-    desc: '定神符一抖，金色符光炸开，近身者心神一荡。长春功中所含的安神破幻之符' },
+    desc: '定神符一抖，金色符光炸开，近身者被符光罩住、身形一滞（V1C54/75）。须黄纸朱砂绘成法符才能施展，长春功所附五门基础法术之一' },
   { id: 'frost', name: '冰冻术', icon: '❄️', max: 5, minLv: 20, type: 'aura',
     atk: { kind: 'field', base: 2, perLv: 1, radBase: 60, radPerLv: 8, slow: 0.45, cdHit: 0.5, vfx: 'ice' },
-    desc: '长春功所含冰冻术：身周五丈寒气凝结，踏入者行动迟滞' },
+    desc: '太南小会所得八门法术之一（V2C138–139）：地域性法术，法力所及、有水之处尽凝成冰，踏入者行动迟滞' },
   { id: 'changchun', name: '长春功', icon: '🌿', max: 6, minLv: 1, type: 'passive',
     effect: { regen: 0.5, xpMul: 0.05 },
     desc: '墨大夫传授的引气吐纳根基，韩立炼气期的根本功法。缓缓回血，修为略进' },
   { id: 'swift', name: '罗烟步', icon: '💨', max: 5, minLv: 1, type: 'passive',
     effect: { spd: 0.09 },
-    desc: '血色禁地所得身法真传，步法如烟，移速大增' },
+    desc: '墨大夫遗下的《眨眼剑谱》所载秘技（V1C40–43）：见缝插针，短距离内以体力换极速，狭小处最奇妙；不耗法力，步法如烟' },
   { id: 'haste', name: '御风诀', icon: '🌬️', max: 5, minLv: 15, type: 'passive',
     effect: { spd: 0.08 },
-    desc: '长春功所含的三门基础法术之一：御风而行，法力不竭则身不停，长途赶路最省力。韩立起步就靠它' },
+    desc: '长春功所附五门基础法术之一（V1C67）：御风而行，法力不竭则身不停，长途赶路最省力。韩立起步就靠它' },
 
   // ============ 筑基期：地火之屋 → 乱星海 ============
   { id: 'qingyuan', name: '青元剑诀', icon: '🎋', max: 7, minLv: 36, type: 'passive',
     effect: { dmg: 0.05, atkSpd: 0.02 },
-    desc: '青元子创立的剑道根本，韩立筑基后期补全。御剑更利、出手更疾，是刻在他一辈子里的剑法' },
+    desc: '青元子所创的剑道功法，原为玄剑门镇派绝学，黄枫谷仅存残本九层（V3C217）；韩立筑基后期补全。御剑更利、出手更疾，是刻在他一辈子里的剑法' },
   { id: 'dayan', name: '大衍诀', icon: '🧠', max: 7, minLv: 36, type: 'passive',
     effect: { xpMul: 0.05, crit: 0.015 },
-    desc: '元神培炼之法，前四层。神识大增，出手更狠' },
+    desc: '千竹教开派祖师所创（V3C232）：专强神识、修分神之术，正本前四层。神识大增，出手更狠' },
 
   // ============ 结丹期：乱星海 → 虚天殿 ============
   { id: 'jianfen', name: '剑影分光术', icon: '🗡️', max: 6, minLv: 56, type: 'ranged',
-    enlighten: true, prereq: 'qingyuan',   // 原著：青元剑诀第三层神通，可由青元剑诀顿悟进阶
+    enlighten: true, prereq: 'qingyuan',   // 原著：青元剑诀后三层大成的神通（V3C217），可由青元剑诀顿悟进阶
     atk: { kind: 'beam', base: 6, perLv: 2.5, cd: 1.5, countBase: 2, countPerLv: 0.5, range: 460, spread: 0.26, pierceBase: 2, life: 1.3, vfx: 'swordarray' },
-    desc: '青元剑诀第三层神通：一剑化数影，同出同归。剑影初成不过本体十之一二，修到九层才有三分之一，影多而每影皆轻' },
+    desc: '青元剑诀后三层大成的神通（V3C217）：借飞剑剑光另幻出一道剑影，与本体同出同归；剑影初成只有本体十分之一威能，修到九层才有三分之一，第七层起每升一层多炼一道' },
   { id: 'shayao', name: '煞妖诀', icon: '🦇', max: 6, minLv: 56, type: 'aura',
     atk: { kind: 'orbit', base: 8, perLv: 4, rad: 42, countBase: 1, countPerLv: 1, cdHit: 0.45, vfx: 'shasha' },
-    desc: '玄阴经里炼煞气为攻杀的一路：煞气绕身，触者即伤。修得越深，环越宽' },
+    desc: '黑煞教四大血侍所修的魔功（V3C330），与玄阴经一脉相通：炼煞气为攻杀，煞气绕身，触者即伤；修得越深，环越宽' },
   { id: 'xueling', name: '血灵钻', icon: '💢', max: 6, minLv: 60, type: 'ranged',
     atk: { kind: 'beam', base: 26, perLv: 10, cd: 2.4, countBase: 1, countPerLv: 0.34, range: 520, pierceBase: 3, life: 1.2, vfx: 'drill' },
-    desc: '煞丹术体系的杀招：精血凝成一枚钻，指劲打出，专破护体灵光' },
+    desc: '把体内真元慢慢凝练压缩数十倍、暗藏体内，出其不意时一次性打出（V3C326）；离体凝成血色尖锥，专破护体灵光' },
   // 原著 V6C914–915《明王诀》：大晋佛宗冯家先祖的玉简，韩立元婴期才得、参研数年。
   { id: 'mingwang', name: '明王诀', icon: '🧘', max: 5, minLv: 82, type: 'passive',
     effect: { armor: 0.05, maxhp: 60 },
-    desc: '佛门炼体之法，借煞气淬身、化煞不伤神。痛是真痛，扛过去肉身就是一重法宝' },
+    desc: '大晋佛宗冯家先祖玉简所载的佛门护法功法（V6C915）：借煞气淬身、化煞不伤神。痛是真痛，扛过去肉身就是一重法宝' },
   // 原著 V5C605《血影遁》：乱星海兽皮书上的妖族身法，韩立元婴期才得。
   { id: 'jifeng', name: '疾风九变', icon: '🌪️', max: 5, minLv: 82, type: 'passive',
     effect: { spd: 0.07, atkSpd: 0.04 },
-    desc: '妖族禽修的身法：九转之间身形如风，配风雷翅可再快一线' },
+    desc: '兽皮书所载的妖族禽修身法（V5C605/V7C1195）：身法九转、动如风，本须天生双翅与妖躯；韩立以明王诀炼体、借风雷翅才改修成功' },
   { id: 'xuelian', name: '血炼神光', icon: '🩸', max: 6, minLv: 56, type: 'ranged',
     atk: { kind: 'beam', base: 18, perLv: 7, cd: 1.8, countBase: 1, countPerLv: 0.34, range: 480, pierceBase: 2, life: 1.3, leech: 0.35, vfx: 'blood' },
-    desc: '越皇所修的血炼之法：一道血光打出去，沾者精血被夺，三成五化回己身' },
+    desc: '越皇所修的血道魔功（V3C330），与玄阴经一脉相通；韩立令曲魂修之：一道血光打出去，沾者精血被夺，三成五化回己身' },
   // 原著 V6C861《重返落云》：大衍神君改制三十一种材料，韩立**元婴后期**才炼成 —— 结丹期学不到。
   { id: 'sanyan', name: '三焰扇', icon: '🪭', max: 6, minLv: 82, type: 'ranged_aoe',
     atk: { kind: 'spread', base: 11, perLv: 4, cd: 2.6, countBase: 3, countPerLv: 0.5, range: 480, home: false, life: 1.2, spread: 0.5, pierceBase: 1, vfx: 'fan' },
-    desc: '虚天殿所得古宝扇形仿法，三色火扇一扇到底，正面一片都过不去' },
+    desc: '大晋所得七焰扇炼制玉简，大衍神君把八十一种材料减为三十一种仿成此扇（V6C822/861）：扇面金银红三色，一扇扇出三色火凤（V6C991）' },
   { id: 'fenglei', name: '风雷翅', icon: '🪽', max: 6, minLv: 56, type: 'passive',
     effect: { spd: 0.12 },
     desc: '乱星海炼器所得飞行翼，背生双翼，闪转腾挪都快人一线' },
   // 原著 V9C1737《戎族》：梵圣金身的金光神通，要到炼虚之后才由金身显出 —— 结丹期不该有。
   { id: 'tongbao', name: '洞漩金光', icon: '🕳️', max: 6, minLv: 150, type: 'aura',
     atk: { kind: 'field', base: 14, perLv: 6, radBase: 70, radPerLv: 10, slow: 0.6, cdHit: 0.45, vfx: 'gold' },
-    desc: '梵圣金身的神通：掌中一团金色漩涡，四周空气一紧，遁光都动不得。被吸住的，多半出不来' },
+    desc: '梵圣金身的大神通（V9C1738–39）：一颗头颅低喝一声，金光卷成漩涡，合体修士被吸住也难逃；金身全力施为，连空间光阵都挡不住' },
 
   // ============ 元婴期：天南 → 坠魔谷 → 大晋 ============
   { id: 'dageng', name: '大庚剑阵', icon: '⚔️', max: 7, minLv: 82, type: 'ranged',
     atk: { kind: 'beam', base: 20, perLv: 8, cd: 2.2, countBase: 4, countPerLv: 0.34, range: 560, spread: 0.3, pierceBase: 3, life: 1.5, vfx: 'swordarray' },
-    desc: '庚精入剑，青竹蜂云剑为骨：一阵五道剑气齐出，元婴期的主杀招' },
+    desc: '青元剑诀的剑阵神通（V5C759）：以庚精淬炼青竹蜂云剑，剑阵一成，漫天剑光齐出，元婴期的主杀招' },
   { id: 'tiandu', name: '天都尸火', icon: '🔥', max: 7, minLv: 82, type: 'ranged_aoe',
     atk: { kind: 'burst', base: 22, perLv: 9, cdBase: 5.0, cdPerLv: 0.3, cdMin: 3.0, radBase: 110, radPerLv: 12, range: 9999, vfx: 'corpsefire' },
-    desc: '魔道尸火，焚的是魂不是身。一团绿黑阴火落下去，方圆十丈自燃' },
+    desc: '极阴祖师所修的魔道尸火（V4C406）：绿焰黑火、极阴至寒，焚的是魂不是身。一团绿黑阴火落下去，方圆十丈自燃' },
   // 原著 V7C1255《力压二妖》：金蛟王身上夺来，韩立化神之后才炼（元婴期拿不到）。
   { id: 'cuigu', name: '淬骨诀', icon: '🦴', max: 5, minLv: 112, type: 'passive',
     effect: { maxhp: 130, regen: 0.6 },
-    desc: '金蛟王身上夺来的炼体法：把骨头当法宝淬，淬成了，单臂举万斤' },
+    desc: '金蛟王储物袋中所得的法诀（V7C1256）：把浑身骨骼当法宝一般培炼，肉身随之强横；配龙鳞果同修，进境一日千里（V7C1263）' },
   { id: 'tuotian', name: '托天魔功', icon: '🗿', max: 5, minLv: 86, type: 'passive',
     effect: { armor: 0.08, maxhp: 50 },
-    desc: '乱星海的防御魔功：覆一层金鳞在皮肉下，寻常法宝打上去只留一道白痕' },
+    desc: '蛮胡子所修的魔道炼体功法（V4C457）：浑身生出铜钱大的金色鳞片、金光如球，硬抗寻常法宝，狭窄处最占便宜' },
   { id: 'xueying', name: '血影遁', icon: '🌫️', max: 5, minLv: 86, type: 'passive',
     effect: { spd: 0.12, armor: 0.03 },
-    desc: '燃精血换一线生机：一遁百里，回头时只剩一道血影' },
+    desc: '兽皮书上所载的妖族秘术（V5C605）：燃精血、借双翅之力一遁百里；无翅之人强行施展连身形都稳不住' },
   { id: 'dayan2', name: '大衍诀·后三层', icon: '🔮', max: 7, minLv: 82, type: 'passive',
     effect: { xpMul: 0.06, crit: 0.02 },
-    desc: '大衍神君亲手补全的那半卷。神识通天，看一眼就能想明白对方下一招往哪去' },
+    desc: '大衍神君补全的后半部（V6C945）。神识通天，看一眼就能想明白对方下一招往哪去' },
   { id: 'leishen', name: '辟邪神雷', icon: '🌩️', max: 7, minLv: 82, type: 'ranged_aoe',
     atk: { kind: 'thunder', base: 14, perLv: 6, cd: 2.4, countBase: 1, countPerLv: 0.34, range: 560, vfx: 'thunder' },
-    desc: '韩立专修克制魔功的神雷，以金雷竹为引，自天劈落。魔道见此雷，先矮三分' },
+    desc: '青竹蜂云剑以万年金雷竹炼成，剑身自蕴淡金色雷弧（V4C426/444）；一催剑诀，雷弧离剑而出，专克魔道鬼物——魔道见此雷，先矮三分' },
   { id: 'qinxian', name: '惊神刺', icon: '🪡', max: 7, minLv: 82, type: 'ranged_aoe',
     atk: { kind: 'burst', base: 26, perLv: 9, cdBase: 4.2, cdPerLv: 0.25, cdMin: 2.6, radBase: 120, radPerLv: 16, range: 9999, vfx: 'soul' },
-    desc: '大衍诀演出的神识杀招：一道神念凝成尖刺扎进识海，荡开的余波远近皆受' },
+    desc: '大衍诀的神识杀招（V6C947/V7C1233）：一道神念凝成尖刺直扎识海，中者脑中剧痛、神念失控，远近皆受余波' },
   { id: 'shishen', name: '失神刺', icon: '🔱', max: 7, minLv: 102, type: 'ranged',
     enlighten: true, prereq: 'qinxian',   // 原著：参照惊神刺自创的简化版，可由惊神刺顿悟进阶
     atk: { kind: 'homing', base: 9, perLv: 4, cd: 2.6, countBase: 1, countPerLv: 0.34, range: 520, pierce: 1, life: 2.2, vfx: 'soul', stun: 0.65 },
     desc: '参照惊神刺自创的简化版：一缕神念扎进识海，人不伤，神先懵。一击之后自己也头晕，再无力补第二下' },
   { id: 'huashen', name: '身外化身', icon: '👥', max: 5, minLv: 110, type: 'passive',
     effect: { dmg: 0.04 }, avatar: true,
-    desc: '玄阴经里的分神之法：以曲魂养出一具化身，替你出手。它打它的，你打你的' },
+    desc: '得自越皇灰白玉简的分神秘术（V4C373）：割一缕分神寄于躯体，养出一具化身替你出手；筑基之后方可修' },
   // 原著 V9C1526 / V10C1755《念剑诀》：青元剑诀最后一门剑阵，韩立**合体期**才布得出。
   { id: 'jzhen', name: '青蟠剑阵', icon: '🐍', max: 7, minLv: 200, type: 'aura',
     atk: { kind: 'orbit', base: 12, perLv: 5, rad: 78, countBase: 4, countPerLv: 0.5, cdHit: 0.35, vfx: 'swordarray' },
-    desc: '青蟠剑阵成了：四柄飞剑绕身不急不缓，进圈的就挨剑。剑阵一圆，人便是一处绝地' },
+    desc: '青元剑诀最后一种剑阵（V10C1755）：以重炼过的飞剑布阵，飞剑绕身、此起彼伏，进圈的就挨剑；韩立还把念剑诀的一点领悟融了进去' },
   { id: 'heisha', name: '黑煞修罗功', icon: '👹', max: 7, minLv: 102, type: 'ranged_aoe',
     atk: { kind: 'burst', base: 20, perLv: 8, cdBase: 4.8, cdPerLv: 0.3, cdMin: 2.8, radBase: 100, radPerLv: 11, range: 9999, vfx: 'shasha' },
-    desc: '玄阴经里的修罗一路：一身黑煞鼓到极处炸开，三尺之内尽成血雾' },
+    desc: '黑煞教小王子的魔功（V3C299/330）：煞气入体、戾气暴涨，鼓到极处炸开，三尺之内尽成血雾' },
   { id: 'jinshen', name: '禁神术', icon: '🔒', max: 7, minLv: 112, type: 'ranged',
     atk: { kind: 'homing', base: 10, perLv: 4, cd: 3.2, countBase: 1, countPerLv: 0.2, range: 520, life: 2.4, vfx: 'seal', stun: 1.15 },
-    desc: '锁神而非伤身：一道禁制扣住对方神识，人还站着，念头动不了' },
+    desc: '天星双圣严禁外传的秘术（V4C406/V5C644）：一道禁制扣在神识上，锁神不伤身；人还站着，念头动不了' },
   { id: 'lihun', name: '离魂术', icon: '👁️', max: 6, minLv: 102, type: 'ranged',
     atk: { kind: 'homing', base: 11, perLv: 5, cd: 2.2, countBase: 2, countPerLv: 0.34, range: 480, life: 2.0, vfx: 'soul', stun: 0.45 },
-    desc: '阴术之一：把魂往外勾一把，对方愣神的工夫，够你走完一招' },
+    desc: '玄阴经所载的阴术（V5C793）：把对方神魂一点一点往外勾散，人还站着，神已钝了' },
   { id: 'mengyin', name: '梦引术', icon: '💤', max: 6, minLv: 110, type: 'ranged',
     atk: { kind: 'homing', base: 7, perLv: 3, cd: 2.0, countBase: 1, countPerLv: 0.34, range: 500, life: 2.2, vfx: 'dream', stun: 0.55 },
-    desc: '玄阴经所载的秘功：一缕引梦之气渡过去，把对方这一段记忆悄悄抹了。人还醒着，却忘了刚才要做什么' },
+    desc: '玄阴经所载的秘功（V5C657）：施术时脸上青气一闪，一缕引梦之气渡过去，把对方这一段记忆封印、篡改' },
   { id: 'huanxing', name: '换形诀', icon: '🎭', max: 5, minLv: 112, type: 'passive',
     effect: { armor: 0.05, spd: 0.08 },
-    desc: '换一副皮相行走：气息身形都能改。只是术一施开，一身法力只动得七成' },
+    desc: '玄阴经秘术（V4C534）：拉长缩短身体各部、改变肌肤颜色，顶级的改头换面之术；只是术一施开，一身法力只动得七成' },
   // 原著 V8C1351《百脉炼宝诀》：佛魔同源的炼体法，灵界才见（人界大晋佛宗只有金刚诀一脉）。
   { id: 'fansheng', name: '梵圣真魔功', icon: '🕉️', max: 6, minLv: 150, type: 'passive',
     enlighten: true, prereq: 'mingwang',  // 原著：明王诀走到尽头的模样，可由明王诀顿悟进阶
     effect: { armor: 0.06, maxhp: 110, dmg: 0.03 },
-    desc: '明王诀走到尽头的模样：佛魔同体，肉身与法力一起压进骨头里' },
+    desc: '明王诀、托天魔功、百脉炼宝诀三部合称（V8C1351）：佛魔同体、法体双修，肉身与法力一起压进骨头里' },
   { id: 'shadan', name: '煞丹术', icon: '🔴', max: 5, minLv: 112, type: 'passive',
     effect: { dmg: 0.07, maxhp: 60 },
-    desc: '以煞凝丹的备用法门：正路走不通时，拿一身煞气硬压出一颗丹来' },
+    desc: '玄阴经里以煞凝丹的秘术（V3C330）：正路走不通时，拿一身煞气硬压出一颗丹来，只有三成把握' },
   { id: 'yuanci', name: '元磁神光', icon: '🧲', max: 7, minLv: 102, type: 'aura',
     atk: { kind: 'field', base: 10, perLv: 8, radBase: 90, radPerLv: 14, slow: 0.62, cdHit: 0.4, vfx: 'magnet' },
-    desc: '元磁山炼化之后的重力神光，破化神的门。场中人动不了，还得一直挨' },
+    desc: '凌玉灵以元磁神光口诀与元磁山相换（V7C1210）：借元磁山修炼，大成后神光转为灰色，专克五行之宝、五行之术（V7C1263）' },
   { id: 'wuzi', name: '五子同心魔', icon: '🖐️', max: 7, minLv: 102, type: 'passive',
     effect: { crit: 0.05, dmg: 0.05 },
-    desc: '昆吾山所得子母魔头操控法，五魔分神助战，出手更毒' },
+    desc: '阴罗宗乾老魔的五具化身魔子，昆吾山灭魔后得黑玉简控之（V6C1078/1107）：五魔同心，各具元婴初期修为，联手可敌元婴后期' },
   { id: 'xuanyin', name: '玄阴经', icon: '📕', max: 6, minLv: 56, type: 'passive',
     effect: { dmg: 0.06, armor: 0.04 },
-    desc: '乱星海顶级魔道功法，玄骨、极阴一脉所修。出手更狠、护体更厚；煞妖诀、血炼神光、天都尸火皆由此经而出' },
+    desc: '乱星海顶级魔道功法（V4C519）：玄阴大法一脉的根本，换形诀、梦引术、离魂术等秘术皆载于此经。出手更狠、护体更厚' },
 
   // ============ 化神期：人界之巅，只待飞升 ============
   { id: 'pojie', name: '破界符', icon: '🌀', max: 7, minLv: 112, type: 'passive',
     effect: { xpMul: 0.05, pickup: 0.25 },
-    desc: '玲珑所留的飞升之凭，空间之力加身。握着它，才知道什么叫界外还有界' }
+    desc: '玲珑临行所赠的破界符（V6C1120）：能破开空间障壁，黄光一闪、困境自解；握着它，才知道什么叫界外还有界' }
 ];
 
 // ---------- 属性（P1-2 神通克制） ----------
@@ -175,7 +175,7 @@ window.SKILLS = [
 window.SKILL_ATTR = {
   // 剑：驱物术、青元剑诀一路的飞剑，对修士最利
   sword: 'jian', jianfen: 'jian', dageng: 'jian', jzhen: 'jian',
-  // 火 / 冰：长春功所含的基础法术
+  // 火 / 冰：火弹术、三焰扇属火；冰冻术是太南小会八法之一，属冰
   fire: 'huo', sanyan: 'huo', frost: 'bing',
   // 金光罩 / 洞漩金光 / 元磁神光：护体类神通，压得住阴物
   orb: 'guang', tongbao: 'guang', yuanci: 'guang',

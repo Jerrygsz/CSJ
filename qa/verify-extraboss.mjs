@@ -88,6 +88,10 @@ for (const id in TABLE) {
     F.clearProgress(); F.setLevel(600); F.unlockAll();
     const mid = F.enterMap(id, 'easy');
     if (mid !== id) return { mid, seq: [] };
+    // 只验「刷出顺序」：别让 600 级的自动施法在采样前把主 Boss 打死
+    // （野狼帮主 Boss 血薄，30 帧就能被秒，续战 Boss 先顶上来，顺序会被读成 [extra]）
+    if (F.G.player) F.G.player.skills = {};
+    F.G.god = true;
     return { mid, seq: [] };
   }, id);
   if (r.mid !== id) { fightBad.push(id + ':enter=' + r.mid); continue; }

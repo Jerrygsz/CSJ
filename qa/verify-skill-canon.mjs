@@ -2,7 +2,7 @@
 // 三组断言：
 //   A 数据层：功法形态/特效/描述与原著对得上（洞漩金光不再是敛财被动、念剑诀是金剑、
 //     惊神刺不是音攻、梦引术不是催眠、御风诀是遁术、剑影弱于本体、元磁近乎定身）
-//   B 顿悟加成：煞气满抽的三张卡，描述提到的属性必须真作用到对应字段
+//   B 顿悟加成：描述提到的属性必须真作用到对应字段；拾取卡已删、半径锁全屏
 //     （field 的 range→rad、cd→cdHit；burst 的 range→radBase、cd→cdBase；
 //      被动/field/burst 不许再抽到空转的 count/dur）
 //   C 实战：洞漩金光铺出金色场、念剑诀打出金色剑光，且无报错
@@ -110,38 +110,26 @@ ok(probe.mods.nianjian.indexOf('count') >= 0 && probe.mods.nianjian.indexOf('dur
    '远程类仍可抽「多打一发 / 持续」', probe.mods.nianjian);
 ok(probe.mods.changchun.length === 0, '被动功法不提供任何加成卡（此前「伤害+25%」空转）', probe.mods.changchun);
 
-// 拾取卡：+30%/张、不设上限 —— 一路叠到覆盖整屏（视口半对角线）才锁住
+// 拾取卡已删（拾取范围归驱物术与装备，不再进顿悟卡池）；半径到全屏即锁住、不污染永久加成
 const pk = await page.evaluate(() => {
   const F = window.__FR, G = F.G;
   G.bonus = G.bonus || {};
   const keepBonus = G.bonus.pickup || 0, keepRun = G.runP || {};
   G.bonus.pickup = 0; G.runP = {};
-  const m = F.passiveMods().find(x => x.k === 'pickup');
-  const base = F.pickInfo();
-  F.addRunPassive('pickup', 0.30);
-  const one = F.pickInfo();
-  // 一路叠到覆盖整屏，数一数要几张
-  let n = 1;
-  while (!F.pickInfo().isFull && n < 400) { F.addRunPassive('pickup', 0.30); n++; }
-  const hit = F.pickInfo();
-  // 满了以后再叠两张：半径必须锁住不涨（否则白算更远的距离）
-  F.addRunPassive('pickup', 0.30); F.addRunPassive('pickup', 0.30);
-  const over = F.pickInfo();
-  // 走一次真实的卡落地，确认写的是 runP 而不是永久加成 G.bonus
-  const landed = F.insightPickC('pickup');
+  const mods = F.passiveMods();
+  const info = F.pickInfo();
+  // 走一次真实的卡落地（移速卡），确认写的是 runP 而不是永久加成 G.bonus
+  const landed = F.insightPickC('spd');
   G.runP = keepRun; G.bonus.pickup = keepBonus;
-  return { m: m, base: +base.r.toFixed(2), one: +one.r.toFixed(2), ratio: +(one.r / base.r).toFixed(3),
-    n: n, full: +hit.full.toFixed(2), hitRaw: +hit.raw.toFixed(2), hitR: +hit.r.toFixed(2),
-    overR: +over.r.toFixed(2), landedBonus: +landed.bonus.toFixed(3), landedRunP: +landed.runP.toFixed(2) };
+  return {
+    hasPickup: mods.some(m => m.k === 'pickup'),
+    cardKeys: mods.map(m => m.k),
+    r: +info.r.toFixed(2), full: +info.full.toFixed(2),
+    landedBonus: +landed.bonus.toFixed(3), landedRunP: +landed.runP.toFixed(2)
+  };
 });
-ok(pk.m && pk.m.v === 0.30, '拾取卡数值 +20% → +30%', pk.m);
-ok(pk.m && /拾取范围/.test(pk.m.name) && /30%/.test(pk.m.name), '拾取卡文案写明「拾取范围 +30%」', pk.m && pk.m.name);
-ok(pk.m && pk.m.cap === null, '拾取卡已解除上限（cap 为 null，不再卡 1.5）', pk.m && pk.m.cap);
-ok(Math.abs(pk.ratio - 1.30) < 0.005, '拾取范围真的放大 1.30 倍（半径同步）', pk);
-ok(pk.hitRaw >= pk.full && Math.abs(pk.hitR - pk.full) < 0.01,
-  '不停叠下去能覆盖整屏（半径达视口半对角线后锁在全屏）', { 张数: pk.n, 原始半径: pk.hitRaw, 全屏所需: pk.full });
-ok(pk.overR === pk.hitR, '覆盖全屏后半径锁住、不再虚涨', { 满时: pk.hitR, 再叠两张: pk.overR });
-console.log('   · 全屏拾取需要 ' + pk.n + ' 张：基础 ' + pk.base + 'px → 视口半对角线 ' + pk.full + 'px');
+ok(!pk.hasPickup && pk.cardKeys.indexOf('pickup') < 0, '顿悟被动卡池不含拾取卡（拾取范围归驱物术与装备）', pk.cardKeys);
+ok(pk.r > 0 && pk.r <= pk.full + 0.01, '拾取半径不超过视口半对角线（覆盖全屏即锁住）', pk);
 ok(pk.landedBonus === 0 && pk.landedRunP > 0,
   '卡落在本局 runP，不污染永久加成 G.bonus（否则会被永久上限削平）', { bonus: pk.landedBonus, runP: pk.landedRunP });
 
