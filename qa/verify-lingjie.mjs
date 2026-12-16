@@ -401,7 +401,8 @@ const XS = await page.evaluate(() => {
   // ① 献祭：剧情图
   F.enterMap('xianshi');
   // 对白后新增一场「古镜余烬」脚本战：多跑几帧清掉金甲士残影再验结算。
-  for (let k = 0; k < 600; k++) {
+  // 上限给 2400（命中即 break）：三只残影逐只刷出，329 级平砍要跑到约 1000 帧才清完，600 拍是贴边的（曾偶发红）。
+  for (let k = 0; k < 2400; k++) {
     F.skipStory(); F.tickFrames(2);
     if (F.info().state === 'levelup') F.insightAuto();
     if (F.info().cleared.indexOf('xianshi') >= 0) break;
@@ -610,14 +611,15 @@ await run(`for(let i=0;i<30;i++){F.skipStory();}`);
 await page.waitForTimeout(300);
 const sh = await page.evaluate(() => ({ state: window.__FR.info().state, tabs: [...document.querySelectorAll('#shopCats button')].map(b => b.textContent) }));
 ok(sh.state === 'shop', '天渊城进得去（摆摊状态）', sh.state);
-ok(sh.tabs.indexOf('功法') >= 0, '坊市页签里有「功法」（虞阳城那类妖族坊市还用得上）', sh.tabs);
+ok(sh.tabs.indexOf('功法') >= 0, '坊市页签里有「功法」（虞阳城卖炼体法诀用得上）', sh.tabs);
 await page.evaluate(() => { const b = [...document.querySelectorAll('#shopCats button')].find(x => x.textContent === '功法'); if (b) b.click(); });
 await page.waitForTimeout(250);
 const tySkill = await page.evaluate(() => ({
   rows: document.querySelectorAll('#shopList button[data-buy]').length,
   txt: document.querySelector('#shopList').textContent
 }));
-ok(tySkill.rows === 0 && /无货/.test(tySkill.txt), '天渊城功法柜不卖法诀（百脉/惊蛰各有正途）', tySkill);
+ok(tySkill.rows === 1 && /洞漩金光/.test(tySkill.txt) && !/百脉|惊蛰/.test(tySkill.txt),
+  '天渊城功法柜只卖洞漩金光·法诀，不卖百脉/惊蛰（各有正途）', tySkill);
 
 // 换一份干净存档：灵地·金阙玉书走完即得《百脉炼宝诀》（章节赠予的法诀当场化开）
 await page.evaluate(() => localStorage.clear());
@@ -639,20 +641,20 @@ await run(`F.clearMap('minghe');F.addItem('tenglong',1);F.setStones(20000);`);
 ok(await page.evaluate(() => window.__FR.breakCan(150)) === true,
   '金阙玉书 → 百脉炼宝诀 → 炼虚关（腾龙丹 + 冥河）齐备，无死锁');
 
-// 坊市里仍可买到的法诀（虞阳城·血影遁）走老路：买入入袋 → 洞府「学习」化开
+// 坊市里仍可买到的法诀（虞阳城·圣塔城下流通的《淬骨诀》抄本）走老路：买入入袋 → 洞府「学习」化开
 await run(`F.setLevel(150);F.setStones(200000);F.unlockAll();F.enterMap('yuyang');`);
 await page.waitForTimeout(400);
 await page.evaluate(() => { const b=[...document.querySelectorAll('#shopCats button')].find(x=>x.textContent==='功法'); if(b)b.click(); });
 await page.waitForTimeout(250);
 const buy = await page.evaluate(() => {
-  const btn = [...document.querySelectorAll('#shopList button[data-buy]')].find(b => b.getAttribute('data-buy') === 'sk_xueying');
+  const btn = [...document.querySelectorAll('#shopList button[data-buy]')].find(b => b.getAttribute('data-buy') === 'sk_cuigu');
   if (!btn) return { ok: false, rows: document.querySelectorAll('#shopList .shoprow').length };
   btn.click();
   const F = window.__FR;
-  return { ok: true, learned: !!(F.skillState().learned || {}).xueying, stones: F.info().stones,
-    bag: (F.info().inventory || {}).sk_xueying || 0 };
+  return { ok: true, learned: !!(F.skillState().learned || {}).cuigu, stones: F.info().stones,
+    bag: (F.info().inventory || {}).sk_cuigu || 0 };
 });
-ok(buy.ok, '虞阳城「功法」柜里能点出血影遁（妖族坊市仍卖法诀）', buy);
+ok(buy.ok, '虞阳城「功法」柜里能点出《淬骨诀》（炼体士之城卖炼体法诀）', buy);
 ok(buy.learned === false && buy.bag >= 1, '买法诀当时未自动习得（改入储物袋）', buy);
 ok(buy.stones === 178000, '买法诀扣灵石（200000−22000）', buy.stones);
 
@@ -660,28 +662,28 @@ await run(`F.cave('tycave');F.caveTab('skill');`);
 await page.waitForTimeout(200);
 const learnUI = await page.evaluate(() => {
   const F = window.__FR;
-  const btn = [...document.querySelectorAll('#caveBody button[data-learn]')].find(b => b.getAttribute('data-learn') === 'sk_xueying');
-  if (!btn) return { hasBtn: false, learned: !!(F.skillState().learned || {}).xueying };
+  const btn = [...document.querySelectorAll('#caveBody button[data-learn]')].find(b => b.getAttribute('data-learn') === 'sk_cuigu');
+  if (!btn) return { hasBtn: false, learned: !!(F.skillState().learned || {}).cuigu };
   btn.click();
-  const stillUnlearned = !!([...document.querySelectorAll('#caveBody button[data-learn]')].find(b => b.getAttribute('data-learn') === 'sk_xueying'));
-  const invLeft = (F.info().inventory || {}).sk_xueying || 0;
-  return { hasBtn: true, learned: !!(F.skillState().learned || {}).xueying, stillUnlearned, invLeft };
+  const stillUnlearned = !!([...document.querySelectorAll('#caveBody button[data-learn]')].find(b => b.getAttribute('data-learn') === 'sk_cuigu'));
+  const invLeft = (F.info().inventory || {}).sk_cuigu || 0;
+  return { hasBtn: true, learned: !!(F.skillState().learned || {}).cuigu, stillUnlearned, invLeft };
 });
 ok(learnUI.hasBtn, '洞府「功法」页有「学习」按钮（未习法诀·藏经）', learnUI);
-ok(learnUI.learned === true, '洞府点「学习」→ 习得血影遁', learnUI);
+ok(learnUI.learned === true, '洞府点「学习」→ 习得淬骨诀', learnUI);
 ok(learnUI.invLeft === 0, '研习即化开手册：手中那本被用掉（袋中余 0）', learnUI);
 ok(learnUI.stillUnlearned === false, '研习后不再出现「学习」按钮', learnUI);
 
 // 弃去手册（未学习的）：从储物袋移除，不影响已习得
 const discarded = await page.evaluate(() => {
   const F = window.__FR;
-  F.addItem('sk_xueying', 1);        // 再给一本（尚未研习）
+  F.addItem('sk_cuigu', 1);        // 再给一本（尚未研习）
   F.caveTab('skill');
-  const btn = [...document.querySelectorAll('#caveBody button[data-discard]')].find(b => b.getAttribute('data-discard') === 'sk_xueying');
-  if (!btn) return { gone: false, learned: !!(F.skillState().learned || {}).xueying };
+  const btn = [...document.querySelectorAll('#caveBody button[data-discard]')].find(b => b.getAttribute('data-discard') === 'sk_cuigu');
+  if (!btn) return { gone: false, learned: !!(F.skillState().learned || {}).cuigu };
   btn.click();
-  const still = [...document.querySelectorAll('#caveBody button[data-discard],#caveBody button[data-learn]')].find(b => (b.getAttribute('data-discard')||b.getAttribute('data-learn')) === 'sk_xueying');
-  return { gone: !still, learned: !!(F.skillState().learned || {}).xueying };
+  const still = [...document.querySelectorAll('#caveBody button[data-discard],#caveBody button[data-learn]')].find(b => (b.getAttribute('data-discard')||b.getAttribute('data-learn')) === 'sk_cuigu');
+  return { gone: !still, learned: !!(F.skillState().learned || {}).cuigu };
 });
 ok(discarded.gone, '「弃」后法诀手册移出储物袋', discarded);
 ok(discarded.learned === true, '弃手册不影响已习得状态', discarded);

@@ -4442,7 +4442,7 @@ window.MAP_CODEX = {
     "landmarks": [
       {
         "kind": "gate",
-        "name": "虞阳城兽骨城门"
+        "name": "虞阳城石门"
       }
     ],
     "terrain": [
@@ -4450,7 +4450,7 @@ window.MAP_CODEX = {
     ],
     "tone": 0.9,
     "composition": {
-      "focus": "虞阳城一组石砌屋宇与兽骨门框",
+      "focus": "虞阳城石砌城楼与城心圣塔",
       "focusCase": "stonehut",
       "layout": "band",
       "breath": 2,
@@ -4490,7 +4490,7 @@ window.MAP_CODEX = {
     "landmarks": [
       {
         "kind": "banner",
-        "name": "城斗场彩头旗"
+        "name": "演武台彩头旗"
       }
     ],
     "terrain": [
@@ -4498,7 +4498,7 @@ window.MAP_CODEX = {
     ],
     "tone": 0.9,
     "composition": {
-      "focus": "斗场两道断续阵线之间的彩头旗幡",
+      "focus": "演武台石砖与彩头旗幡",
       "focusCase": "battleline",
       "layout": "band",
       "breath": 2,

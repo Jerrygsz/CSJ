@@ -106,6 +106,8 @@
     dajinxiu:{ name: '散修', hp: 900, spd: 64, dmg: 52, r: 11, xp: 18, spr: 'rogue',    drop: 0.10, tier: 0, mats: ['m_xuantie', 'm_yusui'] },
     yaoshou2:{ name: '妖兽', hp: 1000, spd: 60, dmg: 56, r: 13, xp: 20, spr: 'beast4', drop: 0.11, tier: 0, mats: ['m_yaodan', 'm_banyao'] },
     yaoxiu:  { name: '妖修',   hp: 980, spd: 66, dmg: 54, r: 11, xp: 19, spr: 'mo',       drop: 0.10, tier: 0, mats: ['m_zhenlinglin', 'm_yaodan'] },
+    // 虞阳城（V8C1292）：炼体士最多之城，各派炼体宗门流派不计其数；不使法宝，只凭一副横练身板
+    ltshi:   { name: '炼体士', hp: 940, spd: 70, dmg: 52, r: 11, xp: 18, spr: 'bandit',   drop: 0.10, tier: 0, mats: ['m_gangyin', 'm_yinzhi'] },
     gui2:    { name: '魔物', hp: 1200, spd: 54, dmg: 62, r: 14, xp: 24, spr: 'mo',       drop: 0.12, tier: 0, mats: ['m_xueyu', 'm_yanghun'] },
     kui2:    { name: '傀儡', hp: 1100, spd: 40, dmg: 58, r: 14, xp: 22, spr: 'kui',      drop: 0.12, tier: 0, mats: ['m_gangyin', 'm_xuantie'] },
     // 天南本土修士：落云宗 / 天阙堡 / 御灵宗 / 掩月宗 / 元武付家 等，

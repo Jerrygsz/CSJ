@@ -473,20 +473,20 @@
     { kind: 'tribulation', x: -420, y: -378, w: 1000, h: 430, lit: 0, hidden: true, name: '两色雷劫' }
   ];
 
-  // 灵界·虞阳城 城斗场：妖族城里的斗场，石砖被踩裂，彩头堆在石桌后。
+  // 灵界·虞阳城 演武台：炼体士之城里的演武台（V8C1292），石砖被踩裂，彩头堆在石桌后。
   // 开场四句读 MAP_STORIES.yuyang_dou，收尾三句读 yuyang_dou_out。
   var YYD_ZONES = [
-    { kind: 'ground',  x: -420, y: -378, w: 1000, h: 1060, speed: 1, name: '斗场外场' },
-    { kind: 'rockfloor', x: -420, y: 30, w: 1000, h: 840, speed: 0.98, name: '斗场石砖' },
+    { kind: 'ground',  x: -420, y: -378, w: 1000, h: 1060, speed: 1, name: '演武台外场' },
+    { kind: 'rockfloor', x: -420, y: 30, w: 1000, h: 840, speed: 0.98, name: '台面石砖' },
     { kind: 'rampart', x: -420, y: -378, w: 1000, h: 360, name: '看台石墙' },
-    { kind: 'banner',  x: -240, y: -250, w: 54,  h: 200, red: true, name: '妖族斗场旗·左' },
-    { kind: 'banner',  x: 180,  y: -250, w: 54,  h: 200, red: true, name: '妖族斗场旗·右' },
-    { kind: 'stonelamp', x: -280, y: -60, w: 36, h: 74, name: '斗场石灯·左' },
-    { kind: 'stonelamp', x: 240,  y: -60, w: 36, h: 74, name: '斗场石灯·右' },
-    { kind: 'table',   x: 130,  y: 120, w: 120, h: 40, block: true, name: '押彩的石桌' },
+    { kind: 'banner',  x: -240, y: -250, w: 54,  h: 200, red: true, name: '演武场旗·左' },
+    { kind: 'banner',  x: 180,  y: -250, w: 54,  h: 200, red: true, name: '演武场旗·右' },
+    { kind: 'stonelamp', x: -280, y: -60, w: 36, h: 74, name: '台边石灯·左' },
+    { kind: 'stonelamp', x: 240,  y: -60, w: 36, h: 74, name: '台边石灯·右' },
+    { kind: 'table',   x: 130,  y: 120, w: 120, h: 40, block: true, name: '彩头石桌' },
     { kind: 'crate',   x: 140,  y: 100, w: 90,  h: 36, name: '彩头木箱' },
     { kind: 'boulder', x: -370, y: 150, w: 130, h: 66, seed: 6, name: '踩裂的碎石' },
-    { kind: 'bloodpool', x: -30, y: 170, w: 200, h: 60, a: 0.35, name: '场心旧血' },
+    { kind: 'bloodpool', x: -30, y: 170, w: 200, h: 60, a: 0.22, name: '台心旧血' },
     { kind: 'mist',    x: -420, y: 60,  w: 1000, h: 200, tint: '200,186,160', a: 0.12, name: '场中浮尘' }
   ];
 
@@ -4159,36 +4159,35 @@
       ]
     },
     yuyang_dou: {
-      canon: '原著灵界篇（虞阳城妖族斗场：城斗规矩只有一条，下场的人输赢自己认；'
-        + '韩立法力未复，靠炼体硬接妖族拳脚，赢下押满石桌的彩头）。开场四句直接读 MAP_STORIES.yuyang_dou。',
-      title: '虞阳城 · 城斗场',
+      canon: '原著灵界篇（V8C1292《虞阳城》：此城是炼体士最多之城，各派炼体宗门流派不计其数，'
+        + '高阶炼体士大有人在；城中演武台只论拳脚，上台的人输赢自己认）。开场四句直接读 MAP_STORIES.yuyang_dou。',
+      title: '虞阳城 · 演武台',
       opaque: '#6a5f4e',
       tone: 'day',
       zones: YYD_ZONES,
       actors: [
         { id: 'hanli',  x: -140, y: 118, dir: 1,  spr: 'hanli', scale: 2.30, show: true },
-        // 城斗魁首：赤膊妖族大汉，臂上两道兽筋
+        // 演武台魁首：短打炼体士，赤着两条铁臂
         { id: 'dahan', x: 90,   y: 112, dir: -1, spr: 'bandit', scale: 2.60, show: false }
       ],
       steps: [
-        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '虞阳城 · 斗场' },
-        { t: 'weather', kind: 'clear', speed: 1, label: '场边一圈妖修' },
-        { t: 'say', li: [0], label: '斗场中央的妖族大汉' },
-        { t: 'actor', who: 'dahan', show: true, x: 90, y: 112, dir: -1, label: '大汉转过身来' },
-        { t: 'act', who: 'dahan', anim: 'fist', dir: -1, dur: 1.0, label: '兽筋缠紧' },
-        { t: 'say', li: [1], label: '外乡人，下场？' },
-        { t: 'walk', who: 'hanli', to: [-10, 118], speed: 52, dur: 1.6, label: '韩立走进场心' },
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '虞阳城 · 演武台' },
+        { t: 'weather', kind: 'clear', speed: 1, label: '台边一圈城中炼体士' },
+        { t: 'say', li: [0], label: '台上那个短打汉子' },
+        { t: 'actor', who: 'dahan', show: true, x: 90, y: 112, dir: -1, label: '汉子转过身来' },
+        { t: 'act', who: 'dahan', anim: 'fist', dir: -1, dur: 1.0, label: '两条铁臂一振' },
+        { t: 'say', li: [1], label: '上台走两趟？输赢自己认' },
+        { t: 'walk', who: 'hanli', to: [-10, 118], speed: 52, dur: 1.6, label: '韩立走上台心' },
         { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 0.9, label: '抬眼看了看石砖' },
-        { t: 'say', li: [2], label: '拳头比名帖好使' },
+        { t: 'say', li: [2], label: '城中那几位高阶炼体士' },
         { t: 'cam', dx: 14, dy: -6, dur: 0.9, label: '镜头压近两人' },
         { t: 'act', who: 'hanli', anim: 'fist', dir: 1, dur: 1.0, label: '韩立攥拳' },
-        { t: 'say', li: [3], label: '下' },
+        { t: 'say', li: [3], label: '请' },
         { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
       ]
     },
     yuyang_dou_out: {
-      canon: '原著灵界篇（虞阳城斗场收尾：一记重拳把魁首掀翻，围观妖族静一息即散，'
-        + '没人赖账也没人围上来；彩头归他，城西坊市的伴妖草气味顺风飘过来）。'
+      canon: '原著灵界篇（V8C1292《虞阳城》：炼体士以拳脚论输赢，城中高阶炼体士与灵具、拍卖行并存）。'
         + '收尾三句直接读 MAP_STORIES.yuyang_dou_out。',
       title: '虞阳城 · 彩头归他',
       opaque: '#6a5f4e',
@@ -4199,17 +4198,17 @@
         { id: 'dahan',  x: 80,  y: 126, dir: -1, spr: 'bandit', scale: 2.55, show: true }
       ],
       steps: [
-        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '场心 · 一拳之后' },
-        { t: 'say', li: [0], label: '大汉被掀翻，半天没爬起来' },
-        { t: 'act', who: 'dahan', anim: 'writhe', dir: -1, dur: 1.2, label: '大汉倒在石砖上' },
-        { t: 'actor', who: 'dahan', show: false, label: '被人扶下场' },
-        { t: 'say', li: [1], label: '没人赖账，也没人围上来' },
+        { t: 'fade', from: 1, to: 0, dur: 0.8, label: '台心 · 三招之后' },
+        { t: 'say', li: [0], label: '那汉子先撑不住' },
+        { t: 'act', who: 'dahan', anim: 'bow', dir: -1, dur: 1.2, label: '他退到台边抱了抱拳' },
+        { t: 'actor', who: 'dahan', show: false, label: '退下台去' },
+        { t: 'say', li: [1], label: '炼体这条路，还长' },
         { t: 'zone', name: '场中浮尘', a: 0.2, label: '尘土慢慢落下' },
         { t: 'walk', who: 'hanli', to: [90, 118], speed: 50, dur: 1.4, label: '走到石桌后' },
         { t: 'prop', x: 150, y: 116, n: 'stone', s: 1.1, label: '彩头灵石堆在桌上' },
-        { t: 'say', li: [2], label: '彩头归他，坊市的伴妖草味飘过来' },
+        { t: 'say', li: [2], label: '彩头归他，台外灵具' },
         { t: 'prop', x: 150, y: 116, n: null, label: '灵石收起' },
-        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 0.9, label: '回头看了眼场外' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: -1, dur: 0.9, label: '回头看了眼台外' },
         { t: 'cam', dx: -20, dy: -6, dur: 0.9, label: '镜头随他转身' },
         { t: 'fade', from: 0, to: 1, dur: 0.8, label: '收场' }
       ]
@@ -7697,9 +7696,10 @@
       ]
     },
     tianmo: {
-      canon: '原著后期支线：荒原上黑肤青年从魔焰里走出，手里捏着一缕近乎透明的神魂；'
-        + '他要韩立签下契约——此后做他的影子，代价是每隔一段时间献一份精血，'
-        + '若在契约期间意外身死，神魂力量便全归他吸纳，从此再无轮回。开场八句直接读 MAP_STORIES.tianmo。',
+      canon: '原著 V12C2429《天魔契约》：荒原上黑肤青年（天外魔头）从魔焰里走出；韩立头一回听说天魔契约，'
+        + '先问蟹道人——此约是天外魔祖所创，仙界公认最灵验的三大契约之一；'
+        + '蟹道人说仙界未见天外魔族违契，韩立才答应，并要求在契约之外再下一种禁制。'
+        + '开场八句直接读 MAP_STORIES.tianmo。',
       title: '荒原 · 天魔契约',
       opaque: '#1a1216',
       tone: 'night',
@@ -7715,18 +7715,18 @@
         { t: 'actor', who: 'mogu', show: true, x: 80, y: 112, dir: -1, label: '他手里捏着一缕神魂' },
         { t: 'cam', dx: 8, dy: -6, dur: 1.1, label: '镜头推到两人之间' },
         { t: 'say', li: [1], label: '这名修士的神魂，味道果然美味' },
-        { t: 'say', li: [2], label: '这东西跟着我，比跟着别人好' },
+        { t: 'say', li: [2], label: '代价：精血，还有神魂' },
         { t: 'act', who: 'mogu', anim: 'point', dir: -1, dur: 0.9, label: '他指了指自己的影子' },
-        { t: 'say', li: [3], label: '签了它。此后我做你的影子' },
         { t: 'prop', x: 0, y: 140, n: 'talisman', s: 3.2, label: '契约摊在两人之间' },
-        { t: 'say', li: [4], label: '代价：精血，还有神魂' },
-        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.1, label: '韩立低头看着那张符' },
-        { t: 'say', li: [5], label: '（再无轮回。）' },
+        { t: 'say', li: [3], label: '（天魔契约，先问清楚。）' },
+        { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.1, label: '韩立侧头看向蟹道人' },
+        { t: 'say', li: [4], label: '蟹道人：仙界三大契约之一' },
+        { t: 'say', li: [5], label: '天外魔族受契约约束' },
         { t: 'act', who: 'hanli', anim: 'fist', dir: 1, dur: 0.9, label: '他把拳一收' },
-        { t: 'say', li: [6], label: '签。' },
+        { t: 'say', li: [6], label: '好，签。还得再下一种禁制' },
         { t: 'zone', name: '魔焰地阵', lit: 0.85, label: '墨迹亮了一下' },
         { t: 'zone', name: '魔焰地阵', lit: 0.18, label: '又暗下去' },
-        { t: 'say', li: [7], label: '它已经在生效了' },
+        { t: 'say', li: [7], label: '禁制落定，契约成了' },
         { t: 'cam', dx: -6, dy: 4, dur: 1.1, label: '镜头拉开' },
         { t: 'fade', from: 0, to: 1, dur: 1.0, label: '收场' }
       ]
