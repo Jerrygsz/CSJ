@@ -242,6 +242,17 @@ for (const m of D.maps) {
 }
 ok(humanBook.length === 0, '人界图发的法诀书，门槛不高于该图到达境界（到手即学得动，不压箱底）', humanBook);
 
+// X 版：黑煞教一脉五门（原著 V3C326 血灵钻 / V3C330 煞妖诀·血炼神光·黑煞修罗功·煞丹术）是越国段的筑基魔功 ——
+// 原著原话「筑基期就是他们功法的最高层次」。这批书曾整批压在星宫之战（lv104）才发，越国段整段学不到；
+// 钉住：书回越国京城 heisha（lv38），门槛 ≤ 38，不再拖到元婴后期。
+const hei = D.maps.find(m => m.id === 'heisha');
+const heiRw = (hei && hei.reward) || [];
+const heiIds = ['sk_shayao', 'sk_xueling', 'sk_xuelian', 'sk_heisha', 'sk_shadan'];
+ok(heiIds.every(id => heiRw.indexOf(id) >= 0), '黑煞教一脉五本法诀书发在越国京城 heisha（V3C326/330，不再压到星宫之战）',
+  heiIds.filter(id => heiRw.indexOf(id) < 0));
+const heiEarly = ['shayao', 'xueling', 'xuelian', 'heisha', 'shadan'].filter(id => !(getMin(id) <= 38));
+ok(heiEarly.length === 0, '黑煞教一脉五门 minLv ≤ 38（原著：筑基期功法，最高只到筑基）', heiEarly.map(id => id + '=' + getMin(id)));
+
 ok(errs.length === 0, '全程无 JS 报错', errs.slice(0, 3));
 
 console.log('\n通过 ' + pass + '　失败 ' + fail);

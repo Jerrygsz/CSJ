@@ -34,8 +34,9 @@ window.SKILLS = [
     atk: { kind: 'orbit', base: 6, perLv: 3, rad: 36, countBase: 0, countPerLv: 1, cdHit: 0.4, vfx: 'gold' },
     desc: '金光上人一张黄符拍在身上所化的护体金光：寸许金芒厚如盔甲，罩得风雨不透（V1C88）。韩立观其符光后依样习得，金罩绕身，近身者也要挨一记' },
   { id: 'nova', name: '定神符', icon: '🪬', max: 5, minLv: 12, type: 'ranged_aoe',
-    atk: { kind: 'burst', base: 10, perLv: 5, cdBase: 4.5, cdPerLv: 0.3, cdMin: 2.5, radBase: 80, radPerLv: 10, range: 9999, vfx: 'gold' },
-    desc: '定神符一抖，金色符光炸开，近身者被符光罩住、身形一滞（V1C54/75）。须黄纸朱砂绘成法符才能施展，长春功所附五门基础法术之一' },
+    // 原著 V1C54/57：黄符往额头一贴，人便浑身发软、「无法动弹分毫」—— 所以带定身（stun），不是纯伤害
+    atk: { kind: 'burst', base: 10, perLv: 5, cdBase: 4.5, cdPerLv: 0.3, cdMin: 2.5, radBase: 80, radPerLv: 10, range: 9999, vfx: 'gold', stun: 0.4 },
+    desc: '定神符一抖，金色符光炸开，近身者被符光罩住、身形一滞（V1C54/57：符贴额头，人便浑身发软、无法动弹分毫）。须黄纸朱砂绘成法符才能施展，长春功所附五门基础法术之一' },
   { id: 'frost', name: '冰冻术', icon: '❄️', max: 5, minLv: 20, type: 'aura',
     atk: { kind: 'field', base: 2, perLv: 1, radBase: 60, radPerLv: 8, slow: 0.45, cdHit: 0.5, vfx: 'ice' },
     desc: '太南小会所得八门法术之一（V2C138–139）：地域性法术，法力所及、有水之处尽凝成冰，踏入者行动迟滞' },
@@ -60,12 +61,14 @@ window.SKILLS = [
   // ============ 结丹期：乱星海 → 虚天殿 ============
   { id: 'jianfen', name: '剑影分光术', icon: '🗡️', max: 6, minLv: 56, type: 'ranged',
     enlighten: true, prereq: 'qingyuan',   // 原著：青元剑诀后三层大成的神通（V3C217），可由青元剑诀顿悟进阶
-    atk: { kind: 'beam', base: 6, perLv: 2.5, cd: 1.5, countBase: 2, countPerLv: 0.5, range: 460, spread: 0.26, pierceBase: 2, life: 1.3, vfx: 'swordarray' },
+    // V3C217：初成只幻出一道剑影、威力约本体十分之一；第七层起每升一层多一道，九层三道、威力三分之一。
+    // 本作六层封顶折算：一层一道 → 六层三道；单道 1 层≈本体 1/6、满层≈本体 1/3（本体=驱物术 8+3×层）
+    atk: { kind: 'beam', base: 0.6, perLv: 1.34, cd: 1.5, countBase: 1, countPerLv: 0.34, range: 460, spread: 0.26, pierceBase: 2, life: 1.3, vfx: 'swordarray' },
     desc: '青元剑诀后三层大成的神通（V3C217）：借飞剑剑光另幻出一道剑影，与本体同出同归；剑影初成只有本体十分之一威能，修到九层才有三分之一，第七层起每升一层多炼一道' },
-  { id: 'shayao', name: '煞妖诀', icon: '🦇', max: 6, minLv: 56, type: 'aura',
+  { id: 'shayao', name: '煞妖诀', icon: '🦇', max: 6, minLv: 38, type: 'aura',
     atk: { kind: 'orbit', base: 8, perLv: 4, rad: 42, countBase: 1, countPerLv: 1, cdHit: 0.45, vfx: 'shasha' },
-    desc: '黑煞教四大血侍所修的魔功（V3C330），与玄阴经一脉相通：炼煞气为攻杀，煞气绕身，触者即伤；修得越深，环越宽' },
-  { id: 'xueling', name: '血灵钻', icon: '💢', max: 6, minLv: 60, type: 'ranged',
+    desc: '黑煞教四大血侍所修的魔功（V3C330），与玄阴经一脉相通：炼煞气为攻杀，煞气绕身，触者即伤；修得越深，绕身煞团越密' },
+  { id: 'xueling', name: '血灵钻', icon: '💢', max: 6, minLv: 38, type: 'ranged',
     atk: { kind: 'beam', base: 26, perLv: 10, cd: 2.4, countBase: 1, countPerLv: 0.34, range: 520, pierceBase: 3, life: 1.2, vfx: 'drill' },
     desc: '把体内真元慢慢凝练压缩数十倍、暗藏体内，出其不意时一次性打出（V3C326）；离体凝成血色尖锥，专破护体灵光' },
   // 原著 V6C914–915《明王诀》：大晋佛宗冯家先祖的玉简，韩立元婴期才得、参研数年。
@@ -76,7 +79,7 @@ window.SKILLS = [
   { id: 'jifeng', name: '疾风九变', icon: '🌪️', max: 5, minLv: 76, type: 'passive',
     effect: { spd: 0.07, atkSpd: 0.04 },
     desc: '兽皮书所载的妖族禽修身法（V5C605/V7C1195）：身法九转、动如风，本须天生双翅与妖躯；韩立以明王诀炼体、借风雷翅才改修成功' },
-  { id: 'xuelian', name: '血炼神光', icon: '🩸', max: 6, minLv: 56, type: 'ranged',
+  { id: 'xuelian', name: '血炼神光', icon: '🩸', max: 6, minLv: 38, type: 'ranged',
     atk: { kind: 'beam', base: 18, perLv: 7, cd: 1.8, countBase: 1, countPerLv: 0.34, range: 480, pierceBase: 2, life: 1.3, leech: 0.35, vfx: 'blood' },
     desc: '越皇所修的血道魔功（V3C330），与玄阴经一脉相通；韩立令曲魂修之：一道血光打出去，沾者精血被夺，三成五化回己身' },
   // 原著 V6C861《重返落云》：大衍神君改制三十一种材料，韩立**元婴后期**才炼成 —— 结丹期学不到。
@@ -115,11 +118,13 @@ window.SKILLS = [
     atk: { kind: 'thunder', base: 14, perLv: 6, cd: 2.4, countBase: 1, countPerLv: 0.34, range: 560, vfx: 'thunder' },
     desc: '青竹蜂云剑以万年金雷竹炼成，剑身自蕴淡金色雷弧（V4C426/444）；一催剑诀，雷弧离剑而出，专克魔道鬼物——魔道见此雷，先矮三分' },
   { id: 'qinxian', name: '惊神刺', icon: '🪡', max: 7, minLv: 82, type: 'ranged_aoe',
-    atk: { kind: 'burst', base: 26, perLv: 9, cdBase: 4.2, cdPerLv: 0.25, cdMin: 2.6, radBase: 120, radPerLv: 16, range: 9999, vfx: 'soul' },
+    // V6C947 / V7C1234：中者「脑中剧痛、神念下意识缩回体内」—— 带硬直，且强于简化的失神刺（0.65）
+    atk: { kind: 'burst', base: 26, perLv: 9, cdBase: 4.2, cdPerLv: 0.25, cdMin: 2.6, radBase: 120, radPerLv: 16, range: 9999, vfx: 'soul', stun: 0.75 },
     desc: '大衍诀的神识杀招（V6C947/V7C1233）：一道神念凝成尖刺直扎识海，中者脑中剧痛、神念失控，远近皆受余波' },
   { id: 'shishen', name: '失神刺', icon: '🔱', max: 7, minLv: 82, type: 'ranged',
     enlighten: true, prereq: 'qinxian',   // 原著：参照惊神刺自创的简化版，可由惊神刺顿悟进阶
-    atk: { kind: 'homing', base: 9, perLv: 4, cd: 2.6, countBase: 1, countPerLv: 0.34, range: 520, pierce: 1, life: 2.2, vfx: 'soul', stun: 0.65 },
+    // countPerLv 恒 0：一击之后自己也头晕，「再无力补第二下」（V6C1046）—— 层数只涨伤害，不发第二枚
+    atk: { kind: 'homing', base: 9, perLv: 4, cd: 2.6, countBase: 1, countPerLv: 0, range: 520, pierce: 1, life: 2.2, vfx: 'soul', stun: 0.65 },
     desc: '参照惊神刺自创的简化版：一缕神念扎进识海，人不伤，神先懵。一击之后自己也头晕，再无力补第二下' },
   { id: 'huashen', name: '身外化身', icon: '👥', max: 5, minLv: 82, type: 'passive',
     effect: { dmg: 0.04 }, avatar: true,
@@ -128,7 +133,7 @@ window.SKILLS = [
   { id: 'jzhen', name: '青蟠剑阵', icon: '🐍', max: 7, minLv: 200, type: 'aura',
     atk: { kind: 'orbit', base: 12, perLv: 5, rad: 78, countBase: 4, countPerLv: 0.5, cdHit: 0.35, vfx: 'swordarray' },
     desc: '青元剑诀最后一种剑阵（V10C1755）：以重炼过的飞剑布阵，飞剑绕身、此起彼伏，进圈的就挨剑；韩立还把念剑诀的一点领悟融了进去' },
-  { id: 'heisha', name: '黑煞修罗功', icon: '👹', max: 7, minLv: 102, type: 'ranged_aoe',
+  { id: 'heisha', name: '黑煞修罗功', icon: '👹', max: 7, minLv: 38, type: 'ranged_aoe',
     atk: { kind: 'burst', base: 20, perLv: 8, cdBase: 4.8, cdPerLv: 0.3, cdMin: 2.8, radBase: 100, radPerLv: 11, range: 9999, vfx: 'shasha' },
     desc: '黑煞教小王子的魔功（V3C299/330）：煞气入体、戾气暴涨，鼓到极处炸开，三尺之内尽成血雾' },
   { id: 'jinshen', name: '禁神术', icon: '🔒', max: 7, minLv: 82, type: 'ranged',
@@ -148,7 +153,7 @@ window.SKILLS = [
     enlighten: true, prereq: 'mingwang',  // 原著：明王诀走到尽头的模样，可由明王诀顿悟进阶
     effect: { armor: 0.06, maxhp: 110, dmg: 0.03 },
     desc: '明王诀、托天魔功、百脉炼宝诀三部合称（V8C1351）：佛魔同体、法体双修，肉身与法力一起压进骨头里' },
-  { id: 'shadan', name: '煞丹术', icon: '🔴', max: 5, minLv: 82, type: 'passive',
+  { id: 'shadan', name: '煞丹术', icon: '🔴', max: 5, minLv: 38, type: 'passive',
     effect: { dmg: 0.07, maxhp: 60 },
     desc: '玄阴经里以煞凝丹的秘术（V3C330）：正路走不通时，拿一身煞气硬压出一颗丹来，只有三成把握' },
   { id: 'yuanci', name: '元磁神光', icon: '🧲', max: 7, minLv: 102, type: 'aura',

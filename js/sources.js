@@ -114,12 +114,16 @@
 
   // ---------- 三·六、结丹期五门新功法：按原著出处发 ----------
   addTo('luoyun',  { items: ['sk_jianfen'] });   // 青元剑诀门内，落云宗补全第三层
-  addTo('xinggong', { items: ['sk_shayao', 'sk_xueling'] });  // 玄阴经出自乱星海
+  // X 版：越皇灰白玉简里记的是黑煞教一干人的功法（V3C330：小王子黑煞修罗功、四大血侍煞妖诀、越皇血炼神光），
+  // 血灵钻也是黑煞教一路（V3C326）—— 原著「筑基期就是他们功法的最高层次」，就该在越国京城 heisha（lv38 筑基初期）到手；
+  // 此前整批压在星宫之战（lv104）才发，等于把原著的顺序压平。minLv 同步 38（人界图法诀门槛不得高于到达境界）。
+  addTo('heisha', { items: ['sk_shayao', 'sk_xueling'] });
   addTo('dajin',   { items: ['sk_mingwang'] });  // 大晋佛宗，佛门炼体
   addTo('waihai',  { items: ['sk_jifeng'] });    // 外星海妖修的身法
 
   // ---------- 三·七、结丹/元婴各门：按原著所在发放 ----------
-  addTo('xinggong', { items: ['sk_xuelian', 'sk_tiandu', 'sk_tuotian'] });  // 玄阴经/乱星海魔功
+  addTo('heisha', { items: ['sk_xuelian'] });   // 越皇血炼神光（V3C330），同出越皇玉简
+  addTo('xinggong', { items: ['sk_tiandu', 'sk_tuotian'] });  // 极阴/蛮胡子一脉魔功（元婴级），留待星宫之战战利品
   // 大庚剑阵（V5C759）：青元剑诀剑阵，须以庚精炼过的青竹蜂云剑才布得出 —— 庚精是在天南交易会上换的，
   // 剑阵也是元婴期才成阵。原挂落云宗（lv80，尚在结丹后期）到手学不动，改摆天南交易会（lv82 元婴）货架。
   // 淬骨诀（V7C1255–1256《力压二妖》）：金蛟王储物袋所得，时韩立元婴后期（V7C1257 才进阶化神）——
@@ -136,7 +140,8 @@
   // 它不能挂在人界的落云宗（lv80）—— 那里最多补全青元剑诀第三层（剑影分光术）。
   // 改成进阶合体那一关（天渊城·heti_guan）才给法诀，minLv 200 与原著同阶。
   addTo('heti_guan', { items: ['sk_jzhen'] });
-  addTo('xinggong', { items: ['sk_heisha', 'sk_jinshen', 'sk_shadan'] });  // 玄阴经诸术
+  addTo('xinggong', { items: ['sk_jinshen'] });  // 禁神术：天星双圣严禁外传的元婴级秘术（V4C406）
+  addTo('heisha', { items: ['sk_heisha', 'sk_shadan'] });  // 黑煞修罗功/煞丹术：越皇玉简所载（V3C330）
   addTo('kunwu',    { items: ['sk_lihun'] });
   // 梦引术（V5C657）：玄阴经秘功，元婴期才使得动（minLv 82）；阴冥之地 lv80 尚在结丹后期，学到手运不了功。
   // 改挂苍坤上人洞府（lv84，魔道散修洞府，与玄阴经一路）。

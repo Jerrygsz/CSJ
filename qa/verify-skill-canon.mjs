@@ -55,6 +55,7 @@ const data = await page.evaluate(() => {
     yuanci: g('yuanci'),
     wangqing: g('wangqing'),
     shishen: g('shishen'),
+    nova: g('nova'),
     total: window.SKILLS.length,
   };
 });
@@ -75,7 +76,15 @@ ok(data.jianfen && data.jianfen.atk && data.jianfen.atk.base <= 8,
    '剑影分光术每道剑影弱于本体（原著：初成仅十分之一，九层才三分之一）', data.jianfen && data.jianfen.atk && data.jianfen.atk.base);
 ok(data.yuanci && data.yuanci.atk && data.yuanci.atk.slow >= 0.6, '元磁神光近乎定身（原著：这一界无敌）', data.yuanci && data.yuanci.atk && data.yuanci.atk.slow);
 ok(data.wangqing && data.wangqing.effect && data.wangqing.effect.dmg > 0, '忘情诀体现「威力奇大」', data.wangqing && data.wangqing.effect);
-ok(data.shishen && data.shishen.atk && data.shishen.atk.countBase === 1, '失神刺只一击（原著：一击后自己也无余力）', data.shishen && data.shishen.atk && data.shishen.atk.countBase);
+ok(data.shishen && data.shishen.atk && data.shishen.atk.countBase === 1 && !(data.shishen.atk.countPerLv > 0),
+   '失神刺永远只一击（原著 V6C1046：一击后自己也无余力，层数再高也不补第二枚）', data.shishen && data.shishen.atk);
+ok(data.jianfen && data.jianfen.atk && data.jianfen.atk.countBase === 1 && data.jianfen.atk.countPerLv > 0
+   && Math.floor(data.jianfen.atk.countBase + data.jianfen.atk.countPerLv * 6) === 3,
+   '剑影分光术初成一道、满层三道（原著 V3C217：第七层起每升一层多一道，至极三道）', data.jianfen && data.jianfen.atk);
+ok(data.jianfen && data.jianfen.atk && data.jianfen.atk.base + data.jianfen.atk.perLv * 6 <= 9.5,
+   '剑影分光术满层单道约本体三分之一（本体驱物术满层 26；原著：九层三分之一）', data.jianfen && data.jianfen.atk && (data.jianfen.atk.base + data.jianfen.atk.perLv * 6));
+ok(data.nova && data.nova.atk && data.nova.atk.stun > 0, '定神符带定身（原著 V1C54/57：符贴额头、浑身发软无法动弹）', data.nova && data.nova.atk && data.nova.atk.stun);
+ok(data.qinxian && data.qinxian.atk && data.qinxian.atk.stun > 0, '惊神刺带硬直（原著 V6C947/V7C1234：脑中剧痛、神念失控）', data.qinxian && data.qinxian.atk && data.qinxian.atk.stun);
 ok(data.total >= 54, '功法总数仍是 54 门量级（未误删）', data.total);
 
 // ---------- B 顿悟加成：描述必须落到字段 ----------

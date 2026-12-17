@@ -1817,7 +1817,7 @@
     } else if (a.kind === 'burst') {
       // 中心爆发：定神符的金光一炸 / 其它以己身为心的爆发
       if (struck) spawnRune(p.x, p.y, 30, VFX_HIT_COLOR[a.vfx || 'gold']);
-      novaBlast(p.x, p.y, window.skillAtk.rad(a, lv), dmg, a.vfx || 'gold', a.attr || 'wu');
+      novaBlast(p.x, p.y, window.skillAtk.rad(a, lv), dmg, a.vfx || 'gold', a.attr || 'wu', a.stun || 0);
     } else if (a.kind === 'thunder') {
       // 辟邪神雷：青竹蜂云剑以万年金雷竹炼成，剑身自蕴淡金色雷弧（V4C426/444）——
       // 雷弧离剑而出、劈向射程椭圆内的当面数敌，不是凭空自天劈落
@@ -1858,7 +1858,7 @@
     // 两处各乘一次是 2.4 倍 —— 那会让「带辟邪神雷」变成唯一解，其它功法都成了摆设。
     if (target) damageEnemy(target, dmg, { attr: 'lei' });
   }
-  function novaBlast(x, y, rad, dmg, vfx, attr) {
+  function novaBlast(x, y, rad, dmg, vfx, attr, stun) {
     G.parts.push({ ring: true, x, y, r: 10, maxr: rad, life: 0.4, maxlife: 0.4,
       color: vfx === 'qingmang' ? '#9df0d0' : vfx === 'corpsefire' ? '#5fe08a'
         : vfx === 'soul' ? '#c9a6ff' : vfx === 'shasha' ? '#4a3252' : '#ffe98a' });
@@ -1892,7 +1892,12 @@
         G.parts.push({ ray: true, x, y, ang, len: rad * 0.78, life: 0.3, maxlife: 0.3, color: i % 2 ? '#e6d4ff' : '#b48cff' });
       }
     }
-    for (const e of allEnemies()) if (U.dist(x, y, e.x, e.y) < rad + e.r) damageEnemy(e, dmg, { attr: attr || 'wu' });
+    for (const e of allEnemies()) if (U.dist(x, y, e.x, e.y) < rad + e.r) {
+      damageEnemy(e, dmg, { attr: attr || 'wu' });
+      // 定神符 / 惊神刺这类「符光罩身、神念受创」的爆发带定身（V1C57 / V6C947）：
+      // 原先 stun 只在弹体命中里结算，burst 传不进来，等于白写。Boss 按 0.75 折（与反震硬直同口径）。
+      if (stun && !e._dead) e.stunT = Math.max(e.stunT || 0, e === G.boss ? stun * 0.75 : stun);
+    }
     Sfx.nova();
   }
   // 近身领域 / 环绕护体：贴身才生效 —— 这才是真近战
