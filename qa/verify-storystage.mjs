@@ -73,7 +73,7 @@ vm.runInNewContext(fs.readFileSync(join(root, 'js', 'maps.js'), 'utf8'), sandbox
   // 从 late.js / late2.js 里按 [ ] 配平切出数组字面量（跳过单引号字符串里的括号）。
   // 每加一段后期台词就把它加到这个清单里 —— 漏一个，对应的段在沙箱里就是空的，
   // 断言会报「stories.xxx 为空」，看起来像台词没写。
-  const CUT_KEYS = ['heiyin', 'heiyin_out', 'lin', 'lin_out', 'zhuji', 'zhuji_out', 'zhuji_out_ready', 'zhuji_out_ask', 'zhuji_out_lock', 'zhuji_out_lock_lv', 'zhuji_out_fail', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong', 'huanglong_out', 'mulan_out', 'bianjie', 'bianjie_out', 'lianxu', 'lianxu_lock', 'huohu', 'huohu_out', 'heti_guan', 'heti_guan_lock'];
+  const CUT_KEYS = ['heiyin', 'heiyin_out', 'lin', 'lin_out', 'zhuji', 'zhuji_out', 'zhuji_out_ready', 'zhuji_out_ask', 'zhuji_out_lock', 'zhuji_out_lock_lv', 'zhuji_out_fail', 'yanjia', 'yanjia_out', 'yanjia_out_b', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong', 'huanglong_out', 'mulan_out', 'bianjie', 'bianjie_out', 'lianxu', 'lianxu_lock', 'huohu', 'huohu_out', 'heti_guan', 'heti_guan_lock'];
   const CUT_SRC = [join(root, 'js', 'late.js'), join(root, 'js', 'late2.js'), join(root, 'js', 'lingjie.js')];
   // 仙界篇的台词不写在对象字面量里，是逐条挂上去的（window.MAP_STORIES.taiyi = [ ... ]）。
   // 单列一份键：两种写法都要能被沙箱按源码原样取到，否则断言只会看到「台词是空的」。
@@ -124,7 +124,7 @@ const stories = sandbox.window.MAP_STORIES;
 const stages = sandbox.window.StoryStage.stages();
 const DATA = {};
 console.log('\n== 2. 原著剧情与地形数据 ==');
-for (const id of ['linxiong', 'lin_out', 'huanglong', 'qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'zhuji_out', 'zhuji_out_ready', 'zhuji_out_ask', 'zhuji_out_lock', 'zhuji_out_lock_lv', 'zhuji_out_fail', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'fengyuan', 'heiyin_out', 'mulan_out', 'bianjie', 'lianxu', 'huohu', 'huohu_out', 'heti_guan', 'taiyi', 'daluo', 'houtro', 'moutro', 'yooutro', 'xsoutro']) {
+for (const id of ['linxiong', 'lin_out', 'huanglong', 'qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'zhuji_out', 'zhuji_out_ready', 'zhuji_out_ask', 'zhuji_out_lock', 'zhuji_out_lock_lv', 'zhuji_out_fail', 'yanjia', 'yanjia_out', 'yanjia_out_b', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'fengyuan', 'heiyin_out', 'mulan_out', 'bianjie', 'lianxu', 'huohu', 'huohu_out', 'heti_guan', 'taiyi', 'daluo', 'houtro', 'moutro', 'yooutro', 'xsoutro']) {
   const st = stages[id];
   DATA[id] = st;
   const li = st.steps.filter(s => s.t === 'say').reduce((a, s) => a.concat(s.li || []), []);
@@ -639,6 +639,32 @@ for (const id of ['linxiong', 'lin_out', 'huanglong', 'qixuan', 'houshan', 'chui
        st.actors.map(a => ({ id: a.id, show: !!a.show })));
     ok(st.steps.some(s => s.t === 'actor' && s.who === 'zhang' && s.show),
        '燕家长老要有人请上场（漏了这一步，台上只有两伙人对峙，没人喊「败了四场」）', null);
+  } else if (id === 'yanjia_out') {
+    // 燕家堡收场前段（ch253）：只演到报名为止；血云压顶那一下交给地图的追袭 Boss 战（outroBoss）。
+    const yoKinds = st.zones.map(z => z.kind);
+    ok(yoKinds.includes('ground') && yoKinds.filter(k => k === 'wall').length >= 2 && yoKinds.includes('mist'),
+       '血灵阵缺口：石地 + 两道残墙 + 血雾（余烟用 mist 压住）', yoKinds);
+    ok((stories.yanjia_out || []).length === 5 && st.steps.filter(s => s.t === 'say').length === 5,
+       '前段 5 句：缺口退出 → 王蝉喝问 → 记名字 → 报「黄枫谷厉飞雨」→「厉飞雨。好。」', null);
+    ok(st.steps.some(s => s.t === 'walk' && s.who === 'wangchan') && st.steps[st.steps.length - 1].t === 'fade',
+       '收在王蝉压上来、镜头压黑接战（不把「打退」提前写在念白里）', null);
+    const yoW = st.actors.find(a => a.id === 'wangchan');
+    ok(yoW && yoW.show === false, '王蝉默认藏在画外，由分镜请出来', yoW);
+  } else if (id === 'yanjia_out_b') {
+    // 燕家堡收场后段（ch261~262）：打退追袭王蝉之后才演 —— 符箓炸云、墨蛟丹毒、金骷髅符宝。
+    const ybKinds = st.zones.map(z => z.kind);
+    ok(ybKinds.includes('ground') && ybKinds.filter(k => k === 'wall').length >= 2 && ybKinds.includes('mist'),
+       '堡外乱石地 + 残墙 + 残血雾', ybKinds);
+    ok((stories.yanjia_out_b || []).length === 6 && st.steps.filter(s => s.t === 'say').length === 6,
+       '后段 6 句：符箓炸缝 → 毒雾吸回 →「……你！」→ 金骷髅咬黄芒 → 毒不致命 → 白捡一件符宝', null);
+    const ybProps = st.steps.filter(s => s.t === 'prop').map(s => s.n);
+    ok(ybProps.includes('talisman') && ybProps.includes('gold'),
+       '七十余张符箓（talisman）与金骷髅符宝（gold）都有实物', ybProps);
+    ok(st.steps.some(s => s.t === 'act' && s.who === 'wangchan' && s.anim === 'fall')
+       && st.steps.some(s => s.t === 'walk' && s.who === 'wangchan'),
+       '王蝉是毒发倒飞而走（fall + walk 出画），不是被剑光劈退', null);
+    const ybW = st.actors.find(a => a.id === 'wangchan');
+    ok(ybW && ybW.show === false, '后段开场王蝉同样藏画外、待分镜请出', ybW);
   } else if (id === 'jingu') {
     // 主线第十二图：金鼓原（ch272《一年》）。三场一条长带：七派营垒 → 原心乱石 → 阵裂。
     ok(kinds.filter(k => k === 'house').length >= 6,
@@ -1499,7 +1525,7 @@ ok(propNames.includes('vial'), '溪边道具齐备：小白玉瓶（装抽髓丸
 
 // 剧情里用到的道具必须都在库里，不能写个空气名字
 const usedProps = [];
-for (const id of ['huanglong', 'qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'fengyuan', 'heiyin_out', 'mulan_out', 'bianjie', 'lianxu', 'huohu', 'huohu_out', 'heti_guan', 'houtro', 'moutro', 'yooutro', 'xsoutro']) {
+for (const id of ['huanglong', 'qixuan', 'houshan', 'chuisui', 'mishi', 'wagang', 'tainan', 'jiayuan', 'mofu', 'xiaoxiang', 'duba', 'yaoyuan', 'yaopu', 'huangfeng', 'zhangtie', 'heixiang', 'yelang', 'yelang_out', 'xuesestory', 'zhuji', 'yanjia', 'yanjia_out', 'yanjia_out_b', 'jingu', 'guchuan', 'kuixing', 'haian', 'guxiu', 'xutian', 'waihai', 'yanyue', 'yanyue_out', 'huanglong_out', 'fengyuan', 'heiyin_out', 'mulan_out', 'bianjie', 'lianxu', 'huohu', 'huohu_out', 'heti_guan', 'houtro', 'moutro', 'yooutro', 'xsoutro']) {
   for (const s of (sandbox.window.StoryStage.steps(id) || [])) {
     if (s.t === 'prop' && s.n) usedProps.push(s.n);
   }

@@ -192,7 +192,7 @@ vm.createContext(sandbox);
 // late3.js：第四部「突破条件 / 同伴 / 灵宠」数据层 —— 必须一并载入，
 // 否则突破门、丹药、灵兽袋、化名系统在 smoke 里都是空的（地图奖励会判定为无效引用）
 const FILES = ['utils.js', 'audio.js', 'sprites.js', 'skills.js', 'enemies.js', 'story.js',
-  'items.js', 'maps.js', 'recipes.js', 'encounters.js', 'late.js', 'late2.js', 'late3.js', 'sources.js', 'value.js', 'mapCodex.js', 'game.js', 'debugapi.js'];
+  'items.js', 'maps.js', 'recipes.js', 'encounters.js', 'late.js', 'late2.js', 'late3.js', 'sources.js', 'value.js', 'mapCodex.js', 'bosskit.js', 'game.js', 'debugapi.js'];
 for (const f of FILES) {
   const code = fs.readFileSync(path.join(ROOT, 'js', f), 'utf8');
   vm.runInContext(code, sandbox, { filename: f });
@@ -593,6 +593,12 @@ ok(!!F.boss(), '燕家堡 Boss 可召：鬼灵门少主·王蝉');
 F.killBoss();
 frames(220);
 for (let k = 0; k < 16; k++) { F.skipStory(); frames(2); }
+// 收场追袭 Boss（outroBoss）：前段对白演完会接王蝉·血云追袭，打退后才演后段并结算
+if (F.info().state === 'play' && F.boss()) {
+  F.killBoss();
+  frames(220);
+  for (let k = 0; k < 16; k++) { F.skipStory(); frames(2); }
+}
 ok(['victory', 'dialog', 'map'].includes(F.info().state), '燕家堡可结算（' + F.info().state + '）');
 
 const storyNew = ['guchuan', 'kuixing', 'haian', 'jiedan', 'qingzhu'];
@@ -777,8 +783,18 @@ ok(hasLine('xutian', '玄骨上人', '鼎'), '虚天殿保留玄骨');
 
 // 燕家堡：假名厉飞雨 + 墨蛟之毒
 ok(hasLine('yanjia_out', '韩立', '厉飞雨'), '燕家堡逃命时报出「黄枫谷厉飞雨」');
-ok(hasLine('yanjia_out', null, '墨蛟'), '燕家堡的毒出自血色禁地那条墨蛟');
-ok(hasLine('yanjia_out', null, '金骷髅'), '王蝉丢下金骷髅符宝，被韩立捡走');
+ok(hasLine('yanjia_out_b', null, '墨蛟'), '燕家堡的毒出自血色禁地那条墨蛟');
+ok(hasLine('yanjia_out_b', null, '金骷髅'), '王蝉丢下金骷髅符宝，被韩立捡走');
+// 燕家堡收场不是一段念白：报完名字接一场真打（outroBoss），打退王蝉才演后段收场
+{
+  const ym = M('yanjia');
+  ok(ym.outroBoss && ym.outroBoss.boss && ym.outroBoss.outro === 'yanjia_out_b', '燕家堡收场挂着追袭 Boss 战（outro = 王蝉·血云追袭）');
+  ok(!!(W.BOSS_KITS && W.BOSS_KITS[ym.outroBoss.boss.name]), '追袭战那阵走专属招式表（巨叉黑气/血云压顶/骷髅黑光）');
+  ok((W.MAP_STORIES.yanjia_out || []).length === 5 && (W.MAP_STORIES.yanjia_out_b || []).length === 6
+     && (W.MAP_STORIES.yanjia_out || []).some(l => String(l[1]).includes('厉飞雨'))
+     && (W.MAP_STORIES.yanjia_out_b || []).some(l => String(l[1]).includes('倒飞')),
+     '前段收在报名（5 句）、后段收在倒飞（6 句）');
+}
 
 // 古传送阵：古修士所建、阵图由辛如音修好（ch271 韩立在矿底把阵纹复制成玉简，
 // ch278 与辛如音立半年之约）。「所设」是旧口径 —— 她只是修，不是建。

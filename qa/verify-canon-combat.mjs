@@ -53,7 +53,9 @@ const D = await page.evaluate(() => {
     skills: (window.SKILLS || []).map(s => ({ id: s.id, name: s.name, minLv: s.minLv })),
     items: (window.ALL_ITEMS || []).filter(i => i.teach).map(i => ({ id: i.id, req: i.req || 1, teach: i.teach })),
     maps: (window.MAPS || []).map(m => ({ id: m.id, arc: m.arc || 'A', lv: m.startLevel, end: m.endLevel || 0, type: m.type,
-      enemies: m.enemies || [], elites: m.elites || [], boss: m.boss || null, reward: (m.reward && m.reward.items) || [] })),
+      enemies: m.enemies || [], elites: m.elites || [], boss: m.boss || null, reward: (m.reward && m.reward.items) || [],
+      outroBoss: m.outroBoss || null })),
+    storyKeys: Object.keys(window.MAP_STORIES || {}),
     layers: (window.REALM_LAYERS || []).filter(r => r.skill).map(r => ({ lv: r.lv, skill: r.skill, name: r.name })),
     kinds: Object.keys(window.BOSS_KIT_KIND || {}),
     // 小怪手法表（js/arts.js 的 TRASH_ARTS）的键要在页面里取，Node 侧没有 window
@@ -68,9 +70,9 @@ console.log('\n【A · 功法 minLv 不早于原著首现卷】');
 // 每条都是「原著首现 → 该卷境界 → 游戏下限」。下限取自 canon/progression.md 的境界等级。
 const FLOOR = [
   ['mingwang', 82, 'V6C914《入密窟》元婴期才得明王诀'],
-  ['jifeng', 82, 'V5C605《血影遁》乱星海兽皮书，元婴期'],
+  ['jifeng', 76, 'V5C605《血影遁》时韩立尚在结丹后期（结婴在 V5C637），外星海兽皮书'],
   ['sanyan', 82, 'V6C861《重返落云》元婴后期才炼成三焰扇'],
-  ['cuigu', 112, 'V7C1255《力压二妖》化神期夺自金蛟王'],
+  ['cuigu', 110, 'V7C1255–1256《力压二妖》夺自金蛟王储物袋，时元婴后期（V7C1257 才进阶化神）'],
   ['tongbao', 150, 'V9C1737《戎族》梵圣金身的神通，炼虚之后'],
   ['fansheng', 150, 'V8C1351《百脉炼宝诀》灵界佛魔同源'],
   ['jzhen', 200, 'V9C1526/V10C1755 青蟠剑阵，合体期才布得出'],
@@ -186,6 +188,17 @@ ok(D.kinds.indexOf('puppet') >= 0 && (D.kindSkills.puppet || []).length >= 3,
   '傀儡族有 ≥3 招（否则静默退回旧四系）', D.kindSkills.puppet);
 ok(D.kinds.indexOf('ghost') >= 0 && (D.kindSkills.ghost || []).length >= 3,
   '鬼道族有 ≥3 招', D.kindSkills.ghost);
+// 收场追袭 Boss（m.outroBoss）：对白演到一半接的那场真打（如燕家堡·王蝉血云追袭）——
+// 配置要完整：BOSS 有专属招式表（不落回通用族），后段收场台词 key 真实存在。
+const obMaps = D.maps.filter(m => m.outroBoss);
+const obBad = [];
+for (const m of obMaps) {
+  const ob = m.outroBoss;
+  if (!ob.boss || !ob.boss.name) obBad.push(m.id + ':缺 boss');
+  else if (D.kits.indexOf(ob.boss.name) < 0) obBad.push(m.id + ':专属招式表缺 ' + ob.boss.name);
+  if (!ob.outro || D.storyKeys.indexOf(ob.outro) < 0) obBad.push(m.id + ':缺后段收场 ' + ob.outro);
+}
+ok(obMaps.length >= 1 && obBad.length === 0, '收场追袭 Boss（outroBoss）齐备：专属招式表 + 后段收场台词', obBad);
 
 // ---------- F 精英与通关奖励不越位 ----------
 console.log('\n【F · 精英不张冠李戴、通关奖励不越阶】');
@@ -215,6 +228,19 @@ for (const m of D.maps) {
   }
 }
 ok(qiBook.length === 0, '炼气期的图不发筑基期以上的法诀书（不在该阶段拿到不该有的功法）', qiBook);
+// 人界图（arc 不在灵界 I–M）发法诀书：书门槛不得高于该图到达的境界 ——
+// 拿到手就该学得动。灵界/仙界诸图开局同标 lv132（初入灵界）/ lv420（仙界），高阶功法按卷次保门槛，不在此列。
+const LATE_ARC = ['I', 'J', 'K', 'L', 'M'];
+const humanBook = [];
+for (const m of D.maps) {
+  if (LATE_ARC.indexOf(m.arc) >= 0) continue;
+  const top = Math.max(m.end || 0, m.lv || 0);
+  for (const id of m.reward) {
+    const it = itemReq[id];
+    if (it && it.teach && it.req > top) humanBook.push(m.id + '(lv' + top + ')→' + id + '(req ' + it.req + ')');
+  }
+}
+ok(humanBook.length === 0, '人界图发的法诀书，门槛不高于该图到达境界（到手即学得动，不压箱底）', humanBook);
 
 ok(errs.length === 0, '全程无 JS 报错', errs.slice(0, 3));
 

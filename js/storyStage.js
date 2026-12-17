@@ -14483,14 +14483,13 @@
       ]
     },
 
-    // ── 收尾补全：燕家堡（ch253《鬼灵门》之后）──────────────
-    // 血灵阵破角 → 王蝉问名 → 厉飞雨 → 七十余张符箓 → 墨蛟丹毒 → 金骷髅符宝。
-    // 王蝉不是被打退的，是被毒逼退的；符宝是白捡的，这两层都留在画面上。
+    // ── 收尾补全：燕家堡·前段（ch253《鬼灵门》之后）──────────────
+    // 血灵阵破角 → 王蝉问名 → 「在下黄枫谷，厉飞雨」→「厉飞雨。好。」
+    // 到这儿收：后面的追袭战是地图的 outroBoss（王蝉·血云追袭），不是一段念白。
     yanjia_out: {
-      canon: '承第253章《鬼灵门》燕家堡之变：血灵阵破了一角，韩立拽着董萱儿从缺口退出；'
-        + '王蝉问名，韩立报「黄枫谷，厉飞雨」；王蝉踩巨叉追上，七十余张符箓在血云里炸开一条缝；'
-        + '护身毒雾掺了血色禁地墨蛟的丹毒，王蝉运功反把毒吸回体内；金骷髅符宝咬住黄芒，'
-        + '王蝉连符宝都顾不上收，裹着血云倒飞而走。',
+      canon: '原著第253章《鬼灵门》燕家堡之变：血灵阵破了一角，韩立拽着董萱儿从缺口退出；'
+        + '王蝉踩着巨叉追上来，喝问「报个名字」，韩立报「黄枫谷，厉飞雨」，王蝉把这个名字记下。'
+        + '这一段只演到报名为止 —— 后面血云压顶那一场是地图的收场追袭战（outroBoss），打退后再演 yanjia_out_b。',
       title: '燕翎堡 · 血灵阵缺口',
       opaque: '#2a1c1a',
       tone: 'dusk',
@@ -14517,6 +14516,7 @@
         { t: 'weather', kind: 'mist', speed: 0.9, label: '火起，血雾从地缝里冒出来' },
         { t: 'say', li: [0], label: '从缺口退出去' },
         { t: 'actor', who: 'wangchan', show: true, label: '王蝉踩着巨叉追上来' },
+        { t: 'cam', dx: 22, dy: -4, dur: 0.9, label: '镜头压向王蝉' },
         { t: 'act', who: 'wangchan', anim: 'gaze', dir: -1, dur: 1.0, label: '王蝉站住' },
         { t: 'say', li: [1], label: '站住。报个名字。' },
         { t: 'say', li: [2], label: '他问名字，是打算记着' },
@@ -14525,21 +14525,56 @@
         { t: 'act', who: 'wangchan', anim: 'beckon', dir: -1, dur: 0.9, label: '王蝉记下这个名字' },
         { t: 'say', li: [4], label: '厉飞雨。好。' },
         { t: 'walk', who: 'wangchan', to: [170, 100], speed: 64, dur: 1.0, label: '王蝉压上来' },
+        { t: 'fade', from: 0, to: 1, dur: 0.6, label: '血云压顶，接战' }
+      ]
+    },
+
+    // ── 收尾补全：燕家堡·后段（ch261《血灵大法》~262《脱身》，追袭战打退王蝉之后）──
+    // 七十余张符箓炸开血云 → 掺了墨蛟丹毒的毒雾被王蝉吸回 →「……你！」→ 金骷髅符宝咬住黄芒、
+    // 毒发倒飞、连符宝都顾不上收 → 韩立白捡一件符宝。
+    // 王蝉不是被打退的，是被毒逼退的；符宝是白捡的，这两层都留在画面上。
+    yanjia_out_b: {
+      canon: '原著第261章《血灵大法》至第262章《脱身》：王蝉踩巨叉、驾血云追上来，韩立甩出七十余张符箓，'
+        + '连珠火球与火龙在血云里炸开一条缝；护身毒雾掺了血色禁地墨蛟的丹毒，王蝉运功反把毒一并吸回体内；'
+        + '金骷髅符宝咬住小刀符宝的黄芒，毒性发作，王蝉连符宝都顾不上收，裹着血云向来路倒飞而走；韩立白捡那件符宝。',
+      title: '燕翎堡外 · 血云散去',
+      opaque: '#2a1c1a',
+      tone: 'dusk',
+      zones: [
+        { kind: 'ground', x: -420, y: -40, w: 1000, h: 900, speed: 0.98, name: '堡外乱石地' },
+        { kind: 'wall', x: -420, y: -370, w: 340, h: 300, block: true, name: '残墙·左' },
+        { kind: 'wall', x: 80, y: -370, w: 340, h: 300, block: true, name: '残墙·右' },
+        { kind: 'stoneblock', x: -220, y: 190, w: 140, h: 74, block: true, name: '崩落的砖石' },
+        { kind: 'banner', x: 150, y: -200, w: 60, h: 180, broken: true, red: true, name: '烧断的堡旗' },
+        { kind: 'mist', x: -200, y: 60, w: 400, h: 180, tint: '126,38,36', a: 0.26, name: '残血雾' },
+        { kind: 'mist', x: -420, y: -120, w: 1000, h: 140, tint: '56,40,36', a: 0.20, name: '余烟' },
+        { kind: 'duskmask', x: -420, y: -378, w: 1000, h: 900, a: 0.20, top: '70,30,26', bot: '12,8,8', name: '火光压暗' }
+      ],
+      actors: [
+        { id: 'hanli', x: -40, y: 110, dir: 1, spr: 'hanli', scale: 2.30, show: true },
+        { id: 'dong', x: -52, y: 114, dir: 1, spr: 'dongxuaner', scale: 2.20, show: true },
+        { id: 'wangchan', x: 210, y: 100, dir: -1, spr: 'wangchan', scale: 2.40, show: false }
+      ],
+      steps: [
+        { t: 'fade', from: 1, to: 0, dur: 0.7, label: '血云里炸开一条缝' },
+        { t: 'weather', kind: 'mist', speed: 0.8, label: '残雾未散' },
+        { t: 'cam', dx: 18, dy: -4, dur: 0.9, label: '镜头压向血云' },
+        { t: 'actor', who: 'wangchan', show: true, label: '王蝉还在血云里' },
+        { t: 'say', li: [0], label: '符箓炸开一条缝' },
         { t: 'act', who: 'hanli', anim: 'palm', dir: 1, dur: 0.9, label: '韩立甩出七十余张符箓' },
         { t: 'prop', x: 30, y: 64, n: 'talisman', s: 1.8, label: '符箓在血云里炸开' },
-        { t: 'zone', name: '血灵阵残雾', a: 0.42, label: '血云翻涌' },
-        { t: 'say', li: [5], label: '符箓炸开一条缝' },
-        { t: 'say', li: [6], label: '护身毒雾里掺了墨蛟丹毒' },
+        { t: 'zone', name: '残血雾', a: 0.42, label: '血云翻涌' },
+        { t: 'say', li: [1], label: '护身毒雾里掺了墨蛟丹毒' },
         { t: 'act', who: 'wangchan', anim: 'block', dir: -1, dur: 0.8, label: '王蝉把毒吸回体内' },
-        { t: 'say', li: [7], label: '……你！' },
+        { t: 'say', li: [2], label: '……你！' },
         { t: 'act', who: 'wangchan', anim: 'fall', dir: -1, dur: 0.7, label: '王蝉连符宝都顾不上收' },
         { t: 'walk', who: 'wangchan', to: [360, 100], speed: 120, dur: 0.8, label: '裹着血云倒飞而走' },
         { t: 'actor', who: 'wangchan', show: false, label: '血云远去' },
-        { t: 'say', li: [8], label: '金骷髅符宝咬住黄芒' },
-        { t: 'say', li: [9], label: '毒不致命，但够他记很多年' },
+        { t: 'say', li: [3], label: '金骷髅符宝咬住黄芒' },
+        { t: 'say', li: [4], label: '毒不致命，但够他记很多年' },
         { t: 'prop', x: -20, y: 132, n: 'gold', s: 2.2, label: '白捡一件符宝' },
         { t: 'act', who: 'hanli', anim: 'gaze', dir: 1, dur: 1.0, label: '韩立收起金骷髅' },
-        { t: 'say', li: [10], label: '金骷髅。白捡一件符宝。' },
+        { t: 'say', li: [5], label: '金骷髅。白捡一件符宝。' },
         { t: 'fade', from: 0, to: 1, dur: 0.7, label: '收场' }
       ]
     },

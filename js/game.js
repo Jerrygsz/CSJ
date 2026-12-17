@@ -880,6 +880,7 @@
     combo: 0, comboT: 0, hitStop: 0, lastCombo: -1, comboTier: 0,
     dashCd: 0,                 // 闪身冷却（秒）
     vacuumT: 0, pendingEnding: false, runLoot: [], lastAutoSave: 0, pickLeft: 0,
+    outroPhase: 0,             // 收场 Boss（m.outroBoss）阶段：0 未起 / 1 追袭战中 / 2 已打退、演第二段收场
     shopTab: 'buy', shopCat: 'dan',
     caveId: null, caveTab: 'stat', diffPick: null,
     npcs: [], encT: 8,
@@ -11371,6 +11372,7 @@
     G.decor = []; G.chunkMap = {}; G.cam = { x: -W / 2, y: -H / 2 }; G.orbPos = []; G.camLag = null;
     G.flyOn = false; G.flyArmed = false;   // 每图落地；进过安全区后才允许「出界自动起飞」
     G.vacuumT = 0; G.pendingEnding = false; G.runLoot = []; G.matGain = 0; G.lastAutoSave = 0; G.pickLeft = 0;
+    G.outroPhase = 0;         // 收场追袭 Boss 每图重来（见 startOutro / beginOutroBoss）
     G.alch = null; G.alchWet = false;   // 破境药材配额，进图时按图重算
     G.breakHinted = false;   // 瓶颈弹幕每图只提一次
     G._keT = 0;              // 「克」字节流按本图时间算，换图要归零（否则上一张图的时间戳会把它一直压着）
@@ -11572,11 +11574,14 @@
   function replaySegsOf(id) {
     const S = window.StoryStage, segs = [id];
     if (!S || typeof S.canPlay !== 'function') return segs;
+    // 收场追袭 Boss 那一张图（m.outroBoss.outro）：追袭战之后的第二段收场也是收场的一截，回看要接上
+    const home = MAPS.find(x => x.id === stageHomeOf(id));
+    const after = (home && home.outroBoss && home.outroBoss.outro && S.canPlay(home.outroBoss.outro)) ? home.outroBoss.outro : null;
     const tail = stageKeyOf(id) + '_out';
-    if (S.canPlay(tail)) { segs.push(tail); return segs; }
-    const m = MAPS.find(x => x.id === stageHomeOf(id));
-    const ok = outroKeyOf(m);
+    if (S.canPlay(tail)) { segs.push(tail); if (after) segs.push(after); return segs; }
+    const ok = outroKeyOf(home);
     if (ok && ok !== id && S.canPlay(ok)) segs.push(ok);
+    if (after) segs.push(after);
     return segs;
   }
   function storyReplayItems() {
@@ -12078,6 +12083,13 @@
     const m = G.map; if (!m) return;
     // 收场键与洞府回顾共用一份（outroKeyOf）：两边各写一份三元式，改一边就会串场
     let key = outroKeyOf(m);
+    // 收场追袭 Boss（m.outroBoss，如燕家堡·王蝉血云追袭）：对白只演到「报上名字」，
+    // 中间那一场真打落在 beginOutroBoss；打退后再回到这里（G.outroPhase===1）改播第二段收场。
+    const ob = (m.outroBoss && m.outroBoss.boss) ? m.outroBoss : null;
+    if (ob && G.outroPhase === 1) {
+      G.outroPhase = 2;
+      key = ob.outro || (key + '_b');
+    }
     // 地火之屋：击败 Boss 后的台词按「是否已具备筑基条件」分流。
     // 原著里地火之屋是筑基门槛，玩家到此未必真到了筑基 —— 不能一概说「筑基已成」。
     // 已具备筑基之物（或早已筑基）→ 正常结局台词；否则 → 勉励台词，且下一章依旧锁着。
@@ -12120,7 +12132,12 @@
         // 剧情层收干净之后再弹面板；askBreak 照旧不 markSeen（每次都要问）。
         const afterStage = askBreak
           ? () => zhujiAskBreak(m)
-          : () => { storyMarkSeen(outroKey); finishMap(m); };
+          : () => {
+              storyMarkSeen(outroKey);
+              // 第一段收场收干净之后再起追袭战（G.outroPhase 0→1），打退回来走第二段收场再结算
+              if (ob && G.outroPhase === 0) { beginOutroBoss(m, ob); return; }
+              finishMap(m);
+            };
         window.StoryStage.start(key, lines, afterStage);
         return;
       }
@@ -12128,9 +12145,24 @@
       // 「已备齐破境之物」分支：播完询问对白后，让玩家自己选「进阶 / 暂不进阶」
       const onEnd = askBreak
         ? () => zhujiAskBreak(m)
-        : () => { storyMarkSeen(outroKey); finishMap(m); };
+        : () => {
+            storyMarkSeen(outroKey);
+            if (ob && G.outroPhase === 0) { beginOutroBoss(m, ob); return; }
+            finishMap(m);
+          };
       showLines(lines, onEnd, 'outro:' + m.id);
     } else finishMap(m);
+  }
+  // 收场追袭战（m.outroBoss）：收场对白演到一半，把原著里那一场真打交回战斗层。
+  // 不另立系统：敌人、招式表、护体灵光、掉落、结算全走 spawnBossFrom + onBossDead 常路；
+  // 打退后照旧 vacuumT → startOutro()，这一次 G.outroPhase===1 改播第二段收场（ob.outro）再结算。
+  function beginOutroBoss(m, ob) {
+    G.outroPhase = 1;
+    G.enemies.length = 0; G.ebullets.length = 0;
+    G.vacuumT = 0; G.pendingEnding = false;
+    G.state = 'play'; last = performance.now();
+    // 第二阵按 extraHp / extraDmg 打折（连战不该比首阵更厚），招式表走专属「血云追袭」
+    spawnBossFrom(ob.boss, true);
   }
   // 地火之屋·已备齐破境之物：让玩家自行决定是否突破
   function zhujiAskBreak(m) {

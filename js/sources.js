@@ -120,8 +120,11 @@
 
   // ---------- 三·七、结丹/元婴各门：按原著所在发放 ----------
   addTo('xinggong', { items: ['sk_xuelian', 'sk_tiandu', 'sk_tuotian'] });  // 玄阴经/乱星海魔功
-  addTo('luoyun',   { items: ['sk_dageng'] });    // 落云宗炼成大庚剑阵
-  addTo('waihai',   { items: ['sk_cuigu'] });     // 金蛟王身上夺来的淬骨诀
+  // 大庚剑阵（V5C759）：青元剑诀剑阵，须以庚精炼过的青竹蜂云剑才布得出 —— 庚精是在天南交易会上换的，
+  // 剑阵也是元婴期才成阵。原挂落云宗（lv80，尚在结丹后期）到手学不动，改摆天南交易会（lv82 元婴）货架。
+  // 淬骨诀（V7C1255–1256《力压二妖》）：金蛟王储物袋所得，时韩立元婴后期（V7C1257 才进阶化神）——
+  // 金蛟王与风希是乱星海妖修，落在同一段的「乱星海·星宫之战」（lv110）。原挂外星海 lv76 早了两阶。
+  addTo('liudao',   { items: ['sk_cuigu'] });
   addTo('yinluo',   { items: ['sk_xueying'] });   // 阴罗宗一带的血影遁
 
   // ---------- 三·八、化神两门：大衍诀出极西，化身出玄阴经 ----------
@@ -135,7 +138,9 @@
   addTo('heti_guan', { items: ['sk_jzhen'] });
   addTo('xinggong', { items: ['sk_heisha', 'sk_jinshen', 'sk_shadan'] });  // 玄阴经诸术
   addTo('kunwu',    { items: ['sk_lihun'] });
-  addTo('yinming',  { items: ['sk_mengyin'] });
+  // 梦引术（V5C657）：玄阴经秘功，元婴期才使得动（minLv 82）；阴冥之地 lv80 尚在结丹后期，学到手运不了功。
+  // 改挂苍坤上人洞府（lv84，魔道散修洞府，与玄阴经一路）。
+  addTo('cangkun',  { items: ['sk_mengyin'] });
   addTo('yinluo',   { items: ['sk_huanxing'] });
   // 梵圣真魔功：原著 V8C1351《百脉炼宝诀》与百脉炼宝诀同一段（灵界金阙玉书），
   // 人界大晋佛宗那一路是金刚诀，不是这一门。改挂灵地·金阙玉书。

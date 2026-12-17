@@ -209,7 +209,7 @@
     { id: 'dianling', name: '定灵丹', rarity: 4, icon: '💊', req: 72, desc: '又名安魂丹。增进修为、定心安魂，能减轻心魔入侵——结婴前服一枚，那一道关口会好过得多。', effect: { maxhp: 60, regen: 1.2, xpMul: 0.08 } },
 
     // ---- 结丹可选前置功法（P1-9） ----
-    { id: 'sanzhong', name: '三转重元功', rarity: 3, icon: '📗', req: 50, teach: 'sanzhong', desc: '散功重修三次，每重修回境界再结丹。结丹可选前置，修习后结丹品质更佳。', unique: true },
+    { id: 'sanzhong', name: '三转重元功', rarity: 3, icon: '📗', req: 42, teach: 'sanzhong', desc: '散功重修三次，每重修回境界再结丹。结丹可选前置，修习后结丹品质更佳。', unique: true },
 
     // ---- 金雷竹降级为法宝材料：青竹蜂云剑（P1-8） ----
     { id: 't_qingzhu', name: '青竹蜂云剑·金雷', rarity: 4, icon: '🎍', slot: 'weapon', req: 92, desc: '伤害 +40%，攻速 +12%。金雷竹为本命剑骨，雷光绕竹。', effect: { dmg: 0.40, atkSpd: 0.12 }, unique: true, craftOnly: 'forge' },
@@ -272,7 +272,7 @@
   // 原著：韩立筑基后期修此功，散功重修三次，每散一次修回来都比前一次厚，是结丹关键前置。
   // 游戏里作「结丹可选前置功法」——不卡门，习得后结丹品质与后续潜力更好。
   window.SKILLS.push(
-    { id: 'sanzhong', name: '三转重元功', icon: '🔁', max: 3, minLv: 50, type: 'passive',
+    { id: 'sanzhong', name: '三转重元功', icon: '🔁', max: 3, minLv: 42, type: 'passive',
       effect: { xpMul: 0.06, regen: 0.3 },
       desc: '散功重修三次，每转一回境界更厚。结丹可选前置，转满三次再结丹，成色自不相同。' }
   );

@@ -73,7 +73,7 @@ window.SKILLS = [
     effect: { armor: 0.05, maxhp: 60 },
     desc: '大晋佛宗冯家先祖玉简所载的佛门护法功法（V6C915）：借煞气淬身、化煞不伤神。痛是真痛，扛过去肉身就是一重法宝' },
   // 原著 V5C605《血影遁》：乱星海兽皮书上的妖族身法，韩立元婴期才得。
-  { id: 'jifeng', name: '疾风九变', icon: '🌪️', max: 5, minLv: 82, type: 'passive',
+  { id: 'jifeng', name: '疾风九变', icon: '🌪️', max: 5, minLv: 76, type: 'passive',
     effect: { spd: 0.07, atkSpd: 0.04 },
     desc: '兽皮书所载的妖族禽修身法（V5C605/V7C1195）：身法九转、动如风，本须天生双翅与妖躯；韩立以明王诀炼体、借风雷翅才改修成功' },
   { id: 'xuelian', name: '血炼神光', icon: '🩸', max: 6, minLv: 56, type: 'ranged',
@@ -99,7 +99,7 @@ window.SKILLS = [
     atk: { kind: 'burst', base: 22, perLv: 9, cdBase: 5.0, cdPerLv: 0.3, cdMin: 3.0, radBase: 110, radPerLv: 12, range: 9999, vfx: 'corpsefire' },
     desc: '极阴祖师所修的魔道尸火（V4C406）：绿焰黑火、极阴至寒，焚的是魂不是身。一团绿黑阴火落下去，方圆十丈自燃' },
   // 原著 V7C1255《力压二妖》：金蛟王身上夺来，韩立化神之后才炼（元婴期拿不到）。
-  { id: 'cuigu', name: '淬骨诀', icon: '🦴', max: 5, minLv: 112, type: 'passive',
+  { id: 'cuigu', name: '淬骨诀', icon: '🦴', max: 5, minLv: 110, type: 'passive',
     effect: { maxhp: 130, regen: 0.6 },
     desc: '金蛟王储物袋中所得的法诀（V7C1256）：把浑身骨骼当法宝一般培炼，肉身随之强横；配龙鳞果同修，进境一日千里（V7C1263）' },
   { id: 'tuotian', name: '托天魔功', icon: '🗿', max: 5, minLv: 86, type: 'passive',
@@ -117,11 +117,11 @@ window.SKILLS = [
   { id: 'qinxian', name: '惊神刺', icon: '🪡', max: 7, minLv: 82, type: 'ranged_aoe',
     atk: { kind: 'burst', base: 26, perLv: 9, cdBase: 4.2, cdPerLv: 0.25, cdMin: 2.6, radBase: 120, radPerLv: 16, range: 9999, vfx: 'soul' },
     desc: '大衍诀的神识杀招（V6C947/V7C1233）：一道神念凝成尖刺直扎识海，中者脑中剧痛、神念失控，远近皆受余波' },
-  { id: 'shishen', name: '失神刺', icon: '🔱', max: 7, minLv: 102, type: 'ranged',
+  { id: 'shishen', name: '失神刺', icon: '🔱', max: 7, minLv: 82, type: 'ranged',
     enlighten: true, prereq: 'qinxian',   // 原著：参照惊神刺自创的简化版，可由惊神刺顿悟进阶
     atk: { kind: 'homing', base: 9, perLv: 4, cd: 2.6, countBase: 1, countPerLv: 0.34, range: 520, pierce: 1, life: 2.2, vfx: 'soul', stun: 0.65 },
     desc: '参照惊神刺自创的简化版：一缕神念扎进识海，人不伤，神先懵。一击之后自己也头晕，再无力补第二下' },
-  { id: 'huashen', name: '身外化身', icon: '👥', max: 5, minLv: 110, type: 'passive',
+  { id: 'huashen', name: '身外化身', icon: '👥', max: 5, minLv: 82, type: 'passive',
     effect: { dmg: 0.04 }, avatar: true,
     desc: '得自越皇灰白玉简的分神秘术（V4C373）：割一缕分神寄于躯体，养出一具化身替你出手；筑基之后方可修' },
   // 原著 V9C1526 / V10C1755《念剑诀》：青元剑诀最后一门剑阵，韩立**合体期**才布得出。
@@ -131,16 +131,16 @@ window.SKILLS = [
   { id: 'heisha', name: '黑煞修罗功', icon: '👹', max: 7, minLv: 102, type: 'ranged_aoe',
     atk: { kind: 'burst', base: 20, perLv: 8, cdBase: 4.8, cdPerLv: 0.3, cdMin: 2.8, radBase: 100, radPerLv: 11, range: 9999, vfx: 'shasha' },
     desc: '黑煞教小王子的魔功（V3C299/330）：煞气入体、戾气暴涨，鼓到极处炸开，三尺之内尽成血雾' },
-  { id: 'jinshen', name: '禁神术', icon: '🔒', max: 7, minLv: 112, type: 'ranged',
+  { id: 'jinshen', name: '禁神术', icon: '🔒', max: 7, minLv: 82, type: 'ranged',
     atk: { kind: 'homing', base: 10, perLv: 4, cd: 3.2, countBase: 1, countPerLv: 0.2, range: 520, life: 2.4, vfx: 'seal', stun: 1.15 },
     desc: '天星双圣严禁外传的秘术（V4C406/V5C644）：一道禁制扣在神识上，锁神不伤身；人还站着，念头动不了' },
-  { id: 'lihun', name: '离魂术', icon: '👁️', max: 6, minLv: 102, type: 'ranged',
+  { id: 'lihun', name: '离魂术', icon: '👁️', max: 6, minLv: 82, type: 'ranged',
     atk: { kind: 'homing', base: 11, perLv: 5, cd: 2.2, countBase: 2, countPerLv: 0.34, range: 480, life: 2.0, vfx: 'soul', stun: 0.45 },
     desc: '玄阴经所载的阴术（V5C793）：把对方神魂一点一点往外勾散，人还站着，神已钝了' },
-  { id: 'mengyin', name: '梦引术', icon: '💤', max: 6, minLv: 110, type: 'ranged',
+  { id: 'mengyin', name: '梦引术', icon: '💤', max: 6, minLv: 82, type: 'ranged',
     atk: { kind: 'homing', base: 7, perLv: 3, cd: 2.0, countBase: 1, countPerLv: 0.34, range: 500, life: 2.2, vfx: 'dream', stun: 0.55 },
     desc: '玄阴经所载的秘功（V5C657）：施术时脸上青气一闪，一缕引梦之气渡过去，把对方这一段记忆封印、篡改' },
-  { id: 'huanxing', name: '换形诀', icon: '🎭', max: 5, minLv: 112, type: 'passive',
+  { id: 'huanxing', name: '换形诀', icon: '🎭', max: 5, minLv: 82, type: 'passive',
     effect: { armor: 0.05, spd: 0.08 },
     desc: '玄阴经秘术（V4C534）：拉长缩短身体各部、改变肌肤颜色，顶级的改头换面之术；只是术一施开，一身法力只动得七成' },
   // 原著 V8C1351《百脉炼宝诀》：佛魔同源的炼体法，灵界才见（人界大晋佛宗只有金刚诀一脉）。
@@ -148,13 +148,13 @@ window.SKILLS = [
     enlighten: true, prereq: 'mingwang',  // 原著：明王诀走到尽头的模样，可由明王诀顿悟进阶
     effect: { armor: 0.06, maxhp: 110, dmg: 0.03 },
     desc: '明王诀、托天魔功、百脉炼宝诀三部合称（V8C1351）：佛魔同体、法体双修，肉身与法力一起压进骨头里' },
-  { id: 'shadan', name: '煞丹术', icon: '🔴', max: 5, minLv: 112, type: 'passive',
+  { id: 'shadan', name: '煞丹术', icon: '🔴', max: 5, minLv: 82, type: 'passive',
     effect: { dmg: 0.07, maxhp: 60 },
     desc: '玄阴经里以煞凝丹的秘术（V3C330）：正路走不通时，拿一身煞气硬压出一颗丹来，只有三成把握' },
   { id: 'yuanci', name: '元磁神光', icon: '🧲', max: 7, minLv: 102, type: 'aura',
     atk: { kind: 'field', base: 10, perLv: 8, radBase: 90, radPerLv: 14, slow: 0.62, cdHit: 0.4, vfx: 'magnet' },
     desc: '凌玉灵以元磁神光口诀与元磁山相换（V7C1210）：借元磁山修炼，大成后神光转为灰色，专克五行之宝、五行之术（V7C1263）' },
-  { id: 'wuzi', name: '五子同心魔', icon: '🖐️', max: 7, minLv: 102, type: 'passive',
+  { id: 'wuzi', name: '五子同心魔', icon: '🖐️', max: 7, minLv: 82, type: 'passive',
     effect: { crit: 0.05, dmg: 0.05 },
     desc: '阴罗宗乾老魔的五具化身魔子，昆吾山灭魔后得黑玉简控之（V6C1078/1107）：五魔同心，各具元婴初期修为，联手可敌元婴后期' },
   { id: 'xuanyin', name: '玄阴经', icon: '📕', max: 6, minLv: 56, type: 'passive',
@@ -162,7 +162,7 @@ window.SKILLS = [
     desc: '乱星海顶级魔道功法（V4C519）：玄阴大法一脉的根本，换形诀、梦引术、离魂术等秘术皆载于此经。出手更狠、护体更厚' },
 
   // ============ 化神期：人界之巅，只待飞升 ============
-  { id: 'pojie', name: '破界符', icon: '🌀', max: 7, minLv: 112, type: 'passive',
+  { id: 'pojie', name: '破界符', icon: '🌀', max: 7, minLv: 82, type: 'passive',
     effect: { xpMul: 0.05, pickup: 0.25 },
     desc: '玲珑临行所赠的破界符（V6C1120）：能破开空间障壁，黄光一闪、困境自解；握着它，才知道什么叫界外还有界' }
 ];

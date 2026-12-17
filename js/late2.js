@@ -1486,31 +1486,31 @@
     { id: 'sk_shayao',    name: '煞妖诀·法诀',     rarity: 4, icon: '📕', req: 56,  teach: 'shayao',  desc: '习得《煞妖诀》。黑煞教四大血侍所修，炼煞气为攻杀（V3C330）' },
     { id: 'sk_xueling',   name: '血灵钻·法诀',     rarity: 4, icon: '📕', req: 60,  teach: 'xueling', desc: '习得《血灵钻》。真元凝练压缩数十倍藏于体内，一击离体如锥（V3C326）' },
     { id: 'sk_mingwang',  name: '明王诀·法诀',     rarity: 4, icon: '📕', req: 82,  teach: 'mingwang', desc: '习得《明王诀》。大晋佛宗冯家先祖玉简所载，借煞气淬身、化煞不伤神（V6C915）' },
-    { id: 'sk_jifeng',    name: '疾风九变·法诀',   rarity: 4, icon: '📕', req: 82,  teach: 'jifeng',  desc: '习得《疾风九变》。兽皮书所载妖族禽修身法，本须双翅妖躯（V5C605/V7C1195）' },
+    { id: 'sk_jifeng',    name: '疾风九变·法诀',   rarity: 4, icon: '📕', req: 76,  teach: 'jifeng',  desc: '习得《疾风九变》。兽皮书所载妖族禽修身法，本须双翅妖躯（V5C605/V7C1195）' },
     { id: 'sk_xuelian', name: '血炼神光·法诀', rarity: 4, icon: '📕', req: 56,  teach: 'xuelian', desc: '习得《血炼神光》。越皇所修血道魔功，血光罩体、沾身夺精血（V3C330）' },
     { id: 'sk_dageng',  name: '大庚剑阵·法诀', rarity: 4, icon: '📕', req: 82,  teach: 'dageng',  desc: '习得《大庚剑阵》。青元剑诀剑阵，以庚精炼青竹蜂云剑（V5C759）' },
     { id: 'sk_tiandu',  name: '天都尸火·法诀', rarity: 4, icon: '📕', req: 82,  teach: 'tiandu',  desc: '习得《天都尸火》。极阴祖师所修魔道阴火，绿焰黑火、焚魂不焚身（V4C406）' },
-    { id: 'sk_cuigu',   name: '淬骨诀·法诀',   rarity: 4, icon: '📕', req: 112,  teach: 'cuigu',   desc: '习得《淬骨诀》。金蛟王储物袋所得，骨骼如培炼法宝（V7C1256）' },
+    { id: 'sk_cuigu',   name: '淬骨诀·法诀',   rarity: 4, icon: '📕', req: 110,  teach: 'cuigu',   desc: '习得《淬骨诀》。金蛟王储物袋所得，骨骼如培炼法宝（V7C1256）' },
     { id: 'sk_tuotian', name: '托天魔功·法诀', rarity: 4, icon: '📕', req: 86,  teach: 'tuotian', desc: '习得《托天魔功》。蛮胡子魔功，铜钱大的金色鳞片覆体（V4C457）' },
     { id: 'sk_xueying', name: '血影遁·法诀',   rarity: 4, icon: '📕', req: 86,  teach: 'xueying', desc: '习得《血影遁》。兽皮书妖族秘术，燃精血借双翅一遁百里（V5C605）' },
-    { id: 'sk_shishen', name: '失神刺·法诀', rarity: 4, icon: '📕', req: 102, teach: 'shishen', desc: '习得《失神刺》。参照惊神刺自创的简化版，一击扎进识海，之后自己也头晕' },
-    { id: 'sk_huashen', name: '身外化身·法诀', rarity: 4, icon: '📕', req: 110, teach: 'huashen', desc: '习得《身外化身》。越皇灰白玉简所载分神秘术，养一具化身替你出手（V4C373）' },
+    { id: 'sk_shishen', name: '失神刺·法诀', rarity: 4, icon: '📕', req: 82, teach: 'shishen', desc: '习得《失神刺》。参照惊神刺自创的简化版，一击扎进识海，之后自己也头晕' },
+    { id: 'sk_huashen', name: '身外化身·法诀', rarity: 4, icon: '📕', req: 82, teach: 'huashen', desc: '习得《身外化身》。越皇灰白玉简所载分神秘术，养一具化身替你出手（V4C373）' },
     { id: 'sk_jzhen',    name: '青蟠剑阵·法诀',   rarity: 4, icon: '📕', req: 200, teach: 'jzhen',    desc: '习得《青蟠剑阵》。青元剑诀最后一种剑阵，飞剑成阵（V10C1755）' },
     { id: 'sk_heisha',   name: '黑煞修罗功·法诀', rarity: 4, icon: '📕', req: 102, teach: 'heisha',   desc: '习得《黑煞修罗功》。黑煞教小王子的魔功，煞气鼓到极处炸开（V3C299/330）' },
-    { id: 'sk_jinshen',  name: '禁神术·法诀',     rarity: 4, icon: '📕', req: 112, teach: 'jinshen',  desc: '习得《禁神术》。天星双圣严禁外传的禁制，一道扣住神识（V4C406）' },
-    { id: 'sk_lihun',    name: '离魂术·法诀',     rarity: 4, icon: '📕', req: 102, teach: 'lihun',    desc: '习得《离魂术》。玄阴经所载阴术，把神魂一点一点勾散（V5C793）' },
-    { id: 'sk_mengyin',  name: '梦引术·法诀',     rarity: 4, icon: '📕', req: 110, teach: 'mengyin',  desc: '习得《梦引术》。玄阴经秘功，一缕引梦之气封印、篡改记忆（V5C657）' },
-    { id: 'sk_huanxing', name: '换形诀·法诀',     rarity: 4, icon: '📕', req: 112, teach: 'huanxing', desc: '习得《换形诀》。玄阴经易容秘术，施术时法力只动得七成（V4C534）' },
+    { id: 'sk_jinshen',  name: '禁神术·法诀',     rarity: 4, icon: '📕', req: 82, teach: 'jinshen',  desc: '习得《禁神术》。天星双圣严禁外传的禁制，一道扣住神识（V4C406）' },
+    { id: 'sk_lihun',    name: '离魂术·法诀',     rarity: 4, icon: '📕', req: 82, teach: 'lihun',    desc: '习得《离魂术》。玄阴经所载阴术，把神魂一点一点勾散（V5C793）' },
+    { id: 'sk_mengyin',  name: '梦引术·法诀',     rarity: 4, icon: '📕', req: 82, teach: 'mengyin',  desc: '习得《梦引术》。玄阴经秘功，一缕引梦之气封印、篡改记忆（V5C657）' },
+    { id: 'sk_huanxing', name: '换形诀·法诀',     rarity: 4, icon: '📕', req: 82, teach: 'huanxing', desc: '习得《换形诀》。玄阴经易容秘术，施术时法力只动得七成（V4C534）' },
     { id: 'sk_fansheng', name: '梵圣真魔功·法诀', rarity: 4, icon: '📕', req: 150, teach: 'fansheng', desc: '习得《梵圣真魔功》。明王诀、托天魔功、百脉炼宝诀三部合称（V8C1351）' },
-    { id: 'sk_shadan',   name: '煞丹术·法诀',     rarity: 4, icon: '📕', req: 112, teach: 'shadan',   desc: '习得《煞丹术》。玄阴经以煞凝丹的秘术，三成把握（V3C330）' },
-    { id: 'sk_sanzhuan',  name: '三转重元功·法诀', rarity: 4, icon: '📕', req: 50,  teach: 'sanzhong',  desc: '习得《三转重元功》。青元剑诀附带的辅助法门，散功重修三轮，把真元压实' },
+    { id: 'sk_shadan',   name: '煞丹术·法诀',     rarity: 4, icon: '📕', req: 82, teach: 'shadan',   desc: '习得《煞丹术》。玄阴经以煞凝丹的秘术，三成把握（V3C330）' },
+    { id: 'sk_sanzhuan',  name: '三转重元功·法诀', rarity: 4, icon: '📕', req: 42,  teach: 'sanzhong',  desc: '习得《三转重元功》。青元剑诀附带的辅助法门，散功重修三轮，把真元压实' },
     { id: 'sk_fenglei',   name: '风雷翅·炼法',     rarity: 4, icon: '📕', req: 56,  teach: 'fenglei',   desc: '习得《风雷翅》。乱星海炼器所得飞行翼，移速大增' },
     { id: 'sk_tongbao',   name: '洞漩金光·法诀',   rarity: 4, icon: '📕', req: 150,  teach: 'tongbao',   desc: '习得《洞漩金光》。梵圣金身的大神通，金光卷成漩涡吸人（V9C1738）' },
     { id: 'sk_leishen',   name: '辟邪神雷·雷诀',   rarity: 4, icon: '📕', req: 82,  teach: 'leishen',   desc: '习得《辟邪神雷》。青竹蜂云剑以金雷竹炼成，剑蕴淡金色雷弧，专克魔道鬼道（V4C426）' },
     { id: 'sk_qinxian',   name: '惊神刺·阵图',   rarity: 4, icon: '📕', req: 82,  teach: 'qinxian',   desc: '习得《惊神刺》。大衍诀的神识杀招，神念凝刺扎进识海（V6C947）' },
     { id: 'sk_xuanyin',   name: '玄阴经·残卷',     rarity: 4, icon: '📕', req: 56,  teach: 'xuanyin',   desc: '习得《玄阴经》。乱星海顶级魔道功法，换形、梦引、离魂等秘术皆载于此（V4C519）' },
-    { id: 'sk_wuzi',      name: '五子同心魔·魔诀', rarity: 4, icon: '📕', req: 102, teach: 'wuzi',      desc: '习得《五子同心魔》。乾老魔的五具化身魔子，昆吾山所得控魔法（V6C1078）' },
-    { id: 'sk_pojie',     name: '破界符',   rarity: 4, icon: '📕', req: 112, teach: 'pojie',     desc: '习得《破界符》。玲珑临行所赠，可破空间障壁（V6C1120）' }
+    { id: 'sk_wuzi',      name: '五子同心魔·魔诀', rarity: 4, icon: '📕', req: 82, teach: 'wuzi',      desc: '习得《五子同心魔》。乾老魔的五具化身魔子，昆吾山所得控魔法（V6C1078）' },
+    { id: 'sk_pojie',     name: '破界符',   rarity: 4, icon: '📕', req: 82, teach: 'pojie',     desc: '习得《破界符》。玲珑临行所赠，可破空间障壁（V6C1120）' }
   );
   window.ALL_ITEMS = window.ITEMS.concat(window.MATERIALS);
 
@@ -1531,7 +1531,8 @@
     { id: 'sk_leishen',   price: 5200, cat: 'skill' },
     { id: 'sk_qinxian',   price: 5600, cat: 'skill' },
     { id: 'sk_wuzi',      price: 7200, cat: 'skill' },
-    { id: 'sk_pojie',     price: 8800, cat: 'skill' }
+    { id: 'sk_pojie',     price: 8800, cat: 'skill' },
+    { id: 'sk_dageng',    price: 6900, cat: 'skill' }
   );
 
   // 太南小会是炼气散修的摊子，只卖低阶法诀
@@ -1553,7 +1554,7 @@
       'bichen', 'chuansong', 'baoliebao', 'tishen', 'jipin', 'lianqi',   // 破禁符：太南小会撤柜后，落到这里
       // 元婴期法诀（原著：交易会是功法与情报的核心平台）
       // 洞漩金光不在这里：那是灵界梵圣金身的神通（V9C1737），人界交易会不卖灵界法诀
-      'sk_sanyan', 'sk_sanzhuan', 'sk_fenglei', 'sk_xuanyin', 'sk_leishen', 'sk_qinxian',
+      'sk_sanyan', 'sk_sanzhuan', 'sk_fenglei', 'sk_xuanyin', 'sk_leishen', 'sk_qinxian', 'sk_dageng',
       // 元婴级灵物与法宝料：韩立此行要换的庚精、换到的三千年赤精芝
       'm_gengjing', 'm_chijingzhi', 'm_yaodan',
       // 镇宗灵丹
