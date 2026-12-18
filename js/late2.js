@@ -1510,7 +1510,12 @@
     { id: 'sk_qinxian',   name: '惊神刺·阵图',   rarity: 4, icon: '📕', req: 82,  teach: 'qinxian',   desc: '习得《惊神刺》。大衍诀的神识杀招，神念凝刺扎进识海（V6C947）' },
     { id: 'sk_xuanyin',   name: '玄阴经·残卷',     rarity: 4, icon: '📕', req: 56,  teach: 'xuanyin',   desc: '习得《玄阴经》。乱星海顶级魔道功法，换形、梦引、离魂等秘术皆载于此（V4C519）' },
     { id: 'sk_wuzi',      name: '五子同心魔·魔诀', rarity: 4, icon: '📕', req: 82, teach: 'wuzi',      desc: '习得《五子同心魔》。乾老魔的五具化身魔子，昆吾山所得控魔法（V6C1078）' },
-    { id: 'sk_pojie',     name: '破界符',   rarity: 4, icon: '📕', req: 82, teach: 'pojie',     desc: '习得《破界符》。玲珑临行所赠，可破空间障壁（V6C1120）' }
+    { id: 'sk_pojie',     name: '破界符',   rarity: 4, icon: '📕', req: 82, teach: 'pojie',     desc: '习得《破界符》。玲珑临行所赠，可破空间障壁（V6C1120）' },
+    // ---- Y 版补遗：原著有、此前漏做的人界四门法诀 ----
+    { id: 'sk_tianyan',   name: '天眼术·法诀',     rarity: 2, icon: '📕', req: 7,  teach: 'tianyan',   desc: '习得《天眼术》。长春功所附五门基础法术之一，可观修士法力灵光、以眼神震慑心神（V1C67/96）' },
+    { id: 'sk_hutijian',  name: '护体剑盾·法诀',   rarity: 4, icon: '📕', req: 42, teach: 'hutijian',  desc: '习得《护体剑盾》。青元剑诀中三层神通，剑气凝盾、带剑芒反击（V3C216–217）' },
+    { id: 'sk_yinmo',     name: '阴魔斩·秘术',     rarity: 4, icon: '📕', req: 82, teach: 'yinmo',     desc: '习得《阴魔斩》。玄阴经秘术，凝精元为黑红血光片，临阵一次性放出（V4C573）' },
+    { id: 'sk_xuanmu',    name: '玄牡化婴大法·玉简', rarity: 4, icon: '📕', req: 82, teach: 'xuanmu',  desc: '习得《玄牡化婴大法》。辛如音所留玉简，分神另育第二元婴的魔道秘功（V5C657/671）' }
   );
   window.ALL_ITEMS = window.ITEMS.concat(window.MATERIALS);
 

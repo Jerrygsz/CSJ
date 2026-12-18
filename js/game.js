@@ -1861,7 +1861,7 @@
   function novaBlast(x, y, rad, dmg, vfx, attr, stun) {
     G.parts.push({ ring: true, x, y, r: 10, maxr: rad, life: 0.4, maxlife: 0.4,
       color: vfx === 'qingmang' ? '#9df0d0' : vfx === 'corpsefire' ? '#5fe08a'
-        : vfx === 'soul' ? '#c9a6ff' : vfx === 'shasha' ? '#4a3252' : '#ffe98a' });
+        : vfx === 'soul' ? '#c9a6ff' : vfx === 'shasha' ? '#4a3252' : vfx === 'fist' ? '#ffd24a' : '#ffe98a' });
     // 金光爆发：环之外再放一圈放射光条，像光从身上炸开
     if (vfx === 'gold') {
       for (let i = 0; i < 12; i++) {
@@ -1891,6 +1891,16 @@
         const ang = i * Math.PI / 5 + 0.3;
         G.parts.push({ ray: true, x, y, ang, len: rad * 0.78, life: 0.3, maxlife: 0.3, color: i % 2 ? '#e6d4ff' : '#b48cff' });
       }
+    }
+    // 大五行灭绝拳（X5C1331）：金木水火土五色归一，凝成一只金色巨拳砸下 ——
+    // 爆心外放五色放射光条（五行各色相间），主调仍是金色拳劲。
+    if (vfx === 'fist') {
+      const five = ['#ffd24a', '#7fe0a0', '#7fc8ff', '#ff7a4a', '#d8a05a'];
+      for (let i = 0; i < 15; i++) {
+        const ang = i * Math.PI * 2 / 15 + 0.15;
+        G.parts.push({ ray: true, x, y, ang, len: rad * (i % 3 === 0 ? 0.96 : 0.8), life: 0.44, maxlife: 0.44, color: five[i % 5] });
+      }
+      G.parts.push({ ring: true, x, y, r: 14, maxr: rad * 0.62, life: 0.3, maxlife: 0.3, color: '#fff3b8' });
     }
     for (const e of allEnemies()) if (U.dist(x, y, e.x, e.y) < rad + e.r) {
       damageEnemy(e, dmg, { attr: attr || 'wu' });
@@ -6866,6 +6876,40 @@
       ctx.fillStyle = 'rgba(232,220,255,0.9)';
       ctx.beginPath(); ctx.arc(b.x, b.y, 2.6, 0, 6.28); ctx.fill();
       vfxTrail(b.x, b.y, ang, 26, 'rgba(190,150,255,0.55)', a0 * 0.55);
+    } else if (vfx === 'nether') {
+      // 阴魔斩（V4C573 / V5C743）：体内精元凝成的一片黑红血光 —— 黑气漆黑如墨，表面浮着一层刺目血光。
+      // 是一片「斩」出去的光片（细长月牙），不是剑芒也不是圆球：黑作主体，血光只镶刃口。
+      vfxTrail(b.x, b.y, ang, 30, 'rgba(120,10,28,0.6)', a0 * 0.5);
+      ctx.globalAlpha = a0 * 0.45; ctx.fillStyle = '#1a0c14';
+      ctx.beginPath(); ctx.arc(b.x, b.y, 11, 0, 6.28); ctx.fill();
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(ang);
+      ctx.globalAlpha = a0;
+      ctx.fillStyle = 'rgba(38,10,20,0.95)';
+      ctx.beginPath(); ctx.moveTo(19, 0); ctx.quadraticCurveTo(2, -9, -14, -2); ctx.quadraticCurveTo(-4, 3, 19, 0); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,58,74,0.92)'; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(19, 0); ctx.quadraticCurveTo(2, -9, -14, -2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,150,150,0.75)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(14, -1); ctx.quadraticCurveTo(2, -5.5, -9, -2); ctx.stroke();
+      ctx.restore();
+    } else if (vfx === 'time') {
+      // 灭时神光（X4C1151）：时间法则凝成的攻杀神光 —— 不烈，是灰白金一线，
+      // 沿途浮着一圈圈被「削去一截」的残时环，读作光阴被划开。
+      const pl = 0.5 + 0.5 * Math.sin((G.time || 0) * 9 + (b.phase || 0));
+      ctx.globalAlpha = a0 * (0.16 + pl * 0.1); ctx.fillStyle = '#e6e0ff';
+      ctx.beginPath(); ctx.arc(b.x, b.y, 12 + pl * 2, 0, 6.28); ctx.fill();
+      ctx.globalAlpha = a0;
+      vfxTrail(b.x, b.y, ang, 34, 'rgba(220,212,255,0.65)', a0 * 0.6);
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(ang);
+      ctx.strokeStyle = 'rgba(210,200,255,0.7)'; ctx.lineWidth = 1.2;
+      for (let i = 0; i < 3; i++) {
+        const ox = -10 + i * 9;
+        ctx.beginPath(); ctx.ellipse(ox, 0, 2.2, 7 - i * 1.4, 0, 0, 6.28); ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(245,240,255,0.95)';
+      ctx.beginPath(); ctx.moveTo(22, 0); ctx.lineTo(-6, 3.2); ctx.lineTo(-10, 0); ctx.lineTo(-6, -3.2); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.98)';
+      ctx.fillRect(-8, -0.9, 24, 1.8);
+      ctx.restore();
     } else {
       drawSpr('sword', b.x, b.y, 1.25, false);
     }
@@ -7006,6 +7050,35 @@
       ctx.globalAlpha = 0.5; ctx.strokeStyle = '#8a2438'; ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.arc(o.x, o.y, 9 + pl, 0, 6.28); ctx.stroke();
       ctx.globalAlpha = 1;
+    } else if (o.vfx === 'swordshield') {
+      // 护体剑盾（V3C216–217 / V4C438）：青元剑诀中三层神通 —— 飞剑不放出，
+      // 剑气在身周凝成一面面小剑盾；盾心一道剑形剑胚，外沿青白剑芒。近身者碰盾即吃剑芒反击。
+      const t = G.time || 0, k = o.i || 0;
+      ctx.save(); ctx.translate(o.x, o.y);
+      ctx.globalAlpha = 0.3 + 0.1 * Math.sin(t * 8 + k); ctx.fillStyle = '#7fe8c4';
+      ctx.beginPath(); ctx.arc(0, 0, 9, 0, 6.28); ctx.fill();
+      ctx.globalAlpha = 0.95; ctx.strokeStyle = '#d8fff2'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(6.4, -3.4); ctx.lineTo(4.8, 5.8); ctx.lineTo(0, 9.6); ctx.lineTo(-4.8, 5.8); ctx.lineTo(-6.4, -3.4); ctx.closePath(); ctx.stroke();
+      ctx.globalAlpha = 0.9; ctx.fillStyle = '#8ff0d0';
+      ctx.beginPath(); ctx.moveTo(0, -6.4); ctx.lineTo(1.5, 2); ctx.lineTo(0, 5.6); ctx.lineTo(-1.5, 2); ctx.closePath(); ctx.fill();
+      ctx.restore();
+      ctx.globalAlpha = 1;
+    } else if (o.vfx === 'goldcloud') {
+      // 不朽金云（X4C1148）：真言门第一防护神通 —— 一朵金色云悬在身周，云不散、身不伤。
+      // 三团云絮叠成一朵，随风轻晃；不是金芒、不是气泡。
+      const t = G.time || 0, k = o.i || 0;
+      const pl = 0.5 + 0.5 * Math.sin(t * 4 + k * 1.3);
+      ctx.save(); ctx.translate(o.x + Math.sin(t * 2 + k) * 1.5, o.y + Math.cos(t * 1.7 + k) * 1.2);
+      ctx.globalAlpha = 0.35 + pl * 0.12; ctx.fillStyle = '#ffd95e';
+      for (const [px, py, pr] of [[-6, 1, 7], [5, -2, 7.5], [1, 4, 6]]) {
+        ctx.beginPath(); ctx.arc(px, py, pr, 0, 6.28); ctx.fill();
+      }
+      ctx.globalAlpha = 0.8; ctx.fillStyle = '#fff3b8';
+      ctx.beginPath(); ctx.arc(0, 0, 5, 0, 6.28); ctx.fill();
+      ctx.globalAlpha = 0.45; ctx.strokeStyle = '#fff6c8'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(0, 1, 11, 0, 6.28); ctx.stroke();
+      ctx.restore();
+      ctx.globalAlpha = 1;
     } else {
       // 庚金玄罡：金青色的气团，外面一圈细光
       ctx.globalAlpha = 0.85;
@@ -7018,29 +7091,56 @@
   }
   // 雷弧折线：金辉 / 冷白 / 亮芯三层描边。给了 x0 就是离剑横劈（V4C426/444），
   // 没给则是自天而降，落点另加一道短光柱炸开。
+  // Y 版按 GitHub 上几套 canvas 闪电生成器的做法重写（Zeus lightning-experiment 的中点位移递归 +
+  // js-lightning-effect 的分叉生长 + LightningParticlesJS 的多遍 glow/blend）：
+  // 主干做 4 层分形细分、两侧斜出递归子叉，每道线叠三层光晕（宽辉 → 中层 → 白芯）。
   function drawBolt(pt) {
     const a = Math.max(0, pt.life / pt.maxlife);
-    const seg = 8;
     const x0 = pt.x0 != null ? pt.x0 : pt.x, y0 = pt.y0;
     const dx = pt.x - x0, dy = pt.y - y0;
     const len = Math.hypot(dx, dy) || 1;
-    const nx = -dy / len, ny = dx / len;
-    const pts = [];
-    for (let i = 0; i <= seg; i++) {
-      const t = i / seg;
-      const amp = Math.min(16, len * 0.12) * (1 - Math.pow(t, 2) * 0.35);
-      const off = Math.sin(pt.seed + i * 2.7) * amp;
-      pts.push([x0 + dx * t + nx * off, y0 + dy * t + ny * off]);
-    }
-    const stroke = (w, col, al) => {
+    const seed = pt.seed || 0;
+    // 中点位移细分：每层把每段从中点沿法线抖开，段越短抖幅越小（分形自相似）
+    const subdiv = (pts, jit, depth, sd) => {
+      let arr = pts;
+      for (let d = 0; d < depth; d++) {
+        const nx2 = [];
+        for (let i = 0; i < arr.length - 1; i++) {
+          const p0 = arr[i], p1 = arr[i + 1];
+          const sl = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) || 1;
+          const off = Math.sin(sd + i * 12.9898 + d * 4.1414) * jit * sl;
+          nx2.push(p0, [(p0[0] + p1[0]) / 2 - (p1[1] - p0[1]) / sl * off, (p0[1] + p1[1]) / 2 + (p1[0] - p0[0]) / sl * off]);
+        }
+        nx2.push(arr[arr.length - 1]);
+        arr = nx2;
+      }
+      return arr;
+    };
+    const strokePts = (pts, w, col, al) => {
       ctx.globalAlpha = a * al; ctx.strokeStyle = col; ctx.lineWidth = w;
+      ctx.lineJoin = 'round'; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
       for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
       ctx.stroke();
     };
-    stroke(9, 'rgba(255,200,90,0.55)', 0.4);   // 外围金辉，让雷“亮”出来
-    stroke(4.5, '#fff3c8', 0.95);
-    stroke(1.8, '#ffffff', 1);
+    const main = subdiv([[x0, y0], [pt.x, pt.y]], 0.15, 4, seed);
+    strokePts(main, 13, 'rgba(255,190,70,0.26)', 0.55);   // 外层宽辉，让雷“亮”出来
+    strokePts(main, 8, 'rgba(255,205,95,0.48)', 0.72);
+    strokePts(main, 4.2, '#fff0bf', 0.95);
+    strokePts(main, 1.7, '#ffffff', 1);
+    // 分叉：从主干节点斜出，越往外越细越淡
+    const baseAng = Math.atan2(dy, dx);
+    for (let i = 2; i < main.length - 2; i += 3) {
+      if (Math.sin(seed * 3.3 + i * 7.7) < 0.1) continue;
+      const p = main[i];
+      const side = Math.sin(seed * 1.9 + i * 5.1) > 0 ? 1 : -1;
+      const blen = len * (0.14 + 0.16 * Math.abs(Math.sin(seed + i * 2.3)));
+      const ba = baseAng + side * (0.4 + 0.55 * Math.abs(Math.sin(seed * 2.1 + i)));
+      const br = subdiv([p, [p[0] + Math.cos(ba) * blen, p[1] + Math.sin(ba) * blen]], 0.18, 3, seed + i * 9.1);
+      strokePts(br, 3.4, 'rgba(255,205,95,0.4)', 0.62);
+      strokePts(br, 1.5, '#fff3c8', 0.82);
+      strokePts(br, 0.8, '#ffffff', 0.8);
+    }
     // 天落雷才画落点光柱；离剑的雷弧到点即炸，不拖一道天光
     if (pt.sky) {
       ctx.globalAlpha = a * 0.16; ctx.fillStyle = '#ffe9a8';
@@ -7059,7 +7159,8 @@
     gravity: '#b49cff', gang: '#dfefc0', thunder: '#ffe08a',
     corpsefire: '#7dff9e', soul: '#c9a6ff', magnet: '#c6cad0',
     swordarray: '#9df0d0',
-    shasha: '#6a4a78', drill: '#ff8090', seal: '#ffd76a', dream: '#8ae8cc'
+    shasha: '#6a4a78', drill: '#ff8090', seal: '#ffd76a', dream: '#8ae8cc',
+    nether: '#ff4a5a', time: '#e6e0ff', fist: '#ffd24a', goldcloud: '#ffe58a', swordshield: '#8ff0d0'
   };
 
   // 火花：沿来向拖一道细线。比方块贵一点（多一次 stroke），

@@ -2368,7 +2368,32 @@
       desc: '忘情诀：斩的不是情，是心里那点挂碍。心静了，修为与出手都不再晃' },
     { id: 'niling', name: '逆灵真阴大法', icon: '🌑', max: 6, minLv: 420, type: 'aura',
       atk: { kind: 'field', base: 24, perLv: 10, radBase: 120, radPerLv: 14, slow: 0.35, cdHit: 0.5, vfx: 'ice' },
-      desc: '逆灵真阴大法：真阴之气倒卷成域。进了这丈许方圆，法力运转先被压住半截' }
+      desc: '逆灵真阴大法：真阴之气倒卷成域。进了这丈许方圆，法力运转先被压住半截' },
+    // ===== Y 版补遗：原著有、此前漏做的灵界六门（V7–V11） =====
+    // 金刚诀 V7C1196 章名（80 命中）：灵界凡人炼体系，不借灵根直接引灵气淬体，五层
+    { id: 'jingang', name: '金刚诀', icon: '💪', max: 6, minLv: 132, type: 'passive',
+      effect: { maxhp: 140, armor: 0.06 },
+      desc: '灵界凡人炼体的基础功法（V7C1196）：不借灵根，直接引外界灵气淬炼肉身；共五层，修到第二层便要经受易经洗髓之痛，能到第三层者已不多。韩立失了法力之后，正是靠它重新站稳' },
+    // 祭雷术 V9C1473 章名《祭雷之术》（32 命中）：驱雷术中最主要的一门，韩立学成后当场演示
+    { id: 'jilei', name: '祭雷术', icon: '⚡', max: 6, minLv: 150, type: 'ranged_aoe',
+      atk: { kind: 'thunder', base: 46, perLv: 17, cd: 2.1, countBase: 1, countPerLv: 0.34, range: 640, vfx: 'thunder' },
+      desc: '驱雷术中最主要的一门（V9C1473）：以神念祭炼雷力、引雷入法。韩立凭金雷竹炼成的本命飞剑上手极快；连六足都叫他「到此为止，不必真放出辟邪神雷的真正威能」' },
+    // 春黎剑阵 V9C1526（42 命中）：青元剑诀第一套剑阵，以幻术为阵基，化神中后期可运用
+    { id: 'chunli', name: '春黎剑阵', icon: '🌸', max: 6, minLv: 150, type: 'aura',
+      atk: { kind: 'orbit', base: 14, perLv: 6, rad: 80, countBase: 4, countPerLv: 0.5, cdHit: 0.35, vfx: 'swordarray' },
+      desc: '青元剑诀第一套剑阵（V9C1526）：以幻术为阵基，化神中后期便可运用，复杂深奥远在大庚剑阵之上，困禁遁术尤胜一筹。韩立重炼七十二口青竹蜂云剑后，才真正参悟（V9C1531）' },
+    // 炼神术 V9C1740 章名（84+330 命中）：灵界密洞金篆文所载仙界秘术，专炼神识
+    { id: 'lianshen', name: '炼神术', icon: '🧠', max: 6, minLv: 200, type: 'passive',
+      effect: { xpMul: 0.09, crit: 0.04 },
+      desc: '灵界密洞金篆文所载的仙界秘术（V9C1740）：专炼神识，每进一层神念便强出一大截；第四层修成，神念可凝成囚笼困敌（X3C580）' },
+    // 万毒混元身 V10C1840 章名（10 命中）：异族炼体术，以剧毒灵液涂抹全身淬体
+    { id: 'wandu', name: '万毒混元身', icon: '☠️', max: 6, minLv: 260, type: 'passive',
+      effect: { maxhp: 260, armor: 0.07 },
+      desc: '异族炼体秘术（V10C1840）：以百种剧毒灵液涂抹全身，再用秘术把药性尽数吸进骨肉里，把肉身根基炼得稳固无比；越到后三层，越难在人族地界凑齐合适的剧毒材料' },
+    // 五藏锻元功 V11C2334 章名（6 命中）：金阙玉书所载仙界秘术，锻淬五脏藏元
+    { id: 'wuzang', name: '五藏锻元功', icon: '🫁', max: 6, minLv: 260, type: 'passive',
+      effect: { maxhp: 220, dmg: 0.06, regen: 0.8 },
+      desc: '金阙玉书所载的仙界秘术（V11C2334）：以秘法锻淬五脏六腑，把一身法力元气藏进脏腑深处；玄妙万分、成之则实力激增，只是修炼之慢也让人瞠目结舌（V11C2404）' }
   );
 
   // 法诀道具（teach 类：拿到要回洞府学，学了才进功法位）
@@ -2386,18 +2411,35 @@
     { id: 'sk_wangqing', name: '忘情诀·法诀', rarity: 5, icon: '📕', req: 330, teach: 'wangqing',
       desc: '习得《忘情诀》。V10C1970 银月与七星月体一线所得，斩的是心里的挂碍' },
     { id: 'sk_niling', name: '逆灵真阴大法·法诀', rarity: 5, icon: '📕', req: 420, teach: 'niling',
-      desc: '习得《逆灵真阴大法》（V10C1824）。真阴倒卷成域，是韩立压箱底的那一层' }
+      desc: '习得《逆灵真阴大法》（V10C1824）。真阴倒卷成域，是韩立压箱底的那一层' },
+    // ---- Y 版补遗：灵界六门法诀 ----
+    { id: 'sk_jingang', name: '金刚诀·法诀', rarity: 4, icon: '📕', req: 132, teach: 'jingang',
+      desc: '习得《金刚诀》（V7C1196）。灵界凡人炼体功法，五层易筋洗髓' },
+    { id: 'sk_jilei', name: '祭雷术·雷诀', rarity: 5, icon: '📕', req: 150, teach: 'jilei',
+      desc: '习得《祭雷术》（V9C1473）。驱雷术的核心，引雷入法' },
+    { id: 'sk_chunli', name: '春黎剑阵·阵图', rarity: 5, icon: '📕', req: 150, teach: 'chunli',
+      desc: '习得《春黎剑阵》（V9C1526）。青元剑诀第一套剑阵，以幻术为阵基' },
+    { id: 'sk_lianshen', name: '炼神术·法诀', rarity: 5, icon: '📕', req: 200, teach: 'lianshen',
+      desc: '习得《炼神术》（V9C1740）。仙界秘术，专炼神识' },
+    { id: 'sk_wandu', name: '万毒混元身·法诀', rarity: 5, icon: '📕', req: 260, teach: 'wandu',
+      desc: '习得《万毒混元身》（V10C1840）。以剧毒灵液淬体的异族炼体术' },
+    { id: 'sk_wuzang', name: '五藏锻元功·法诀', rarity: 5, icon: '📜', req: 260, teach: 'wuzang',
+      desc: '习得《五藏锻元功》（V11C2334）。金阙玉书所载，锻淬五脏以藏元固本' }
   );
 
   // 灵界的功法出处：全部随剧情给，坊市不卖高阶法诀
   // 《百脉炼宝诀》＝金阙玉书外七十二页（灵地图）；《惊蛰十二变》＝天鹏族地渊试炼（天鹏圣地）；
   // 《念剑诀》＝V10C1755，重返天渊城、进阶合体之前所得（合体关）；《三炼风雷翅》＝九仙山万宝大会上换来的炼法。
-  const GIVE = { lingdi: 'sk_baimai', tianpeng: 'sk_jingzhe', heti_guan: 'sk_nianjian', jiuxian: 'sk_fenglei3', sanjie: 'sk_jingang2', qingyuangong: 'sk_wangqing', fsjie: 'sk_niling' };
+  // Y 版补遗六门：金刚诀（V7C1196 灵界初入安远城一线）、祭雷术（V9C1473 冥河之地火湖一线）、
+  // 春黎剑阵（V9C1526 重炼神山，合体关）、炼神术（V9C1740 九仙山一线）、
+  // 万毒混元身（V10C1840 大圣殿）、五藏锻元功（V11C2334 强者之殿一线）。
+  const GIVE = { lingdi: 'sk_baimai', tianpeng: 'sk_jingzhe', heti_guan: ['sk_nianjian', 'sk_chunli'], jiuxian: ['sk_fenglei3', 'sk_lianshen'], sanjie: 'sk_jingang2', qingyuangong: 'sk_wangqing', fsjie: 'sk_niling', anyuan: 'sk_jingang', huohu: 'sk_jilei', dashengdian: 'sk_wandu', qiangzhe: 'sk_wuzang' };
   for (const mid in GIVE) {
     const m = window.MAPS.find(x => x.id === mid);
     if (!m) continue;
     m.reward = m.reward || {};
-    m.reward.items = (m.reward.items || []).concat([GIVE[mid]]);
+    const gs = Array.isArray(GIVE[mid]) ? GIVE[mid] : [GIVE[mid]];
+    m.reward.items = (m.reward.items || []).concat(gs);
   }
 
   // ========================= 五(4)、天渊坊市（灵界唯一的 market 图） =========================

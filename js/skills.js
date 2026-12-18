@@ -169,7 +169,25 @@ window.SKILLS = [
   // ============ 化神期：人界之巅，只待飞升 ============
   { id: 'pojie', name: '破界符', icon: '🌀', max: 7, minLv: 82, type: 'passive',
     effect: { xpMul: 0.05, pickup: 0.25 },
-    desc: '玲珑临行所赠的破界符（V6C1120）：能破开空间障壁，黄光一闪、困境自解；握着它，才知道什么叫界外还有界' }
+    desc: '玲珑临行所赠的破界符（V6C1120）：能破开空间障壁，黄光一闪、困境自解；握着它，才知道什么叫界外还有界' },
+
+  // ============ Y 版补遗：原著有、此前漏做的人界四门 ============
+  // 天眼术 V1C67（长春功五法之一，韩立在七玄门就学会；V1C96/V3C259 又写它能以眼神震慑、迷魂）
+  { id: 'tianyan', name: '天眼术', icon: '👁️', max: 5, minLv: 7, type: 'passive',
+    effect: { crit: 0.02, xpMul: 0.04 },
+    desc: '长春功所附五门基础法术之一（V1C67）：往双目上一施，便能看见修士身上的法力灵光，对方深浅一眼可辨；法力相差悬殊时，一望之下还能震得对方心神失守（V1C96/V3C259）。看得清，出手才准' },
+  // 护体剑盾 V3C216–217（青元剑诀中三层神通，筑基期韩立默记练成；V4C438 以飞剑剑气布于盾上）
+  { id: 'hutijian', name: '护体剑盾', icon: '🛡️', max: 6, minLv: 42, type: 'aura',
+    atk: { kind: 'orbit', base: 10, perLv: 4, rad: 44, countBase: 0, countPerLv: 1, cdHit: 0.45, vfx: 'swordshield' },
+    desc: '青元剑诀中三层修成的神通（V3C216–217）：飞剑不必放出，剑气先在身周凝成一面剑盾，防御力堪比初级中阶防御法术，更带剑芒反击——谁敢碰这层盾，剑盾便自行放出一道剑芒（V4C438）' },
+  // 阴魔斩 V4C573（玄阴经秘术，元婴期韩立挑来修炼；V5C703/V5C743 黑气漆黑、表面刺目血光）
+  { id: 'yinmo', name: '阴魔斩', icon: '🌑', max: 6, minLv: 82, type: 'ranged',
+    atk: { kind: 'beam', base: 55, perLv: 20, cd: 3.6, countBase: 1, countPerLv: 0, range: 520, pierceBase: 2, life: 1.4, vfx: 'nether' },
+    desc: '玄阴经上挑出来修炼的秘术（V4C573）：与血灵钻异曲同工，把体内一部分精元炼成威力奇大的存在，临阵才一次性放出，无坚不摧；炼到至深可划破空间。韩立也只凝炼了一小片，用一次少一次' },
+  // 玄牡化婴大法 V5C657《玄牡化婴大法》/V5C671（辛如音所留玉简）；V7C1186 韩立已在催动其中秘术
+  { id: 'xuanmu', name: '玄牡化婴大法', icon: '👶', max: 5, minLv: 82, type: 'passive',
+    effect: { maxhp: 90, regen: 0.7 },
+    desc: '辛如音临终所留玉简上记的魔道秘功（V5C657/671）：与一气化三清相类的分神养婴之术，可借一缕分神另育第二元婴；韩立参悟多年，直到灵界才真正修成（V7C1186）' }
 ];
 
 // ---------- 属性（P1-2 神通克制） ----------
@@ -195,7 +213,9 @@ window.SKILL_ATTR = {
   // 神识：惊神刺一脉，克灵体
   qinxian: 'shen', shishen: 'shen', jinshen: 'shen', lihun: 'shen', mengyin: 'shen',
   // 辟邪神雷：韩立专修克制魔功的神雷。雷对魔/煞/阴/血 1.5 倍，是这套系统的头一条
-  leishen: 'lei'
+  leishen: 'lei',
+  // Y 版补遗：护体剑盾是青元剑诀一脉的剑气凝盾，归剑；阴魔斩是玄阴经秘术，归阴
+  hutijian: 'jian', yinmo: 'yin'
 };
 (function stampSkillAttr() {
   const T = window.SKILL_ATTR || {};

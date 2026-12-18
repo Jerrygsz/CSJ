@@ -76,6 +76,30 @@ const FLOOR = [
   ['tongbao', 150, 'V9C1737《戎族》梵圣金身的神通，炼虚之后'],
   ['fansheng', 150, 'V8C1351《百脉炼宝诀》灵界佛魔同源'],
   ['jzhen', 200, 'V9C1526/V10C1755 青蟠剑阵，合体期才布得出'],
+  // Y 版补遗：原著有、此前漏做的 23 门（人界 4 / 灵界 6 / 仙界 13）
+  ['tianyan', 7, 'V1C67 长春功五法之一，七玄门入门即学'],
+  ['hutijian', 42, 'V3C216–217 青元剑诀中三层神通，筑基期默记练成'],
+  ['yinmo', 82, 'V4C573 玄阴经秘术，元婴期才炼'],
+  ['xuanmu', 82, 'V5C657/671 辛如音玉简，元婴期所得'],
+  ['jingang', 132, 'V7C1196 灵界凡人炼体，飞升灵界之后'],
+  ['jilei', 150, 'V9C1473 祭雷术，炼虚期'],
+  ['chunli', 150, 'V9C1526 春黎剑阵，化神中后期可运用'],
+  ['lianshen', 200, 'V9C1740 炼神术，合体期'],
+  ['wandu', 260, 'V10C1840 万毒混元身，大乘期'],
+  ['wuzang', 260, 'V11C2334 五藏锻元功，大乘期'],
+  ['xiaobeidou', 420, 'X1C38 小北斗星元功，真仙期'],
+  ['dazhoutian', 460, 'X2C295 大周天星元功，金仙期'],
+  ['xuanming', 460, 'X2C466 玄煞暝灵功，金仙期'],
+  ['yuhua', 520, 'X3C856 羽化飞升功，太乙期'],
+  ['dalijingang', 520, 'X3C876 大力金刚诀，太乙期'],
+  ['shennianqiu', 520, 'X3C580 神念囚笼，炼神术第四层'],
+  ['tongtian', 580, 'X4C1068 通天剑阵，大罗期'],
+  ['buxiu', 580, 'X4C1148 不朽金云，真言门第一防护神通'],
+  ['zhuanling', 580, 'X4C1158 真言转灵法'],
+  ['wulei', 580, 'X4C1123 五雷正法真经'],
+  ['dutian', 580, 'X4C1191 都天神雷'],
+  ['mieshi', 580, 'X4C1151 灭时神光'],
+  ['wujiemie', 640, 'X5C1331 大五行灭绝拳'],
 ];
 const getMin = id => (D.skills.find(s => s.id === id) || {}).minLv;
 for (const [id, floor, note] of FLOOR) {
@@ -85,6 +109,15 @@ for (const [id, floor, note] of FLOOR) {
 // 反例哨兵：这几门本来就该在人界低阶（别为了对齐把整表抬平）
 ok(getMin('changchun') === 1 && getMin('sword') === 1 && getMin('fire') === 5,
   '炼气期根基三门仍从 lv1~5 起（不是整体抬平）', [getMin('changchun'), getMin('sword'), getMin('fire')]);
+// Y 版补遗：23 门原著功法入库且每门都有对应法诀书
+const Y_NEW = ['tianyan', 'hutijian', 'yinmo', 'xuanmu', 'jingang', 'jilei', 'chunli', 'lianshen', 'wandu', 'wuzang',
+  'xiaobeidou', 'dazhoutian', 'xuanming', 'yuhua', 'dalijingang', 'shennianqiu', 'tongtian', 'buxiu', 'zhuanling', 'wulei', 'dutian', 'mieshi', 'wujiemie'];
+ok(Y_NEW.every(id => getMin(id) !== undefined), 'Y 版补遗 23 门原著功法已入库', Y_NEW.filter(id => getMin(id) === undefined));
+{
+  const yBooks = D.items.filter(i => i.teach && Y_NEW.indexOf(i.teach) >= 0);
+  ok(yBooks.length === Y_NEW.length && yBooks.every(i => i.req === getMin(i.teach)),
+    'Y 版补遗每门功法都有法诀书且书门槛与功法同阶', { got: yBooks.length, want: Y_NEW.length });
+}
 // 境界升级不得「送」一门本境界还没到的功法：REALM_LAYERS.skill 的 minLv 必须 ≤ 该层 lv
 const earlyGift = D.layers.filter(r => getMin(r.skill) !== undefined && getMin(r.skill) > r.lv);
 ok(earlyGift.length === 0, '境界升级授予的功法都已到 minLv（不越过原著阶段送法）',
