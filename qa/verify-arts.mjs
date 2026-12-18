@@ -6,12 +6,15 @@ import { createRequire } from 'node:module';
 const req = createRequire('C:/Users/92997/.workbuddy/binaries/node/workspace/');
 const { chromium } = req('playwright');
 const PORT = process.env.PORT || 8123;
+// 默认跑本地静态服务；设 CSJ_QA_URL（如 https://jerrygsz.github.io/CSJ/）即可直接验线上。
+const BASE = process.env.CSJ_QA_URL || `http://127.0.0.1:${PORT}/`;
+const TEST_URL = BASE.replace(/\/?$/, '/') + 'index.html?test=1';
 
 const b = await chromium.launch({ channel: 'chrome' });
 const p = await b.newPage();
 const errs = [];
 p.on('pageerror', e => errs.push('pageerror: ' + e.message));
-await p.goto(`http://127.0.0.1:${PORT}/index.html?test=1`, { waitUntil: 'load' });
+await p.goto(TEST_URL, { waitUntil: 'load' });
 await p.waitForFunction(() => !!window.__FR, { timeout: 30000 });
 
 const out = await p.evaluate(() => {
