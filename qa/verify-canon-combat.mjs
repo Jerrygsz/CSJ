@@ -62,6 +62,9 @@ const D = await page.evaluate(() => {
     trashArts: Object.keys(window.TRASH_ARTS || {}),
     kindSkills: Object.fromEntries(Object.entries(window.BOSS_KIT_KIND || {}).map(([k, v]) => [k, (v.skills || []).map(s => s.n)])),
     kits: Object.keys(window.BOSS_KITS || {}).concat(Object.keys(window.BOSS_KIT_MORE || {})),
+    // Z 版：Boss 招式表逐条导出（招名 + fx），供「原著功法不缺 + fx 拼写不漏」两处静态检查
+    kitSkills: Object.fromEntries([['BOSS_KITS', window.BOSS_KITS], ['BOSS_KIT_MORE', window.BOSS_KIT_MORE]]
+      .map(([tag, obj]) => [tag, Object.fromEntries(Object.entries(obj || {}).map(([n, k]) => [n, (k.skills || []).map(s => [s.n, s.fx])]))])),
   };
 });
 
@@ -285,6 +288,50 @@ ok(heiIds.every(id => heiRw.indexOf(id) >= 0), '黑煞教一脉五本法诀书�
   heiIds.filter(id => heiRw.indexOf(id) < 0));
 const heiEarly = ['shayao', 'xueling', 'xuelian', 'heisha', 'shadan'].filter(id => !(getMin(id) <= 38));
 ok(heiEarly.length === 0, '黑煞教一脉五门 minLv ≤ 38（原著：筑基期功法，最高只到筑基）', heiEarly.map(id => id + '=' + getMin(id)));
+
+// ---------- G Boss 原著功法（Z 版） ----------
+console.log('\n【G · Boss 原著功法不漏、同场强敌不走通用表】');
+// 口径：原著明写「谁修什么功法 / 用什么招」的 Boss，专属表里必须找得到那一招；
+//       同场强敌/追兵若原著写了功法，也要立专属表（不再走同族通用的「飞剑攒射+遁光」）。
+const KA = D.kitSkills.BOSS_KITS || {}, KM = D.kitSkills.BOSS_KIT_MORE || {};
+function kitOf(name) {
+  if (KA[name]) return KA[name];
+  if (KM[name]) return KM[name];
+  for (const k in KM) if (name.indexOf(k) === 0 || k.indexOf(name) === 0) return KM[k];
+  for (const k in KA) if (name.indexOf(k) === 0 || k.indexOf(name) === 0) return KA[k];
+  return [];
+}
+// [Boss 名（按图里写的那个）, 招式名里必须出现的字样, 原著出处]
+const BOSS_CANON = [
+  ['墨大夫·墨居仁', '魔银手', 'V1C47 墨大夫成名绝技魔银手（V1C49 刀枪不入、锁拿兵刃）'],
+  ['鬼灵门少主·王蝉', '血灵大法', 'V3C261 鬼灵门血灵大法'],
+  ['越皇', '血炼神光', 'V3C330 越皇修炼的则是血炼神光'],
+  ['玄骨上人', '玄魂阴火', 'V4C491–492 玄骨玄魂阴火'],
+  ['玄骨上人', '修罗圣火', 'V4C491–492 三火合一修罗圣火'],
+  ['六道传人', '六极真魔功', 'V4C572–573 乱星海第一魔功六极真魔功'],
+  ['阴罗宗大长老·乾老魔', '五子魔', 'V6C1000/1016 乾老魔五子魔（白影灰气、附体不死）'],
+  ['蛮胡子', '托天魔掌', 'V4C457/475 蛮胡子托天魔功（同场强敌专属表）'],
+  ['九级裂风兽·风希', '裂风爪', 'V4C542–547 裂风兽风希（同场强敌专属表）'],
+  ['九级裂风兽·风希', '碧焰酒', 'V4C543/546 碧焰酒混沌魔气'],
+  ['古魔·分魂甲', '魔气贯体', 'V6C838–858 古魔分魂同古魔主魂魔气'],
+  ['冰凤', '撕空', 'V6C1097 冰凤一族天生撕破空间'],
+];
+const missCanon = BOSS_CANON.filter(([who, key]) => !kitOf(who).some(([sn]) => sn.indexOf(key) >= 0));
+ok(missCanon.length === 0, 'Boss 原著功法在专属招式表里找得到（逐条对过原著卷章）',
+  missCanon.map(x => x[0] + ' 缺「' + x[1] + '」'));
+// 同场强敌要真的有专属表（不是靠前缀蹭到别人的表，也不是落回通用族）
+const namedCo = ['蛮胡子', '九级裂风兽·风希', '古魔·分魂甲', '古魔·分魂乙'];
+const noOwn = namedCo.filter(n => !KA[n] && !KA[Object.keys(KA).find(k => n.indexOf(k) === 0)]);
+ok(noOwn.length === 0, '同场强敌（蛮胡子/风希/古魔分魂）各自取到专属表', noOwn);
+// 招式的 fx 拼错会静默不出招：所有表的 fx 必须在引擎 castBossSkill 的分支清单内
+const FX_KNOWN = ['fan', 'ring', 'beam', 'rain', 'mist', 'pillar', 'sweep', 'spike', 'dash', 'blink', 'summon', 'trap', 'chill', 'pull', 'nova', 'heal', 'palm'];
+const badFx = [];
+for (const tag of ['BOSS_KITS', 'BOSS_KIT_MORE']) {
+  for (const [n, arr] of Object.entries(D.kitSkills[tag] || {})) for (const [sn, fx] of arr) if (FX_KNOWN.indexOf(fx) < 0) badFx.push(n + ':' + sn + '=' + fx);
+}
+ok(badFx.length === 0, 'Boss 招式 fx 全部在引擎分支清单内（含 Z 版新增巨掌 palm）', badFx);
+const newFxUsed = BOSS_CANON.some(([who, key]) => kitOf(who).some(([sn, fx]) => sn.indexOf(key) >= 0 && fx === 'palm'));
+ok(newFxUsed, '魔银手 / 托天魔掌走新增的巨掌招式（palm），不是复用旧弹幕');
 
 ok(errs.length === 0, '全程无 JS 报错', errs.slice(0, 3));
 

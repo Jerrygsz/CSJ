@@ -5597,16 +5597,16 @@
   function bShot(b, k) { return Math.max(1, Math.round((b && b.dmg || 0) * k * threatK('boss'))); }
   // k = 弹体形体（见 drawEBullet）。招式不同、形体必须不同：
   // 之前所有招式共用一张 5×5 紫红圆点，185 条 Boss 招式里 109 条在画面上长得一模一样。
-  function ringBurst(x, y, n, spd, dmg, kind) {
+  function ringBurst(x, y, n, spd, dmg, kind, col) {
     for (let k = 0; k < n; k++) {
       const a = k / n * 6.28;
-      G.ebullets.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r: 7, dmg: dmg || 12, life: 4, k: kind || 'orb', a: a });
+      G.ebullets.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r: 7, dmg: dmg || 12, life: 4, k: kind || 'orb', a: a, c: col || undefined });
     }
   }
-  function aimFan(x, y, base, n, spread, spd, dmg, kind) {
+  function aimFan(x, y, base, n, spread, spd, dmg, kind, col) {
     for (let k = 0; k < n; k++) {
       const a = base + (k - (n - 1) / 2) * spread;
-      G.ebullets.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r: 7, dmg, life: 5, k: kind || 'shard', a: a });
+      G.ebullets.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r: 7, dmg, life: 5, k: kind || 'shard', a: a, c: col || undefined });
     }
   }
   // 召群：Boss 召来的必须是「这个境界该有的东西」。
@@ -5732,12 +5732,36 @@
     blade: '#cfe8ff',  // 贯刺 · 剑光
     drop: '#ffb060',   // 天降 · 坠物
     mist: '#d9f58a',   // 毒雾 · 必须比草地亮一档，绿色雾压在绿草上是隐形的
-    heavy: '#ff8a3a'   // 爆发 · 重珠
+    heavy: '#ff8a3a',  // 爆发 · 重珠
+    shadow: '#cfd4e6'  // 魔影 · 六极真魔功 / 五子魔（灰白虚影，Z 版）
   };
   function drawEBullet(bb) {
     const k = bb.k || 'orb';
     const r = bb.r || 7;
-    const col = BULLET_COLOR[k] || BULLET_COLOR.orb;
+    const col = bb.c || BULLET_COLOR[k] || BULLET_COLOR.orb;
+
+    if (k === 'shadow') {
+      // 魔影：暗核 + 灰白亮边 + 两道拖尾，前端两点幽光 —— 和珠/刃/碎刃都分得开。
+      // 招式出处：六极真魔功的六圣虚影（V4C573）、乾老魔五子魔的白影灰气（V6C1000/1016）。
+      const ang = Math.atan2(bb.vy, bb.vx);
+      ctx.save(); ctx.translate(bb.x, bb.y); ctx.rotate(ang);
+      ctx.globalAlpha = 0.22; ctx.strokeStyle = col; ctx.lineWidth = r * 0.85; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-r * 0.3, 0); ctx.quadraticCurveTo(-r * 1.6, -r * 0.7, -r * 2.6, -r * 0.2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-r * 0.3, 0); ctx.quadraticCurveTo(-r * 1.4, r * 0.8, -r * 2.3, r * 0.5); ctx.stroke();
+      ctx.globalAlpha = 0.55; ctx.fillStyle = '#1c1626';
+      ctx.beginPath(); ctx.ellipse(0, 0, r * 1.25, r * 0.95, 0, 0, 6.28); ctx.fill();
+      ctx.globalAlpha = 0.92; ctx.fillStyle = col;
+      ctx.beginPath();
+      ctx.moveTo(r * 1.5, 0); ctx.quadraticCurveTo(r * 0.3, r * 1.05, -r * 0.9, r * 0.35);
+      ctx.quadraticCurveTo(-r * 0.45, 0, -r * 0.9, -r * 0.35);
+      ctx.quadraticCurveTo(r * 0.3, -r * 1.05, r * 1.5, 0);
+      ctx.fill();
+      ctx.globalAlpha = 0.9; ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(r * 0.42, -r * 0.26, r * 0.16, 0, 6.28); ctx.fill();
+      ctx.beginPath(); ctx.arc(r * 0.42, r * 0.26, r * 0.16, 0, 6.28); ctx.fill();
+      ctx.restore(); ctx.globalAlpha = 1;
+      return;
+    }
 
     if (k === 'blade') {
       // 贯刺：沿速度方向拉成细长光带，前端尖、尾部收细，三节首尾相衔就是一道剑气
@@ -5963,6 +5987,58 @@
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(x2, y2); ctx.stroke();
       ctx.globalAlpha = fade * 0.52; ctx.lineWidth = h.r * 0.7;
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(x2, y2); ctx.stroke();
+    } else if (h.kind === 'palm') {
+      // 巨掌落点：脚下一圈收拢的掌印外环，落地后炸开八道裂纹（墨大夫魔银手 / 蛮胡子托天魔掌）
+      ctx.translate(h.x, h.y); ctx.scale(1, 0.42);
+      const R = h.r || 60;
+      ctx.globalAlpha = fade * 0.30; ctx.strokeStyle = col; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, 0, R * 1.08, 0, 6.28); ctx.stroke();
+      ctx.globalAlpha = fade * 0.55; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(0, 0, R * 0.72, 0, 6.28); ctx.stroke();
+      if (h.age > 0.2) {
+        const q = Math.min(1, (h.age - 0.2) / 0.16);
+        const ca = Math.min(1, h.t / 0.25) * (1 - q * 0.35);
+        ctx.globalAlpha = 0.62 * ca; ctx.strokeStyle = col; ctx.lineWidth = 1.7; ctx.lineCap = 'round';
+        for (let i = 0; i < 8; i++) {
+          const a = i * 0.7854 + 0.22;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * R * (0.86 + 0.06 * q), Math.sin(a) * R * (0.86 + 0.06 * q));
+          ctx.lineTo(Math.cos(a) * R * (1.22 + 0.30 * q), Math.sin(a) * R * (1.22 + 0.30 * q));
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+
+  // 巨掌手形（Z 版）：掌丘 + 四指 + 拇指 + 手腕，圆头笔触叠出「掌肉」；
+  // k=缩放，dark=true 先铺一层暗边作轮廓，false 再叠本色与受光白边；flat=true 是压扁在地上的掌印。
+  function drawPalmHand(cx, cy, R, k, alpha, dark, flat, col) {
+    if (alpha <= 0.01) return;
+    ctx.save(); ctx.translate(cx, cy);
+    if (flat) ctx.scale(1, 0.42);
+    const u = R * k;
+    const base = dark ? '#141824' : (col || '#dfe8f2');
+    const wm = dark ? 1.14 : 1;
+    const seg = (x0, y0, x1, y1, w, c, al) => {
+      ctx.globalAlpha = al * alpha; ctx.strokeStyle = c; ctx.lineWidth = w * u * wm; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x0 * u, y0 * u); ctx.lineTo(x1 * u, y1 * u); ctx.stroke();
+    };
+    // 手腕
+    seg(0, 0.40, 0, 0.96, 0.60, base, 0.94);
+    // 掌丘
+    ctx.globalAlpha = alpha * 0.95; ctx.fillStyle = base;
+    ctx.beginPath(); ctx.ellipse(0, 0.02 * u, (dark ? 0.62 : 0.56) * u, (dark ? 0.56 : 0.50) * u, 0, 0, 6.28); ctx.fill();
+    // 拇指（自掌侧斜出）
+    seg(-0.42, 0.16, -1.02, -0.14, 0.26, base, 0.96);
+    // 四指
+    const fing = [[-0.40, -0.42, -0.16, -1.18, 0.215], [-0.13, -0.50, -0.05, -1.58, 0.225],
+                  [0.14, -0.50, 0.06, -1.52, 0.225], [0.40, -0.42, 0.17, -1.18, 0.20]];
+    for (const f of fing) seg(f[0], f[1], f[0] + f[2], f[3], f[4] * 1.9, base, 0.96);
+    if (!dark) {
+      // 受光：掌丘一道冷白高光 + 每根手指背光侧的细亮线，才有「银」/「金」的厚
+      seg(-0.04, 0.22, 0.02, -0.24, 0.26, '#ffffff', 0.26);
+      for (const f of fing) seg(f[0] * 0.9 + 0.03, f[1] * 0.6, f[0] + f[2] + 0.03, f[3] + 0.16, f[4] * 0.42, '#ffffff', 0.32);
     }
     ctx.restore(); ctx.globalAlpha = 1;
   }
@@ -5972,6 +6048,39 @@
     if (fade <= 0.01) return;
     const col = h.color || '#ffe6a0';
     const now = G.time || 0;
+
+    if (h.kind === 'palm') {
+      // 巨掌：从上方压下来（hitT 内完成），落地后在原地留一枚压扁的掌印慢慢淡掉。
+      // 读法三层：上层暗影拖尾 → 本色掌 → 受光白边；落地后掌印压在地面（scaleY 0.42）。
+      const R = h.r || 60, hitT = 0.20, dur = Math.max(0.3, h.dur || 0.8);
+      const land = Math.min(1, h.age / hitT);
+      const ease = 1 - Math.pow(1 - land, 3);
+      const outA = Math.min(1, h.t / 0.25);
+      if (h.age < hitT + 0.05) {
+        const hy = h.y - (1 - ease) * 200;
+        const kk = 1.0 + (1 - ease) * 0.16;
+        // 拖影：越靠后越淡，读作「从上面压下来」而不是凭空出现
+        for (let q = 2; q >= 1; q--) {
+          drawPalmHand(h.x, hy - q * (18 + 24 * (1 - ease)), R, kk + q * 0.05, ease * 0.12 * (3 - q), true, false, col);
+        }
+        drawPalmHand(h.x, hy, R, kk, Math.min(1, ease * 0.62), true, false, col);
+        drawPalmHand(h.x, hy, R, kk, ease * 0.82, false, false, col);
+      }
+      const after = h.age - hitT;
+      if (after >= 0) {
+        const fa = Math.min(1, 1 - after / Math.max(0.25, dur - hitT)) * outA;
+        drawPalmHand(h.x, h.y + 2, R, 1.0, fa * 0.30, true, true, col);
+        drawPalmHand(h.x, h.y + 2, R, 1.0, fa * 0.56, false, true, col);
+        // 落地一瞬的白闪：落掌那一下最重
+        if (after < 0.10) {
+          ctx.globalAlpha = (1 - after / 0.10) * 0.34; ctx.fillStyle = '#ffffff';
+          ctx.save(); ctx.translate(h.x, h.y); ctx.scale(1, 0.42);
+          ctx.beginPath(); ctx.arc(0, 0, R * 1.15, 0, 6.28); ctx.fill(); ctx.restore();
+          ctx.globalAlpha = 1;
+        }
+      }
+      return;
+    }
 
     if (h.kind === 'pillar') {
       // 柱身：上宽下窄的锥形光带（光从高处压下来，越往上越散）。
@@ -6005,6 +6114,23 @@
       g2.addColorStop(0, A(0.55)); g2.addColorStop(0.34, A(0.40));
       g2.addColorStop(0.70, A(0.14)); g2.addColorStop(1, A(0));
       ctx.fillStyle = g2; trap(wB * 0.42, wT * 0.40); ctx.fill();
+      // 三色芯（修罗圣火）：后两色各偏一侧、各占一道窄芯，柱顶同样淡出 ——
+      // 不给整根柱换色：三色搅一块会混成灰，要的是「同一柱里并着三道不同色的火」
+      for (const st of [[h.c2, -0.36], [h.c3, 0.36]]) {
+        if (!st[0]) continue;
+        const ox = st[1] * wB, w1 = wB * 0.34, w2 = wT * 0.30;
+        const gs2 = ctx.createLinearGradient(0, h.y, 0, h.y - H);
+        gs2.addColorStop(0, inkify(withAlpha(st[0], 0.86 * fade * flick)));
+        gs2.addColorStop(0.42, inkify(withAlpha(st[0], 0.52 * fade * flick)));
+        gs2.addColorStop(1, inkify(withAlpha(st[0], 0)));
+        ctx.fillStyle = gs2;
+        ctx.beginPath();
+        ctx.moveTo(h.x + ox * 1.25 - w2, h.y - H);
+        ctx.lineTo(h.x + ox * 1.25 + w2, h.y - H);
+        ctx.lineTo(h.x + ox + w1, h.y);
+        ctx.lineTo(h.x + ox - w1, h.y);
+        ctx.closePath(); ctx.fill();
+      }
       // 两侧界线：同样走渐变描边，顶部跟着淡 —— 否则就是两根竖到底的"轨道"
       // 界线是「柱子的边」，抬得最痕（×1.31~1.5）：高度差异最先从这两条斜边读出来。
       const gs = ctx.createLinearGradient(0, h.y, 0, h.y - H);
@@ -6159,18 +6285,18 @@
     switch (sk.fx) {
       case 'fan':
         // 扇形齐射 = 碎刃：小而快的菱形，沿速度方向拉出短尾，和环射一眼分得开
-        aimFan(b.x, b.y, ang, sk.num || 5, sk.spread || 0.2, sk.spd || 220, dmg, 'shard');
+        aimFan(b.x, b.y, ang, sk.num || 5, sk.spread || 0.2, sk.spd || 220, dmg, sk.kind || 'shard', sk.c);
         Sfx.shoot(); break;
       case 'ring':
         // 环射 = 完整珠：四面八方都有一颗，形状要「饱满」才对得上「一圈打出来」
-        ringBurst(b.x, b.y, sk.num || 14, sk.spd || 175, dmg, 'orb');
+        ringBurst(b.x, b.y, sk.num || 14, sk.spd || 175, dmg, 'orb', sk.c);
         G.shake = Math.max(G.shake, 5); Sfx.burst(); break;
       case 'beam': {
         const sd = sk.spd || 760, r = sk.r || 11;
         // 贯刺不做成一发子弹：沿射线铺三节，射速够快时看上去就是一道剑光。
         // k:'blade' 让每一节都画成沿速度方向拉长的光带，三节首尾相衔成一道贯刺。
         for (let k = 0; k < 3; k++) {
-          G.ebullets.push({ x: b.x + Math.cos(ang) * k * 26, y: b.y + Math.sin(ang) * k * 26, vx: Math.cos(ang) * sd, vy: Math.sin(ang) * sd, r: r - k * 2, dmg: dmg, life: 1.5, k: 'blade', a: ang });
+          G.ebullets.push({ x: b.x + Math.cos(ang) * k * 26, y: b.y + Math.sin(ang) * k * 26, vx: Math.cos(ang) * sd, vy: Math.sin(ang) * sd, r: r - k * 2, dmg: dmg, life: 1.5, k: 'blade', a: ang, c: sk.c });
         }
         G.shake = Math.max(G.shake, 5); Sfx.shoot(); break;
       }
@@ -6179,7 +6305,7 @@
         for (let k = 0; k < n; k++) {
           const a = Math.random() * 6.28, rr = Math.sqrt(Math.random()) * rad;
           const tx = p.x + Math.cos(a) * rr, ty = p.y + Math.sin(a) * rr;
-          G.ebullets.push({ x: tx, y: ty - 300, vx: 0, vy: 430 + Math.random() * 130, r: sk.r || 10, dmg: dmg, life: 2.2, k: 'drop', a: 1.5708, landY: ty });
+          G.ebullets.push({ x: tx, y: ty - 300, vx: 0, vy: 430 + Math.random() * 130, r: sk.r || 10, dmg: dmg, life: 2.2, k: 'drop', a: 1.5708, landY: ty, c: sk.c });
           tellAt(tx, ty, (sk.r || 10) + 18, 0.55, '#ffb060');
         }
         Sfx.burst(); break;
@@ -6191,10 +6317,24 @@
           G.ebullets.push({
             x: b.x + Math.cos(a) * 30, y: b.y + Math.sin(a) * 30,
             vx: Math.cos(a) * (sk.spd || 46), vy: Math.sin(a) * (sk.spd || 46),
-            r: sk.r || 17, dmg: dmg, life: sk.dur || 2.6, k: 'mist', a: a, seed: Math.random() * 6.28
+            r: sk.r || 17, dmg: dmg, life: sk.dur || 2.6, k: 'mist', a: a, seed: Math.random() * 6.28, c: sk.c
           });
         }
         Sfx.shoot(); break;
+      }
+      case 'palm': {
+        // 巨掌拍落（Z 版）：魔银手（V1C47 墨大夫成名绝技）、托天魔掌（V4C457/475 蛮胡子）。
+        // 落点是前摇开始那一刻玩家站的地方；掌从上方压下，落地压出掌印，脚下这一片才结算。
+        const tx = (tgt && tgt.x !== undefined) ? tgt.x : p.x;
+        const ty = (tgt && tgt.y !== undefined) ? tgt.y : p.y;
+        const rad = sk.rad || 60, dur = sk.dur || 0.8;
+        addHazard({
+          kind: 'palm', x: tx, y: ty, r: rad, t: dur, dur: dur, dmg: dmg,
+          tick: sk.tick || 0.9, color: sk.c || '#dfe8f2',
+          skN: sk.n, skFx: sk.fx, bossName: b.name, src: b
+        });
+        G.parts.push({ ring: true, x: tx, y: ty, r: rad * 0.4, maxr: rad * 2.1, life: 0.36, maxlife: 0.36, color: sk.c || '#dfe8f2' });
+        G.shake = Math.max(G.shake, 7); Sfx.burst(); break;
       }
       case 'pillar': {
         // 光柱：定桩持续招。柱子落在「前摇开始时玩家站的地方」，所以看见预警圈就得走开。
@@ -6214,6 +6354,9 @@
         addHazard({
           kind: 'pillar', x: tx, y: ty, r: rad, t: dur, dur: dur, dmg: dmg,
           tick: sk.tick || 0.40, color: sk.c || '#ffe6a0', h: hFinal,
+          // 修罗圣火（V4C491–492：乾蓝冰焰 + 玄魂阴火 + 辟邪神雷三色合一）——
+          // 后两色做成夹在柱身里的两道窄芯，不给整根柱换色（那是三种颜色搅成灰）
+          c2: sk.c2, c3: sk.c3,
           skN: sk.n, skFx: sk.fx, bossName: b.name, src: b
         });
         G.parts.push({ ring: true, x: tx, y: ty, r: rad * 0.35, maxr: rad * 2.3, life: 0.40, maxlife: 0.40, color: '#ffe6a0' });
@@ -6343,9 +6486,9 @@
       b.cds[i] = (sk.cd || 6) * (b.phase2 ? 0.72 : 1);   // 二阶段整体加快，跟旧版节奏一致
       const tele = sk.tele === undefined ? 0.5 : sk.tele;
       if (tele > 0.02) {
-        // 定桩类（光柱/地刺）的落点是"前摇开始那一刻玩家站的地方"，预警圈就必须画在落点上，
+        // 定桩类（光柱/地刺/巨掌）的落点是"前摇开始那一刻玩家站的地方"，预警圈就必须画在落点上，
         // 而不是画在 Boss 脚下 —— 画错了玩家根本不知道该躲哪儿。
-        const needTgt = (sk.fx === 'pillar' || sk.fx === 'spike');
+        const needTgt = (sk.fx === 'pillar' || sk.fx === 'spike' || sk.fx === 'palm');
         if (needTgt && pl) {
           const tg = { x: pl.x, y: pl.y };
           b.pending = { sk: sk, t: tele, tgt: tg };

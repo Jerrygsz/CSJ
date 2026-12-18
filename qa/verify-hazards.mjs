@@ -110,6 +110,10 @@ console.log(`  sweep  横扫：命中 ${t2.n} 次 · 每次 ${t2.hits.join('/')}
 const t3 = await trial('spike', { fx: 'spike', num: 6, r: 26, k: 0.55, c: '#e8c88a' }, 120);
 console.log(`  spike  地刺：命中 ${t3.n} 次 · 每次 ${t3.hits.join('/')}% 气血 · 整段 ${t3.total}% · 结束后残留 ${t3.left}`);
 
+// Z 版：巨掌（palm）—— 魔银手 / 托天魔掌，落点在前摇开始时玩家站的地方，掌落才结算
+const t4 = await trial('palm', { fx: 'palm', rad: 60, dur: 1.2, tick: 0.9, k: 0.8, c: '#dfe8f2' }, 120);
+console.log(`  palm   巨掌：命中 ${t4.n} 次 · 每次 ${t4.hits.join('/')}% 气血 · 整段 ${t4.total}% · 结束后残留 ${t4.left}`);
+
 // ---------- 三、走出范围必须停手 ----------
 const away = await p.evaluate(async () => {
   const FR = window.__FR, G = FR.G;
@@ -178,8 +182,8 @@ console.log('\n截图：' + shots.join(' '));
 
 // 本脚本原先只打印不判定，导致「补表缺了」也不会让 CI 红。补上闸门语义：
 // 48 只 Boss 必须全部取到专属表（缺表 0 / 空表 0），否则非零退出。
-const hazFail = cov.miss.length + cov.bad.length;
+const hazFail = cov.miss.length + cov.bad.length + (t4.n < 1 || t4.left > 0 ? 1 : 0);
 console.log('\n' + (hazFail === 0
-  ? '全绿：48 / 48 补表覆盖，缺表 0，空表 0'
-  : '失败：缺表 ' + cov.miss.length + '，空表 ' + cov.bad.length));
+  ? '全绿：48 / 48 补表覆盖，缺表 0，空表 0，巨掌 palm 命中 ' + t4.n + ' 次且到时收掉'
+  : '失败：缺表 ' + cov.miss.length + '，空表 ' + cov.bad.length + '，palm 命中 ' + t4.n + ' 残留 ' + t4.left));
 process.exit(hazFail === 0 ? 0 : 1);
