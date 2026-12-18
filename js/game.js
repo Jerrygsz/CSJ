@@ -6445,8 +6445,9 @@
       }
       case 'nova':
         // 爆发 = 重珠：珠子更大、带一圈脉动外环，撞上来有「这一下很重」的预感
-        ringBurst(b.x, b.y, sk.num || 18, sk.spd || 190, dmg, 'heavy');
-        G.parts.push({ ring: true, x: b.x, y: b.y, r: 10, maxr: (sk.rad || 150) * 0.9, life: 0.42, maxlife: 0.42, color: '#ff9a4a' });
+        // c（Z 版补）：招式自带色 —— 天罗真雷（V4C487–488）的紫色雷云与紫色雷珠
+        ringBurst(b.x, b.y, sk.num || 18, sk.spd || 190, dmg, 'heavy', sk.c);
+        G.parts.push({ ring: true, x: b.x, y: b.y, r: 10, maxr: (sk.rad || 150) * 0.9, life: 0.42, maxlife: 0.42, color: sk.c || '#ff9a4a' });
         if (U.dist(p.x, p.y, b.x, b.y) < (sk.rad || 150)) hitPlayer(Math.round(dmg * 1.4), sk, b);
         hurtAllyAt(b.x, b.y, sk.rad || 150, Math.round(dmg * 1.4));   // 第118轮：爆发波及随行者
         G.shake = Math.max(G.shake, 10); Sfx.burst(); break;

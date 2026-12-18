@@ -75,10 +75,12 @@ window.SKILLS = [
   { id: 'mingwang', name: '明王诀', icon: '🧘', max: 5, minLv: 82, type: 'passive',
     effect: { armor: 0.05, maxhp: 60 },
     desc: '大晋佛宗冯家先祖玉简所载的佛门护法功法（V6C915）：借煞气淬身、化煞不伤神。痛是真痛，扛过去肉身就是一重法宝' },
-  // 原著 V5C605《血影遁》：乱星海兽皮书上的妖族身法，韩立元婴期才得。
+  // 原著 V5C605《血影遁》：乱星海兽皮书上的妖族身法（结丹后期得书，取 76 作首现下限）；
+  // 修成则要等风雷翅到手、明王诀修到第三层，由天澜圣兽分身改成适合人族修炼的法诀（X7C1195）。
   { id: 'jifeng', name: '疾风九变', icon: '🌪️', max: 5, minLv: 76, type: 'passive',
     effect: { spd: 0.07, atkSpd: 0.04 },
     desc: '兽皮书所载的妖族禽修身法（V5C605/V7C1195）：身法九转、动如风，本须天生双翅与妖躯；韩立以明王诀炼体、借风雷翅才改修成功' },
+  // 原著 X7C1195 改修前提（明王诀第三层 + 风雷翅）写在 desc 里；minLv 仍取首现 76（兽皮书到手即入册）
   { id: 'xuelian', name: '血炼神光', icon: '🩸', max: 6, minLv: 38, type: 'ranged',
     atk: { kind: 'beam', base: 18, perLv: 7, cd: 1.8, countBase: 1, countPerLv: 0.34, range: 480, pierceBase: 2, life: 1.3, leech: 0.35, vfx: 'blood' },
     desc: '越皇所修的血道魔功（V3C330），与玄阴经一脉相通；韩立令曲魂修之：一道血光打出去，沾者精血被夺，三成五化回己身' },

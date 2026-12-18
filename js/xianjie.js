@@ -918,11 +918,11 @@
     // 大五行幻世诀（X3C642，198 次）：卷三主角功法。有时间法则之物相助，修炼速度能快上数倍。
     { id: 'dawuxing', name: '大五行幻世诀', icon: '☯️', max: 6, minLv: 520, type: 'passive',
       effect: { dmg: 0.22, maxhp: 260 },
-      desc: '大五行幻世诀：以五行演幻化万象。没有时间法则之物相助时，磨上千年也未必能进一层' },
+      desc: '弥罗老祖所留的根本功法（X3C642）：以五行演幻化万象；没有时间法则之物相助时，磨上千年也未必能进一层' },
     // 真言化轮经（X2C197，1218 次）：仙界最常见也最重的根本经文。
     { id: 'zhenyan', name: '真言化轮经', icon: '☸️', max: 6, minLv: 540, type: 'passive',
       effect: { maxhp: 340, armor: 0.12 },
-      desc: '真言化轮经：一字一句都能转成法则。修得越深，经文越难念' },
+      desc: '真言化轮经（X2C197）：真言门的根本经文，一字一句都能转成法则；修得越深，经文越难念' },
     // 天煞镇狱功（150 次）：五件时间法则具象之物融成一记五色融光之后，
     // 韩立就是凭着它与真灵血脉同转，变作三头六臂的神魔形态，一拳一爪取了奇摩子（X4C1128）。
     { id: 'tiansha', name: '天煞镇狱功', icon: '⛓️', max: 6, minLv: 560, type: 'passive',
@@ -960,19 +960,19 @@
     // 不朽金云 X4C1148（15 命中）：真言门第一防护神通
     { id: 'buxiu', name: '不朽金云', icon: '☁️', max: 6, minLv: 580, type: 'aura',
       atk: { kind: 'orbit', base: 40, perLv: 15, rad: 58, countBase: 0, countPerLv: 1, cdHit: 0.4, vfx: 'goldcloud' },
-      desc: '真言门第一防护神通（X4C1148）：一朵金云悬在身周，云不散、身不伤；近身者被云气一卷，也要脱一层皮' },
+      desc: '真言门诸多神通中防护第一（X4C1148）：一朵金云悬在身周，万邪不侵、诸法不破，须时间功法足够深厚才驾驭得住；金云绕身，近身者撞上云气也要吃亏' },
     // 真言转灵法 X4C1158（9 命中）：真言门功法，转灵化力
     { id: 'zhuanling', name: '真言转灵法', icon: '🔄', max: 6, minLv: 580, type: 'passive',
       effect: { xpMul: 0.10, dmg: 0.08 },
-      desc: '真言门的转灵功法（X4C1158）：把天地灵气借经文一转，化为己用；经念得越熟，转得越快' },
+      desc: '弥罗老祖所传的秘术（X4C1158）：以神魂之力为媒介，用自身的一种法则之力模拟另一种法则之力；经念得越熟，转得越快' },
     // 五雷正法真经 X4C1123/1157（19 命中）：诸天雷法总纲
     { id: 'wulei', name: '五雷正法真经', icon: '⚡', max: 6, minLv: 580, type: 'ranged_aoe',
       atk: { kind: 'thunder', base: 110, perLv: 36, cd: 2.2, countBase: 2, countPerLv: 0.34, range: 660, vfx: 'thunder' },
-      desc: '诸天雷法的总纲（X4C1123/1157）：五行正雷各归其位，一催经诀便是几道天雷齐落，专劈邪魔外道' },
+      desc: '黑天魔祖所赠的雷法真经（X4C1123）：此界诸天雷法的总纲，蕴含无上雷道法则；一经催动，数道天雷齐落，专劈邪魔外道' },
     // 都天神雷 X4C1191（19 命中）：青竹蜂云剑雷力进阶
     { id: 'dutian', name: '都天神雷', icon: '🌩️', max: 6, minLv: 580, type: 'ranged_aoe',
       atk: { kind: 'thunder', base: 140, perLv: 45, cd: 2.6, countBase: 2, countPerLv: 0.34, range: 680, vfx: 'thunder' },
-      desc: '青竹蜂云剑雷力推到极处的神通（X4C1191）：都天神雷一落，雷光里带着开天辟地的意思，寻常仙窍肉身也扛不住一记' },
+      desc: '青竹蜂云剑重炼之后，剑内雷电法则大增，进化成三十六天雷中的都天神雷（X4C1191）——传闻是三十六天雷里破坏力最强的一种，足可毁灭一切' },
     // 灭时神光 X4C1151：时间法则的攻杀神通
     { id: 'mieshi', name: '灭时神光', icon: '⏳', max: 6, minLv: 580, type: 'ranged',
       atk: { kind: 'beam', base: 120, perLv: 40, cd: 2.4, countBase: 1, countPerLv: 0.34, range: 560, pierceBase: 3, life: 1.4, vfx: 'time' },

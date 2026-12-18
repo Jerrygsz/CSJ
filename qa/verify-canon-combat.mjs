@@ -62,6 +62,8 @@ const D = await page.evaluate(() => {
     trashArts: Object.keys(window.TRASH_ARTS || {}),
     kindSkills: Object.fromEntries(Object.entries(window.BOSS_KIT_KIND || {}).map(([k, v]) => [k, (v.skills || []).map(s => s.n)])),
     kits: Object.keys(window.BOSS_KITS || {}).concat(Object.keys(window.BOSS_KIT_MORE || {})),
+    // AA 版：功法文案（desc）导出 —— 文案有没有写错原著、有没有跟引擎拧着来
+    skDesc: Object.fromEntries((window.SKILLS || []).map(s => [s.id, s.desc || ''])),
     // Z 版：Boss 招式表逐条导出（招名 + fx），供「原著功法不缺 + fx 拼写不漏」两处静态检查
     kitSkills: Object.fromEntries([['BOSS_KITS', window.BOSS_KITS], ['BOSS_KIT_MORE', window.BOSS_KIT_MORE]]
       .map(([tag, obj]) => [tag, Object.fromEntries(Object.entries(obj || {}).map(([n, k]) => [n, (k.skills || []).map(s => [s.n, s.fx])]))])),
@@ -73,7 +75,7 @@ console.log('\n【A · 功法 minLv 不早于原著首现卷】');
 // 每条都是「原著首现 → 该卷境界 → 游戏下限」。下限取自 canon/progression.md 的境界等级。
 const FLOOR = [
   ['mingwang', 82, 'V6C914《入密窟》元婴期才得明王诀'],
-  ['jifeng', 76, 'V5C605《血影遁》时韩立尚在结丹后期（结婴在 V5C637），外星海兽皮书'],
+  ['jifeng', 76, 'V5C605《血影遁》时韩立尚在结丹后期（结婴在 V5C637），外星海兽皮书到手即入册；改修需明王诀+风雷翅另见 X7C1195（H 组锁 desc）'],
   ['sanyan', 82, 'V6C861《重返落云》元婴后期才炼成三焰扇'],
   ['cuigu', 110, 'V7C1255–1256《力压二妖》夺自金蛟王储物袋，时元婴后期（V7C1257 才进阶化神）'],
   ['tongbao', 150, 'V9C1737《戎族》梵圣金身的神通，炼虚之后'],
@@ -332,6 +334,72 @@ for (const tag of ['BOSS_KITS', 'BOSS_KIT_MORE']) {
 ok(badFx.length === 0, 'Boss 招式 fx 全部在引擎分支清单内（含 Z 版新增巨掌 palm）', badFx);
 const newFxUsed = BOSS_CANON.some(([who, key]) => kitOf(who).some(([sn, fx]) => sn.indexOf(key) >= 0 && fx === 'palm'));
 ok(newFxUsed, '魔银手 / 托天魔掌走新增的巨掌招式（palm），不是复用旧弹幕');
+
+// ---------- H 功法文案与原著/引擎逐句对齐（AA 版） ----------
+console.log('\n【H · 文案不写错原著，也不与引擎拧着来】');
+const SKD = D.skDesc || {};
+const has = (id, re) => re.test(SKD[id] || '');
+const not = (id, re) => !re.test(SKD[id] || '');
+const CITE = id => /[VX]\d+C\d+/.test(SKD[id] || '');
+// 1) 惊蛰十二变：原著是天鹏族红云融汇真灵变化所创的十二种真灵形态（X9C1425），不是「遁法」
+ok(has('jingzhe', /真灵/) && has('jingzhe', /十二/) && not('jingzhe', /遁法/) && has('jingzhe', /X9C1425/),
+  '惊蛰十二变写的是十二种真灵变化（X9C1425），不是「灵界顶层的遁法」', SKD.jingzhe);
+// 2) 真言转灵法：原著「以神魂之力为媒介，用一种法则之力模拟另一种法则之力」（X4C1158）
+ok(has('zhuanling', /法则/) && has('zhuanling', /神魂/) && not('zhuanling', /天地灵气/),
+  '真言转灵法写的是以神魂为媒、法则模拟法则（X4C1158），不是「把天地灵气一转」', SKD.zhuanling);
+// 3) 不朽金云：真言门诸多神通中防护第一、万邪不侵诸法不破，须时间功法够深（X4C1148）
+ok(has('buxiu', /防护第一/) && has('buxiu', /万邪不侵/) && has('buxiu', /诸法不破/),
+  '不朽金云写的是真言门防护第一、万邪不侵诸法不破（X4C1148）', SKD.buxiu);
+// 4) 五雷正法真经：黑天魔祖所赠，「这一界的诸天雷法总纲，蕴含无上雷道法则」（X4C1123）
+ok(has('wulei', /诸天雷法/) && has('wulei', /总纲/) && has('wulei', /黑天魔祖/),
+  '五雷正法真经写明黑天魔祖所赠、诸天雷法总纲蕴含无上雷道法则（X4C1123）', SKD.wulei);
+// 5) 都天神雷：青竹蜂云剑重炼后剑内雷电进化为三十六天雷中的都天神雷，破坏力最强（X4C1191）
+ok(has('dutian', /三十六天雷/) && has('dutian', /青竹蜂云剑/) && has('dutian', /破坏力最强/),
+  '都天神雷写明是三十六天雷之一、青竹蜂云剑雷电进化而成（X4C1191）', SKD.dutian);
+// 6) 金罡灭魔神雷：对付域外天魔的利器，合体后期之后才谈得上准备（X10C1861）
+ok(has('jingang2', /域外天魔/) && has('jingang2', /X10C1861/),
+  '金罡灭魔神雷写明是域外天魔的克星并带出处（X10C1861）', SKD.jingang2);
+// 7) 忘情诀：银月所修的上古秘术，威力奇大、七情六欲皆忘（X10C1970）
+ok(has('wangqing', /银月/) && has('wangqing', /X10C1970/),
+  '忘情诀写明银月所修、上古秘术（X10C1970）', SKD.wangqing);
+// 8) 三炼风雷翅：第三次重炼加入天凤之翎与风属性极品灵石（X9C1392）
+ok(has('fenglei3', /天凤之翎/) && has('fenglei3', /X9C1392/) && not('fenglei3', /风雷自成一头/),
+  '三炼风雷翅写的是天凤之翎与风属性灵石重炼（X9C1392）', SKD.fenglei3);
+// 9) 补遗的灵界/仙界文案一律带卷章出处（改了名字没出处 = 没法查）
+{
+  const need = ['baimai', 'jingzhe', 'fenglei3', 'nianjian', 'jingang2', 'wangqing', 'niling',
+    'sanzhong', 'dawuxing', 'zhenyan', 'zhuanling', 'buxiu', 'wulei', 'dutian'];
+  const noCite = need.filter(id => !CITE(id));
+  ok(noCite.length === 0, '灵界/仙界补遗文案逐条带卷章出处（可查）', noCite);
+}
+// 10) 疾风九变：原著兽皮书首现于结丹后期（V5C605），但修成须明王诀炼体第三层 + 风雷翅（X7C1195），desc 要把这条写明
+ok(has('jifeng', /明王诀/) && has('jifeng', /风雷翅/) && has('jifeng', /V7C1195|X7C1195/),
+  '疾风九变 desc 写明改修前提：明王诀炼体 + 风雷翅（V5C605/V7C1195）', SKD.jifeng);
+// 11) 万天明是万法门门主、正道元婴，修天罗功（V4C483 紫色火龙 / V4C487–488 天罗真雷），不许再挂六道魔功的旧表
+{
+  const wk = (KM['万天明'] || []).map(x => x[0]);
+  const bad = ['六道轮转', '魔焰攒射', '轮回牵引'].filter(n => wk.indexOf(n) >= 0);
+  ok(wk.indexOf('天罗真雷') >= 0 && wk.indexOf('紫焰火龙') >= 0 && bad.length === 0,
+    '万天明走万法门天罗功（紫焰火龙/天罗真雷/御剑），不再误挂六道传人的三招', wk);
+}
+// 11b) 黄元子是冥河劫的大乘散修，原著用子母尸阴雷与牌楼（X11C2306/2314–2319）；元磁神光是星宫/韩立的功法（X7C1210）
+{
+  const hk = (KM['黄元子'] || []).map(x => x[0]);
+  ok(hk.indexOf('子母尸阴雷') >= 0 && hk.indexOf('元磁神光') < 0,
+    '黄元子走子母尸阴雷/牌楼（X11C2306/2314–2319），不再误挂星宫的元磁神光', hk);
+}
+// 11c) 金光上人：原著一张金符护体（金光罩 X1C88）+ 黑匣灰芒飞剑（X1C90）；金砖是韩立的符宝（X3C184），不归他
+{
+  const gk = (KM['金光上人'] || []).map(x => x[0]);
+  ok(gk.indexOf('灰芒飞剑') >= 0 && gk.join('').indexOf('金砖') < 0,
+    '金光上人走金光罩+灰芒飞剑（X1C88/90），不再误把韩立的金光砖安给他', gk);
+}
+// 12) 天罗真雷是紫色雷云与紫色雷珠（V4C487–488）：nova 爆发支持招式自带色 sk.c
+{
+  const GSRC = fs.readFileSync(join(root, 'js/game.js'), 'utf8');
+  ok(/case 'nova':[\s\S]{0,700}?ringBurst\(b\.x, b\.y, sk\.num \|\| 18, sk\.spd \|\| 190, dmg, 'heavy', sk\.c\)/.test(GSRC),
+    'nova 爆发支持招式自带色 sk.c（天罗真雷紫色雷珠）', null);
+}
 
 ok(errs.length === 0, '全程无 JS 报错', errs.slice(0, 3));
 
