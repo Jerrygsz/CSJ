@@ -9,7 +9,7 @@
 //   node qa/verify-all.mjs --skip-hazards   # 跳过需要浏览器操作 Boss 的耗时项
 //   node qa/verify-all.mjs --only scenery3,smoke
 //
-// 依赖：verify-hazards 需要 127.0.0.1:8123 的静态服务，本脚本会自动起、跑完自动关。
+// 依赖：verify-hazards / verify-arts 需要 127.0.0.1:8123 的静态服务，本脚本会自动起、跑完自动关。
 import http from 'node:http';
 import fs from 'node:fs';
 import { spawn } from 'node:child_process';
@@ -61,6 +61,7 @@ const ITEMS = [
   { key: 'loot-band',  file: 'verify-loot-band.mjs', kind: 'gate', desc: '掉宝境界带：人界小怪/精英上限 startLevel+20、首领 -30~+20，灵界沿用 -60/+40、仙界 420；171 图带内池不空、实掉不越界；掌天瓶/虚天鼎/玄天斩灵剑/鲲鹏舍利等原著机缘不进随机池且仍挂原图 reward' },
   { key: 'breakomen', file: 'verify-breakomen.mjs', kind: 'gate', desc: '破境题款：成功时整屏收幕（地图 / 对白 / HUD / 横幅 / 飞鸽全退），题款写「进阶功成 + 境界名」，主角立绘居中在题款下方；2.6 秒后同帧收幕且对白照常回来；失败态灰墨压暗；390 / 320 双视口不出画' },
   { key: 'canon-combat', file: 'verify-canon-combat.mjs', kind: 'gate', desc: '战斗配置守原著：七门功法 minLv 回到原著首现卷（明王诀/疾风九变/三焰扇/淬骨诀/洞漩金光/梵圣真魔功/青蟠剑阵）+ 法诀物品与功法同门槛 + 小怪不重复不跨境界 + 81 个 Boss 招式族与身份一致（傀儡不御剑/血云不飞剑/鬼物不出飞剑）+ 召群按图取爪牙（大乘不召恶狼）' },
+  { key: 'arts',        file: 'verify-arts.mjs',        kind: 'gate', desc: '招式表落地（实机）：小怪 50 种逐个刷出逼命中出形体特效、远程型 12 秒内真出手；精英全部名字解析出专属/族表；Boss 81 只全部取到招式表（专属/补表/同族）；页面零报错' },
   { key: 'ren-roster', file: 'verify-ren-roster.mjs', kind: 'gate', desc: '人界角色 / 群众精灵库：56 位具名人物 + 17 类路人按原著考据登记（第一批七玄门 / 墨府 / 黄枫谷，第二批七玄门后期金光上人·张袖儿·三位师叔·李赵长老·马荣·蓝衣执法·云翅鸟，第三批血色试炼向之礼·封岳·钟吾与黄枫谷于坤·宋蒙·武炫，第四批嘉元城黑水巷黑熊与墨府李氏·刘氏·王氏，第五批四平帮沈重山·钱进·范沮·沈三·潇湘院头牌小金芝与独霸山庄怒狮欧阳飞天（ch126 回述剑符削首），第六批黄枫谷马师伯（枯瘦矮小人形大耗子）与百机堂于执事；王侠·乌龙·马亮等无据者不画；王绝楚/贾天龙/厉飞雨/曲魂复用不重画）；禁地试炼者与黄枫谷同门身份分开标注；金皮与鬼谷墨皮都取得到、尺寸不变、非空白且墨化真降饱和；路人 / 后期 / 血色三批头肩剪影分开而非换色脸' },
 ];
 
@@ -72,7 +73,7 @@ const skipHazards = argv.includes('--skip-hazards');
 let items = ITEMS.filter(it => !only || only.has(it.key));
 if (skipHazards) items = items.filter(it => it.key !== 'hazards');
 
-const needsServer = items.some(it => it.key === 'hazards');
+const needsServer = items.some(it => it.key === 'hazards' || it.key === 'arts');
 let server = null;
 if (needsServer) {
   server = http.createServer((rq, rs) => {

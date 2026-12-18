@@ -111,4 +111,17 @@ Object.entries(byVia).forEach(([k, v]) => console.log(`    ${k.padEnd(16)} ${v}`
 console.log('  取不到表: ' + (missBoss.length ? missBoss.map(x => x.name).join(' / ') : '无'));
 console.log('\n页面错误: ' + (errs.length ? errs.join('\n') : '无'));
 
+// AA+ 起接入一键回归：任何一类缺表 / 不出特效 / 不出手 / 页面报错都算红，非零退出。
+const castN = out.trash.filter(t => t.t === 'cast').length;
+const fails = [];
+if (out.missingTrash.length) fails.push('缺功法小怪 ' + out.missingTrash.length);
+if (noFx.length) fails.push('命中未出特效 ' + noFx.length);
+if (noCast.length) fails.push('远程未出手 ' + noCast.length);
+if (out.missingElite.length) fails.push('精英缺表 ' + out.missingElite.length);
+if (missBoss.length) fails.push('Boss 取不到表 ' + missBoss.length);
+if (errs.length) fails.push('页面错误 ' + errs.length);
+if (fails.length) console.log('失败 ' + fails.length + ' 项：' + fails.join(' / '));
+else console.log(`全绿：小怪 ${out.trash.length}/${out.trash.length + out.missingTrash.length} 挂表且出特效 · 远程 ${castN}/${castN} 出手 · 精英 ${out.elite.length}/${out.elite.length + out.missingElite.length} 有表 · Boss ${out.boss.length}/${out.boss.length} 取到表 · 页面错误 0`);
+
 await b.close();
+process.exit(fails.length ? 1 : 0);
