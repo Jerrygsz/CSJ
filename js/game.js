@@ -1860,7 +1860,7 @@
   }
   function novaBlast(x, y, rad, dmg, vfx, attr, stun) {
     G.parts.push({ ring: true, x, y, r: 10, maxr: rad, life: 0.4, maxlife: 0.4,
-      color: vfx === 'qingmang' ? '#9df0d0' : vfx === 'corpsefire' ? '#5fe08a'
+      color: vfx === 'qingmang' ? '#9df0d0' : vfx === 'corpsefire' ? '#4a3b5c'
         : vfx === 'soul' ? '#c9a6ff' : vfx === 'shasha' ? '#4a3252' : vfx === 'fist' ? '#ffd24a' : '#ffe98a' });
     // 金光爆发：环之外再放一圈放射光条，像光从身上炸开
     if (vfx === 'gold') {
@@ -1869,8 +1869,8 @@
         G.parts.push({ ray: true, x, y, ang, len: rad * 0.92, life: 0.3, maxlife: 0.3, color: i % 2 ? '#fff6c8' : '#ffd76a' });
       }
     }
-    // 黑煞修罗功：「一身黑煞鼓到极处炸开，三尺之内尽成血雾」——
-    // 黑气环外放放射状煞条，黑红相间：黑是主调，血雾只占一半。
+    // 黑煞修罗功：黑煞教小王子的魔功，一身煞气（V3C299/330）——
+    // 黑气环外放放射状煞条，黑红相间：黑是主调，血色只作陪衬。
     // 第一版 0.34s 太短，280ms 后实拍已经散尽 —— 玩家根本来不及看清，拉到 0.5s。
     if (vfx === 'shasha') {
       for (let i = 0; i < 12; i++) {
@@ -1878,11 +1878,11 @@
         G.parts.push({ ray: true, x, y, ang, len: rad * 0.88, life: 0.45, maxlife: 0.45, color: i % 2 ? '#2e2038' : '#7a1626' });
       }
     }
-    // 天都尸火：极阴至寒的阴火（V4C406/482）—— 绿焰与黑火相间，不是寻常红火
+    // 天都尸火：极阴祖师的魔道尸火，漆黑如墨的火球（V4C406/482）—— 墨黑为焰、暗紫为边，不是寻常红火
     if (vfx === 'corpsefire') {
       for (let i = 0; i < 12; i++) {
         const ang = i * Math.PI / 6;
-        G.parts.push({ ray: true, x, y, ang, len: rad * 0.9, life: 0.44, maxlife: 0.44, color: i % 2 ? '#16321f' : '#5fe08a' });
+        G.parts.push({ ray: true, x, y, ang, len: rad * 0.9, life: 0.44, maxlife: 0.44, color: i % 2 ? '#15121c' : '#5e3a6e' });
       }
     }
     // 惊神刺：神念凝成尖刺直扎识海（V6C947/V7C1233）—— 淡紫细刺自爆心向外迸出
@@ -2143,9 +2143,9 @@
     if (e === G.boss && G.map && G.map.type === 'boss' && e.maxhp > 0) {
       gainSha(d / e.maxhp * SHA_BOSS_DUEL);
     }
-    // 吸血（顿悟被动）：打出去多少，按比例回一点气血
-    // 吸血：顿悟被动的 leech + 血炼神光（每层 0.4%，满层 2.4%）
-    const lc = (G.bonus.leech || 0) + rp('leech') + ((G.player && G.player.skills && (G.player.skills.xuelian || 0)) * 0.004);
+    // 吸血（顿悟被动）：打出去多少，按比例回一点气血。
+    // 血炼神光的吸血只走血光弹体自带的 b.leech（三成五，命中处结算），不在这里再叠一份。
+    const lc = (G.bonus.leech || 0) + rp('leech');
     if (lc > 0 && G.player && G.player.hp > 0) {
       G.player.hp = Math.min(G.player.maxhp, G.player.hp + d * Math.min(0.2, lc));
     }
@@ -3998,6 +3998,15 @@
     // 找第一味够补上的；都补不满就用最大的那味
     return cs.find(it => it.effect.healPct >= lack - 0.02) || cs[cs.length - 1];
   }
+  // 逆丹诀（X1C32）：把丹药逆向炼制、分解的偏门秘术 —— 服丹时按层数有概率
+  // 把这一枚原样倒炼回来（不扣丹、药效照常入手）。每层半成把握，满层三成。
+  function niandanKeep(it) {
+    if (!it || it.craftOnly !== 'alchemy') return false;
+    const lv = cultObj().skills.niandan || 0;
+    if (lv <= 0 || Math.random() >= lv * 0.05) return false;
+    if (G.player) spawnText(G.player.x, G.player.y - 40, '逆丹诀 · 丹药倒炼回来', '#b89cff', 12);
+    return true;
+  }
   function useQuickHeal() {
     if (!(G.state === 'play' || G.state === 'dialog')) return false;
     const pl = G.player;
@@ -4016,9 +4025,11 @@
       if (pl) spawnText(pl.x, pl.y - 34, '袋中无丹', '#c9b27a', 12);
       notify('袋中无回血丹药 · 坊市可买，丹炉可炼'); Sfx.warn(); return false;
     }
-    save.inventory[it.id]--;
-    if (save.inventory[it.id] <= 0) delete save.inventory[it.id];
-    save.totalItems = Math.max(0, (save.totalItems || 1) - 1);
+    if (!niandanKeep(it)) {
+      save.inventory[it.id]--;
+      if (save.inventory[it.id] <= 0) delete save.inventory[it.id];
+      save.totalItems = Math.max(0, (save.totalItems || 1) - 1);
+    }
     // noRun：这是"用掉"，不是"本局捡到"，别混进结算的收获清单
     applyItem(it, { fromBag: true, noRun: true });
     G.quickCd[0] = QUICK_CD.item;
@@ -4070,9 +4081,11 @@
         if (pl) spawnText(pl.x, pl.y - 34, '袋中没有了', '#c9b27a', 12);
         notify('袋中没有了'); Sfx.warn(); return false;
       }
-      save.inventory[slot.id]--;
-      if (save.inventory[slot.id] <= 0) delete save.inventory[slot.id];
-      save.totalItems = Math.max(0, (save.totalItems || 1) - 1);
+      if (!niandanKeep(it)) {
+        save.inventory[slot.id]--;
+        if (save.inventory[slot.id] <= 0) delete save.inventory[slot.id];
+        save.totalItems = Math.max(0, (save.totalItems || 1) - 1);
+      }
       // noRun：这是"用掉"，不是"本局捡到"，别混进结算的收获清单
       applyItem(it, { fromBag: true, noRun: true });
       G.quickCd[i] = QUICK_CD.item;
@@ -4091,10 +4104,14 @@
     if (isGateNeed(it.id)) { notify(it.name + ' 另有他用 · 破境时要带在身上'); Sfx.warn(); return; }
     if ((save.inventory[id] || 0) <= 0) { notify('袋中没有了'); Sfx.warn(); return; }
     if (!canUse(it)) { notify('境界不足 · 需' + realmName(it.req)); Sfx.warn(); return; }
-    save.inventory[id]--;
-    if (save.inventory[id] <= 0) delete save.inventory[id];
-    save.totalItems = Math.max(0, (save.totalItems || 1) - 1);
+    const kept = niandanKeep(it);
+    if (!kept) {
+      save.inventory[id]--;
+      if (save.inventory[id] <= 0) delete save.inventory[id];
+      save.totalItems = Math.max(0, (save.totalItems || 1) - 1);
+    }
     applyItem(it, { fromBag: true, noRun: true });
+    if (kept) notify('逆丹诀 · 倒炼回来，这一枚没耗');
     writeSave();
     renderCave(); refreshTitle();
   }
@@ -6948,17 +6965,17 @@
           vx: -b.vx * 0.05, vy: -b.vy * 0.05, life: 0.22, maxlife: 0.22, r: 2.4 - t, color: '#ff8a3c' });
       }
     } else if (vfx === 'corpsefire') {
-      // 天都尸火：原著“被绿焰迎头一罩”“黑色尸火”，极阴至寒的绿黑阴火 —— 不是寻常红火
-      ctx.fillStyle = 'rgba(40,200,110,0.5)';
+      // 天都尸火：原著「一团漆黑如墨的火球」（V4C406）—— 墨黑为焰、暗紫为边，不是绿焰也不是寻常红火
+      ctx.fillStyle = 'rgba(22,16,30,0.82)';
       ctx.beginPath(); ctx.arc(b.x, b.y, 9, 0, 6.28); ctx.fill();
-      ctx.fillStyle = 'rgba(20,30,26,0.85)';
+      ctx.fillStyle = 'rgba(94,58,110,0.85)';
       ctx.beginPath(); ctx.arc(b.x, b.y, 5, 0, 6.28); ctx.fill();
-      ctx.fillStyle = 'rgba(170,255,200,0.95)';
+      ctx.fillStyle = 'rgba(216,190,255,0.95)';
       ctx.beginPath(); ctx.arc(b.x, b.y, 2.2, 0, 6.28); ctx.fill();
       for (let i = 0; i < 2; i++) {
         const t = i / 2;
         G.parts.push({ x: b.x - b.vx * 0.012 * (1 + t), y: b.y - b.vy * 0.012 * (1 + t),
-          vx: -b.vx * 0.05, vy: -b.vy * 0.05, life: 0.24, maxlife: 0.24, r: 2.6 - t, color: '#5fe08a' });
+          vx: -b.vx * 0.05, vy: -b.vy * 0.05, life: 0.24, maxlife: 0.24, r: 2.6 - t, color: '#8b6bb0' });
       }
     } else if (vfx === 'drill') {
       // 血灵钻：原著「将体内的真元慢慢凝练压缩数十倍，暗藏体内出其不意杀人用」——
@@ -7301,7 +7318,7 @@
     sword: '#ffffff', qingmang: '#9df0d0', blood: '#ff6a7a',
     fire: '#ff8a3c', fan: '#ffd05a', gold: '#ffe98a', ice: '#9ad8ff',
     gravity: '#b49cff', gang: '#dfefc0', thunder: '#ffe08a',
-    corpsefire: '#7dff9e', soul: '#c9a6ff', magnet: '#c6cad0',
+    corpsefire: '#b89cff', soul: '#c9a6ff', magnet: '#c6cad0',
     swordarray: '#9df0d0',
     shasha: '#6a4a78', drill: '#ff8090', seal: '#ffd76a', dream: '#8ae8cc',
     nether: '#ff4a5a', time: '#e6e0ff', fist: '#ffd24a', goldcloud: '#ffe58a', swordshield: '#8ff0d0'
@@ -18249,6 +18266,8 @@
       return save.inventory[id] || 0;
     },
     bagCount(id) { return save.inventory[id] || 0; },
+    // 储物袋服用消耗品（逆丹诀回丹等断言用）：返回这次实际扣了几枚
+    useBag(id) { const before = save.inventory[id] || 0; useItemFromBag(id); return { before: before, after: save.inventory[id] || 0, used: before - (save.inventory[id] || 0) }; },
     dropItem(id, k) {
       const n = save.inventory[id] || 0; if (!n) return 0;
       const take = Math.min(n, Math.max(1, k || n));

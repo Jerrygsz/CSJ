@@ -42,7 +42,7 @@ window.SKILLS = [
     desc: '太南小会所得八门法术之一（V2C138–139）：地域性法术，法力所及、有水之处尽凝成冰，踏入者行动迟滞' },
   { id: 'changchun', name: '长春功', icon: '🌿', max: 6, minLv: 1, type: 'passive',
     effect: { regen: 0.5, xpMul: 0.05 },
-    desc: '墨大夫传授的引气吐纳根基，韩立炼气期的根本功法。缓缓回血，修为略进' },
+    desc: '墨大夫传授的引气吐纳根基（V1C30），韩立炼气期的根本功法。缓缓回血，修为略进' },
   { id: 'swift', name: '罗烟步', icon: '💨', max: 5, minLv: 1, type: 'passive',
     effect: { spd: 0.09 },
     desc: '墨大夫遗下的《眨眼剑谱》所载秘技（V1C40–43）：见缝插针，短距离内以体力换极速，狭小处最奇妙；不耗法力，步法如烟' },
@@ -76,11 +76,11 @@ window.SKILLS = [
     effect: { armor: 0.05, maxhp: 60 },
     desc: '大晋佛宗冯家先祖玉简所载的佛门护法功法（V6C915）：借煞气淬身、化煞不伤神。痛是真痛，扛过去肉身就是一重法宝' },
   // 原著 V5C605《血影遁》：乱星海兽皮书上的妖族身法（结丹后期得书，取 76 作首现下限）；
-  // 修成则要等风雷翅到手、明王诀修到第三层，由天澜圣兽分身改成适合人族修炼的法诀（X7C1195）。
+  // 修成则要等风雷翅到手、明王诀修到第三层，由天澜圣兽分身改成适合人族修炼的法诀（V7C1195）。
   { id: 'jifeng', name: '疾风九变', icon: '🌪️', max: 5, minLv: 76, type: 'passive',
     effect: { spd: 0.07, atkSpd: 0.04 },
     desc: '兽皮书所载的妖族禽修身法（V5C605/V7C1195）：身法九转、动如风，本须天生双翅与妖躯；韩立以明王诀炼体、借风雷翅才改修成功' },
-  // 原著 X7C1195 改修前提（明王诀第三层 + 风雷翅）写在 desc 里；minLv 仍取首现 76（兽皮书到手即入册）
+  // 原著 V7C1195 改修前提（明王诀第三层 + 风雷翅）写在 desc 里；minLv 仍取首现 76（兽皮书到手即入册）
   { id: 'xuelian', name: '血炼神光', icon: '🩸', max: 6, minLv: 38, type: 'ranged',
     atk: { kind: 'beam', base: 18, perLv: 7, cd: 1.8, countBase: 1, countPerLv: 0.34, range: 480, pierceBase: 2, life: 1.3, leech: 0.35, vfx: 'blood' },
     desc: '越皇所修的血道魔功（V3C330），与玄阴经一脉相通；韩立令曲魂修之：一道血光打出去，沾者精血被夺，三成五化回己身' },
@@ -90,11 +90,11 @@ window.SKILLS = [
     desc: '大晋所得七焰扇炼制玉简，大衍神君把八十一种材料减为三十一种仿成此扇（V6C822/861）：扇面金银红三色，一扇扇出三色火凤（V6C991）' },
   { id: 'fenglei', name: '风雷翅', icon: '🪽', max: 6, minLv: 56, type: 'passive',
     effect: { spd: 0.12 },
-    desc: '乱星海炼器所得飞行翼，背生双翼，闪转腾挪都快人一线' },
+    desc: '风希所炼的通灵之翅（V4C545），韩立趁其未成夺走：背生双翼，闪转腾挪都快人一线' },
   // 原著 V9C1737《戎族》：梵圣金身的金光神通，要到炼虚之后才由金身显出 —— 结丹期不该有。
   { id: 'tongbao', name: '洞漩金光', icon: '🕳️', max: 6, minLv: 150, type: 'aura',
     atk: { kind: 'field', base: 14, perLv: 6, radBase: 70, radPerLv: 10, slow: 0.6, cdHit: 0.45, vfx: 'gold' },
-    desc: '梵圣金身的大神通（V9C1738–39）：一颗头颅低喝一声，金光卷成漩涡，合体修士被吸住也难逃；金身全力施为，连空间光阵都挡不住' },
+    desc: '梵圣金身的大神通（V9C1738/V9C1739）：一颗头颅低喝一声，金光卷成漩涡，合体修士被吸住也难逃；金身全力施为，连空间光阵都挡不住' },
 
   // ============ 元婴期：天南 → 坠魔谷 → 大晋 ============
   { id: 'dageng', name: '大庚剑阵', icon: '⚔️', max: 7, minLv: 82, type: 'ranged',
@@ -102,7 +102,7 @@ window.SKILLS = [
     desc: '青元剑诀的剑阵神通（V5C759）：以庚精淬炼青竹蜂云剑，剑阵一成，漫天剑光齐出，元婴期的主杀招' },
   { id: 'tiandu', name: '天都尸火', icon: '🔥', max: 7, minLv: 82, type: 'ranged_aoe',
     atk: { kind: 'burst', base: 22, perLv: 9, cdBase: 5.0, cdPerLv: 0.3, cdMin: 3.0, radBase: 110, radPerLv: 12, range: 9999, vfx: 'corpsefire' },
-    desc: '极阴祖师所修的魔道尸火（V4C406）：绿焰黑火、极阴至寒，焚的是魂不是身。一团绿黑阴火落下去，方圆十丈自燃' },
+    desc: '极阴祖师所修的魔道尸火（V4C406/519）：一团漆黑如墨的火球脱手化作乌虹，中者腾地烧成黑焰、形神俱灭；须以玄阴大法为基础、元婴期以上方能修习' },
   // 原著 V7C1255《力压二妖》：金蛟王身上夺来，韩立化神之后才炼（元婴期拿不到）。
   { id: 'cuigu', name: '淬骨诀', icon: '🦴', max: 5, minLv: 110, type: 'passive',
     effect: { maxhp: 130, regen: 0.6 },
@@ -127,7 +127,7 @@ window.SKILLS = [
     enlighten: true, prereq: 'qinxian',   // 原著：参照惊神刺自创的简化版，可由惊神刺顿悟进阶
     // countPerLv 恒 0：一击之后自己也头晕，「再无力补第二下」（V6C1046）—— 层数只涨伤害，不发第二枚
     atk: { kind: 'homing', base: 9, perLv: 4, cd: 2.6, countBase: 1, countPerLv: 0, range: 520, pierce: 1, life: 2.2, vfx: 'soul', stun: 0.65 },
-    desc: '参照惊神刺自创的简化版：一缕神念扎进识海，人不伤，神先懵。一击之后自己也头晕，再无力补第二下' },
+    desc: '参照惊神刺自创的简化版（V6C1046）：一缕神念扎进识海，人不伤，神先懵。一击之后自己也头晕，再无力补第二下' },
   { id: 'huashen', name: '身外化身', icon: '👥', max: 5, minLv: 82, type: 'passive',
     effect: { dmg: 0.04 }, avatar: true,
     desc: '得自越皇灰白玉简的分神秘术（V4C373）：割一缕分神寄于躯体，养出一具化身替你出手；筑基之后方可修' },
@@ -137,7 +137,7 @@ window.SKILLS = [
     desc: '青元剑诀最后一种剑阵（V10C1755）：以重炼过的飞剑布阵，飞剑绕身、此起彼伏，进圈的就挨剑；韩立还把念剑诀的一点领悟融了进去' },
   { id: 'heisha', name: '黑煞修罗功', icon: '👹', max: 7, minLv: 38, type: 'ranged_aoe',
     atk: { kind: 'burst', base: 20, perLv: 8, cdBase: 4.8, cdPerLv: 0.3, cdMin: 2.8, radBase: 100, radPerLv: 11, range: 9999, vfx: 'shasha' },
-    desc: '黑煞教小王子的魔功（V3C299/330）：煞气入体、戾气暴涨，鼓到极处炸开，三尺之内尽成血雾' },
+    desc: '黑煞教小王子的魔功（V3C299/330）：修炼须入血牢，急功求进便会惹来反噬——发作起来，连教中长辈也只叫他先停功、巩固根基' },
   { id: 'jinshen', name: '禁神术', icon: '🔒', max: 7, minLv: 82, type: 'ranged',
     atk: { kind: 'homing', base: 10, perLv: 4, cd: 3.2, countBase: 1, countPerLv: 0.2, range: 520, life: 2.4, vfx: 'seal', stun: 1.15 },
     desc: '天星双圣严禁外传的秘术（V4C406/V5C644）：一道禁制扣在神识上，锁神不伤身；人还站着，念头动不了' },
@@ -163,7 +163,7 @@ window.SKILLS = [
     desc: '凌玉灵以元磁神光口诀与元磁山相换（V7C1210）：借元磁山修炼，大成后神光转为灰色，专克五行之宝、五行之术（V7C1263）' },
   { id: 'wuzi', name: '五子同心魔', icon: '🖐️', max: 7, minLv: 82, type: 'passive',
     effect: { crit: 0.05, dmg: 0.05 },
-    desc: '阴罗宗乾老魔的五具化身魔子，昆吾山灭魔后得黑玉简控之（V6C1078/1107）：五魔同心，各具元婴初期修为，联手可敌元婴后期' },
+    desc: '阴罗宗乾老魔的五具化身魔子（V6C1002），从乾老魔储物袋中所得黑色玉简上的无名魔经载其修炼之法（V6C1078）：五魔同心，各具元婴初期修为，联手可敌元婴后期' },
   { id: 'xuanyin', name: '玄阴经', icon: '📕', max: 6, minLv: 56, type: 'passive',
     effect: { dmg: 0.06, armor: 0.04 },
     desc: '乱星海顶级魔道功法（V4C519）：玄阴大法一脉的根本，换形诀、梦引术、离魂术等秘术皆载于此经。出手更狠、护体更厚' },

@@ -63,13 +63,13 @@ console.log('\n【3】命中色表覆盖全部 vfx');
 console.log('\n【4】原著依据（逐句核对过原文，不许改回）');
 const CANON = [
   ['shayao', 'shasha', '煞妖诀：「炼煞气为攻杀」（V3C330）——黑煞绕身，不是血红'],
-  ['heisha', 'shasha', '黑煞修罗功：「一身黑煞鼓到极处炸开，三尺之内尽成血雾」——黑主红辅'],
+  ['heisha', 'shasha', '黑煞修罗功：黑煞教小王子魔功，一身煞气、急功反噬（V3C299/330）——黑主红辅'],
   ['xueling', 'drill', '血灵钻：「真元凝练压缩数十倍，暗藏体内出其不意杀人」（V3C326）——钻，不是剑芒'],
   ['jinshen', 'seal', '禁神术：「施下禁神术」「禁制扣住神识」（V4C406/644）——金符禁制，不是金珠'],
   ['mengyin', 'dream', '梦引术：施法时「脸上青气一闪」（V5C657）——青魂光，不与惊神刺同紫'],
   ['xuelian', 'blood', '血炼神光：「一道血光打出去，沾者精血被夺」（V3C330）——血光成立'],
   ['leishen', 'thunder', '辟邪神雷：青竹蜂云剑剑身自蕴淡金色雷弧（V4C426/444）——金雷成立'],
-  ['tiandu', 'corpsefire', '天都尸火：「绿焰迎头一罩」「黑色尸火」（V4C406/482）——绿黑阴火成立'],
+  ['tiandu', 'corpsefire', '天都尸火：「一团漆黑如墨的火球」「黑色火球」（V4C406）——漆黑阴火成立'],
   ['sanyan', 'fan', '三焰扇：扇面金银红三色，一扇出三色火凤（V6C991）——三色火凤成立'],
   ['orb', 'gold', '金光罩：黄符拍身、寸许金芒厚如盔甲（V1C88）——暗金护体，不是玄罡绿气'],
   ['yuanci', 'magnet', '元磁神光：借元磁山修炼，大成后神光转为灰色（V7C1210/1263）——灰色磁域成立'],
@@ -106,7 +106,7 @@ const goldSeg = gameSrc.slice(gameSrc.indexOf("vfx === 'gold'", gameSrc.indexOf(
 ok(goldSeg.includes('念剑诀') && goldSeg.includes('rgba(255,250,220') && goldSeg.includes('vfxTrail'),
   '念剑诀的金色弹道画成金剑光（V10C1755），不是一颗金珠');
 const novaSeg = gameSrc.slice(gameSrc.indexOf('function novaBlast'), gameSrc.indexOf('function updateAuras'));
-ok(novaSeg.includes("'#16321f'") && novaSeg.includes("'#5fe08a'"), '天都尸火爆开有绿焰黑火相间的焰条');
+ok(novaSeg.includes("'#15121c'") && novaSeg.includes("'#5e3a6e'"), '天都尸火爆开有墨黑/暗紫相间的焰条（V4C406 漆黑如墨）');
 ok(novaSeg.includes("'#e6d4ff'") && novaSeg.includes("'#b48cff'"), '惊神刺爆开有淡紫神念尖刺');
 ok(!gameSrc.includes("vfx === 'snake'") && !skillsSrc.includes("vfx: 'snake'"), '已清掉原著不存在的「火蛇」弹道');
 {

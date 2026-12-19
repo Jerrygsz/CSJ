@@ -82,7 +82,7 @@ const out = await page.evaluate(() => {
 // ---------- 断言：原著贴合的新特效真的在战斗里出现 ----------
 console.log('\n【断言】');
 for (const k of ['soul', 'field:magnet', 'orb:gold']) ok((out[k] || 0) > 0, '特效「' + k + '」在实战中出现（' + (out[k] || 0) + ' 次）', out[k] || 0);
-ok((out['ring:#5fe08a'] || 0) > 0, '天都尸火爆出绿焰环（原著：被绿焰迎头一罩）', out['ring:#5fe08a'] || 0);
+ok((out['ring:#4a3b5c'] || 0) > 0, '天都尸火爆出墨黑暗紫环（原著：漆黑如墨的火球 V4C406）', out['ring:#4a3b5c'] || 0);
 ok((out['ring:#c9a6ff'] || 0) > 0, '惊神刺爆出紫魂环（无形神识）', out['ring:#c9a6ff'] || 0);
 ok(!(out['field:gravity'] > 0), '元磁不再用紫色重力纹（本局装配的是元磁，gravity 应为 0）', out['field:gravity'] || 0);
 ok(errs.length === 0, '全程无 JS 报错', errs.slice(0, 3));

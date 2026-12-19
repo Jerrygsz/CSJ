@@ -342,8 +342,8 @@ const has = (id, re) => re.test(SKD[id] || '');
 const not = (id, re) => !re.test(SKD[id] || '');
 const CITE = id => /[VX]\d+C\d+/.test(SKD[id] || '');
 // 1) 惊蛰十二变：原著是天鹏族红云融汇真灵变化所创的十二种真灵形态（X9C1425），不是「遁法」
-ok(has('jingzhe', /真灵/) && has('jingzhe', /十二/) && not('jingzhe', /遁法/) && has('jingzhe', /X9C1425/),
-  '惊蛰十二变写的是十二种真灵变化（X9C1425），不是「灵界顶层的遁法」', SKD.jingzhe);
+ok(has('jingzhe', /真灵/) && has('jingzhe', /十二/) && not('jingzhe', /遁法/) && has('jingzhe', /V9C1425/),
+  '惊蛰十二变写的是十二种真灵变化（V9C1425），不是「灵界顶层的遁法」', SKD.jingzhe);
 // 2) 真言转灵法：原著「以神魂之力为媒介，用一种法则之力模拟另一种法则之力」（X4C1158）
 ok(has('zhuanling', /法则/) && has('zhuanling', /神魂/) && not('zhuanling', /天地灵气/),
   '真言转灵法写的是以神魂为媒、法则模拟法则（X4C1158），不是「把天地灵气一转」', SKD.zhuanling);
@@ -357,14 +357,14 @@ ok(has('wulei', /诸天雷法/) && has('wulei', /总纲/) && has('wulei', /黑�
 ok(has('dutian', /三十六天雷/) && has('dutian', /青竹蜂云剑/) && has('dutian', /破坏力最强/),
   '都天神雷写明是三十六天雷之一、青竹蜂云剑雷电进化而成（X4C1191）', SKD.dutian);
 // 6) 金罡灭魔神雷：对付域外天魔的利器，合体后期之后才谈得上准备（X10C1861）
-ok(has('jingang2', /域外天魔/) && has('jingang2', /X10C1861/),
-  '金罡灭魔神雷写明是域外天魔的克星并带出处（X10C1861）', SKD.jingang2);
+ok(has('jingang2', /域外天魔/) && has('jingang2', /V10C1861/),
+  '金罡灭魔神雷写明是域外天魔的克星并带出处（V10C1861）', SKD.jingang2);
 // 7) 忘情诀：银月所修的上古秘术，威力奇大、七情六欲皆忘（X10C1970）
-ok(has('wangqing', /银月/) && has('wangqing', /X10C1970/),
-  '忘情诀写明银月所修、上古秘术（X10C1970）', SKD.wangqing);
+ok(has('wangqing', /银月/) && has('wangqing', /V10C1970/),
+  '忘情诀写明敖啸老祖所传、银月所修的上古秘术（V10C1970）', SKD.wangqing);
 // 8) 三炼风雷翅：第三次重炼加入天凤之翎与风属性极品灵石（X9C1392）
-ok(has('fenglei3', /天凤之翎/) && has('fenglei3', /X9C1392/) && not('fenglei3', /风雷自成一头/),
-  '三炼风雷翅写的是天凤之翎与风属性灵石重炼（X9C1392）', SKD.fenglei3);
+ok(has('fenglei3', /天凤之翎/) && has('fenglei3', /V9C1392/) && not('fenglei3', /风雷自成一头/),
+  '三炼风雷翅写的是天凤之翎与风属性灵石重炼（V9C1392）', SKD.fenglei3);
 // 9) 补遗的灵界/仙界文案一律带卷章出处（改了名字没出处 = 没法查）
 {
   const need = ['baimai', 'jingzhe', 'fenglei3', 'nianjian', 'jingang2', 'wangqing', 'niling',
@@ -442,6 +442,83 @@ for (const mn of ['马良·真仙之身', '马良·九元观真仙']) {
 // 10) 青龙上人：九星宗合体大长老，七口黑色小剑化血光 + 两口青蛟飞剑（V10C1912/1916）
 ok(kitAny('青龙上人', /七口|血剑/) && kitAny('青龙上人', /青蛟|青龙/) && !kitAny('青龙上人', /剑域/),
   '青龙上人走七口血剑与青蛟飞剑（V10C1912/1916），不是空泛剑域', kitNames('青龙上人'));
+
+// ===== F 组：功法文案 / 原著名实与功效落地（AC 版） =====
+console.log('\n【F · 功法文案与功效守原著】');
+const gameSrc = fs.readFileSync(join(root, 'js/game.js'), 'utf8');
+const F = await page.evaluate(() => {
+  const SK = window.SKILLS || [];
+  const S = {}; for (const s of SK) S[s.id] = s;
+  const refs = [], bad = [];
+  // 原著分卷章上限（与 fanren/raw 索引一致）：卷 n 的章号落在 (前一卷上限, 本卷上限]
+  const VMAX = [0, 99, 171, 363, 595, 795, 1124, 1265, 1357, 1754, 2170, 2415, 2446];
+  const XMAX = [0, 80, 512, 999, 1242, 1394];
+  for (const s of SK) {
+    const re = /([VX])(\d+)C(\d+)/g; let m;
+    while ((m = re.exec(s.desc || ''))) {
+      const arr = m[1] === 'V' ? VMAX : XMAX;
+      const v = +m[2], c = +m[3];
+      refs.push(s.id + ':' + m[0]);
+      if (!(v >= 1 && v < arr.length && c > arr[v - 1] && c <= arr[v])) bad.push(s.id + ' ' + m[0]);
+    }
+  }
+  const kinds = new Set(), vfxs = new Set(), effKeys = new Set();
+  for (const s of SK) {
+    const a = s.atk || {};
+    if (a.kind) kinds.add(a.kind);
+    if (a.vfx) vfxs.add(a.vfx);
+    for (const k in (s.effect || {})) effKeys.add(k);
+  }
+  const D = id => (S[id] && S[id].desc) || '';
+  return {
+    total: SK.length, refs: refs.length, bad,
+    kinds: [...kinds], vfxs: [...vfxs], effKeys: [...effKeys],
+    d: {
+      tiandu: D('tiandu'), heisha: D('heisha'), wuzi: D('wuzi'), niandan: D('niandan'), nuoyi: D('nuoyi'),
+      xuanming: D('xuanming'), dawuxing: D('dawuxing'), wangqing: D('wangqing'), dazhoutian: D('dazhoutian'),
+      tiansha: D('tiansha'), sanzhong: D('sanzhong'), wandu: D('wandu'), fenglei: D('fenglei'), shishen: D('shishen'), changchun: D('changchun')
+    },
+    niandanEffect: (S.niandan && S.niandan.effect) || null
+  };
+});
+ok(F.total === 77, '功法全集 77 门', F.total);
+ok(F.bad.length === 0 && F.refs >= 90, '全部功法 desc 的 V/X 卷章引文都落在原著有效卷章内（共 ' + F.refs + ' 条；无 X8–X11 误写）', F.bad);
+ok(/漆黑如墨/.test(F.d.tiandu) && !/绿焰|绿黑|焚的是魂/.test(F.d.tiandu), '天都尸火：一团漆黑如墨的火球（V4C406），不再写绿焰黑火/焚魂不焚身');
+ok(!/三尺之内|血雾|鼓到极处/.test(F.d.heisha) && /反噬/.test(F.d.heisha) && /V3C299\/330/.test(F.d.heisha), '黑煞修罗功：入血牢修炼、急功反噬（V3C299/330），不再虚构三尺血雾');
+ok(/无名魔经/.test(F.d.wuzi) && /储物袋/.test(F.d.wuzi) && !/昆吾山/.test(F.d.wuzi), '五子同心魔：乾老魔储物袋中黑色玉简无名魔经（V6C1078），不写昆吾山灭魔后');
+ok(/逆向炼制/.test(F.d.niandan) && /X1C32/.test(F.d.niandan) && !/丹力倒着/.test(F.d.niandan) && F.niandanEffect && F.niandanEffect.xpMul > 0 && !F.niandanEffect.dmg, '逆丹诀：原著逆向炼制分解丹药（X1C32），不再是丹力倒逼回经脉的加伤被动');
+ok(/虚灵盘/.test(F.d.nuoyi) && /摄/.test(F.d.nuoyi) && /转轮盘/.test(F.d.nuoyi), '小挪移空间术：冷焰宗虚灵盘摄人 / 石穿空转轮盘（X1C51/52、X3C724）');
+ok(/老道/.test(F.d.xuanming) && !/玄煞一脉/.test(F.d.xuanming), '玄煞暝灵功：从老道处得来的偏门煞气功法（X2C466），不写玄煞一脉');
+ok(/五部|须弥感应篇/.test(F.d.dawuxing) && !/磨上千年|以五行演/.test(F.d.dawuxing), '大五行幻世诀：五部时间功法按须弥感应篇合而为一（X3C795/796）');
+ok(/敖啸/.test(F.d.wangqing) && /V10C1970/.test(F.d.wangqing) && /V10C2147/.test(F.d.wangqing), '忘情诀：敖啸老祖所得上古秘术传银月（V10C1970/2147），不是银月自创');
+ok(/上半部/.test(F.d.dazhoutian) && /下半部/.test(F.d.dazhoutian) && /X2C295/.test(F.d.dazhoutian), '大周天星元功：上半部石板 + 下半部玉简（X2C295/400/444）');
+ok(/X3C890/.test(F.d.tiansha) && /X3C988/.test(F.d.tiansha) && /四百五十/.test(F.d.tiansha), '天煞镇狱功：十二层、四百五十玄窍、三头六臂（X3C890/988）');
+ok(/V3C241/.test(F.d.sanzhong) && !/X3C241/.test(F.d.sanzhong), '三转重元功引文 V3C241（不是 X3C241）');
+ok(/V10C1840/.test(F.d.wandu) && !/百种/.test(F.d.wandu), '万毒混元身：剧毒灵液涂抹全身、后三层取材难（V10C1840），不写百种剧毒');
+ok(/V4C545/.test(F.d.fenglei) && /V6C1046/.test(F.d.shishen) && /V1C30/.test(F.d.changchun), '风雷翅（V4C545）/ 失神刺（V6C1046）/ 长春功（V1C30）补全出处');
+// 功效字段必须真被引擎消费
+const KIND_OK = ['beam', 'orbit', 'burst', 'field', 'spread', 'thunder', 'homing'];
+ok(F.kinds.every(k => KIND_OK.includes(k)), '全部攻击功法 kind 都是引擎实现了的七种（' + F.kinds.join('/') + '）', F.kinds);
+ok(F.effKeys.every(k => gameSrc.includes("passiveSum('" + k + "')")), '全部被动 effect 键都被 passiveSum 真消费（' + F.effKeys.join('/') + '）', F.effKeys);
+{
+  const fi = gameSrc.indexOf('const VFX_HIT_COLOR = {');
+  const seg = gameSrc.slice(fi, gameSrc.indexOf('};', fi));
+  const miss = F.vfxs.filter(v => !new RegExp('(^|[\\s,{])' + v + ':').test(seg));
+  ok(miss.length === 0, '全部 vfx 都有命中色（共 ' + F.vfxs.length + ' 种）', miss);
+}
+ok(gameSrc.includes("corpsefire: '#b89cff'") && gameSrc.includes("'#15121c'") && gameSrc.includes("'#5e3a6e'") && !gameSrc.includes('#5fe08a'), '天都尸火 VFX 改为墨黑/暗紫（V4C406），不再画成绿焰');
+// 逆丹诀功能实装：服丹触发倒炼则不扣丹，未触发正常扣
+const ND = await page.evaluate(() => {
+  const F = window.__FR;
+  F.learn('niandan'); F.addItem('huiqi', 3);
+  const orig = Math.random;
+  Math.random = () => 0; const kept = F.useBag('huiqi');
+  Math.random = () => 0.999999; const used = F.useBag('huiqi');
+  Math.random = orig;
+  return { kept, used };
+});
+ok(ND.kept.used === 0 && ND.kept.after === 3, '逆丹诀实战：触发倒炼时这一枚不耗（3→3）', ND.kept);
+ok(ND.used.used === 1 && ND.used.after === 2, '逆丹诀实战：未触发时正常扣一枚（3→2）', ND.used);
 
 ok(errs.length === 0, '全程无 JS 报错', errs.slice(0, 3));
 

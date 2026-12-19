@@ -80,10 +80,10 @@ ok(S.vfx_xueling, '血灵钻(xueling) → drill（血色尖锥，不是剑芒）
 ok(S.vfx_jianfen, '剑影分光术(jianfen) → swordarray');
 ok(S.vfx_shayao, '煞妖诀(shayao) → shasha（黑煞绕身）');
 ok(S.vfx_dageng, '大庚剑阵(dageng) → swordarray');
-ok(S.vfx_tiandu, '天都尸火(tiandu) → corpsefire（绿黑阴火）');
+ok(S.vfx_tiandu, '天都尸火(tiandu) → corpsefire（漆黑阴火，V4C406）');
 ok(S.vfx_xuelian, '血炼神光(xuelian) → blood');
 ok(S.vfx_jzhen, '青蟠剑阵(jzhen) → swordarray（飞剑绕身）');
-ok(S.vfx_heisha, '黑煞修罗功(heisha) → shasha（黑煞中带血雾）');
+ok(S.vfx_heisha, '黑煞修罗功(heisha) → shasha（黑煞带血，V3C299/330）');
 ok(S.vfx_jinshen, '禁神术(jinshen) → seal（金符禁制）');
 ok(S.vfx_fire, '火弹术(fire) → fire（直线火球）');
 ok(S.vfx_sanyan, '三焰扇(sanyan) → fan（三色火凤）');

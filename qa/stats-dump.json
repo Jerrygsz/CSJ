@@ -196,7 +196,7 @@
    "dmg": 0.26,
    "atk": 0.16,
    "spd": 0.05,
-   "skill": "mingwang",
+   "skill": "xueling",
    "note": "金丹圆满，只待凝婴",
    "xp": 917
   },
@@ -251,7 +251,7 @@
    "dmg": 0.5,
    "atk": 0.28,
    "spd": 0.07,
-   "skill": "fansheng",
+   "skill": "jinshen",
    "note": "神念化虚，隔空取物",
    "xp": 2405
   },
@@ -817,6 +817,22 @@
    ]
   },
   {
+   "id": "ltshi",
+   "name": "炼体士",
+   "hp": 940,
+   "spd": 70,
+   "dmg": 52,
+   "r": 11,
+   "xp": 18,
+   "spr": "bandit",
+   "drop": 0.1,
+   "tier": 0,
+   "mats": [
+    "m_gangyin",
+    "m_yinzhi"
+   ]
+  },
+  {
    "id": "gui2",
    "name": "魔物",
    "hp": 1200,
@@ -857,6 +873,22 @@
    "r": 11,
    "xp": 17,
    "spr": "neimen",
+   "drop": 0.09,
+   "tier": 0,
+   "mats": [
+    "m_yusui",
+    "m_xuantie"
+   ]
+  },
+  {
+   "id": "jianxiu",
+   "name": "剑修",
+   "hp": 920,
+   "spd": 72,
+   "dmg": 50,
+   "r": 10,
+   "xp": 18,
+   "spr": "disciple",
    "drop": 0.09,
    "tier": 0,
    "mats": [
@@ -1020,7 +1052,7 @@
   },
   {
    "id": "lh_baishi",
-   "name": "白石真人",
+   "name": "冷焰宗·执事",
    "hp": 62000,
    "spd": 68,
    "dmg": 230,
@@ -1209,7 +1241,7 @@
   {
    "id": "qixuan",
    "name": "七玄门·山门",
-   "pos": "越国·镜州 青牛山",
+   "pos": "越国·镜州 彩霞山",
    "arc": "A",
    "side": false,
    "type": "story",
@@ -1245,9 +1277,79 @@
    }
   },
   {
+   "id": "zhangtie",
+   "name": "后山·张铁的练功石",
+   "pos": "彩霞山北麓 松林边",
+   "arc": "X",
+   "side": true,
+   "type": "story",
+   "startLevel": 7,
+   "endLevel": null,
+   "diff": null,
+   "bossAt": null,
+   "enemies": [],
+   "boss": null,
+   "bal": null,
+   "shop": null,
+   "auction": null,
+   "unlock": null,
+   "next": null,
+   "unlockBy": "e_tie",
+   "reward": {
+    "stones": 40,
+    "items": []
+   }
+  },
+  {
+   "id": "yanwu",
+   "name": "七玄门·演武场",
+   "pos": "七玄门 前山校场",
+   "arc": "X",
+   "side": true,
+   "type": "combat",
+   "startLevel": 9,
+   "endLevel": null,
+   "diff": 1.1,
+   "bossAt": 80,
+   "enemies": [
+    "disciple"
+   ],
+   "boss": {
+    "kind": "mo",
+    "name": "厉飞雨（切磋）",
+    "hp": 1900,
+    "spd": 58,
+    "dmg": 13,
+    "r": 18,
+    "spr": "lifeiyu",
+    "scale": 2.4
+   },
+   "bal": [
+    2000,
+    12
+   ],
+   "shop": null,
+   "auction": null,
+   "unlock": null,
+   "next": null,
+   "unlockBy": "e_li",
+   "reward": {
+    "stones": 120,
+    "items": [
+     "jingtie"
+    ],
+    "mats": [
+     [
+      "m_jingtie",
+      3
+     ]
+    ]
+   }
+  },
+  {
    "id": "houshan",
    "name": "七玄门·后山",
-   "pos": "青牛山北麓",
+   "pos": "彩霞山北麓",
    "arc": "A",
    "side": false,
    "type": "combat",
@@ -1270,11 +1372,12 @@
     "dmg": 15,
     "r": 20,
     "spr": "wolf",
-    "scale": 3.4
+    "scale": 3.4,
+    "summon": ""
    },
    "bal": [
-    200,
-    5
+    100,
+    3
    ],
    "shop": null,
    "auction": null,
@@ -1292,9 +1395,173 @@
    }
   },
   {
+   "id": "mkuang",
+   "name": "后山·废弃矿洞",
+   "pos": "彩霞山北麓 旧矿脉",
+   "arc": "X",
+   "side": true,
+   "type": "combat",
+   "startLevel": 3,
+   "endLevel": null,
+   "diff": 1.05,
+   "bossAt": 95,
+   "enemies": [
+    "bat",
+    "snake",
+    "shigui",
+    "bandit"
+   ],
+   "boss": {
+    "kind": "beast",
+    "name": "石甲兽",
+    "hp": 980,
+    "spd": 52,
+    "dmg": 14,
+    "r": 20,
+    "spr": "shigui",
+    "scale": 3.2,
+    "summon": "shigui"
+   },
+   "bal": [
+    300,
+    8
+   ],
+   "shop": null,
+   "auction": null,
+   "unlock": null,
+   "next": null,
+   "unlockBy": "e_zhou",
+   "reward": {
+    "stones": 70,
+    "items": [],
+    "mats": [
+     [
+      "m_jingtie",
+      4
+     ],
+     [
+      "m_chitong",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "yaopu",
+   "name": "百药园·绿液区（西北角）",
+   "pos": "百药园 西北角",
+   "arc": "X",
+   "side": true,
+   "type": "combat",
+   "startLevel": 15,
+   "endLevel": null,
+   "diff": 1.3,
+   "bossAt": 120,
+   "enemies": [
+    "snake",
+    "bat",
+    "boar",
+    "wolf"
+   ],
+   "boss": {
+    "kind": "beast",
+    "name": "灵猿",
+    "hp": 2400,
+    "spd": 54,
+    "dmg": 16,
+    "r": 20,
+    "spr": "ape",
+    "scale": 3,
+    "summon": "snake"
+   },
+   "bal": [
+    1700,
+    15
+   ],
+   "shop": null,
+   "auction": null,
+   "unlock": null,
+   "next": null,
+   "unlockBy": "e_yaotong",
+   "reward": {
+    "stones": 180,
+    "items": [],
+    "mats": [
+     [
+      "m_huanglongcao",
+      2
+     ],
+     [
+      "m_sanwucao",
+      1
+     ],
+     [
+      "m_huangjingzhi",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "luxiong",
+   "name": "黄枫谷·下山岔道",
+   "pos": "黄枫谷 山门外 岔道",
+   "arc": "B",
+   "side": true,
+   "type": "combat",
+   "startLevel": 18,
+   "endLevel": null,
+   "diff": 1.45,
+   "bossAt": 90,
+   "enemies": [
+    "disciple",
+    "assassin"
+   ],
+   "boss": {
+    "kind": "mo",
+    "name": "同门 陆师兄",
+    "hp": 2800,
+    "spd": 56,
+    "dmg": 17,
+    "r": 18,
+    "spr": "luxiong",
+    "scale": 5.6
+   },
+   "bal": [
+    2500,
+    17
+   ],
+   "shop": null,
+   "auction": null,
+   "unlock": null,
+   "next": null,
+   "unlockBy": "e_luxiong",
+   "reward": {
+    "stones": 260,
+    "mats": [
+     [
+      "m_yusui",
+      2
+     ],
+     [
+      "m_hantie",
+      2
+     ],
+     [
+      "m_lingmo",
+      2
+     ]
+    ],
+    "items": [
+     "g_jg_huan",
+     "qingjiao"
+    ]
+   }
+  },
+  {
    "id": "mishi",
    "name": "墨大夫·密室",
-   "pos": "七玄门·药庐地底",
+   "pos": "七玄门·药庐旁 石屋",
    "arc": "A",
    "side": false,
    "type": "boss",
@@ -1330,6 +1597,7 @@
     "items": [
      "qingzhu",
      "lianzhi",
+     "sk_tianyan",
      "sk_changchun"
     ]
    }
@@ -1337,7 +1605,7 @@
   {
    "id": "yelang",
    "name": "七玄门·野狼帮之围",
-   "pos": "青牛山 七玄门山门",
+   "pos": "彩霞山 七玄门山门",
    "arc": "B",
    "side": false,
    "type": "boss",
@@ -1455,7 +1723,8 @@
     "huanglong",
     "jinsui",
     "peiyuan",
-    "lingzhi"
+    "lingzhi",
+    "fb_jinguang"
    ],
    "auction": null,
    "unlock": "jiayuan",
@@ -1502,6 +1771,40 @@
    }
   },
   {
+   "id": "heixiang",
+   "name": "太南小会·后巷",
+   "pos": "太南山 小会后巷",
+   "arc": "X",
+   "side": true,
+   "type": "story",
+   "startLevel": 8,
+   "endLevel": null,
+   "diff": null,
+   "bossAt": null,
+   "enemies": [],
+   "boss": null,
+   "bal": null,
+   "shop": null,
+   "auction": null,
+   "unlock": null,
+   "next": null,
+   "unlockBy": "e_huo",
+   "reward": {
+    "stones": 0,
+    "items": [],
+    "mats": [
+     [
+      "m_xuantie",
+      1
+     ],
+     [
+      "m_hantie",
+      1
+     ]
+    ]
+   }
+  },
+  {
    "id": "yaoyuan",
    "name": "黄枫谷·百药园（旧园）",
    "pos": "青石岭背阴处",
@@ -1515,12 +1818,11 @@
    "enemies": [
     "bat",
     "snake",
-    "assassin",
-    "ghoul",
-    "bandit"
+    "boar",
+    "wolf"
    ],
    "boss": {
-    "kind": "swarm",
+    "kind": "beast",
     "name": "银色巨蟒",
     "hp": 2100,
     "spd": 38,
@@ -1568,11 +1870,11 @@
    "diff": 1.6,
    "bossAt": 170,
    "enemies": [
+    "jianxiu",
+    "disciple",
     "assassin",
-    "ghoul",
-    "boar",
-    "bandit",
-    "assassin"
+    "wolf",
+    "snake"
    ],
    "boss": {
     "kind": "beast",
@@ -1599,224 +1901,11 @@
     "items": [
      "jinye",
      "zhuji",
-     "qingyuan",
-     "egg_mojiao"
+     "egg_mojiao",
+     "g_bl_dun"
     ],
     "mates": [
      "m_nangongwan"
-    ]
-   }
-  },
-  {
-   "id": "mkuang",
-   "name": "后山·废弃矿洞",
-   "pos": "青牛山北麓 旧矿脉",
-   "arc": "X",
-   "side": true,
-   "type": "combat",
-   "startLevel": 3,
-   "endLevel": null,
-   "diff": 1.05,
-   "bossAt": 95,
-   "enemies": [
-    "bat",
-    "snake",
-    "shigui",
-    "bandit"
-   ],
-   "boss": {
-    "kind": "beast",
-    "name": "石甲兽",
-    "hp": 980,
-    "spd": 52,
-    "dmg": 14,
-    "r": 20,
-    "spr": "shigui",
-    "scale": 3.2,
-    "summon": "shigui"
-   },
-   "bal": [
-    300,
-    8
-   ],
-   "shop": null,
-   "auction": null,
-   "unlock": null,
-   "next": null,
-   "unlockBy": "e_zhou",
-   "reward": {
-    "stones": 70,
-    "items": [],
-    "mats": [
-     [
-      "m_jingtie",
-      4
-     ],
-     [
-      "m_chitong",
-      2
-     ]
-    ]
-   }
-  },
-  {
-   "id": "zhangtie",
-   "name": "后山·张铁的铁匠棚",
-   "pos": "青牛山北麓 松林边",
-   "arc": "X",
-   "side": true,
-   "type": "story",
-   "startLevel": 7,
-   "endLevel": null,
-   "diff": null,
-   "bossAt": null,
-   "enemies": [],
-   "boss": null,
-   "bal": null,
-   "shop": null,
-   "auction": null,
-   "unlock": null,
-   "next": null,
-   "unlockBy": "e_tie",
-   "reward": {
-    "stones": 40,
-    "items": []
-   }
-  },
-  {
-   "id": "yanwu",
-   "name": "七玄门·演武场",
-   "pos": "七玄门 前山校场",
-   "arc": "X",
-   "side": true,
-   "type": "combat",
-   "startLevel": 9,
-   "endLevel": null,
-   "diff": 1.1,
-   "bossAt": 80,
-   "enemies": [
-    "disciple",
-    "bandit"
-   ],
-   "boss": {
-    "kind": "mo",
-    "name": "厉飞雨（切磋）",
-    "hp": 1900,
-    "spd": 58,
-    "dmg": 13,
-    "r": 18,
-    "spr": "lifeiyu",
-    "scale": 2.4
-   },
-   "bal": [
-    2000,
-    12
-   ],
-   "shop": null,
-   "auction": null,
-   "unlock": null,
-   "next": null,
-   "unlockBy": "e_li",
-   "reward": {
-    "stones": 120,
-    "items": [
-     "jingtie"
-    ],
-    "mats": [
-     [
-      "m_jingtie",
-      3
-     ]
-    ]
-   }
-  },
-  {
-   "id": "yaopu",
-   "name": "百药园·绿液区（西北角）",
-   "pos": "百药园 西北角",
-   "arc": "X",
-   "side": true,
-   "type": "combat",
-   "startLevel": 15,
-   "endLevel": null,
-   "diff": 1.3,
-   "bossAt": 120,
-   "enemies": [
-    "snake",
-    "bat",
-    "ghoul",
-    "assassin"
-   ],
-   "boss": {
-    "kind": "beast",
-    "name": "灵猿",
-    "hp": 2400,
-    "spd": 54,
-    "dmg": 16,
-    "r": 20,
-    "spr": "ape",
-    "scale": 3,
-    "summon": "snake"
-   },
-   "bal": [
-    1700,
-    15
-   ],
-   "shop": null,
-   "auction": null,
-   "unlock": null,
-   "next": null,
-   "unlockBy": "e_yaotong",
-   "reward": {
-    "stones": 180,
-    "items": [],
-    "mats": [
-     [
-      "m_huanglongcao",
-      2
-     ],
-     [
-      "m_sanwucao",
-      1
-     ],
-     [
-      "m_huangjingzhi",
-      1
-     ]
-    ]
-   }
-  },
-  {
-   "id": "heixiang",
-   "name": "太南小会·后巷",
-   "pos": "太南山 小会后巷",
-   "arc": "X",
-   "side": true,
-   "type": "story",
-   "startLevel": 8,
-   "endLevel": null,
-   "diff": null,
-   "bossAt": null,
-   "enemies": [],
-   "boss": null,
-   "bal": null,
-   "shop": null,
-   "auction": null,
-   "unlock": null,
-   "next": null,
-   "unlockBy": "e_huo",
-   "reward": {
-    "stones": 0,
-    "items": [],
-    "mats": [
-     [
-      "m_xuantie",
-      1
-     ],
-     [
-      "m_hantie",
-      1
-     ]
     ]
    }
   },
@@ -1834,11 +1923,11 @@
    "enemies": [
     "assassin",
     "ghoul",
-    "bandit"
+    "wolf"
    ],
    "boss": {
-    "kind": "blood",
-    "name": "傀儡兽",
+    "kind": "ghost",
+    "name": "血池炼尸",
     "hp": 3200,
     "spd": 46,
     "dmg": 18,
@@ -1857,7 +1946,9 @@
    "unlockBy": "e_moxiu",
    "reward": {
     "stones": 260,
-    "items": [],
+    "items": [
+     "g_zt_zhong"
+    ],
     "mats": [
      [
       "m_xuesha",
@@ -1923,6 +2014,57 @@
    }
   },
   {
+   "id": "linxiong",
+   "name": "内门·洞府夜变",
+   "pos": "黄枫谷·内门 洞府",
+   "arc": "C",
+   "side": true,
+   "type": "boss",
+   "startLevel": 36,
+   "endLevel": null,
+   "diff": 1.7,
+   "bossAt": 0,
+   "enemies": [
+    "disciple",
+    "assassin"
+   ],
+   "boss": {
+    "kind": "mo",
+    "name": "千竹教·林师兄",
+    "hp": 3200,
+    "spd": 56,
+    "dmg": 19,
+    "r": 18,
+    "spr": "linmo",
+    "scale": 6.4
+   },
+   "bal": [
+    6300,
+    43
+   ],
+   "shop": null,
+   "auction": null,
+   "unlock": null,
+   "next": null,
+   "unlockBy": "e_lin",
+   "reward": {
+    "stones": 340,
+    "items": [
+     "dayan"
+    ],
+    "mats": [
+     [
+      "m_yusui",
+      2
+     ],
+     [
+      "m_shihui",
+      1
+     ]
+    ]
+   }
+  },
+  {
    "id": "yanjia",
    "name": "燕家堡",
    "pos": "越国·燕家堡",
@@ -1960,7 +2102,9 @@
    "reward": {
     "stones": 460,
     "items": [
-     "fb_jinkulou"
+     "fb_jinkulou",
+     "g_hl_san",
+     "t_tayun"
     ],
     "mats": [
      [
@@ -2025,6 +2169,59 @@
    }
   },
   {
+   "id": "shiku",
+   "name": "灵石矿·魔道矿场",
+   "pos": "越国边境 灵矿脉",
+   "arc": "X",
+   "side": true,
+   "type": "combat",
+   "startLevel": 40,
+   "endLevel": null,
+   "diff": 1.85,
+   "bossAt": 135,
+   "enemies": [
+    "moxiu",
+    "kui",
+    "guiling"
+   ],
+   "boss": {
+    "kind": "mo",
+    "name": "魔道执事",
+    "hp": 4400,
+    "spd": 44,
+    "dmg": 26,
+    "r": 19,
+    "spr": "kui",
+    "scale": 4.6
+   },
+   "bal": [
+    6600,
+    36
+   ],
+   "shop": null,
+   "auction": null,
+   "unlock": null,
+   "next": null,
+   "unlockBy": "e_captain",
+   "reward": {
+    "stones": 560,
+    "items": [
+     "t_dayi",
+     "g_qn_jing"
+    ],
+    "mats": [
+     [
+      "m_xuantie",
+      3
+     ],
+     [
+      "m_zhizhu",
+      1
+     ]
+    ]
+   }
+  },
+  {
    "id": "guchuan",
    "name": "古传送阵",
    "pos": "越国·荒山古阵",
@@ -2053,6 +2250,119 @@
      [
       "m_hantie",
       2
+     ]
+    ],
+    "items": [
+     "sk_hutijian"
+    ]
+   }
+  },
+  {
+   "id": "heisha",
+   "name": "越国·京城皇宫",
+   "pos": "越国·京城 皇宫地宫",
+   "arc": "X",
+   "side": true,
+   "type": "combat",
+   "startLevel": 38,
+   "endLevel": null,
+   "diff": 1.8,
+   "bossAt": 130,
+   "enemies": [
+    "moxiu",
+    "ghoul",
+    "assassin",
+    "guiling"
+   ],
+   "boss": {
+    "kind": "blood",
+    "name": "越皇",
+    "hp": 4600,
+    "spd": 50,
+    "dmg": 28,
+    "r": 20,
+    "spr": "yuehuang",
+    "scale": 4.6
+   },
+   "bal": [
+    3300,
+    36
+   ],
+   "shop": null,
+   "auction": null,
+   "unlock": null,
+   "next": null,
+   "unlockBy": "e_liujing",
+   "reward": {
+    "stones": 520,
+    "items": [
+     "t_cantu",
+     "sk_shayao",
+     "sk_xueling",
+     "sk_xuelian",
+     "sk_heisha",
+     "sk_shadan"
+    ],
+    "mats": [
+     [
+      "m_xuesha",
+      2
+     ],
+     [
+      "m_hantie",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fujia",
+   "name": "元武国·付家",
+   "pos": "元武国·付家堡",
+   "arc": "F",
+   "side": true,
+   "type": "combat",
+   "startLevel": 84,
+   "endLevel": null,
+   "diff": 2.65,
+   "bossAt": 110,
+   "enemies": [
+    "zhengdao",
+    "moxiu2",
+    "kui"
+   ],
+   "boss": {
+    "kind": "mo",
+    "name": "付家家主",
+    "hp": 15000,
+    "spd": 60,
+    "dmg": 50,
+    "r": 20,
+    "spr": "fujia",
+    "scale": 5.2
+   },
+   "bal": [
+    24900,
+    143
+   ],
+   "shop": null,
+   "auction": null,
+   "unlock": null,
+   "next": null,
+   "unlockBy": "e_fujia",
+   "reward": {
+    "stones": 2600,
+    "pets": [
+     "p_liuyi"
+    ],
+    "mats": [
+     [
+      "m_gengjing",
+      2
+     ],
+     [
+      "m_yusui",
+      4
      ]
     ]
    }
@@ -2239,7 +2549,8 @@
    "reward": {
     "stones": 0,
     "items": [
-     "f_jinsui"
+     "f_jinsui",
+     "g_lsy_ruyi"
     ]
    }
   },
@@ -2463,7 +2774,9 @@
    "enemies": [
     "guixiu",
     "kui",
-    "ghoul"
+    "ghoul",
+    "moxiu",
+    "guiling"
    ],
    "boss": {
     "kind": "mo",
@@ -2559,7 +2872,8 @@
     "haishou",
     "guixiu",
     "kui",
-    "dujiao"
+    "dujiao",
+    "yuyao"
    ],
    "boss": {
     "kind": "beast",
@@ -2585,8 +2899,7 @@
     "stones": 2000,
     "items": [
      "fb_fenglei",
-     "sk_jifeng",
-     "sk_cuigu"
+     "sk_jifeng"
     ],
     "mats": [
      [
@@ -2642,214 +2955,6 @@
    }
   },
   {
-   "id": "heisha",
-   "name": "越国·京城皇宫",
-   "pos": "越国·京城 皇宫地宫",
-   "arc": "X",
-   "side": true,
-   "type": "combat",
-   "startLevel": 38,
-   "endLevel": null,
-   "diff": 1.8,
-   "bossAt": 130,
-   "enemies": [
-    "moxiu",
-    "ghoul",
-    "assassin",
-    "guiling"
-   ],
-   "boss": {
-    "kind": "blood",
-    "name": "越皇",
-    "hp": 4600,
-    "spd": 50,
-    "dmg": 28,
-    "r": 20,
-    "spr": "yuehuang",
-    "scale": 4.6
-   },
-   "bal": [
-    3300,
-    36
-   ],
-   "shop": null,
-   "auction": null,
-   "unlock": null,
-   "next": null,
-   "unlockBy": "e_liujing",
-   "reward": {
-    "stones": 520,
-    "items": [
-     "t_cantu"
-    ],
-    "mats": [
-     [
-      "m_xuesha",
-      2
-     ],
-     [
-      "m_hantie",
-      2
-     ]
-    ]
-   }
-  },
-  {
-   "id": "shiku",
-   "name": "灵石矿·魔道矿场",
-   "pos": "越国边境 灵矿脉",
-   "arc": "X",
-   "side": true,
-   "type": "combat",
-   "startLevel": 40,
-   "endLevel": null,
-   "diff": 1.85,
-   "bossAt": 135,
-   "enemies": [
-    "moxiu",
-    "kui",
-    "guiling"
-   ],
-   "boss": {
-    "kind": "swarm",
-    "name": "魔道执事",
-    "hp": 4400,
-    "spd": 44,
-    "dmg": 26,
-    "r": 19,
-    "spr": "kui",
-    "scale": 4.6
-   },
-   "bal": [
-    6600,
-    36
-   ],
-   "shop": null,
-   "auction": null,
-   "unlock": null,
-   "next": null,
-   "unlockBy": "e_captain",
-   "reward": {
-    "stones": 560,
-    "items": [
-     "t_dayi"
-    ],
-    "mats": [
-     [
-      "m_xuantie",
-      3
-     ],
-     [
-      "m_zhizhu",
-      1
-     ]
-    ]
-   }
-  },
-  {
-   "id": "luxiong",
-   "name": "黄枫谷·下山岔道",
-   "pos": "黄枫谷 山门外 岔道",
-   "arc": "B",
-   "side": true,
-   "type": "combat",
-   "startLevel": 18,
-   "endLevel": null,
-   "diff": 1.45,
-   "bossAt": 90,
-   "enemies": [
-    "disciple",
-    "assassin"
-   ],
-   "boss": {
-    "kind": "mo",
-    "name": "同门 陆师兄",
-    "hp": 2800,
-    "spd": 56,
-    "dmg": 17,
-    "r": 18,
-    "spr": "luxiong",
-    "scale": 5.6
-   },
-   "bal": [
-    2500,
-    17
-   ],
-   "shop": null,
-   "auction": null,
-   "unlock": null,
-   "next": null,
-   "unlockBy": "e_luxiong",
-   "reward": {
-    "stones": 260,
-    "mats": [
-     [
-      "m_yusui",
-      2
-     ],
-     [
-      "m_hantie",
-      2
-     ],
-     [
-      "m_lingmo",
-      2
-     ]
-    ]
-   }
-  },
-  {
-   "id": "linxiong",
-   "name": "内门·洞府夜变",
-   "pos": "黄枫谷·内门 洞府",
-   "arc": "C",
-   "side": true,
-   "type": "boss",
-   "startLevel": 36,
-   "endLevel": null,
-   "diff": 1.7,
-   "bossAt": 0,
-   "enemies": [
-    "disciple",
-    "assassin"
-   ],
-   "boss": {
-    "kind": "mo",
-    "name": "千竹教·林师兄",
-    "hp": 3200,
-    "spd": 56,
-    "dmg": 19,
-    "r": 18,
-    "spr": "linmo",
-    "scale": 6.4
-   },
-   "bal": [
-    6300,
-    43
-   ],
-   "shop": null,
-   "auction": null,
-   "unlock": null,
-   "next": null,
-   "unlockBy": "e_lin",
-   "reward": {
-    "stones": 340,
-    "items": [
-     "dayan"
-    ],
-    "mats": [
-     [
-      "m_yusui",
-      2
-     ],
-     [
-      "m_shihui",
-      1
-     ]
-    ]
-   }
-  },
-  {
    "id": "yinming",
    "name": "阴冥之地",
    "pos": "阴冥之地·鬼雾深处",
@@ -2898,9 +3003,6 @@
       "m_xueyu",
       3
      ]
-    ],
-    "items": [
-     "sk_mengyin"
     ]
    }
   },
@@ -2965,9 +3067,7 @@
      ]
     ],
     "items": [
-     "sk_jianfen",
-     "sk_dageng",
-     "sk_jzhen"
+     "sk_jianfen"
     ]
    }
   },
@@ -3033,7 +3133,7 @@
    "shop": null,
    "auction": null,
    "unlock": "luoyun",
-   "next": "sanjian",
+   "next": "yinyue",
    "unlockBy": null,
    "reward": {
     "stones": 1400,
@@ -3044,55 +3144,6 @@
      ],
      [
       "m_yusui",
-      3
-     ]
-    ]
-   }
-  },
-  {
-   "id": "sanjian",
-   "name": "三派试剑",
-   "pos": "天南·云梦山 剑坪",
-   "arc": "F",
-   "side": false,
-   "type": "combat",
-   "startLevel": 81,
-   "endLevel": null,
-   "diff": 2.5,
-   "bossAt": 100,
-   "enemies": [
-    "zhengdao",
-    "moxiu2",
-    "assassin"
-   ],
-   "boss": {
-    "kind": "mo",
-    "name": "古剑门·领剑弟子",
-    "hp": 11500,
-    "spd": 64,
-    "dmg": 44,
-    "r": 19,
-    "spr": "neimen",
-    "scale": 5
-   },
-   "bal": [
-    23600,
-    112
-   ],
-   "shop": null,
-   "auction": null,
-   "unlock": "shixiao",
-   "next": "yinyue",
-   "unlockBy": null,
-   "reward": {
-    "stones": 1600,
-    "mats": [
-     [
-      "m_yusui",
-      3
-     ],
-     [
-      "m_xuantie",
       3
      ]
     ]
@@ -3114,8 +3165,8 @@
    "bal": null,
    "shop": null,
    "auction": null,
-   "unlock": "sanjian",
-   "next": "jieying",
+   "unlock": "shixiao",
+   "next": "sanjian",
    "unlockBy": null,
    "reward": {
     "stones": 400,
@@ -3126,6 +3177,54 @@
      [
       "m_yanghun",
       1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sanjian",
+   "name": "三派试剑",
+   "pos": "天南·云梦山 剑坪",
+   "arc": "F",
+   "side": false,
+   "type": "combat",
+   "startLevel": 81,
+   "endLevel": null,
+   "diff": 2.5,
+   "bossAt": 100,
+   "enemies": [
+    "zhengdao",
+    "jianxiu"
+   ],
+   "boss": {
+    "kind": "mo",
+    "name": "古剑门·领剑弟子",
+    "hp": 11500,
+    "spd": 64,
+    "dmg": 44,
+    "r": 19,
+    "spr": "neimen",
+    "scale": 5
+   },
+   "bal": [
+    23600,
+    112
+   ],
+   "shop": null,
+   "auction": null,
+   "unlock": "yinyue",
+   "next": "jieying",
+   "unlockBy": null,
+   "reward": {
+    "stones": 1600,
+    "mats": [
+     [
+      "m_yusui",
+      3
+     ],
+     [
+      "m_xuantie",
+      3
      ]
     ]
    }
@@ -3146,7 +3245,7 @@
    "bal": null,
    "shop": null,
    "auction": null,
-   "unlock": "yinyue",
+   "unlock": "sanjian",
    "next": "jiaoyihui",
    "unlockBy": null,
    "reward": {
@@ -3159,6 +3258,35 @@
      [
       "m_yanghun",
       2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "huixiang",
+   "name": "越国·五里沟",
+   "pos": "越国·镜州 五里沟",
+   "arc": "F",
+   "side": true,
+   "type": "story",
+   "startLevel": 82,
+   "endLevel": null,
+   "diff": null,
+   "bossAt": null,
+   "enemies": [],
+   "boss": null,
+   "bal": null,
+   "shop": null,
+   "auction": null,
+   "unlock": null,
+   "next": null,
+   "unlockBy": "e_huixiang",
+   "reward": {
+    "stones": 800,
+    "mats": [
+     [
+      "m_yusui",
+      3
      ]
     ]
    }
@@ -3188,9 +3316,9 @@
     "sk_sanzhuan",
     "sk_fenglei",
     "sk_xuanyin",
-    "sk_tongbao",
     "sk_leishen",
     "sk_qinxian",
+    "sk_dageng",
     "m_gengjing",
     "m_chijingzhi",
     "m_yaodan",
@@ -3271,6 +3399,10 @@
       "m_gangyin",
       1
      ]
+    ],
+    "items": [
+     "sk_mengyin",
+     "sk_yinmo"
     ]
    }
   },
@@ -3284,10 +3416,10 @@
    "startLevel": 86,
    "endLevel": null,
    "diff": 2.7,
-   "bossAt": 0,
+   "bossAt": 120,
    "enemies": [
-    "zhengdao",
     "moxiu2",
+    "guiling",
     "assassin"
    ],
    "boss": {
@@ -3338,7 +3470,9 @@
    "enemies": [
     "moxiu2",
     "gui2",
-    "fashi"
+    "fashi",
+    "moxiu",
+    "guiling"
    ],
    "boss": null,
    "bal": null,
@@ -3518,7 +3652,8 @@
    "enemies": [
     "yaoshou2",
     "gui2",
-    "shixiao"
+    "shixiao",
+    "moxiu2"
    ],
    "boss": {
     "kind": "blood",
@@ -3611,7 +3746,8 @@
    "enemies": [
     "fashi",
     "moxiu2",
-    "gui2"
+    "gui2",
+    "moxiu"
    ],
    "boss": null,
    "bal": null,
@@ -3670,7 +3806,7 @@
     ],
     "items": [
      "sk_mingwang",
-     "sk_fansheng"
+     "g_jg_zhao"
     ]
    }
   },
@@ -3714,7 +3850,9 @@
     "items": [
      "t_wuzi",
      "sk_lihun",
-     "sk_wuzi"
+     "sk_xuanmu",
+     "sk_wuzi",
+     "g_mt_zhuo"
     ],
     "mats": [
      [
@@ -3909,15 +4047,10 @@
      ]
     ],
     "items": [
-     "sk_shayao",
-     "sk_xueling",
-     "sk_xuelian",
      "sk_tiandu",
      "sk_tuotian",
      "sk_huashen",
-     "sk_heisha",
-     "sk_jinshen",
-     "sk_shadan"
+     "sk_jinshen"
     ]
    }
   },
@@ -4038,7 +4171,7 @@
   },
   {
    "id": "liudao",
-   "name": "乱星海·斩六道",
+   "name": "乱星海·星宫之战",
    "pos": "乱星海·天星城",
    "arc": "H",
    "side": false,
@@ -4054,7 +4187,7 @@
    ],
    "boss": {
     "kind": "mo",
-    "name": "六道·万天明",
+    "name": "万天明",
     "hp": 46000,
     "spd": 64,
     "dmg": 92,
@@ -4082,6 +4215,9 @@
       "m_gengjing",
       5
      ]
+    ],
+    "items": [
+     "sk_cuigu"
     ]
    }
   },
@@ -4110,11 +4246,45 @@
      "yuanci",
      "moyuan",
      "t_yuanci",
-     "jipin"
+     "jipin",
+     "g_yg_dun"
     ],
     "mats": [
      [
       "m_hanhuo",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "zijian",
+   "name": "大晋·紫灵",
+   "pos": "大晋·魔陀山 魔宫",
+   "arc": "H",
+   "side": true,
+   "type": "story",
+   "startLevel": 92,
+   "endLevel": null,
+   "diff": null,
+   "bossAt": null,
+   "enemies": [],
+   "boss": null,
+   "bal": null,
+   "shop": null,
+   "auction": null,
+   "unlock": null,
+   "next": null,
+   "unlockBy": "e_zijian",
+   "reward": {
+    "stones": 3000,
+    "mats": [
+     [
+      "m_yaodan",
+      5
+     ],
+     [
+      "m_gangyin",
       2
      ]
     ]
@@ -4145,120 +4315,6 @@
      [
       "m_kunpeng",
       1
-     ]
-    ]
-   }
-  },
-  {
-   "id": "fujia",
-   "name": "元武国·付家",
-   "pos": "元武国·付家堡",
-   "arc": "F",
-   "side": true,
-   "type": "combat",
-   "startLevel": 84,
-   "endLevel": null,
-   "diff": 2.65,
-   "bossAt": 110,
-   "enemies": [
-    "zhengdao",
-    "moxiu2",
-    "kui"
-   ],
-   "boss": {
-    "kind": "mo",
-    "name": "付家家主",
-    "hp": 15000,
-    "spd": 60,
-    "dmg": 50,
-    "r": 20,
-    "spr": "fujia",
-    "scale": 5.2
-   },
-   "bal": [
-    24900,
-    143
-   ],
-   "shop": null,
-   "auction": null,
-   "unlock": null,
-   "next": null,
-   "unlockBy": "e_fujia",
-   "reward": {
-    "stones": 2600,
-    "pets": [
-     "p_liuyi"
-    ],
-    "mats": [
-     [
-      "m_gengjing",
-      2
-     ],
-     [
-      "m_yusui",
-      4
-     ]
-    ]
-   }
-  },
-  {
-   "id": "huixiang",
-   "name": "越国·五里沟",
-   "pos": "越国·镜州 五里沟",
-   "arc": "F",
-   "side": true,
-   "type": "story",
-   "startLevel": 82,
-   "endLevel": null,
-   "diff": null,
-   "bossAt": null,
-   "enemies": [],
-   "boss": null,
-   "bal": null,
-   "shop": null,
-   "auction": null,
-   "unlock": null,
-   "next": null,
-   "unlockBy": "e_huixiang",
-   "reward": {
-    "stones": 800,
-    "mats": [
-     [
-      "m_yusui",
-      3
-     ]
-    ]
-   }
-  },
-  {
-   "id": "zijian",
-   "name": "乱星海·紫灵",
-   "pos": "乱星海·妙音门旧地",
-   "arc": "H",
-   "side": true,
-   "type": "story",
-   "startLevel": 92,
-   "endLevel": null,
-   "diff": null,
-   "bossAt": null,
-   "enemies": [],
-   "boss": null,
-   "bal": null,
-   "shop": null,
-   "auction": null,
-   "unlock": null,
-   "next": null,
-   "unlockBy": "e_zijian",
-   "reward": {
-    "stones": 3000,
-    "mats": [
-     [
-      "m_yaodan",
-      5
-     ],
-     [
-      "m_gangyin",
-      2
      ]
     ]
    }
@@ -4310,6 +4366,85 @@
     "mats": [
      [
       "m_zhenlinglin",
+      1
+     ]
+    ],
+    "items": [
+     "sk_jingang"
+    ]
+   }
+  },
+  {
+   "id": "yuyang",
+   "name": "虞阳城",
+   "pos": "灵界·天元境 虞阳城",
+   "arc": "I",
+   "side": true,
+   "type": "market",
+   "startLevel": 132,
+   "endLevel": null,
+   "diff": null,
+   "bossAt": null,
+   "enemies": [],
+   "boss": null,
+   "bal": null,
+   "shop": [
+    "w_lingju",
+    "sk_cuigu",
+    "m_gangyin",
+    "m_yinzhi"
+   ],
+   "auction": null,
+   "unlock": "anyuan",
+   "next": "yuyang_dou",
+   "unlockBy": null,
+   "reward": {
+    "stones": 0
+   }
+  },
+  {
+   "id": "yuyang_dou",
+   "name": "虞阳城·演武台",
+   "pos": "灵界·虞阳城 演武台",
+   "arc": "I",
+   "side": true,
+   "type": "boss",
+   "startLevel": 132,
+   "endLevel": null,
+   "diff": 3.6,
+   "bossAt": 0,
+   "enemies": [
+    "ltshi",
+    "dajinxiu"
+   ],
+   "boss": {
+    "kind": "mo",
+    "name": "虞阳城·高阶炼体士",
+    "hp": 75000,
+    "spd": 66,
+    "dmg": 120,
+    "r": 22,
+    "spr": "bandit",
+    "scale": 6
+   },
+   "bal": [
+    75700,
+    657
+   ],
+   "shop": null,
+   "auction": null,
+   "unlock": null,
+   "next": null,
+   "unlockBy": null,
+   "reward": {
+    "stones": 50000,
+    "mats": [
+     [
+      "m_gangyin",
+      2
+     ],
+     [
+      "m_yinzhi",
       1
      ]
     ]
@@ -4403,7 +4538,8 @@
     "m_zhenlingxue",
     "huiqi",
     "qiannian",
-    "jipin"
+    "jipin",
+    "sk_tongbao"
    ],
    "auction": null,
    "unlock": "shanku",
@@ -4447,7 +4583,8 @@
      ]
     ],
     "items": [
-     "sk_baimai"
+     "sk_baimai",
+     "sk_fansheng"
     ]
    }
   },
@@ -4687,7 +4824,7 @@
     "dajinxiu"
    ],
    "boss": {
-    "kind": "mo",
+    "kind": "blood",
     "name": "血云·血祭大阵",
     "hp": 64000,
     "spd": 66,
@@ -4752,6 +4889,9 @@
       "m_zhenlinglin",
       2
      ]
+    ],
+    "items": [
+     "sk_jilei"
     ]
    }
   },
@@ -4801,8 +4941,8 @@
    "bossAt": 0,
    "enemies": [
     "kui2",
-    "dajinxiu",
-    "zhengdao"
+    "yaoshou2",
+    "yaoxiu"
    ],
    "boss": {
     "kind": "beast",
@@ -4812,7 +4952,8 @@
     "dmg": 108,
     "r": 24,
     "spr": "moyuanbeast",
-    "scale": 4
+    "scale": 4,
+    "summon": "yaoshou2"
    },
    "bal": [
     131500,
@@ -4890,6 +5031,55 @@
    }
   },
   {
+   "id": "linghuang",
+   "name": "灵皇大比",
+   "pos": "灵界·圣岛 擂场",
+   "arc": "K",
+   "side": true,
+   "type": "boss",
+   "startLevel": 200,
+   "endLevel": null,
+   "diff": 3.8,
+   "bossAt": 0,
+   "enemies": [
+    "zhengdao",
+    "moxiu2",
+    "dajinxiu"
+   ],
+   "boss": {
+    "kind": "mo",
+    "name": "灵将",
+    "hp": 80000,
+    "spd": 68,
+    "dmg": 125,
+    "r": 23,
+    "spr": "neimen",
+    "scale": 6.2
+   },
+   "bal": [
+    87100,
+    1967
+   ],
+   "shop": null,
+   "auction": null,
+   "unlock": null,
+   "next": null,
+   "unlockBy": "e_linghuang",
+   "reward": {
+    "stones": 45000,
+    "mats": [
+     [
+      "m_zhenlingxue",
+      1
+     ],
+     [
+      "m_zhenlinglin",
+      2
+     ]
+    ]
+   }
+  },
+  {
    "id": "heti_guan",
    "name": "天渊城·进阶合体",
    "pos": "灵界·天渊城",
@@ -4917,7 +5107,9 @@
      ]
     ],
     "items": [
-     "sk_nianjian"
+     "sk_nianjian",
+     "sk_chunli",
+     "sk_jzhen"
     ]
    }
   },
@@ -4982,7 +5174,8 @@
      ]
     ],
     "items": [
-     "sk_fenglei3"
+     "sk_fenglei3",
+     "sk_lianshen"
     ]
    }
   },
@@ -5126,7 +5319,8 @@
     "dmg": 142,
     "r": 25,
     "spr": "beast4big",
-    "scale": 5.4
+    "scale": 5.4,
+    "summon": "yaoshou2"
    },
    "bal": [
     200000,
@@ -5204,7 +5398,8 @@
     "dmg": 146,
     "r": 25,
     "spr": "beast4low",
-    "scale": 5.4
+    "scale": 5.4,
+    "summon": "gui2"
    },
    "bal": [
     201600,
@@ -5462,7 +5657,7 @@
    "enemies": [
     "gui2",
     "moxiu2",
-    "moxiu2"
+    "guixiu"
    ],
    "boss": {
     "kind": "mo",
@@ -5547,7 +5742,8 @@
    "enemies": [
     "gui2",
     "moxiu2",
-    "guixiu"
+    "guixiu",
+    "moxiu"
    ],
    "boss": {
     "kind": "mo",
@@ -5616,7 +5812,8 @@
     "dmg": 190,
     "r": 26,
     "spr": "beast4low",
-    "scale": 5.6
+    "scale": 5.6,
+    "summon": "kui2"
    },
    "bal": [
     325600,
@@ -5731,6 +5928,35 @@
    }
   },
   {
+   "id": "shengshi",
+   "name": "圣岛使者再来",
+   "pos": "灵界·荒原",
+   "arc": "L",
+   "side": true,
+   "type": "story",
+   "startLevel": 260,
+   "endLevel": null,
+   "diff": null,
+   "bossAt": null,
+   "enemies": [],
+   "boss": null,
+   "bal": null,
+   "shop": null,
+   "auction": null,
+   "unlock": null,
+   "next": null,
+   "unlockBy": null,
+   "reward": {
+    "stones": 50000,
+    "mats": [
+     [
+      "m_zhenlingxue",
+      1
+     ]
+    ]
+   }
+  },
+  {
    "id": "dashengdian",
    "name": "大乘圣典·天渊城",
    "pos": "灵界·天渊城",
@@ -5775,6 +6001,139 @@
      [
       "m_zhenlinglin",
       4
+     ]
+    ],
+    "items": [
+     "sk_wandu"
+    ]
+   }
+  },
+  {
+   "id": "zhandacheng",
+   "name": "斩大乘",
+   "pos": "灵界·荒原",
+   "arc": "L",
+   "side": true,
+   "type": "boss",
+   "startLevel": 260,
+   "endLevel": null,
+   "diff": 4.2,
+   "bossAt": 0,
+   "enemies": [
+    "kui2",
+    "dajinxiu",
+    "moxiu2"
+   ],
+   "boss": {
+    "kind": "mo",
+    "name": "大乘修士",
+    "hp": 130000,
+    "spd": 74,
+    "dmg": 175,
+    "r": 25,
+    "spr": "mo",
+    "scale": 6.6
+   },
+   "bal": [
+    323000,
+    4433
+   ],
+   "shop": null,
+   "auction": null,
+   "unlock": null,
+   "next": "shengshi",
+   "unlockBy": "e_zhandacheng",
+   "reward": {
+    "stones": 80000,
+    "mats": [
+     [
+      "m_xuantianteng",
+      1
+     ],
+     [
+      "m_zhenlingxue",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "id": "heihu",
+   "name": "黑葫城",
+   "pos": "魔界·黑葫城",
+   "arc": "L",
+   "side": true,
+   "type": "story",
+   "startLevel": 260,
+   "endLevel": null,
+   "diff": null,
+   "bossAt": null,
+   "enemies": [],
+   "boss": null,
+   "bal": null,
+   "shop": null,
+   "auction": null,
+   "unlock": null,
+   "next": null,
+   "unlockBy": "e_heihu",
+   "reward": {
+    "stones": 30000,
+    "mats": [
+     [
+      "m_xuantianteng",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "baiguang",
+   "name": "白光界",
+   "pos": "魔界·白光界",
+   "arc": "L",
+   "side": true,
+   "type": "boss",
+   "startLevel": 260,
+   "endLevel": null,
+   "diff": 4.3,
+   "bossAt": 0,
+   "enemies": [
+    "gui2",
+    "guixiu",
+    "dajinxiu"
+   ],
+   "boss": {
+    "kind": "mo",
+    "name": "白光界·金差",
+    "hp": 120000,
+    "spd": 72,
+    "dmg": 165,
+    "r": 24,
+    "spr": "guixiu",
+    "scale": 6.4
+   },
+   "bal": [
+    305600,
+    4433
+   ],
+   "shop": null,
+   "auction": null,
+   "unlock": null,
+   "next": null,
+   "unlockBy": "e_baiguang",
+   "reward": {
+    "stones": 85000,
+    "items": [
+     "t_tuhuangding"
+    ],
+    "mats": [
+     [
+      "m_xuantianteng",
+      1
+     ],
+     [
+      "m_zhenlingxue",
+      2
      ]
     ]
    }
@@ -6047,7 +6406,7 @@
     "dajinxiu"
    ],
    "boss": {
-    "kind": "mo",
+    "kind": "puppet",
     "name": "天鼎宫·守鼎傀儡",
     "hp": 210000,
     "spd": 72,
@@ -6158,6 +6517,9 @@
       "m_xuantianteng",
       1
      ]
+    ],
+    "items": [
+     "sk_wuzang"
     ]
    }
   },
@@ -6178,7 +6540,7 @@
    "shop": null,
    "auction": null,
    "unlock": "qiangzhe",
-   "next": "qunqiang",
+   "next": "zhenxian",
    "unlockBy": null,
    "reward": {
     "stones": 120000,
@@ -6186,6 +6548,67 @@
      [
       "m_zhenlingxue",
       3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "zhenxian",
+   "name": "真仙之身",
+   "pos": "灵界·荒原 雷光中",
+   "arc": "L",
+   "side": false,
+   "type": "story",
+   "startLevel": 330,
+   "endLevel": 336,
+   "diff": null,
+   "bossAt": null,
+   "enemies": [],
+   "boss": null,
+   "bal": null,
+   "shop": null,
+   "auction": null,
+   "unlock": "xiaoling",
+   "next": "jiujie",
+   "unlockBy": null,
+   "reward": {
+    "stones": 160000,
+    "mats": [
+     [
+      "m_xuantianteng",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "id": "jiujie",
+   "name": "九劫现",
+   "pos": "灵界·荒原 劫云下",
+   "arc": "L",
+   "side": false,
+   "type": "story",
+   "startLevel": 330,
+   "endLevel": 336,
+   "diff": null,
+   "bossAt": null,
+   "enemies": [],
+   "boss": null,
+   "bal": null,
+   "shop": null,
+   "auction": null,
+   "unlock": "zhenxian",
+   "next": "qunqiang",
+   "unlockBy": null,
+   "reward": {
+    "stones": 120000,
+    "items": [
+     "t_wanlingsan"
+    ],
+    "mats": [
+     [
+      "m_xuantianteng",
+      1
      ]
     ]
    }
@@ -6206,7 +6629,7 @@
    "bal": null,
    "shop": null,
    "auction": null,
-   "unlock": "xiaoling",
+   "unlock": "jiujie",
    "next": "xianshi",
    "unlockBy": null,
    "reward": {
@@ -6365,6 +6788,35 @@
    }
   },
   {
+   "id": "tianmo",
+   "name": "天魔契约",
+   "pos": "灵界·荒原",
+   "arc": "L",
+   "side": true,
+   "type": "story",
+   "startLevel": 330,
+   "endLevel": null,
+   "diff": null,
+   "bossAt": null,
+   "enemies": [],
+   "boss": null,
+   "bal": null,
+   "shop": null,
+   "auction": null,
+   "unlock": null,
+   "next": null,
+   "unlockBy": "e_tianmo",
+   "reward": {
+    "stones": 90000,
+    "mats": [
+     [
+      "m_zhenlingxue",
+      2
+     ]
+    ]
+   }
+  },
+  {
    "id": "diyi",
    "name": "青元宫·第一大乘",
    "pos": "灵界·无涯海 青元宫",
@@ -6513,379 +6965,10 @@
    "shop": null,
    "auction": null,
    "unlock": "daoguo",
-   "next": "jiujie",
-   "unlockBy": null,
-   "reward": {
-    "stones": 200000,
-    "mats": [
-     [
-      "m_zhenlingxue",
-      2
-     ]
-    ]
-   }
-  },
-  {
-   "id": "jiujie",
-   "name": "九劫现",
-   "pos": "灵界·荒原 劫云下",
-   "arc": "L",
-   "side": false,
-   "type": "story",
-   "startLevel": 392,
-   "endLevel": 400,
-   "diff": null,
-   "bossAt": null,
-   "enemies": [],
-   "boss": null,
-   "bal": null,
-   "shop": null,
-   "auction": null,
-   "unlock": "renzu",
-   "next": "zhenxian",
-   "unlockBy": null,
-   "reward": {
-    "stones": 120000,
-    "items": [
-     "t_wanlingsan"
-    ],
-    "mats": [
-     [
-      "m_xuantianteng",
-      1
-     ]
-    ]
-   }
-  },
-  {
-   "id": "zhenxian",
-   "name": "真仙之身",
-   "pos": "灵界·荒原 雷光中",
-   "arc": "L",
-   "side": false,
-   "type": "story",
-   "startLevel": 400,
-   "endLevel": 420,
-   "diff": null,
-   "bossAt": null,
-   "enemies": [],
-   "boss": null,
-   "bal": null,
-   "shop": null,
-   "auction": null,
-   "unlock": "jiujie",
    "next": "fsjie",
    "unlockBy": null,
    "reward": {
-    "stones": 160000,
-    "mats": [
-     [
-      "m_xuantianteng",
-      1
-     ]
-    ]
-   }
-  },
-  {
-   "id": "fsjie",
-   "name": "飞升之劫",
-   "pos": "灵界·荒原 劫云下",
-   "arc": "L",
-   "side": false,
-   "type": "boss",
-   "startLevel": 420,
-   "endLevel": null,
-   "diff": 4.8,
-   "bossAt": 0,
-   "enemies": [
-    "gui2",
-    "moxiu2",
-    "guixiu"
-   ],
-   "boss": {
-    "kind": "mo",
-    "name": "天外魔君·化身",
-    "hp": 240000,
-    "spd": 86,
-    "dmg": 260,
-    "r": 27,
-    "spr": "mo",
-    "scale": 7
-   },
-   "bal": [
-    687500,
-    12623
-   ],
-   "shop": null,
-   "auction": null,
-   "unlock": "zhenxian",
-   "next": "xianjie",
-   "unlockBy": null,
-   "reward": {
-    "stones": 180000,
-    "mats": [
-     [
-      "m_xuantianteng",
-      1
-     ]
-    ],
-    "items": [
-     "sk_niling"
-    ]
-   }
-  },
-  {
-   "id": "xianjie",
-   "name": "飞升仙界",
-   "pos": "仙界·接引台",
-   "arc": "L",
-   "side": false,
-   "type": "story",
-   "startLevel": 420,
-   "endLevel": null,
-   "diff": null,
-   "bossAt": null,
-   "enemies": [],
-   "boss": null,
-   "bal": null,
-   "shop": null,
-   "auction": null,
-   "unlock": "fsjie",
-   "next": "linghuan",
-   "unlockBy": null,
-   "reward": {
-    "stones": 200000
-   }
-  },
-  {
-   "id": "linghuang",
-   "name": "灵皇大比",
-   "pos": "灵界·圣岛 擂场",
-   "arc": "K",
-   "side": true,
-   "type": "boss",
-   "startLevel": 200,
-   "endLevel": null,
-   "diff": 3.8,
-   "bossAt": 0,
-   "enemies": [
-    "zhengdao",
-    "moxiu2",
-    "dajinxiu"
-   ],
-   "boss": {
-    "kind": "mo",
-    "name": "灵将",
-    "hp": 80000,
-    "spd": 68,
-    "dmg": 125,
-    "r": 23,
-    "spr": "neimen",
-    "scale": 6.2
-   },
-   "bal": [
-    87100,
-    1967
-   ],
-   "shop": null,
-   "auction": null,
-   "unlock": null,
-   "next": null,
-   "unlockBy": "e_linghuang",
-   "reward": {
-    "stones": 45000,
-    "mats": [
-     [
-      "m_zhenlingxue",
-      1
-     ],
-     [
-      "m_zhenlinglin",
-      2
-     ]
-    ]
-   }
-  },
-  {
-   "id": "zhandacheng",
-   "name": "斩大乘",
-   "pos": "灵界·荒原",
-   "arc": "L",
-   "side": true,
-   "type": "boss",
-   "startLevel": 260,
-   "endLevel": null,
-   "diff": 4.2,
-   "bossAt": 0,
-   "enemies": [
-    "kui2",
-    "dajinxiu",
-    "moxiu2"
-   ],
-   "boss": {
-    "kind": "mo",
-    "name": "大乘修士",
-    "hp": 130000,
-    "spd": 74,
-    "dmg": 175,
-    "r": 25,
-    "spr": "mo",
-    "scale": 6.6
-   },
-   "bal": [
-    323000,
-    4433
-   ],
-   "shop": null,
-   "auction": null,
-   "unlock": null,
-   "next": "shengshi",
-   "unlockBy": "e_zhandacheng",
-   "reward": {
-    "stones": 80000,
-    "mats": [
-     [
-      "m_xuantianteng",
-      1
-     ],
-     [
-      "m_zhenlingxue",
-      2
-     ]
-    ]
-   }
-  },
-  {
-   "id": "shengshi",
-   "name": "圣岛使者再来",
-   "pos": "灵界·荒原",
-   "arc": "L",
-   "side": true,
-   "type": "story",
-   "startLevel": 260,
-   "endLevel": null,
-   "diff": null,
-   "bossAt": null,
-   "enemies": [],
-   "boss": null,
-   "bal": null,
-   "shop": null,
-   "auction": null,
-   "unlock": null,
-   "next": null,
-   "unlockBy": null,
-   "reward": {
-    "stones": 50000,
-    "mats": [
-     [
-      "m_zhenlingxue",
-      1
-     ]
-    ]
-   }
-  },
-  {
-   "id": "heihu",
-   "name": "黑葫城",
-   "pos": "魔界·黑葫城",
-   "arc": "L",
-   "side": true,
-   "type": "story",
-   "startLevel": 260,
-   "endLevel": null,
-   "diff": null,
-   "bossAt": null,
-   "enemies": [],
-   "boss": null,
-   "bal": null,
-   "shop": null,
-   "auction": null,
-   "unlock": null,
-   "next": null,
-   "unlockBy": "e_heihu",
-   "reward": {
-    "stones": 30000,
-    "mats": [
-     [
-      "m_xuantianteng",
-      1
-     ]
-    ]
-   }
-  },
-  {
-   "id": "baiguang",
-   "name": "白光界",
-   "pos": "魔界·白光界",
-   "arc": "L",
-   "side": true,
-   "type": "boss",
-   "startLevel": 260,
-   "endLevel": null,
-   "diff": 4.3,
-   "bossAt": 0,
-   "enemies": [
-    "gui2",
-    "guixiu",
-    "dajinxiu"
-   ],
-   "boss": {
-    "kind": "mo",
-    "name": "白光界·土皇钉",
-    "hp": 120000,
-    "spd": 72,
-    "dmg": 165,
-    "r": 24,
-    "spr": "guixiu",
-    "scale": 6.4
-   },
-   "bal": [
-    305600,
-    4433
-   ],
-   "shop": null,
-   "auction": null,
-   "unlock": null,
-   "next": null,
-   "unlockBy": "e_baiguang",
-   "reward": {
-    "stones": 85000,
-    "items": [
-     "t_tuhuangding"
-    ],
-    "mats": [
-     [
-      "m_xuantianteng",
-      1
-     ],
-     [
-      "m_zhenlingxue",
-      2
-     ]
-    ]
-   }
-  },
-  {
-   "id": "tianmo",
-   "name": "天魔契约",
-   "pos": "灵界·荒原",
-   "arc": "L",
-   "side": true,
-   "type": "story",
-   "startLevel": 330,
-   "endLevel": null,
-   "diff": null,
-   "bossAt": null,
-   "enemies": [],
-   "boss": null,
-   "bal": null,
-   "shop": null,
-   "auction": null,
-   "unlock": null,
-   "next": null,
-   "unlockBy": "e_tianmo",
-   "reward": {
-    "stones": 90000,
+    "stones": 200000,
     "mats": [
      [
       "m_zhenlingxue",
@@ -6924,81 +7007,74 @@
    }
   },
   {
-   "id": "yuyang",
-   "name": "虞阳城",
-   "pos": "灵界·天元境 虞阳城",
-   "arc": "I",
-   "side": true,
-   "type": "market",
-   "startLevel": 132,
+   "id": "fsjie",
+   "name": "飞升之劫",
+   "pos": "灵界·荒原 劫云下",
+   "arc": "L",
+   "side": false,
+   "type": "boss",
+   "startLevel": 420,
+   "endLevel": null,
+   "diff": 4.8,
+   "bossAt": 0,
+   "enemies": [
+    "gui2",
+    "moxiu2",
+    "guixiu"
+   ],
+   "boss": {
+    "kind": "mo",
+    "name": "天外魔君·化身",
+    "hp": 240000,
+    "spd": 86,
+    "dmg": 260,
+    "r": 27,
+    "spr": "mo",
+    "scale": 7
+   },
+   "bal": [
+    687500,
+    12623
+   ],
+   "shop": null,
+   "auction": null,
+   "unlock": "renzu",
+   "next": "xianjie",
+   "unlockBy": null,
+   "reward": {
+    "stones": 180000,
+    "mats": [
+     [
+      "m_xuantianteng",
+      1
+     ]
+    ],
+    "items": [
+     "sk_niling"
+    ]
+   }
+  },
+  {
+   "id": "xianjie",
+   "name": "飞升仙界",
+   "pos": "仙界·接引台",
+   "arc": "L",
+   "side": false,
+   "type": "story",
+   "startLevel": 420,
    "endLevel": null,
    "diff": null,
    "bossAt": null,
    "enemies": [],
    "boss": null,
    "bal": null,
-   "shop": [
-    "m_banyao",
-    "m_yaodan",
-    "m_zhenlinglin",
-    "m_zhenlingxue",
-    "sk_xueying"
-   ],
-   "auction": null,
-   "unlock": "anyuan",
-   "next": "yuyang_dou",
-   "unlockBy": null,
-   "reward": {
-    "stones": 0
-   }
-  },
-  {
-   "id": "yuyang_dou",
-   "name": "虞阳城·城斗场",
-   "pos": "灵界·虞阳城 斗场",
-   "arc": "I",
-   "side": true,
-   "type": "boss",
-   "startLevel": 132,
-   "endLevel": null,
-   "diff": 3.6,
-   "bossAt": 0,
-   "enemies": [
-    "yaoshou2",
-    "kui2",
-    "moxiu2"
-   ],
-   "boss": {
-    "kind": "mo",
-    "name": "虞阳城·妖修",
-    "hp": 75000,
-    "spd": 66,
-    "dmg": 120,
-    "r": 22,
-    "spr": "mo",
-    "scale": 6
-   },
-   "bal": [
-    75700,
-    657
-   ],
    "shop": null,
    "auction": null,
-   "unlock": null,
-   "next": null,
+   "unlock": "fsjie",
+   "next": "linghuan",
    "unlockBy": null,
    "reward": {
-    "stones": 50000,
-    "mats": [
-     [
-      "m_banyao",
-      2
-     ],
-     [
-      "m_yaodan",
-      1
-     ]
-    ]
+    "stones": 200000
    }
   },
   {
@@ -7071,7 +7147,7 @@
    ],
    "boss": {
     "kind": "mo",
-    "name": "白石真人",
+    "name": "白胖僧人",
     "hp": 62000,
     "spd": 68,
     "dmg": 230,
@@ -7101,7 +7177,8 @@
      ]
     ],
     "items": [
-     "sk_niandan"
+     "sk_niandan",
+     "sk_xiaobeidou"
     ]
    }
   },
@@ -7151,7 +7228,7 @@
     "lh_xiongshou"
    ],
    "boss": {
-    "kind": "mo",
+    "kind": "ghost",
     "name": "百目天鬼",
     "hp": 88000,
     "spd": 74,
@@ -7351,7 +7428,10 @@
    "diff": 5.2,
    "bossAt": 0,
    "enemies": [
-    "yj_guhai"
+    "yj_guhai",
+    "x5_guibing",
+    "xj_shimei",
+    "xj_yizhou"
    ],
    "boss": {
     "kind": "beast",
@@ -7475,10 +7555,12 @@
    "bossAt": 60,
    "enemies": [
     "jy_younu",
-    "jy_xiushi"
+    "jy_xiushi",
+    "xj_yizhou",
+    "x5_guibing"
    ],
    "boss": {
-    "kind": "mo",
+    "kind": "ghost",
     "name": "鬼木",
     "hp": 440000,
     "spd": 92,
@@ -7575,7 +7657,8 @@
    "reward": {
     "stones": 0,
     "items": [
-     "t_taifeidumu"
+     "t_taifeidumu",
+     "sk_xuanming"
     ]
    }
   },
@@ -7601,7 +7684,8 @@
    "reward": {
     "stones": 460000,
     "items": [
-     "t_xingqidun"
+     "t_xingqidun",
+     "sk_yuhua"
     ],
     "mats": [
      [
@@ -7632,7 +7716,7 @@
     "xj_linv"
    ],
    "boss": {
-    "kind": "mo",
+    "kind": "beast",
     "name": "血池·鳞犼像",
     "hp": 420000,
     "spd": 94,
@@ -7694,6 +7778,9 @@
       "m_shijian",
       4
      ]
+    ],
+    "items": [
+     "sk_dazhoutian"
     ]
    }
   },
@@ -7796,7 +7883,7 @@
     "x5_guiwu"
    ],
    "boss": {
-    "kind": "mo",
+    "kind": "ghost",
     "name": "大罗鬼王",
     "hp": 620000,
     "spd": 100,
@@ -7825,6 +7912,9 @@
       "m_shijian",
       5
      ]
+    ],
+    "items": [
+     "sk_shennianqiu"
     ]
    }
   },
@@ -7945,7 +8035,8 @@
    "reward": {
     "stones": 0,
     "items": [
-     "t_youmingguizhua"
+     "t_youmingguizhua",
+     "sk_dutian"
     ]
    }
   },
@@ -7966,7 +8057,7 @@
     "x4_yingwei"
    ],
    "boss": {
-    "kind": "mo",
+    "kind": "ghost",
     "name": "鬼灵子",
     "hp": 880000,
     "spd": 106,
@@ -7987,7 +8078,8 @@
    "reward": {
     "stones": 1300000,
     "items": [
-     "t_yanluozhiding"
+     "t_yanluozhiding",
+     "sk_wulei"
     ],
     "mats": [
      [
@@ -8047,6 +8139,9 @@
       "m_shijian",
       10
      ]
+    ],
+    "items": [
+     "sk_buxiu"
     ]
    }
   },
@@ -8080,6 +8175,9 @@
       "m_shijian",
       10
      ]
+    ],
+    "items": [
+     "sk_zhuanling"
     ]
    }
   },
@@ -8100,7 +8198,7 @@
     "x5_huanghun"
    ],
    "boss": {
-    "kind": "mo",
+    "kind": "ghost",
     "name": "骨皇",
     "hp": 1150000,
     "spd": 110,
@@ -8129,6 +8227,9 @@
       "m_shijian",
       12
      ]
+    ],
+    "items": [
+     "sk_tongtian"
     ]
    }
   },
@@ -8212,7 +8313,8 @@
    "enemies": [
     "x5_huanghun",
     "x5_guibing",
-    "x4_daobing"
+    "x4_daobing",
+    "x4_tianyin"
    ],
    "boss": {
     "kind": "mo",
@@ -8244,6 +8346,9 @@
       "m_shijian",
       16
      ]
+    ],
+    "items": [
+     "sk_dalijingang"
     ]
    }
   },
@@ -8326,6 +8431,9 @@
       "m_shijian",
       20
      ]
+    ],
+    "items": [
+     "sk_mieshi"
     ]
    }
   },
@@ -8349,7 +8457,10 @@
    "next": null,
    "unlockBy": null,
    "reward": {
-    "stones": 0
+    "stones": 0,
+    "items": [
+     "sk_wujiemie"
+    ]
    }
   }
  ],
@@ -8384,11 +8495,11 @@
    "reward": {
     "stones": 40
    },
-   "n": 7
+   "n": 8
   },
   {
    "id": "e_tie",
-   "name": "张铁的铁匠棚",
+   "name": "张铁的练功石",
    "map": "houshan",
    "unlock": "zhangtie",
    "cond": {
@@ -8468,11 +8579,11 @@
    "reward": {
     "stones": 20
    },
-   "n": 7
+   "n": 9
   },
   {
    "id": "e_yaotong",
-   "name": "药园弟子",
+   "name": "来取药的外门弟子",
    "map": "yaoyuan",
    "unlock": "yaopu",
    "cond": {
@@ -8482,7 +8593,7 @@
    "reward": {
     "stones": 30
    },
-   "n": 6
+   "n": 7
   },
   {
    "id": "e_luxiong",
@@ -8499,11 +8610,11 @@
    "reward": {
     "stones": 0
    },
-   "n": 8
+   "n": 11
   },
   {
    "id": "e_shang",
-   "name": "受伤的守园弟子",
+   "name": "受伤的外门弟子",
    "map": "yaoyuan",
    "unlock": null,
    "cond": null,
@@ -8516,7 +8627,7 @@
   },
   {
    "id": "e_moxiu",
-   "name": "重伤的魔修",
+   "name": "重伤的七派弟子",
    "map": "xuese",
    "unlock": "xuechi",
    "cond": null,
@@ -8643,7 +8754,7 @@
      ]
     ]
    },
-   "n": 8
+   "n": 12
   },
   {
    "id": "e_liuqi",
@@ -8680,7 +8791,7 @@
    "reward": {
     "stones": 0
    },
-   "n": 7
+   "n": 10
   },
   {
    "id": "e_liujing",
@@ -8701,7 +8812,7 @@
   },
   {
    "id": "e_captain",
-   "name": "正道修士 队长",
+   "name": "掩月宗 宣乐",
    "map": "yanjia",
    "unlock": "shiku",
    "cond": {
@@ -8793,11 +8904,11 @@
    "reward": {
     "stones": 200
    },
-   "n": 6
+   "n": 7
   },
   {
    "id": "e_huixiang",
-   "name": "越国来的散修",
+   "name": "镜州的儒生",
    "map": "sanjian",
    "unlock": "huixiang",
    "cond": {
@@ -8810,7 +8921,7 @@
    "reward": {
     "stones": 0
    },
-   "n": 5
+   "n": 9
   },
   {
    "id": "e_zijian",
@@ -8827,7 +8938,7 @@
    "reward": {
     "stones": 300
    },
-   "n": 7
+   "n": 8
   },
   {
    "id": "e_linghuang",
@@ -8841,7 +8952,7 @@
    "reward": {
     "stones": 500
    },
-   "n": 6
+   "n": 8
   },
   {
    "id": "e_zhandacheng",
@@ -8858,11 +8969,11 @@
    "reward": {
     "stones": 0
    },
-   "n": 4
+   "n": 5
   },
   {
    "id": "e_heihu",
-   "name": "魔界商队",
+   "name": "乱云山的采晶客",
    "map": "xiaoling",
    "unlock": "heihu",
    "cond": {
@@ -8875,7 +8986,7 @@
    "reward": {
     "stones": 300
    },
-   "n": 4
+   "n": 6
   },
   {
    "id": "e_baiguang",
@@ -8892,11 +9003,11 @@
    "reward": {
     "stones": 0
    },
-   "n": 3
+   "n": 4
   },
   {
    "id": "e_yuyang",
-   "name": "妖族商客",
+   "name": "跑商的老客",
    "map": "liangzu",
    "unlock": "yuyang",
    "cond": {
@@ -8906,7 +9017,7 @@
    "reward": {
     "stones": 300
    },
-   "n": 4
+   "n": 6
   },
   {
    "id": "e_tianmo",
@@ -8940,7 +9051,7 @@
    "reward": {
     "stones": 0
    },
-   "n": 5
+   "n": 7
   }
  ],
  "brk": [
@@ -8966,6 +9077,10 @@
     [
      "m_tianling",
      3
+    ],
+    [
+     "m_qianlingyao",
+     1
     ]
    ],
    "stones": 300,
@@ -9197,8 +9312,8 @@
    "needs": [],
    "story": [
     {
-     "id": "jiujie",
-     "name": "灵界·九劫现"
+     "id": "renzu",
+     "name": "真龙之岛·人族之变"
     }
    ],
    "chance": {
@@ -9206,53 +9321,26 @@
    }
   },
   {
-   "lv": 640,
-   "from": "大罗期",
-   "realm": "道祖",
+   "lv": 460,
+   "from": "真仙期",
+   "realm": "金仙",
    "items": [],
    "mats": [
     [
      "m_xianyuanshi",
-     30
+     6
     ],
     [
-     "m_shijian",
-     16
+     "m_xuanhuang",
+     3
     ]
    ],
-   "stones": 2400000,
+   "stones": 260000,
    "needs": [],
    "story": [
     {
-     "id": "shifang",
-     "name": "十方万仙阵"
-    }
-   ],
-   "chance": {
-    "min": 1
-   }
-  },
-  {
-   "lv": 580,
-   "from": "太乙期",
-   "realm": "大罗",
-   "items": [],
-   "mats": [
-    [
-     "m_xianyuanshi",
-     18
-    ],
-    [
-     "m_shijian",
-     8
-    ]
-   ],
-   "stones": 980000,
-   "needs": [],
-   "story": [
-    {
-     "id": "suidian",
-     "name": "仙界·岁月殿"
+     "id": "poxu",
+     "name": "灵寰界·破碎虚空"
     }
    ],
    "chance": {
@@ -9287,26 +9375,53 @@
    }
   },
   {
-   "lv": 460,
-   "from": "真仙期",
-   "realm": "金仙",
+   "lv": 580,
+   "from": "太乙期",
+   "realm": "大罗",
    "items": [],
    "mats": [
     [
      "m_xianyuanshi",
-     6
+     18
     ],
     [
-     "m_xuanhuang",
-     3
+     "m_shijian",
+     8
     ]
    ],
-   "stones": 260000,
+   "stones": 980000,
    "needs": [],
    "story": [
     {
-     "id": "poxu",
-     "name": "灵寰界·破碎虚空"
+     "id": "suidian",
+     "name": "仙界·岁月殿"
+    }
+   ],
+   "chance": {
+    "min": 1
+   }
+  },
+  {
+   "lv": 640,
+   "from": "大罗期",
+   "realm": "道祖",
+   "items": [],
+   "mats": [
+    [
+     "m_xianyuanshi",
+     30
+    ],
+    [
+     "m_shijian",
+     16
+    ]
+   ],
+   "stones": 2400000,
+   "needs": [],
+   "story": [
+    {
+     "id": "shifang",
+     "name": "十方万仙阵"
     }
    ],
    "chance": {
@@ -9434,8 +9549,8 @@
    "name": "啼魂兽",
    "dmg": 0.5,
    "rate": 1,
-   "from": "阴冥之地",
-   "desc": "阴冥之地捡的小兽，叫声能震散阴魂。"
+   "from": "乱星海·元瑶相赠",
+   "desc": "元瑶在乱星海所赠的小兽，叫声能震散阴魂。"
   },
   {
    "id": "p_shijin",
@@ -9450,7 +9565,7 @@
    "name": "六翼霜蚣",
    "dmg": 0.62,
    "rate": 1.1,
-   "from": "落云宗",
+   "from": "御灵宗·柳玉处得虫卵",
    "desc": "背生六翼的霜蚣，飞过之处结霜。"
   },
   {
@@ -9474,8 +9589,8 @@
    "name": "冰凤",
    "dmg": 1,
    "rate": 1.2,
-   "from": "小极宫",
-   "desc": "十级冰凤，性子傲。肯跟着，是因为打不过。"
+   "from": "小极宫·灵界结伴",
+   "desc": "十级冰凤，性子傲。小极宫时为敌，后于灵界互下禁制、结伴而行。"
   },
   {
    "id": "p_xueyu",
@@ -9558,7 +9673,7 @@
    "perLv": 3,
    "cd": 0.85,
    "main": true,
-   "desc": "以神念御物，一道青光直取最近的敌人。与御风诀、定神符同属长春功所含的三门基础法术，韩立起步就靠它"
+   "desc": "以神念御物，一道剑光直取最近的敌人；同一缕神念也顺手把四周的灵物摄来，修得越深，神念所及越广。与火弹术、定神符、御风诀、天眼术同属长春功所附五门基础法术（V1C67），韩立起步就靠它"
   },
   {
    "id": "fire",
@@ -9570,7 +9685,7 @@
    "perLv": 6,
    "cd": 1.5,
    "main": false,
-   "desc": "长春功所含的基础法术：弹出一团红火球，直直打出去。韩立最早会的攻击手段"
+   "desc": "长春功所附五门基础法术之一（V1C67）：弹出一团红火球，以法力催射出去，几乎无物不燃。韩立最早会的攻击手段，还试过只施法一半、把小火球握在掌心当兵器使（V1C75）"
   },
   {
    "id": "orb",
@@ -9581,7 +9696,7 @@
    "base": 6,
    "perLv": 3,
    "main": false,
-   "desc": "金光上人那门护体金光：一层金罩绕身流转，本是护体，近身者也要挨一记。韩立夺来改成了自己的"
+   "desc": "金光上人一张黄符拍在身上所化的护体金光：寸许金芒厚如盔甲，罩得风雨不透（V1C88）。韩立观其符光后依样习得，金罩绕身，近身者也要挨一记"
   },
   {
    "id": "nova",
@@ -9592,7 +9707,7 @@
    "base": 10,
    "perLv": 5,
    "main": false,
-   "desc": "定神符一抖，金色符光炸开，近身者心神一荡。长春功中所含的安神破幻之符"
+   "desc": "定神符一抖，金色符光炸开，近身者被符光罩住、身形一滞（V1C54/57：符贴额头，人便浑身发软、无法动弹分毫）。须黄纸朱砂绘成法符才能施展，长春功所附五门基础法术之一"
   },
   {
    "id": "frost",
@@ -9603,7 +9718,7 @@
    "base": 2,
    "perLv": 1,
    "main": false,
-   "desc": "长春功所含冰冻术：身周五丈寒气凝结，踏入者行动迟滞"
+   "desc": "太南小会所得八门法术之一（V2C138–139）：地域性法术，法力所及、有水之处尽凝成冰，踏入者行动迟滞"
   },
   {
    "id": "changchun",
@@ -9615,7 +9730,7 @@
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "墨大夫传授的引气吐纳根基，韩立炼气期的根本功法。缓缓回血，修为略进"
+   "desc": "墨大夫传授的引气吐纳根基（V1C30），韩立炼气期的根本功法。缓缓回血，修为略进"
   },
   {
    "id": "swift",
@@ -9627,7 +9742,7 @@
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "血色禁地所得身法真传，步法如烟，移速大增"
+   "desc": "墨大夫遗下的《眨眼剑谱》所载秘技（V1C40–43）：见缝插针，短距离内以体力换极速，狭小处最奇妙；不耗法力，步法如烟"
   },
   {
    "id": "haste",
@@ -9639,7 +9754,7 @@
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "长春功所含的三门基础法术之一：御风而行，法力不竭则身不停，长途赶路最省力。韩立起步就靠它"
+   "desc": "长春功所附五门基础法术之一（V1C67）：御风而行，法力不竭则身不停，长途赶路最省力。韩立起步就靠它"
   },
   {
    "id": "qingyuan",
@@ -9651,7 +9766,7 @@
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "青元子创立的剑道根本，韩立筑基后期补全。御剑更利、出手更疾，是刻在他一辈子里的剑法"
+   "desc": "青元子所创的剑道功法，原为玄剑门镇派绝学，黄枫谷仅存残本九层（V3C217）；韩立筑基后期补全。御剑更利、出手更疾，是刻在他一辈子里的剑法"
   },
   {
    "id": "dayan",
@@ -9663,7 +9778,7 @@
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "元神培炼之法，前四层。神识大增，出手更狠"
+   "desc": "千竹教开派祖师所创（V3C232）：专强神识、修分神之术，正本前四层。神识大增，出手更狠"
   },
   {
    "id": "jianfen",
@@ -9671,82 +9786,82 @@
    "minLv": 56,
    "max": 6,
    "type": "ranged",
-   "base": 6,
-   "perLv": 2.5,
+   "base": 0.6,
+   "perLv": 1.34,
    "cd": 1.5,
    "main": false,
-   "desc": "青元剑诀第三层神通：一剑化数影，同出同归。剑影初成不过本体十之一二，修到九层才有三分之一，影多而每影皆轻"
+   "desc": "青元剑诀后三层大成的神通（V3C217）：借飞剑剑光另幻出一道剑影，与本体同出同归；剑影初成只有本体十分之一威能，修到九层才有三分之一，第七层起每升一层多炼一道"
   },
   {
    "id": "shayao",
    "name": "煞妖诀",
-   "minLv": 56,
+   "minLv": 38,
    "max": 6,
    "type": "aura",
    "base": 8,
    "perLv": 4,
    "main": false,
-   "desc": "玄阴经里炼煞气为攻杀的一路：煞气绕身，触者即伤。修得越深，环越宽"
+   "desc": "黑煞教四大血侍所修的魔功（V3C330），与玄阴经一脉相通：炼煞气为攻杀，煞气绕身，触者即伤；修得越深，绕身煞团越密"
   },
   {
    "id": "xueling",
    "name": "血灵钻",
-   "minLv": 60,
+   "minLv": 38,
    "max": 6,
    "type": "ranged",
    "base": 26,
    "perLv": 10,
    "cd": 2.4,
    "main": false,
-   "desc": "煞丹术体系的杀招：精血凝成一枚钻，指劲打出，专破护体灵光"
+   "desc": "把体内真元慢慢凝练压缩数十倍、暗藏体内，出其不意时一次性打出（V3C326）；离体凝成血色尖锥，专破护体灵光"
   },
   {
    "id": "mingwang",
    "name": "明王诀",
-   "minLv": 64,
+   "minLv": 82,
    "max": 5,
    "type": "passive",
    "base": null,
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "佛门炼体之法，借煞气淬身、化煞不伤神。痛是真痛，扛过去肉身就是一重法宝"
+   "desc": "大晋佛宗冯家先祖玉简所载的佛门护法功法（V6C915）：借煞气淬身、化煞不伤神。痛是真痛，扛过去肉身就是一重法宝"
   },
   {
    "id": "jifeng",
    "name": "疾风九变",
-   "minLv": 60,
+   "minLv": 76,
    "max": 5,
    "type": "passive",
    "base": null,
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "妖族禽修的身法：九转之间身形如风，配风雷翅可再快一线"
+   "desc": "兽皮书所载的妖族禽修身法（V5C605/V7C1195）：身法九转、动如风，本须天生双翅与妖躯；韩立以明王诀炼体、借风雷翅才改修成功"
   },
   {
    "id": "xuelian",
    "name": "血炼神光",
-   "minLv": 56,
+   "minLv": 38,
    "max": 6,
    "type": "ranged",
    "base": 18,
    "perLv": 7,
    "cd": 1.8,
    "main": false,
-   "desc": "越皇所修的血炼之法：一道血光打出去，沾者精血被夺，三成五化回己身"
+   "desc": "越皇所修的血道魔功（V3C330），与玄阴经一脉相通；韩立令曲魂修之：一道血光打出去，沾者精血被夺，三成五化回己身"
   },
   {
    "id": "sanyan",
    "name": "三焰扇",
-   "minLv": 56,
+   "minLv": 82,
    "max": 6,
    "type": "ranged_aoe",
    "base": 11,
    "perLv": 4,
    "cd": 2.6,
    "main": false,
-   "desc": "虚天殿所得古宝扇形仿法，三色火扇一扇到底，正面一片都过不去"
+   "desc": "大晋所得七焰扇炼制玉简，大衍神君把八十一种材料减为三十一种仿成此扇（V6C822/861）：扇面金银红三色，一扇扇出三色火凤（V6C991）"
   },
   {
    "id": "fenglei",
@@ -9758,18 +9873,18 @@
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "乱星海炼器所得飞行翼，背生双翼，闪转腾挪都快人一线"
+   "desc": "风希所炼的通灵之翅（V4C545），韩立趁其未成夺走：背生双翼，闪转腾挪都快人一线"
   },
   {
    "id": "tongbao",
    "name": "洞漩金光",
-   "minLv": 56,
+   "minLv": 150,
    "max": 6,
    "type": "aura",
    "base": 14,
    "perLv": 6,
    "main": false,
-   "desc": "梵圣金身的神通：掌中一团金色漩涡，四周空气一紧，遁光都动不得。被吸住的，多半出不来"
+   "desc": "梵圣金身的大神通（V9C1738/V9C1739）：一颗头颅低喝一声，金光卷成漩涡，合体修士被吸住也难逃；金身全力施为，连空间光阵都挡不住"
   },
   {
    "id": "dageng",
@@ -9781,7 +9896,7 @@
    "perLv": 8,
    "cd": 2.2,
    "main": false,
-   "desc": "庚精入剑，青竹蜂云剑为骨：一阵五道剑气齐出，元婴期的主杀招"
+   "desc": "青元剑诀的剑阵神通（V5C759）：以庚精淬炼青竹蜂云剑，剑阵一成，漫天剑光齐出，元婴期的主杀招"
   },
   {
    "id": "tiandu",
@@ -9792,19 +9907,19 @@
    "base": 22,
    "perLv": 9,
    "main": false,
-   "desc": "魔道尸火，焚的是魂不是身。一团绿黑阴火落下去，方圆十丈自燃"
+   "desc": "极阴祖师所修的魔道尸火（V4C406/519）：一团漆黑如墨的火球脱手化作乌虹，中者腾地烧成黑焰、形神俱灭；须以玄阴大法为基础、元婴期以上方能修习"
   },
   {
    "id": "cuigu",
    "name": "淬骨诀",
-   "minLv": 82,
+   "minLv": 110,
    "max": 5,
    "type": "passive",
    "base": null,
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "金蛟王身上夺来的炼体法：把骨头当法宝淬，淬成了，单臂举万斤"
+   "desc": "金蛟王储物袋中所得的法诀（V7C1256）：把浑身骨骼当法宝一般培炼，肉身随之强横；配龙鳞果同修，进境一日千里（V7C1263）"
   },
   {
    "id": "tuotian",
@@ -9816,7 +9931,7 @@
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "乱星海的防御魔功：覆一层金鳞在皮肉下，寻常法宝打上去只留一道白痕"
+   "desc": "蛮胡子所修的魔道炼体功法（V4C457）：浑身生出铜钱大的金色鳞片、金光如球，硬抗寻常法宝，狭窄处最占便宜"
   },
   {
    "id": "xueying",
@@ -9828,7 +9943,7 @@
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "燃精血换一线生机：一遁百里，回头时只剩一道血影"
+   "desc": "兽皮书上所载的妖族秘术（V5C605）：燃精血、借双翅之力一遁百里；无翅之人强行施展连身形都稳不住"
   },
   {
    "id": "dayan2",
@@ -9840,7 +9955,7 @@
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "大衍神君亲手补全的那半卷。神识通天，看一眼就能想明白对方下一招往哪去"
+   "desc": "大衍神君补全的后半部（V6C945）。神识通天，看一眼就能想明白对方下一招往哪去"
   },
   {
    "id": "leishen",
@@ -9852,7 +9967,7 @@
    "perLv": 6,
    "cd": 2.4,
    "main": false,
-   "desc": "韩立专修克制魔功的神雷，以金雷竹为引，自天劈落。魔道见此雷，先矮三分"
+   "desc": "青竹蜂云剑以万年金雷竹炼成，剑身自蕴淡金色雷弧（V4C426/444）；一催剑诀，雷弧离剑而出，专克魔道鬼物——魔道见此雷，先矮三分"
   },
   {
    "id": "qinxian",
@@ -9863,125 +9978,125 @@
    "base": 26,
    "perLv": 9,
    "main": false,
-   "desc": "大衍诀演出的神识杀招：一道神念凝成尖刺扎进识海，荡开的余波远近皆受"
+   "desc": "大衍诀的神识杀招（V6C947/V7C1233）：一道神念凝成尖刺直扎识海，中者脑中剧痛、神念失控，远近皆受余波"
   },
   {
    "id": "shishen",
    "name": "失神刺",
-   "minLv": 102,
+   "minLv": 82,
    "max": 7,
    "type": "ranged",
    "base": 9,
    "perLv": 4,
    "cd": 2.6,
    "main": false,
-   "desc": "参照惊神刺自创的简化版：一缕神念扎进识海，人不伤，神先懵。一击之后自己也头晕，再无力补第二下"
+   "desc": "参照惊神刺自创的简化版（V6C1046）：一缕神念扎进识海，人不伤，神先懵。一击之后自己也头晕，再无力补第二下"
   },
   {
    "id": "huashen",
    "name": "身外化身",
-   "minLv": 110,
+   "minLv": 82,
    "max": 5,
    "type": "passive",
    "base": null,
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "玄阴经里的分神之法：以曲魂养出一具化身，替你出手。它打它的，你打你的"
+   "desc": "得自越皇灰白玉简的分神秘术（V4C373）：割一缕分神寄于躯体，养出一具化身替你出手；筑基之后方可修"
   },
   {
    "id": "jzhen",
    "name": "青蟠剑阵",
-   "minLv": 112,
+   "minLv": 200,
    "max": 7,
    "type": "aura",
    "base": 12,
    "perLv": 5,
    "main": false,
-   "desc": "青蟠剑阵成了：四柄飞剑绕身不急不缓，进圈的就挨剑。剑阵一圆，人便是一处绝地"
+   "desc": "青元剑诀最后一种剑阵（V10C1755）：以重炼过的飞剑布阵，飞剑绕身、此起彼伏，进圈的就挨剑；韩立还把念剑诀的一点领悟融了进去"
   },
   {
    "id": "heisha",
    "name": "黑煞修罗功",
-   "minLv": 102,
+   "minLv": 38,
    "max": 7,
    "type": "ranged_aoe",
    "base": 20,
    "perLv": 8,
    "main": false,
-   "desc": "玄阴经里的修罗一路：一身黑煞鼓到极处炸开，三尺之内尽成血雾"
+   "desc": "黑煞教小王子的魔功（V3C299/330）：修炼须入血牢，急功求进便会惹来反噬——发作起来，连教中长辈也只叫他先停功、巩固根基"
   },
   {
    "id": "jinshen",
    "name": "禁神术",
-   "minLv": 112,
+   "minLv": 82,
    "max": 7,
    "type": "ranged",
    "base": 10,
    "perLv": 4,
    "cd": 3.2,
    "main": false,
-   "desc": "锁神而非伤身：一道禁制扣住对方神识，人还站着，念头动不了"
+   "desc": "天星双圣严禁外传的秘术（V4C406/V5C644）：一道禁制扣在神识上，锁神不伤身；人还站着，念头动不了"
   },
   {
    "id": "lihun",
    "name": "离魂术",
-   "minLv": 102,
+   "minLv": 82,
    "max": 6,
    "type": "ranged",
    "base": 11,
    "perLv": 5,
    "cd": 2.2,
    "main": false,
-   "desc": "阴术之一：把魂往外勾一把，对方愣神的工夫，够你走完一招"
+   "desc": "玄阴经所载的阴术（V5C793）：把对方神魂一点一点往外勾散，人还站着，神已钝了"
   },
   {
    "id": "mengyin",
    "name": "梦引术",
-   "minLv": 110,
+   "minLv": 82,
    "max": 6,
    "type": "ranged",
    "base": 7,
    "perLv": 3,
    "cd": 2,
    "main": false,
-   "desc": "玄阴经所载的秘功：一缕引梦之气渡过去，把对方这一段记忆悄悄抹了。人还醒着，却忘了刚才要做什么"
+   "desc": "玄阴经所载的秘功（V5C657）：施术时脸上青气一闪，一缕引梦之气渡过去，把对方这一段记忆封印、篡改"
   },
   {
    "id": "huanxing",
    "name": "换形诀",
-   "minLv": 112,
+   "minLv": 82,
    "max": 5,
    "type": "passive",
    "base": null,
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "换一副皮相行走：气息身形都能改。只是术一施开，一身法力只动得七成"
+   "desc": "玄阴经秘术（V4C534）：拉长缩短身体各部、改变肌肤颜色，顶级的改头换面之术；只是术一施开，一身法力只动得七成"
   },
   {
    "id": "fansheng",
    "name": "梵圣真魔功",
-   "minLv": 112,
+   "minLv": 150,
    "max": 6,
    "type": "passive",
    "base": null,
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "明王诀走到尽头的模样：佛魔同体，肉身与法力一起压进骨头里"
+   "desc": "明王诀、托天魔功、百脉炼宝诀三部合称（V8C1351）：佛魔同体、法体双修，肉身与法力一起压进骨头里"
   },
   {
    "id": "shadan",
    "name": "煞丹术",
-   "minLv": 112,
+   "minLv": 38,
    "max": 5,
    "type": "passive",
    "base": null,
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "以煞凝丹的备用法门：正路走不通时，拿一身煞气硬压出一颗丹来"
+   "desc": "玄阴经里以煞凝丹的秘术（V3C330）：正路走不通时，拿一身煞气硬压出一颗丹来，只有三成把握"
   },
   {
    "id": "yuanci",
@@ -9992,19 +10107,19 @@
    "base": 10,
    "perLv": 8,
    "main": false,
-   "desc": "元磁山炼化之后的重力神光，破化神的门。场中人动不了，还得一直挨"
+   "desc": "凌玉灵以元磁神光口诀与元磁山相换（V7C1210）：借元磁山修炼，大成后神光转为灰色，专克五行之宝、五行之术（V7C1263）"
   },
   {
    "id": "wuzi",
    "name": "五子同心魔",
-   "minLv": 102,
+   "minLv": 82,
    "max": 7,
    "type": "passive",
    "base": null,
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "昆吾山所得子母魔头操控法，五魔分神助战，出手更毒"
+   "desc": "阴罗宗乾老魔的五具化身魔子（V6C1002），从乾老魔储物袋中所得黑色玉简上的无名魔经载其修炼之法（V6C1078）：五魔同心，各具元婴初期修为，联手可敌元婴后期"
   },
   {
    "id": "xuanyin",
@@ -10016,31 +10131,78 @@
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "乱星海顶级魔道功法，玄骨、极阴一脉所修。出手更狠、护体更厚；煞妖诀、血炼神光、天都尸火皆由此经而出"
+   "desc": "乱星海顶级魔道功法（V4C519）：玄阴大法一脉的根本，换形诀、梦引术、离魂术等秘术皆载于此经。出手更狠、护体更厚"
   },
   {
    "id": "pojie",
    "name": "破界符",
-   "minLv": 112,
+   "minLv": 82,
    "max": 7,
    "type": "passive",
    "base": null,
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "玲珑所留的飞升之凭，空间之力加身。握着它，才知道什么叫界外还有界"
+   "desc": "玲珑临行所赠的破界符（V6C1120）：能破开空间障壁，黄光一闪、困境自解；握着它，才知道什么叫界外还有界"
+  },
+  {
+   "id": "tianyan",
+   "name": "天眼术",
+   "minLv": 7,
+   "max": 5,
+   "type": "passive",
+   "base": null,
+   "perLv": null,
+   "cd": null,
+   "main": false,
+   "desc": "长春功所附五门基础法术之一（V1C67）：往双目上一施，便能看见修士身上的法力灵光，对方深浅一眼可辨；法力相差悬殊时，一望之下还能震得对方心神失守（V1C96/V3C259）。看得清，出手才准"
+  },
+  {
+   "id": "hutijian",
+   "name": "护体剑盾",
+   "minLv": 42,
+   "max": 6,
+   "type": "aura",
+   "base": 10,
+   "perLv": 4,
+   "main": false,
+   "desc": "青元剑诀中三层修成的神通（V3C216–217）：飞剑不必放出，剑气先在身周凝成一面剑盾，防御力堪比初级中阶防御法术，更带剑芒反击——谁敢碰这层盾，剑盾便自行放出一道剑芒（V4C438）"
+  },
+  {
+   "id": "yinmo",
+   "name": "阴魔斩",
+   "minLv": 82,
+   "max": 6,
+   "type": "ranged",
+   "base": 55,
+   "perLv": 20,
+   "cd": 3.6,
+   "main": false,
+   "desc": "玄阴经上挑出来修炼的秘术（V4C573）：与血灵钻异曲同工，把体内一部分精元炼成威力奇大的存在，临阵才一次性放出，无坚不摧；炼到至深可划破空间。韩立也只凝炼了一小片，用一次少一次"
+  },
+  {
+   "id": "xuanmu",
+   "name": "玄牡化婴大法",
+   "minLv": 82,
+   "max": 5,
+   "type": "passive",
+   "base": null,
+   "perLv": null,
+   "cd": null,
+   "main": false,
+   "desc": "辛如音临终所留玉简上记的魔道秘功（V5C657/671）：与一气化三清相类的分神养婴之术，可借一缕分神另育第二元婴；韩立参悟多年，直到灵界才真正修成（V7C1186）"
   },
   {
    "id": "sanzhong",
    "name": "三转重元功",
-   "minLv": 50,
+   "minLv": 42,
    "max": 3,
    "type": "passive",
    "base": null,
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "散功重修三次，每转一回境界更厚。结丹可选前置，转满三次再结丹，成色自不相同。"
+   "desc": "青元剑诀所附的辅助功法（V3C241）：修到剑诀六层便散功重修、压缩真元，三转之后再结丹，瓶颈大减——原著也只敢说有半数把握。结丹可选前置，成色自不相同。"
   },
   {
    "id": "baimai",
@@ -10052,7 +10214,7 @@
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "百脉炼宝诀：把经脉、筋骨当法宝一件件炼过去。炼成的不是法术，是身子本身"
+   "desc": "百脉炼宝诀（V8C1351）：金阙玉书所载的炼体秘法，把法宝一件件炼进骨骼经脉、与肉身合而为一（V9C1415 元磁神山、五子同心魔都由双掌承载）。炼成的不是法术，是身子本身"
   },
   {
    "id": "jingzhe",
@@ -10064,7 +10226,7 @@
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "惊蛰十二变：一身可化十二形，起落之间只留一道残影。灵界顶层的遁法"
+   "desc": "惊蛰十二变（V9C1425）：天鹏族大长老红云融汇诸多真灵变化所创，可化身十二种真灵之形——五色孔雀、山岳巨猿、雷鹏……（V9C1475）；变化之下，身法与出手皆随真灵之形大涨"
   },
   {
    "id": "fenglei3",
@@ -10076,7 +10238,7 @@
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "风雷翅三炼之后，翅上风雷自成一头。出手比从前快了一线，这一线就是生死"
+   "desc": "三炼风雷翅（V9C1392）：以天凤之翎与风属性极品灵石第三次重炼，风雷翅进阶灵宝，兼得鲲鹏之羽的空间神通；出手更快、遁速更疾"
   },
   {
    "id": "nianjian",
@@ -10088,7 +10250,7 @@
    "perLv": 22,
    "cd": 1.4,
    "main": false,
-   "desc": "念剑诀：不掐诀、不抬手，一念起处三道剑光已在人前。念有多快，剑有多快"
+   "desc": "念剑诀（V10C1755）：从图中自行领悟出的神通——不掐诀、不抬手，一念起处三道剑光已在人前；只悟得图中十之一二，融入青蟠剑阵便令剑阵威力大增（V10C1794）"
   },
   {
    "id": "jingang2",
@@ -10100,7 +10262,7 @@
    "perLv": 32,
    "cd": 2.6,
    "main": false,
-   "desc": "金罡灭魔神雷：专克魔气的神雷。魔修挨这一下，护体魔气先散三分"
+   "desc": "金罡灭魔神雷（V10C1861）：对付域外天魔的利器，须合体后期之后才谈得上准备；专劈魔道，雷落之处魔气溃散"
   },
   {
    "id": "wangqing",
@@ -10112,7 +10274,7 @@
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "忘情诀：斩的不是情，是心里那点挂碍。心静了，修为与出手都不再晃"
+   "desc": "忘情诀（V10C1970）：敖啸老祖当年无意中得到的一套上古秘术，传给银月修补心境破绽——威力奇大，于心境修炼更有不可思议之效；只是修到小成，七情六欲便渐次淡去（V10C2147）"
   },
   {
    "id": "niling",
@@ -10123,7 +10285,78 @@
    "base": 24,
    "perLv": 10,
    "main": false,
-   "desc": "逆灵真阴大法：真阴之气倒卷成域。进了这丈许方圆，法力运转先被压住半截"
+   "desc": "逆灵真阴大法（V10C1824/V11C2188）：洞天鼠王参悟出的逆天神通，能逆转金阙玉书所载秘术；真阴之气倒卷成域，踏入这丈许方圆，法力运转先滞半截"
+  },
+  {
+   "id": "jingang",
+   "name": "金刚诀",
+   "minLv": 132,
+   "max": 6,
+   "type": "passive",
+   "base": null,
+   "perLv": null,
+   "cd": null,
+   "main": false,
+   "desc": "灵界凡人炼体的基础功法（V7C1196）：不借灵根，直接引外界灵气淬炼肉身；共五层，修到第二层便要经受易经洗髓之痛，能到第三层者已不多。韩立失了法力之后，正是靠它重新站稳"
+  },
+  {
+   "id": "jilei",
+   "name": "祭雷术",
+   "minLv": 150,
+   "max": 6,
+   "type": "ranged_aoe",
+   "base": 46,
+   "perLv": 17,
+   "cd": 2.1,
+   "main": false,
+   "desc": "驱雷术中最主要的一门（V9C1473）：以神念祭炼雷力、引雷入法。韩立凭金雷竹炼成的本命飞剑上手极快；连六足都叫他「到此为止，不必真放出辟邪神雷的真正威能」"
+  },
+  {
+   "id": "chunli",
+   "name": "春黎剑阵",
+   "minLv": 150,
+   "max": 6,
+   "type": "aura",
+   "base": 14,
+   "perLv": 6,
+   "main": false,
+   "desc": "青元剑诀第一套剑阵（V9C1526）：以幻术为阵基，化神中后期便可运用，复杂深奥远在大庚剑阵之上，困禁遁术尤胜一筹。韩立重炼七十二口青竹蜂云剑后，才真正参悟（V9C1531）"
+  },
+  {
+   "id": "lianshen",
+   "name": "炼神术",
+   "minLv": 200,
+   "max": 6,
+   "type": "passive",
+   "base": null,
+   "perLv": null,
+   "cd": null,
+   "main": false,
+   "desc": "灵界密洞金篆文所载的仙界秘术（V9C1740）：专炼神识，每进一层神念便强出一大截；第四层修成，神念可凝成囚笼困敌（X3C580）"
+  },
+  {
+   "id": "wandu",
+   "name": "万毒混元身",
+   "minLv": 260,
+   "max": 6,
+   "type": "passive",
+   "base": null,
+   "perLv": null,
+   "cd": null,
+   "main": false,
+   "desc": "异族炼体秘术（V10C1840）：以剧毒灵液涂抹全身，再用秘术将灵液效用尽数吸入，把肉身根基炼得愈发稳固；头几层普通剧毒材料即可，修到后三层，便极难在人族地界凑齐合适的剧毒材料，只好打起了妖族的主意"
+  },
+  {
+   "id": "wuzang",
+   "name": "五藏锻元功",
+   "minLv": 260,
+   "max": 6,
+   "type": "passive",
+   "base": null,
+   "perLv": null,
+   "cd": null,
+   "main": false,
+   "desc": "金阙玉书所载的仙界秘术（V11C2334）：以秘法锻淬五脏六腑，把一身法力元气藏进脏腑深处；玄妙万分、成之则实力激增，只是修炼之慢也让人瞠目结舌（V11C2404）"
   },
   {
    "id": "niandan",
@@ -10135,7 +10368,7 @@
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "逆丹诀：把丹力倒着逼回经脉。在灵寰界偷来的这一门，救过一次命"
+   "desc": "逆丹诀（X1C32）：灵界偶得的一门偏门秘术，能将丹药逆向炼制、分解——推不出丹方，却能辨出所用药材；服丹时每层约半成把握把这一枚原样倒炼回来，一枚不耗"
   },
   {
    "id": "nuoyi",
@@ -10147,7 +10380,7 @@
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "小挪移空间术：短距挪移。打不过就跑——卷一这一路，他跑得比打得多"
+   "desc": "小挪移空间术（X1C51/52）：冷焰宗长老借小挪移虚灵盘布下的空间挪移之术，银霞罩住百余丈，人便被摄到别处；石穿空手里的小挪移转轮盘也是同一路短距传送（X3C724）"
   },
   {
    "id": "dawuxing",
@@ -10159,7 +10392,7 @@
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "大五行幻世诀：以五行演幻化万象。没有时间法则之物相助时，磨上千年也未必能进一层"
+   "desc": "弥罗老祖所留的真言门最高秘典（X3C674）：以《须弥感应篇》为总纲，将真言化轮经、幻辰宝典、水衍四时诀、东乙枯荣经、断时流火集五部时间功法合而为一（X3C795/796）"
   },
   {
    "id": "zhenyan",
@@ -10171,7 +10404,7 @@
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "真言化轮经：一字一句都能转成法则。修得越深，经文越难念"
+   "desc": "真言门的时间功法（X2C197）：以凝练真言宝轮为第一关，九成修炼者都卡在这儿；修到第三重始能领悟时间法则。真言门另辟蹊径仿铸宝轮实物，改称《无相真轮经》"
   },
   {
    "id": "tiansha",
@@ -10183,7 +10416,160 @@
    "perLv": null,
    "cd": null,
    "main": false,
-   "desc": "天煞镇狱功：真灵血脉与它同时运转，人身便化作三头六臂的神魔之相"
+   "desc": "天煞镇狱功（X3C890）：共十二层，可打通四百五十处玄窍，并载有彻底炼化真灵血脉之法；真灵血脉同转、以气血之力化形，人身便化作三头六臂（X3C988）"
+  },
+  {
+   "id": "xiaobeidou",
+   "name": "小北斗星元功",
+   "minLv": 420,
+   "max": 6,
+   "type": "passive",
+   "base": null,
+   "perLv": null,
+   "cd": null,
+   "main": false,
+   "desc": "冷焰宗玉简所载的炼体功法（X1C38）：引北斗星力入体、一窍一窍地开。韩立在灵寰界失了法力，就是从这一门重新练起"
+  },
+  {
+   "id": "dazhoutian",
+   "name": "大周天星元功",
+   "minLv": 460,
+   "max": 6,
+   "type": "passive",
+   "base": null,
+   "perLv": null,
+   "cd": null,
+   "main": false,
+   "desc": "冷焰老祖所留的上半部星元功法石板（X2C295），后于幽寒宫取回下半部玉简才凑齐全篇（X2C400/444）：小北斗只开一隅，大周天才把周天星辰之力尽数纳入窍中，肉身脱胎换骨"
+  },
+  {
+   "id": "xuanming",
+   "name": "玄煞暝灵功",
+   "minLv": 460,
+   "max": 6,
+   "type": "passive",
+   "base": null,
+   "perLv": null,
+   "cd": null,
+   "main": false,
+   "desc": "从老道处得来的偏门煞气功法（X2C466）：引煞气入体、汇成洪流冲击仙窍，快是快，痛楚也成倍增长（X3C581/582）"
+  },
+  {
+   "id": "yuhua",
+   "name": "羽化飞升功",
+   "minLv": 520,
+   "max": 6,
+   "type": "passive",
+   "base": null,
+   "perLv": null,
+   "cd": null,
+   "main": false,
+   "desc": "专炼双腿玄窍的功法（X3C856）：两腿窍门一开，身轻如羽、一步跨出便是半空；名字起得大，修起来是实打实的苦功"
+  },
+  {
+   "id": "dalijingang",
+   "name": "大力金刚诀",
+   "minLv": 520,
+   "max": 6,
+   "type": "passive",
+   "base": null,
+   "perLv": null,
+   "cd": null,
+   "main": false,
+   "desc": "专炼双臂玄窍的功法（X3C876）：双臂窍门一开，拳掌便有千钧之力，硬接法宝也不吃亏"
+  },
+  {
+   "id": "shennianqiu",
+   "name": "神念囚笼",
+   "minLv": 520,
+   "max": 6,
+   "type": "ranged",
+   "base": 48,
+   "perLv": 18,
+   "cd": 2.8,
+   "main": false,
+   "desc": "炼神术第四层修成的神通（X3C580）：神念离体凝成一座无形囚笼，兜头罩下；人还站着，神念已被困在笼里挣不出来"
+  },
+  {
+   "id": "tongtian",
+   "name": "通天剑阵",
+   "minLv": 580,
+   "max": 6,
+   "type": "aura",
+   "base": 46,
+   "perLv": 18,
+   "main": false,
+   "desc": "太岁府阵图所载的剑阵（X4C1068）：剑光层层叠起、上冲如虹，故名通天。人立阵中，四面八方都是剑"
+  },
+  {
+   "id": "buxiu",
+   "name": "不朽金云",
+   "minLv": 580,
+   "max": 6,
+   "type": "aura",
+   "base": 40,
+   "perLv": 15,
+   "main": false,
+   "desc": "真言门诸多神通中防护第一（X4C1148）：一朵金云悬在身周，万邪不侵、诸法不破，须时间功法足够深厚才驾驭得住；金云绕身，近身者撞上云气也要吃亏"
+  },
+  {
+   "id": "zhuanling",
+   "name": "真言转灵法",
+   "minLv": 580,
+   "max": 6,
+   "type": "passive",
+   "base": null,
+   "perLv": null,
+   "cd": null,
+   "main": false,
+   "desc": "弥罗老祖所传的秘术（X4C1158）：以神魂之力为媒介，用自身的一种法则之力模拟另一种法则之力；经念得越熟，转得越快"
+  },
+  {
+   "id": "wulei",
+   "name": "五雷正法真经",
+   "minLv": 580,
+   "max": 6,
+   "type": "ranged_aoe",
+   "base": 110,
+   "perLv": 36,
+   "cd": 2.2,
+   "main": false,
+   "desc": "黑天魔祖所赠的雷法真经（X4C1123）：此界诸天雷法的总纲，蕴含无上雷道法则；一经催动，数道天雷齐落，专劈邪魔外道"
+  },
+  {
+   "id": "dutian",
+   "name": "都天神雷",
+   "minLv": 580,
+   "max": 6,
+   "type": "ranged_aoe",
+   "base": 140,
+   "perLv": 45,
+   "cd": 2.6,
+   "main": false,
+   "desc": "青竹蜂云剑重炼之后，剑内雷电法则大增，进化成三十六天雷中的都天神雷（X4C1191）——传闻是三十六天雷里破坏力最强的一种，足可毁灭一切"
+  },
+  {
+   "id": "mieshi",
+   "name": "灭时神光",
+   "minLv": 580,
+   "max": 6,
+   "type": "ranged",
+   "base": 120,
+   "perLv": 40,
+   "cd": 2.4,
+   "main": false,
+   "desc": "时间法则凝成的攻杀神通（X4C1151）：神光过处，光阴如被削去一截；光不烈，却让人避无可避"
+  },
+  {
+   "id": "wujiemie",
+   "name": "大五行灭绝拳",
+   "minLv": 640,
+   "max": 6,
+   "type": "ranged_aoe",
+   "base": 180,
+   "perLv": 60,
+   "main": false,
+   "desc": "五行之力汇于一拳的神通（X5C1331）：金木水火土五色归一，凝成一只金色巨拳砸下；拳落之处，五行俱灭"
   }
  ],
  "names": {
@@ -10212,6 +10598,7 @@
   "money_sword": "金蚨子母刃",
   "chitong": "赤铜短戟",
   "qingzhu": "青竹剑",
+  "qingjiao": "青蛟旗",
   "moyu": "墨玉飞刀",
   "xuantie": "玄铁重剑",
   "a_bu": "粗布道袍",
@@ -10224,10 +10611,23 @@
   "t_xuanyu": "玄玉珠",
   "t_tianlei": "天雷子",
   "t_zhangtie": "张铁的铁牌",
+  "t_tayun": "踏云靴",
   "fb_huo": "火球符宝",
   "fb_bing": "冰锥符宝",
   "huyu": "护身玉符",
   "fb_feng": "风刃符宝",
+  "fb_jinguang": "金光砖符宝",
+  "g_xt_ftd": "玄铁飞天盾",
+  "g_jg_huan": "精钢环",
+  "g_bl_dun": "白磷盾",
+  "g_zt_zhong": "遮天钟",
+  "g_jg_fu": "金刚符",
+  "g_hl_san": "黄罗伞",
+  "g_qn_jing": "青凝镜",
+  "g_lsy_ruyi": "狼首玉如意",
+  "g_yg_dun": "元罡盾",
+  "g_jg_zhao": "金刚罩",
+  "g_mt_zhuo": "弥天镯",
   "qingyuan": "青元剑诀",
   "dayan": "大衍诀",
   "jiangchen": "降尘丹",
@@ -10301,6 +10701,10 @@
   "sk_xuanyin": "玄阴经·残卷",
   "sk_wuzi": "五子同心魔·魔诀",
   "sk_pojie": "破界符",
+  "sk_tianyan": "天眼术·法诀",
+  "sk_hutijian": "护体剑盾·法诀",
+  "sk_yinmo": "阴魔斩·秘术",
+  "sk_xuanmu": "玄牡化婴大法·玉简",
   "bag_ling": "灵兽袋",
   "bag_ling2": "特制灵兽袋",
   "ring_ling": "灵兽环",
@@ -10332,6 +10736,13 @@
   "sk_jingang2": "金罡灭魔神雷·雷诀",
   "sk_wangqing": "忘情诀·法诀",
   "sk_niling": "逆灵真阴大法·法诀",
+  "sk_jingang": "金刚诀·法诀",
+  "sk_jilei": "祭雷术·雷诀",
+  "sk_chunli": "春黎剑阵·阵图",
+  "sk_lianshen": "炼神术·法诀",
+  "sk_wandu": "万毒混元身·法诀",
+  "sk_wuzang": "五藏锻元功·法诀",
+  "w_lingju": "蛟纹灵具",
   "w_wulongzha": "五龙铡",
   "w_xuejing": "血晶摩诃剑",
   "t_wansen": "万森法盘",
@@ -10367,6 +10778,19 @@
   "sk_dawuxing": "大五行幻世诀·法诀",
   "sk_zhenyan": "真言化轮经·法诀",
   "sk_tiansha": "天煞镇狱功·法诀",
+  "sk_xiaobeidou": "小北斗星元功·玉简",
+  "sk_dazhoutian": "大周天星元功·石板",
+  "sk_xuanming": "玄煞暝灵功·法诀",
+  "sk_yuhua": "羽化飞升功·法诀",
+  "sk_dalijingang": "大力金刚诀·法诀",
+  "sk_shennianqiu": "神念囚笼·法诀",
+  "sk_tongtian": "通天剑阵·阵图",
+  "sk_buxiu": "不朽金云·法诀",
+  "sk_zhuanling": "真言转灵法·法诀",
+  "sk_wulei": "五雷正法真经·雷卷",
+  "sk_dutian": "都天神雷·雷诀",
+  "sk_mieshi": "灭时神光·法诀",
+  "sk_wujiemie": "大五行灭绝拳·法诀",
   "zaohua": "造化丹",
   "m_chijing": "人参",
   "m_huangjing": "黄精",
@@ -10396,6 +10820,7 @@
   "m_jinjingshen": "金精参",
   "m_huangjingzhi": "黄精芝",
   "m_fuyaobao": "筑基丹辅药包",
+  "m_qianlingyao": "千年灵药",
   "m_jingtie": "精铁",
   "m_chitong": "赤铜",
   "m_xuantie": "玄铁",
@@ -10483,6 +10908,10 @@
   "wuzi": "五子同心魔",
   "xuanyin": "玄阴经",
   "pojie": "破界符",
+  "tianyan": "天眼术",
+  "hutijian": "护体剑盾",
+  "yinmo": "阴魔斩",
+  "xuanmu": "玄牡化婴大法",
   "baimai": "百脉炼宝诀",
   "jingzhe": "惊蛰十二变",
   "fenglei3": "三炼风雷翅",
@@ -10490,10 +10919,29 @@
   "jingang2": "金罡灭魔神雷",
   "wangqing": "忘情诀",
   "niling": "逆灵真阴大法",
+  "jingang": "金刚诀",
+  "jilei": "祭雷术",
+  "chunli": "春黎剑阵",
+  "lianshen": "炼神术",
+  "wandu": "万毒混元身",
+  "wuzang": "五藏锻元功",
   "niandan": "逆丹诀",
   "nuoyi": "小挪移空间术",
   "dawuxing": "大五行幻世诀",
   "zhenyan": "真言化轮经",
-  "tiansha": "天煞镇狱功"
+  "tiansha": "天煞镇狱功",
+  "xiaobeidou": "小北斗星元功",
+  "dazhoutian": "大周天星元功",
+  "xuanming": "玄煞暝灵功",
+  "yuhua": "羽化飞升功",
+  "dalijingang": "大力金刚诀",
+  "shennianqiu": "神念囚笼",
+  "tongtian": "通天剑阵",
+  "buxiu": "不朽金云",
+  "zhuanling": "真言转灵法",
+  "wulei": "五雷正法真经",
+  "dutian": "都天神雷",
+  "mieshi": "灭时神光",
+  "wujiemie": "大五行灭绝拳"
  }
 }
