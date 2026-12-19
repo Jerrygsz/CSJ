@@ -185,7 +185,7 @@ const L = await page.evaluate(() => {
     no_blue1: !src.includes('#4f8fe0'),
     no_blue2: !src.includes('#cfeeff'),
     no_blue3: !src.includes('#dcf3ff'),
-    gold_present: src.includes('rgba(255,200,90') && src.includes("'#fff3c8'"),
+    gold_present: (src.includes('rgba(255,190,70') || src.includes('rgba(255,205,95')) && src.includes("'#fff3c8'"),
     arc: src.includes('pt.x0 != null') && src.includes('if (pt.sky)')
   };
 });

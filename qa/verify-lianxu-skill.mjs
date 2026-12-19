@@ -50,7 +50,7 @@ async function setup(opts) {
 async function caveHtml() {
   await page.waitForTimeout(150);
   return await page.evaluate(() => {
-    const secs = [...document.querySelectorAll('.cave-sec2, .cs-title, .brk-row, .cs-note')];
+    const secs = [...document.querySelectorAll('.cave-sec2, .cs-title, .brk-row, .cs-note, .fold-h')];
     return secs.map(e => e.textContent.trim()).join(' || ');
   });
 }
@@ -87,7 +87,7 @@ check(aInfo.level === 150, 'A. 进图结算：习得功法后成功破境 → �
 // ---------- 场景 D：齐料但缺功法（应两侧一致「还差 1 样」，进图被拦）----------
 await setup({ level: 149, stones: 20000, tenglong: 2, heifeng: true, skill: null });
 const dCave = await caveHtml();
-check(dCave.includes('还差 1 样'), 'D. 洞府面板：缺功法 → 显示「还差 1 样」 (' + dCave.slice(0, 80) + '…)');
+check(dCave.includes('差 1 样'), 'D. 洞府面板：缺功法 → 该关折叠头显示「差 1 样」 (' + dCave.slice(0, 80) + '…)');
 check(dCave.includes('百脉炼宝诀') && dCave.includes('须先习得'), 'D. 洞府面板：功法行「百脉炼宝诀（须先习得·随剧情得法诀）」');
 const dBanner = await enterProbe('lianxu');
 check(String(dBanner).includes('还差 1 样'), 'D. 地图安远城外：缺功法 → 弹「还差 1 样」横幅 (banner=' + JSON.stringify(dBanner) + ')');

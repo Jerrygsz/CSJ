@@ -63,7 +63,8 @@ window.SKILLS = [
     enlighten: true, prereq: 'qingyuan',   // 原著：青元剑诀后三层大成的神通（V3C217），可由青元剑诀顿悟进阶
     // V3C217：初成只幻出一道剑影、威力约本体十分之一；第七层起每升一层多一道，九层三道、威力三分之一。
     // 本作六层封顶折算：一层一道 → 六层三道；单道 1 层≈本体 1/6、满层≈本体 1/3（本体=驱物术 8+3×层）
-    atk: { kind: 'beam', base: 0.6, perLv: 1.34, cd: 1.5, countBase: 1, countPerLv: 0.34, range: 460, spread: 0.26, pierceBase: 2, life: 1.3, vfx: 'swordarray' },
+    // 同出同归：出手节拍贴住本体（cd 0.85），别让一门「与本体同出」的剑影慢半拍
+    atk: { kind: 'beam', base: 0.6, perLv: 1.34, cd: 1.0, countBase: 1, countPerLv: 0.34, range: 460, spread: 0.26, pierceBase: 2, life: 1.3, vfx: 'swordarray' },
     desc: '青元剑诀后三层大成的神通（V3C217）：借飞剑剑光另幻出一道剑影，与本体同出同归；剑影初成只有本体十分之一威能，修到九层才有三分之一，第七层起每升一层多炼一道' },
   { id: 'shayao', name: '煞妖诀', icon: '🦇', max: 6, minLv: 38, type: 'aura',
     atk: { kind: 'orbit', base: 8, perLv: 4, rad: 42, countBase: 1, countPerLv: 1, cdHit: 0.45, vfx: 'shasha' },
@@ -110,13 +111,15 @@ window.SKILLS = [
   { id: 'tuotian', name: '托天魔功', icon: '🗿', max: 5, minLv: 86, type: 'passive',
     effect: { armor: 0.08, maxhp: 50 },
     desc: '蛮胡子所修的魔道炼体功法（V4C457）：浑身生出铜钱大的金色鳞片、金光如球，硬抗寻常法宝，狭窄处最占便宜' },
-  { id: 'xueying', name: '血影遁', icon: '🌫️', max: 5, minLv: 86, type: 'passive',
+  // 原著 V5C605《血影遁》：与疾风九变同得自那块兽皮书（同一段「两种密术」），结丹期带修 —— 与疾风九变同阶
+  { id: 'xueying', name: '血影遁', icon: '🌫️', max: 5, minLv: 76, type: 'passive',
     effect: { spd: 0.12, armor: 0.03 },
     desc: '兽皮书上所载的妖族秘术（V5C605）：燃精血、借双翅之力一遁百里；无翅之人强行施展连身形都稳不住' },
   { id: 'dayan2', name: '大衍诀·后三层', icon: '🔮', max: 7, minLv: 82, type: 'passive',
     effect: { xpMul: 0.06, crit: 0.02 },
     desc: '大衍神君补全的后半部（V6C945）。神识通天，看一眼就能想明白对方下一招往哪去' },
-  { id: 'leishen', name: '辟邪神雷', icon: '🌩️', max: 7, minLv: 82, type: 'ranged_aoe',
+  // 原著 V4C424《妖蛇》：结丹期青竹蜂云剑上已控着辟邪神雷 —— 得剑即能催，不必等到元婴
+  { id: 'leishen', name: '辟邪神雷', icon: '🌩️', max: 7, minLv: 56, type: 'ranged_aoe',
     atk: { kind: 'thunder', base: 14, perLv: 6, cd: 2.4, countBase: 1, countPerLv: 0.34, range: 560, vfx: 'thunder' },
     desc: '青竹蜂云剑以万年金雷竹炼成，剑身自蕴淡金色雷弧（V4C426/444）；一催剑诀，雷弧离剑而出，专克魔道鬼物——魔道见此雷，先矮三分' },
   { id: 'qinxian', name: '惊神刺', icon: '🪡', max: 7, minLv: 82, type: 'ranged_aoe',
@@ -131,10 +134,11 @@ window.SKILLS = [
   { id: 'huashen', name: '身外化身', icon: '👥', max: 5, minLv: 82, type: 'passive',
     effect: { dmg: 0.04 }, avatar: true,
     desc: '得自越皇灰白玉简的分神秘术（V4C373）：割一缕分神寄于躯体，养出一具化身替你出手；筑基之后方可修' },
-  // 原著 V9C1526 / V10C1755《念剑诀》：青元剑诀最后一门剑阵，韩立**合体期**才布得出。
-  { id: 'jzhen', name: '青蟠剑阵', icon: '🐍', max: 7, minLv: 200, type: 'aura',
+  // 原著 V9C1526（炼虚初已提及青蟠剑阵）/ V10C1755《念剑诀》：韩立炼虚期便「早就可以修炼」青元剑诀最后一种剑阵，
+  // 只是他当时还觉得威能不足（合体期出手见过的威能比它大），才把念剑诀的领悟融了进去。不是合体才能布。
+  { id: 'jzhen', name: '青蟠剑阵', icon: '🐍', max: 7, minLv: 150, type: 'aura',
     atk: { kind: 'orbit', base: 12, perLv: 5, rad: 78, countBase: 4, countPerLv: 0.5, cdHit: 0.35, vfx: 'swordarray' },
-    desc: '青元剑诀最后一种剑阵（V10C1755）：以重炼过的飞剑布阵，飞剑绕身、此起彼伏，进圈的就挨剑；韩立还把念剑诀的一点领悟融了进去' },
+    desc: '青元剑诀最后一种剑阵（V10C1755）：以重炼过的飞剑布阵，飞剑绕身、此起彼伏，进圈的就挨剑；韩立炼虚期已能布下，又把念剑诀的一点领悟融了进去' },
   { id: 'heisha', name: '黑煞修罗功', icon: '👹', max: 7, minLv: 38, type: 'ranged_aoe',
     atk: { kind: 'burst', base: 20, perLv: 8, cdBase: 4.8, cdPerLv: 0.3, cdMin: 2.8, radBase: 100, radPerLv: 11, range: 9999, vfx: 'shasha' },
     desc: '黑煞教小王子的魔功（V3C299/330）：修炼须入血牢，急功求进便会惹来反噬——发作起来，连教中长辈也只叫他先停功、巩固根基' },
@@ -147,11 +151,12 @@ window.SKILLS = [
   { id: 'mengyin', name: '梦引术', icon: '💤', max: 6, minLv: 82, type: 'ranged',
     atk: { kind: 'homing', base: 7, perLv: 3, cd: 2.0, countBase: 1, countPerLv: 0.34, range: 500, life: 2.2, vfx: 'dream', stun: 0.55 },
     desc: '玄阴经所载的秘功（V5C657）：施术时脸上青气一闪，一缕引梦之气渡过去，把对方这一段记忆封印、篡改' },
-  { id: 'huanxing', name: '换形诀', icon: '🎭', max: 5, minLv: 82, type: 'passive',
+  // 原著 V4C534《援手灭妖》：结丹中期闭关时「刻意修炼玄阴经秘术之一换形诀」—— 结丹期就该会
+  { id: 'huanxing', name: '换形诀', icon: '🎭', max: 5, minLv: 56, type: 'passive',
     effect: { armor: 0.05, spd: 0.08 },
     desc: '玄阴经秘术（V4C534）：拉长缩短身体各部、改变肌肤颜色，顶级的改头换面之术；只是术一施开，一身法力只动得七成' },
   // 原著 V8C1351《百脉炼宝诀》：佛魔同源的炼体法，灵界才见（人界大晋佛宗只有金刚诀一脉）。
-  { id: 'fansheng', name: '梵圣真魔功', icon: '🕉️', max: 6, minLv: 150, type: 'passive',
+  { id: 'fansheng', name: '梵圣真魔功', icon: '🕉️', max: 6, minLv: 132, type: 'passive',
     enlighten: true, prereq: 'mingwang',  // 原著：明王诀走到尽头的模样，可由明王诀顿悟进阶
     effect: { armor: 0.06, maxhp: 110, dmg: 0.03 },
     desc: '明王诀、托天魔功、百脉炼宝诀三部合称（V8C1351）：佛魔同体、法体双修，肉身与法力一起压进骨头里' },

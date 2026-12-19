@@ -203,7 +203,7 @@ const V3 = await page.evaluate(() => {
       text: (g640.lines || []).map(x => x[1]).join('') },
     layer640: (W.REALM_LAYERS.find(r => r.lv === 640) || {}).name,
     realm: rl.name, slots: W.skillSlots(580), cap: W.realmSkillCap(580),
-    skills: W.SKILLS.filter(s2 => s2.minLv >= 520).map(s2 => s2.id),
+    skills: W.SKILLS.filter(s2 => s2.minLv >= 420).map(s2 => s2.id),
     stock: stock.map(s2 => s2.id + '@' + s2.price),
     boss
   };
@@ -349,7 +349,7 @@ const I4 = await page.evaluate(() => {
 ok(I4.items.m_xianyuanshi && I4.items.m_xianyuanshi.rarity === 4, '仙元石已入库（仙界通用之物）', I4.items.m_xianyuanshi);
 ok(I4.items.t_xuanhuangs && I4.items.t_xuanhuangs.noDrop === true, '玄黄之索入库且不进随机池（原著只此一件）', I4.items.t_xuanhuangs);
 ok(I4.items.t_lingyingjianfu && I4.items.t_tianwaifeidou, '灵婴剑符 / 天外飞豆入库', I4.items);
-ok(I4.skills.length === 2 && I4.skills.every(s => s.minLv >= 430), '仙界功法两门（逆丹诀 430 / 小挪移空间术 440）', I4.skills);
+ok(I4.skills.length === 2 && I4.skills.every(s => s.minLv === 420), '仙界功法两门（逆丹诀 / 小挪移空间术，X1C32/X1C51 皆真仙期所得 → 420）', I4.skills);
 ok(I4.items.sk_niandan && I4.items.sk_niandan.teach === 'niandan', '法诀道具与功法对应', I4.items.sk_niandan);
 ok(I4.enemies.every(Boolean), '仙界篇敌人条目齐（5 种）', I4.enemies);
 ok(I4.bossNames[0] === '白胖僧人' && I4.bossNames[1] === '百目天鬼', '两个 Boss 用的是原著人物', I4.bossNames);

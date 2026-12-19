@@ -9788,7 +9788,7 @@
    "type": "ranged",
    "base": 0.6,
    "perLv": 1.34,
-   "cd": 1.5,
+   "cd": 1,
    "main": false,
    "desc": "青元剑诀后三层大成的神通（V3C217）：借飞剑剑光另幻出一道剑影，与本体同出同归；剑影初成只有本体十分之一威能，修到九层才有三分之一，第七层起每升一层多炼一道"
   },
@@ -9936,7 +9936,7 @@
   {
    "id": "xueying",
    "name": "血影遁",
-   "minLv": 86,
+   "minLv": 76,
    "max": 5,
    "type": "passive",
    "base": null,
@@ -9960,7 +9960,7 @@
   {
    "id": "leishen",
    "name": "辟邪神雷",
-   "minLv": 82,
+   "minLv": 56,
    "max": 7,
    "type": "ranged_aoe",
    "base": 14,
@@ -10007,13 +10007,13 @@
   {
    "id": "jzhen",
    "name": "青蟠剑阵",
-   "minLv": 200,
+   "minLv": 150,
    "max": 7,
    "type": "aura",
    "base": 12,
    "perLv": 5,
    "main": false,
-   "desc": "青元剑诀最后一种剑阵（V10C1755）：以重炼过的飞剑布阵，飞剑绕身、此起彼伏，进圈的就挨剑；韩立还把念剑诀的一点领悟融了进去"
+   "desc": "青元剑诀最后一种剑阵（V10C1755）：以重炼过的飞剑布阵，飞剑绕身、此起彼伏，进圈的就挨剑；韩立炼虚期已能布下，又把念剑诀的一点领悟融了进去"
   },
   {
    "id": "heisha",
@@ -10065,7 +10065,7 @@
   {
    "id": "huanxing",
    "name": "换形诀",
-   "minLv": 82,
+   "minLv": 56,
    "max": 5,
    "type": "passive",
    "base": null,
@@ -10077,7 +10077,7 @@
   {
    "id": "fansheng",
    "name": "梵圣真魔功",
-   "minLv": 150,
+   "minLv": 132,
    "max": 6,
    "type": "passive",
    "base": null,
@@ -10207,7 +10207,7 @@
   {
    "id": "baimai",
    "name": "百脉炼宝诀",
-   "minLv": 150,
+   "minLv": 132,
    "max": 6,
    "type": "passive",
    "base": null,
@@ -10219,7 +10219,7 @@
   {
    "id": "jingzhe",
    "name": "惊蛰十二变",
-   "minLv": 165,
+   "minLv": 132,
    "max": 6,
    "type": "passive",
    "base": null,
@@ -10231,7 +10231,7 @@
   {
    "id": "fenglei3",
    "name": "三炼风雷翅",
-   "minLv": 200,
+   "minLv": 132,
    "max": 6,
    "type": "passive",
    "base": null,
@@ -10243,19 +10243,19 @@
   {
    "id": "nianjian",
    "name": "念剑诀",
-   "minLv": 200,
+   "minLv": 180,
    "max": 6,
    "type": "ranged",
-   "base": 60,
-   "perLv": 22,
-   "cd": 1.4,
+   "base": 36,
+   "perLv": 12,
+   "cd": 1.6,
    "main": false,
    "desc": "念剑诀（V10C1755）：从图中自行领悟出的神通——不掐诀、不抬手，一念起处三道剑光已在人前；只悟得图中十之一二，融入青蟠剑阵便令剑阵威力大增（V10C1794）"
   },
   {
    "id": "jingang2",
    "name": "金罡灭魔神雷",
-   "minLv": 260,
+   "minLv": 240,
    "max": 6,
    "type": "ranged_aoe",
    "base": 90,
@@ -10267,7 +10267,7 @@
   {
    "id": "wangqing",
    "name": "忘情诀",
-   "minLv": 330,
+   "minLv": 220,
    "max": 5,
    "type": "passive",
    "base": null,
@@ -10279,7 +10279,7 @@
   {
    "id": "niling",
    "name": "逆灵真阴大法",
-   "minLv": 420,
+   "minLv": 200,
    "max": 6,
    "type": "aura",
    "base": 24,
@@ -10290,7 +10290,7 @@
   {
    "id": "jingang",
    "name": "金刚诀",
-   "minLv": 132,
+   "minLv": 102,
    "max": 6,
    "type": "passive",
    "base": null,
@@ -10302,7 +10302,7 @@
   {
    "id": "jilei",
    "name": "祭雷术",
-   "minLv": 150,
+   "minLv": 132,
    "max": 6,
    "type": "ranged_aoe",
    "base": 46,
@@ -10314,7 +10314,7 @@
   {
    "id": "chunli",
    "name": "春黎剑阵",
-   "minLv": 150,
+   "minLv": 132,
    "max": 6,
    "type": "aura",
    "base": 14,
@@ -10325,7 +10325,7 @@
   {
    "id": "lianshen",
    "name": "炼神术",
-   "minLv": 200,
+   "minLv": 180,
    "max": 6,
    "type": "passive",
    "base": null,
@@ -10337,7 +10337,7 @@
   {
    "id": "wandu",
    "name": "万毒混元身",
-   "minLv": 260,
+   "minLv": 200,
    "max": 6,
    "type": "passive",
    "base": null,
@@ -10361,7 +10361,7 @@
   {
    "id": "niandan",
    "name": "逆丹诀",
-   "minLv": 430,
+   "minLv": 420,
    "max": 6,
    "type": "passive",
    "base": null,
@@ -10373,7 +10373,7 @@
   {
    "id": "nuoyi",
    "name": "小挪移空间术",
-   "minLv": 440,
+   "minLv": 420,
    "max": 6,
    "type": "passive",
    "base": null,
@@ -10385,7 +10385,7 @@
   {
    "id": "dawuxing",
    "name": "大五行幻世诀",
-   "minLv": 520,
+   "minLv": 460,
    "max": 6,
    "type": "passive",
    "base": null,
@@ -10397,7 +10397,7 @@
   {
    "id": "zhenyan",
    "name": "真言化轮经",
-   "minLv": 540,
+   "minLv": 420,
    "max": 6,
    "type": "passive",
    "base": null,
@@ -10409,7 +10409,7 @@
   {
    "id": "tiansha",
    "name": "天煞镇狱功",
-   "minLv": 560,
+   "minLv": 520,
    "max": 6,
    "type": "passive",
    "base": null,
@@ -10433,7 +10433,7 @@
   {
    "id": "dazhoutian",
    "name": "大周天星元功",
-   "minLv": 460,
+   "minLv": 420,
    "max": 6,
    "type": "passive",
    "base": null,
@@ -10481,7 +10481,7 @@
   {
    "id": "shennianqiu",
    "name": "神念囚笼",
-   "minLv": 520,
+   "minLv": 460,
    "max": 6,
    "type": "ranged",
    "base": 48,
@@ -10493,7 +10493,7 @@
   {
    "id": "tongtian",
    "name": "通天剑阵",
-   "minLv": 580,
+   "minLv": 520,
    "max": 6,
    "type": "aura",
    "base": 46,
@@ -10504,7 +10504,7 @@
   {
    "id": "buxiu",
    "name": "不朽金云",
-   "minLv": 580,
+   "minLv": 520,
    "max": 6,
    "type": "aura",
    "base": 40,
@@ -10515,7 +10515,7 @@
   {
    "id": "zhuanling",
    "name": "真言转灵法",
-   "minLv": 580,
+   "minLv": 520,
    "max": 6,
    "type": "passive",
    "base": null,
@@ -10527,7 +10527,7 @@
   {
    "id": "wulei",
    "name": "五雷正法真经",
-   "minLv": 580,
+   "minLv": 520,
    "max": 6,
    "type": "ranged_aoe",
    "base": 110,
@@ -10539,7 +10539,7 @@
   {
    "id": "dutian",
    "name": "都天神雷",
-   "minLv": 580,
+   "minLv": 520,
    "max": 6,
    "type": "ranged_aoe",
    "base": 140,
@@ -10551,7 +10551,7 @@
   {
    "id": "mieshi",
    "name": "灭时神光",
-   "minLv": 580,
+   "minLv": 520,
    "max": 6,
    "type": "ranged",
    "base": 120,
@@ -10563,11 +10563,11 @@
   {
    "id": "wujiemie",
    "name": "大五行灭绝拳",
-   "minLv": 640,
+   "minLv": 580,
    "max": 6,
    "type": "ranged_aoe",
-   "base": 180,
-   "perLv": 60,
+   "base": 280,
+   "perLv": 100,
    "main": false,
    "desc": "五行之力汇于一拳的神通（X5C1331）：金木水火土五色归一，凝成一只金色巨拳砸下；拳落之处，五行俱灭"
   }

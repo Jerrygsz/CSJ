@@ -233,7 +233,7 @@
   {
    "id": "xueying",
    "name": "血影遁",
-   "minLv": 86,
+   "minLv": 76,
    "max": 5,
    "type": "passive",
    "vfx": null,
@@ -253,7 +253,7 @@
   {
    "id": "leishen",
    "name": "辟邪神雷",
-   "minLv": 82,
+   "minLv": 56,
    "max": 7,
    "type": "ranged_aoe",
    "vfx": "thunder",
@@ -293,12 +293,12 @@
   {
    "id": "jzhen",
    "name": "青蟠剑阵",
-   "minLv": 200,
+   "minLv": 150,
    "max": 7,
    "type": "aura",
    "vfx": "swordarray",
    "kind": "orbit",
-   "desc": "青元剑诀最后一种剑阵（V10C1755）：以重炼过的飞剑布阵，飞剑绕身、此起彼伏，进圈的就挨剑；韩立还把念剑诀的一点领悟融了进去"
+   "desc": "青元剑诀最后一种剑阵（V10C1755）：以重炼过的飞剑布阵，飞剑绕身、此起彼伏，进圈的就挨剑；韩立炼虚期已能布下，又把念剑诀的一点领悟融了进去"
   },
   {
    "id": "heisha",
@@ -343,7 +343,7 @@
   {
    "id": "huanxing",
    "name": "换形诀",
-   "minLv": 82,
+   "minLv": 56,
    "max": 5,
    "type": "passive",
    "vfx": null,
@@ -353,7 +353,7 @@
   {
    "id": "fansheng",
    "name": "梵圣真魔功",
-   "minLv": 150,
+   "minLv": 132,
    "max": 6,
    "type": "passive",
    "vfx": null,
@@ -463,7 +463,7 @@
   {
    "id": "baimai",
    "name": "百脉炼宝诀",
-   "minLv": 150,
+   "minLv": 132,
    "max": 6,
    "type": "passive",
    "vfx": null,
@@ -473,7 +473,7 @@
   {
    "id": "jingzhe",
    "name": "惊蛰十二变",
-   "minLv": 165,
+   "minLv": 132,
    "max": 6,
    "type": "passive",
    "vfx": null,
@@ -483,7 +483,7 @@
   {
    "id": "fenglei3",
    "name": "三炼风雷翅",
-   "minLv": 200,
+   "minLv": 132,
    "max": 6,
    "type": "passive",
    "vfx": null,
@@ -493,7 +493,7 @@
   {
    "id": "nianjian",
    "name": "念剑诀",
-   "minLv": 200,
+   "minLv": 180,
    "max": 6,
    "type": "ranged",
    "vfx": "gold",
@@ -503,7 +503,7 @@
   {
    "id": "jingang2",
    "name": "金罡灭魔神雷",
-   "minLv": 260,
+   "minLv": 240,
    "max": 6,
    "type": "ranged_aoe",
    "vfx": "thunder",
@@ -513,7 +513,7 @@
   {
    "id": "wangqing",
    "name": "忘情诀",
-   "minLv": 330,
+   "minLv": 220,
    "max": 5,
    "type": "passive",
    "vfx": null,
@@ -523,7 +523,7 @@
   {
    "id": "niling",
    "name": "逆灵真阴大法",
-   "minLv": 420,
+   "minLv": 200,
    "max": 6,
    "type": "aura",
    "vfx": "ice",
@@ -533,7 +533,7 @@
   {
    "id": "jingang",
    "name": "金刚诀",
-   "minLv": 132,
+   "minLv": 102,
    "max": 6,
    "type": "passive",
    "vfx": null,
@@ -543,7 +543,7 @@
   {
    "id": "jilei",
    "name": "祭雷术",
-   "minLv": 150,
+   "minLv": 132,
    "max": 6,
    "type": "ranged_aoe",
    "vfx": "thunder",
@@ -553,7 +553,7 @@
   {
    "id": "chunli",
    "name": "春黎剑阵",
-   "minLv": 150,
+   "minLv": 132,
    "max": 6,
    "type": "aura",
    "vfx": "swordarray",
@@ -563,7 +563,7 @@
   {
    "id": "lianshen",
    "name": "炼神术",
-   "minLv": 200,
+   "minLv": 180,
    "max": 6,
    "type": "passive",
    "vfx": null,
@@ -573,7 +573,7 @@
   {
    "id": "wandu",
    "name": "万毒混元身",
-   "minLv": 260,
+   "minLv": 200,
    "max": 6,
    "type": "passive",
    "vfx": null,
@@ -593,7 +593,7 @@
   {
    "id": "niandan",
    "name": "逆丹诀",
-   "minLv": 430,
+   "minLv": 420,
    "max": 6,
    "type": "passive",
    "vfx": null,
@@ -603,7 +603,7 @@
   {
    "id": "nuoyi",
    "name": "小挪移空间术",
-   "minLv": 440,
+   "minLv": 420,
    "max": 6,
    "type": "passive",
    "vfx": null,
@@ -613,7 +613,7 @@
   {
    "id": "dawuxing",
    "name": "大五行幻世诀",
-   "minLv": 520,
+   "minLv": 460,
    "max": 6,
    "type": "passive",
    "vfx": null,
@@ -623,7 +623,7 @@
   {
    "id": "zhenyan",
    "name": "真言化轮经",
-   "minLv": 540,
+   "minLv": 420,
    "max": 6,
    "type": "passive",
    "vfx": null,
@@ -633,7 +633,7 @@
   {
    "id": "tiansha",
    "name": "天煞镇狱功",
-   "minLv": 560,
+   "minLv": 520,
    "max": 6,
    "type": "passive",
    "vfx": null,
@@ -653,7 +653,7 @@
   {
    "id": "dazhoutian",
    "name": "大周天星元功",
-   "minLv": 460,
+   "minLv": 420,
    "max": 6,
    "type": "passive",
    "vfx": null,
@@ -693,7 +693,7 @@
   {
    "id": "shennianqiu",
    "name": "神念囚笼",
-   "minLv": 520,
+   "minLv": 460,
    "max": 6,
    "type": "ranged",
    "vfx": "soul",
@@ -703,7 +703,7 @@
   {
    "id": "tongtian",
    "name": "通天剑阵",
-   "minLv": 580,
+   "minLv": 520,
    "max": 6,
    "type": "aura",
    "vfx": "swordarray",
@@ -713,7 +713,7 @@
   {
    "id": "buxiu",
    "name": "不朽金云",
-   "minLv": 580,
+   "minLv": 520,
    "max": 6,
    "type": "aura",
    "vfx": "goldcloud",
@@ -723,7 +723,7 @@
   {
    "id": "zhuanling",
    "name": "真言转灵法",
-   "minLv": 580,
+   "minLv": 520,
    "max": 6,
    "type": "passive",
    "vfx": null,
@@ -733,7 +733,7 @@
   {
    "id": "wulei",
    "name": "五雷正法真经",
-   "minLv": 580,
+   "minLv": 520,
    "max": 6,
    "type": "ranged_aoe",
    "vfx": "thunder",
@@ -743,7 +743,7 @@
   {
    "id": "dutian",
    "name": "都天神雷",
-   "minLv": 580,
+   "minLv": 520,
    "max": 6,
    "type": "ranged_aoe",
    "vfx": "thunder",
@@ -753,7 +753,7 @@
   {
    "id": "mieshi",
    "name": "灭时神光",
-   "minLv": 580,
+   "minLv": 520,
    "max": 6,
    "type": "ranged",
    "vfx": "time",
@@ -763,7 +763,7 @@
   {
    "id": "wujiemie",
    "name": "大五行灭绝拳",
-   "minLv": 640,
+   "minLv": 580,
    "max": 6,
    "type": "ranged_aoe",
    "vfx": "fist",
@@ -2503,7 +2503,7 @@
   {
    "id": "sk_xueying",
    "name": "血影遁·法诀",
-   "req": 86,
+   "req": 76,
    "rarity": 4,
    "slot": null,
    "teach": "xueying",
@@ -2536,7 +2536,7 @@
   {
    "id": "sk_jzhen",
    "name": "青蟠剑阵·法诀",
-   "req": 200,
+   "req": 150,
    "rarity": 4,
    "slot": null,
    "teach": "jzhen",
@@ -2591,7 +2591,7 @@
   {
    "id": "sk_huanxing",
    "name": "换形诀·法诀",
-   "req": 82,
+   "req": 56,
    "rarity": 4,
    "slot": null,
    "teach": "huanxing",
@@ -2602,7 +2602,7 @@
   {
    "id": "sk_fansheng",
    "name": "梵圣真魔功·法诀",
-   "req": 150,
+   "req": 132,
    "rarity": 4,
    "slot": null,
    "teach": "fansheng",
@@ -2657,7 +2657,7 @@
   {
    "id": "sk_leishen",
    "name": "辟邪神雷·雷诀",
-   "req": 82,
+   "req": 56,
    "rarity": 4,
    "slot": null,
    "teach": "leishen",
@@ -3020,7 +3020,7 @@
   {
    "id": "sk_baimai",
    "name": "百脉炼宝诀·法诀",
-   "req": 150,
+   "req": 132,
    "rarity": 4,
    "slot": null,
    "teach": "baimai",
@@ -3031,7 +3031,7 @@
   {
    "id": "sk_jingzhe",
    "name": "惊蛰十二变·法诀",
-   "req": 165,
+   "req": 132,
    "rarity": 4,
    "slot": null,
    "teach": "jingzhe",
@@ -3042,7 +3042,7 @@
   {
    "id": "sk_fenglei3",
    "name": "三炼风雷翅·炼法",
-   "req": 200,
+   "req": 132,
    "rarity": 4,
    "slot": null,
    "teach": "fenglei3",
@@ -3053,7 +3053,7 @@
   {
    "id": "sk_nianjian",
    "name": "念剑诀·法诀",
-   "req": 200,
+   "req": 180,
    "rarity": 4,
    "slot": null,
    "teach": "nianjian",
@@ -3064,7 +3064,7 @@
   {
    "id": "sk_jingang2",
    "name": "金罡灭魔神雷·雷诀",
-   "req": 260,
+   "req": 240,
    "rarity": 5,
    "slot": null,
    "teach": "jingang2",
@@ -3075,7 +3075,7 @@
   {
    "id": "sk_wangqing",
    "name": "忘情诀·法诀",
-   "req": 330,
+   "req": 220,
    "rarity": 5,
    "slot": null,
    "teach": "wangqing",
@@ -3086,7 +3086,7 @@
   {
    "id": "sk_niling",
    "name": "逆灵真阴大法·法诀",
-   "req": 420,
+   "req": 200,
    "rarity": 5,
    "slot": null,
    "teach": "niling",
@@ -3097,7 +3097,7 @@
   {
    "id": "sk_jingang",
    "name": "金刚诀·法诀",
-   "req": 132,
+   "req": 102,
    "rarity": 4,
    "slot": null,
    "teach": "jingang",
@@ -3108,7 +3108,7 @@
   {
    "id": "sk_jilei",
    "name": "祭雷术·雷诀",
-   "req": 150,
+   "req": 132,
    "rarity": 5,
    "slot": null,
    "teach": "jilei",
@@ -3119,7 +3119,7 @@
   {
    "id": "sk_chunli",
    "name": "春黎剑阵·阵图",
-   "req": 150,
+   "req": 132,
    "rarity": 5,
    "slot": null,
    "teach": "chunli",
@@ -3130,7 +3130,7 @@
   {
    "id": "sk_lianshen",
    "name": "炼神术·法诀",
-   "req": 200,
+   "req": 180,
    "rarity": 5,
    "slot": null,
    "teach": "lianshen",
@@ -3141,7 +3141,7 @@
   {
    "id": "sk_wandu",
    "name": "万毒混元身·法诀",
-   "req": 260,
+   "req": 200,
    "rarity": 5,
    "slot": null,
    "teach": "wandu",
@@ -3497,7 +3497,7 @@
   {
    "id": "sk_niandan",
    "name": "逆丹诀·法诀",
-   "req": 430,
+   "req": 420,
    "rarity": 4,
    "slot": null,
    "teach": "niandan",
@@ -3508,7 +3508,7 @@
   {
    "id": "sk_nuoyi",
    "name": "小挪移空间术·法诀",
-   "req": 440,
+   "req": 420,
    "rarity": 4,
    "slot": null,
    "teach": "nuoyi",
@@ -3519,7 +3519,7 @@
   {
    "id": "sk_dawuxing",
    "name": "大五行幻世诀·法诀",
-   "req": 520,
+   "req": 460,
    "rarity": 5,
    "slot": null,
    "teach": "dawuxing",
@@ -3530,7 +3530,7 @@
   {
    "id": "sk_zhenyan",
    "name": "真言化轮经·法诀",
-   "req": 540,
+   "req": 420,
    "rarity": 5,
    "slot": null,
    "teach": "zhenyan",
@@ -3542,7 +3542,7 @@
   {
    "id": "sk_tiansha",
    "name": "天煞镇狱功·法诀",
-   "req": 560,
+   "req": 520,
    "rarity": 5,
    "slot": null,
    "teach": "tiansha",
@@ -3565,7 +3565,7 @@
   {
    "id": "sk_dazhoutian",
    "name": "大周天星元功·石板",
-   "req": 460,
+   "req": 420,
    "rarity": 5,
    "slot": null,
    "teach": "dazhoutian",
@@ -3609,7 +3609,7 @@
   {
    "id": "sk_shennianqiu",
    "name": "神念囚笼·法诀",
-   "req": 520,
+   "req": 460,
    "rarity": 5,
    "slot": null,
    "teach": "shennianqiu",
@@ -3620,7 +3620,7 @@
   {
    "id": "sk_tongtian",
    "name": "通天剑阵·阵图",
-   "req": 580,
+   "req": 520,
    "rarity": 5,
    "slot": null,
    "teach": "tongtian",
@@ -3631,7 +3631,7 @@
   {
    "id": "sk_buxiu",
    "name": "不朽金云·法诀",
-   "req": 580,
+   "req": 520,
    "rarity": 5,
    "slot": null,
    "teach": "buxiu",
@@ -3642,7 +3642,7 @@
   {
    "id": "sk_zhuanling",
    "name": "真言转灵法·法诀",
-   "req": 580,
+   "req": 520,
    "rarity": 5,
    "slot": null,
    "teach": "zhuanling",
@@ -3653,7 +3653,7 @@
   {
    "id": "sk_wulei",
    "name": "五雷正法真经·雷卷",
-   "req": 580,
+   "req": 520,
    "rarity": 5,
    "slot": null,
    "teach": "wulei",
@@ -3664,7 +3664,7 @@
   {
    "id": "sk_dutian",
    "name": "都天神雷·雷诀",
-   "req": 580,
+   "req": 520,
    "rarity": 5,
    "slot": null,
    "teach": "dutian",
@@ -3675,7 +3675,7 @@
   {
    "id": "sk_mieshi",
    "name": "灭时神光·法诀",
-   "req": 580,
+   "req": 520,
    "rarity": 5,
    "slot": null,
    "teach": "mieshi",
@@ -3686,7 +3686,7 @@
   {
    "id": "sk_wujiemie",
    "name": "大五行灭绝拳·法诀",
-   "req": 640,
+   "req": 580,
    "rarity": 5,
    "slot": null,
    "teach": "wujiemie",
@@ -6838,12 +6838,6 @@
    "lv": 132,
    "item": "洞漩金光·法诀",
    "req": 150
-  },
-  {
-   "map": "帝江坊·夜阳城",
-   "lv": 520,
-   "item": "真言化轮经·法诀",
-   "req": 540
   }
  ]
 }

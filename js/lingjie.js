@@ -2348,46 +2348,48 @@
   //   念剑诀 V10C1755（7）、金罡灭魔神雷 V10C1861（6）、忘情诀 V10C1970（47）、逆灵真阴大法 V10C1824（5）
   // 人界那 44 门功法最晚到 req112（化神）就断了；灵界这一段补 7 门，一路铺到真仙。
   window.SKILLS.push(
-    { id: 'baimai', name: '百脉炼宝诀', icon: '🫀', max: 6, minLv: 150, type: 'passive',
+    { id: 'baimai', name: '百脉炼宝诀', icon: '🫀', max: 6, minLv: 132, type: 'passive',
       effect: { maxhp: 150, armor: 0.05 },
       desc: '百脉炼宝诀（V8C1351）：金阙玉书所载的炼体秘法，把法宝一件件炼进骨骼经脉、与肉身合而为一（V9C1415 元磁神山、五子同心魔都由双掌承载）。炼成的不是法术，是身子本身' },
-    { id: 'jingzhe', name: '惊蛰十二变', icon: '🐲', max: 6, minLv: 165, type: 'passive',
+    { id: 'jingzhe', name: '惊蛰十二变', icon: '🐲', max: 6, minLv: 132, type: 'passive',
       effect: { spd: 0.10, atkSpd: 0.05 },
       desc: '惊蛰十二变（V9C1425）：天鹏族大长老红云融汇诸多真灵变化所创，可化身十二种真灵之形——五色孔雀、山岳巨猿、雷鹏……（V9C1475）；变化之下，身法与出手皆随真灵之形大涨' },
-    { id: 'fenglei3', name: '三炼风雷翅', icon: '🪽', max: 6, minLv: 200, type: 'passive',
+    { id: 'fenglei3', name: '三炼风雷翅', icon: '🪽', max: 6, minLv: 132, type: 'passive',
       effect: { atkSpd: 0.10, spd: 0.06 },
       desc: '三炼风雷翅（V9C1392）：以天凤之翎与风属性极品灵石第三次重炼，风雷翅进阶灵宝，兼得鲲鹏之羽的空间神通；出手更快、遁速更疾' },
-    { id: 'nianjian', name: '念剑诀', icon: '💠', max: 6, minLv: 200, type: 'ranged',
-      atk: { kind: 'beam', base: 60, perLv: 22, cd: 1.4, countBase: 3, countPerLv: 0.5, spread: 0.2, pierceBase: 3, piercePerLv: 1 / 3, range: 520, life: 1.3, vfx: 'gold' },
+    { id: 'nianjian', name: '念剑诀', icon: '💠', max: 6, minLv: 180, type: 'ranged',
+      // V10C1755 念剑诀悟于炼虚后期（当章明写「身处炼虚期」「不足图中十之一二」）；
+      // 数值按「只悟十之一二」收着：仍强过同期祭雷术，但不该把同阶其它功法全挤成摆设
+      atk: { kind: 'beam', base: 36, perLv: 12, cd: 1.6, countBase: 3, countPerLv: 0.34, spread: 0.2, pierceBase: 3, piercePerLv: 1 / 3, range: 520, life: 1.3, vfx: 'gold' },
       desc: '念剑诀（V10C1755）：从图中自行领悟出的神通——不掐诀、不抬手，一念起处三道剑光已在人前；只悟得图中十之一二，融入青蟠剑阵便令剑阵威力大增（V10C1794）' },
-    { id: 'jingang2', name: '金罡灭魔神雷', icon: '💥', max: 6, minLv: 260, type: 'ranged_aoe',
+    { id: 'jingang2', name: '金罡灭魔神雷', icon: '💥', max: 6, minLv: 240, type: 'ranged_aoe',
       atk: { kind: 'thunder', base: 90, perLv: 32, cd: 2.6, countBase: 2, countPerLv: 0.34, range: 640, vfx: 'thunder' },
       desc: '金罡灭魔神雷（V10C1861）：对付域外天魔的利器，须合体后期之后才谈得上准备；专劈魔道，雷落之处魔气溃散' },
-    { id: 'wangqing', name: '忘情诀', icon: '🌙', max: 5, minLv: 330, type: 'passive',
+    { id: 'wangqing', name: '忘情诀', icon: '🌙', max: 5, minLv: 220, type: 'passive',
       effect: { xpMul: 0.10, crit: 0.04, dmg: 0.04 },
       desc: '忘情诀（V10C1970）：敖啸老祖当年无意中得到的一套上古秘术，传给银月修补心境破绽——威力奇大，于心境修炼更有不可思议之效；只是修到小成，七情六欲便渐次淡去（V10C2147）' },
-    { id: 'niling', name: '逆灵真阴大法', icon: '🌑', max: 6, minLv: 420, type: 'aura',
+    { id: 'niling', name: '逆灵真阴大法', icon: '🌑', max: 6, minLv: 200, type: 'aura',
       atk: { kind: 'field', base: 24, perLv: 10, radBase: 120, radPerLv: 14, slow: 0.35, cdHit: 0.5, vfx: 'ice' },
       desc: '逆灵真阴大法（V10C1824/V11C2188）：洞天鼠王参悟出的逆天神通，能逆转金阙玉书所载秘术；真阴之气倒卷成域，踏入这丈许方圆，法力运转先滞半截' },
     // ===== Y 版补遗：原著有、此前漏做的灵界六门（V7–V11） =====
-    // 金刚诀 V7C1196 章名（80 命中）：灵界凡人炼体系，不借灵根直接引灵气淬体，五层
-    { id: 'jingang', name: '金刚诀', icon: '💪', max: 6, minLv: 132, type: 'passive',
+    // 金刚诀 V7C1196 章名（80 命中）：灵界凡人炼体系，不借灵根直接引灵气淬体，五层；韩立元婴后期飞升灵界后所学
+    { id: 'jingang', name: '金刚诀', icon: '💪', max: 6, minLv: 102, type: 'passive',
       effect: { maxhp: 140, armor: 0.06 },
       desc: '灵界凡人炼体的基础功法（V7C1196）：不借灵根，直接引外界灵气淬炼肉身；共五层，修到第二层便要经受易经洗髓之痛，能到第三层者已不多。韩立失了法力之后，正是靠它重新站稳' },
-    // 祭雷术 V9C1473 章名《祭雷之术》（32 命中）：驱雷术中最主要的一门，韩立学成后当场演示
-    { id: 'jilei', name: '祭雷术', icon: '⚡', max: 6, minLv: 150, type: 'ranged_aoe',
+    // 祭雷术 V9C1473 章名《祭雷之术》（32 命中）：驱雷术中最主要的一门，化神后期韩立学成后当场演示
+    { id: 'jilei', name: '祭雷术', icon: '⚡', max: 6, minLv: 132, type: 'ranged_aoe',
       atk: { kind: 'thunder', base: 46, perLv: 17, cd: 2.1, countBase: 1, countPerLv: 0.34, range: 640, vfx: 'thunder' },
       desc: '驱雷术中最主要的一门（V9C1473）：以神念祭炼雷力、引雷入法。韩立凭金雷竹炼成的本命飞剑上手极快；连六足都叫他「到此为止，不必真放出辟邪神雷的真正威能」' },
     // 春黎剑阵 V9C1526（42 命中）：青元剑诀第一套剑阵，以幻术为阵基，化神中后期可运用
-    { id: 'chunli', name: '春黎剑阵', icon: '🌸', max: 6, minLv: 150, type: 'aura',
+    { id: 'chunli', name: '春黎剑阵', icon: '🌸', max: 6, minLv: 132, type: 'aura',
       atk: { kind: 'orbit', base: 14, perLv: 6, rad: 80, countBase: 4, countPerLv: 0.5, cdHit: 0.35, vfx: 'swordarray' },
       desc: '青元剑诀第一套剑阵（V9C1526）：以幻术为阵基，化神中后期便可运用，复杂深奥远在大庚剑阵之上，困禁遁术尤胜一筹。韩立重炼七十二口青竹蜂云剑后，才真正参悟（V9C1531）' },
     // 炼神术 V9C1740 章名（84+330 命中）：灵界密洞金篆文所载仙界秘术，专炼神识
-    { id: 'lianshen', name: '炼神术', icon: '🧠', max: 6, minLv: 200, type: 'passive',
+    { id: 'lianshen', name: '炼神术', icon: '🧠', max: 6, minLv: 180, type: 'passive',
       effect: { xpMul: 0.09, crit: 0.04 },
       desc: '灵界密洞金篆文所载的仙界秘术（V9C1740）：专炼神识，每进一层神念便强出一大截；第四层修成，神念可凝成囚笼困敌（X3C580）' },
-    // 万毒混元身 V10C1840 章名（10 命中）：异族炼体术，以剧毒灵液涂抹全身淬体
-    { id: 'wandu', name: '万毒混元身', icon: '☠️', max: 6, minLv: 260, type: 'passive',
+    // 万毒混元身 V10C1840 章名（10 命中）：异族炼体术，以剧毒灵液涂抹全身淬体（V10 合体段）
+    { id: 'wandu', name: '万毒混元身', icon: '☠️', max: 6, minLv: 200, type: 'passive',
       effect: { maxhp: 260, armor: 0.07 },
       desc: '异族炼体秘术（V10C1840）：以剧毒灵液涂抹全身，再用秘术将灵液效用尽数吸入，把肉身根基炼得愈发稳固；头几层普通剧毒材料即可，修到后三层，便极难在人族地界凑齐合适的剧毒材料，只好打起了妖族的主意' },
     // 五藏锻元功 V11C2334 章名（6 命中）：金阙玉书所载仙界秘术，锻淬五脏藏元
@@ -2398,30 +2400,30 @@
 
   // 法诀道具（teach 类：拿到要回洞府学，学了才进功法位）
   window.ITEMS.push(
-    { id: 'sk_baimai', name: '百脉炼宝诀·法诀', rarity: 4, icon: '📕', req: 150, teach: 'baimai',
+    { id: 'sk_baimai', name: '百脉炼宝诀·法诀', rarity: 4, icon: '📕', req: 132, teach: 'baimai',
       desc: '习得《百脉炼宝诀》。V8C1351 天渊城所得，炼的是身上这一副皮囊' },
-    { id: 'sk_jingzhe', name: '惊蛰十二变·法诀', rarity: 4, icon: '📕', req: 165, teach: 'jingzhe',
+    { id: 'sk_jingzhe', name: '惊蛰十二变·法诀', rarity: 4, icon: '📕', req: 132, teach: 'jingzhe',
       desc: '习得《惊蛰十二变》。V9C1425 风元大陆所得，十二形轮转，身形如蛰虫乍醒' },
-    { id: 'sk_fenglei3', name: '三炼风雷翅·炼法', rarity: 4, icon: '📕', req: 200, teach: 'fenglei3',
+    { id: 'sk_fenglei3', name: '三炼风雷翅·炼法', rarity: 4, icon: '📕', req: 132, teach: 'fenglei3',
       desc: '风雷翅第三次重炼的法门（V9C1392）。翅上风雷合一，快过从前' },
-    { id: 'sk_nianjian', name: '念剑诀·法诀', rarity: 4, icon: '📕', req: 200, teach: 'nianjian',
+    { id: 'sk_nianjian', name: '念剑诀·法诀', rarity: 4, icon: '📕', req: 180, teach: 'nianjian',
       desc: '习得《念剑诀》。V10C1755 重返天渊城所得，念起剑出，不必抬手' },
-    { id: 'sk_jingang2', name: '金罡灭魔神雷·雷诀', rarity: 5, icon: '📕', req: 260, teach: 'jingang2',
+    { id: 'sk_jingang2', name: '金罡灭魔神雷·雷诀', rarity: 5, icon: '📕', req: 240, teach: 'jingang2',
       desc: '习得金罡灭魔神雷（V10C1861）。原著里韩立拿来对付魔君的手段之一' },
-    { id: 'sk_wangqing', name: '忘情诀·法诀', rarity: 5, icon: '📕', req: 330, teach: 'wangqing',
+    { id: 'sk_wangqing', name: '忘情诀·法诀', rarity: 5, icon: '📕', req: 220, teach: 'wangqing',
       desc: '习得《忘情诀》。V10C1970 银月与七星月体一线所得，斩的是心里的挂碍' },
-    { id: 'sk_niling', name: '逆灵真阴大法·法诀', rarity: 5, icon: '📕', req: 420, teach: 'niling',
+    { id: 'sk_niling', name: '逆灵真阴大法·法诀', rarity: 5, icon: '📕', req: 200, teach: 'niling',
       desc: '习得《逆灵真阴大法》（V10C1824）。真阴倒卷成域，是韩立压箱底的那一层' },
     // ---- Y 版补遗：灵界六门法诀 ----
-    { id: 'sk_jingang', name: '金刚诀·法诀', rarity: 4, icon: '📕', req: 132, teach: 'jingang',
+    { id: 'sk_jingang', name: '金刚诀·法诀', rarity: 4, icon: '📕', req: 102, teach: 'jingang',
       desc: '习得《金刚诀》（V7C1196）。灵界凡人炼体功法，五层易筋洗髓' },
-    { id: 'sk_jilei', name: '祭雷术·雷诀', rarity: 5, icon: '📕', req: 150, teach: 'jilei',
+    { id: 'sk_jilei', name: '祭雷术·雷诀', rarity: 5, icon: '📕', req: 132, teach: 'jilei',
       desc: '习得《祭雷术》（V9C1473）。驱雷术的核心，引雷入法' },
-    { id: 'sk_chunli', name: '春黎剑阵·阵图', rarity: 5, icon: '📕', req: 150, teach: 'chunli',
+    { id: 'sk_chunli', name: '春黎剑阵·阵图', rarity: 5, icon: '📕', req: 132, teach: 'chunli',
       desc: '习得《春黎剑阵》（V9C1526）。青元剑诀第一套剑阵，以幻术为阵基' },
-    { id: 'sk_lianshen', name: '炼神术·法诀', rarity: 5, icon: '📕', req: 200, teach: 'lianshen',
+    { id: 'sk_lianshen', name: '炼神术·法诀', rarity: 5, icon: '📕', req: 180, teach: 'lianshen',
       desc: '习得《炼神术》（V9C1740）。仙界秘术，专炼神识' },
-    { id: 'sk_wandu', name: '万毒混元身·法诀', rarity: 5, icon: '📕', req: 260, teach: 'wandu',
+    { id: 'sk_wandu', name: '万毒混元身·法诀', rarity: 5, icon: '📕', req: 200, teach: 'wandu',
       desc: '习得《万毒混元身》（V10C1840）。以剧毒灵液淬体的异族炼体术' },
     { id: 'sk_wuzang', name: '五藏锻元功·法诀', rarity: 5, icon: '📜', req: 260, teach: 'wuzang',
       desc: '习得《五藏锻元功》（V11C2334）。金阙玉书所载，锻淬五脏以藏元固本' }

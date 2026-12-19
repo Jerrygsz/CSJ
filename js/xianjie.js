@@ -909,23 +909,23 @@
   // ========================= 五、仙界功法（卷一两门） =========================
   // 逆丹诀 X1C32（4 次）、小挪移空间术 X1C51（2 次）。
   window.SKILLS.push(
-    { id: 'niandan', name: '逆丹诀', icon: '🔄', max: 6, minLv: 430, type: 'passive',
+    { id: 'niandan', name: '逆丹诀', icon: '🔄', max: 6, minLv: 420, type: 'passive',
       effect: { xpMul: 0.06 },
       desc: '逆丹诀（X1C32）：灵界偶得的一门偏门秘术，能将丹药逆向炼制、分解——推不出丹方，却能辨出所用药材；服丹时每层约半成把握把这一枚原样倒炼回来，一枚不耗' },
-    { id: 'nuoyi', name: '小挪移空间术', icon: '✨', max: 6, minLv: 440, type: 'passive',
+    { id: 'nuoyi', name: '小挪移空间术', icon: '✨', max: 6, minLv: 420, type: 'passive',
       effect: { spd: 0.14, armor: 0.05 },
       desc: '小挪移空间术（X1C51/52）：冷焰宗长老借小挪移虚灵盘布下的空间挪移之术，银霞罩住百余丈，人便被摄到别处；石穿空手里的小挪移转轮盘也是同一路短距传送（X3C724）' },
     // 大五行幻世诀（X3C642，198 次）：卷三主角功法。有时间法则之物相助，修炼速度能快上数倍。
-    { id: 'dawuxing', name: '大五行幻世诀', icon: '☯️', max: 6, minLv: 520, type: 'passive',
+    { id: 'dawuxing', name: '大五行幻世诀', icon: '☯️', max: 6, minLv: 460, type: 'passive',
       effect: { dmg: 0.22, maxhp: 260 },
       desc: '弥罗老祖所留的真言门最高秘典（X3C674）：以《须弥感应篇》为总纲，将真言化轮经、幻辰宝典、水衍四时诀、东乙枯荣经、断时流火集五部时间功法合而为一（X3C795/796）' },
     // 真言化轮经（X2C197，1218 次）：仙界最常见也最重的根本经文。
-    { id: 'zhenyan', name: '真言化轮经', icon: '☸️', max: 6, minLv: 540, type: 'passive',
+    { id: 'zhenyan', name: '真言化轮经', icon: '☸️', max: 6, minLv: 420, type: 'passive',
       effect: { maxhp: 340, armor: 0.12 },
       desc: '真言门的时间功法（X2C197）：以凝练真言宝轮为第一关，九成修炼者都卡在这儿；修到第三重始能领悟时间法则。真言门另辟蹊径仿铸宝轮实物，改称《无相真轮经》' },
     // 天煞镇狱功（150 次）：五件时间法则具象之物融成一记五色融光之后，
     // 韩立就是凭着它与真灵血脉同转，变作三头六臂的神魔形态，一拳一爪取了奇摩子（X4C1128）。
-    { id: 'tiansha', name: '天煞镇狱功', icon: '⛓️', max: 6, minLv: 560, type: 'passive',
+    { id: 'tiansha', name: '天煞镇狱功', icon: '⛓️', max: 6, minLv: 520, type: 'passive',
       effect: { dmg: 0.26, maxhp: 320 },
       desc: '天煞镇狱功（X3C890）：共十二层，可打通四百五十处玄窍，并载有彻底炼化真灵血脉之法；真灵血脉同转、以气血之力化形，人身便化作三头六臂（X3C988）' },
     // ===== Y 版补遗：原著有、此前漏做的仙界十三门（X1–X5） =====
@@ -934,7 +934,7 @@
       effect: { maxhp: 180, armor: 0.06 },
       desc: '冷焰宗玉简所载的炼体功法（X1C38）：引北斗星力入体、一窍一窍地开。韩立在灵寰界失了法力，就是从这一门重新练起' },
     // 大周天星元功 X2C295 章名（93 命中）：冷焰老祖所留石板，小北斗星元功的完整篇
-    { id: 'dazhoutian', name: '大周天星元功', icon: '🌌', max: 6, minLv: 460, type: 'passive',
+    { id: 'dazhoutian', name: '大周天星元功', icon: '🌌', max: 6, minLv: 420, type: 'passive',
       effect: { maxhp: 300, armor: 0.10 },
       desc: '冷焰老祖所留的上半部星元功法石板（X2C295），后于幽寒宫取回下半部玉简才凑齐全篇（X2C400/444）：小北斗只开一隅，大周天才把周天星辰之力尽数纳入窍中，肉身脱胎换骨' },
     // 玄煞暝灵功 X2C466（19 命中）：炼煞气开仙窍
@@ -950,57 +950,79 @@
       effect: { armor: 0.10, maxhp: 260 },
       desc: '专炼双臂玄窍的功法（X3C876）：双臂窍门一开，拳掌便有千钧之力，硬接法宝也不吃亏' },
     // 神念囚笼 X3C580（32 命中）：炼神术第四层神通，神念凝成囚笼困敌
-    { id: 'shennianqiu', name: '神念囚笼', icon: '🔮', max: 6, minLv: 520, type: 'ranged',
+    { id: 'shennianqiu', name: '神念囚笼', icon: '🔮', max: 6, minLv: 460, type: 'ranged',
       atk: { kind: 'homing', base: 48, perLv: 18, cd: 2.8, countBase: 1, countPerLv: 0.34, range: 540, life: 2.4, vfx: 'soul', stun: 1.2 },
       desc: '炼神术第四层修成的神通（X3C580）：神念离体凝成一座无形囚笼，兜头罩下；人还站着，神念已被困在笼里挣不出来' },
     // 通天剑阵 X4C1068（64 命中）：太岁府所得阵图，剑阵通天
-    { id: 'tongtian', name: '通天剑阵', icon: '🗡️', max: 6, minLv: 580, type: 'aura',
+    { id: 'tongtian', name: '通天剑阵', icon: '🗡️', max: 6, minLv: 520, type: 'aura',
       atk: { kind: 'orbit', base: 46, perLv: 18, rad: 92, countBase: 5, countPerLv: 0.5, cdHit: 0.32, vfx: 'swordarray' },
       desc: '太岁府阵图所载的剑阵（X4C1068）：剑光层层叠起、上冲如虹，故名通天。人立阵中，四面八方都是剑' },
     // 不朽金云 X4C1148（15 命中）：真言门第一防护神通
-    { id: 'buxiu', name: '不朽金云', icon: '☁️', max: 6, minLv: 580, type: 'aura',
+    { id: 'buxiu', name: '不朽金云', icon: '☁️', max: 6, minLv: 520, type: 'aura',
       atk: { kind: 'orbit', base: 40, perLv: 15, rad: 58, countBase: 0, countPerLv: 1, cdHit: 0.4, vfx: 'goldcloud' },
       desc: '真言门诸多神通中防护第一（X4C1148）：一朵金云悬在身周，万邪不侵、诸法不破，须时间功法足够深厚才驾驭得住；金云绕身，近身者撞上云气也要吃亏' },
     // 真言转灵法 X4C1158（9 命中）：真言门功法，转灵化力
-    { id: 'zhuanling', name: '真言转灵法', icon: '🔄', max: 6, minLv: 580, type: 'passive',
+    { id: 'zhuanling', name: '真言转灵法', icon: '🔄', max: 6, minLv: 520, type: 'passive',
       effect: { xpMul: 0.10, dmg: 0.08 },
       desc: '弥罗老祖所传的秘术（X4C1158）：以神魂之力为媒介，用自身的一种法则之力模拟另一种法则之力；经念得越熟，转得越快' },
     // 五雷正法真经 X4C1123/1157（19 命中）：诸天雷法总纲
-    { id: 'wulei', name: '五雷正法真经', icon: '⚡', max: 6, minLv: 580, type: 'ranged_aoe',
+    { id: 'wulei', name: '五雷正法真经', icon: '⚡', max: 6, minLv: 520, type: 'ranged_aoe',
       atk: { kind: 'thunder', base: 110, perLv: 36, cd: 2.2, countBase: 2, countPerLv: 0.34, range: 660, vfx: 'thunder' },
       desc: '黑天魔祖所赠的雷法真经（X4C1123）：此界诸天雷法的总纲，蕴含无上雷道法则；一经催动，数道天雷齐落，专劈邪魔外道' },
     // 都天神雷 X4C1191（19 命中）：青竹蜂云剑雷力进阶
-    { id: 'dutian', name: '都天神雷', icon: '🌩️', max: 6, minLv: 580, type: 'ranged_aoe',
+    { id: 'dutian', name: '都天神雷', icon: '🌩️', max: 6, minLv: 520, type: 'ranged_aoe',
       atk: { kind: 'thunder', base: 140, perLv: 45, cd: 2.6, countBase: 2, countPerLv: 0.34, range: 680, vfx: 'thunder' },
       desc: '青竹蜂云剑重炼之后，剑内雷电法则大增，进化成三十六天雷中的都天神雷（X4C1191）——传闻是三十六天雷里破坏力最强的一种，足可毁灭一切' },
     // 灭时神光 X4C1151：时间法则的攻杀神通
-    { id: 'mieshi', name: '灭时神光', icon: '⏳', max: 6, minLv: 580, type: 'ranged',
+    { id: 'mieshi', name: '灭时神光', icon: '⏳', max: 6, minLv: 520, type: 'ranged',
       atk: { kind: 'beam', base: 120, perLv: 40, cd: 2.4, countBase: 1, countPerLv: 0.34, range: 560, pierceBase: 3, life: 1.4, vfx: 'time' },
       desc: '时间法则凝成的攻杀神通（X4C1151）：神光过处，光阴如被削去一截；光不烈，却让人避无可避' },
     // 大五行灭绝拳 X5C1331（9 命中）：五行之力汇成一记金色巨拳
-    { id: 'wujiemie', name: '大五行灭绝拳', icon: '✊', max: 6, minLv: 640, type: 'ranged_aoe',
-      atk: { kind: 'burst', base: 180, perLv: 60, cdBase: 5.0, cdPerLv: 0.3, cdMin: 3.2, radBase: 130, radPerLv: 18, range: 9999, vfx: 'fist' },
+    { id: 'wujiemie', name: '大五行灭绝拳', icon: '✊', max: 6, minLv: 580, type: 'ranged_aoe',
+      atk: { kind: 'burst', base: 280, perLv: 100, cdBase: 4.4, cdPerLv: 0.3, cdMin: 2.4, radBase: 130, radPerLv: 18, range: 9999, vfx: 'fist' },
       desc: '五行之力汇于一拳的神通（X5C1331）：金木水火土五色归一，凝成一只金色巨拳砸下；拳落之处，五行俱灭' }
   );
 
+  // 灵界 / 仙界功法的属性（原著明写的那几门）——
+  // skills.js 的 stampSkillAttr 只在人界 45 门加载时跑过；这两卷是后 push 进来的，漏了挂属性，
+  // 结果金罡灭魔神雷「专劈魔道」却吃不到雷克魔的 1.5 倍、剑阵与念剑诀也不算剑、神念囚笼不算神识。
+  (function stampLateAttrs() {
+    const T = {
+      // 雷法：祭雷术 / 金罡灭魔神雷 / 五雷正法真经 / 都天神雷，雷克魔、煞、阴、血
+      jilei: 'lei', jingang2: 'lei', wulei: 'lei', dutian: 'lei',
+      // 青元剑诀一脉的剑阵与念剑诀
+      chunli: 'jian', nianjian: 'jian', tongtian: 'jian',
+      // 神念囚笼是炼神术第四层的神识神通
+      shennianqiu: 'shen',
+      // 不朽金云：防护金光，金光压阴物
+      buxiu: 'guang',
+      // 逆灵真阴大法：真阴之气倒卷成域
+      niling: 'yin'
+    };
+    for (const s of window.SKILLS) {
+      const a = T[s.id]; if (!a) continue;
+      s.attr = a; if (s.atk) s.atk.attr = a;
+    }
+  })();
+
   window.ITEMS.push(
-    { id: 'sk_niandan', name: '逆丹诀·法诀', rarity: 4, icon: '📕', req: 430, teach: 'niandan',
+    { id: 'sk_niandan', name: '逆丹诀·法诀', rarity: 4, icon: '📕', req: 420, teach: 'niandan',
       desc: '习得《逆丹诀》（X1C32）。灵界偶得的一门偏门秘术，能倒炼丹药、辨其药材' },
-    { id: 'sk_nuoyi', name: '小挪移空间术·法诀', rarity: 4, icon: '📕', req: 440, teach: 'nuoyi',
+    { id: 'sk_nuoyi', name: '小挪移空间术·法诀', rarity: 4, icon: '📕', req: 420, teach: 'nuoyi',
       desc: '习得《小挪移空间术》（X1C51《小挪移空间术》）。挪一步，换个地方' }
   );
 
   window.ITEMS.push(
-    { id: 'sk_dawuxing', name: '大五行幻世诀·法诀', rarity: 5, icon: '📜', req: 520, teach: 'dawuxing',
+    { id: 'sk_dawuxing', name: '大五行幻世诀·法诀', rarity: 5, icon: '📜', req: 460, teach: 'dawuxing',
       desc: '习得《大五行幻世诀》（X3C642《不凑热闹》）。真言门遗迹中所求的最高秘典' },
-    { id: 'sk_zhenyan', name: '真言化轮经·法诀', rarity: 5, icon: '📕', req: 540, teach: 'zhenyan',
+    { id: 'sk_zhenyan', name: '真言化轮经·法诀', rarity: 5, icon: '📕', req: 420, teach: 'zhenyan',
       desc: '习得《真言化轮经》（X2C197《真言化轮经》，1218 次）。仙界人人都念的那部经' },
-    { id: 'sk_tiansha', name: '天煞镇狱功·法诀', rarity: 5, icon: '📕', req: 560, teach: 'tiansha',
+    { id: 'sk_tiansha', name: '天煞镇狱功·法诀', rarity: 5, icon: '📕', req: 520, teach: 'tiansha',
       desc: '习得《天煞镇狱功》（X3C890《天煞镇狱功》）。可开四百五十处玄窍，化三头六臂（X3C988）' },
     // ---- Y 版补遗：仙界十三门法诀 ----
     { id: 'sk_xiaobeidou', name: '小北斗星元功·玉简', rarity: 4, icon: '📕', req: 420, teach: 'xiaobeidou',
       desc: '习得《小北斗星元功》（X1C38《小北斗星元功》，46 次）。冷焰宗炼体玉简' },
-    { id: 'sk_dazhoutian', name: '大周天星元功·石板', rarity: 5, icon: '📜', req: 460, teach: 'dazhoutian',
+    { id: 'sk_dazhoutian', name: '大周天星元功·石板', rarity: 5, icon: '📜', req: 420, teach: 'dazhoutian',
       desc: '习得《大周天星元功》（X2C295《大周天星元功》）。冷焰老祖所留上半部石板，下半部在幽寒宫（X2C400）' },
     { id: 'sk_xuanming', name: '玄煞暝灵功·法诀', rarity: 5, icon: '📕', req: 460, teach: 'xuanming',
       desc: '习得《玄煞暝灵功》（X2C466）。从老道处得来的偏门煞气功法，引煞冲窍' },
@@ -1008,21 +1030,21 @@
       desc: '习得《羽化飞升功》（X3C856，60 次）。专炼双腿玄窍' },
     { id: 'sk_dalijingang', name: '大力金刚诀·法诀', rarity: 5, icon: '📕', req: 520, teach: 'dalijingang',
       desc: '习得《大力金刚诀》（X3C876，22 次）。专炼双臂玄窍' },
-    { id: 'sk_shennianqiu', name: '神念囚笼·法诀', rarity: 5, icon: '📕', req: 520, teach: 'shennianqiu',
+    { id: 'sk_shennianqiu', name: '神念囚笼·法诀', rarity: 5, icon: '📕', req: 460, teach: 'shennianqiu',
       desc: '习得神念囚笼（X3C580，32 次）。炼神术第四层神通，神念化笼困敌' },
-    { id: 'sk_tongtian', name: '通天剑阵·阵图', rarity: 5, icon: '📜', req: 580, teach: 'tongtian',
+    { id: 'sk_tongtian', name: '通天剑阵·阵图', rarity: 5, icon: '📜', req: 520, teach: 'tongtian',
       desc: '习得《通天剑阵》（X4C1068，64 次）。太岁府所得阵图，剑光上冲如虹' },
-    { id: 'sk_buxiu', name: '不朽金云·法诀', rarity: 5, icon: '📕', req: 580, teach: 'buxiu',
+    { id: 'sk_buxiu', name: '不朽金云·法诀', rarity: 5, icon: '📕', req: 520, teach: 'buxiu',
       desc: '习得《不朽金云》（X4C1148，15 次）。真言门第一防护神通' },
-    { id: 'sk_zhuanling', name: '真言转灵法·法诀', rarity: 5, icon: '📕', req: 580, teach: 'zhuanling',
+    { id: 'sk_zhuanling', name: '真言转灵法·法诀', rarity: 5, icon: '📕', req: 520, teach: 'zhuanling',
       desc: '习得《真言转灵法》（X4C1158，9 次）。真言门转灵化力之法' },
-    { id: 'sk_wulei', name: '五雷正法真经·雷卷', rarity: 5, icon: '📕', req: 580, teach: 'wulei',
+    { id: 'sk_wulei', name: '五雷正法真经·雷卷', rarity: 5, icon: '📕', req: 520, teach: 'wulei',
       desc: '习得《五雷正法真经》（X4C1123/1157，19 次）。诸天雷法总纲' },
-    { id: 'sk_dutian', name: '都天神雷·雷诀', rarity: 5, icon: '📕', req: 580, teach: 'dutian',
+    { id: 'sk_dutian', name: '都天神雷·雷诀', rarity: 5, icon: '📕', req: 520, teach: 'dutian',
       desc: '习得都天神雷（X4C1191，19 次）。青竹蜂云剑雷力推到极处的神通' },
-    { id: 'sk_mieshi', name: '灭时神光·法诀', rarity: 5, icon: '📕', req: 580, teach: 'mieshi',
+    { id: 'sk_mieshi', name: '灭时神光·法诀', rarity: 5, icon: '📕', req: 520, teach: 'mieshi',
       desc: '习得灭时神光（X4C1151）。时间法则凝成的攻杀神通' },
-    { id: 'sk_wujiemie', name: '大五行灭绝拳·法诀', rarity: 5, icon: '📕', req: 640, teach: 'wujiemie',
+    { id: 'sk_wujiemie', name: '大五行灭绝拳·法诀', rarity: 5, icon: '📕', req: 580, teach: 'wujiemie',
       desc: '习得大五行灭绝拳（X5C1331，9 次）。五行归一，凝成金色巨拳' }
   );
 

@@ -1172,20 +1172,51 @@ F.clearProgress(); F.setLevel(60); F.unlockAll();
 F.enterMap('houshan', 'easy'); frames(20);
 const sk0 = F.skillState();
 ok(sk0.equipped.length <= sk0.slots, '装配数不超过槽位', sk0);
-// 没学过的装不上；学会之后才谈得上装配
+// 没学过的装不上；学会之后才谈得上装配（挑一门进攻型：被动不占槽、不走装配）
 const lrNow = F.skillState().learned;
-const notLearned = W.SKILLS.map(x => x.id).find(id => !(lrNow[id] > 0));
-ok(!!notLearned, '找得到一门还没学过的功法', notLearned);
+const notLearned = W.SKILLS.find(x => !(lrNow[x.id] > 0) && x.type !== 'passive').id;
+ok(!!notLearned, '找得到一门还没学过的进攻型功法', notLearned);
 eq(F.setSkill(notLearned, true), 'none', '未习得的功法装不上（' + notLearned + '）');
 F.learn(notLearned);
 ok((F.skillState().learned[notLearned] || 0) > 0, '习得 ' + notLearned);
-eq(F.setSkill(notLearned, true), 'ok', '学会之后才运得起来');
+ok(['ok', 'on'].indexOf(F.setSkill(notLearned, true)) >= 0, '学会之后才运得起来（空槽自动戴上，或手动运起）');
 ok(F.skillState().equipped.indexOf(notLearned) >= 0, '装配生效');
 F.setSkill(notLearned, false);
 ok(F.skillState().equipped.indexOf(notLearned) < 0, '卸下了 ' + notLearned);
 // 装满即止
 for (const sk of W.SKILLS) F.setSkill(sk.id, true);
 ok(F.skillState().equipped.length <= F.skillState().slots, '装满即止，不会超出槽位', F.skillState());
+
+// 被动功法：学会即常驻、不占装配槽（AD 版：此前要手动「运起」占槽，与注释/面板上「常驻不占槽」拧着）
+F.clearProgress(); F.setLevel(60); F.unlockAll();
+F.enterMap('houshan', 'easy'); frames(20);
+const ps0 = F.runStats(), stP0 = F.skillState();
+ok(!(stP0.learned.shadan > 0), '煞丹术（被动）尚未习得', stP0.learned.shadan);
+ok(stP0.equipped.every(id => (W.SKILLS.find(s => s.id === id) || {}).type !== 'passive'), '装配槽里不出现被动功法', stP0.equipped);
+F.learn('shadan');   // 煞丹术：被动，maxhp +60 / 层（minLv 38）
+eq(F.setSkill('shadan', true), 'passive', '被动功法不靠「运起」——学会即常驻');
+ok(F.skillState().equipped.indexOf('shadan') < 0, '被动功法不占装配槽');
+F.enterMap('houshan', 'easy'); frames(20);
+const ps1 = F.runStats();
+ok(ps1.maxhp >= ps0.maxhp + 50, '被动功法没装也真生效（煞丹术 maxhp +60）', { before: ps0.maxhp, after: ps1.maxhp });
+eq(F.setSkill('shadan', false), 'passive', '被动功法常驻在身，卸不掉');
+// 被动软封顶：把全部被动学满，单项加成不得超过 cap（双曲软封顶 eff = v/(1+v/cap) < cap）
+{
+  F.clearProgress(); F.setLevel(640); F.unlockAll();
+  F.enterMap('houshan', 'easy'); frames(20);
+  for (const s of W.SKILLS) if (s.type === 'passive') { F.learn(s.id); F.addSkill(s.id, s.max); }
+  frames(10);
+  const sums = F.passiveSums();
+  const keys = Object.keys(sums);
+  const over = keys.filter(k => sums[k].eff > sums[k].cap + 1e-6);
+  const st = F.skillState();
+  ok(keys.length >= 9 && sums.dmg && sums.spd, '被动加成逐项有软封顶（学到道祖也不无限膨胀）', keys);
+  ok(over.length === 0, '被动各项实际生效值都不超过软封顶', over.map(k => k + '=' + sums[k].eff + '/' + sums[k].cap));
+  ok(sums.dmg.raw > sums.dmg.cap && sums.dmg.eff < sums.dmg.cap,
+    '四十一门被动全学满：伤害当期原始累加被压回封顶内（不再叠到 +631%）', sums.dmg);
+  ok(st.equipped.length <= st.slots, '四十一门被动全学，进攻型槽位不被挤占', { eq: st.equipped.length, slots: st.slots });
+  ok(st.equipped.every(id => (W.SKILLS.find(s => s.id === id) || {}).type !== 'passive'), '被动全学也不会混进装配槽', st.equipped);
+}
 
 // 境界一破：只留一门主力（优先攻击类）
 F.clearProgress(); F.setLevel(30); F.unlockAll();

@@ -596,7 +596,8 @@ const FX = await page.evaluate(() => {
   };
 });
 ok(FX.skills.every(Boolean), '灵界七门功法已注册', FX.skills);
-ok(FX.skills.map(s => s && s.minLv).join(',') === '150,165,200,200,260,330,420', '灵界功法等级铺满 150→420', FX.skills.map(s => s && s.minLv));
+// AD 版：按原著阶段下放（化神后期 132 / 炼虚 150–180 / 合体 200–240）；逐门出处见 qa/skill-stage-spec.mjs
+ok(FX.skills.map(s => s && s.minLv).join(',') === '132,132,132,180,240,220,200', '灵界七门功法按原著阶段落位（化神 132 → 合体 240）', FX.skills.map(s => s && s.minLv));
 ok(FX.items.every(x => x && x.req && x.teach), '七门功法都有对应法诀道具', FX.items);
 ok(FX.slots.join(',') === '5,6,7,7,8', '功法位随境界扩到 8（化神5→炼虚6→合体7→渡劫8）', FX.slots);
 ok(FX.caps.join(',') === '7,8,10', '功法层数上限随境界放开（化神7→炼虚8→真仙10）', FX.caps);

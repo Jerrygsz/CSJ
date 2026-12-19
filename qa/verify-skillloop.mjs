@@ -1,5 +1,5 @@
-// 功法循环守门：①瓶颈缺料不再反复弹全屏面板（每图只弹幕一次）②打完图只留三门最精
-// （等级沿用、同层随机、剧情传世功法不清）③进图前自选沿用（战前运功照旧）。
+// 功法循环守门：①瓶颈缺料不再反复弹全屏面板（每图只弹幕一次）②打完图进攻型只留三门最精
+// （等级沿用、同层随机、剧情传世功法不清；AD 版起被动功法学会即常驻、不占槽、不参与收敛）③进图前自选沿用（战前运功照旧）。
 // 用法：node qa/verify-skillloop.mjs
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -61,7 +61,7 @@ ok(r1.shown2 === false, '继续战斗也不再弹面板', r1);
 ok(r1.hinted === true, '瓶颈已标记提醒', r1);
 ok(r1.banner1.indexOf('缺') >= 0, '弹幕提示了缺什么物事（一次）', r1.banner1);
 
-// ===== 2. 打完图 Top3 收敛：只留三门最精，等级沿用 =====
+// ===== 2. 打完图 Top3 收敛：进攻型只留三门最精，被动常驻不清，等级沿用 =====
 console.log('\n== 2. 功法 Top3 收敛 ==');
 let r2 = await E(`(() => {
   const F = window.__FR;
@@ -76,8 +76,8 @@ const sk2 = r2.r.skills;
 ok(Object.keys(r2.before).length >= 5, '收敛前有 5 门功法', r2.before);
 ok(sk2.fire === r2.before.fire && sk2.orb === r2.before.orb && sk2.nova === r2.before.nova,
   '等级最高的三门（火/罡/金光）保留且等级原样', sk2);
-ok(!sk2.sword && !sk2.swift, '其余的（御剑/罗烟步）清掉', sk2);
-ok(r2.r.cut === 2 && r2.r.kept === 3, '收敛报告：留 3 斩 2', r2.r);
+ok(!sk2.sword && sk2.swift === 1, '进攻型御剑被清掉；被动罗烟步常驻保留（不占槽、不参与收敛）', sk2);
+ok(r2.r.cut === 1 && r2.r.kept === 4, '收敛报告：留 3 门进攻型 + 1 门被动，斩 1 门进攻型', r2.r);
 ok((r2.r.equipped || []).every(id => sk2[id]), '装配列表同步过滤', r2.r.equipped);
 
 // ===== 3. 剧情传世功法（unique 法诀）不被收敛 =====

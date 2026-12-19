@@ -220,7 +220,8 @@
       // deathLost = {地图id: {items:{道具id:件数}}} —— 掉的道具挂在这里，把那张图再打穿一次就原物取回
       stoneBurned: 0, deathLost: {},
       // 跨地图永久修为：等级与功法只增不减，回刷低级图也不会退回去
-      cultivate: { level: 1, xp: 0, skills: { sword: 1 } },
+      // granted：已发过「境界得授功法」的层（r.lv → 1）。重进图重放境界数值时不得再发一遍（AD 版修）
+      cultivate: { level: 1, xp: 0, skills: { sword: 1 }, granted: {} },
       // 在洞府「研习」/ 化开法诀而习得的功法（手写册子、掉落所得都走 learnSkill）：
       // 一旦研习便永久在册，过图剪枝不清。与「地图临图功法（buildPlayerSkills 直写）」区分开。
       learnedManuals: {},
@@ -386,6 +387,9 @@
       const cultSkills = {};
       if (cult.skills && typeof cult.skills === 'object') for (const k in cult.skills) cultSkills[k] = cult.skills[k] | 0;
       if (!Object.keys(cultSkills).length) cultSkills.sword = 1;
+      // 境界得授功法的已发层（AD 版）：只认 1..10000 的层号，旧档没有就当空账（下次进图补发一次后锁住）
+      const cultGranted = {};
+      if (cult.granted && typeof cult.granted === 'object') for (const k in cult.granted) { const n = +k | 0; if (n >= 1 && n <= 10000 && cult.granted[k]) cultGranted[n] = 1; }
       const eq = Object.assign({ weapon: null, armor: null, trinket: null, talisman: null, guard: null }, s.equip || {});
       for (const k in eq) { const it = eq[k] && Items.get(eq[k]); if (!it || !it.slot || it.slot !== k) eq[k] = null; }
       save = {
@@ -441,7 +445,8 @@
         cultivate: {
           level: Math.max(1, cult.level || (s.best && s.best.level) || 1),
           xp: Math.max(0, cult.xp || 0),
-          skills: cultSkills
+          skills: cultSkills,
+          granted: cultGranted
         },
         // 读档即带「手册研习标记」：旧档若没有这个字段，下面会按 cultivate.skills 回填
         learnedManuals: (s.learnedManuals && typeof s.learnedManuals === 'object') ? s.learnedManuals : {},
@@ -923,22 +928,27 @@
 
   // ---------- 功法装配：学过不等于身上在用 ----------
   // c.skills  = 已习得（门 : 层数）
-  // c.equipped = 已装配（真正在身上运转的，上限随境界）
+  // c.equipped = 已装配的「进攻型」功法（真正在身上出手的，上限随境界）
+  // 被动功法（type: 'passive'）学会即常驻、不占装配槽：永远不进 c.equipped，也不受槽位限制。
   function cultObj() {
     if (!save.cultivate) save.cultivate = { level: 1, xp: 0, skills: {} };
     const c = save.cultivate;
     if (!c.skills) c.skills = {};
+    if (!c.granted) c.granted = {};
     if (!c.equipped) c.equipped = [];
     return c;
   }
+  function isPassiveOf(id) { return !!(window.isPassiveSkill && window.isPassiveSkill(id)); }
   function slotCapOf(lv) { return window.skillSlots ? window.skillSlots(lv) : 3; }
   function equippedOf() {
     const c = cultObj();
-    return (c.equipped || []).filter(id => (c.skills[id] || 0) > 0);
+    return (c.equipped || []).filter(id => (c.skills[id] || 0) > 0 && !isPassiveOf(id));
   }
   function equipSkill(id) {
     const c = cultObj();
     if (!(c.skills[id] > 0)) { notify('这门尚未习得'); Sfx.warn(); return 'none'; }
+    if ((c.equipped || []).some(isPassiveOf)) c.equipped = c.equipped.filter(x => !isPassiveOf(x));   // 老档：被动曾占过槽，顺手清掉
+    if (isPassiveOf(id)) { notify('被动功法学会即常驻，不占装配槽'); return 'passive'; }
     const eq = c.equipped || (c.equipped = []);
     if (eq.indexOf(id) >= 0) { notify('这门已在身上'); return 'on'; }
     const cap = slotCapOf(Math.max(c.level || 1, save.best.level || 1));
@@ -950,6 +960,7 @@
   }
   function unequipSkill(id) {
     const c = cultObj();
+    if (isPassiveOf(id)) { notify('被动功法常驻在身，卸不掉'); return 'passive'; }
     const eq = c.equipped || [];
     const i = eq.indexOf(id);
     if (i < 0) { notify('这门不在身上'); return 'off'; }
@@ -958,11 +969,12 @@
     notify('卸下 · ' + (d ? d.name : id));
     return 'ok';
   }
-  // 主力：优先保住攻击类的，其次看层数
+  // 主力：优先保住攻击类的，其次看层数（被动常驻不占槽，不参与主力之争）
   function mainSkillOf() {
     const c = cultObj();
     let best = null, bs = -1;
     for (const k in c.skills) {
+      if (isPassiveOf(k)) continue;
       const d = window.skillById ? window.skillById(k) : null;
       const v = (c.skills[k] || 0) + ((d && d.main) ? 100 : 0);
       if (v > bs) { bs = v; best = k; }
@@ -993,7 +1005,8 @@
     const m = (save && save.learnedManuals) || {};
     return !!m[id];
   }
-  // 地图打完：只留三门练得最精的功法（等级原样带去下张图），余者散去。
+  // 地图打完：进攻型只留三门练得最精的（等级原样带去下张图），余者散去；
+  // 被动功法学会即常驻，不占槽、不入剪枝（与传世 / 手动研习同级豁免）。
   // 同层随机留 —— 「随机保留三个升级最高的」；剧情传世功法不在此列。
   // 进图前运哪几门，照旧走「战前运功」自选，等级沿用。
   function pruneSkillsTop3() {
@@ -1001,9 +1014,9 @@
     const ids = Object.keys(c.skills).filter(id => (c.skills[id] || 0) > 0);
     const keep = [];
     const rest = [];
-    for (const id of ids) ((isUniqueTaught(id) || isManualLearned(id)) ? keep : rest).push(id);
-    if (rest.length + keep.length <= 3 || rest.length <= 3) {
-      // 总共不过三门（或可留的不过三门），无需收敛
+    for (const id of ids) ((isPassiveOf(id) || isUniqueTaught(id) || isManualLearned(id)) ? keep : rest).push(id);
+    if (rest.length <= 3) {
+      // 进攻型不过三门（被动与豁免项本来就不清），无需收敛
       return { kept: ids.length, cut: 0 };
     }
     rest.sort((a, b) => (c.skills[b] || 0) - (c.skills[a] || 0) || (Math.random() - 0.5));
@@ -1012,22 +1025,29 @@
     const next = {};
     for (const id of keep) next[id] = c.skills[id];
     c.skills = next;
-    c.equipped = (c.equipped || []).filter(id => next[id]);
+    c.equipped = (c.equipped || []).filter(id => next[id] && !isPassiveOf(id));
     return { kept: keep.length, cut };
   }
   function buildPlayerSkills(lv, m) {
     const c = cultObj();
     // 地图给的起手功法只记进「已习得」，装不装由自己决定
     if (m && m.startSkills) for (const k in m.startSkills) c.skills[k] = Math.max(c.skills[k] || 0, m.startSkills[k]);
-    let eq = (c.equipped || []).filter(id => (c.skills[id] || 0) > 0);
+    const capB = (id) => window.skillCapById ? window.skillCapById(id, lv) : 99;
+    const out = {};
+    // 被动功法：学会即常驻，不占装配槽 —— 全部直接上身（只受境界层数上限封顶）
+    for (const k in c.skills) {
+      if ((c.skills[k] || 0) > 0 && isPassiveOf(k)) out[k] = Math.min(c.skills[k], capB(k));
+    }
+    // 进攻型：按装配槽位
+    let eq = (c.equipped || []).filter(id => (c.skills[id] || 0) > 0 && !isPassiveOf(id));
     const cap = slotCapOf(lv);
-    if (eq.length > cap) { eq = eq.slice(0, cap); c.equipped = eq.slice(); }
+    if (eq.length > cap) eq = eq.slice(0, cap);
     if (!eq.length) {
       const best = mainSkillOf();
-      if (best) { eq = [best]; c.equipped = [best]; }
+      if (best) eq = [best];
     }
-    const out = {};
-    for (const id of eq) out[id] = Math.min(c.skills[id], window.skillCapById ? window.skillCapById(id, lv) : 99);
+    c.equipped = eq.slice();
+    for (const id of eq) out[id] = Math.min(c.skills[id], capB(id));
     return out;
   }
   function gb(k) { return (G.gear && G.gear[k]) || 0; }
@@ -1636,11 +1656,26 @@
   }
   // 真正参与战斗的是「进攻型」功法：ranged / ranged_aoe / aura
   function equippedActives() { return equippedEntries().filter(e => e.s.type !== 'passive' && e.s.atk); }
-  // 被动加成：从身上装配的被动功法里按层数累加
-  function passiveSum(field) {
+  // 被动加成：从身上的全部被动功法里按层数累加
+  // 被动「学会即常驻、不占装配槽」之后，四十来门被动会全部叠在一处（每门还随境界层数上限涨到十几重）：
+  // 元婴期移速就能叠到 +292%、减伤直接顶到 0.62 的硬上限（之后的护体被动全成摆设）、伤害叠到 +631%。
+  // 所以每项给一条软封顶（双曲）：eff = v / (1 + v / cap) —— 边际收益一直有、永远不归零，
+  // 但不会再无限膨胀；前中期（v ≪ cap）几乎不动，元婴之后才慢慢压住。
+  // 数值口径：折中到「元婴期约为表值六成、道祖期不再翻倍以上」，见 qa/verify-skill-stage.mjs。
+  const PASSIVE_SOFT_CAP = {
+    dmg: 1.6, crit: 0.6, armor: 0.6, maxhp: 6000, spd: 1.0, atkSpd: 0.5,
+    regen: 8, xpMul: 1.0, pickup: 1.0, herb: 0.2, drop: 0.1, leech: 0.2
+  };
+  window.PASSIVE_SOFT_CAP = PASSIVE_SOFT_CAP;
+  function passiveSumRaw(field) {
     let v = 0;
     for (const e of equippedEntries()) if (e.s.effect && e.s.effect[field]) v += e.s.effect[field] * e.lv;
     return v;
+  }
+  function passiveSum(field) {
+    const v = passiveSumRaw(field);
+    const cp = PASSIVE_SOFT_CAP[field];
+    return (cp && v > 0) ? v / (1 + v / cp) : v;
   }
 
   // ---------- 闪身（罗烟步）：战斗里唯一的主动操作 ----------
@@ -8077,24 +8112,27 @@
   }
 
   // ---------- 境界（炼气一至十三层，每层都有实感提升） ----------
-  function checkRealm(silent) {
+  // replay=true：进图时按已有等级「重放」境界数值（本局加成为每局重算）——
+  // 不得再发一次境界得授功法（见 granted），也不得把玩家装配好的功法再剪成只剩主力（AD 版修）
+  function checkRealm(silent, replay) {
     const p = G.player; if (!p) return null;
     let fired = null;
     for (let i = G.realmIdx; i < REALM_LAYERS.length; i++) {
       const r = REALM_LAYERS[i];
       if (p.level < r.lv) break;
       G.realmIdx = i + 1;
-      applyRealm(r, silent);
+      applyRealm(r, silent, replay);
       fired = r;
     }
     if (fired) syncCultivate();
     return fired;
   }
-  function applyRealm(r, silent) {
+  function applyRealm(r, silent, replay) {
     const p = G.player;
     // 跨大境界（筑基 / 结丹 / 元婴 / 化神）：旧功法自动卸下，只留一门主力。
     // 想戴回来的，去洞府自己动手 —— 身上同时运得了几门，看境界。
-    if (/筑基|结丹|元婴|化神/.test(r.name || '')) {
+    // 只在「真破境」时剪；进图重放境界数值不剪（否则每次进图都把多门装配洗掉）。
+    if (!replay && /筑基|结丹|元婴|化神/.test(r.name || '')) {
       const kept = trimSkillsToMain();
       const d = kept.length && window.skillById ? window.skillById(kept[0]) : null;
       if (!silent && d) setTimeout(function () { notify('旧功法已卸 · 只留 ' + d.name); }, 1200);
@@ -8126,12 +8164,15 @@
     let text = '境界进阶 · ' + r.name;
     if (r.skill) {
       const s = SKILLS.find(x => x.id === r.skill);
-      if (s) {
+      const c = cultObj();
+      // 境界得授功法每层只发一次：重进图重放境界、反复刷旧图都不再白送层数
+      if (s && !c.granted[r.lv]) {
+        c.granted[r.lv] = 1;
         p.skills[s.id] = Math.min(s.max, (p.skills[s.id] || 0) + 1);
         text += '　得授 ' + s.name;
         if (s.id === 'sword' && !silent) bumpSwordPick(false);
         if (!silent) Sfx.buff();
-      }
+      } else if (!s) text += '';
     } else if (r.note) text += '　' + r.note;
     if (!silent) banner(text);
   }
@@ -8778,14 +8819,20 @@
   }
 
   function queueLevelUp() { G.state = 'levelup'; buildChoicesAndShow(); }
-  function buildChoices() {
+  // 升级三选一的功法池：只收「境界已到（minLv ≤ 当前等级）且还没练到该境界封顶」的功法。
+  // 单列出来给 qa/verify-skill-stage.mjs 直接断言「这一阶段只能抽到这些」——不靠随机碰运气。
+  function levelPoolOf(lv, skills) {
     const pool = [];
-    const capOf = (s) => window.skillCapById ? window.skillCapById(s.id, G.player.level) : s.max;
+    const capOf = (s) => window.skillCapById ? window.skillCapById(s.id, lv) : s.max;
     for (const s of SKILLS) {
-      const lv = G.player.skills[s.id] || 0;
-      if (s.minLv && G.player.level < s.minLv) continue;  // 境界不到，这门功法连门都入不了
-      if (lv < capOf(s)) pool.push({ kind: 'skill', id: s.id, name: s.name, icon: s.icon, desc: s.desc + (lv > 0 ? ('（' + lv + '→' + (lv + 1) + ' 重）') : '（新功法）') });
+      const cur = (skills && skills[s.id]) || 0;
+      if (s.minLv && lv < s.minLv) continue;  // 境界不到，这门功法连门都入不了
+      if (cur < capOf(s)) pool.push({ kind: 'skill', id: s.id, name: s.name, icon: s.icon, desc: s.desc + (cur > 0 ? ('（' + cur + '→' + (cur + 1) + ' 重）') : '（新功法）') });
     }
+    return pool;
+  }
+  function buildChoices() {
+    const pool = levelPoolOf(G.player.level, G.player.skills);
     pool.sort(() => Math.random() - 0.5);
     const picks = pool.slice(0, 3);
     const fillers = [
@@ -11723,7 +11770,7 @@
     const last = save.pfLast;
     if (last && last.length) {
       const c = cultObj();
-      c.equipped = last.filter(k => (c.skills[k] || 0) > 0).slice(0, slotCapOf(lv));
+      c.equipped = last.filter(k => (c.skills[k] || 0) > 0 && !isPassiveOf(k)).slice(0, slotCapOf(lv));
       writeSave();
     }
     const cur = realmTierOf(lv);
@@ -11750,15 +11797,18 @@
     if (!items.length) h += '<div class="pf-note">这一档暂时没有可运的。</div>';
     for (const it of items) {
       const s = it.s, lv2 = cultObj().skills[s.id] || 0;
-      const on = eq.indexOf(s.id) >= 0;
+      const passive = s.type === 'passive';
+      const on = passive || eq.indexOf(s.id) >= 0;
       h += '<div class="recrow' + (on ? ' can' : '') + '">' +
         '<div class="rr-main"><b>' + ico(s.icon) + s.name + '　' + lv2 + ' 重' +
         // 属性签：进图前挑功法时，这一格比「几重」更要紧 —— 带错属性，练满也白练
         (s.attr ? '<span class="pf-attr">' + (ATTR_CN[s.attr] || s.attr) + '</span>' : '') +
         (it.tier.id === G.pfCurTier ? '' : '　<span class="pf-count">' + it.tier.name + '</span>') +
         '　[' + skillTypeLabel(s) + ']</b><em>' + s.desc + '</em></div>' +
-        '<div class="rr-right"><button class="sr-btn' + (on ? ' ghost' : ' buy') + '" data-pfskill="' + s.id + '">' +
-        (on ? '卸下' : '运起') + '</button></div></div>';
+        '<div class="rr-right">' + (passive
+          ? '<span class="pf-count">常驻</span>'
+          : '<button class="sr-btn' + (on ? ' ghost' : ' buy') + '" data-pfskill="' + s.id + '">' + (on ? '卸下' : '运起') + '</button>') +
+        '</div></div>';
     }
     h += '</div></div>';
     return h;
@@ -11768,12 +11818,12 @@
     const c = cultObj();
     const lv = Math.max(save.cultivate.level || 1, save.best.level || 1);
     const cap = slotCapOf(lv);
-    const eq = (c.equipped || []).slice();
+    const eq = equippedOf();          // 只算进攻型：被动常驻不占槽、也不在这儿运起 / 卸下
     const curTier = realmTierOf(lv);
     G.pfCurTier = curTier.id;
     const groups = pfTierGroups();
     if (elPfSlots) elPfSlots.textContent = '已运 ' + eq.length + ' / ' + cap;
-    let html = '<div class="pf-note">身上同时运 <b>' + eq.length + ' / ' + cap + '</b> 门　·　本境（'
+    let html = '<div class="pf-note">进攻型功法身上同时运 <b>' + eq.length + ' / ' + cap + '</b> 门（被动功法学会即常驻，不占槽，列在各自档里标「常驻」）　·　本境（'
       + curTier.name + '）这一档摊开着；低境界的收在各自档里，点档名才展开。'
       + '低境界里已经运起的，会提到本境这一档并排列着 —— 要卸直接在这儿卸，不必回低境界去翻。</div>';
     // 本境这一档 = 本境功法 + 低境界里已运起的（提到一起，方便卸）
@@ -11933,7 +11983,7 @@
     // 身外化身：学到就常驻（不看槽位，它是被动）
     if ((save.cultivate.skills || {}).huashen) spawnAvatar();
     if (!p.skills.sword) p.skills.sword = Math.min(cult.skills.sword || 1, window.skillCapById ? window.skillCapById('sword', p.level) : 99);
-    checkRealm(true);
+    checkRealm(true, true);
     recalcMaxhp();
     // 修为被封印的那些年，出手也弱一截
     if (save.sealed) {
@@ -13941,8 +13991,8 @@
     const cap = slotCapOf(lv);
     const eq = equippedOf();
     let html = '<div class="cave-sec"><div class="cs-title">功法</div>' +
-      '<div class="cs-note">学过的不等于身上在用。身上同时运 <b>' + eq.length + ' / ' + cap + '</b> 门 —— 境界越高，运得越多。' +
-      '境界一破，旧功法自动卸下只留一门主力；要不要戴回来，自己动手。</div>';
+      '<div class="cs-note">学过的不等于身上在用。进攻型功法身上同时运 <b>' + eq.length + ' / ' + cap + '</b> 门 —— 境界越高，运得越多；' +
+      '被动功法学会即常驻，不占装配槽，也不用运起。境界一破，进攻型旧功法自动卸下只留一门主力；要不要戴回来，自己动手。</div>';
     let any = false;
     // 按所授境界收起来：炼气期一口气授五门，往上一路还有十几门，
     // 平铺下来找一门要滚半屏。组头就是目录，点哪档开哪档。
@@ -13954,14 +14004,17 @@
       for (const s of bk.list) {
         any = true;
         const lv2 = c.skills[s.id] || 0;
-        const on = eq.indexOf(s.id) >= 0;
+        const passive = s.type === 'passive';
+        const on = passive || eq.indexOf(s.id) >= 0;
         const top = window.skillCapById ? window.skillCapById(s.id, lv) : s.max;
         const okLv = lv >= (s.minLv || 1);
         rows += '<div class="recrow' + (on ? ' can' : '') + '">' +
           '<div class="rr-main"><b>' + ico(s.icon) + s.name + '　' + lv2 + ' 重' + (s.main ? '　· 主力' : '') + '　[' + skillTypeLabel(s) + ']' + '</b>' +
           '<em>' + s.desc + '　此境可至 ' + top + ' 重' + (okLv ? '' : '　· 境界不足') + '</em></div>' +
-          '<div class="rr-right"><button class="sr-btn' + (on ? ' ghost' : ' buy') + '" data-skill="' + s.id + '">' +
-          (on ? '卸下' : '运起') + '</button></div></div>';
+          '<div class="rr-right">' + (passive
+            ? '<span class="pf-count">常驻</span>'
+            : '<button class="sr-btn' + (on ? ' ghost' : ' buy') + '" data-skill="' + s.id + '">' + (on ? '卸下' : '运起') + '</button>') +
+          '</div></div>';
       }
       html += foldGroup('skill', bk.realm, realmGroupName(bk.realm), bk.list.length + ' 门', rows, openSk);
     }
@@ -16618,7 +16671,7 @@
   });
   if (document.getElementById('pfGo')) document.getElementById('pfGo').addEventListener('click', () => {
     const pend = G.pf;
-    save.pfLast = (cultObj().equipped || []).slice();   // 记住，下一张战斗图照此先运起
+    save.pfLast = equippedOf().slice();   // 记住，下一张战斗图照此先运起（只记进攻型，被动常驻不入账）
     writeSave();
     const id = pend ? pend.id : null, d = pend ? pend.diff : null;
     G.pf = null;
@@ -18376,7 +18429,7 @@
     VFX_HIT_COLOR: VFX_HIT_COLOR,
     // 直接拿内部函数的源码做「分支存在性」断言（跨页面边界比函数身份会比不上来）
     src(name) {
-      const fns = { drawBulletVfx, drawField, drawOrb, drawBolt, thunderStrike, spawnWeb, isEvil, novaBlast };
+      const fns = { drawBulletVfx, drawField, drawOrb, drawBolt, thunderStrike, spawnWeb, isEvil, novaBlast, fireActive };
       const f = fns[name];
       return f ? f.toString() : null;
     },
@@ -18945,6 +18998,17 @@
     openRefine() { openRefine(); return G.state; },
     stage() { return G.player ? curRealmLabel() : ''; },
     resetRunBuffs() { resetRunBuffs(); return true; },
+    // 这一等级升级三选一能抽到的功法 id（只按境界门槛与封顶判，不受随机影响）
+    levelPool(lv) { return levelPoolOf(lv || 0, {}).map(c => c.id); },
+    // 被动功法合计：raw 为各门 effect×层数 的原始累加，eff 为软封顶后的实际生效值（守门用）
+    passiveSums() {
+      const out = {};
+      for (const k of Object.keys(window.PASSIVE_SOFT_CAP || {})) {
+        const raw = passiveSumRaw(k), eff = passiveSum(k);
+        out[k] = { raw: +raw.toFixed(3), eff: +eff.toFixed(3), cap: window.PASSIVE_SOFT_CAP[k] };
+      }
+      return out;
+    },
     dash() { return dashPlayer(); },
     summon() { spawnSummon(); return G.summon ? { name: G.summon.name, spr: G.summon.spr, max: G.summon.max } : null; },
     summonState() { const s = G.summon; return s ? { t: +s.t.toFixed(2), max: s.max, name: s.name, spr: s.spr } : null; },

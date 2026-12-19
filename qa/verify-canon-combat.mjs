@@ -72,39 +72,58 @@ const D = await page.evaluate(() => {
 
 // ---------- A 功法不越阶 ----------
 console.log('\n【A · 功法 minLv 不早于原著首现卷】');
-// 每条都是「原著首现 → 该卷境界 → 游戏下限」。下限取自 canon/progression.md 的境界等级。
+// 每条都是「原著首现 → 该卷境界 → 游戏下限」。下限取该原著境界在游戏里的起始等级
+//（炼气1 筑基36 结丹56 元婴82 化神112 炼虚150 合体200 大乘260 渡劫330 真仙420 金仙460 太乙520 大罗580 道祖640）；
+// 逐门 77 条的完整阶段表见 qa/skill-stage-spec.mjs（verify-skill-stage 守全表）。
 const FLOOR = [
   ['mingwang', 82, 'V6C914《入密窟》元婴期才得明王诀'],
-  ['jifeng', 76, 'V5C605《血影遁》时韩立尚在结丹后期（结婴在 V5C637），外星海兽皮书到手即入册；改修需明王诀+风雷翅另见 X7C1195（H 组锁 desc）'],
+  ['jifeng', 76, 'V5C605《血影遁》时韩立尚在结丹后期（结婴在 V5C637），外星海兽皮书到手即入册；改修需明王诀+风雷翅另见 V7C1195（H 组锁 desc）'],
   ['sanyan', 82, 'V6C861《重返落云》元婴后期才炼成三焰扇'],
   ['cuigu', 110, 'V7C1255–1256《力压二妖》夺自金蛟王储物袋，时元婴后期（V7C1257 才进阶化神）'],
   ['tongbao', 150, 'V9C1737《戎族》梵圣金身的神通，炼虚之后'],
-  ['fansheng', 150, 'V8C1351《百脉炼宝诀》灵界佛魔同源'],
-  ['jzhen', 200, 'V9C1526/V10C1755 青蟠剑阵，合体期才布得出'],
+  ['fansheng', 112, 'V8C1351《百脉炼宝诀》灵界佛魔同源，化神期所得'],
+  ['jzhen', 150, 'V10C1755《念剑诀》：韩立时在炼虚期，「以他现在的修为，早就可以修炼…青蟠剑阵」——不是合体才能布'],
+  // 灵界七门（AD 版按原著阶段下放，见 qa/skill-stage-spec.mjs）
+  ['baimai', 112, 'V8C1351《百脉炼宝诀》化神期所得'],
+  ['jingzhe', 112, 'V9C1425《惊蛰十二变》化神后期所得'],
+  ['fenglei3', 112, 'V9C1392《三炼风雷翅》化神后期所得'],
+  ['jilei', 112, 'V9C1473《祭雷之术》化神后期所得'],
+  ['chunli', 112, 'V9C1526《春黎剑阵》化神中后期可运用'],
+  ['nianjian', 150, 'V10C1755《念剑诀》悟于炼虚后期'],
+  ['lianshen', 150, 'V9C1740《炼神术》炼虚期所得'],
+  ['jingang2', 200, 'V10C1861 金罡灭魔神雷：合体后期之后才谈得上准备'],
+  ['wangqing', 200, 'V10C1970《忘情诀》合体期所得'],
+  ['niling', 200, 'V10C1824《逆灵真阴大法》合体期所得'],
   // Y 版补遗：原著有、此前漏做的 23 门（人界 4 / 灵界 6 / 仙界 13）
   ['tianyan', 7, 'V1C67 长春功五法之一，七玄门入门即学'],
   ['hutijian', 42, 'V3C216–217 青元剑诀中三层神通，筑基期默记练成'],
   ['yinmo', 82, 'V4C573 玄阴经秘术，元婴期才炼'],
   ['xuanmu', 82, 'V5C657/671 辛如音玉简，元婴期所得'],
-  ['jingang', 132, 'V7C1196 灵界凡人炼体，飞升灵界之后'],
-  ['jilei', 150, 'V9C1473 祭雷术，炼虚期'],
-  ['chunli', 150, 'V9C1526 春黎剑阵，化神中后期可运用'],
-  ['lianshen', 200, 'V9C1740 炼神术，合体期'],
-  ['wandu', 260, 'V10C1840 万毒混元身，大乘期'],
+  ['jingang', 82, 'V7C1196 灵界凡人炼体，元婴后期飞升灵界后所学'],
+  ['wandu', 200, 'V10C1840 万毒混元身，合体期所得'],
   ['wuzang', 260, 'V11C2334 五藏锻元功，大乘期'],
   ['xiaobeidou', 420, 'X1C38 小北斗星元功，真仙期'],
-  ['dazhoutian', 460, 'X2C295 大周天星元功，金仙期'],
+  ['dazhoutian', 420, 'X2C295 大周天星元功，真仙期上半部石板'],
   ['xuanming', 460, 'X2C466 玄煞暝灵功，金仙期'],
   ['yuhua', 520, 'X3C856 羽化飞升功，太乙期'],
   ['dalijingang', 520, 'X3C876 大力金刚诀，太乙期'],
-  ['shennianqiu', 520, 'X3C580 神念囚笼，炼神术第四层'],
-  ['tongtian', 580, 'X4C1068 通天剑阵，大罗期'],
-  ['buxiu', 580, 'X4C1148 不朽金云，真言门第一防护神通'],
-  ['zhuanling', 580, 'X4C1158 真言转灵法'],
-  ['wulei', 580, 'X4C1123 五雷正法真经'],
-  ['dutian', 580, 'X4C1191 都天神雷'],
-  ['mieshi', 580, 'X4C1151 灭时神光'],
-  ['wujiemie', 640, 'X5C1331 大五行灭绝拳'],
+  ['shennianqiu', 460, 'X3C580 神念囚笼（炼神术第四层神通），金仙期'],
+  ['tongtian', 520, 'X4C1068 通天剑阵，太乙期'],
+  ['buxiu', 520, 'X4C1148 不朽金云（真言门第一防护神通），太乙期'],
+  ['zhuanling', 520, 'X4C1158 真言转灵法，太乙期'],
+  ['wulei', 520, 'X4C1123 五雷正法真经，太乙期'],
+  ['dutian', 520, 'X4C1191 都天神雷，太乙期（大罗自 X4C1194 起）'],
+  ['mieshi', 520, 'X4C1150 灭时神光，太乙期'],
+  ['wujiemie', 580, 'X5C1331 大五行灭绝拳，大罗期（道祖自 X5C1382 道天大劫起）'],
+  // 人界 / 仙界按原著阶段回收的几门（AD 版）
+  ['huanxing', 56, 'V4C534 结丹中期闭关修习换形诀'],
+  ['leishen', 56, 'V4C424 结丹期青竹蜂云剑上已控着辟邪神雷'],
+  ['xueying', 56, 'V5C605 兽皮书与疾风九变同得，结丹期带修'],
+  ['dawuxing', 460, 'X3C642《大五行幻世诀》金仙期所得'],
+  ['zhenyan', 420, 'X2C197《真言化轮经》真仙期所得'],
+  ['tiansha', 520, 'X3C890《天煞镇狱功》太乙期所得'],
+  ['niandan', 420, 'X1C32《逆丹诀》真仙期所得'],
+  ['nuoyi', 420, 'X1C51《小挪移空间术》真仙期所得'],
 ];
 const getMin = id => (D.skills.find(s => s.id === id) || {}).minLv;
 for (const [id, floor, note] of FLOOR) {
@@ -136,6 +155,22 @@ ok(bookEarly.length === 0, '法诀物品的 req 不低于它教的功法的 minL
 const bookLate = D.items.filter(i => getMin(i.teach) !== undefined && i.req > getMin(i.teach));
 ok(bookLate.length === 0, '法诀物品的门槛与功法一致（不出现「书要 200、技能 150」的错位）',
   bookLate.map(i => `${i.id}(${i.req})>${i.teach}(${getMin(i.teach)})`));
+// 书从哪张图给：通关那张图的等级（有 endLevel 取 end，否则 startLevel）不得低于该功法的 minLv ——
+// 否则「图都打完了、书也到手了，功法却因境界不到运不起来」（AD 版查出 6 处：lingdi/tianpeng/lingyan/tiangui/qingyuangong/suidian）
+{
+  const bookByMap = [];
+  for (const m of D.maps) {
+    for (const it of ((m.reward && m.reward.items) || [])) {
+      const bk = D.items.find(x => x.id === it && x.teach);
+      if (!bk) continue;
+      const sk = D.skills.find(s => s.id === bk.teach);
+      if (!sk) continue;
+      const giveLv = m.end || m.lv || 1;
+      if (sk.minLv > giveLv) bookByMap.push(`${m.id}(lv${giveLv})→${bk.teach}(${sk.minLv})`);
+    }
+  }
+  ok(bookByMap.length === 0, '发法诀书的图（通关等级）不得低于该功法的 minLv（书到手即运得起来）', bookByMap);
+}
 
 // ---------- C 小怪 ----------
 console.log('\n【C · 小怪不重复、不跨境界】');

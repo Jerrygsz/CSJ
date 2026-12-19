@@ -27,19 +27,19 @@
 | tiandu | 天都尸火 | Lv82 | 7 | burst/ranged_aoe | corpsefire |
 | cuigu | 淬骨诀 | Lv110 | 5 | passive/passive | — |
 | tuotian | 托天魔功 | Lv86 | 5 | passive/passive | — |
-| xueying | 血影遁 | Lv86 | 5 | passive/passive | — |
+| xueying | 血影遁 | Lv76 | 5 | passive/passive | — |
 | dayan2 | 大衍诀·后三层 | Lv82 | 7 | passive/passive | — |
-| leishen | 辟邪神雷 | Lv82 | 7 | thunder/ranged_aoe | thunder |
+| leishen | 辟邪神雷 | Lv56 | 7 | thunder/ranged_aoe | thunder |
 | qinxian | 惊神刺 | Lv82 | 7 | burst/ranged_aoe | soul |
 | shishen | 失神刺 | Lv82 | 7 | homing/ranged | soul |
 | huashen | 身外化身 | Lv82 | 5 | passive/passive | — |
-| jzhen | 青蟠剑阵 | Lv200 | 7 | orbit/aura | swordarray |
+| jzhen | 青蟠剑阵 | Lv150 | 7 | orbit/aura | swordarray |
 | heisha | 黑煞修罗功 | Lv38 | 7 | burst/ranged_aoe | shasha |
 | jinshen | 禁神术 | Lv82 | 7 | homing/ranged | seal |
 | lihun | 离魂术 | Lv82 | 6 | homing/ranged | soul |
 | mengyin | 梦引术 | Lv82 | 6 | homing/ranged | dream |
-| huanxing | 换形诀 | Lv82 | 5 | passive/passive | — |
-| fansheng | 梵圣真魔功 | Lv150 | 6 | passive/passive | — |
+| huanxing | 换形诀 | Lv56 | 5 | passive/passive | — |
+| fansheng | 梵圣真魔功 | Lv132 | 6 | passive/passive | — |
 | shadan | 煞丹术 | Lv38 | 5 | passive/passive | — |
 | yuanci | 元磁神光 | Lv102 | 7 | field/aura | magnet |
 | wuzi | 五子同心魔 | Lv82 | 7 | passive/passive | — |
@@ -50,37 +50,37 @@
 | yinmo | 阴魔斩 | Lv82 | 6 | beam/ranged | nether |
 | xuanmu | 玄牡化婴大法 | Lv82 | 5 | passive/passive | — |
 | sanzhong | 三转重元功 | Lv42 | 3 | passive/passive | — |
-| baimai | 百脉炼宝诀 | Lv150 | 6 | passive/passive | — |
-| jingzhe | 惊蛰十二变 | Lv165 | 6 | passive/passive | — |
-| fenglei3 | 三炼风雷翅 | Lv200 | 6 | passive/passive | — |
-| nianjian | 念剑诀 | Lv200 | 6 | beam/ranged | gold |
-| jingang2 | 金罡灭魔神雷 | Lv260 | 6 | thunder/ranged_aoe | thunder |
-| wangqing | 忘情诀 | Lv330 | 5 | passive/passive | — |
-| niling | 逆灵真阴大法 | Lv420 | 6 | field/aura | ice |
-| jingang | 金刚诀 | Lv132 | 6 | passive/passive | — |
-| jilei | 祭雷术 | Lv150 | 6 | thunder/ranged_aoe | thunder |
-| chunli | 春黎剑阵 | Lv150 | 6 | orbit/aura | swordarray |
-| lianshen | 炼神术 | Lv200 | 6 | passive/passive | — |
-| wandu | 万毒混元身 | Lv260 | 6 | passive/passive | — |
+| baimai | 百脉炼宝诀 | Lv132 | 6 | passive/passive | — |
+| jingzhe | 惊蛰十二变 | Lv132 | 6 | passive/passive | — |
+| fenglei3 | 三炼风雷翅 | Lv132 | 6 | passive/passive | — |
+| nianjian | 念剑诀 | Lv180 | 6 | beam/ranged | gold |
+| jingang2 | 金罡灭魔神雷 | Lv240 | 6 | thunder/ranged_aoe | thunder |
+| wangqing | 忘情诀 | Lv220 | 5 | passive/passive | — |
+| niling | 逆灵真阴大法 | Lv200 | 6 | field/aura | ice |
+| jingang | 金刚诀 | Lv102 | 6 | passive/passive | — |
+| jilei | 祭雷术 | Lv132 | 6 | thunder/ranged_aoe | thunder |
+| chunli | 春黎剑阵 | Lv132 | 6 | orbit/aura | swordarray |
+| lianshen | 炼神术 | Lv180 | 6 | passive/passive | — |
+| wandu | 万毒混元身 | Lv200 | 6 | passive/passive | — |
 | wuzang | 五藏锻元功 | Lv260 | 6 | passive/passive | — |
-| niandan | 逆丹诀 | Lv430 | 6 | passive/passive | — |
-| nuoyi | 小挪移空间术 | Lv440 | 6 | passive/passive | — |
-| dawuxing | 大五行幻世诀 | Lv520 | 6 | passive/passive | — |
-| zhenyan | 真言化轮经 | Lv540 | 6 | passive/passive | — |
-| tiansha | 天煞镇狱功 | Lv560 | 6 | passive/passive | — |
+| niandan | 逆丹诀 | Lv420 | 6 | passive/passive | — |
+| nuoyi | 小挪移空间术 | Lv420 | 6 | passive/passive | — |
+| dawuxing | 大五行幻世诀 | Lv460 | 6 | passive/passive | — |
+| zhenyan | 真言化轮经 | Lv420 | 6 | passive/passive | — |
+| tiansha | 天煞镇狱功 | Lv520 | 6 | passive/passive | — |
 | xiaobeidou | 小北斗星元功 | Lv420 | 6 | passive/passive | — |
-| dazhoutian | 大周天星元功 | Lv460 | 6 | passive/passive | — |
+| dazhoutian | 大周天星元功 | Lv420 | 6 | passive/passive | — |
 | xuanming | 玄煞暝灵功 | Lv460 | 6 | passive/passive | — |
 | yuhua | 羽化飞升功 | Lv520 | 6 | passive/passive | — |
 | dalijingang | 大力金刚诀 | Lv520 | 6 | passive/passive | — |
-| shennianqiu | 神念囚笼 | Lv520 | 6 | homing/ranged | soul |
-| tongtian | 通天剑阵 | Lv580 | 6 | orbit/aura | swordarray |
-| buxiu | 不朽金云 | Lv580 | 6 | orbit/aura | goldcloud |
-| zhuanling | 真言转灵法 | Lv580 | 6 | passive/passive | — |
-| wulei | 五雷正法真经 | Lv580 | 6 | thunder/ranged_aoe | thunder |
-| dutian | 都天神雷 | Lv580 | 6 | thunder/ranged_aoe | thunder |
-| mieshi | 灭时神光 | Lv580 | 6 | beam/ranged | time |
-| wujiemie | 大五行灭绝拳 | Lv640 | 6 | burst/ranged_aoe | fist |
+| shennianqiu | 神念囚笼 | Lv460 | 6 | homing/ranged | soul |
+| tongtian | 通天剑阵 | Lv520 | 6 | orbit/aura | swordarray |
+| buxiu | 不朽金云 | Lv520 | 6 | orbit/aura | goldcloud |
+| zhuanling | 真言转灵法 | Lv520 | 6 | passive/passive | — |
+| wulei | 五雷正法真经 | Lv520 | 6 | thunder/ranged_aoe | thunder |
+| dutian | 都天神雷 | Lv520 | 6 | thunder/ranged_aoe | thunder |
+| mieshi | 灭时神光 | Lv520 | 6 | beam/ranged | time |
+| wujiemie | 大五行灭绝拳 | Lv580 | 6 | burst/ranged_aoe | fist |
 
 ## 二、配方（35）
 
@@ -145,4 +145,3 @@
 | 天星城 | 50 | 碧焰酒 | Lv60 |
 | 天南交易会 | 82 | 极品灵石 | Lv112 |
 | 天渊城 | 132 | 洞漩金光·法诀 | Lv150 |
-| 帝江坊·夜阳城 | 520 | 真言化轮经·法诀 | Lv540 |
