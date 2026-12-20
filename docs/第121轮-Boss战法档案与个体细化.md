@@ -59,3 +59,45 @@
 ## 版本
 
 - `20261219D` → `20261219E`：`index.html` 39 处 `?v=` + `sw.js` `BUILD`。
+
+---
+
+## AF 版（v20261219F，全 Boss 覆盖）—— 非主线 49 位强敌入档 + 多实体消费 + 多彩头分账
+
+AE 版只覆盖 81 只主线 Boss；extraBoss / coBoss / outroBoss / chaseBoss 四类非主线强敌此前仍无攻法规则与彩头。AF 版把它们全部补齐，并让引擎对每一只挂 `plan` 的实体都真实消费规则。
+
+### 盘点口径（全量 133 位 / 130 个名字，另 3 重名复用）
+
+| 角色 | 数量 | 说明 | 彩头 key |
+| --- | --- | --- | --- |
+| main | 81 | 主线 `m.boss` 且有 combat/boss 战 | `save.bossBadges[图id]` |
+| extra | 21 | `extraBoss` 续战（18 图），另有重名复用 | `save.bossBadges[图id#名]` |
+| extra(outro) | 1 | `outroBoss` 收场追袭（yanjia 王蝉·血云追袭） | `save.bossBadges[图id#名]` |
+| co | 26 | `coBoss` 同场强敌（12 图，`G.enemies` 精英位） | `save.bossBadges[图id#名]` |
+| chase | 4 | `chaseBoss` 追兵强敌（2 图，`G.enemies` 精英位） | `save.bossBadges[图id#名]` |
+
+- 新增 49 个名字条目（extra 20 + co 24 + outro 1 + chase 4；万天明 / 陇家老祖 / 天外魔君·化身 3 个名字复用主线档案，按各自图与角色沿用规则与彩头）。
+- 数据同上分层：`js/bossplan.js` 追加 49 条 `BOSS_PLAN`（130 条）、`js/bossdetail.js` 追加 49 条 `BOSS_DETAIL`（130 条）；每实体仍须 `k` 差≥2 项、`d` 含自己招式名、`s` 恰三步、`t` 含条件数值。
+- 预校验 0 问题：interrupt 必须领招、bond/clear 必须召群、co/chase 不吃 bond/clear（无召唤/清场语义）。
+
+### 新 49 条规则分布
+
+rage 7 / armor 8 / interrupt 10 / swift 11 / thorns 6 / wardregen 5 / standard 2。
+
+### 引擎消费（`js/game.js`）
+
+- **统一挂载 `attachBossPlan(e, name, role)`**：合并 `BOSS_PLAN_RULES[r]` + `BOSS_DETAIL[name].k` → `e.plan/planRule/planRole/planTicks/pstat`。`spawnBossFrom`（主线 / extra 续战 / outro 追袭，`G.boss` 槽）与 `spawnCoList`（co 同场 / chase 追兵，`G.enemies` 精英位）共用；co/chase 挂载成功飘「【tag】名分」。
+- **每实体消费**：`damageEnemy` 去 `e === G.boss` 特判，改判 `e.plan && e.planRule`（破绽 `openMul` / 铁壁与羁绊 `keep` / 蓄势累计前摇伤害→断招 / 反噬反震 / 破罩记 `break`、开破绽、写 `wardLock`）；`hitPlayer` 弹反改判 `pr.src.plan && pr.src.planRule`；`bossPlanMarkHit` 同时记主线与出手者；`updateEnemies` 精英路径调 `bossPlanTick(e, dt)`（召唤/追兵也吃狂性/反噬/遁影/回光等）；`killEnemy` 对 `e !== G.boss && e.plan` 调 `bossPlanOnDead(e)`。
+- **多彩头账本 `G.badgeList`**：`bossPlanOnDead` 生成 badge 带 `role` 与 `key`（主线=`图id`，其余=`图id#名`），保底掉落主线/extra/outro 3 份、co/chase 2 份，`push` 到 `G.badgeList` 并设 `G.badgePending`。`finishMap` 遍历 `G.badgeList` 按 key 首通入账 `save.bossBadges[key]={l,st,mat,n,at}`（`first && ok`）；`renderVictoryLoot` 逐条显示「破法 · 彩头名（Boss名）」/已领过/未成可再试。`resetRun` 与主线 `spawnBossFrom` 清空 `badgeList`；`showVictory` 只清 `badgePending`（保留供重打读）。
+- **HUD 攻略条**：主线 `tip` 末尾追加「同场：名【tag】 · …」（最多 3 只带 `plan` 的 `coBoss`）。
+- **`__FR` 新探针**：`badgeList()`、`coPlans()`、`hitCo(name,dmg,opts)`、`killCo(name)`、`spawnPlanBoss(cfg, role)`。
+
+### 闸门
+
+- `qa/verify-boss-plan.mjs` 34 → **54 项**：数据段全名单 `roster 133 / uniq 130 / detailN 133 / totalPlan,totalDetail 130`、`roleCount 81/21/26/1/4`、每实体规则可行性、同名跨角色素材取并集 `matsByName`；实机新增 extraBoss（houshan 狼妖→山贼头目狂性叠档、主/副彩头双入账）、coBoss（xutian 蛮胡子 armor 比值、万天明 interrupt、HUD 同场、死亡掉 2 份、`xutian#蛮胡子` 入账）、outroBoss（yanjia 血云追袭 rage）、chaseBoss（huanglong 仲神师·化身甲 swift 遁影现形）。
+- `verify-all.mjs` `boss-plan` 描述改 AF 全量口径，仍 **39 闸**。
+- 全量回归 39 闸 **39 绿 / 0 红**；`verify-ver` 5/0（`#ver=v20261219F`、`src.v=20261219F`）。
+
+### 版本
+
+- `20261219E` → `20261219F`：`index.html` 39 处 `?v=` + `sw.js` `BUILD`。

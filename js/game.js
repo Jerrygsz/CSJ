@@ -2172,7 +2172,7 @@
         if (e.ward <= 0) {
           wardBroke = true;
           e.wardT = G.time + WARD_SEC;
-          if (e === G.boss && e.plan && e.planRule) {
+          if (e.plan && e.planRule) {
             if (e.pstat) e.pstat.break = (e.pstat.break || 0) + 1;
             if (e.planTicks) {
               if (e.plan.r === 'armor') bossPlanOpen(e, e.planRule.openSec, e.planRule.open);
@@ -2194,9 +2194,10 @@
         d *= WARD_VULN;
       }
     }
-    // Boss 战法（AE）：破绽窗口 / 铁壁 / 羁绊减伤；蓄势累计前摇伤害；反噬窗口反震玩家。
+    // Boss 战法（AF）：破绽窗口 / 铁壁 / 羁绊减伤；蓄势累计前摇伤害；反噬窗口反震玩家。
     // 全在「罩结算之后」乘，不改 e.dmg / e.maxhp 本体（BALANCE 口径不动）；弹反反震 noVuln 不吃这些。
-    if (e === G.boss && e.plan && e.planRule) {
+    // 只认实体自己身上的档案（主线 Boss / 续战 / 收场追袭 / 同场强敌 / 追兵都各自吃自己那条规则）。
+    if (e.plan && e.planRule) {
       const _r = e.planRule, _rk = e.plan.r, _noV = !!(opts && opts.noVuln);
       if (bossPlanOpenNow(e)) {
         d *= (e.planTicks && e.planTicks.openMul) || _r.open || 1.15;
@@ -2310,6 +2311,8 @@
         if (it) G.loot.push({ x: e.x, y: e.y, r: 9, bob: Math.random() * 6.28, item: it });
       }
     }
+    // 同场强敌 / 追兵（G.enemies 精英位）倒下：同样结算它的彩头条件与保底掉落，但走精英的普通死亡分支
+    if (e !== G.boss && e.plan) bossPlanOnDead(e);
     if (e === G.boss) { onBossDead(); }
     else if (e.elite) {
       if (Math.random() < Math.min(1, 0.55 * dr)) dropLoot(e.x, e.y, 1);
@@ -2966,7 +2969,7 @@
         taken *= (1 - armorRate());           // 护甲仍叠加（两者独立减免）
         if (wasIv) taken = 0;                 // 无敌帧里判到的这一下：算格开，但不掉血
         p.hp -= taken; p.iv = 0.4;
-        if (taken > 0) bossPlanMarkHit();
+        if (taken > 0) bossPlanMarkHit(src);
         if (pr.type === 'tap') {
           // 格开成功：不给红色受伤闪 + 不给受伤音（那是在告诉玩家「你挨打了」，
           // 和「我挡下来了」是相反的情绪）。反馈全部交给 parryJuice 的金环 / 顿帧 / 金铁声。
@@ -2991,9 +2994,10 @@
           const ang = (pr.src && pr.src.x != null) ? Math.atan2(pr.src.y - p.y, pr.src.x - p.x) : -Math.PI / 2;
           // 命中反馈整包：顿帧 / 震动 / 音效 / 金环 / 刀光冲击波 / 击退硬直 / 连反链
           const chain = parryJuice(pr.src, ang);
-          // Boss 战法（AE）：弹反成功记一次「格开」，并按它的规则开破绽（蓄势领招则直接断招）。
-          if (G.boss && pr.src === G.boss && G.boss.plan) {
-            const _pb = G.boss, _pr = _pb.planRule || {};
+          // Boss 战法（AF）：弹反成功记一次「格开」，并按它的规则开破绽（蓄势领招则直接断招）。
+          // 主线 / 续战 / 收场追袭与同场强敌、追兵一视同仁：谁打过来就按谁的档案记。
+          if (pr.src && pr.src.plan && pr.src.planRule) {
+            const _pb = pr.src, _pr = _pb.planRule || {};
             if (_pb.pstat) _pb.pstat.parry = (_pb.pstat.parry || 0) + 1;
             if (_pb.pending && _pb.pending.inter) bossPlanBreakCast(_pb);
             else {
@@ -3068,7 +3072,7 @@
     if (wasIv) return;
     const taken = dmg * (1 - armorRate());
     p.hp -= taken; p.iv = 0.55; p.hurtFlash = 0.2; G.shake = 8; G.flash = Math.max(G.flash, 0.45); Sfx.hurt();
-    if (taken > 0) bossPlanMarkHit();
+    if (taken > 0) bossPlanMarkHit(src);
     spawnText(p.x, p.y - p.r - 6, '-' + Math.round(taken), '#ff7676', 16);
     if (G.combo >= 5) resetCombo();
     if (p.hp <= 0) { p.hp = 0; coopDown(); }
@@ -5472,6 +5476,8 @@
 
       // 有招式表的精英：走 Boss 同一套引擎（前摇 + 预警圈 + 头顶报招名）
       if (e.kit) updateBossKit(e, e.kit, dt);
+      // 同场强敌 / 追兵的战法计时（狂性 / 反噬 / 遁影 / 回光 / 羁绊），与主线 Boss 同一套
+      if (e.plan) bossPlanTick(e, dt);
       if (e.type === 'wolfking' && !e.kit) {
         e.howlT -= dt;
         if (e.howlT <= 0) { e.howlT = 7; for (let k = 0; k < 3; k++) { const a = Math.random() * 6.28; spawnEliteWolf(e.x + Math.cos(a) * 30, e.y + Math.sin(a) * 30); } }
@@ -5525,7 +5531,28 @@
   }
 
   // ---------- Boss（按地图配置，四种打法） ----------
-  function spawnBossFrom(cfg, isExtra) {
+  // 战法档案挂载（AF 版）：主线 / 续战 / 收场追袭（G.boss 槽）与同场强敌 / 追兵（G.enemies 精英位）
+  // 共用同一个入口。规则参数 = 规则默认值（BOSS_PLAN_RULES[r]）+ 个体覆盖（BOSS_DETAIL[name].k）。
+  function attachBossPlan(e, name, role) {
+    if (!e || !name) return false;
+    const bp = window.BOSS_PLAN && window.BOSS_PLAN[name];
+    if (!bp) return false;
+    const base = (window.BOSS_PLAN_RULES && window.BOSS_PLAN_RULES[bp.r]) || {};
+    const det = (window.BOSS_DETAIL && window.BOSS_DETAIL[name]) || null;
+    const rule = Object.assign({}, base, (det && det.k) || {});
+    e.plan = bp; e.planRule = rule; e.planRole = role || 'main';
+    const now = G.time || 0;
+    e.planTicks = {
+      start: now,
+      rageAt: now + (rule.at || 40), rageN: 0,
+      thornAt: now + (rule.first || 4), thornTill: 0, thornFx: 0,
+      swiftAt: now + (rule.first || 4),
+      bondWas: -1, openT: 0, openMul: 1, wardLock: 0, wardAcc: 0
+    };
+    e.pstat = { interrupt: 0, parry: 0, break: 0, hit: false };
+    return true;
+  }
+  function spawnBossFrom(cfg, isExtra, role) {
     const p = G.player;
     const dm = curDiff();
     // Boss 单独吃一档倍率：凡境不变，险境 ×1.5，死境 ×2（Jerry 定：中高难度 Boss 要更硬）
@@ -5573,27 +5600,12 @@
       // 起手错开：不然一现身七八招同时亮，第一秒就把玩家埋了
       kit.skills.forEach((sk, i) => { G.boss.cds[i] = (sk.cd || 6) * (0.5 + i * 0.16); });
     }
-    // Boss 战法档案（AE 版）：只挂给主线 Boss；extraBoss 续战 / 同场强敌 / 追兵都不吃这套。
-    if (!isExtra) {
-      G.badgePending = null;
-      const _bp = window.BOSS_PLAN && window.BOSS_PLAN[cfg.name];
-      if (_bp) {
-        const _base = (window.BOSS_PLAN_RULES && window.BOSS_PLAN_RULES[_bp.r]) || {};
-        const _det = (window.BOSS_DETAIL && window.BOSS_DETAIL[cfg.name]) || null;
-        const _rule = Object.assign({}, _base, (_det && _det.k) || {});
-        G.boss.plan = _bp;
-        G.boss.planRule = _rule;
-        const _now = G.time || 0;
-        G.boss.planTicks = {
-          start: _now,
-          rageAt: _now + (_rule.at || 40), rageN: 0,
-          thornAt: _now + (_rule.first || 4), thornTill: 0, thornFx: 0,
-          swiftAt: _now + (_rule.first || 4),
-          bondWas: -1, openT: 0, openMul: 1, wardLock: 0, wardAcc: 0
-        };
-        G.boss.pstat = { interrupt: 0, parry: 0, break: 0, hit: false };
-      }
-    }
+    // Boss 战法档案（AF 版）：主线 / 续战 / 收场追袭（都走 G.boss 槽）全挂；同场强敌与追兵在 spawnCoList 里挂。
+    // 彩头待结算账本 G.badgeList 只在新开一局（主线出场）时清空，续战接场不能把主线的彩头抹掉。
+    const _planRole = role || (isExtra ? 'extra' : 'main');
+    if (!isExtra) { G.badgePending = null; G.badgeList = []; }
+    G.boss.planRole = _planRole;
+    attachBossPlan(G.boss, cfg.name, _planRole);
     G.bossActive = true; G.bossSpawned = true;
     G.enemies = G.enemies.filter(e => !e.elite);
     G.flash = Math.max(G.flash, 0.5); G.shake = 12;
@@ -5615,8 +5627,9 @@
   // 同场强敌再强也不改变「单只单击占血」的守门口径；总压靠数量而非单只超模。
   const CO_MAX = 5;   // 同场强敌硬上限：再多就是弹幕海，不是斗法
   // list=配置数组；baseHp/baseDmg=该图基准（主 Boss 图取主 Boss 生效值，chase 图取精英基准）
-  function spawnCoList(list, baseHp, baseDmg) {
+  function spawnCoList(list, baseHp, baseDmg, role) {
     if (!list || !list.length || !(baseHp > 0)) return 0;
+    const _coRole = role || 'co';
     let made = 0;
     for (let i = 0; i < list.length && made < CO_MAX; i++) {
       const c = list[i];
@@ -5659,6 +5672,11 @@
         e.kit = kit; e.kitNamed = !!named; e.cds = {}; e.pending = null;
         kit.skills.forEach((sk, k) => { e.cds[k] = (sk.cd || 6) * (0.6 + k * 0.2); });
       }
+      // 战法档案（AF 版）：同场强敌 / 追兵也吃自己那条规则（减伤 / 破绽 / 断招 / 回罩 / 反噬 / 遁形）
+      if (attachBossPlan(e, c.name, _coRole)) {
+        const _tag = (e.planRule && e.planRule.tag) || '看招';
+        spawnText(e.x, e.y - e.r - 30, '【' + _tag + '】' + e.name, '#ffd88a', 14, { stroke: true });
+      }
       G.enemies.push(e);
       made++;
     }
@@ -5683,7 +5701,7 @@
       const key = (G.mapId || '?') + ':' + i;
       if (!c || (G.chaseBossDone || (G.chaseBossDone = {}))[key] || G.time < (c.at || 0)) continue;
       G.chaseBossDone[key] = true;   // 一次性：同一局不重复刷（重开由 resetRun 清）
-      const made = spawnCoList([c], baseHp, baseDmg);
+      const made = spawnCoList([c], baseHp, baseDmg, 'chase');
       if (made) banner('⚠ 追兵 · ' + c.name);
     }
   }
@@ -5821,7 +5839,11 @@
     if (!r || !b.plan || b.plan.r !== 'rage' || !b.planTicks) return 1;
     return 1 + (b.planTicks.rageN || 0) * (r.spd || 0);
   }
-  function bossPlanMarkHit() { if (G.boss && G.boss.plan && G.boss.pstat) G.boss.pstat.hit = true; }
+  // 「挨打了」只记在出手的那只身上；主线 Boss 的彩头「全程不掉血」仍按全场口径记（被谁打掉都算）。
+  function bossPlanMarkHit(src) {
+    if (G.boss && G.boss.plan && G.boss.pstat) G.boss.pstat.hit = true;
+    if (src && src.plan && src.pstat && src !== G.boss) src.pstat.hit = true;
+  }
   // 断招：蓄势规则下，可断的领招在前摇里被打够血或被硬直 -> 招废、硬直、开破绽。
   function bossPlanBreakCast(b) {
     if (!b || !b.pending || !b.pending.inter) return false;
@@ -5930,14 +5952,20 @@
     else if (c.c === 'break') ok = (st.break || 0) >= (c.n || 1);
     else if (c.c === 'clear') ok = bossPlanBondMinions(b) === 0;
     else if (c.c === 'clean') ok = !!(G.player && G.player.maxhp > 0 && G.player.hp / G.player.maxhp >= (c.pct || 0.5));
-    const badge = { mapId: (G.map && G.map.id) || G.mapId || '', name: b.name, ok: ok, l: c.l || '破法', st: c.st || 0, mat: c.mat || null, c: c.c, at: Date.now(), loot: [], claimed: false };
-    // 保底战利品：Boss 倒时从它自己的 loot 池必掉 3 份（池子只许本图 mats）
+    const _role = b.planRole || (b === G.boss ? 'main' : 'co');
+    const _mapId = (G.map && G.map.id) || G.mapId || '';
+    // 彩头入账键：主线仍用图 id（老存档原样认）；续战 / 收场追袭 / 同场强敌 / 追兵用「图id#名」，各领各的
+    const _key = _role === 'main' ? _mapId : (_mapId + '#' + b.name);
+    const badge = { mapId: _mapId, key: _key, role: _role, name: b.name, ok: ok, l: c.l || '破法', st: c.st || 0, mat: c.mat || null, c: c.c, at: Date.now(), loot: [], claimed: false };
+    // 保底战利品：倒时从它自己的 loot 池必掉（池子只许本图 mats）；同场强敌 / 追兵各掉 2 份，不去抢主线那 3 份
     const pool = (b.plan.loot && b.plan.loot.length) ? b.plan.loot : ((G.map && G.map.mats) || []);
+    const _lootN = (_role === 'co' || _role === 'chase') ? 2 : 3;
     const p = G.player || { x: 0, y: 0 };
-    for (let i = 0; i < 3 && pool.length; i++) {
+    for (let i = 0; i < _lootN && pool.length; i++) {
       const id = pool[(Math.random() * pool.length) | 0];
       if (dropOneMat(p.x, p.y, id)) badge.loot.push(id);
     }
+    (G.badgeList || (G.badgeList = [])).push(badge);
     G.badgePending = badge;
     if (ok) spawnText(b.x, b.y - b.r - 34, '彩头 · ' + badge.l, '#ffd88a', 20, { punch: true, stroke: true });
     else spawnText(b.x, b.y - b.r - 34, '彩头未成 · ' + badge.l, '#9aa4b2', 14, { stroke: true });
@@ -6952,7 +6980,7 @@
       G.shake = 16; G.flash = 0.7; G.hitStop = 0.1;
       for (let i = 0; i < 14; i++) { const a = Math.random() * 6.28, dd = U.rand(20, 140); G.gems.push({ x: G.player.x + Math.cos(a) * dd, y: G.player.y + Math.sin(a) * dd, r: 5, val: 4 }); }
       banner(name + ' 已伏诛 · ' + cfg.name + ' 现身');
-      spawnBossFrom(cfg, true);
+      spawnBossFrom(cfg, true, 'extra');
       return;
     }
     G.shake = 18; G.flash = 0.85; G.hitStop = 0.14;
@@ -11831,6 +11859,13 @@
           const _det = window.BOSS_DETAIL && window.BOSS_DETAIL[G.boss.name];
           _tip = '【' + ((G.boss.planRule && G.boss.planRule.tag) || '看招') + '】' + (_bp.g || '');
           if (_det && _det.s && _det.s.length) _tip += '　破法：' + _det.s.join('；');
+          // 同场强敌也各自带规则：附在攻略条末尾（最多报三只），别让玩家只盯着主将
+          const _co = [];
+          for (const _ce of (G.enemies || [])) {
+            if (_ce && _ce.plan && !_ce._dead && _ce.coBoss) _co.push(_ce.name + '【' + ((_ce.planRule && _ce.planRule.tag) || '看招') + '】');
+            if (_co.length >= 3) break;
+          }
+          if (_co.length) _tip += '　同场：' + _co.join(' · ');
         }
         hudText(elBosstip, _tip);
       }
@@ -11948,7 +11983,7 @@
     G.decor = []; G.chunkMap = {}; G.cam = { x: -W / 2, y: -H / 2 }; G.orbPos = []; G.camLag = null;
     G.flyOn = false; G.flyArmed = false;   // 每图落地；进过安全区后才允许「出界自动起飞」
     G.vacuumT = 0; G.pendingEnding = false; G.runLoot = []; G.matGain = 0; G.lastAutoSave = 0; G.pickLeft = 0;
-    G.badgePending = null;
+    G.badgePending = null; G.badgeList = [];
     G.outroPhase = 0;         // 收场追袭 Boss 每图重来（见 startOutro / beginOutroBoss）
     G.alch = null; G.alchWet = false;   // 破境药材配额，进图时按图重算
     G.breakHinted = false;   // 瓶颈弹幕每图只提一次
@@ -12742,7 +12777,7 @@
     G.vacuumT = 0; G.pendingEnding = false;
     G.state = 'play'; last = performance.now();
     // 第二阵按 extraHp / extraDmg 打折（连战不该比首阵更厚），招式表走专属「血云追袭」
-    spawnBossFrom(ob.boss, true);
+    spawnBossFrom(ob.boss, true, 'outro');
   }
   // 地火之屋·已备齐破境之物：让玩家自行决定是否突破
   function zhujiAskBreak(m) {
@@ -12896,25 +12931,30 @@
       const st = Math.round((nr.stones || 0) * 0.35 * (d.stone || 1));
       save.stones = (save.stones || 0) + st; gained.stones = st;
     }
-    // Boss 战法彩头（AE 版）：这张图首通、且本场 Boss 达成条件 -> 只领一次（记 save.bossBadges[图 id]）。
+    // Boss 战法彩头（AF 版）：一局里可能有多条（主线 + 续战 + 同场强敌 + 追兵），各记各的账。
+    // 这张图首通、且该条达成条件 -> 只领一次（主线记 save.bossBadges[图id]，其余记 save.bossBadges[图id#名]）。
     {
-      const _bb = G.badgePending;
-      if (first && _bb && _bb.ok && _bb.mapId === m.id && !(save.bossBadges && save.bossBadges[m.id])) {
-        save.bossBadges = save.bossBadges || {};
-        const _matId = _bb.mat && _bb.mat[0], _matN = (_bb.mat && _bb.mat[1]) || 0;
-        save.bossBadges[m.id] = { l: _bb.l, st: _bb.st || 0, mat: _matId || '', n: _matN, at: _bb.at || Date.now() };
-        _bb.claimed = true;
-        if (_bb.st) { save.stones = (save.stones || 0) + _bb.st; gained.stones += _bb.st; }
-        if (_matId && _matN) {
-          const _mi = Items.get(_matId);
-          if (_mi) {
-            save.inventory[_mi.id] = (save.inventory[_mi.id] || 0) + _matN;
-            save.totalItems = (save.totalItems || 0) + _matN;
+      const _list = (G.badgeList && G.badgeList.length) ? G.badgeList : (G.badgePending ? [G.badgePending] : []);
+      for (const _bb of _list) {
+        if (!_bb || _bb.mapId !== m.id) continue;
+        const _key = _bb.key || m.id;
+        if (first && _bb.ok && !(save.bossBadges && save.bossBadges[_key])) {
+          save.bossBadges = save.bossBadges || {};
+          const _matId = _bb.mat && _bb.mat[0], _matN = (_bb.mat && _bb.mat[1]) || 0;
+          save.bossBadges[_key] = { l: _bb.l, st: _bb.st || 0, mat: _matId || '', n: _matN, at: _bb.at || Date.now() };
+          _bb.claimed = true;
+          if (_bb.st) { save.stones = (save.stones || 0) + _bb.st; gained.stones += _bb.st; }
+          if (_matId && _matN) {
+            const _mi = Items.get(_matId);
+            if (_mi) {
+              save.inventory[_mi.id] = (save.inventory[_mi.id] || 0) + _matN;
+              save.totalItems = (save.totalItems || 0) + _matN;
+            }
           }
+        } else if (_bb.ok) {
+          // 重打再达成 / 此前已领过：不重复发，面板仍标「已领过」
+          _bb.repeat = true;
         }
-      } else if (!first && _bb && _bb.ok && _bb.mapId === m.id) {
-        // 重打再达成：彩头已领过，不重复发，但面板仍标注一次
-        _bb.repeat = true;
       }
     }
     // 剧情图通关 → 成为洞府（安全屋，此后不再有妖物）
@@ -13044,7 +13084,7 @@
     if (elVictoryStats) elVictoryStats.style.display = (m.type === 'story' || m.type === 'market') ? 'none' : 'flex';
     elVTime.textContent = fmtTime(G.time); elVKills.textContent = G.kills; elVLevel.textContent = curRealmLabel();
     renderVictoryLoot(gained, newly, cave, newDiff);
-    G.badgePending = null;   // 彩头面板用过即清，别带到下一张图
+    G.badgePending = null;   // 彩头面板用过即清；本条账本 G.badgeList 留到下一局开场再清（进图 resetRun / 主线出场都会清）
     // 高光纪年卡：结丹 / 结婴 / 飞升灵界 / 道天大劫 —— 原著里最重的四笔，
     // 落到界面上原来只有一段对白加这块结算面板。这里补一场卷轴题款，压在结算之上演，
     // 演完或收起点掉才看战果（它 pointer-events 全吞，不会误触底下的按钮）。
@@ -13084,16 +13124,18 @@
         extra += '<div class="lootrow reward"><b style="color:#9fe0c0">移栽 · ' + tm.name + '</b><span>留种 ×1 入药圃</span></div>';
       }
     }
-    // Boss 战法彩头（AE 版）：达成并首通领取 / 已领过 / 未成，三种都写人话
+    // Boss 战法彩头（AF 版）：达成并首通领取 / 已领过 / 未成，三种都写人话；一局多条逐条列
     {
-      const _bb = G.badgePending;
-      if (_bb) {
+      const _list = (G.badgeList && G.badgeList.length) ? G.badgeList : (G.badgePending ? [G.badgePending] : []);
+      for (const _bb of _list) {
+        if (!_bb) continue;
         const _mi = (_bb.mat && _bb.mat[0]) ? Items.get(_bb.mat[0]) : null;
         const _matN = (_bb.mat && _bb.mat[1]) || 0;
         const _gain = (_bb.st ? '灵石 +' + _bb.st : '') + (_mi ? ((_bb.st ? ' · ' : '') + _mi.name + ' ×' + _matN) : '');
-        if (_bb.ok && _bb.claimed) extra += '<div class="lootrow reward"><b style="color:#ffd88a">破法 · ' + _bb.l + '</b><span>彩头达成 · ' + (_gain || '已记入战绩') + '</span></div>';
-        else if (_bb.ok) extra += '<div class="lootrow reward"><b style="color:#ffd88a">破法 · ' + _bb.l + '</b><span>彩头已领过（每图只领一次）</span></div>';
-        else extra += '<div class="lootrow"><b style="color:#8b96a6">破法 · ' + _bb.l + '</b><span>彩头未成 · 重打可再试</span></div>';
+        const _who = (_bb.role && _bb.role !== 'main') ? ('（' + (_bb.name || '') + '）') : '';
+        if (_bb.ok && _bb.claimed) extra += '<div class="lootrow reward"><b style="color:#ffd88a">破法 · ' + _bb.l + _who + '</b><span>彩头达成 · ' + (_gain || '已记入战绩') + '</span></div>';
+        else if (_bb.ok) extra += '<div class="lootrow reward"><b style="color:#ffd88a">破法 · ' + _bb.l + _who + '</b><span>彩头已领过（每图只领一次）</span></div>';
+        else extra += '<div class="lootrow"><b style="color:#8b96a6">破法 · ' + _bb.l + _who + '</b><span>彩头未成 · 重打可再试</span></div>';
       }
     }
     const dm = (G.map && (G.map.type === 'combat' || G.map.type === 'boss')) ? (G.diff || DIFFICULTIES[0]) : DIFFICULTIES[0];
@@ -19419,6 +19461,48 @@
       };
     },
     badgePending() { return G.badgePending ? JSON.parse(JSON.stringify(G.badgePending)) : null; },
+    badgeList() { return JSON.parse(JSON.stringify(G.badgeList || [])); },
+    // 同场强敌 / 追兵的战法探针：按名列出场上带档案的精英及其运行时状态
+    coPlans() {
+      const out = [];
+      for (const e of (G.enemies || [])) {
+        if (!e || e._dead || !e.plan) continue;
+        const tt = e.planTicks || {};
+        out.push({
+          name: e.name, role: e.planRole || '', co: !!e.coBoss, elite: !!e.elite,
+          r: e.plan.r, g: e.plan.g, tag: (e.planRule && e.planRule.tag) || '',
+          c: e.plan.b ? { c: e.plan.b.c, l: e.plan.b.l, n: e.plan.b.n, sec: e.plan.b.sec, pct: e.plan.b.pct } : null,
+          hp: Math.round(e.hp), maxhp: Math.round(e.maxhp), ward: +(e.ward || 0).toFixed(1), wardMax: +(e.wardMax || 0).toFixed(1),
+          pstat: e.pstat ? Object.assign({}, e.pstat) : null,
+          openT: +(tt.openT || 0).toFixed(2), openMul: tt.openMul || 1,
+          thornTill: +(tt.thornTill || 0).toFixed(2), wardLock: +(tt.wardLock || 0).toFixed(2),
+          rageN: tt.rageN || 0, bondMinions: bossPlanBondMinions(e),
+          pending: e.pending ? { n: e.pending.sk && e.pending.sk.n, t: +(e.pending.t || 0).toFixed(2), inter: !!e.pending.inter } : null,
+          time: +(G.time || 0).toFixed(2), stun: +(e.stunT || 0).toFixed(2)
+        });
+      }
+      return out;
+    },
+    hitCo(name, dmg, opts) {
+      const e = (G.enemies || []).find(x => x && !x._dead && x.plan && x.name === name);
+      if (!e) return null;
+      const before = e.hp, w0 = e.ward || 0;
+      damageEnemy(e, dmg == null ? 500 : dmg, Object.assign({ silentText: true }, opts || {}));
+      return { dealt: +(before - e.hp).toFixed(1), wardUsed: +(w0 - (e.ward || 0)).toFixed(1), wardLeft: +(e.ward || 0).toFixed(1), broke: w0 > 0 && (e.ward || 0) <= 0 };
+    },
+    killCo(name) {
+      const e = (G.enemies || []).find(x => x && !x._dead && x.plan && x.name === name);
+      if (!e) return null;
+      damageEnemy(e, e.hp + 1, { silentText: true });
+      return { name: name, dead: !!e._dead };
+    },
+    // 按配置直接放一只 Boss 上场（带角色）：验收场追袭 / 续战等非主线角色时用，走 spawnBossFrom 真路
+    spawnPlanBoss(cfg, role) {
+      if (!G.player || G.boss) return null;
+      const c = cfg || { kind: 'mo', name: '', hp: 5000, spd: 50, dmg: 20, r: 20, spr: 'mo', scale: 3 };
+      spawnBossFrom(c, role !== 'main', role || 'main');
+      return G.boss ? { name: G.boss.name, role: G.boss.planRole, r: G.boss.plan ? G.boss.plan.r : null } : null;
+    },
     planOpen(sec, mul) { const b = G.boss; if (!b || !b.plan) return null; const d = bossPlanOpen(b, sec, mul || ((b.planRule && b.planRule.open) || 1.15)); return { dur: d, openT: +(b.planTicks.openT || 0).toFixed(2), openMul: b.planTicks.openMul || 1, now: +(G.time || 0).toFixed(2) }; },
     badges() { return JSON.parse(JSON.stringify(save.bossBadges || {})); },
     bossDamage(pct) { if (G.boss) damageEnemy(G.boss, G.boss.maxhp * (pct || 0.25)); },
