@@ -263,6 +263,33 @@ body[data-skin="guigu"] #bosstip { color: #4a3a24; text-shadow: 0 1px 0 rgba(255
 #banner.big { border-color: rgba(201,162,74,0.95); border-width: 2px; font-weight: 700; box-shadow: 0 6px 24px rgba(0,0,0,0.75), 0 0 14px rgba(201,162,74,0.22); }
 body[data-skin="guigu"] #banner.big { border-color: #a8281e; color: #8f4f2e; box-shadow: 0 6px 20px rgba(40,36,28,0.35); }
 
+/* ---------- 战斗字幕（原著字幕条） ----------
+   战斗地图进行中钉在底部（#banner 上一层），只讲所在地图的原著：核心事件 / 原话对白 / 原著描述 /
+   经典金句 / Boss 名言，按战斗进程切换。文本真源 js/battlesub.js（83 图），逻辑在 game.js battleSub()。
+   pointer-events:none：只是字幕，不挡操作；独立于 #banner（banner 仍给拾取/坊市/破境等通用提示）。 */
+#bsub {
+  position: absolute; left: 50%; bottom: 124px;
+  transform: translateX(-50%) translateY(6px);
+  width: max-content; max-width: 88%;
+  display: none; opacity: 0; pointer-events: none; text-align: center;
+  padding: 8px 18px 8px 20px; border-radius: 3px;
+  background: linear-gradient(90deg, rgba(8,10,14,0.90), rgba(10,13,19,0.80) 55%, rgba(8,10,14,0.90));
+  border: 1px solid rgba(201,162,74,0.34); border-left: 3px solid rgba(201,162,74,0.86);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.55), inset 0 0 24px rgba(201,162,74,0.05);
+  color: var(--text-1); text-shadow: 0 1px 3px #000; z-index: var(--z-banner);
+}
+#bsub.on { display: block; opacity: 1; transform: translateX(-50%) translateY(0); animation: bsubIn var(--dur-enter) var(--ease-out) both; }
+@keyframes bsubIn { from { opacity: 0; transform: translateX(-50%) translateY(8px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+.bsub-head { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-bottom: 3px; }
+.bsub-who { font-size: var(--fs-micro); letter-spacing: 2px; color: var(--accent); white-space: nowrap; }
+.bsub-who::before { content: '◆'; font-size: 8px; margin-right: 5px; opacity: .85; vertical-align: 1px; }
+.bsub-ref { font-size: var(--fs-micro); color: var(--text-3); letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62%; }
+.bsub-t { font-size: var(--fs-h2); line-height: 1.5; letter-spacing: 1px; color: var(--text-1); }
+#bsub.boss .bsub-t { color: #ffe6a8; }
+.bsub-note { display: none; margin-top: 5px; padding-top: 4px; border-top: 1px solid rgba(201,162,74,0.2); font-size: var(--fs-cap); letter-spacing: .5px; color: #ffd88a; line-height: 1.4; }
+#bsub.note .bsub-note { display: block; }
+@media (max-width: 560px) { #bsub { bottom: 108px; padding: 6px 12px 6px 14px; } .bsub-t { font-size: var(--fs-body); } }
+
 /* ---------- 破境演出 ----------
    一块卷面：上下两道细金线，中间「进阶功成」小字 + 大境界名 + 一句结语，
    旗下居中立一道主角身影，整屏收暗 —— 破境那 2.6 秒里画面只剩这两样东西。
@@ -325,6 +352,7 @@ body[data-skin="guigu"] #banner.big { border-color: #a8281e; color: #8f4f2e; box
 body.break-omen-on #game { visibility: hidden; }
 body.break-omen-on #dialog,
 body.break-omen-on #banner,
+body.break-omen-on #bsub,
 body.break-omen-on #closeBar,
 body.break-omen-on #hud,
 body.break-omen-on #bossArt,
@@ -1791,6 +1819,14 @@ body[data-skin="guigu"] #bossname::after { background: linear-gradient(270deg, r
 body[data-skin="guigu"] #bossbar { background: rgba(28,28,28,0.22); border-color: rgba(74,68,56,0.6); box-shadow: 0 1px 6px rgba(40,36,28,0.3), inset 0 1px 3px rgba(28,28,28,0.35); }
 /* 水墨皮：横幅/拾取提示/对话speaker 也翻成纸底墨字 */
 body[data-skin="guigu"] #banner { background: rgba(244,241,232,0.95); border-color: rgba(74,68,56,0.55); color: #8f4f2e; box-shadow: 0 6px 20px rgba(40,36,28,0.3); text-shadow: none; }
+/* 水墨皮：战斗字幕条也翻纸底墨字（左缘留一道朱褐书脊线） */
+body[data-skin="guigu"] #bsub { background: rgba(244,241,232,0.95); border-color: rgba(74,68,56,0.45); border-left-color: #8f4f2e; color: #2f261c; text-shadow: none; box-shadow: 0 6px 20px rgba(40,36,28,0.3); }
+body[data-skin="guigu"] #bsub .bsub-who { color: #8f4f2e; }
+body[data-skin="guigu"] #bsub .bsub-ref { color: rgba(74,68,56,0.66); }
+body[data-skin="guigu"] #bsub .bsub-t { color: #2f261c; }
+body[data-skin="guigu"] #bsub.boss .bsub-t { color: #7a2f1c; }
+body[data-skin="guigu"] #bsub .bsub-note { color: #7a3b1e; border-top-color: rgba(74,68,56,0.22); }
+body[data-skin="guigu"].sc3-paper #bsub { background: rgba(244,239,224,0.82); border-color: rgba(58,53,44,0.18); box-shadow: none; }
 body[data-skin="guigu"] .itoast { background: rgba(244,241,232,0.92); box-shadow: 0 2px 10px rgba(40,36,28,0.25); }
 /* 水墨皮：大衍（自动战斗）圆钮同步翻纸底 */
 body[data-skin="guigu"] #autoBtn { color: rgba(51,47,40,0.58); }
@@ -2175,6 +2211,7 @@ body[data-skin="guigu"] #parryHit.go { animation: parryHitInk var(--dur-ring) va
 body.parry-drag #parryDragBar { display: flex; }
 /* 拖动时把横幅（战后强化提示之类）藏起来，否则会压住引导条 */
 body.parry-drag #banner { display: none; }
+body.parry-drag #bsub { display: none; }
 body.parry-drag #parryBtn {
   display: flex; z-index: 76;
   box-shadow: 0 0 0 3px rgba(126,224,160,0.72), 0 6px 20px rgba(0,0,0,0.45);

@@ -37,7 +37,8 @@ ok(/b\.plan\.r === 'interrupt'/.test(g) && /pending\.inter/.test(g), 'interrupt 
 ok(/summonedBy = b\._id/.test(g) && /e\.summonedBy === b\._id/.test(g), 'bond minions tagged');
 ok(/bossBadges: \{\}/.test(g) && /bossBadges: \(function \(\)/.test(g), 'save symmetry fields present');
 ok(/attachBossPlan\(G\.boss, cfg\.name, _planRole\)/.test(g) && /attachBossPlan\(e, c\.name, _coRole\)/.test(g), 'one plan attach path shared by boss-slot and enemy-slot bosses');
-ok(/spawnBossFrom\(cfg, true, 'extra'\)/.test(g) && /spawnBossFrom\(ob\.boss, true, 'outro'\)/.test(g), 'extra / outro spawn paths pass their role');
+// AG 起第 4 参 noSub=true：续战 Boss 落地时不再抢放现身字幕，改由 kill 的 2.1 秒后补 extra 字幕
+ok(/spawnBossFrom\(cfg, true, 'extra'(?:, true)?\)/.test(g) && /spawnBossFrom\(ob\.boss, true, 'outro'\)/.test(g), 'extra / outro spawn paths pass their role');
 ok(/if \(e\.plan\) bossPlanTick\(e, dt\)/.test(g) && /e !== G\.boss && e\.plan\) bossPlanOnDead\(e\)/.test(g), 'coBoss / chaseBoss entities tick their plan and settle badge on death');
 ok(/G\.badgeList/.test(g) && /_key = _role === 'main' \? _mapId/.test(g) && /_mapId \+ '#' \+ b\.name/.test(g), 'multi-badge ledger keyed by map / map#name');
 

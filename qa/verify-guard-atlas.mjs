@@ -203,7 +203,9 @@ async function bootPage(saveObj, opts) {
   const rows = [];
   for (const id of all) {
     await page.evaluate((id) => { const F = window.__FR; F.guardGive(id); F.parryEquip(id); }, id);
-    await page.waitForTimeout(250);
+    // 固定 250ms 等待在满载回归里会抢跑（图标还没刷到键上）：改成等图标到位，最多 1.5 秒
+    const wantIcon = await page.evaluate((id) => { const it = (window.ITEMS || []).find(x => x.id === id); return it ? it.icon : null; }, id);
+    await page.waitForFunction((w) => { const el = document.querySelector('#parryBtn .qb-icon'); return !!(el && el.textContent === w); }, wantIcon, { timeout: 1500 }).catch(() => {});
     rows.push(await page.evaluate((id) => {
       const it = (window.ITEMS || []).find(x => x.id === id);
       return { id, want: it ? it.icon : null, equip: window.__FR.guardState().equip,

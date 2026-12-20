@@ -1,0 +1,270 @@
+// Battle subtitle gate (AG): every combat map (combat / boss / chase) has its own
+// canon subtitle set (BATTLE_SUBS in js/battlesub.js) — core events / original lines /
+// narration / classic quotes / boss quotes keyed by battle phase (open / mid / boss /
+// extra / phase2 / break / chase / escape / kill / clear). The bottom #bsub bar is the
+// only combat subtitle surface; old combat banners were removed. Static wiring + data
+// coverage + live switching through window.__FR.
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import fs from 'node:fs';
+
+const req = createRequire('C:/Users/92997/.workbuddy/binaries/node/workspace/');
+const { chromium } = req('playwright');
+const here = dirname(fileURLToPath(import.meta.url));
+const root = dirname(here);
+
+let pass = 0, fail = 0;
+const fails = [];
+function ok(cond, name, extra) {
+  if (cond) { pass++; console.log('  + ' + name); }
+  else { fail++; fails.push(name + (extra !== undefined ? ' :: ' + JSON.stringify(extra) : '')); console.log('  x ' + name + (extra !== undefined ? ' :: ' + JSON.stringify(extra) : '')); }
+}
+
+const g = fs.readFileSync(join(root, 'js/game.js'), 'utf8');
+const html = fs.readFileSync(join(root, 'index.html'), 'utf8');
+const css = fs.readFileSync(join(root, 'css/style.css'), 'utf8');
+const subPath = join(root, 'js/battlesub.js');
+const subSrc = fs.existsSync(subPath) ? fs.readFileSync(subPath, 'utf8') : '';
+
+console.log('== static wiring ==');
+ok(subSrc.length > 0 && /window\.BATTLE_SUBS\s*=\s*\{/.test(subSrc), 'js/battlesub.js exists and exports window.BATTLE_SUBS');
+const iSub = html.indexOf('js/battlesub.js'), iGame = html.indexOf('js/game.js');
+ok(iSub > 0 && iGame > 0 && iSub < iGame, 'battlesub.js loaded before game.js', { iSub, iGame });
+ok(/id="bsub"[^>]*aria-live="polite"/.test(html) && /class="bsub-head"/.test(html) && /class="bsub-who"/.test(html) && /class="bsub-ref"/.test(html) && /class="bsub-t"/.test(html) && /class="bsub-note"/.test(html), '#bsub DOM (who / ref / text / note) present in index.html');
+ok(/#bsub\s*\{[\s\S]*?position:\s*absolute[\s\S]*?pointer-events:\s*none/.test(css) && /#bsub\.on\s*\{[\s\S]*?display:\s*block/.test(css) && /@keyframes bsubIn\s*\{/.test(css), 'CSS: absolute pointer-events:none bar + .on state + bsubIn animation');
+ok(/body\[data-skin="guigu"\] #bsub\s*\{[\s\S]*?rgba\(244,241,232/.test(css) && /body\[data-skin="guigu"\] #bsub\.boss \.bsub-t\s*\{/.test(css) && /body\[data-skin="guigu"\] #bsub \.bsub-note\s*\{/.test(css), 'CSS: guigu paper skin overrides for #bsub (bar / boss quote / note)');
+ok(/body\.break-omen-on #bsub/.test(css) && /body\.parry-drag #bsub\s*\{\s*display:\s*none;\s*\}/.test(css), 'CSS: hidden during break-omen / parry drag');
+ok(/function bsubData\(/.test(g) && /function bsubPickIdx\(/.test(g) && /function bsubRender\(/.test(g) && /function battleSub\(/.test(g) && /function bsubNote\(/.test(g) && /function bsubTick\(/.test(g) && /function resetBattleSub\(/.test(g), 'engine functions present in game.js');
+ok(/bsubTick\(dt\);/.test(g) && /resetBattleSub\(\);/.test(g), 'bsubTick wired in update() and resetBattleSub in resetRun()');
+ok(/if \(elBsub && elBsub\.classList\.contains\('on'\) && G\.state !== 'play' && G\.state !== 'down'\) bsubHide\(\);/.test(g), 'frame entry hides #bsub outside play/down');
+ok(/battleSub\('open', \{ note: _tb \}\)\) banner\(_tb\);/.test(g), 'modeRun / trial start uses battleSub(open) with banner fallback');
+ok(/if \(!noSub\) battleSub\(\(_planRole === 'extra'\) \? 'extra' : 'boss', \{ boss: cfg\.name \}\);/.test(g), 'boss spawn fires boss / extra subtitle');
+ok(/battleSub\('chase', \{ boss: c\.name \}\);/.test(g) && /battleSub\('escape', \{ note: '追兵已远 · 脱身' \}\);/.test(g), 'chase spawn and escape fire their subtitles');
+ok(/battleSub\('phase2', \{ boss: b\.name, note:/.test(g) && /battleSub\('break', \{ boss: b\.name, note:/.test(g), 'phase2 and break-cast fire their subtitles');
+ok(/battleSub\('kill', \{ boss: name, note:/.test(g) && /battleSub\('extra', \{ boss: cfg\.name \}\)/.test(g) && /battleSub\('clear', \{ note: winTxt \}\)/.test(g), 'kill / extra / clear fire their subtitles');
+const legacy = g.match(/banner\([^\n]*(⚔[^'\n]*现身|⚠ 二阶段|断招 ·|已伏诛|追兵已近|狂性大发|反噬护体|孤立无援)/g) || [];
+ok(legacy.length === 0, 'old combat banners removed (no legacy combat lines passed to banner())', legacy.slice(0, 5));
+ok(/bsub\(\)\s*\{/.test(g) && /bsubFire\(ev, bossName\)/.test(g) && /bsubNote\(text\)\s*\{/.test(g) && /bsubHide\(\)\s*\{/.test(g), '__FR probes bsub / bsubFire / bsubNote / bsubHide exposed');
+ok(!/\uFFFD/.test(subSrc), 'battlesub.js has no replacement-char mojibake');
+
+const browser = await chromium.launch({ channel: 'chrome' });
+const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const errors = [];
+page.on('pageerror', e => errors.push(String(e)));
+await page.goto('file://' + join(root, 'index.html') + '?test=1&bsubgate=1');
+await page.waitForFunction(() => !!window.__FR, null, { timeout: 15000 });
+
+console.log('\n== data: 83 combat maps x canon cues ==');
+const data = await page.evaluate(() => {
+  const S = window.BATTLE_SUBS || {};
+  const maps = window.MAPS || [];
+  const combat = maps.filter(m => m.type === 'combat' || m.type === 'boss' || m.type === 'chase');
+  const ids = combat.map(m => m.id);
+  const keys = Object.keys(S);
+  const probs = [];
+  const atN = {};
+  let cues = 0;
+  const whoBad = [], refBad = [];
+  const AT = { open: 1, mid: 1, boss: 1, extra: 1, phase2: 1, break: 1, chase: 1, escape: 1, kill: 1, clear: 1 };
+  const byId = {};
+  for (const m of maps) byId[m.id] = m;
+  for (const id of ids) {
+    const arr = S[id];
+    if (!arr) { probs.push('missing ' + id); continue; }
+    if (!Array.isArray(arr) || arr.length < 5 || arr.length > 8) { probs.push('len ' + id + ' ' + (arr && arr.length)); continue; }
+    const seen = {};
+    const ats = {};
+    for (const c of arr) {
+      cues++;
+      if (!c || !AT[c.at]) { probs.push('at ' + id + ' ' + (c && c.at)); continue; }
+      ats[c.at] = (ats[c.at] || 0) + 1;
+      atN[c.at] = (atN[c.at] || 0) + 1;
+      if (typeof c.who !== 'string' || [...c.who].length < 2 || [...c.who].length > 5) probs.push('who ' + id);
+      if (typeof c.ref !== 'string' || [...c.ref].length < 4 || [...c.ref].length > 30) probs.push('ref ' + id);
+      if (typeof c.text !== 'string' || [...c.text].length < 4 || [...c.text].length > 60) probs.push('text-len ' + id + ' ' + (c.text && [...c.text].length));
+      if (typeof c.text !== 'string' || /\uFFFD|[\x00-\x08\x0B-\x1F]/.test(c.text) || /\uFFFD/.test(c.who || '') || /\uFFFD/.test(c.ref || '')) probs.push('mojibake ' + id);
+      if (seen[c.text]) probs.push('dup-text ' + id);
+      seen[c.text] = 1;
+      if (!/(^本图)/.test(c.ref || '') && !/第.+章/.test(c.ref || '')) refBad.push(id + ' ' + c.ref);
+      if (c.who !== '旁白' && c.who !== '原著' && !/本图|第.+章/.test(c.ref || '')) whoBad.push(id + ' ' + c.who);
+    }
+    const m = byId[id] || {};
+    if (!ats.open) probs.push('no-open ' + id);
+    if (!ats.mid) probs.push('no-mid ' + id);
+    if (!ats.clear) probs.push('no-clear ' + id);
+    if (m.boss && !ats.boss) probs.push('no-boss ' + id);
+    if (m.boss && !ats.kill) probs.push('no-kill ' + id);
+    if ((m.chaseBoss || []).length && (!ats.chase || !ats.escape)) probs.push('no-chase-escape ' + id);
+    for (const k in ats) if (ats[k] > 2) probs.push('at-dup ' + id + ' ' + k + ' ' + ats[k]);
+  }
+  const extra = keys.filter(id => ids.indexOf(id) < 0);
+  return { combatN: ids.length, keys: keys.length, cues, atN, probs, extra, refBad: refBad.slice(0, 5), whoBad: whoBad.slice(0, 5) };
+});
+ok(data.probs.length === 0, 'cue field / phase coverage checks clean for all combat maps', data.probs.slice(0, 10));
+ok(data.combatN === 83 && data.keys === 83 && data.extra.length === 0, 'BATTLE_SUBS keys == the 83 combat/boss/chase maps', { combatN: data.combatN, keys: data.keys, extra: data.extra });
+ok(data.cues === 467, '467 canon cues authored across 83 maps', { cues: data.cues });
+ok(data.atN.open === 83 && data.atN.mid === 83 && data.atN.clear === 83 && data.atN.boss === 81 && data.atN.kill === 81 && data.atN.chase === 2 && data.atN.escape === 2 && data.atN.phase2 === 48 && data.atN.break === 4, 'phase key counts (open 83 / mid 83 / clear 83 / boss 81 / kill 81 / phase2 48 / break 4 / chase 2 / escape 2)', data.atN);
+ok(data.refBad.length === 0 && data.whoBad.length === 0, 'every cue cites a volume/chapter or marks 本图', { refBad: data.refBad, whoBad: data.whoBad });
+
+async function enter(id) {
+  return page.evaluate(({ id }) => {
+    const F = window.__FR;
+    F.clearProgress(); F.setLevel(100); F.unlockAll(); F.muteStory(true);
+    F.enterMap(id, 'easy');
+    for (let i = 0; i < 16 && F.G.state === 'dialog'; i++) F.skipStory();
+    return { mid: F.G.mapId, state: F.G.state };
+  }, { id });
+}
+
+console.log('\n== live: mishi (boss map) open -> boss -> phase2 -> break -> kill ==');
+const en = await enter('mishi');
+ok(en.mid === 'mishi' && en.state === 'play', 'mishi enters play', en);
+await page.waitForTimeout(120);
+const s1 = await page.evaluate(() => {
+  const F = window.__FR;
+  F.setGod(true); F.G.bonus.crit = -1e9;
+  F.boss(); F.tickFrames(3, 0.05);
+  const b = F.bsub();
+  const el = document.getElementById('bsub');
+  const r = el.getBoundingClientRect();
+  const cs = getComputedStyle(el);
+  const data = (window.BATTLE_SUBS.mishi || []).filter(c => c.at === b.cur.ev);
+  const match = data.some(c => c.text === b.cur.text && c.who === b.cur.who && c.ref === b.cur.ref);
+  return { ev: b.cur && b.cur.ev, on: b.on, bossCls: b.boss, who: b.who, text: b.text, ref: b.ref, note: b.note, noteOn: b.noteOn,
+    cur: b.cur, match, used: Object.keys(b.used).length,
+    rect: { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height }, vw: innerWidth, vh: innerHeight,
+    pe: cs.pointerEvents, z: cs.zIndex, pos: cs.position };
+});
+ok(s1.on && s1.cur && s1.cur.ev === 'boss' && s1.match, 'entering a boss map fires the boss cue first (intro path) and DOM text == canon cue', s1.cur);
+ok(s1.on && s1.who === s1.cur.who && s1.text === s1.cur.text && s1.ref === s1.cur.ref && s1.who.length > 0 && s1.text.length > 4, 'subtitle bar renders who / text / ref', { who: s1.who, text: s1.text, ref: s1.ref });
+ok(s1.bossCls === (s1.cur.who !== '旁白' && s1.cur.who !== '原著'), 'boss class follows speaker (non-narrator gets gold quote style)', { bossCls: s1.bossCls, who: s1.cur.who });
+ok(s1.rect.l >= -1 && s1.rect.r <= s1.vw + 1 && s1.rect.b <= s1.vh + 1 && s1.rect.t >= s1.vh * 0.5 && s1.rect.w <= s1.vw - 12, 'bar sits in the lower half, inside the 390px viewport', s1.rect);
+ok(s1.pe === 'none' && s1.pos === 'absolute', 'bar never intercepts clicks (pointer-events none)', { pe: s1.pe, pos: s1.pos });
+
+const s2 = await page.evaluate(() => {
+  const F = window.__FR;
+  F.phase2();
+  const b = F.bsub();
+  return { ev: b.cur && b.cur.ev, note: b.note, noteOn: b.noteOn, boss: F.info().boss };
+});
+ok(s2.ev === 'phase2' && s2.noteOn && s2.note.indexOf('二阶段') >= 0, 'phase2 fires phase2 cue + note line (二阶段 …)', s2);
+
+const s3 = await page.evaluate(() => {
+  const F = window.__FR;
+  const r = F.bsubFire('break');
+  const b = F.bsub();
+  return { r, ev: b.cur && b.cur.ev, used: Object.keys(b.used).length };
+});
+ok(s3.r === true && s3.ev === 'break', 'break (断招破绽) switches to the break cue', s3);
+
+const s4 = await page.evaluate(() => {
+  const F = window.__FR;
+  F.killBoss();
+  const b = F.bsub();
+  return { ev: b.cur && b.cur.ev, note: b.note, noteOn: b.noteOn, state: F.info().state };
+});
+ok(s4.ev === 'kill' && s4.noteOn && s4.note.indexOf('已伏诛') >= 0, 'boss death switches to kill cue + 已伏诛 note', s4);
+
+console.log('\n== live: two skins on #bsub ==');
+const sk = await page.evaluate(() => {
+  const F = window.__FR, el = document.getElementById('bsub');
+  F.enterMap('yanwu', 'easy');
+  for (let i = 0; i < 16 && F.G.state === 'dialog'; i++) F.skipStory();
+  F.tickFrames(2, 0.05);
+  const b = F.bsub();
+  document.body.removeAttribute('data-skin');
+  const a = getComputedStyle(el);
+  const dark = { bg: a.backgroundColor + '|' + a.backgroundImage, color: getComputedStyle(el.querySelector('.bsub-t')).color };
+  document.body.setAttribute('data-skin', 'guigu');
+  const c = getComputedStyle(el);
+  const guigu = { bg: c.backgroundColor + '|' + c.backgroundImage, color: getComputedStyle(el.querySelector('.bsub-t')).color, who: getComputedStyle(el.querySelector('.bsub-who')).color };
+  document.body.removeAttribute('data-skin');
+  return { ev: b.cur && b.cur.ev, on: b.on, dark, guigu, hasWho: b.who.length > 0 };
+});
+ok(sk.on && sk.ev === 'open' && sk.hasWho, 'yanwu (plain combat map) opens with the open cue', sk);
+ok(sk.dark.bg !== sk.guigu.bg && sk.dark.color !== sk.guigu.color, 'guigu paper skin genuinely repaints bar + text', { dark: sk.dark, guigu: sk.guigu });
+
+console.log('\n== live: time-driven mid / chase / escape ==');
+const yw = await page.evaluate(() => {
+  const F = window.__FR;
+  F.setGod(true); F.G.bonus.crit = -1e9;
+  F.tickFrames(2, 0.05);
+  const a = F.bsub();
+  F.setTime(9.2); F.tickFrames(1, 0.05);
+  const b = F.bsub();
+  return { a: a.cur && a.cur.ev, b: b.cur && b.cur.ev, midN: F.G.bsub.midN, used: Object.keys(b.used).length };
+});
+ok(yw.a === 'open' && yw.b === 'mid' && yw.midN === 2 && yw.used === 2, 'mid cue plays once clock passes 9s (after open, without repeating open)', yw);
+
+await enter('huanglong');
+const hl = await page.evaluate(() => {
+  const F = window.__FR, G = F.G;
+  F.setGod(true); G.bonus.crit = -1e9;
+  F.tickFrames(2, 0.05);
+  const a = F.bsub();
+  F.setTime(43); F.tickFrames(3, 0.05);
+  const b = F.bsub();
+  const m = (window.MAPS || []).find(x => x.id === 'huanglong') || {};
+  F.setTime((m.escapeAt || 60) + 0.5); F.tickFrames(3, 0.05);
+  const c = F.bsub();
+  return { a: a.cur && a.cur.ev, b: b.cur && b.cur.ev, c: c.cur && c.cur.ev, cNote: c.note, cNoteOn: c.noteOn, escapeAt: m.escapeAt };
+});
+ok(hl.a === 'open' && hl.b === 'chase', 'huanglong (chase map): open then chase cue when 仲神师 appears at 43s', hl);
+ok(hl.c === 'escape' && hl.cNoteOn && hl.cNote.indexOf('脱身') >= 0, 'huanglong: escape cue + 追兵已远 · 脱身 note at escapeAt', hl);
+
+console.log('\n== live: hide rules / banner still for non-combat ==');
+const pz = await page.evaluate(() => {
+  const F = window.__FR;
+  F.enterMap('yanwu', 'easy');
+  for (let i = 0; i < 16 && F.G.state === 'dialog'; i++) F.skipStory();
+  F.setGod(true);
+  F.tickFrames(2, 0.05);
+  const a = F.bsub();
+  return { ev: a.cur && a.cur.ev, on: a.on, state: F.pause() };
+});
+const pz2 = await page.evaluate(() => new Promise(res => {
+  // 帧入口收起字幕条：等几个真实 rAF 帧（后台/无头下 rAF 会被节流，不能靠墙钟）
+  let n = 0;
+  function step() {
+    n++;
+    if (n < 8) { requestAnimationFrame(step); return; }
+    const F = window.__FR, b = F.bsub();
+    const out = { on: b.on, cur: b.cur, noteOn: b.noteOn };
+    F.resume();
+    res(out);
+  }
+  requestAnimationFrame(step);
+}));
+ok(pz.on && pz.state === 'pause' && pz2.on === false && pz2.cur === null, 'pausing hides the subtitle bar; no stale cue left', { pz, pz2 });
+
+const nc = await page.evaluate(() => {
+  const F = window.__FR;
+  const m = (window.MAPS || []).find(x => !(x.type === 'combat' || x.type === 'boss' || x.type === 'chase'));
+  F.clearProgress(); F.setLevel(100); F.unlockAll(); F.muteStory(true);
+  F.enterMap(m.id, 'easy');
+  for (let i = 0; i < 16 && F.G.state === 'dialog'; i++) F.skipStory();
+  F.tickFrames(2, 0.05);
+  const fire = F.bsubFire('open');
+  const a = F.bsub();
+  const bn = F.bsubNote('非战斗提示');
+  const el = document.getElementById('banner');
+  const bsubOn = document.getElementById('bsub').classList.contains('on');
+  const hid = F.bsubHide();
+  return { mapId: m.id, type: m.type, fire, on: a.on, bn, bannerOn: !!(el && el.style.display === 'block'), bsubOn, hid };
+});
+ok(nc.fire === false && nc.on === false && nc.bsubOn === false, 'non-combat map never fires battle subtitles', nc);
+ok(nc.bn === false && nc.bannerOn === true && nc.hid === true, 'non-combat note falls back to the classic #banner', nc);
+
+const hd = await page.evaluate(() => {
+  const F = window.__FR;
+  const r = F.bsubHide();
+  return { r, on: F.bsub().on };
+});
+ok(hd.r === true && hd.on === false, 'bsubHide clears the bar', hd);
+
+ok(errors.length === 0, 'no page errors during battle subtitle run', errors.slice(0, 3));
+console.log('\n' + (fail === 0 ? 'PASS' : 'FAIL') + ' battle-sub: ' + pass + ' passed, ' + fail + ' failed');
+if (fail) console.log(fails.join('\n'));
+await browser.close();
+process.exit(fail ? 1 : 0);

@@ -51,9 +51,11 @@ const out = await p.evaluate(() => {
     const texts = G.texts.length;
     // cast 型再往前推 12 秒，看它会不会真的出手
     // 子弹 4 秒就过期，比对首尾长度会归零 —— 记峰值才是它到底出没出手
+    // 峰值记到出手为止：偶尔一只远程怪 12 秒里一直没轮到出手（全量满载时随机相位靠后），
+    // 放宽到 40 秒并在出第一发后立刻停，正常样本耗时不变
     let shots = 0;
     if (art.t === 'cast') {
-      for (let i = 0; i < 720; i++) { tick(1); if (G.ebullets.length > shots) shots = G.ebullets.length; }
+      for (let i = 0; i < 2400 && !shots; i++) { tick(1); if (G.ebullets.length > shots) shots = G.ebullets.length; }
     }
     res.trash.push({ id: t, name: (window.ENEMY_TYPES[t] || {}).name, art: art.n, f: art.f, t: art.t || 'touch', parts, texts, cast: shots });
   }

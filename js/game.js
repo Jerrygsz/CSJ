@@ -2186,7 +2186,7 @@
             spawnText(e.x, e.y - e.r - 26, '罩破', '#e0573a', 16, { stroke: true });
             G.shake = Math.max(G.shake, 4);
             if (window.FX3) FX3.spawn('crit', e.x, e.y - e.r * 0.3, { pal: _ink ? 'xue' : 'jin' });
-            if (e === G.boss) { banner('护体已破 · ' + WARD_SEC + ' 秒满伤'); Sfx.buff(); }
+            if (e === G.boss) { bsubNote('护体已破 · ' + WARD_SEC + ' 秒满伤'); Sfx.buff(); }
             else Sfx.burst();
           }
         }
@@ -2319,7 +2319,7 @@
       dropMat(e.x, e.y, 3 + (G.diff && G.diff.rarity ? 1 : 0), emats);
       dropStone(e.x, e.y, 3);
       G.hitStop = Math.max(G.hitStop, 0.04); G.shake = Math.max(G.shake, 7);
-      banner('斩 ' + (e.name || '精英'));
+      bsubNote('斩 ' + (e.name || '精英'));
     } else {
       const ch = (((edef && edef.drop) || 0.03) + passiveSum('drop')) * dr;
       if (Math.random() < ch) dropLoot(e.x, e.y, 0);
@@ -3091,7 +3091,7 @@
     if (!linked || (G.partner && G.partner.down)) { gameOver(); return; }
     G.state = 'down'; G.downT = 0; G.rescueT = 0;
     if (window.Coop) window.Coop.sendDown();
-    banner('你倒下了 · 等队友靠近救援'); Sfx.lose();
+    bsubNote('你倒下了 · 等队友靠近救援'); Sfx.lose();
   }
 
   // 被队友拉起来（pct：起来后剩多少血）
@@ -3119,7 +3119,7 @@
     // 倒地也要继续发心跳与状态（带 down 标记），不然队友会当成掉线
     if (window.Coop) { window.Coop.tickSend(dt); window.Coop.update(dt); }
     G.downT += dt;
-    if (G.downT >= DOWN_AUTO) { revivePlayer(0.3); banner('缓过这口气 · 自行起身'); }
+    if (G.downT >= DOWN_AUTO) { revivePlayer(0.3); bsubNote('缓过这口气 · 自行起身'); }
   }
 
   // 队友倒了：凑过去站着就能把他拉起来（res 为 true 表示这一帧在救援范围内）
@@ -3727,7 +3727,7 @@
         spd: 66 * (dm.spd || 1), dmg: baseDmg * k * dDmg, r: 15, xpVal: 30, spr: 'wolf', scale: 2,
         wob: false, charge: true, dash: false, hitFlash: 0, t: 0, howlT: 7, _orbCd: {}, elite: true, name: names[idx] || names[0] || '头狼'
       };
-      applyEliteKit(e, e.name); G.enemies.push(e); banner('⚠ 精英 · ' + e.name); Sfx.warn();
+      applyEliteKit(e, e.name); G.enemies.push(e); bsubNote('⚠ 精英 · ' + e.name); Sfx.warn();
     } else {
       const hp = baseHp * k * 1.12 * dHp;
       const e = {
@@ -3735,7 +3735,7 @@
         xpVal: 45, spr: 'blacklord', scale: 1.4, wob: false, charge: false, dash: false, hitFlash: 0,
         t: 0, shootT: 1.5, _orbCd: {}, elite: true, name: names[idx] || names[1] || '厉无极', ranged: true
       };
-      applyEliteKit(e, e.name); G.enemies.push(e); banner('⚠ 精英 · ' + e.name); Sfx.warn();
+      applyEliteKit(e, e.name); G.enemies.push(e); bsubNote('⚠ 精英 · ' + e.name); Sfx.warn();
     }
   }
   // ---------- 灵宠 ----------
@@ -4160,7 +4160,7 @@
         hitN++;
       }
       G.parts.push({ ring: true, x: pl.x, y: pl.y, r: 10, maxr: rad, life: 0.5, maxlife: 0.5, color: '#9ad8ff' });
-      banner(p.name + ' · 扑击' + (hitN ? '（' + hitN + ' 敌）' : ''));
+      bsubNote(p.name + ' · 扑击' + (hitN ? '（' + hitN + ' 敌）' : ''));
       Sfx.nova();
       G.quickCd[i] = QUICK_CD.pet;
     } else {
@@ -5136,7 +5136,7 @@
     }
     G.breakPending = null;
     writeSave();
-    banner('煞丹术 · 以煞凝丹，丹成但根基不纯');
+    bsubNote('煞丹术 · 以煞凝丹，丹成但根基不纯');
     Sfx.levelup();
     return true;
   }
@@ -5552,7 +5552,7 @@
     e.pstat = { interrupt: 0, parry: 0, break: 0, hit: false };
     return true;
   }
-  function spawnBossFrom(cfg, isExtra, role) {
+  function spawnBossFrom(cfg, isExtra, role, noSub) {
     const p = G.player;
     const dm = curDiff();
     // Boss 单独吃一档倍率：凡境不变，险境 ×1.5，死境 ×2（Jerry 定：中高难度 Boss 要更硬）
@@ -5609,7 +5609,8 @@
     G.bossActive = true; G.bossSpawned = true;
     G.enemies = G.enemies.filter(e => !e.elite);
     G.flash = Math.max(G.flash, 0.5); G.shake = 12;
-    banner('⚔ ' + cfg.name + ' 现身' + (dm.id !== 'easy' ? '　·　' + dm.name : '')); Sfx.boss();
+    if (!noSub) battleSub((_planRole === 'extra') ? 'extra' : 'boss', { boss: cfg.name });
+    Sfx.boss();
   }
   function spawnBoss() {
     const cfg = (G.map && G.map.boss) || { kind: 'mo', name: '墨大夫', hp: 1800, spd: 40, dmg: 18, r: 20, spr: 'mo2', scale: 1.8 };
@@ -5702,7 +5703,7 @@
       if (!c || (G.chaseBossDone || (G.chaseBossDone = {}))[key] || G.time < (c.at || 0)) continue;
       G.chaseBossDone[key] = true;   // 一次性：同一局不重复刷（重开由 resetRun 清）
       const made = spawnCoList([c], baseHp, baseDmg, 'chase');
-      if (made) banner('⚠ 追兵 · ' + c.name);
+      if (made) battleSub('chase', { boss: c.name });
     }
   }
 
@@ -5713,7 +5714,7 @@
     b.shootT = 1.2; b.teleT = 4.5; b.sumT = 6; b.burstT = 1.6;
     G.flash = 1; G.shake = 14; G.hitStop = 0.08;
     Sfx.bossPhase();
-    banner('⚠ 二阶段 · ' + (b.kind === 'mo' ? '夺舍狂暴' : b.kind === 'beast' ? '妖血沸腾' : b.kind === 'swarm' ? '虫群暴走' : '血煞缠身'));
+    battleSub('phase2', { boss: b.name, note: '二阶段 · ' + (b.kind === 'mo' ? '夺舍狂暴' : b.kind === 'beast' ? '妖血沸腾' : b.kind === 'swarm' ? '虫群暴走' : '血煞缠身') });
     for (const e of G.enemies.slice()) {
       if (U.dist(b.x, b.y, e.x, e.y) < 220) { damageEnemy(e, e.maxhp * 0.5); knock(e, b.x, b.y, 220); }
     }
@@ -5854,7 +5855,7 @@
     const dur = bossPlanOpen(b, r.openSec || 2.6, r.open || 1.2);
     if (b.pstat) b.pstat.interrupt = (b.pstat.interrupt || 0) + 1;
     spawnText(b.x, b.y - b.r - 30, '断招 · ' + (sk.n || '大招'), '#ffd88a', 18, { punch: true, stroke: true });
-    banner('断招 · ' + (sk.n || '大招') + '（破绽 ' + dur.toFixed(1) + ' 秒）');
+    battleSub('break', { boss: b.name, note: '断招 · ' + (sk.n || '大招') + ' · 破绽 ' + dur.toFixed(1) + ' 秒' });
     G.shake = Math.max(G.shake, 8); Sfx.burst();
     if (window.FX3) FX3.spawn('crit', b.x, b.y - b.r * 0.3, { pal: 'jin' });
     return true;
@@ -5871,7 +5872,7 @@
         tt.rageN = (tt.rageN || 0) + 1;
         tt.rageAt = G.time + step;
         spawnText(b.x, b.y - b.r - 26, '狂性 x' + tt.rageN, '#ff8a5a', 16, { punch: true, stroke: true });
-        if (tt.rageN === 1) banner(b.name + ' · 狂性大发（伤害 +' + Math.round((r.dmg || 0) * 100) + '% · 移速 +' + Math.round((r.spd || 0) * 100) + '%）');
+        if (tt.rageN === 1) bsubNote(b.name + ' · 狂性大发（伤害 +' + Math.round((r.dmg || 0) * 100) + '% · 移速 +' + Math.round((r.spd || 0) * 100) + '%）');
         G.shake = Math.max(G.shake, 5);
       }
     }
@@ -5882,7 +5883,7 @@
         tt.thornTill = G.time + dur;
         tt.thornAt = G.time + every;
         spawnText(b.x, b.y - b.r - 26, '反噬护体', '#ff9a4a', 16, { punch: true, stroke: true });
-        banner(b.name + ' · 反噬护体（停手 ' + dur.toFixed(1) + ' 秒）');
+        bsubNote(b.name + ' · 反噬护体（停手 ' + dur.toFixed(1) + ' 秒）');
         G.shake = Math.max(G.shake, 5);
       }
       if (G.time < (tt.thornTill || 0)) {
@@ -5930,7 +5931,7 @@
       } else if (tt.bondWas > 0) {
         const dur = bossPlanOpen(b, r.openSec || 4.5, r.open || 1.22);
         spawnText(b.x, b.y - b.r - 30, '孤立无援 · 破绽 ' + dur.toFixed(1) + ' 秒', '#8fd6ff', 16, { punch: true, stroke: true });
-        banner(b.name + ' · 孤立无援（破绽 ' + dur.toFixed(1) + ' 秒）');
+        bsubNote(b.name + ' · 孤立无援（破绽 ' + dur.toFixed(1) + ' 秒）');
         G.shake = Math.max(G.shake, 6);
       }
       tt.bondWas = mn;
@@ -6740,7 +6741,7 @@
         // 专属招式表：召什么由招式定（虫母召虫、蛛母召子）；
         // 通用同族表：沿用地图上配的召唤物，别把"海兽"改成"狼"。
         const st = b.kitNamed ? (sk.type || 'ghoul') : ((b.summon && b.summon !== '') ? b.summon : (sk.type || 'ghoul'));
-        if (summonAt(b, st, sk.num || 2, sk.cap || 4)) banner(b.name + ' · ' + sk.n);
+        if (summonAt(b, st, sk.num || 2, sk.cap || 4)) bsubNote(b.name + ' · ' + sk.n);
         break;
       }
       case 'trap':
@@ -6882,7 +6883,7 @@
       b.sumT -= dt;
       if (b.sumT <= 0) {
         b.sumT = phase2 ? 7.5 : 10.5;
-        if (b.summon && summonAt(b, b.summon, phase2 ? 3 : 2, phase2 ? 9 : 6)) banner(b.name + ' · 嚎叫召群');
+        if (b.summon && summonAt(b, b.summon, phase2 ? 3 : 2, phase2 ? 9 : 6)) bsubNote(b.name + ' · 嚎叫召群');
       }
       if (phase2) {
         b.burstT -= dt;
@@ -6979,8 +6980,13 @@
       const cfg = eb[G.extraIdx++];
       G.shake = 16; G.flash = 0.7; G.hitStop = 0.1;
       for (let i = 0; i < 14; i++) { const a = Math.random() * 6.28, dd = U.rand(20, 140); G.gems.push({ x: G.player.x + Math.cos(a) * dd, y: G.player.y + Math.sin(a) * dd, r: 5, val: 4 }); }
-      banner(name + ' 已伏诛 · ' + cfg.name + ' 现身');
-      spawnBossFrom(cfg, true, 'extra');
+      // 战斗字幕：先放旧 Boss 伏诛句，再切续战 Boss 的现身句（别让后一条立刻把前一条冲掉）
+      battleSub('kill', { boss: name, note: name + ' 已伏诛 · ' + cfg.name + ' 现身', ms: 2000 });
+      spawnBossFrom(cfg, true, 'extra', true);
+      clearTimeout(battleSub._extraT);
+      battleSub._extraT = setTimeout(function () {
+        if (G.state === 'play' && G.boss && G.boss.name === cfg.name) battleSub('extra', { boss: cfg.name });
+      }, 2100);
       return;
     }
     G.shake = 18; G.flash = 0.85; G.hitStop = 0.14;
@@ -6999,12 +7005,12 @@
     // 警钟和魔族大军还在，韩立仍得等到手/守满才走。所以这里只收战利品，不接收尾。
     if (G.modeRun) {
       G.vacuumT = 1.2;
-      banner(name + ' 已伏诛 · ' + (G.modeRun.tip || '这一关还没完'));
+      battleSub('kill', { boss: name, note: name + ' 已伏诛 · ' + (G.modeRun.tip || '这一关还没完') });
       Sfx.levelup();
       return;
     }
     G.vacuumT = 1.7; G.pendingEnding = true;
-    banner(name + ' 已伏诛 · 收取战利品'); Sfx.levelup();
+    battleSub('kill', { boss: name, note: name + ' 已伏诛 · 收取战利品' }); Sfx.levelup();
   }
 
   // ---------- 生成调度 ----------
@@ -8972,7 +8978,7 @@
       dmg: (G.realm.dmg * 70 + 10) * 0.9, rate: 0.7,
       spr: spr, scale: (pd && pd.scale) || 1.15, name: (pd && pd.name) || '灵体'
     };
-    banner((pd ? pd.name : '灵体') + ' 助战 · 30 秒'); Sfx.levelup();
+    bsubNote((pd ? pd.name : '灵体') + ' 助战 · 30 秒'); Sfx.levelup();
   }
   // 身外化身：玄阴经分神之法。学到就常驻，不占「召灵宠」那一个位置
   function spawnAvatar() {
@@ -8981,7 +8987,7 @@
       x: p.x + 30, y: p.y + 4, cd: 0.6, bob: 0, spr: 'tihun', scale: 1.1,
       dmg: (G.realm.dmg * 70 + 10) * 1.15, rate: 0.9
     };
-    banner('身外化身 · 现');
+    bsubNote('身外化身 · 现');
   }
   function updateAvatar(dt) {
     const a = G.avatar;
@@ -9007,7 +9013,7 @@
     const s = G.summon;
     if (!s || !G.player) return;
     s.t += dt;
-    if (s.t >= s.max) { G.summon = null; banner('灵宠散去'); return; }
+    if (s.t >= s.max) { G.summon = null; bsubNote('灵宠散去'); return; }
     // 站主人另一侧，和真灵宠对称
     const p = G.player, tx = p.x - 26 * -(p.dir || 1), ty = p.y - 6;
     s.x += (tx - s.x) * Math.min(1, dt * 6);
@@ -9044,7 +9050,7 @@
     st.sayT -= dt;
     if (st.sayT <= 0) {
       st.sayT = 30 + Math.random() * 10;
-      if (G.state === 'play') banner(U.pick(INSIGHT_SAY));
+      if (G.state === 'play') bsubNote(U.pick(INSIGHT_SAY), 3600);
     }
   }
   function gainSha(n) {
@@ -9176,6 +9182,7 @@
   // ---------- 主更新 ----------
   function update(dt) {
     G.time += dt;
+    bsubTick(dt);   // 战斗字幕：按战斗进程推进（开场 / 中段 / 各事件由战斗节点触发）
     save.playTime = (save.playTime || 0) + dt;   // 生涯累计时长（游戏内时间，与 G.time 同源）
     tickGarden(dt);
     tickBuffs(dt);
@@ -9308,7 +9315,7 @@
       // type:'boss' 不吃这条 —— 它是开场回调里直接 spawnBoss()，不靠时钟。
       const at = (G.map.bossAt > 0) ? G.map.bossAt
         : (G.map.type !== 'boss' ? 120 : 0);
-      if (at > 0 && G.time >= at - 3 && !G.bossWarned) { G.bossWarned = true; banner('⚠ 妖气逼近'); Sfx.warn(); }
+      if (at > 0 && G.time >= at - 3 && !G.bossWarned) { G.bossWarned = true; bsubNote('妖气逼近 · ' + ((G.map.boss && G.map.boss.name) || '强敌') + '将至'); Sfx.warn(); }
       if (at > 0 && G.time >= at) spawnBoss();
     }
 
@@ -9321,7 +9328,7 @@
         && !(G.coopRole === 'client' && G.coopShared)) {   // 共斗时脱身由房主广播 end，客机不自行结算
       G.chaseDone = true; G.bossSpawned = true;
       G.enemies.length = 0; G.ebullets.length = 0;
-      banner('追兵已远 · 脱身'); Sfx.win();
+      battleSub('escape', { note: '追兵已远 · 脱身' }); Sfx.win();
       G.vacuumT = 0.9; G.pendingEnding = true;
     }
 
@@ -9338,17 +9345,17 @@
         if (o.got) continue;
         if (U.dist(p.x, p.y, o.x, o.y) <= 52) {
           o.got = 1; mr.got++;
-          banner('法则归位 · ' + o.name + '　（' + mr.got + ' / ' + mr.need + '）'); Sfx.buff();
+          bsubNote('法则归位 · ' + o.name + '　（' + mr.got + ' / ' + mr.need + '）'); Sfx.buff();
         }
       }
       if (mr.got >= mr.need && !mr.done) {
         mr.done = 1;
         // X5C1385：三千大道融进混沌法则之后，古或今那层混沌护体才散得开
-        if (G.boss) { G.boss.ward = 0; G.boss.wardT = G.time + WARD_SEC; banner(mr.win); }
+        if (G.boss) { G.boss.ward = 0; G.boss.wardT = G.time + WARD_SEC; battleSub('break', { boss: G.boss.name, note: mr.win }); }
         else {
           // 归一之前就把人打倒了（隔瓶只吃一成，但硬打也打得死）：瓶壁随归一一起散，
           // 没有 Boss 可打了，这一关就地收尾 —— 否则会停在「九团收满、无人可杀」的空场里。
-          banner(mr.win); G.vacuumT = 0.9; G.pendingEnding = true;
+          battleSub('clear', { note: mr.win }); G.vacuumT = 0.9; G.pendingEnding = true;
         }
         Sfx.win();
         G.victoryNote = mr.win;
@@ -9362,8 +9369,8 @@
       // forge 也有 radius（炉盖），但那是「炼化范围」，与守阵的停表逻辑不是一回事
       if (mr.kind !== 'forge' && mr.radius > 0) {
         holdOk = U.dist(p.x, p.y, mr.cx, mr.cy) <= mr.radius;
-        if (!holdOk && !mr.out) { mr.out = 1; banner('离阵太远 · 阵纹停转，回到阵心'); }
-        if (holdOk && mr.out) { mr.out = 0; banner('回到阵心 · 阵纹续转'); }
+        if (!holdOk && !mr.out) { mr.out = 1; bsubNote('离阵太远 · 阵纹停转，回到阵心'); }
+        if (holdOk && mr.out) { mr.out = 0; bsubNote('回到阵心 · 阵纹续转'); }
       }
       // 潜入：贴到守卫眼皮底下就攒侦测，退开就回落。满百不是判负，是「惊动了人」——
       // 原著里韩立被撞破也是接着拿走东西再脱身，所以只把脱身段提前。
@@ -9379,12 +9386,12 @@
         const sh = mr.seen >= 80 ? 4 : mr.seen >= 50 ? 3 : mr.seen >= 25 ? 2 : mr.seen > 0 ? 1 : 0;
         if (sh > mr.seenHint) {
           mr.seenHint = sh;
-          if (sh > 0) banner('行迹 · 已被察觉 ' + Math.round(mr.seen) + '%');
+          if (sh > 0) bsubNote('行迹 · 已被察觉 ' + Math.round(mr.seen) + '%');
         }
         if (mr.seen >= 100) {
           mr.caught = 1;
           mr.sec = Math.min(mr.sec, mr.t + mr.escapeSec);   // 只剩硬闯这一段
-          banner(mr.winCaught); Sfx.win();
+          bsubNote(mr.winCaught); Sfx.win();
         }
       }
       // 斩尸（seal）：三处符位一处处钉。站进当前那处圈里，锁链才往里收；走开只是停住，
@@ -9399,11 +9406,11 @@
             mr.k += dt;
             if (mr.k >= mr.nodeSec) {
               pt.done = 1; mr.cur++; mr.k = 0;
-              banner(pt.name + ' 已钉 · 虚光锁链收束'); Sfx.buff();
+              bsubNote(pt.name + ' 已钉 · 虚光锁链收束'); Sfx.buff();
             }
           }
-          if (!inR && mr.touched && !mr.out) { mr.out = 1; banner('离了符位 · 锁链停在半途'); }
-          if (inR && mr.out) { mr.out = 0; banner('归位 · 锁链续收'); }
+          if (!inR && mr.touched && !mr.out) { mr.out = 1; bsubNote('离了符位 · 锁链停在半途'); }
+          if (inR && mr.out) { mr.out = 0; bsubNote('归位 · 锁链续收'); }
           holdOk = inR;
         }
         if (mr.cur >= mr.pts.length) mr.t = mr.sec;   // 三处钉满，直接算斩尸成
@@ -9413,8 +9420,8 @@
       if (mr.kind === 'forge') {
         const inR = U.dist(p.x, p.y, mr.cx, mr.cy) <= mr.radius;
         holdOk = mr.broke ? true : inR;
-        if (!inR && !mr.broke && !mr.out) { mr.out = 1; banner('离了炉盖 · 炼化停住，回炉上去'); }
-        if (inR && mr.out) { mr.out = 0; banner('回到炉盖 · 剑气续炼'); }
+        if (!inR && !mr.broke && !mr.out) { mr.out = 1; bsubNote('离了炉盖 · 炼化停住，回炉上去'); }
+        if (inR && mr.out) { mr.out = 0; bsubNote('回到炉盖 · 剑气续炼'); }
         if (!mr.broke) {
           let hit = 0;
           for (let i = 0; i < G.enemies.length; i++) {
@@ -9427,12 +9434,12 @@
             const w = mr.objHp <= 30 ? 3 : mr.objHp <= 60 ? 2 : mr.objHp <= 85 ? 1 : 0;
             if (w > mr.warned) {
               mr.warned = w;
-              banner('雷影撞炉 · 炉体 ' + Math.round(mr.objHp) + '%'); Sfx.warn();
+              bsubNote('雷影撞炉 · 炉体 ' + Math.round(mr.objHp) + '%'); Sfx.warn();
             }
             if (mr.objHp <= 0) {
               mr.broke = 1;
               mr.sec = Math.min(mr.sec, mr.t + mr.brokeSec);   // 炉裂之后只剩强撑这一段
-              banner(mr.winBroke); Sfx.warn();
+              bsubNote(mr.winBroke); Sfx.warn();
             }
           }
         }
@@ -9444,7 +9451,7 @@
         const h = left <= 10 ? 3 : left <= mr.sec * 0.5 ? 2 : left <= mr.sec * 0.8 ? 1 : 0;
         if (h > mr.hinted) {
           mr.hinted = h;
-          if (left > 0) banner((mr.tip ? mr.tip + ' · ' : '') + '还剩 ' + Math.ceil(left) + ' 息');
+          if (left > 0) bsubNote((mr.tip ? mr.tip + ' · ' : '') + '还剩 ' + Math.ceil(left) + ' 息');
         }
       }
       if (mr.t >= mr.sec) {
@@ -9454,7 +9461,7 @@
         G.victoryNote = winTxt;
         G.enemies.length = 0; G.ebullets.length = 0;
         G.modeRun = null; G.trial = null;
-        banner(winTxt); Sfx.win();
+        battleSub('clear', { note: winTxt }); Sfx.win();
         G.vacuumT = 0.9; G.pendingEnding = true;
       }
     }
@@ -11988,6 +11995,7 @@
     G.alch = null; G.alchWet = false;   // 破境药材配额，进图时按图重算
     G.breakHinted = false;   // 瓶颈弹幕每图只提一次
     G._keT = 0;              // 「克」字节流按本图时间算，换图要归零（否则上一张图的时间戳会把它一直压着）
+    resetBattleSub();        // 战斗字幕：每图从头放（进图后首次 update 补放 open）
     // 境界压制：缓存按等级对算，换图要清；「已经说过一次」的也清（每张图各报一次）
     G._press = null; G._pressKey = ''; G._pressShown = '';
     G.minorHint = 0;         // 小境界关口弹幕也每图只提一次
@@ -12637,7 +12645,8 @@
     const label = t.label || '山道';
     const unit = t.unit || '山兽';
     // 撑过 / 守阵图的 banner 直接说清目标：不是「清完便可下山」，而是「熬到阵成 / 劫过」。
-    banner(t.banner || (label + ' · ' + n + ' 只' + unit + '挡路 · ' + (t.tail || '清完便可下山')));
+    const _tb = t.banner || (label + ' · ' + n + ' 只' + unit + '挡路 · ' + (t.tail || '清完便可下山'));
+    if (!battleSub('open', { note: _tb })) banner(_tb);
     return true;
   }
   // 教学战的收尾：场上清空后留一小口气（让最后一击的碎屑落完），再进结算
@@ -13252,6 +13261,139 @@
   // 依据：同为 17px 字号，各 emoji 墨迹宽实测 9–24px（🗡 9 / 🗺 24，差 2.67 倍）。
   // 不固定宽度时，同一列里每一行的名字左边缘会差出一个字符，整列看起来是斜的。
   function ico(x) { return '<i class="ico">' + (x || '·') + '</i>'; }
+  // ---------- 战斗字幕（原著字幕条 · 20261219G） ----------
+  // 战斗地图（combat / boss / chase）进行中，底部 #bsub 按战斗进程显示所在地图的原著字幕：
+  // 核心事件 / 原话对白 / 原著描述 / 经典金句 / Boss 名言。数据真源 js/battlesub.js（83 图）。
+  // 进程键：open 开场 / mid 中段 / boss 现身 / extra 续战 / phase2 二阶段 / break 破绽断招 /
+  //         chase 追兵 / escape 脱身 / kill 伏诛 / clear 收场。
+  // 分工：#banner 仍给拾取/坊市/洞府/破境/通用提示；本图战斗里旧战斗弹幕（现身/二阶段/断招/
+  // 伏诛/追兵/精英/倒地/守阵进度…）全部改走这里 —— battleSub 放原著字幕，bsubNote 只在
+  // 字幕条下沿补一行战况小字（不再用整条横幅喊机制）。
+  const BSUB_FB = {
+    open: ['open', 'mid'], mid: ['mid', 'open'], boss: ['boss', 'phase2', 'mid', 'open'],
+    extra: ['extra', 'boss', 'phase2', 'mid'], phase2: ['phase2', 'boss', 'mid', 'open'],
+    break: ['break', 'phase2', 'mid'], chase: ['chase', 'boss', 'mid', 'open'],
+    escape: ['escape', 'clear', 'boss', 'mid'], kill: ['kill', 'clear', 'boss'],
+    clear: ['clear', 'kill', 'escape', 'mid']
+  };
+  const BSUB_MS = { open: 5200, mid: 5600, boss: 5600, extra: 5600, phase2: 5000, break: 4200, chase: 5000, escape: 5600, kill: 5200, clear: 5600 };
+  function bsubData(id) { return (window.BATTLE_SUBS && window.BATTLE_SUBS[id]) || null; }
+  function bsubIsMap(id) {
+    const m = G.map; if (!m) return false;
+    if (!(m.type === 'combat' || m.type === 'boss' || m.type === 'chase' || !!m.trial)) return false;
+    return !!bsubData(id || G.mapId || m.id);
+  }
+  function bsubInit() {
+    const id = G.mapId || (G.map && G.map.id) || '';
+    G.bsub = { map: id, used: {}, rot: {}, cur: null, last: -99, shown: 0, open: false, midN: 1, evN: 0 };
+    return G.bsub;
+  }
+  function resetBattleSub() {
+    clearTimeout(battleSub._t); clearTimeout(battleSub._noteT); clearTimeout(battleSub._extraT);
+    G.bsub = { map: null, used: {}, rot: {}, cur: null, last: -99, shown: 0, open: false, midN: 1, evN: 0 };
+    if (elBsub) elBsub.classList.remove('on', 'boss', 'note');
+    if (elBsubNote) elBsubNote.textContent = '';
+  }
+  function bsubEnsure() {
+    const id = G.mapId || (G.map && G.map.id) || '';
+    if (!G.bsub || G.bsub.map !== id) bsubInit();
+    return G.bsub;
+  }
+  function bsubPickIdx(arr, st, at, bossName) {
+    const keys = [];
+    for (let i = 0; i < arr.length; i++) {
+      const c = arr[i]; if (c.at !== at) continue;
+      if (bossName && c.boss && c.boss === bossName) keys.unshift(i); else keys.push(i);
+    }
+    for (let k = 0; k < keys.length; k++) if (!st.used[keys[k]]) return keys[k];
+    if (!keys.length) return -1;
+    const r = (st.rot[at] = (st.rot[at] || 0) + 1) % keys.length;
+    return keys[r];
+  }
+  function bsubShow(ms) {
+    if (!elBsub) return;
+    clearTimeout(battleSub._t);
+    elBsub.classList.add('on');
+    battleSub._t = setTimeout(function () {
+      if (elBsub) elBsub.classList.remove('on', 'boss', 'note');
+      if (elBsubNote) elBsubNote.textContent = '';
+      clearTimeout(battleSub._noteT);
+      if (G.bsub) G.bsub.cur = null;
+    }, ms || 5000);
+  }
+  function bsubHide() {
+    clearTimeout(battleSub._t); clearTimeout(battleSub._noteT); clearTimeout(battleSub._extraT);
+    if (elBsub) elBsub.classList.remove('on', 'boss', 'note');
+    if (elBsubNote) elBsubNote.textContent = '';
+    if (G.bsub) G.bsub.cur = null;
+  }
+  function bsubRender(cue, ev, opts) {
+    opts = opts || {};
+    const st = G.bsub || bsubEnsure();
+    st.cur = { ev: ev, who: cue.who, text: cue.text, ref: cue.ref || '' };
+    st.last = G.time; st.shown = (st.shown || 0) + 1; st.evN = (st.evN || 0) + 1;
+    if (elBsubWho) elBsubWho.textContent = cue.who;
+    if (elBsubText) elBsubText.textContent = cue.text;
+    if (elBsubRef) elBsubRef.textContent = cue.ref || '';
+    const boss = !!(cue.who && cue.who !== '旁白' && cue.who !== '原著');
+    if (elBsub) elBsub.classList.toggle('boss', boss);
+    bsubShow(opts.ms || BSUB_MS[ev] || 5000);
+    if (opts.note) bsubNote(opts.note, 2600);
+    return true;
+  }
+  function battleSub(ev, opts) {
+    if (!elBsub || !G.map) return false;
+    if (!bsubIsMap(G.mapId || G.map.id)) return false;
+    const arr = bsubData(G.mapId || G.map.id);
+    if (!arr) return false;
+    const st = bsubEnsure();
+    opts = opts || {};
+    if (ev === 'open') { if (st.open && !opts.force) return false; st.open = true; }
+    const bossName = opts.boss || (G.boss && G.boss.name) || '';
+    const seq = BSUB_FB[ev] || [ev, 'mid', 'open'];
+    for (let s = 0; s < seq.length; s++) {
+      const idx = bsubPickIdx(arr, st, seq[s], bossName);
+      if (idx >= 0) {
+        st.used[idx] = 1;
+        return bsubRender(arr[idx], ev, opts);
+      }
+    }
+    return false;
+  }
+  function bsubNote(text, ms) {
+    if (!text) return false;
+    if (!elBsub || !G.map || !bsubIsMap(G.mapId || G.map.id)) { banner(text); return false; }
+    const st = bsubEnsure();
+    if (!st.shown) battleSub('open');   // 别让字幕条只剩战况一行、上面空着
+    if (!elBsubNote) return false;
+    elBsubNote.textContent = text;
+    elBsub.classList.add('on', 'note');
+    clearTimeout(battleSub._noteT);
+    battleSub._noteT = setTimeout(function () {
+      if (elBsubNote) elBsubNote.textContent = '';
+      if (elBsub) elBsub.classList.remove('note');
+      if (G.bsub && !G.bsub.cur && elBsub) elBsub.classList.remove('on');
+    }, ms || 2400);
+    return true;
+  }
+  function bsubTick(dt) {
+    if (G.state !== 'play' || !G.map) return;
+    const id = G.mapId || G.map.id;
+    if (!bsubIsMap(id)) return;
+    const st = bsubEnsure();
+    if (!st.open) {
+      // 剧情战（type:boss）开场即现身：Boss 字幕已先上，不回头覆盖
+      if (st.shown > 0) st.open = true;
+      else battleSub('open');
+      return;
+    }
+    // 中段原著字幕：按局时推进补放（9 秒 / 30 秒；至少隔 2.5 秒不抢当前这条）
+    const midAt = [9, 30];
+    const n = st.midN || 1;
+    if (n <= midAt.length && G.time >= midAt[n - 1] && (!st.cur || G.time - st.last >= 2.5)) {
+      if (battleSub('mid')) st.midN = n + 1;
+    }
+  }
   function notify(text) { banner(text); }
   // 重要事件（放生 / 成就 / 殒落 / 离队）用这一条：停留更久、金边加重，
   // 且不被下一条普通提示立刻冲掉 —— 破境有独立演出，这些却没有，全挤 2.2 秒一条的横幅里等于没说。
@@ -16328,6 +16470,11 @@
   const elBossbar = document.getElementById('bossbar');
   const elBosstip = document.getElementById('bosstip');
   const elBanner = document.getElementById('banner');
+  const elBsub = document.getElementById('bsub');
+  const elBsubWho = elBsub && elBsub.querySelector('.bsub-who');
+  const elBsubRef = elBsub && elBsub.querySelector('.bsub-ref');
+  const elBsubText = elBsub && elBsub.querySelector('.bsub-t');
+  const elBsubNote = elBsub && elBsub.querySelector('.bsub-note');
   const elDialog = document.getElementById('dialog');
   const elDialogSpeaker = document.getElementById('dialogSpeaker');
   const elDialogFace = document.getElementById('dialogFace');
@@ -17688,6 +17835,8 @@
     sampleQuality(rawDt);
     if (G.state === 'play') update(dt * (G.ts || 1));
     else if (G.state === 'down') updateDown(dt * (G.ts || 1));   // P6 倒地观战：世界照转，自己不能动
+    // 战斗字幕只在战斗态显示：进对话 / 面板 / 结算 / 过场就收起（统一在帧入口收，免得各状态入口漏改）
+    if (elBsub && elBsub.classList.contains('on') && G.state !== 'play' && G.state !== 'down') bsubHide();
     // 洞府 / 坊市 / 对话 / 暂停 / 看地图这些状态下也保持联机心跳，否则队友会误报失联
     else if (window.Coop) window.Coop.tickSend(dt * (G.ts || 1));
     // 自动战斗：update 只在 play 时跑，对话与选卡这两处得单独推一把
@@ -18138,6 +18287,22 @@
     muteStory(on) { G.storyMute = !!on; if (on) this.skipStory(); return !!G.storyMute; },
     storyMuted() { return !!G.storyMute; },
     enterMap(id, diff) { if (!save.unlocked.includes(id)) save.unlocked.push(id); startMap(id, diff); return G.mapId; },
+    // 战斗字幕（原著字幕条）探针：读 #bsub 当前状态；可手动触发进程键 / 战况小字（验收切换用）
+    bsub() {
+      const b = G.bsub || {};
+      const el = document.getElementById('bsub');
+      const q = s => (el && el.querySelector(s) ? el.querySelector(s).textContent : '');
+      return {
+        map: b.map || null, open: !!b.open, shown: b.shown || 0,
+        on: !!(el && el.classList.contains('on')), boss: !!(el && el.classList.contains('boss')),
+        noteOn: !!(el && el.classList.contains('note')),
+        who: q('.bsub-who'), text: q('.bsub-t'), ref: q('.bsub-ref'), note: q('.bsub-note'),
+        cur: b.cur ? Object.assign({}, b.cur) : null, used: Object.assign({}, b.used || {})
+      };
+    },
+    bsubFire(ev, bossName) { return battleSub(ev || 'open', { boss: bossName || '' }); },
+    bsubNote(text) { return bsubNote(text || '测试战况'); },
+    bsubHide() { bsubHide(); return true; },
     // 只开战前面板（不进图）：验「属性签 + 此间之敌多属…」那一屏
     prefight(id, diff) { if (!save.unlocked.includes(id)) save.unlocked.push(id); beginMap(id, diff); return G.state; },
     time() { return +(G.time || 0).toFixed(2); },
