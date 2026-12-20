@@ -47,6 +47,14 @@ const legacy = g.match(/banner\([^\n]*(⚔[^'\n]*现身|⚠ 二阶段|断招 ·|
 ok(legacy.length === 0, 'old combat banners removed (no legacy combat lines passed to banner())', legacy.slice(0, 5));
 ok(/bsub\(\)\s*\{/.test(g) && /bsubFire\(ev, bossName\)/.test(g) && /bsubNote\(text\)\s*\{/.test(g) && /bsubHide\(\)\s*\{/.test(g), '__FR probes bsub / bsubFire / bsubNote / bsubHide exposed');
 ok(!/\uFFFD/.test(subSrc), 'battlesub.js has no replacement-char mojibake');
+// AG 补：旧战斗时段 banner()/notify() 全部收口到字幕条小字（境界压制 / 境界进阶 / 小境界关口 /
+// 三选一卡反馈 / 祭炼 / 自动战斗开关 / 进图提示 / 际遇 / 灵宠 / 快速栏提示）
+ok(/const stB = G\.state === 'play' \|\| G\.state === 'down' \|\| G\.state === 'levelup' \|\| G\.state === 'pause'/.test(g), 'bsubNote gates on battle states and falls back to banner otherwise');
+ok(/bsubNote\('境界压制 · 此间妖物遁速与施法皆慢半拍', 3200\)/.test(g) && /bsubNote\('境界 · ' \+ curRealmName\(\)/.test(g) && /bsubNote\('修为已至 ' \+ mn\.realm \+ ' 关口/.test(g) && /if \(!silent\) bsubNote\(text, 3600\)/.test(g), 'rank pressure / realm / minor-gate / realm-layer notices go to subtitle notes');
+ok(/bsubNote\(c\.name \+ ' · 本局生效'\)/.test(g) && /bsubNote\(c\.name \+ ' · 已运起'\)/.test(g) && /bsubNote\('祭炼 ' \+ c\.name/.test(g) && /bsubNote\('清场 · ' \+ n/.test(g), 'insight/refine card feedback goes to subtitle notes');
+ok(/bsubNote\('自动战斗 · 开启[^\n]*\)/.test(g) && /bsubNote\('际遇 · ' \+ def\.name\)/.test(g) && /bsubNote\('灵润 · 绿液入土/.test(g) && /bsubNote\(\(d \? d\.name : '灵宠'\) \+ ' 长进/.test(g), 'auto toggle / encounter / map-entry / pet notices routed to subtitle notes');
+ok(!/banner\('境界压制|banner\('自动战斗|banner\('际遇 · |banner\('境界 · |banner\('灵润|banner\('修为已至 ' \+ mn|banner\('清场 · |banner\('祭炼 ' \+ c\.name/.test(g), 'legacy battle-time banner() calls removed at those sites');
+ok(/bsubNote\('未佩护体法宝/.test(g) && /bsubNote\('共斗默契/.test(g) && /bsubNote\('队友开了支线/.test(g) && /bsubNote\('袋中无回血丹药/.test(g) && /bsubNote\('此格空着/.test(g), 'parry / coop / quick-bar prompts during battle go to subtitle notes');
 
 const browser = await chromium.launch({ channel: 'chrome' });
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -238,7 +246,38 @@ const pz2 = await page.evaluate(() => new Promise(res => {
 }));
 ok(pz.on && pz.state === 'pause' && pz2.on === false && pz2.cur === null, 'pausing hides the subtitle bar; no stale cue left', { pz, pz2 });
 
-const nc = await page.evaluate(() => {
+console.log('\n== live: no old #banner left in combat ==');
+const clean = await page.evaluate(async () => {
+  const F = window.__FR, G = F.G;
+  F.clearProgress(); F.setLevel(100); F.unlockAll(); F.muteStory(true);
+  F.enterMap('mishi', 'easy');
+  for (let i = 0; i < 30 && G.state === 'dialog'; i++) F.skipStory();
+  F.setGod(true); G.bonus.crit = -1e9;
+  const elB = document.getElementById('banner'), elS = document.getElementById('bsub');
+  const seen = [], notes = [];
+  const mo = new MutationObserver(() => {
+    if (elB.style.display === 'block' && (G.state === 'play' || G.state === 'levelup' || G.state === 'down')) seen.push(G.state + '|' + elB.textContent);
+  });
+  mo.observe(elB, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+  const mo2 = new MutationObserver(() => { const n = elS.querySelector('.bsub-note'); if (n && n.textContent) notes.push(n.textContent); });
+  mo2.observe(elS, { childList: true, characterData: true, subtree: true });
+  const flush = () => new Promise(r => setTimeout(r, 0));
+  F.tickFrames(3, 0.05); await flush();
+  const picks = [];
+  for (let k = 0; k < 12; k++) {
+    F.sha(99999); F.tickFrames(8, 0.05);
+    if (G.state === 'levelup') picks.push(F.autoPick());
+    F.tickFrames(4, 0.05); await flush();
+    if (G.state !== 'play') break;
+  }
+  mo.disconnect(); mo2.disconnect();
+  return { seen: [...new Set(seen)], notes: [...new Set(notes)], picks: picks.length, anyPick: picks.some(Boolean) };
+}).catch(e => ({ err: String(e) }));
+ok(clean && clean.err === undefined && clean.seen.length === 0, 'during battle play no legacy #banner pops (rank pressure / card pick / phase / kill all silent)', clean);
+ok(clean && clean.anyPick && clean.notes.some(t => t.indexOf('本局生效') >= 0 || t.indexOf('已运起') >= 0) && clean.notes.some(t => t.indexOf('境界压制') >= 0), 'old banners now live as subtitle notes (境界压制 / 本局生效 …)', clean && clean.notes.slice(0, 8));
+
+console.log('\n== live: hide rules / banner still for non-combat ==');
+const nc0 = await page.evaluate(() => {
   const F = window.__FR;
   const m = (window.MAPS || []).find(x => !(x.type === 'combat' || x.type === 'boss' || x.type === 'chase'));
   F.clearProgress(); F.setLevel(100); F.unlockAll(); F.muteStory(true);
@@ -253,8 +292,8 @@ const nc = await page.evaluate(() => {
   const hid = F.bsubHide();
   return { mapId: m.id, type: m.type, fire, on: a.on, bn, bannerOn: !!(el && el.style.display === 'block'), bsubOn, hid };
 });
-ok(nc.fire === false && nc.on === false && nc.bsubOn === false, 'non-combat map never fires battle subtitles', nc);
-ok(nc.bn === false && nc.bannerOn === true && nc.hid === true, 'non-combat note falls back to the classic #banner', nc);
+ok(nc0.fire === false && nc0.on === false && nc0.bsubOn === false, 'non-combat map never fires battle subtitles', nc0);
+ok(nc0.bn === false && nc0.bannerOn === true && nc0.hid === true, 'non-combat note falls back to the classic #banner', nc0);
 
 const hd = await page.evaluate(() => {
   const F = window.__FR;

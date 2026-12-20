@@ -1306,7 +1306,7 @@
     // 有了就不再有第二件。掉落的池子里本来就没有，这里再拦一道 —— 捡、买、换、炼都得过这道门。
     if (item.unique && (save.inventory[item.id] || 0) > 0) {
       if (!opts || !opts.silent) {
-        notify('此物只此一件 · 身上已有');
+        bsubNote('此物只此一件 · 身上已有');
         Sfx.warn();
       }
       return false;
@@ -1327,11 +1327,11 @@
     if (item.hatch) {
       const d = petDefOf(item.hatch);
       const r = addPet(item.hatch);
-      if (r === 'ok') { notify('孵出一只 · ' + (d ? d.name : item.hatch) + '　已入灵兽袋'); Sfx.buff(); return; }
+      if (r === 'ok') { bsubNote('孵出一只 · ' + (d ? d.name : item.hatch) + '　已入灵兽袋'); Sfx.buff(); return; }
       if (r === 'full') {
         save.inventory[item.id] = (save.inventory[item.id] || 0) + 1;
         save.totalItems = (save.totalItems || 0) + 1;
-        notify('灵兽袋装不下 · 卵先收着'); Sfx.warn(); return;
+        bsubNote('灵兽袋装不下 · 卵先收着'); Sfx.warn(); return;
       }
       return;   // 已有一只，或表里没这只宠
     }
@@ -1342,7 +1342,7 @@
     if (item.teach) {
       const d = window.skillById ? window.skillById(item.teach) : null;
       if (!d) return;
-      if (cultObj().skills[item.teach]) { if (!silent) { notify('这门已学过'); Sfx.warn(); } return; }
+      if (cultObj().skills[item.teach]) { if (!silent) { bsubNote('这门已学过'); Sfx.warn(); } return; }
       learnSkill(item.teach);
       return;
     }
@@ -1351,14 +1351,14 @@
       const r = addMate(item.grantsMate);
       const md = (window.MATES || []).find(x => x.id === item.grantsMate);
       if (r === 'ok') {
-        if (!silent) { notify('入册 · ' + (md ? md.name : item.grantsMate)); Sfx.buff(); }
+        if (!silent) { bsubNote('入册 · ' + (md ? md.name : item.grantsMate)); Sfx.buff(); }
       } else {
         // 已在册：从储物袋里拿出来的那份还回去，别白瞎一张残卷
         if (opts && opts.fromBag) {
           save.inventory[item.id] = (save.inventory[item.id] || 0) + 1;
           save.totalItems = (save.totalItems || 0) + 1;
         }
-        if (!silent) { notify('此人已在册'); Sfx.warn(); }
+        if (!silent) { bsubNote('此人已在册'); Sfx.warn(); }
       }
       return;
     }
@@ -2121,7 +2121,7 @@
     const after = coopTieIdx(save.coop.tie);
     if (after > before) {
       // 升档只报这一次，别每局都喊
-      banner('共斗默契 · ' + COOP_TIE_NAMES[after] + '　（合击 ' + save.coop.tie + ' 次）');
+      bsubNote('共斗默契 · ' + COOP_TIE_NAMES[after] + '　（合击 ' + save.coop.tie + ' 次）');
       Sfx.levelup();
     }
     writeSave();
@@ -2483,12 +2483,12 @@
         save.allyOwe[id] = true;
         a.starveNoted = 1;
         writeSave();
-        notify('灵石不足 · 打完这图出去攒够 ' + ALLY_REVIVE_COST + '，回洞府交钱才能复生');
+        bsubNote('灵石不足 · 打完这图出去攒够 ' + ALLY_REVIVE_COST + '，回洞府交钱才能复生');
         continue;
       }
       save.stones -= ALLY_REVIVE_COST;
       reviveAlly(a, false);
-      notify('复生 · 耗 ' + ALLY_REVIVE_COST + ' 灵石');
+      bsubNote('复生 · 耗 ' + ALLY_REVIVE_COST + ' 灵石');
       refreshTitle();
     }
   }
@@ -2828,7 +2828,7 @@
       const now = G.time || 0;
       if (now - (G._parryNoCarrier || -99) > 3) {
         G._parryNoCarrier = now;
-        banner('未佩护体法宝 · 洞府装备页可装配');
+        bsubNote('未佩护体法宝 · 洞府装备页可装配');
         if (Sfx && Sfx.warn) Sfx.warn();
       }
       const btn = elQuickBtns && elQuickBtns[2];
@@ -4116,7 +4116,7 @@
     const it = pickHealItem();
     if (!it) {
       if (pl) spawnText(pl.x, pl.y - 34, '袋中无丹', '#c9b27a', 12);
-      notify('袋中无回血丹药 · 坊市可买，丹炉可炼'); Sfx.warn(); return false;
+      bsubNote('袋中无回血丹药 · 坊市可买，丹炉可炼'); Sfx.warn(); return false;
     }
     if (!niandanKeep(it)) {
       save.inventory[it.id]--;
@@ -4138,7 +4138,7 @@
     const slot = quickSlot(i);
     if (!slot) {
       if (pl) spawnText(pl.x, pl.y - 34, '此格空着 · 洞府装配', '#c9b27a', 12);
-      notify('此格空着 · 去洞府装'); Sfx.warn(); return false;
+      bsubNote('此格空着 · 去洞府装'); Sfx.warn(); return false;
     }
     if ((G.quickCd[i] || 0) > 0) {
       // 间隔中给个明确回音，否则玩家以为又坏了
@@ -4148,7 +4148,7 @@
     }
     if (slot.kind === 'pet') {
       const p = (window.PETS || []).find(x => x.id === slot.id);
-      if (!p) { notify('这只灵宠不在身边'); Sfx.warn(); return false; }
+      if (!p) { bsubNote('这只灵宠不在身边'); Sfx.warn(); return false; }
       const rad = 270;
       const dmg = (((G.realm && G.realm.dmg) || 1) * 90 + 30) * (p.dmg || 0.6) * 3.2;
       let hitN = 0;
@@ -4165,14 +4165,14 @@
       G.quickCd[i] = QUICK_CD.pet;
     } else {
       const it = Items.get(slot.id);
-      if (!it) { notify('此物已不存在 · 去洞府重装'); Sfx.warn(); return false; }
+      if (!it) { bsubNote('此物已不存在 · 去洞府重装'); Sfx.warn(); return false; }
       // 装备不能凭空"用掉"，它得在洞府穿在身上
-      if (it.slot) { notify(it.name + ' 得在洞府佩戴'); Sfx.warn(); return false; }
+      if (it.slot) { bsubNote(it.name + ' 得在洞府佩戴'); Sfx.warn(); return false; }
       // 破境要带在身上的至宝（补天丹之类），别当补药吃了
-      if (isGateNeed(it.id)) { notify(it.name + ' 另有他用 · 破境时要带在身上'); Sfx.warn(); return false; }
+      if (isGateNeed(it.id)) { bsubNote(it.name + ' 另有他用 · 破境时要带在身上'); Sfx.warn(); return false; }
       if ((save.inventory[slot.id] || 0) <= 0) {
         if (pl) spawnText(pl.x, pl.y - 34, '袋中没有了', '#c9b27a', 12);
-        notify('袋中没有了'); Sfx.warn(); return false;
+        bsubNote('袋中没有了'); Sfx.warn(); return false;
       }
       if (!niandanKeep(it)) {
         save.inventory[slot.id]--;
@@ -4910,7 +4910,7 @@
     let need = petXpNeed(e.lv), up = false;
     let guard = 0;
     while (e.xp >= need && guard++ < 50) { e.xp -= need; e.lv = (e.lv || 1) + 1; need = petXpNeed(e.lv); up = true; }
-    if (up) { writeSave(); const d = petDefOf(id); notify((d ? d.name : '灵宠') + ' 长进 · 第 ' + e.lv + ' 阶'); }
+    if (up) { writeSave(); const d = petDefOf(id); bsubNote((d ? d.name : '灵宠') + ' 长进 · 第 ' + e.lv + ' 阶'); }
   }
 
   // 挂机喂养：一段时辰喂一颗饲灵丸（没有就折成灵石）。开着就不用守着。
@@ -4933,7 +4933,7 @@
       } else starved++;
     }
     if (fed && G.state === 'play' && G.player) spawnText(G.player.x, G.player.y - 44, '灵兽进食 ×' + fed, '#9ad8ff', 12);
-    if (starved && G.state === 'play') notify('饲灵丸没了 · 灵兽饿着');
+    if (starved && G.state === 'play') bsubNote('饲灵丸没了 · 灵兽饿着');
     if (fed) { writeSave(); refreshTitle(); }
   }
 
@@ -5434,7 +5434,7 @@
     // 那四个字就只是一个漂亮的标签。
     if (PR.on && G._pressShown !== G._pressKey) {
       G._pressShown = G._pressKey;
-      notify('境界压制 · 此间妖物遁速与施法皆慢半拍');
+      bsubNote('境界压制 · 此间妖物遁速与施法皆慢半拍', 3200);
     }
     // P6：队友躺着就别再追他、别再撞他（倒地的人不再吃伤）
     const pt = (G.coopRole === 'host' && G.partner && G.partner.shown && !G.partner.down) ? G.partner : null;
@@ -8085,7 +8085,7 @@
       const sm = MAPS.find(m => m.id === p.unlock);
       if (sm && (save.unlocked || []).indexOf(sm.id) < 0) {
         save.unlocked.push(sm.id);
-        banner('队友开了支线 · ' + sm.name);
+        bsubNote('队友开了支线 · ' + sm.name);
       }
     }
     writeSave();
@@ -8269,7 +8269,7 @@
       r: 13, t: 0, bob: Math.random() * 6.28, done: false
     };
     G.npcs.push(npc);
-    if (!G.storyMute) { banner('际遇 · ' + def.name); Sfx.warn(); }
+    if (!G.storyMute) { bsubNote('际遇 · ' + def.name); Sfx.warn(); }
     return npc;
   }
   function updateEncounters(dt) {
@@ -8302,7 +8302,7 @@
     // 际遇原样留着给房主，不消耗。
     if (def && def.unlock && G.coopRole === 'client' && G.coopShared) {
       npc.retryT = 2.5;
-      banner('此支线须由房主接取'); Sfx.warn();
+      bsubNote('此支线须由房主接取'); Sfx.warn();
       return;
     }
     npc.done = true;
@@ -8387,7 +8387,7 @@
     writeSave();
     if (opened) {
       Sfx.buff();
-      banner('支线已开 · ' + opened.name);
+      bsubNote('支线已开 · ' + opened.name);
       // 横幅与右上的拾取提示会撞在同一个高度，错开一拍再弹
       setTimeout(() => {
         itemToast({ id: 'sideopen_' + opened.id, name: '支线 · ' + opened.name, rarity: 3 });
@@ -8420,7 +8420,7 @@
     if (!replay && /筑基|结丹|元婴|化神/.test(r.name || '')) {
       const kept = trimSkillsToMain();
       const d = kept.length && window.skillById ? window.skillById(kept[0]) : null;
-      if (!silent && d) setTimeout(function () { notify('旧功法已卸 · 只留 ' + d.name); }, 1200);
+      if (!silent && d) setTimeout(function () { bsubNote('旧功法已卸 · 只留 ' + d.name); }, 1200);
     }
     G.realmHp = (G.realmHp || 0) + r.hp;
     G.realm.dmg += r.dmg; G.realm.atk += r.atk; G.realm.spd += r.spd;
@@ -8459,7 +8459,7 @@
         if (!silent) Sfx.buff();
       } else if (!s) text += '';
     } else if (r.note) text += '　' + r.note;
-    if (!silent) banner(text);
+    if (!silent) bsubNote(text, 3600);
   }
   // 收尾阶段静默升级（避免打断 Boss 战后的收取演出）
   function autoLevelUp() {
@@ -8712,31 +8712,31 @@
     if (c.kind === 'A') {
       const cur = ins.skills[c.id] || (ins.skills[c.id] = {});
       cur[c.mod.k] = (cur[c.mod.k] || 0) + c.mod.v;
-      banner(c.name + ' · 本局生效'); Sfx.buff();
+      bsubNote(c.name + ' · 本局生效'); Sfx.buff();
     } else if (c.kind === 'B') {
       G.player.skills[c.id] = Math.max(1, G.player.skills[c.id] || 0);
       syncCultivate(); recalcMaxhp();
-      banner(c.name + ' · 已运起'); Sfx.levelup();
+      bsubNote(c.name + ' · 已运起'); Sfx.levelup();
     } else if (c.kind === 'C') {
       const p = c.mod;
       // 本局被动写 runP（不与永久加成共用），cap 为 null 表示不封顶
       G.runP[p.k] = (G.runP[p.k] || 0) + p.v;
       if (p.cap != null && G.runP[p.k] > p.cap) G.runP[p.k] = p.cap;
       if (p.k === 'maxhp') recalcMaxhp(true);
-      banner(p.name + ' · 本局生效'); Sfx.buff();
+      bsubNote(p.name + ' · 本局生效'); Sfx.buff();
       // 拾取范围刚跨过整屏时给一次明确反馈，否则玩家看不见“已经满了”
-      if (p.k === 'pickup' && pickupFull() && !G._pickFullTold) { G._pickFullTold = 1; banner('拾取范围已覆盖全屏'); }
+      if (p.k === 'pickup' && pickupFull() && !G._pickFullTold) { G._pickFullTold = 1; bsubNote('拾取范围已覆盖全屏'); }
     } else if (c.kind === 'D') {
       const st = shaSt();
-      if (c.pick.v <= 1) { save.stones = (save.stones || 0) + c.pick.v; banner('灵石 +' + c.pick.v); }
+      if (c.pick.v <= 1) { save.stones = (save.stones || 0) + c.pick.v; bsubNote('灵石 +' + c.pick.v); }
       // 下限锁在首档 120：否则被反复 -20% 削平，一局能顿悟二十次
-      else { st.need = Math.max(SHA_NEED, Math.round(st.need * (1 - c.pick.v))); banner('煞气门槛 → ' + st.need); }
+      else { st.need = Math.max(SHA_NEED, Math.round(st.need * (1 - c.pick.v))); bsubNote('煞气门槛 → ' + st.need); }
       Sfx.nova();
     } else if (c.kind === 'E') {
       const st = shaSt(), k = c.pick.k;
-      if (k === 'x2sha') { st.x2T = 10; banner('煞气翻倍 · 10 秒'); }
-      else if (k === 'x2dmg') { st.dmgT = 15; banner('伤害翻倍 · 15 秒'); }
-      else if (k === 'heal') { G.player.hp = G.player.maxhp; banner('气血全满'); Sfx.heal(); }
+      if (k === 'x2sha') { st.x2T = 10; bsubNote('煞气翻倍 · 10 秒'); }
+      else if (k === 'x2dmg') { st.dmgT = 15; bsubNote('伤害翻倍 · 15 秒'); }
+      else if (k === 'heal') { G.player.hp = G.player.maxhp; bsubNote('气血全满'); Sfx.heal(); }
       else if (k === 'summon') { spawnSummon(); }
       else {
         // 清场：屏内小怪尽灭。这一下不再回煞气 —— 否则「清场→回煞气→更快顿悟→再清场」自我滚雪球
@@ -8747,17 +8747,17 @@
           if (U.dist(G.player.x, G.player.y, en.x, en.y) < 420) { killEnemy(en); n++; }
         }
         G.noSha = false;
-        banner('清场 · ' + n + ' 只'); Sfx.nova();
+        bsubNote('清场 · ' + n + ' 只'); Sfx.nova();
       }
     } else if (c.kind === 'R') {
       const cost = REFINE_COST[ins.refine];
-      if ((save.stones || 0) < cost) { notify('灵石不足 · 需 ' + cost); Sfx.warn(); resumePlay(); return; }
+      if ((save.stones || 0) < cost) { bsubNote('灵石不足 · 需 ' + cost); Sfx.warn(); resumePlay(); return; }
       save.stones -= cost; ins.refine++;
       writeSave();
       const cur = ins.skills[c.id] || (ins.skills[c.id] = {});
       const m = U.pick(skillModsFor(window.skillById(c.id)));
       cur[m.k] = (cur[m.k] || 0) + m.v;
-      banner('祭炼 ' + c.name + ' · ' + m.name); Sfx.forge ? Sfx.forge() : Sfx.buff();
+      bsubNote('祭炼 ' + c.name + ' · ' + m.name); Sfx.forge ? Sfx.forge() : Sfx.buff();
     }
     insSt().n++;
     resumePlay();
@@ -8801,7 +8801,7 @@
       G.cardsNow = null;
       if (elLevelup) elLevelup.style.display = 'none';
       resumePlay();
-      banner('自动 · 祭炼面板已收起（不替你花灵石）');
+      bsubNote('自动 · 祭炼面板已收起（不替你花灵石）');
       return true;
     }
     const el = elCards && elCards.querySelector('.card');
@@ -8824,8 +8824,8 @@
     if (elAutoBtn) elAutoBtn.classList.toggle('on', on);
     if (elAutoFightChk) elAutoFightChk.checked = on;   // 暂停面板里的勾要跟得上
     if (!silent) {
-      if (on) { banner('自动战斗 · 开启（自由索敌，遇险侧身）'); Sfx.buff(); }
-      else banner('自动战斗 · 关闭');
+      if (on) { bsubNote('自动战斗 · 开启（自由索敌，遇险侧身）'); Sfx.buff(); }
+      else bsubNote('自动战斗 · 关闭');
     }
     return G.autoOn;
   }
@@ -8959,9 +8959,9 @@
     if (!G.player) return;
     const ins = insSt(), cost = REFINE_COST[ins.refine];
     const own = ownSkills().filter(s => s.atk);
-    if (!own.length) { notify('还没有可祭炼的进攻功法'); Sfx.warn(); return; }
-    if (cost == null) { notify('本局祭炼已到顶'); Sfx.warn(); return; }
-    if ((save.stones || 0) < cost) { notify('灵石不足 · 需 ' + cost); Sfx.warn(); return; }
+    if (!own.length) { bsubNote('还没有可祭炼的进攻功法'); Sfx.warn(); return; }
+    if (cost == null) { bsubNote('本局祭炼已到顶'); Sfx.warn(); return; }
+    if ((save.stones || 0) < cost) { bsubNote('灵石不足 · 需 ' + cost); Sfx.warn(); return; }
     const cards = own.slice(0, 6).map(s => ({
       key: 'R' + s.id, kind: 'R', id: s.id, icon: s.icon || '⚔', name: s.name,
       desc: '祭炼 ' + cost + ' 灵石 · 伤害/范围/攻速/多发/持续，随机一条'
@@ -9163,7 +9163,7 @@
         // 只看境界够得着的：原来没筛 minLv，可能给一本这个境界根本练不了的功法
         const ns = SKILLS.find(s => !(G.player.skills[s.id]) && (!s.minLv || G.player.level >= s.minLv));
         if (ns) { G.player.skills[ns.id] = 1; if (ns.id === 'sword') bumpSwordPick(true); }
-        else { dropStone(G.player.x, G.player.y, 6); banner('功法已在册 · 化灵石一捧'); }
+        else { dropStone(G.player.x, G.player.y, 6); bsubNote('功法已在册 · 化灵石一捧'); }
       }
       recalcMaxhp(); syncCultivate();
     }
@@ -9503,7 +9503,7 @@
           if (G.minorHint !== p.level + 1) {
             G.minorHint = p.level + 1;
             const mi = Items.get(mn.item);
-            banner('修为已至 ' + mn.realm + ' 关口 · 须服「' + (mi ? mi.name : mn.item) + '」');
+            bsubNote('修为已至 ' + mn.realm + ' 关口 · 须服「' + (mi ? mi.name : mn.item) + '」', 3600);
           }
         } else if (G.vacuumT > 0 || G.pendingEnding) { autoLevelUp(); }
         else {
@@ -12358,9 +12358,9 @@
     G.coopRole = (window.Net && window.Net.self() && window.Net.isHost()) ? 'host' : (window.Net && window.Net.self() ? 'client' : null);
     G._claimedDrops = new Set(); G._hostVacuum = false; G._endSent = false;
     // 一进门就跨了大境界（筑基 / 结丹）：这一声得给，别让人不知道自己现在在哪一层
-    if (curRealmName() !== realmBefore) banner('境界 · ' + curRealmName());
+    if (curRealmName() !== realmBefore) bsubNote('境界 · ' + curRealmName(), 3200);
     // 绿液区：进门那一滴绿液已经入土，这一畦「灵润」，草木正催
-    if (G.alchWet) setTimeout(function () { if (G.state === 'play') banner('灵润 · 绿液入土，这一畦可采高年份'); }, 700);
+    if (G.alchWet) setTimeout(function () { if (G.state === 'play') bsubNote('灵润 · 绿液入土，这一畦可采高年份', 3200); }, 700);
     // 破境图：物事未齐时进门就提醒一句 —— 此图可打可拾，破不了境
     if (m.endLevel) {
       const g = breakReqFor(m.endLevel);
@@ -12382,12 +12382,12 @@
           text = '破境之物未齐（还差 ' + missGate.length + ' 样：' + missLabels(g).join('、') + '）· 此图可打可拾，集齐了再来冲关';
         }
         setTimeout(function () {
-          if (G.state === 'play' || G.state === 'dialog') banner(text);
+          if (G.state === 'play' || G.state === 'dialog') bsubNote(text, 4200);
         }, 1400);
       }
     }
     // 修为被封着：进图先提醒一句，别让人以为自己变弱了
-    if (save.sealed) setTimeout(function () { if (G.state === 'play') banner('修为被封 · ' + (save.sealed.name || '煞气')); }, 900);
+    if (save.sealed) setTimeout(function () { if (G.state === 'play') bsubNote('修为被封 · ' + (save.sealed.name || '煞气'), 3200); }, 900);
 
     if (m.type === 'story') {
       // 破境剧情图（闭府结丹 / 云梦山结婴…）的开场要按「门开不开得了」分流：
@@ -13362,7 +13362,10 @@
   }
   function bsubNote(text, ms) {
     if (!text) return false;
-    if (!elBsub || !G.map || !bsubIsMap(G.mapId || G.map.id)) { banner(text); return false; }
+    // 战斗态（play/down/levelup/pause）里挂字幕条下沿小字，不再弹旧 #banner 横幅；
+    // 结算 / 对话 / 洞府 / 非战斗图 / 整顿中仍走 #banner（字幕条此时被收起，不能把这句吞了）。
+    const stB = G.state === 'play' || G.state === 'down' || G.state === 'levelup' || G.state === 'pause';
+    if (!elBsub || !G.map || !stB || !bsubIsMap(G.mapId || G.map.id)) { banner(text); return false; }
     const st = bsubEnsure();
     if (!st.shown) battleSub('open');   // 别让字幕条只剩战况一行、上面空着
     if (!elBsubNote) return false;
@@ -14540,7 +14543,7 @@
       }
     }
     writeSave(); Sfx.buff();
-    notify('习得 · ' + d.name);
+    bsubNote('习得 · ' + d.name);
     return true;
   }
 
