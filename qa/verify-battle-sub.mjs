@@ -80,7 +80,7 @@ const data = await page.evaluate(() => {
   for (const id of ids) {
     const arr = S[id];
     if (!arr) { probs.push('missing ' + id); continue; }
-    if (!Array.isArray(arr) || arr.length < 5 || arr.length > 8) { probs.push('len ' + id + ' ' + (arr && arr.length)); continue; }
+    if (!Array.isArray(arr) || arr.length < 10 || arr.length > 20) { probs.push('len ' + id + ' ' + (arr && arr.length)); continue; }
     const seen = {};
     const ats = {};
     for (const c of arr) {
@@ -104,15 +104,16 @@ const data = await page.evaluate(() => {
     if (m.boss && !ats.boss) probs.push('no-boss ' + id);
     if (m.boss && !ats.kill) probs.push('no-kill ' + id);
     if ((m.chaseBoss || []).length && (!ats.chase || !ats.escape)) probs.push('no-chase-escape ' + id);
-    for (const k in ats) if (ats[k] > 2) probs.push('at-dup ' + id + ' ' + k + ' ' + ats[k]);
+    if (!ats.mid || ats.mid < 6) probs.push('mid-pool ' + id + ' ' + (ats.mid || 0));
+    for (const k in ats) if (k !== 'mid' && ats[k] > 2) probs.push('at-dup ' + id + ' ' + k + ' ' + ats[k]);
   }
   const extra = keys.filter(id => ids.indexOf(id) < 0);
   return { combatN: ids.length, keys: keys.length, cues, atN, probs, extra, refBad: refBad.slice(0, 5), whoBad: whoBad.slice(0, 5) };
 });
 ok(data.probs.length === 0, 'cue field / phase coverage checks clean for all combat maps', data.probs.slice(0, 10));
 ok(data.combatN === 83 && data.keys === 83 && data.extra.length === 0, 'BATTLE_SUBS keys == the 83 combat/boss/chase maps', { combatN: data.combatN, keys: data.keys, extra: data.extra });
-ok(data.cues === 467, '467 canon cues authored across 83 maps', { cues: data.cues });
-ok(data.atN.open === 83 && data.atN.mid === 83 && data.atN.clear === 83 && data.atN.boss === 81 && data.atN.kill === 81 && data.atN.chase === 2 && data.atN.escape === 2 && data.atN.phase2 === 48 && data.atN.break === 4, 'phase key counts (open 83 / mid 83 / clear 83 / boss 81 / kill 81 / phase2 48 / break 4 / chase 2 / escape 2)', data.atN);
+ok(data.cues === 930, '930 canon cues authored across 83 maps (467 base + 463 extra mid lines)', { cues: data.cues });
+ok(data.atN.open === 83 && data.atN.mid === 546 && data.atN.clear === 83 && data.atN.boss === 81 && data.atN.kill === 81 && data.atN.chase === 2 && data.atN.escape === 2 && data.atN.phase2 === 48 && data.atN.break === 4, 'phase key counts (open 83 / mid 546 / clear 83 / boss 81 / kill 81 / phase2 48 / break 4 / chase 2 / escape 2)', data.atN);
 ok(data.refBad.length === 0 && data.whoBad.length === 0, 'every cue cites a volume/chapter or marks 本图', { refBad: data.refBad, whoBad: data.whoBad });
 
 async function enter(id) {
@@ -173,6 +174,35 @@ const s4 = await page.evaluate(() => {
   return { ev: b.cur && b.cur.ev, note: b.note, noteOn: b.noteOn, state: F.info().state };
 });
 ok(s4.ev === 'kill' && s4.noteOn && s4.note.indexOf('已伏诛') >= 0, 'boss death switches to kill cue + 已伏诛 note', s4);
+
+console.log('\n== live: no subtitle repeats within one battle ==');
+const nr = await page.evaluate(() => {
+  const F = window.__FR;
+  F.clearProgress(); F.setLevel(100); F.unlockAll(); F.muteStory(true);
+  F.enterMap('yanwu', 'easy');
+  for (let i = 0; i < 16 && F.G.state === 'dialog'; i++) F.skipStory();
+  F.setGod(true); F.G.bonus.crit = -1e9;
+  F.tickFrames(2, 0.05);
+  const evs = ['clear', 'kill', 'boss', 'phase2', 'break', 'extra', 'mid', 'mid', 'mid', 'mid', 'mid', 'mid', 'mid', 'mid'];
+  const texts = [];
+  const b0 = F.bsub();
+  if (b0.cur && b0.cur.text) texts.push(b0.cur.text);        // 开场那条已先上屏
+  let distinct = true, stoppedAt = -1;
+  for (let i = 0; i < evs.length; i++) {
+    const r = F.bsubFire(evs[i]);
+    if (!r) { stoppedAt = i; break; }
+    const b = F.bsub();
+    if (!b.cur || !b.cur.text || texts.indexOf(b.cur.text) >= 0) distinct = false;
+    else texts.push(b.cur.text);
+  }
+  const arr = window.BATTLE_SUBS.yanwu || [];
+  return { distinct, fired: texts.length, unique: new Set(texts).size, pool: arr.length, firstEv: b0.cur && b0.cur.ev,
+    midPool: arr.filter(c => c.at === 'mid').length, used: Object.keys(F.bsub().used).length, stoppedAt };
+});
+ok(nr.firstEv === 'open' && nr.fired > 1, 'yanwu opens with the open cue then exercises every event type', nr);
+ok(nr.distinct && nr.unique === nr.fired && nr.fired > 0, 'every cue fired inside one battle is distinct (never replays an earlier line)', nr);
+ok(nr.fired === nr.pool && nr.used === nr.pool && nr.midPool >= 6, 'the whole pool exhausts once, then stops silent instead of repeating', nr);
+ok((await page.evaluate(() => window.__FR.bsubFire('mid'))) === false, 'after the pool is exhausted battleSub returns false (no repeat loop)');
 
 console.log('\n== live: two skins on #bsub ==');
 const sk = await page.evaluate(() => {

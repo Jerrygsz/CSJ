@@ -13527,12 +13527,15 @@
   // 分工：#banner 仍给拾取/坊市/洞府/破境/通用提示；本图战斗里旧战斗弹幕（现身/二阶段/断招/
   // 伏诛/追兵/精英/倒地/守阵进度…）全部改走这里 —— battleSub 放原著字幕，bsubNote 只在
   // 字幕条下沿补一行战况小字（不再用整条横幅喊机制）。
+  // 战斗字幕（2026-12-21）：同一条字幕在一场战斗内只出现一次 —— 用过的下标记在 st.used，
+  // 绝不回头轮转重播；本进程的专属句用尽后，才按这张表向相邻进程借句；整张图都用尽就宁可不显示。
+  // clear / escape 留到最后再借（kill 列在 mid 之后），保证收场那两句不会被中途的击杀/断招先吃掉。
   const BSUB_FB = {
-    open: ['open', 'mid'], mid: ['mid', 'open'], boss: ['boss', 'phase2', 'mid', 'open'],
-    extra: ['extra', 'boss', 'phase2', 'mid'], phase2: ['phase2', 'boss', 'mid', 'open'],
-    break: ['break', 'phase2', 'mid'], chase: ['chase', 'boss', 'mid', 'open'],
-    escape: ['escape', 'clear', 'boss', 'mid'], kill: ['kill', 'clear', 'boss'],
-    clear: ['clear', 'kill', 'escape', 'mid']
+    open: ['open', 'mid'], mid: ['mid'], boss: ['boss', 'extra', 'phase2', 'mid'],
+    extra: ['extra', 'boss', 'phase2', 'mid'], phase2: ['phase2', 'boss', 'mid'],
+    break: ['break', 'phase2', 'mid'], chase: ['chase', 'boss', 'phase2', 'mid'],
+    escape: ['escape', 'mid', 'boss'], kill: ['kill', 'boss', 'extra', 'phase2', 'mid', 'clear'],
+    clear: ['clear', 'mid', 'kill', 'escape', 'boss']
   };
   const BSUB_MS = { open: 5200, mid: 5600, boss: 5600, extra: 5600, phase2: 5000, break: 4200, chase: 5000, escape: 5600, kill: 5200, clear: 5600 };
   function bsubData(id) { return (window.BATTLE_SUBS && window.BATTLE_SUBS[id]) || null; }
@@ -13543,12 +13546,12 @@
   }
   function bsubInit() {
     const id = G.mapId || (G.map && G.map.id) || '';
-    G.bsub = { map: id, used: {}, rot: {}, cur: null, last: -99, shown: 0, open: false, midN: 1, evN: 0 };
+    G.bsub = { map: id, used: {}, rot: {}, cur: null, last: -99, shown: 0, open: false, midN: 1, evN: 0, pickSalt: Date.now() & 1023 };
     return G.bsub;
   }
   function resetBattleSub() {
     clearTimeout(battleSub._t); clearTimeout(battleSub._noteT); clearTimeout(battleSub._extraT);
-    G.bsub = { map: null, used: {}, rot: {}, cur: null, last: -99, shown: 0, open: false, midN: 1, evN: 0 };
+    G.bsub = { map: null, used: {}, rot: {}, cur: null, last: -99, shown: 0, open: false, midN: 1, evN: 0, pickSalt: 0 };
     if (elBsub) elBsub.classList.remove('on', 'boss', 'note');
     if (elBsubNote) elBsubNote.textContent = '';
   }
@@ -13558,15 +13561,20 @@
     return G.bsub;
   }
   function bsubPickIdx(arr, st, at, bossName) {
-    const keys = [];
+    // 只从「本进程尚未用过」的句子里挑；没有就返回 -1（交给 BSUB_FB 下一个进程，绝不重播）。
+    const own = [];
     for (let i = 0; i < arr.length; i++) {
-      const c = arr[i]; if (c.at !== at) continue;
-      if (bossName && c.boss && c.boss === bossName) keys.unshift(i); else keys.push(i);
+      const c = arr[i];
+      if (!c || c.at !== at || st.used[i]) continue;
+      own.push(i);
     }
-    for (let k = 0; k < keys.length; k++) if (!st.used[keys[k]]) return keys[k];
-    if (!keys.length) return -1;
-    const r = (st.rot[at] = (st.rot[at] || 0) + 1) % keys.length;
-    return keys[r];
+    if (!own.length) return -1;
+    // 点名 Boss 的专属句优先；其余从本进程未用句里按盐值轮流取一条（跨场不总是同一句打头）。
+    const hit = bossName ? own.filter(i => arr[i].boss && arr[i].boss === bossName) : [];
+    const src = hit.length ? hit : own;
+    // 不用 Math.random（会扰动战斗随机序列）：用进图时刻做盐 + 本进程计数轮流挑，跨场起点不同
+    const k = (st.rot[at] = (st.rot[at] || 0) + 1);
+    return src[((st.pickSalt || 0) + k) % src.length];
   }
   function bsubShow(ms) {
     if (!elBsub) return;
@@ -13652,11 +13660,13 @@
       }
       return;
     }
-    // 中段原著字幕：按局时推进补放（9 秒 / 30 秒；至少隔 2.5 秒不抢当前这条）
-    const midAt = [9, 30];
+    // 中段原著字幕：按局时推进补放（9 / 30 / 58 / 90 秒；至少隔 2.5 秒不抢当前这条）。
+    // 每张图 mid 池 6–10 条，本场只用一次，不会重播；整池用尽后 battleSub 返回 false，静默不重复。
+    const midAt = [9, 30, 58, 90];
     const n = st.midN || 1;
     if (n <= midAt.length && G.time >= midAt[n - 1] && (!st.cur || G.time - st.last >= 2.5)) {
-      if (battleSub('mid')) st.midN = n + 1;
+      st.midN = n + 1;
+      battleSub('mid');
     }
   }
   function notify(text) { banner(text); }
