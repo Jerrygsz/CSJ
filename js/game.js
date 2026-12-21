@@ -231,6 +231,8 @@
       // 六个版本打磨的系统等于对新档关闭。护体法宝仍可在洞府卸下换更强的。
       equip: { weapon: null, armor: null, trinket: null, talisman: null, guard: 'g_xt_ftd' },
       caves: [], diffClear: {}, lastDiff: 'easy',
+      // 三关试炼（20261219I）：{ 图id: { m: 位掩码(1通关/2历练/4破法), bestT, at } } —— 只记最好，不重复发奖
+      trials: {},
       // 药圃：按地块各记一份（{地块id: 已长成次数}），在战斗图里待 1 秒每块各长 1 次，满 99 停；
       // gardenTick 是所有地块共用的、不足 1 秒的零头
       gardenCharge: {}, gardenTick: 0,
@@ -455,6 +457,7 @@
         equip: eq,
         caves: Array.isArray(s.caves) ? s.caves.filter(id => CAVES[id]) : [],
         diffClear: (s.diffClear && typeof s.diffClear === 'object') ? s.diffClear : {},
+        trials: (s.trials && typeof s.trials === 'object' && !Array.isArray(s.trials)) ? s.trials : {},
         lastDiff: s.lastDiff || 'easy',
         met: Array.isArray(s.met) ? s.met.filter(x => typeof x === 'string') : [],
         // 灵宠 / 同伴 / 快捷栏 / 封印：以前这里漏了，读档就丢，一并补回来
@@ -1284,6 +1287,114 @@
     const l = ((d && d.affixes) || []).map(a => window.affixById ? window.affixById(a) : null).filter(Boolean);
     return l.length ? ('此境 · ' + l.map(a => a.name).join(' · ')) : '';
   }
+  // ---------- 天时异变 · 三关试炼（20261219I） ----------
+  // 天时：每张战斗图一局一条时令规则（雷雨 / 血月 / 雾瘴 / 煞潮 / 妖王巡山），数据在 js/trials.js。
+  // 三关试炼：通关 / 历练 / 破法 三枚星印，只记最好成绩，不卡主线、不重复发奖。
+  function isBattleRunMap(m) {
+    return !!m && (m.type === 'combat' || m.type === 'boss' || m.type === 'chase');
+  }
+  function weatherMod(k) { return (G.weather && G.weather[k]) || 1; }
+  function weatherAttrBoost(attr) {
+    const w = G.weather;
+    if (!w || !w.attrBoost || !attr) return 1;
+    return w.attrBoost[attr] || 1;
+  }
+  function renderWeather() {
+    if (!elWeatherTag) return;
+    const w = G.weather;
+    if (!w) { elWeatherTag.classList.remove('on'); elWeatherTag.innerHTML = ''; elWeatherTag.style.color = ''; elWeatherTag.title = ''; return; }
+    elWeatherTag.classList.add('on');
+    elWeatherTag.style.color = w.color || '';
+    elWeatherTag.innerHTML = '<b>天时</b><i>' + w.name + '</i>';
+    elWeatherTag.title = w.desc || '';
+  }
+  function trialGoalsFor(m) {
+    const fam = window.trialFamilyOf ? window.trialFamilyOf(m) : 'combat';
+    const g = window.trialGoalOf ? window.trialGoalOf(m) : { key: 'combat', name: '破法', desc: '弹反格开两次' };
+    const famGoal = fam === 'boss' ? '格开一次，或打断蓄势' : (fam === 'combat' ? '弹反格开两次' : '全程未倒地');
+    const par = window.trialParTimeOf ? window.trialParTimeOf(m) : 70;
+    return {
+      fam: fam, par: par, goal: g,
+      rows: [
+        { k: 'clear', name: '通关', desc: '了结此局' },
+        { k: 'train', name: '历练', desc: '无伤或 ' + par + ' 息内' },
+        { k: 'goal', name: g.name, desc: famGoal }
+      ]
+    };
+  }
+  function evalTrials(m, blocked) {
+    const tg = trialGoalsFor(m);
+    if (blocked) {
+      return { fam: tg.fam, par: tg.par, goal: tg.goal, rows: tg.rows.map(r => Object.assign({ ok: false }, r)), mask: 0, stars: 0, justMask: 0, newStars: 0, bestMask: 0, firstAll: false };
+    }
+    const st = G.stats || {};
+    const mask = window.trialMaskOf ? window.trialMaskOf(m, st, G.time) : 1;
+    const rows = [
+      Object.assign({}, tg.rows[0], { ok: !!(mask & 1) }),
+      Object.assign({}, tg.rows[1], { ok: !!(mask & 2) }),
+      Object.assign({}, tg.rows[2], { ok: !!(mask & 4) })
+    ];
+    save.trials = save.trials || {};
+    const prev = (save.trials[m.id] && typeof save.trials[m.id] === 'object') ? save.trials[m.id] : null;
+    const prevMask = (prev && typeof prev.m === 'number') ? (prev.m & 7) : 0;
+    const newMask = prevMask | mask;
+    const justMask = mask & ~prevMask;
+    const prevBestT = (prev && +prev.bestT) || 0;
+    const tNow = +G.time.toFixed(1);
+    const bestT = prevBestT > 0 ? Math.min(prevBestT, tNow) : tNow;
+    save.trials[m.id] = { m: newMask, bestT: bestT, at: Date.now() };
+    return {
+      fam: tg.fam, par: tg.par, goal: tg.goal, rows: rows, mask: mask,
+      stars: ((mask & 1) ? 1 : 0) + ((mask & 2) ? 1 : 0) + ((mask & 4) ? 1 : 0),
+      justMask: justMask,
+      newStars: ((justMask & 1) ? 1 : 0) + ((justMask & 2) ? 1 : 0) + ((justMask & 4) ? 1 : 0),
+      bestMask: newMask, firstAll: newMask === 7 && prevMask !== 7
+    };
+  }
+  function trialStarsHtml(m) {
+    if (!isBattleRunMap(m) || !save.trials) return '';
+    const tr = save.trials[m.id];
+    if (!tr || typeof tr.m !== 'number') return '';
+    const mk = tr.m & 7;
+    const one = k => (mk & k) ? '<b>★</b>' : '<b class="off">☆</b>';
+    return '<div class="mc-trials">试炼 ' + one(1) + one(2) + one(4) + '</div>';
+  }
+  function renderVictoryTrials() {
+    if (!elVictoryTrial) return;
+    const tr = G.trialResult;
+    if (!tr) { elVictoryTrial.style.display = 'none'; elVictoryTrial.innerHTML = ''; return; }
+    elVictoryTrial.style.display = 'block';
+    const nh = tr.newStars > 0 ? '　·　新得 ' + tr.newStars + ' 星' : '';
+    elVictoryTrial.innerHTML =
+      '<div class="vt-head">三关试炼　<b>' + tr.stars + ' / 3</b>' + nh + (tr.firstAll ? '　·　三关全过' : '') + '</div>' +
+      '<div class="vt-row">' + tr.rows.map((r, i) => {
+        const just = !!(tr.justMask & (1 << i));
+        return '<div class="vt-star' + (r.ok ? ' got' : '') + (just ? ' just' : '') + '" title="' + r.desc + '"><i>' + (r.ok ? '◆' : '◇') + '</i><b>' + r.name + '</b><em>' + r.desc + '</em></div>';
+      }).join('') + '</div>';
+  }
+  // ---------- 伏诛演出（20261219I） ----------
+  // 主 Boss 倒下的一刻：斜墨斩 + 朱印「伏诛」+ 该图原著伏诛句，约 1.6 秒自散；
+  // 不新增等待、不动结算流程 —— 只是把现有的 vacuumT 1.7 秒窗口填成一记收刀定格。
+  function killQuoteOf(mapId) {
+    const arr = (window.BATTLE_SUBS && window.BATTLE_SUBS[mapId]) || [];
+    for (let i = 0; i < arr.length; i++) if (arr[i] && arr[i].at === 'kill') return arr[i].text || '';
+    return '';
+  }
+  function killScenePlay(name, quote) {
+    if (!elKillScene) return;
+    if (elKillName) elKillName.textContent = name || '';
+    if (elKillQuote) elKillQuote.textContent = quote || '';
+    elKillScene.classList.remove('on');
+    // 重启动画：读一次 offsetWidth 强制回流（只在伏诛这一瞬发生）
+    void elKillScene.offsetWidth;
+    elKillScene.classList.add('on');
+    clearTimeout(killScenePlay._t);
+    killScenePlay._t = setTimeout(function () { if (elKillScene) elKillScene.classList.remove('on'); }, 1620);
+  }
+  function killSceneHide() {
+    clearTimeout(killScenePlay._t);
+    if (elKillScene) elKillScene.classList.remove('on');
+  }
   // 当前修为（战斗中取角色等级，否则取存档长期修为）
   function curLevel() { return G.player ? G.player.level : (save.cultivate.level || 1); }
   // 御空：原著里筑基才可御器飞行，结丹后不必踩剑、灵气自托。
@@ -1568,7 +1679,7 @@
   }
   function dropStone(x, y, n) {
     const d = curDiff();
-    const cnt = Math.max(1, Math.round((n || 1) * (d.stone || 1)));
+    const cnt = Math.max(1, Math.round((n || 1) * (d.stone || 1) * weatherMod('stoneMul')));
     for (let i = 0; i < cnt; i++) {
       const a = Math.random() * 6.28, dd = U.rand(0, 16);
       G.gems.push({ x: x + Math.cos(a) * dd, y: y + Math.sin(a) * dd, r: 5, val: 1, kind: 'stone' });
@@ -2142,6 +2253,8 @@
     // 克制：属性对上了吃倍率。飘字旁边另给一个「克」字（见下），
     // 否则玩家只会觉得「这一下怎么跳了个大数字」，不知道是自己换对了功法。
     const atkAttr = (opts && opts.attr) || 'wu';
+    // 天时「雷雨」：雷法增威（按招式属性加乘；与克制 / 破绽 / 护罩各自独立叠乘）
+    d *= weatherAttrBoost(atkAttr);
     const cm = counterMul(atkAttr, e);
     const countered = cm > 1;
     if (countered) d *= cm;
@@ -2186,7 +2299,7 @@
             spawnText(e.x, e.y - e.r - 26, '罩破', '#e0573a', 16, { stroke: true });
             G.shake = Math.max(G.shake, 4);
             if (window.FX3) FX3.spawn('crit', e.x, e.y - e.r * 0.3, { pal: _ink ? 'xue' : 'jin' });
-            if (e === G.boss) { bsubNote('护体已破 · ' + WARD_SEC + ' 秒满伤'); Sfx.buff(); }
+            if (e === G.boss) { if (G.stats) G.stats.bossBreak++; bsubNote('护体已破 · ' + WARD_SEC + ' 秒满伤'); Sfx.buff(); }
             else Sfx.burst();
           }
         }
@@ -2288,7 +2401,7 @@
     if (save.pet) petGainXp(save.pet, Math.max(1, (e.xpVal || 1) * 0.3));
     addCombo();
     dropGems(e.x, e.y, Math.max(1, Math.round((e.xpVal || 1) * (curDiff().xp || 1))));
-    const dr = curDiff().drop || 1;
+    const dr = (curDiff().drop || 1) * weatherMod('dropMul');
     if (Math.random() < (0.02 + passiveSum('herb'))) dropHerb(e.x, e.y);
     if (Math.random() < 0.16 * dr) dropStone(e.x, e.y, 1);
     const edef = ENEMY_TYPES[e.type];
@@ -2313,6 +2426,7 @@
     }
     // 同场强敌 / 追兵（G.enemies 精英位）倒下：同样结算它的彩头条件与保底掉落，但走精英的普通死亡分支
     if (e !== G.boss && e.plan) bossPlanOnDead(e);
+    if (e.elite && G.stats) G.stats.eliteKills++;
     if (e === G.boss) { onBossDead(); }
     else if (e.elite) {
       if (Math.random() < Math.min(1, 0.55 * dr)) dropLoot(e.x, e.y, 1);
@@ -2937,6 +3051,8 @@
   function hitPlayer(dmg, sk, src) {
     const p = G.player; if (!p || G.god) return;
     if (G.state === 'down') return;          // P6：已经躺着了，别再挨打（免得重复触发倒地）
+    // 天时「血月 / 煞潮」：妖物出手更重（所有来袭伤害同口径，护体减伤照旧按招式算）
+    if (G.weather && G.weather.enemyDmg) dmg *= G.weather.enemyDmg;
     // 无敌帧（含弹反后的 0.5~2s）：默认一律免伤。
     // 但「正握着弹反」是唯一例外 —— 弹反成功会送自己无敌，如果无敌把后面所有来招都吞掉，
     // 那连反链就永远涨不起来（奖励反过来堵死了奖励）。所以护着的时候仍然让弹反判一次：
@@ -2969,7 +3085,8 @@
         taken *= (1 - armorRate());           // 护甲仍叠加（两者独立减免）
         if (wasIv) taken = 0;                 // 无敌帧里判到的这一下：算格开，但不掉血
         p.hp -= taken; p.iv = 0.4;
-        if (taken > 0) bossPlanMarkHit(src);
+        if (taken > 0) { bossPlanMarkHit(src); if (G.stats) G.stats.dmgTaken += taken; }
+        if (pr.type === 'tap' && G.stats) G.stats.parry++;   // 三关试炼 · 破法：记一次成功格开
         if (pr.type === 'tap') {
           // 格开成功：不给红色受伤闪 + 不给受伤音（那是在告诉玩家「你挨打了」，
           // 和「我挡下来了」是相反的情绪）。反馈全部交给 parryJuice 的金环 / 顿帧 / 金铁声。
@@ -3072,7 +3189,7 @@
     if (wasIv) return;
     const taken = dmg * (1 - armorRate());
     p.hp -= taken; p.iv = 0.55; p.hurtFlash = 0.2; G.shake = 8; G.flash = Math.max(G.flash, 0.45); Sfx.hurt();
-    if (taken > 0) bossPlanMarkHit(src);
+    if (taken > 0) { bossPlanMarkHit(src); if (G.stats) G.stats.dmgTaken += taken; }
     spawnText(p.x, p.y - p.r - 6, '-' + Math.round(taken), '#ff7676', 16);
     if (G.combo >= 5) resetCombo();
     if (p.hp <= 0) { p.hp = 0; coopDown(); }
@@ -3086,6 +3203,7 @@
   // 血空了：单人照旧判负；联机则先躺下观战，等队友来拉
   function coopDown() {
     if (G.state === 'down' || G.state === 'gameover') return;
+    if (G.stats) G.stats.downs++;   // 三关试炼 · 脱身 / 守约：倒地即失星
     const linked = !!(window.Net && window.Net.self());
     // 两个人都在地上 → 没人救得动，判负收场
     if (!linked || (G.partner && G.partner.down)) { gameOver(); return; }
@@ -3686,7 +3804,7 @@
     const e = {
       _id: ++enemySeq,
       type, x, y, hp: ENEMY_BASE_HP * hpMul * rel, maxhp: ENEMY_BASE_HP * hpMul * rel,
-      spd: chaseSpd(type, def) * (curDiff().spd || 1) * pressureInfo().spd, dmg: ENEMY_BASE_DMG * dmgMul * relDmg,
+      spd: chaseSpd(type, def) * (curDiff().spd || 1) * pressureInfo().spd * weatherMod('enemySpd'), dmg: ENEMY_BASE_DMG * dmgMul * relDmg,
       r: def.r, xpVal: def.xp, spr: def.spr, wob: def.wob, charge: def.charge, dash: def.dash,
       hitFlash: 0, t: 0, dashT: U.rand(1, 3), _orbCd: {},
       // 属性（P1-2）：小怪按种类定（见 ENEMY_ATTR），词缀「魔气侵体」会让一部分染煞
@@ -5569,7 +5687,7 @@
       _id: ++enemySeq,
       type: cfg.kind, kind: cfg.kind, name: cfg.name,
       x: p.x, y: p.y - H / 2 + 262,
-      hp: bhp, maxhp: bhp, spd: cfg.spd * (dm.spd || 1), dmg: bdmg, r: cfg.r,
+      hp: bhp, maxhp: bhp, spd: cfg.spd * (dm.spd || 1) * weatherMod('enemySpd'), dmg: bdmg, r: cfg.r,
       spr: cfg.spr, scale: cfg.scale || 1.8,
       hitFlash: 0, t: 0, ang: 0, shootT: 1.4, teleT: 5.5, sumT: 8, burstT: 2.4,
       dashT: 2.2, dashAng: 0, dashing: 0, _orbCd: {},
@@ -5650,7 +5768,7 @@
         _id: ++enemySeq,
         type: kind, kind: kind, name: c.name,
         x: pos.x + Math.cos(a) * spread, y: pos.y + Math.sin(a) * (spread * 0.7),
-        hp: hp, maxhp: hp, spd: (c.spd || 62) * (curDiff().spd || 1), dmg: dmg,
+        hp: hp, maxhp: hp, spd: (c.spd || 62) * (curDiff().spd || 1) * weatherMod('enemySpd'), dmg: dmg,
         r: c.r || 22, spr: c.spr || 'mo2', scale: c.scale || 3.2,
         hitFlash: 0, t: 0, ang: 0, shootT: 1 + i * 0.5, teleT: 6 + i, sumT: 9 + i,
         dashT: 3, dashAng: 0, dashing: 0, _orbCd: {},
@@ -5848,6 +5966,7 @@
   // 断招：蓄势规则下，可断的领招在前摇里被打够血或被硬直 -> 招废、硬直、开破绽。
   function bossPlanBreakCast(b) {
     if (!b || !b.pending || !b.pending.inter) return false;
+    if (G.stats) G.stats.bossBreak++;   // 三关试炼 · 破法：断招即算破法
     const sk = b.pending.sk || {};
     b.pending = null;
     const r = b.planRule || {};
@@ -7010,6 +7129,8 @@
       return;
     }
     G.vacuumT = 1.7; G.pendingEnding = true;
+    // 伏诛演出（20261219I）：主 Boss 倒下这一瞬的收刀定格（斜墨斩 + 朱印 + 该图原著伏诛句）
+    killScenePlay(name, killQuoteOf(G.mapId || (G.map && G.map.id) || ''));
     battleSub('kill', { boss: name, note: name + ' 已伏诛 · 收取战利品' }); Sfx.levelup();
   }
 
@@ -9059,7 +9180,8 @@
     // 已经吃过 11 / 14 次之后，煞气来得慢一点：高密度图不至于变成十几次连弹
     const damp = (st.done || 0) >= 14 ? 0.35 : ((st.done || 0) >= 11 ? 0.65 : 1);
     const k = (1 + (G.bonus.shaGain || 0) + rp('shaGain')) * (st.x2T > 0 ? 2 : 1) * damp
-      * ((G.affix && G.affix.shaGain) || 1);   // 词缀「魔气侵体」：煞气聚得慢
+      * ((G.affix && G.affix.shaGain) || 1)   // 词缀「魔气侵体」：煞气聚得慢
+      * weatherMod('shaGain');                // 天时「雾瘴 / 煞潮」：煞气来得快
     st.v += n * k;
     // need <= 0 时 while 会永远成立 → 整个主线程焊死。加一道护栏，宁可这一次不给顿悟
     let guard = 0;
@@ -11991,6 +12113,10 @@
     G.flyOn = false; G.flyArmed = false;   // 每图落地；进过安全区后才允许「出界自动起飞」
     G.vacuumT = 0; G.pendingEnding = false; G.runLoot = []; G.matGain = 0; G.lastAutoSave = 0; G.pickLeft = 0;
     G.badgePending = null; G.badgeList = [];
+    // 三关试炼与天时（20261219I）：本局统计清零、天时待 startMap 抽定；收刀定格不留到下一图
+    G.stats = { parry: 0, dmgTaken: 0, downs: 0, bossBreak: 0, eliteKills: 0 };
+    G.weather = null; G.trialResult = null;
+    renderWeather(); killSceneHide();
     G.outroPhase = 0;         // 收场追袭 Boss 每图重来（见 startOutro / beginOutroBoss）
     G.alch = null; G.alchWet = false;   // 破境药材配额，进图时按图重算
     G.breakHinted = false;   // 瓶颈弹幕每图只提一次
@@ -12084,8 +12210,12 @@
     G.state = 'prefight';
     hideAllOverlays();
     if (elPfName && m) elPfName.textContent = m.name;
+    // 天时在「挑功法」这一刻就亮出来：这一趟雷雨 / 血月 / 雾瘴… 带哪几门心里有数
+    const _pw = (window.pickWeatherFor && isBattleRunMap(m)) ? window.pickWeatherFor(m) : null;
+    if (pend) { pend.weatherId = _pw ? _pw.id : ''; G._pendingWeather = _pw ? { id: pend.id, w: _pw.id } : null; }
     if (elPfSub && m) elPfSub.textContent = (m.pos || '') + '　·　择定身上要运的功法，再入山。'
       + (affixIntroText(pend.diff) ? '　·　' + affixIntroText(pend.diff) : '')
+      + (_pw ? '　·　天时 · ' + _pw.name : '')
       + (mapAttrHint(m) ? '　·　' + mapAttrHint(m) : '')
       // 境界压制要在「挑功法」这一刻就知道：这一趟是去打仗，还是去立威
       + (pressureOf(curRealmLevel(), m.startLevel || curRealmLevel()).on
@@ -12265,6 +12395,16 @@
     addErosDays(EROS_DAYS.enterMap);   // 踏进一张图就是一日历练
     openScroll();       // 墨皮才有：宣纸展开一页，替代硬切
     resetRun();
+    // 天时（20261219I）：进战前已在牌面上看过这一条就沿用，否则现抽；教学战不添乱
+    if (isBattleRunMap(m) && window.pickWeatherFor) {
+      let _w = null;
+      if (G._pendingWeather && G._pendingWeather.id === id) _w = window.weatherById ? window.weatherById(G._pendingWeather.w) : null;
+      if (!_w) _w = window.pickWeatherFor(m);
+      G.weather = _w || null;
+      if (G.weather && G.weather.eliteAtMul) G.nextEliteT = Math.min(G.nextEliteT, Math.round(100 * G.weather.eliteAtMul));
+    }
+    G._pendingWeather = null;
+    renderWeather();
     applyMapQuality();   // 画质试点：换图时按 MAP_PR 决定像素密度，只在档位变化时重建
     setupAlchQuota();   // 破境药材：按本图 + 本难度定这一趟的产量
 
@@ -13007,6 +13147,8 @@
     const missGate = isGate ? breakMissing(breakGate) : [];
     const breakReady = isGate ? missGate.length === 0 : true;
     const blocked = !!(isGate && !breakReady);
+    // 三关试炼（20261219I）：未破关（石门未闭 / 丹药未齐）不发星；其余按本局统计记最好成绩
+    G.trialResult = isBattleRunMap(m) ? evalTrials(m, blocked) : null;
     save.wins++;
     // 同行纪：这一图算不算「一起走过」。关没闭成（物事未齐）不算 —— 人还在图里耗着。
     // 放在 save.wins 之后、showVictory 之前：那时随行者台账（save.pet / save.mate）还是本图的。
@@ -13071,6 +13213,7 @@
   }
   function showVictory(m, gained, newly, cave, newDiff, realmUp) {
     G.state = 'victory';
+    killSceneHide();   // 伏诛定格只留在战斗那一拍，不压在结算面板上
     settleInit();   // 结算小舞台：两人可以在左下角这块自由走动
     // 双人联机：房主通关 = 共享胜利，把战果（击杀/时长）广播给客机，让双方结算界面一致
     if (G.coopRole === 'host' && window.Coop && !G._endSent) { G._endSent = true; window.Coop.sendEnd('win'); }
@@ -13092,6 +13235,7 @@
     G.victoryTitle = ''; G.victoryDesc = '';   // 一张图一套结局，用过即清，别带到下一张
     if (elVictoryStats) elVictoryStats.style.display = (m.type === 'story' || m.type === 'market') ? 'none' : 'flex';
     elVTime.textContent = fmtTime(G.time); elVKills.textContent = G.kills; elVLevel.textContent = curRealmLabel();
+    renderVictoryTrials();
     renderVictoryLoot(gained, newly, cave, newDiff);
     G.badgePending = null;   // 彩头面板用过即清；本条账本 G.badgeList 留到下一局开场再清（进图 resetRun / 主线出场都会清）
     // 高光纪年卡：结丹 / 结婴 / 飞升灵界 / 道天大劫 —— 原著里最重的四笔，
@@ -13387,7 +13531,11 @@
     if (!st.open) {
       // 剧情战（type:boss）开场即现身：Boss 字幕已先上，不回头覆盖
       if (st.shown > 0) st.open = true;
-      else battleSub('open');
+      else {
+        battleSub('open');
+        // 天时（20261219I）：开场字幕下方补一行时令小字（与顶栏天时签同一口径）
+        if (G.weather) bsubNote('天时 · ' + G.weather.name + ' · ' + G.weather.short, 4200);
+      }
       return;
     }
     // 中段原著字幕：按局时推进补放（9 秒 / 30 秒；至少隔 2.5 秒不抢当前这条）
@@ -13733,6 +13881,8 @@
     } else {
       extra += '<div class="mc-meta">纯剧情，无战斗　·　起始 ' + realmName(m.startLevel || 1) + '</div>';
     }
+    const _tri = trialStarsHtml(m);
+    if (_tri) extra += _tri;
     const bossLine = m.boss && !isCave ? '<div class="mc-boss">首领 · ' + m.boss.name + '</div>' : '';
     let go = '<span class="mc-go">入 →</span>';
     if (isCave) go = '<span class="mc-go home">入洞 →</span>';
@@ -16412,6 +16562,11 @@
   const elCombo = document.getElementById('combo');
   const elSkillrow = document.getElementById('skillrow');
   const elBuffrow = document.getElementById('buffrow');
+  const elWeatherTag = document.getElementById('weatherTag');
+  const elVictoryTrial = document.getElementById('victoryTrial');
+  const elKillScene = document.getElementById('killScene');
+  const elKillName = elKillScene ? elKillScene.querySelector('.ks-name') : null;
+  const elKillQuote = elKillScene ? elKillScene.querySelector('.ks-quote') : null;
   // 顶栏会随图名尾巴（难度 / 境界压制）与增益胶囊长高，Boss 牌按它定位；
   // 用 ResizeObserver 盯尺寸而不是每帧读 offsetHeight（后者每帧都会逼一次同步布局）。
   if (elTopbar && typeof ResizeObserver !== 'undefined') {
@@ -18306,6 +18461,47 @@
     bsubFire(ev, bossName) { return battleSub(ev || 'open', { boss: bossName || '' }); },
     bsubNote(text) { return bsubNote(text || '测试战况'); },
     bsubHide() { bsubHide(); return true; },
+    // 天时 · 三关试炼 · 伏诛演出（20261219I）探针
+    weather() {
+      const w = G.weather;
+      return w ? { id: w.id, name: w.name, tag: w.tag, short: w.short, desc: w.desc } : null;
+    },
+    setWeather(id) {
+      const w = window.weatherById ? window.weatherById(id) : null;
+      G.weather = w || null;
+      renderWeather();
+      return w ? w.id : null;
+    },
+    trialInfo() {
+      const m = G.map || null;
+      const tg = m ? trialGoalsFor(m) : null;
+      const tr = save.trials && m ? save.trials[m.id] : null;
+      return {
+        map: m ? m.id : null, family: tg ? tg.fam : null, par: tg ? tg.par : 0,
+        goal: tg ? Object.assign({}, tg.goal) : null,
+        stats: G.stats ? Object.assign({}, G.stats) : null,
+        result: G.trialResult ? JSON.parse(JSON.stringify(G.trialResult)) : null,
+        saved: tr ? { m: tr.m | 0, bestT: +tr.bestT || 0 } : null,
+        starsOn: !!elVictoryTrial && elVictoryTrial.style.display !== 'none' && elVictoryTrial.innerHTML.length > 0
+      };
+    },
+    trialStats() { return G.stats ? Object.assign({}, G.stats) : null; },
+    // 直接吃一下（验收「无伤星」与天时增伤用）：走真实 hitPlayer，不吃无敌帧
+    rawHit(dmg) {
+      if (!G.player) return null;
+      G.player.iv = 0;
+      const hp0 = G.player.hp;
+      hitPlayer(dmg == null ? 10 : dmg, { n: '测试' }, null);
+      return { hp0: +hp0.toFixed(1), hp: +G.player.hp.toFixed(1), taken: +(hp0 - G.player.hp).toFixed(1), stats: G.stats ? Object.assign({}, G.stats) : null };
+    },
+    killScene() {
+      const on = !!(elKillScene && elKillScene.classList.contains('on'));
+      return {
+        on: on, name: elKillName ? elKillName.textContent : '', quote: elKillQuote ? elKillQuote.textContent : '',
+        hasDom: !!elKillScene, cls: elKillScene ? elKillScene.className : ''
+      };
+    },
+    weatherTag() { return elWeatherTag ? { on: elWeatherTag.classList.contains('on'), text: elWeatherTag.textContent, title: elWeatherTag.title, color: elWeatherTag.style.color } : null; },
     // 只开战前面板（不进图）：验「属性签 + 此间之敌多属…」那一屏
     prefight(id, diff) { if (!save.unlocked.includes(id)) save.unlocked.push(id); beginMap(id, diff); return G.state; },
     time() { return +(G.time || 0).toFixed(2); },

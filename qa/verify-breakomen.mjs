@@ -104,7 +104,16 @@ await page.screenshot({ path: join(here, 'shots', 'break-omen-390.png') });
 
 console.log('\n== 3. 窄屏 320 复核 ==');
 await page.setViewportSize({ width: 320, height: 568 });
-await page.waitForTimeout(150);
+// 2.6 秒收幕是自动的：前面 390 宽截图在慢机上可能把时间耗完，窄屏这一段重新亮一次题款再量，
+// 免得量到已收幕的 0 宽盒子（假红）。
+await page.evaluate(() => { window.__FR.breakOmen(true, '筑基初期', '丹成 · 道基已固'); });
+await page.waitForFunction(() => {
+  const o = document.getElementById('breakOmen');
+  const a = o && (o.querySelector('.bo-actor') || o.querySelector('.bo-figure'));
+  const r = a && a.getBoundingClientRect();
+  return !!(o && o.classList.contains('on') && document.body.classList.contains('break-omen-on') && r && r.width > 0 && r.height > 0);
+}, null, { timeout: 4000 }).catch(() => {});
+await page.waitForTimeout(80);
 const S2 = await snap();
 ok(S2.on && S2.body && Math.abs(S2.fig.cx - S2.stage.x - S2.stage.w / 2) < 2, '320 宽仍在收幕态且人物居中', { cx: S2.fig.cx, mid: S2.stage.x + S2.stage.w / 2 });
 ok(S2.fig.y > S2.frame.bottom && S2.fig.y + S2.fig.h < S2.stage.y + S2.stage.h, '320 宽人物不压题款、不出画', { fig: S2.fig, frame: S2.frame, stage: S2.stage });

@@ -290,6 +290,38 @@ body[data-skin="guigu"] #banner.big { border-color: #a8281e; color: #8f4f2e; box
 #bsub.note .bsub-note { display: block; }
 @media (max-width: 560px) { #bsub { bottom: 108px; padding: 6px 12px 6px 14px; } .bsub-t { font-size: var(--fs-body); } }
 
+/* ---------- 伏诛演出（20261219I）：主 Boss 倒下后约 1.6 秒的收刀定格 ---------- */
+#killScene { position: absolute; inset: 0; display: none; pointer-events: none; overflow: hidden; z-index: calc(var(--z-banner) + 1); }
+#killScene.on { display: block; }
+#killScene .ks-veil { position: absolute; inset: 0;
+  background: radial-gradient(70% 58% at 50% 46%, rgba(10,8,6,0.10) 0%, rgba(6,5,4,0.62) 62%, rgba(3,3,3,0.82) 100%);
+  animation: ksVeil 0.9s var(--ease-out); }
+/* 动画只负责「入场」：基础样式就是最终态，无头 / 减动效 / 动画没起来时也一定看得见 */
+#killScene .ks-slash { position: absolute; left: -20%; top: 50%; width: 140%; height: 3px;
+  transform: rotate(-24deg);
+  background: linear-gradient(90deg, transparent, rgba(255,246,224,0.95) 22%, #fff 50%, rgba(255,210,150,0.9) 78%, transparent);
+  filter: drop-shadow(0 0 10px rgba(255,220,160,0.85));
+  animation: ksSlash 0.42s cubic-bezier(.2,.8,.2,1); }
+#killScene .ks-slash::after { content: ''; position: absolute; left: 10%; right: 10%; top: 10px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,230,190,0.5), transparent); }
+#killScene .ks-body { position: absolute; left: 50%; top: 38%; transform: translate(-50%,-50%);
+  text-align: center; width: 86%; animation: ksBody 0.5s var(--ease-out); }
+#killScene .ks-seal { display: inline-block; padding: 2px 14px; border: 2px solid #c0392b; color: #e0503a;
+  font-size: 30px; letter-spacing: 10px; text-indent: 10px; border-radius: 2px; transform: rotate(-4deg);
+  text-shadow: 0 0 14px rgba(224,80,58,0.45); background: rgba(20,6,4,0.35); }
+#killScene .ks-name { margin-top: 10px; font-size: var(--fs-h2); letter-spacing: 4px; color: #f4e6c8; text-shadow: 0 2px 10px #000; }
+#killScene .ks-quote { margin: 8px auto 0; max-width: 300px; font-size: var(--fs-cap); line-height: 1.6;
+  color: rgba(236,226,206,0.86); text-shadow: 0 1px 4px #000; }
+@keyframes ksVeil { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ksSlash { from { transform: rotate(-24deg) scaleX(0.05); opacity: 0.2; }
+  to { transform: rotate(-24deg) scaleX(1); opacity: 1; } }
+@keyframes ksBody { from { opacity: 0; transform: translate(-50%,-50%) scale(1.3); }
+  to { opacity: 1; transform: translate(-50%,-50%) scale(1); } }
+body[data-skin="guigu"] #killScene .ks-seal { background: rgba(244,241,232,0.12); }
+@media (prefers-reduced-motion: reduce) {
+  #killScene .ks-slash, #killScene .ks-body, #killScene .ks-veil { animation: none; }
+}
+
 /* ---------- 破境演出 ----------
    一块卷面：上下两道细金线，中间「进阶功成」小字 + 大境界名 + 一句结语，
    旗下居中立一道主角身影，整屏收暗 —— 破境那 2.6 秒里画面只剩这两样东西。
@@ -928,6 +960,32 @@ body[data-skin="guigu"] #saveIOText { background: rgba(255,255,255,0.5); color: 
 .lootrow { display: flex; justify-content: space-between; gap: var(--sp-2); font-size: var(--fs-cap); line-height: 1.55; }
 .lootrow span { color: var(--text-3); }
 .lootrow.muted { color: var(--text-4); }
+
+/* ---------- 三关试炼（20261219I）：结算面板三枚星印 ---------- */
+#victoryTrial { display: none; width: 100%; margin: 2px 0 2px; }
+#victoryTrial .vt-head { font-size: var(--fs-cap); color: var(--accent); letter-spacing: 2px; margin-bottom: 4px; }
+#victoryTrial .vt-head b { color: #ffd88a; font-weight: 700; }
+#victoryTrial .vt-row { display: flex; gap: 6px; justify-content: center; }
+#victoryTrial .vt-star { flex: 1 1 0; min-width: 0; padding: 4px 4px; border-radius: 3px;
+  border: 1px solid rgba(201,162,74,0.22); background: rgba(0,0,0,0.25); text-align: center; }
+#victoryTrial .vt-star i { display: block; font-style: normal; font-size: 13px; color: var(--text-4); line-height: 1.2; }
+#victoryTrial .vt-star b { display: block; font-size: var(--fs-cap); color: var(--text-3); font-weight: 500; letter-spacing: 1px; }
+#victoryTrial .vt-star em { display: block; font-style: normal; font-size: var(--fs-micro); color: var(--text-4);
+  line-height: 1.35; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#victoryTrial .vt-star.got { border-color: rgba(255,210,120,0.62); background: rgba(201,162,74,0.13); }
+#victoryTrial .vt-star.got i { color: #ffd88a; text-shadow: 0 0 8px rgba(255,200,90,0.5); }
+#victoryTrial .vt-star.got b { color: #ffe6a8; }
+#victoryTrial .vt-star.just { box-shadow: inset 0 0 0 1px rgba(255,220,140,0.42); }
+body[data-skin="guigu"] #victoryTrial .vt-head { color: #8f2f24; }
+body[data-skin="guigu"] #victoryTrial .vt-head b { color: #7a2f1c; }
+body[data-skin="guigu"] #victoryTrial .vt-star { background: rgba(255,255,255,0.35); border-color: rgba(122,63,34,0.22); }
+body[data-skin="guigu"] #victoryTrial .vt-star.got { border-color: rgba(143,47,36,0.55); background: rgba(143,47,36,0.10); }
+body[data-skin="guigu"] #victoryTrial .vt-star.got i, body[data-skin="guigu"] #victoryTrial .vt-star.got b { color: #8f2f24; text-shadow: none; }
+/* 地图卡上的试炼星（修行图）：小字，不增卡高 */
+.mc-trials { display: flex; align-items: center; gap: 4px; font-size: var(--fs-micro); color: var(--text-3); letter-spacing: 1px; margin-top: 2px; }
+.mc-trials b { color: #ffd88a; font-weight: 400; letter-spacing: 2px; }
+.mc-trials .off { opacity: .32; }
+body[data-skin="guigu"] .mc-trials b { color: #8f2f24; }
 .lootrow.reward b { color: var(--accent); }
 .loottotal { margin-top: 4px; padding-top: var(--sp-2); border-top: 1px dashed rgba(201,162,74,0.25); font-size: var(--fs-micro); color: var(--ok); }
 .loottotal.newmap { border-top: none; color: var(--accent); font-size: var(--fs-cap); margin-top: 4px; }
@@ -1648,6 +1706,15 @@ body[data-skin="guigu"] .bpip {
   justify-content: center; min-width: 22px; padding: 0 4px;
 }
 body[data-skin="guigu"] .bpip b { color: inherit; font-weight: 400; }
+
+/* ---------- 天时（20261219I）：每张战斗图一局一条时令 · 顶栏小签 ---------- */
+#weatherTag { display: none; align-self: flex-start; margin-top: 2px; padding: 0 6px; border-radius: 2px;
+  background: rgba(8,10,14,0.42); border-left: 2px solid currentColor; font-size: var(--fs-micro);
+  letter-spacing: 1px; color: #cfe4ff; line-height: 1.6; text-shadow: 0 1px 2px rgba(0,0,0,0.7); }
+#weatherTag.on { display: inline-flex; align-items: center; gap: 5px; }
+#weatherTag b { font-weight: 400; opacity: .72; }
+#weatherTag i { font-style: normal; font-weight: 700; }
+body[data-skin="guigu"] #weatherTag { background: rgba(143,47,36,0.10); border-left-color: #8f2f24; color: #8f2f24; text-shadow: none; }
 
 /* ---------- 双人联机面板 ---------- */
 .coop-body { display: flex; flex-direction: column; gap: var(--sp-3); }

@@ -196,6 +196,10 @@ ok(tip.r === 'standard' && !!tip.tag && tip.tip.indexOf(tip.tag) >= 0 && tip.tip
 await setup('mkuang', 100000);
 const arm = await page.evaluate(() => {
   const F = window.__FR, G = F.G, b = G.boss, r = b.planRule;
+  // 量铁壁前把这条之外的所有易伤源清干净（前序随机战况可能留着破绽窗 / 破罩易伤窗）
+  if (G.parry) { G.parry.vulnT = 0; G.parry.vulnE = null; }
+  G.edgeT = 0; F.setTime(0);
+  b.planTicks.openT = 0; b.planTicks.openMul = 1;
   b.ward = 0; b.wardT = 0;
   const closed = F.hitBoss(500);
   b.ward = 20; b.wardT = 0;
@@ -368,17 +372,28 @@ await enter('houshan');
 const ex1 = await page.evaluate(() => {
   const F = window.__FR, G = F.G;
   F.setGod(true); G.bonus.crit = -1e9;
+  // 煞气跨档会弹顿悟面板把主循环冻在 levelup（random 前序累积导致偶发）：计时前先把它点掉
+  const clearLu = () => {
+    for (let g = 0; g < 8 && G.state === 'levelup'; g++) {
+      if (F.insightAuto && F.insightAuto()) continue;
+      const c = document.querySelector('#levelup .card');
+      if (c) c.click(); else break;
+    }
+  };
   F.boss(); F.tickFrames(2, 0.01);
+  clearLu();
   const freeze = () => { if (G.boss && G.boss.kit) { G.boss.cds = {}; G.boss.kit.skills.forEach((s, i) => { G.boss.cds[i] = 9999; }); G.boss.pending = null; } };
   freeze();
   const mainNm = G.boss.name;
   F.hitBoss(G.boss.hp + 1);   // 主线倒下 -> onBossDead 接续战 extraBoss
   G.hitStop = 0; F.tickFrames(1, 0.02);
+  clearLu();
   freeze();
   const st = F.bossPlan();
   const list0 = F.badgeList();
   F.setTime(G.boss.planTicks.rageAt + 0.05);
   F.tickFrames(1, 0.02);
+  clearLu();
   const st2 = F.bossPlan();
   return { mainNm: mainNm, now: G.boss && G.boss.name, role: G.boss && G.boss.planRole, st: st && { r: st.r, tag: st.tag, c: st.c }, list0: list0.map(x => ({ name: x.name, role: x.role, key: x.key, ok: x.ok })), rageN: st2.rageN, dmgMul: st2.dmgMul, r2: st2.rule };
 });
@@ -421,7 +436,10 @@ ok(tipCo.tip.indexOf('同场') >= 0 && tipCo.tip.indexOf('蛮胡子') >= 0 && ti
 const coArm = await page.evaluate(() => {
   const F = window.__FR, G = F.G, e = G.enemies.find(x => x.name === '蛮胡子');
   if (!e) return { none: true };
-  e.ward = 0; e.wardT = 0; e.planTicks.openT = 0;
+  if (G.parry) { G.parry.vulnT = 0; G.parry.vulnE = null; }
+  G.edgeT = 0; F.setTime(0);
+  e.planTicks.openT = 0; e.planTicks.openMul = 1;
+  e.ward = 0; e.wardT = 0;
   const closed = F.hitCo('蛮胡子', 500);
   e.ward = 20; e.wardT = 0;
   const broke = F.hitCo('蛮胡子', 500);

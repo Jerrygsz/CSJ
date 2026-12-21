@@ -174,6 +174,8 @@ try {
     const grab = (lv) => {
       F.setLevel(lv);
       F.enterMap('houshan', 'easy'); F.tickFrames(3);
+      // 天时（20261219I）可能随机改敌速（雷雨 ×0.9 / 雾瘴 ×1.08）：这里量的是境界压制，先摘掉天时
+      if (F.setWeather) F.setWeather(null);
       F.clearEnemies();
       F.spawn('wolf', 1);
       const es = F.enemies();
