@@ -298,13 +298,7 @@
     };
   }
   // 厉飞雨·双身份化名系统（P0-1）辅助函数
-  function lifCfg() { return window.LIFEIYU || { blackEgg: [], whiteEgg: [], achievement: {}, fadeRealm: 112, unlockTip: '' }; }
-  function lifEgg(kind) {
-    const c = lifCfg(); const arr = (kind === 'black' ? c.blackEgg : c.whiteEgg) || [];
-    if (!arr.length) return;
-    banner(arr[(Math.random() * arr.length) | 0]);
-    Sfx.buff();
-  }
+  function lifCfg() { return window.LIFEIYU || { achievement: {}, fadeRealm: 112, unlockTip: '' }; }
   function setIdentity(id) {
     if (id !== 'li' && id !== 'han') return;
     if (id === 'li' && G.player && G.player.level >= (lifCfg().fadeRealm || 112)) {
@@ -2492,10 +2486,8 @@
     if (save.liUnlocked && !e.isBossAlly) {
       if (save.identity === 'li') {
         save.repBlack++;
-        if (Math.random() < 0.35) lifEgg('black');
       } else {
         save.repWhite++;
-        if (Math.random() < 0.35) lifEgg('white');
       }
       checkHeibaiAch();
     }
