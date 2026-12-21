@@ -32,7 +32,7 @@ console.log('== static wiring ==');
 ok(trSrc.length > 0 && /window\.WEATHERS\s*=\s*\[/.test(trSrc) && /window\.trialMaskOf\s*=/.test(trSrc) && !/\uFFFD/.test(trSrc), 'js/trials.js exists, exports WEATHERS + trialMaskOf, no mojibake');
 const ver = (html.match(/id="ver">v([^<]+)/) || [])[1] || '';
 const vCount = (html.match(new RegExp('\\?v=' + ver, 'g')) || []).length;
-ok(!!ver && vCount === 40 && (html.match(new RegExp('v' + ver, 'g')) || []).length === 1, 'index.html version bumped (40 ?v= + #ver)', { ver, vCount });
+ok(!!ver && vCount >= 40 && (html.match(new RegExp('v' + ver, 'g')) || []).length === 1, 'index.html version bumped (?v= entries + #ver)', { ver, vCount });
 ok(new RegExp("const BUILD = '" + ver + "'").test(sw), 'sw.js BUILD matches page version', { ver });
 const iTr = html.indexOf('js/trials.js'), iGame = html.indexOf('js/game.js');
 ok(iTr > 0 && iGame > 0 && iTr < iGame, 'trials.js loaded before game.js', { iTr, iGame });

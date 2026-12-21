@@ -233,6 +233,10 @@
       caves: [], diffClear: {}, lastDiff: 'easy',
       // 三关试炼（20261219I）：{ 图id: { m: 位掩码(1通关/2历练/4破法), bestT, at } } —— 只记最好，不重复发奖
       trials: {},
+      // 功法觉醒（20261219J）：{ 功法id: 1 } 练到本境界封顶即质变，永久在册
+      awakens: {},
+      // 本命法相（20261219J）：{ 图id: { n: 首领名, at } } 首通带首领的战斗图铸一尊
+      phases: {},
       // 药圃：按地块各记一份（{地块id: 已长成次数}），在战斗图里待 1 秒每块各长 1 次，满 99 停；
       // gardenTick 是所有地块共用的、不足 1 秒的零头
       gardenCharge: {}, gardenTick: 0,
@@ -458,6 +462,8 @@
         caves: Array.isArray(s.caves) ? s.caves.filter(id => CAVES[id]) : [],
         diffClear: (s.diffClear && typeof s.diffClear === 'object') ? s.diffClear : {},
         trials: (s.trials && typeof s.trials === 'object' && !Array.isArray(s.trials)) ? s.trials : {},
+        awakens: (s.awakens && typeof s.awakens === 'object' && !Array.isArray(s.awakens)) ? s.awakens : {},
+        phases: (s.phases && typeof s.phases === 'object' && !Array.isArray(s.phases)) ? s.phases : {},
         lastDiff: s.lastDiff || 'easy',
         met: Array.isArray(s.met) ? s.met.filter(x => typeof x === 'string') : [],
         // 灵宠 / 同伴 / 快捷栏 / 封印：以前这里漏了，读档就丢，一并补回来
@@ -1119,8 +1125,8 @@
   // 被动加成全部走「功法属性」聚合：新旧被动功法一起算，练到几层就给几层的力
   function hasteMul() { return Math.pow(0.92, (passiveSum('atkSpd') + buffSum('atkSpd')) / 0.08); }
   function spdMul() { return 1 + rb('spd') + passiveSum('spd') + buffSum('spd') + G.realm.spd + gb('spd') + rp('spd'); }
-  function atkMul() { return 1 / (1 + rb('atkSpd') + (G.bonus.atkSpd || 0) + gb('atkSpd') + G.realm.atk); }
-  function dmgMul() { return (1 + rb('dmg') + (G.bonus.dmg || 0) + gb('dmg')) * (1 + G.realm.dmg) * (1 + passiveSum('dmg') + buffSum('dmg')); }
+  function atkMul() { return (1 / (1 + rb('atkSpd') + (G.bonus.atkSpd || 0) + gb('atkSpd') + G.realm.atk)) * (1 - charmBonus('atkSpd')); }
+  function dmgMul() { return (1 + rb('dmg') + (G.bonus.dmg || 0) + gb('dmg')) * (1 + G.realm.dmg) * (1 + passiveSum('dmg') + buffSum('dmg')) * (1 + charmBonus('dmg')); }
   // 拾取半径原始值（不封顶）：装备/丹药/顿悟卡的加成可以一直往上叠
   // 基础值不再写死 46：驱物术练过就用它的神念半径当底子（见 swordPickupR），
   // 没练驱物术的走位才全靠脚。装备的 pickup 加成仍在这个底子上乘，不与技能冲突。
@@ -1132,9 +1138,9 @@
   function pickupR() { const r = pickupRaw(), full = viewPickR(); return r >= full ? full : r; }
   // 是否已能拾取整屏（含四角）
   function pickupFull() { return pickupRaw() >= viewPickR(); }
-  function critChance() { return 0.05 + rb('crit') + (G.bonus.crit || 0) + gb('crit') + passiveSum('crit') + buffSum('crit'); }
+  function critChance() { return 0.05 + rb('crit') + (G.bonus.crit || 0) + gb('crit') + passiveSum('crit') + buffSum('crit') + charmBonus('crit'); }
   // 第118轮：随行者的护体罩罩到韩立时，也给他加一层减伤（仍受 0.62 硬顶）
-  function armorRate() { return Math.min(0.62, rb('armor') + (G.bonus.armor || 0) + gb('armor') + passiveSum('armor') + buffSum('armor') + rp('armor') + allyGuardBonus()); }
+  function armorRate() { return Math.min(0.62, rb('armor') + (G.bonus.armor || 0) + gb('armor') + passiveSum('armor') + buffSum('armor') + rp('armor') + allyGuardBonus() + charmBonus('armor')); }
   // 生命上限 = 基础 + 永久道具 + 境界累计 + 装备 + 葫芦功法
   // 形象跟着人走：袍色看境界，甲色看身上穿的护甲，封印了人就灰下去
   function heroTierOf(lv) {
@@ -1169,7 +1175,7 @@
     const p = G.player; if (!p) return;
     const old = p.maxhp || 1;
     const ratio = keepPct ? U.clamp(p.hp / old, 0, 1) : -1;
-    p.maxhp = 100 + rb('maxhp') + (G.bonus.maxhp || 0) + (G.realmHp || 0) + gb('maxhp') + passiveSum('maxhp') + rp('maxhp');
+    p.maxhp = Math.round((100 + rb('maxhp') + (G.bonus.maxhp || 0) + (G.realmHp || 0) + gb('maxhp') + passiveSum('maxhp') + rp('maxhp')) * (1 + charmBonus('maxhp')));
     // 五鬼锁魂这类封印：人被压着，气血也翻不上去
     if (save.sealed) p.maxhp = Math.round(p.maxhp * (save.sealed.hp || 0.5));
     // 天人有五衰：扛过来的衰还压在身上，气血先削一截
@@ -1371,6 +1377,102 @@
         const just = !!(tr.justMask & (1 << i));
         return '<div class="vt-star' + (r.ok ? ' got' : '') + (just ? ' just' : '') + '" title="' + r.desc + '"><i>' + (r.ok ? '◆' : '◇') + '</i><b>' + r.name + '</b><em>' + r.desc + '</em></div>';
       }).join('') + '</div>';
+  }
+  // ---------- 功法觉醒 · 流派共鸣 · 本命法相（20261219J） ----------
+  // 觉醒：一门功法在本境界练到封顶（skillCapById）即质变，记进 save.awakens 永不回退；
+  //  进攻型在 fireWeapons / updateAuras 出手前由 awakenAtk 改一份配置副本（不动原表），
+  //  被动型在 passiveSumRaw 里按 1.5 倍累加。
+  function isAwakened(id) { return !!(save.awakens && save.awakens[id]); }
+  function checkAwaken(id) {
+    if (!id || !save.awakens || save.awakens[id]) return false;
+    const s = window.skillById ? window.skillById(id) : null;
+    if (!s || !G.player || !G.player.skills) return false;
+    const lv = G.player.skills[id] || 0;
+    if (lv <= 0) return false;
+    const cap = window.skillCapById ? window.skillCapById(id, G.player.level || 1) : (s.max || 99);
+    if (lv < cap) return false;
+    save.awakens[id] = 1;
+    const info = window.awakenInfoOf ? window.awakenInfoOf(s) : { name: '觉醒', desc: '' };
+    bsubNote('功法觉醒 · ' + s.name + ' · ' + info.name + '（' + info.desc + '）', 3600);
+    Sfx.levelup();
+    return true;
+  }
+  function checkAwakens() {
+    if (!G.player || !G.player.skills || !save.awakens) return 0;
+    let n = 0;
+    for (const id in G.player.skills) if (checkAwaken(id)) n++;
+    return n;
+  }
+  function awakenAtk(id, a) {
+    if (!a || !isAwakened(id) || !window.awakenPatch) return a;
+    const s = window.skillById ? window.skillById(id) : null;
+    if (!s || !s.atk) return a;
+    return window.awakenPatch(s, a);
+  }
+  // 流派共鸣：身上运转的功法（被动常驻 + 已装配进攻型）里，同系满 3 门成一派，各给一条全局面板加成。
+  function activeResonances() {
+    return (window.resonancesOf && G.player && G.player.skills) ? window.resonancesOf(G.player.skills) : [];
+  }
+  function phaseCount() { return (save.phases && typeof save.phases === 'object') ? Object.keys(save.phases).length : 0; }
+  // 共鸣 + 法相合起来的全局面板加成（dmg / atkSpd / crit / armor / maxhp / shaGain）
+  function charmBonus(k) {
+    if (!k) return 0;
+    let v = 0;
+    for (const r of activeResonances()) if (r.bonus && r.bonus[k]) v += r.bonus[k];
+    if (k === 'dmg' || k === 'maxhp') v += Math.min(window.PHASE_CAP || 0.3, phaseCount() * (window.PHASE_PER || 0.015));
+    return v;
+  }
+  function renderCharms() {
+    if (!elSchoolTag) return;
+    const rs = activeResonances();
+    const pc = phaseCount();
+    if (!rs.length && !pc) { elSchoolTag.classList.remove('on'); elSchoolTag.innerHTML = ''; elSchoolTag.removeAttribute('title'); return; }
+    let html = '';
+    for (const r of rs) {
+      html += '<span class="st-item" title="' + r.desc + '（同系 ' + r.count + ' 门）"><b>共鸣</b><i style="color:' + (r.color || '') + '">' + r.res + '</i></span>';
+    }
+    if (pc) {
+      html += '<span class="st-item" title="本命法相 ' + pc + ' 尊：每尊全伤害与气血 +1.5%（上限 +30%），战斗中每 ' + (window.PHASE_CD || 12) + ' 息现身一击"><b>法相</b><i>×' + pc + '</i></span>';
+    }
+    elSchoolTag.innerHTML = html;
+    elSchoolTag.classList.add('on');
+  }
+  // 本命法相：首通带首领的战斗图铸一尊（finishMap 记账），之后每张战斗图定时现身一击。
+  function renderVictoryPhase() {
+    if (!elVictoryPhase) return;
+    const pn = G.phaseNew;
+    if (!pn) { elVictoryPhase.style.display = 'none'; elVictoryPhase.innerHTML = ''; return; }
+    elVictoryPhase.style.display = 'block';
+    const pct = Math.min(30, pn.n * 1.5).toFixed(1).replace(/\.0$/, '');
+    elVictoryPhase.innerHTML =
+      '<div class="vp-head">本命法相　<b>斩「' + pn.name + '」· 铸成法相</b></div>' +
+      '<div class="vp-sub">第 ' + pn.n + ' 尊 · 全伤害与气血各 +' + pct + '% · 战斗中每 ' + (window.PHASE_CD || 12) + ' 息现身一击</div>';
+  }
+  function phaseCardHtml(m) {
+    if (!m || !save.phases || !save.phases[m.id]) return '';
+    return '<div class="mc-phase">法相 · ' + ((save.phases[m.id] && save.phases[m.id].n) || m.name || '') + '</div>';
+  }
+  function doPhaseStrike() {
+    const p = G.player; if (!p) return false;
+    const n = phaseCount(); if (!n) return false;
+    const t = nearestEnemyFrom(p.x, p.y, 9999);
+    if (!t) return false;
+    const R = window.PHASE_R || 96;
+    const dmg = (G.realm.dmg * 70 + 10) * 5 * (1 + 0.06 * Math.min(10, n));
+    G.parts.push({ ring: true, x: t.x, y: t.y, r: 12, maxr: R, life: 0.36, maxlife: 0.36, color: '#ffe6a8' });
+    G.parts.push({ ray: true, x: p.x, y: p.y, ang: Math.atan2(t.y - p.y, t.x - p.x), len: Math.hypot(t.x - p.x, t.y - p.y), life: 0.22, maxlife: 0.22, color: '#ffe6a8' });
+    spawnText(t.x, t.y - (t.r || 12) - 24, '法相', '#ffe6a8', 18, { punch: true, stroke: true });
+    for (const e of allEnemies()) if (U.dist(t.x, t.y, e.x, e.y) < R + (e.r || 0)) damageEnemy(e, dmg, { attr: 'wu' });
+    G.phaseStrikes = (G.phaseStrikes || 0) + 1;
+    return true;
+  }
+  function tickPhase(dt) {
+    if (G.state !== 'play' || !phaseCount()) return;
+    if (!(G.phaseCd > 0)) G.phaseCd = (window.PHASE_CD || 12) * 0.5;   // 开场 6 息先亮一次，别等满 12 息
+    G.phaseCd -= dt;
+    if (G.phaseCd > 0) return;
+    if (doPhaseStrike()) G.phaseCd = window.PHASE_CD || 12;
+    else G.phaseCd = 1.2;   // 屏内没敌，隔一秒再找
   }
   // ---------- 伏诛演出（20261219I） ----------
   // 主 Boss 倒下的一刻：斜墨斩 + 朱印「伏诛」+ 该图原著伏诛句，约 1.6 秒自散；
@@ -1797,7 +1899,7 @@
   window.PASSIVE_SOFT_CAP = PASSIVE_SOFT_CAP;
   function passiveSumRaw(field) {
     let v = 0;
-    for (const e of equippedEntries()) if (e.s.effect && e.s.effect[field]) v += e.s.effect[field] * e.lv;
+    for (const e of equippedEntries()) if (e.s.effect && e.s.effect[field]) v += e.s.effect[field] * e.lv * (isAwakened(e.id) ? 1.5 : 1);
     return v;
   }
   function passiveSum(field) {
@@ -1905,7 +2007,7 @@
       p[key] = (p[key] || 0) - dt;
       if (p[key] > 0) continue;
       // 本局顿悟/祭炼对本门功法的加成，只改这一次出手用的配置
-      const a2 = insightAtk(e.id, a);
+      const a2 = awakenAtk(e.id, insightAtk(e.id, a));
       a2.attr = e.s.attr || 'wu';   // 属性跟着功法走：insightAtk 复制出来的那份也要带
       // 射程按「玩家境界 + 本门功法层数」现算，满进度正好内切屏幕四边
       const ax2 = RM.axes(e.lv, e.s.max, ri, hw, hh, a2.rangeK || 1);
@@ -2079,7 +2181,7 @@
     G.orbPos = []; G.fieldSlow = [];
     let fieldRune = null;   // 本帧是否有领域类功法在开（决定脚下要不要常驻法阵）
     for (const e of equippedActives()) {
-      const a = insightAtk(e.id, e.s.atk);
+      const a = awakenAtk(e.id, insightAtk(e.id, e.s.atk));
       a.attr = e.s.attr || 'wu';    // 近身环绕 / 领域也吃克制（煞妖诀、冰冻术各有各的属性）
       if (a.kind === 'orbit') {
         p.orbAng = (p.orbAng || 0) + dt * 2.4;
@@ -8880,6 +8982,8 @@
       cur[m.k] = (cur[m.k] || 0) + m.v;
       bsubNote('祭炼 ' + c.name + ' · ' + m.name); Sfx.forge ? Sfx.forge() : Sfx.buff();
     }
+    if (checkAwakens()) recalcMaxhp(true);
+    renderCharms();
     insSt().n++;
     resumePlay();
   }
@@ -9179,7 +9283,7 @@
     const st = shaSt();
     // 已经吃过 11 / 14 次之后，煞气来得慢一点：高密度图不至于变成十几次连弹
     const damp = (st.done || 0) >= 14 ? 0.35 : ((st.done || 0) >= 11 ? 0.65 : 1);
-    const k = (1 + (G.bonus.shaGain || 0) + rp('shaGain')) * (st.x2T > 0 ? 2 : 1) * damp
+    const k = (1 + (G.bonus.shaGain || 0) + rp('shaGain') + charmBonus('shaGain')) * (st.x2T > 0 ? 2 : 1) * damp
       * ((G.affix && G.affix.shaGain) || 1)   // 词缀「魔气侵体」：煞气聚得慢
       * weatherMod('shaGain');                // 天时「雾瘴 / 煞潮」：煞气来得快
     st.v += n * k;
@@ -9289,6 +9393,10 @@
       }
       recalcMaxhp(); syncCultivate();
     }
+    // 功法觉醒（20261219J）：刚升的这一重若到本境界封顶，立刻质变并落档
+    const _awk = checkAwakens();
+    if (_awk) recalcMaxhp(true);
+    renderCharms();
     elLevelup.style.display = 'none';
     Sfx.levelup();
     if (c.kind === 'skill') Sfx.buff();
@@ -9305,6 +9413,7 @@
   function update(dt) {
     G.time += dt;
     bsubTick(dt);   // 战斗字幕：按战斗进程推进（开场 / 中段 / 各事件由战斗节点触发）
+    tickPhase(dt);  // 本命法相（20261219J）：有法相时定时现身一击
     save.playTime = (save.playTime || 0) + dt;   // 生涯累计时长（游戏内时间，与 G.time 同源）
     tickGarden(dt);
     tickBuffs(dt);
@@ -12116,7 +12225,9 @@
     // 三关试炼与天时（20261219I）：本局统计清零、天时待 startMap 抽定；收刀定格不留到下一图
     G.stats = { parry: 0, dmgTaken: 0, downs: 0, bossBreak: 0, eliteKills: 0 };
     G.weather = null; G.trialResult = null;
-    renderWeather(); killSceneHide();
+    // 本命法相（20261219J）：本局计时 / 现身后计次 / 新铸结果；顶栏共鸣与法相小签随本局技能重算
+    G.phaseCd = 0; G.phaseStrikes = 0; G.phaseNew = null;
+    renderWeather(); killSceneHide(); renderCharms();
     G.outroPhase = 0;         // 收场追袭 Boss 每图重来（见 startOutro / beginOutroBoss）
     G.alch = null; G.alchWet = false;   // 破境药材配额，进图时按图重算
     G.breakHinted = false;   // 瓶颈弹幕每图只提一次
@@ -12429,8 +12540,10 @@
     // 身外化身：学到就常驻（不看槽位，它是被动）
     if ((save.cultivate.skills || {}).huashen) spawnAvatar();
     if (!p.skills.sword) p.skills.sword = Math.min(cult.skills.sword || 1, window.skillCapById ? window.skillCapById('sword', p.level) : 99);
+    checkAwakens();   // 功法觉醒（20261219J）：本境界已练到封顶的功法进图即质变（只提示一次，落 save.awakens）
     checkRealm(true, true);
     recalcMaxhp();
+    renderCharms();   // 顶栏「共鸣 / 法相」小签（20261219J）
     // 修为被封印的那些年，出手也弱一截
     if (save.sealed) {
       const k = save.sealed.dmg || 0.45;
@@ -13149,6 +13262,14 @@
     const blocked = !!(isGate && !breakReady);
     // 三关试炼（20261219I）：未破关（石门未闭 / 丹药未齐）不发星；其余按本局统计记最好成绩
     G.trialResult = isBattleRunMap(m) ? evalTrials(m, blocked) : null;
+    // 本命法相（20261219J）：首通带首领的战斗图，以其形炼一尊法相（落 save.phases，只成一次）；
+    // 未破关（石门未闭 / 丹药未齐）不算斩了首领，不铸。
+    G.phaseNew = null;
+    if (!blocked && save.phases && !save.phases[m.id] && isBattleRunMap(m) && (m.boss || m.extraBoss || m.outroBoss)) {
+      const bn = (m.boss && m.boss.name) || (m.extraBoss && m.extraBoss.name) || (m.outroBoss && m.outroBoss.name) || m.name || m.id;
+      save.phases[m.id] = { n: bn, at: Date.now() };
+      G.phaseNew = { id: m.id, name: bn, n: phaseCount() };
+    }
     save.wins++;
     // 同行纪：这一图算不算「一起走过」。关没闭成（物事未齐）不算 —— 人还在图里耗着。
     // 放在 save.wins 之后、showVictory 之前：那时随行者台账（save.pet / save.mate）还是本图的。
@@ -13236,6 +13357,7 @@
     if (elVictoryStats) elVictoryStats.style.display = (m.type === 'story' || m.type === 'market') ? 'none' : 'flex';
     elVTime.textContent = fmtTime(G.time); elVKills.textContent = G.kills; elVLevel.textContent = curRealmLabel();
     renderVictoryTrials();
+    renderVictoryPhase();
     renderVictoryLoot(gained, newly, cave, newDiff);
     G.badgePending = null;   // 彩头面板用过即清；本条账本 G.badgeList 留到下一局开场再清（进图 resetRun / 主线出场都会清）
     // 高光纪年卡：结丹 / 结婴 / 飞升灵界 / 道天大劫 —— 原著里最重的四笔，
@@ -13883,6 +14005,8 @@
     }
     const _tri = trialStarsHtml(m);
     if (_tri) extra += _tri;
+    const _ph = phaseCardHtml(m);
+    if (_ph) extra += _ph;
     const bossLine = m.boss && !isCave ? '<div class="mc-boss">首领 · ' + m.boss.name + '</div>' : '';
     let go = '<span class="mc-go">入 →</span>';
     if (isCave) go = '<span class="mc-go home">入洞 →</span>';
@@ -16563,7 +16687,9 @@
   const elSkillrow = document.getElementById('skillrow');
   const elBuffrow = document.getElementById('buffrow');
   const elWeatherTag = document.getElementById('weatherTag');
+  const elSchoolTag = document.getElementById('schoolTag');
   const elVictoryTrial = document.getElementById('victoryTrial');
+  const elVictoryPhase = document.getElementById('victoryPhase');
   const elKillScene = document.getElementById('killScene');
   const elKillName = elKillScene ? elKillScene.querySelector('.ks-name') : null;
   const elKillQuote = elKillScene ? elKillScene.querySelector('.ks-quote') : null;
@@ -18502,6 +18628,34 @@
       };
     },
     weatherTag() { return elWeatherTag ? { on: elWeatherTag.classList.contains('on'), text: elWeatherTag.textContent, title: elWeatherTag.title, color: elWeatherTag.style.color } : null; },
+    // 玩法第二批（20261219J）探针：功法觉醒 / 流派共鸣 / 本命法相
+    awakenInfo() {
+      const p = G.player;
+      const list = [];
+      if (p && p.skills) for (const id in p.skills) {
+        const s = window.skillById ? window.skillById(id) : null;
+        if (!s) continue;
+        const cap = window.skillCapById ? window.skillCapById(id, p.level || 1) : (s.max || 0);
+        const info = window.awakenInfoOf ? window.awakenInfoOf(s) : null;
+        list.push({ id: id, lv: p.skills[id] || 0, cap: cap, on: isAwakened(id), name: info ? info.name : '', desc: info ? info.desc : '' });
+      }
+      return { saved: Object.keys(save.awakens || {}), list: list };
+    },
+    checkAwakenNow() { return checkAwakens(); },
+    setAwaken(id) { if (!save.awakens) save.awakens = {}; save.awakens[id] = 1; return true; },
+    clearAwakens() { save.awakens = {}; return true; },
+    resonances() { return activeResonances().map(r => ({ id: r.id, res: r.res, count: r.count, desc: r.desc, bonus: Object.assign({}, r.bonus) })); },
+    charms() { return { dmg: charmBonus('dmg'), atkSpd: charmBonus('atkSpd'), crit: charmBonus('crit'), armor: charmBonus('armor'), maxhp: charmBonus('maxhp'), shaGain: charmBonus('shaGain'), phases: phaseCount() }; },
+    charmBonus(k) { return charmBonus(k); },
+    combatNums() { return { dmgMul: +dmgMul().toFixed(4), atkMul: +atkMul().toFixed(4), crit: +critChance().toFixed(4), armor: +armorRate().toFixed(4), maxhp: G.player ? G.player.maxhp : 0 }; },
+    renderCharmsNow() { renderCharms(); return elSchoolTag ? elSchoolTag.textContent : ''; },
+    schoolTag() { return elSchoolTag ? { on: elSchoolTag.classList.contains('on'), text: elSchoolTag.textContent, title: elSchoolTag.title } : null; },
+    phaseInfo() { return { n: phaseCount(), cd: +(G.phaseCd || 0).toFixed(2), strikes: G.phaseStrikes || 0, fresh: G.phaseNew ? Object.assign({}, G.phaseNew) : null, saved: Object.keys(save.phases || {}) }; },
+    phaseStrike() { return doPhaseStrike(); },
+    resetPhases() { save.phases = {}; G.phaseNew = null; renderCharms(); return true; },
+    victoryPhase() {
+      return elVictoryPhase ? { shown: elVictoryPhase.style.display !== 'none' && elVictoryPhase.innerHTML.length > 0, text: elVictoryPhase.textContent } : null;
+    },
     // 只开战前面板（不进图）：验「属性签 + 此间之敌多属…」那一屏
     prefight(id, diff) { if (!save.unlocked.includes(id)) save.unlocked.push(id); beginMap(id, diff); return G.state; },
     time() { return +(G.time || 0).toFixed(2); },

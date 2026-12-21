@@ -391,6 +391,9 @@ ok(zr.cleared && zr.state !== 'play', '三处大穴钉满即斩尸成', { cleare
 const lmid = await enterGod('leihai', 600);
 const lr = await page.evaluate(() => {
   const F = window.__FR, G = F.G;
+  // 隔离「本命法相」：前序通关已铸的法相会在 12 息周期里现身一击，先把那只撞炉的雷影打死，
+  // 炉体只掉到一半就停（撞不穿）。这里量的是护炉机制本身，先把法相账本摘掉。
+  F.resetPhases();
   const a = F.modeState();
   F.tickFrames(40, 0.05);
   const b = F.modeState();

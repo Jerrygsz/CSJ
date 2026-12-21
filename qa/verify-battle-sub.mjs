@@ -266,7 +266,7 @@ const clean = await page.evaluate(async () => {
   const picks = [];
   for (let k = 0; k < 12; k++) {
     F.sha(99999); F.tickFrames(8, 0.05);
-    if (G.state === 'levelup') picks.push(F.autoPick());
+    if (G.state === 'levelup') { picks.push(F.autoPick()); await flush(); }   // 点完先让观察器收下选卡那句（功法觉醒 / 后续战况可能同帧改写同一行）
     F.tickFrames(4, 0.05); await flush();
     if (G.state !== 'play') break;
   }

@@ -986,6 +986,23 @@ body[data-skin="guigu"] #victoryTrial .vt-star.got i, body[data-skin="guigu"] #v
 .mc-trials b { color: #ffd88a; font-weight: 400; letter-spacing: 2px; }
 .mc-trials .off { opacity: .32; }
 body[data-skin="guigu"] .mc-trials b { color: #8f2f24; }
+/* ---------- 功法觉醒 · 流派共鸣 · 本命法相（20261219J）：顶栏共鸣签 + 结算题款 + 图卡小注 ---------- */
+#schoolTag { display: none; align-self: flex-start; margin-top: 2px; padding: 0 6px; border-radius: 2px;
+  background: rgba(8,10,14,0.42); border-left: 2px solid currentColor; font-size: var(--fs-micro);
+  letter-spacing: 1px; color: #cfe4ff; line-height: 1.6; text-shadow: 0 1px 2px rgba(0,0,0,0.7); }
+#schoolTag.on { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+#schoolTag .st-item { display: inline-flex; align-items: center; gap: 4px; }
+#schoolTag b { font-weight: 400; opacity: .72; }
+#schoolTag i { font-style: normal; font-weight: 700; }
+body[data-skin="guigu"] #schoolTag { background: rgba(143,47,36,0.10); border-left-color: #8f2f24; color: #8f2f24; text-shadow: none; }
+#victoryPhase { display: none; width: 100%; margin: 2px 0 2px; text-align: center; }
+#victoryPhase .vp-head { font-size: var(--fs-cap); color: var(--accent); letter-spacing: 2px; }
+#victoryPhase .vp-head b { color: #ffd88a; font-weight: 700; }
+#victoryPhase .vp-sub { font-size: var(--fs-micro); color: var(--text-4); letter-spacing: 1px; margin-top: 2px; }
+body[data-skin="guigu"] #victoryPhase .vp-head { color: #8f2f24; }
+body[data-skin="guigu"] #victoryPhase .vp-head b { color: #7a2f1c; }
+.mc-phase { font-size: var(--fs-micro); color: #ffd88a; letter-spacing: 1px; margin-top: 2px; }
+body[data-skin="guigu"] .mc-phase { color: #8f2f24; }
 .lootrow.reward b { color: var(--accent); }
 .loottotal { margin-top: 4px; padding-top: var(--sp-2); border-top: 1px dashed rgba(201,162,74,0.25); font-size: var(--fs-micro); color: var(--ok); }
 .loottotal.newmap { border-top: none; color: var(--accent); font-size: var(--fs-cap); margin-top: 4px; }
