@@ -108,13 +108,50 @@ const data = await page.evaluate(() => {
     for (const k in ats) if (k !== 'mid' && ats[k] > 2) probs.push('at-dup ' + id + ' ' + k + ' ' + ats[k]);
   }
   const extra = keys.filter(id => ids.indexOf(id) < 0);
-  return { combatN: ids.length, keys: keys.length, cues, atN, probs, extra, refBad: refBad.slice(0, 5), whoBad: whoBad.slice(0, 5) };
+  // 第127轮：全表去重复核 —— 图内近重复（去标点后公共子串 ≥ 8 字）、跨图同句（8-gram 命中）、纯拟声短句
+  const norm = t => String(t || '').replace(/[“”‘’"'「」『』，。！？、；：…—\-\s（）()《》]/g, '');
+  const lcs = (a, b) => {
+    let best = 0, bi = 0; const m = a.length, n = b.length;
+    let prev = new Uint16Array(n + 1), cur = new Uint16Array(n + 1);
+    for (let i2 = 1; i2 <= m; i2++) {
+      for (let j = 1; j <= n; j++) {
+        if (a[i2 - 1] === b[j - 1]) { cur[j] = prev[j - 1] + 1; if (cur[j] > best) { best = cur[j]; bi = i2; } } else cur[j] = 0;
+      }
+      const t = prev; prev = cur; cur = t; cur.fill(0);
+    }
+    return { len: best, sub: a.slice(bi - best, bi) };
+  };
+  let nearWorst = 0, nearPair = null, over8 = 0, sfx = 0, cross = 0;
+  const crossPair = [];
+  const gmap = new Map();
+  for (const id of ids) {
+    const arr = S[id] || [], ns = arr.map(c => norm(c.text));
+    for (let a = 0; a < ns.length; a++) {
+      if (ns[a].length <= 10 && /^(?:轰|砰|噗|嗤|啪|呼啦|咔嚓|嗡|咻)/.test(ns[a])) sfx++;
+      for (let b = a + 1; b < ns.length; b++) {
+        const r = lcs(ns[a], ns[b]);
+        if (r.len >= 8) over8++;
+        if (r.len > nearWorst) { nearWorst = r.len; nearPair = { id, a: arr[a].text, b: arr[b].text, sub: r.sub }; }
+      }
+      for (let p = 0; p + 8 <= ns[a].length; p++) {
+        const g = ns[a].slice(p, p + 8);
+        const hit = gmap.get(g);
+        if (!hit) gmap.set(g, { id, text: arr[a].text });
+        else if (hit.id !== id) { cross++; if (crossPair.length < 4) crossPair.push([hit.text, arr[a].text, g]); }
+      }
+    }
+  }
+  const near = { over8, worst: nearWorst, pair: nearPair, sfx, cross, crossPair };
+  return { combatN: ids.length, keys: keys.length, cues, atN, probs, extra, refBad: refBad.slice(0, 5), whoBad: whoBad.slice(0, 5), near };
 });
 ok(data.probs.length === 0, 'cue field / phase coverage checks clean for all combat maps', data.probs.slice(0, 10));
 ok(data.combatN === 83 && data.keys === 83 && data.extra.length === 0, 'BATTLE_SUBS keys == the 83 combat/boss/chase maps', { combatN: data.combatN, keys: data.keys, extra: data.extra });
 ok(data.cues === 930, '930 canon cues authored across 83 maps (467 base + 463 extra mid lines)', { cues: data.cues });
 ok(data.atN.open === 83 && data.atN.mid === 546 && data.atN.clear === 83 && data.atN.boss === 81 && data.atN.kill === 81 && data.atN.chase === 2 && data.atN.escape === 2 && data.atN.phase2 === 48 && data.atN.break === 4, 'phase key counts (open 83 / mid 546 / clear 83 / boss 81 / kill 81 / phase2 48 / break 4 / chase 2 / escape 2)', data.atN);
 ok(data.refBad.length === 0 && data.whoBad.length === 0, 'every cue cites a volume/chapter or marks 本图', { refBad: data.refBad, whoBad: data.whoBad });
+ok(data.near.over8 === 0, 'no within-map near-duplicate cues (stripped common substring >= 8 chars)', { over8: data.near.over8, worst: data.near.worst, pair: data.near.pair });
+ok(data.near.sfx === 0, 'no bare onomatopoeia-only cue left in the table', { sfx: data.near.sfx });
+ok(data.near.cross === 0, 'no 8-char sentence fragment shared across two maps', data.near.crossPair);
 
 async function enter(id) {
   return page.evaluate(({ id }) => {
