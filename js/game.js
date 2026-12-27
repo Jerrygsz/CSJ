@@ -3399,8 +3399,17 @@
     const pt = (G.coopRole === 'host' && G.partner && G.partner.shown && !G.partner.down) ? G.partner : null;
     for (let i = G.ebullets.length - 1; i >= 0; i--) {
       const b = G.ebullets[i];
+      if (!b) continue;                 // 弹反清场会把本数组同步截短：越界下标直接跳过
       b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
-      if (U.dist(p.x, p.y, b.x, b.y) < b.r + p.r) { hitPlayer(b.dmg, b, null); G.ebullets.splice(i, 1); continue; }
+      if (U.dist(p.x, p.y, b.x, b.y) < b.r + p.r) {
+        // 这一发命中会进 hitPlayer：若正好格开，parryBlast 已把半径内的弹幕（含这一发）清掉。
+        // 不能照旧下标 splice（会误删别的弹，甚至越界后读到 undefined）；按引用找，已被清掉就不动。
+        hitPlayer(b.dmg, b, null);
+        const j = G.ebullets.indexOf(b);
+        if (j >= 0) G.ebullets.splice(j, 1);
+        if (i > G.ebullets.length) i = G.ebullets.length;   // 对齐长度，下一轮 i-1 就是当前最后一发
+        continue;
+      }
       // 第118轮：弹道擦到随行者，谁挨着谁吃；一发弹只打一个目标，等于替韩立挡了一下
       const ah = firstAllyHit(b.x, b.y, b.r);
       if (ah) { hurtAlly(ah, b.dmg); G.ebullets.splice(i, 1); continue; }
@@ -6214,6 +6223,7 @@
     const pt = (G.coopRole === 'host' && G.partner && G.partner.shown && !G.partner.down) ? G.partner : null;
     for (let i = G.hazards.length - 1; i >= 0; i--) {
       const h = G.hazards[i];
+      if (!h) continue;                 // 弹反清场会在 hitPlayer 里同步截短本数组：越界下标直接跳过
       h.age += dt; h.t -= dt;
       if (h.kind === 'sweep') h.ang += (h.rate || 0) * dt;
       if (h.t <= 0) { G.hazards.splice(i, 1); continue; }
