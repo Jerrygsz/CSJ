@@ -1,0 +1,370 @@
+/* =========================================================================
+ * js/duel.js — 对决节奏「四色语法」数据层（P1）
+ * -------------------------------------------------------------------------
+ * 口径（2026-12-29 方案定稿）：
+ *   敌人四色：白 = 普攻 / 蓝 = 重招（弹反）/ 红 = 必杀（只能闪·看破）/
+ *             黑 = 全力一击（Boss 专属，格挡清煞气）
+ *   主角三键：点「护」= 弹蓝 / 闪身 = 看破红 / 长按「护」= 应急架势；
+ *             白招由自动侧身处理；普攻、连段、绝技、服丹全自动。
+ *
+ * 本文件只做数据 + 纯函数：
+ *   · 只读 window.BOSS_KITS / BOSS_KIT_MORE / BOSS_KIT_KIND /
+ *     ELITE_KITS / ELITE_NAMED / ELITE_FAMILY_RULES / TRASH_ARTS
+ *   · 不改这些表、不碰 runtime 状态、不引 DOM、不注册事件
+ *   · 结果按 kit 缓存（同一张招式表只算一次）
+ *
+ * 接入（P1 起由 game.js 消费）：
+ *   DUEL.marksFor(bossName, kind)  → 该 Boss 的招式着色 + 连段模板 + 黑光 + 二阶段换牌
+ *   DUEL.eliteMarks(eliteName)     → 精英（先按名，再按族，兜底护卫族）
+ *   DUEL.trashColor(trashType)     → 小怪颜色（白 / 红）
+ *   DUEL.NUM / DUEL.TOKENS / DUEL.SEQ → 数值与调度
+ *   DUEL.audit()                   → 自检（每只有红、模板合法、黑只从多余的红里出）
+ * ========================================================================= */
+window.DUEL = (function () {
+  'use strict';
+
+  const VERSION = 'duel-20261229A';
+
+  // —— 0. 四色语义 ——
+  // act: auto 自动处理 / tap 点按「护」 / dash 闪身
+  const COLORS = {
+    white: { key: 'white', label: '白', name: '普攻', act: 'auto', hint: '自动侧身；长按护也能挡' },
+    blue:  { key: 'blue',  label: '蓝', name: '重招', act: 'tap',  hint: '点按「护」弹反：反震 + 削罩' },
+    red:   { key: 'red',   label: '红', name: '必杀', act: 'dash', hint: '闪身看破（弹反无效）：绕后 + 破绽' },
+    black: { key: 'black', label: '黑', name: '全力', act: 'dash', hint: '闪开；格挡会清煞气' }
+  };
+
+  // —— 1. 招生规则（阈值优先，再保底）——
+  const RULES = {
+    redK: 0.85,           // k ≥ 此值 → 红
+    heavyK: 0.65,         // 重型 fx 且 k ≥ 此值 → 红
+    blueK: 0.55,          // k ≥ 此值 → 蓝
+    kDefault: 0.5,        // 招式没写 k 时引擎按 0.5（updateBossKit 同口径）
+    teleDefault: 0.5,
+    heavyFx: { beam: 1, pillar: 1, sweep: 1, spike: 1, nova: 1, palm: 1, trap: 1, rain: 1 },
+    hardAux: { heal: 1, summon: 1, blink: 1 },   // 永不着色、永不进连段末段
+    ctrlFx:  { chill: 1, pull: 1 },              // 控制招：可蓝，不红
+    tele: {
+      redMin: 0.80,       // 红招前摇底线（不够由引擎补齐）
+      blueMin: 0.55       // 蓝招前摇底线
+    }
+  };
+
+  // —— 2. 手工覆盖（按招名；同招跨表一起改）——
+  // 只收「自动规则分错、或该招天生该降一档」的：
+  //   这几条是控制类（蛛丝 / 梦魇 / 封域 / 漩涡），按伤害阈值会被判红，
+  //   它们在玩家体感上是「蓝」（可以弹、弹了有收益），不是「必闪」。
+  const OVERRIDE = {
+    '蛛丝缠身': 'blue',
+    '梦魇缠身': 'blue',
+    '魇域封锁': 'blue',
+    '吞天漩涡': 'blue'
+  };
+
+  // —— 3. 黑光手工表（按 Boss 名 / 招名）——
+  // 默认规则：一只 Boss 有 ≥2 条红时，k 最大的那条红升为「黑」（其余红保留）。
+  // 表里写 = 强制该招为黑（需该 kit 还有别的红，否则会没红，audit 会拦）。
+  const BLACK = {
+    // '墨大夫': '神识夺舍',
+  };
+
+  // —— 4. 小怪红名单（10/50 = 20%，带前摇的冲撞 / 突进 / 远射）——
+  const TRASH_RED = {
+    boar: 1,        // 蛮兽冲撞（charge）
+    assassin: 1,    // 淬毒匕首（dash）
+    guiling: 1,     // 阴煞掌（dash）
+    shixiao: 1,     // 尸爪噬血（dash）
+    kui2: 1,        // 灵光炮（cast）
+    dujiao: 1,      // 蛟毒喷吐（cast）
+    yuyao: 1,       // 婴鲤吐珠（cast）
+    xj_tianwei: 1,  // 仙阶·天威（cast）
+    lh_tiangui: 1,  // 灵寰·天鬼（cast）
+    jy_xiushi: 1    // 九幽·修士（cast）
+  };
+
+  // —— 5. 连段模板参数 ——
+  // 每张模板 = lead（白招，可空）+ coda（末段：红 / 蓝）。
+  // lead 为空时引擎用「贴身普攻」补位（不进招式表、不发光）。
+  const SEQ = {
+    boss:  { max: 4, leadMax: 2, cdRed: 2.0, cdBlue: 2.4 },
+    elite: { max: 2, leadMax: 1, cdRed: 2.6, cdBlue: 3.0 }
+  };
+
+  // —— 6. 令牌与名额（调度）——
+  const TOKENS = {
+    redMax: 1,                    // 全场同时最多 1 个红招读条
+    redInterval: { boss: { min: 12, max: 15 }, boss2: { min: 9, max: 11 } },
+    attackSlots: { squad: 3, withElite: 2 }, // 同时处于进攻态的小怪数
+    redFrontR: 150,               // 红招者先被拉到镜头内 150px 再读条
+    hoverR: 180                   // 无名额者只在 180px 外绕圈
+  };
+
+  // —— 7. 数值（方案 §4，首版）——
+  const NUM = {
+    hp:  { trash: 3.5, elite: 2.2, boss: 1.7 },
+    dmg: { trash: 0.45, elite: 0.45, boss: 0.45 },   // 白招 / 普攻
+    red: {
+      pctMin: 0.22, pctMax: 0.38, pctCap: 0.40,      // 未应对按玩家最大气血
+      teleMin: 0.80,
+      guardDmgPct: 0.60, guardShaPct: 0.30           // 长按护硬接：吃六成 + 掉三成煞气
+    },
+    blue: { teleMin: 0.55 },
+    parry: {
+      wardCut: 0.18,        // 弹反蓝招：额外削罩（占当时罩的比例）
+      shaBack: 18,          // 沿用 parry JUICE.shaBack
+      vulnSec: 2.4          // 沿用 JUICE.vulnSec
+    },
+    dodge: {
+      strictSec: 0.30,      // 闪身无敌 0.30s 内吃住攻击 = 完美闪身（现有 DASH_IV）
+      shaBack: 12,
+      wardCut: 0.22,        // 看破削罩
+      vulnSec: 3.5,
+      backOff: 45,          // 绕后落点：敌人背后 45px
+      resetCdOnRed: 1       // 红招读条开始清零闪身 CD（每张红招一次）
+    },
+    black: {
+      dmgPct: 0.50,         // 硬接黑光：吃五成气血
+      guardShaPct: 0.60,    // 长按护硬接：煞气掉六成
+      guardDmgPct: 0.50
+    },
+    break: { stun: 1.2, vulnSec: 6, vulnMul: 1.35 },  // 破罩：沿用 WARD_SEC 6s / WARD_VULN 1.35
+    phase2: { at: 0.50, cdMul: 0.72 }
+  };
+
+  // —— 8. 纯函数 ——
+  function idxs(n) { const a = []; for (let i = 0; i < n; i++) a.push(i); return a; }
+
+  function fxOf(sk) { return (sk && sk.fx) || 'fan'; }
+  function kOf(sk) { return sk && sk.k != null ? sk.k : RULES.kDefault; }
+  function teleOf(sk) { return sk && sk.tele != null ? sk.tele : RULES.teleDefault; }
+
+  // 威胁分：只用来排序（谁最重谁当红 / 谁当蓝）
+  function threat(sk) {
+    const f = fxOf(sk), k = kOf(sk), t = teleOf(sk);
+    if (RULES.hardAux[f]) return -1;
+    if (RULES.ctrlFx[f]) return 0.2;
+    return k * (RULES.heavyFx[f] ? 1.2 : 1) + (t <= 0.4 ? 0.05 : 0);
+  }
+
+  // 自动判色（不含覆盖）
+  function autoColor(sk) {
+    const f = fxOf(sk), k = kOf(sk);
+    if (RULES.hardAux[f]) return 'white';
+    if (k >= RULES.redK || (RULES.heavyFx[f] && k >= RULES.heavyK)) return 'red';
+    if (k >= RULES.blueK || RULES.heavyFx[f] || RULES.ctrlFx[f]) return 'blue';
+    return 'white';
+  }
+
+  // 一张 kit 的着色：阈值 → 覆盖 → 保底（缺红补红、缺蓝补蓝）
+  function classify(skills) {
+    const n = skills.length;
+    const out = new Array(n);
+    for (let i = 0; i < n; i++) {
+      const nm = skills[i].n;
+      out[i] = OVERRIDE[nm] || autoColor(skills[i]);
+    }
+    const t = skills.map(threat);
+    const cand = idxs(n).filter(i => t[i] > 0).sort((a, b) => t[b] - t[a]);
+    if (!out.some(c => c === 'red') && cand.length) {
+      out[cand.find(i => out[i] !== 'white') || cand[0]] = 'red';
+    }
+    if (!out.some(c => c === 'blue')) {
+      const nx = cand.find(i => out[i] === 'white');
+      if (nx != null) out[nx] = 'blue';
+    }
+    return out;
+  }
+
+  // 黑光：有 ≥2 条红时，k 最大（并列取前摇短）的那条升黑；黑与红不能是同一招
+  // 手工表优先；手工指定若会把红清空则退回自动
+  function pickBlack(skills, colors, name) {
+    const reds = idxs(skills.length).filter(i => colors[i] === 'red');
+    const want = name && BLACK[name];
+    if (want) {
+      const wi = skills.findIndex(s => s.n === want);
+      if (wi >= 0 && reds.length >= 2 && colors[wi] === 'red') return wi;
+    }
+    if (reds.length < 2) return -1;
+    reds.sort((a, b) => (kOf(skills[b]) - kOf(skills[a])) || (teleOf(skills[a]) - teleOf(skills[b])));
+    return reds[0];
+  }
+
+  // 连段模板：每张模板 = lead（白招 0~2 条）+ coda（红 / 蓝末段）
+  function buildTemplates(skills, colors, level) {
+    const cfg = level === 'elite' ? SEQ.elite : SEQ.boss;
+    const whites = [], reds = [], blues = [];
+    for (let i = 0; i < skills.length; i++) {
+      const f = fxOf(skills[i]);
+      if (colors[i] === 'red') reds.push(i);
+      else if (colors[i] === 'blue') blues.push(i);
+      else if (colors[i] === 'white' && !RULES.hardAux[f] && !RULES.ctrlFx[f]) whites.push(i);
+    }
+    const codas = reds.concat(blues);
+    if (!codas.length) return [];
+    const tpls = [];
+    const n = Math.min(codas.length, cfg.max);
+    for (let k = 0; k < n; k++) {
+      const coda = codas[k];
+      const lead = [];
+      if (whites.length) {
+        lead.push(whites[k % whites.length]);
+        if (whites.length > 1 && cfg.leadMax > 1) lead.push(whites[(k + 1) % whites.length]);
+      }
+      tpls.push({
+        id: 'ABCD'.charAt(k),
+        lead: lead,
+        coda: coda,
+        color: colors[coda],
+        cd: colors[coda] === 'red' ? cfg.cdRed : cfg.cdBlue
+      });
+    }
+    return tpls;
+  }
+
+  // 二阶段换牌（血量 50%）：第一条白 → 蓝，第一条蓝 → 红，黑入池
+  function phase2Plan(skills, colors, blackIdx) {
+    let w = -1, b = -1;
+    for (let i = 0; i < skills.length; i++) {
+      const f = fxOf(skills[i]);
+      if (w < 0 && colors[i] === 'white' && !RULES.hardAux[f] && !RULES.ctrlFx[f]) w = i;
+      if (b < 0 && colors[i] === 'blue') b = i;
+    }
+    return { at: NUM.phase2.at, whiteToBlue: w >= 0 ? [w] : [], blueToRed: b >= 0 ? [b] : [], black: blackIdx };
+  }
+
+  // —— 9. 表查找（与 game.js 的 namedKitOf / eliteKitOf 同口径）——
+  function namedKitOf(name) {
+    if (!name) return null;
+    const a = window.BOSS_KITS || {}, b = window.BOSS_KIT_MORE || {};
+    if (a[name]) return { kit: a[name], source: 'named', key: name };
+    if (b[name]) return { kit: b[name], source: 'more', key: name };
+    for (const k in b) {
+      if (name.indexOf(k) === 0 || k.indexOf(name) === 0) return { kit: b[k], source: 'more', key: k };
+    }
+    for (const k in a) {
+      if (name.indexOf(k) === 0 || k.indexOf(name) === 0) return { kit: a[k], source: 'named', key: k };
+    }
+    return null;
+  }
+
+  function eliteKitOf(name) {
+    const named = (window.ELITE_NAMED || {})[name];
+    if (named && named.skills) return { kit: named, source: 'eliteNamed', key: name };
+    const fams = window.ELITE_KITS || {};
+    const rules = window.ELITE_FAMILY_RULES || [];
+    for (let i = 0; i < rules.length; i++) {
+      if (rules[i][0].test(name || '') && fams[rules[i][1]]) return { kit: fams[rules[i][1]], source: 'eliteFam', key: rules[i][1] };
+    }
+    return fams.guard ? { kit: fams.guard, source: 'eliteFam', key: 'guard' } : null;
+  }
+
+  function analyze(kit, level, name) {
+    const skills = (kit && kit.skills) || [];
+    if (!skills.length) return null;
+    const colors = classify(skills);
+    const blackIdx = pickBlack(skills, colors, name);
+    if (blackIdx >= 0) colors[blackIdx] = 'black';
+    const templates = buildTemplates(skills, colors, level);
+    return {
+      level: level,
+      colors: colors,
+      black: blackIdx,
+      templates: templates,
+      p2: phase2Plan(skills, colors.slice(), blackIdx),
+      red: idxs(skills.length).filter(i => colors[i] === 'red'),
+      blue: idxs(skills.length).filter(i => colors[i] === 'blue'),
+      white: idxs(skills.length).filter(i => colors[i] === 'white')
+    };
+  }
+
+  const cache = {};
+  function marksFor(name, kind) {
+    const ck = 'b:' + name + '|' + (kind || '');
+    if (cache[ck]) return cache[ck];
+    let r = namedKitOf(name);
+    if (!r || !r.kit || !r.kit.skills) {
+      const kk = (window.BOSS_KIT_KIND || {})[kind || 'mo'] || null;
+      r = kk ? { kit: kk, source: 'kind', key: kind || 'mo' } : null;
+    }
+    if (!r) { cache[ck] = null; return null; }
+    const a = analyze(r.kit, 'boss', name);
+    const out = a ? Object.assign({ source: r.source, key: r.key, kit: r.kit }, a) : null;
+    cache[ck] = out;
+    return out;
+  }
+
+  function eliteMarks(name) {
+    const ck = 'e:' + (name || '');
+    if (cache[ck]) return cache[ck];
+    const r = eliteKitOf(name);
+    if (!r) { cache[ck] = null; return null; }
+    const a = analyze(r.kit, 'elite', name);
+    const out = a ? Object.assign({ source: r.source, key: r.key, kit: r.kit }, a) : null;
+    cache[ck] = out;
+    return out;
+  }
+
+  function trashColor(type) {
+    return TRASH_RED[type] ? 'red' : 'white';
+  }
+
+  // —— 10. 自检 ——
+  // 白名单：只有 1 条伤害招 + 1 条辅助招的小 Boss（精英）天生凑不出蓝，按设计放行
+  // 头狼 / 金光上人的护法 / 化形妖 / 灵猿 / 魔道执事 / 陆夫人：各 1 条伤害招 + 1 条 summon/heal/blink
+  const NO_BLUE_OK = { '灵猿': 1, '陆夫人': 1, '魔道执事': 1, '头狼': 1, '金光上人的护法': 1, '化形妖': 1 };
+
+  function audit() {
+    const out = { kits: 0, colors: { white: 0, blue: 0, red: 0, black: 0 }, noRed: [], noBlue: [], blacks: [], tmplBad: [], violations: [] };
+    const bags = [
+      ['boss', window.BOSS_KITS || {}],
+      ['boss', window.BOSS_KIT_MORE || {}],
+      ['boss', window.BOSS_KIT_KIND || {}],
+      ['elite', window.ELITE_KITS || {}],
+      ['elite', window.ELITE_NAMED || {}]
+    ];
+    for (const [level, bag] of bags) {
+      for (const key in bag) {
+        const skills = bag[key].skills || [];
+        if (!skills.length) continue;
+        out.kits++;
+        const a = analyze(bag[key], level, key);
+        a.colors.forEach(c => out.colors[c]++);
+        if (!a.red.length) out.noRed.push(key);
+        if (!a.blue.length) out.noBlue.push(key);
+        if (a.black >= 0) out.blacks.push(key + ':' + skills[a.black].n);
+        if (!a.templates.length) out.tmplBad.push(key + ':no-template');
+        for (const t of a.templates) {
+          const codaColor = t.color;
+          if (codaColor !== 'red' && codaColor !== 'blue') out.tmplBad.push(key + ':' + t.id + ':coda=' + codaColor);
+          for (const li of t.lead) if (a.colors[li] !== 'white') out.tmplBad.push(key + ':' + t.id + ':lead=' + a.colors[li]);
+        }
+      }
+    }
+    for (const k of out.noRed) out.violations.push('no-red:' + k);
+    for (const k of out.noBlue) if (!NO_BLUE_OK[k]) out.violations.push('no-blue:' + k);
+    for (const k of out.tmplBad) out.violations.push('tmpl:' + k);
+    return Object.assign(out, { ok: out.violations.length === 0 });
+  }
+
+  return {
+    VERSION: VERSION,
+    COLORS: COLORS,
+    RULES: RULES,
+    OVERRIDE: OVERRIDE,
+    BLACK: BLACK,
+    TRASH_RED: TRASH_RED,
+    SEQ: SEQ,
+    TOKENS: TOKENS,
+    NUM: NUM,
+    // 纯函数
+    threat: threat,
+    autoColor: autoColor,
+    classify: classify,
+    buildTemplates: buildTemplates,
+    // 对外
+    marksFor: marksFor,
+    eliteMarks: eliteMarks,
+    trashColor: trashColor,
+    audit: audit
+  };
+})();
