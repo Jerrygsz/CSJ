@@ -1,4 +1,4 @@
-// 对决节奏回归闸门（第129轮 P1 + 第130轮 P2 小怪红招 · ?duel=1 灰度）
+// 对决节奏回归闸门（第129轮 P1 + 第130轮 P2 小怪红招 + 第131轮 P2余下/P3 · ?duel=1 灰度）
 //
 // 验的东西（与 js/duel.js 数据层配套的 runtime 接线）：
 //   招生：Boss / 精英 / 同场强敌生成时挂上四色标记（b.duel.colors 与 kit.skills 同下标）；红牌小怪挂 e.duelRed
@@ -7,7 +7,10 @@
 //         闪身无敌帧（0.30s）内吃住 = 看破（免伤 + 破绽 3.5s + 削罩 22% + 回煞 12）
 //   P2：TRASH_RED 名单里的 10 个前摇兵种（cast / dash / charge）读条 0.86s 后落地红招
 //       （红弹 26% / 红突进 28% / 红冲撞 30% 气血）；红令牌全场同时只允许 1 个红 / 黑读条 + 全局间隔 3.2–5.0s；
-//       白牌小怪与不带 ?duel=1 的旧节奏零影响
+//   P2 余下：连段模板（lead 白 → coda 蓝 / 红，一套一套打）、黑光不排队独立起手、
+//       二阶段换牌（第一条白→蓝 / 第一条蓝→红）、弹反蓝削罩 18%、出蓝扣罩 4% / 出黑扣罩 10%、
+//       进攻名额（纯小怪 3 / 有精英或 Boss 2；无名额只在 180px 外圈游走）
+//   P3：白招自动侧身（只认白；红 / 蓝 / 黑永不自动；纯走路不给无敌帧 / 不占闪身 CD；有输入立刻让位）
 //   守门：不带 ?duel=1 时全部关掉，旧节奏与在册 43 闸零影响（对照组实机验证）
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -44,16 +47,35 @@ ok(/if \(duelOn\(\) && duelDanger\(duelHitColor\(skLike, src\)\)\) return null;/
 ok(/duelDanger\(_dcol\) && \(G\.time - \(G\.dashAt == null \? -99 : G\.dashAt\)\) <= DASH_IV \+ 0\.02/.test(game) && /function duelKanpo\(src\)/.test(game),
   'hitPlayer：闪身无敌帧内吃住红 / 黑招 → 看破（duelKanpo）');
 ok(/duelDanger\(_dcol\) && G\.parry && G\.parry\.state === 'hold'/.test(game) && /N\.red\.guardDmgPct/.test(game), 'hitPlayer：长按护硬接红招六成、黑招五成并掉煞气');
+const ueFn = (game.match(/function updateEnemies\(dt\)\s*\{[\s\S]*?\n  \}\n/) || [''])[0];
 const ukFn = (game.match(/function updateBossKit\(b, kit, dt\)\s*\{[\s\S]*?\n  \}\n/) || [''])[0];
-ok(/if \(_dred\) tele = Math\.max\(tele, window\.DUEL\.NUM\.red\.teleMin\);/.test(ukFn), 'updateBossKit：红 / 黑招前摇底线 0.8s');
-ok(/if \(_dred\) \{[\s\S]*?G\.dashCd = 0;/.test(ukFn), 'updateBossKit：红招读条清零闪身 CD 一次');
-ok(/const _tcol = _dred \? \(_dcol === 'black' \? '#b878ff' : '#ff3524'\) : '#ff7a52';/.test(ukFn), 'updateBossKit：红圈 / 紫黑圈颜色区别于普通橙色预警');
+const sbFn = (game.match(/function duelSeqBegin\(b, st, idx\)\s*\{[\s\S]*?\n  \}\n/) || [''])[0];
+const suFn = (game.match(/function duelBossKitUpdate\(b, kit, dt\)\s*\{[\s\S]*?\n  \}\n/) || [''])[0];
+ok(/_duelSeq = duelOn\(\) && b\.duel/.test(ukFn) && /if \(_duelSeq\) \{ duelBossKitUpdate\(b, kit, dt\); return; \}/.test(ukFn) && /if \(_duelSeq\) duelSeqAdvance\(b\);/.test(ukFn),
+  'P2 余下：updateBossKit 在对决模式切到连段模板状态机（非对决保留旧随机冷却路径）');
+ok(/if \(_dred\) tele = Math\.max\(tele, N\.red\.teleMin\);/.test(sbFn) && /else if \(_dblue\) tele = Math\.max\(tele, N\.blue\.teleMin\);/.test(sbFn),
+  'P2 余下：红 / 黑招前摇底线 0.8s、蓝招底线 0.55s（duelSeqBegin）');
+ok(/if \(_dred\) \{[\s\S]*?G\.dashCd = 0;/.test(sbFn) && /const _tcol = _dred \? \(_dcol === 'black' \? '#b878ff' : '#ff3524'\) : \(_dblue \? '#5ea8ff' : '#ff7a52'\);/.test(sbFn),
+  'P2 余下：红 / 黑读条清零闪身 CD；红圈 / 紫黑圈 / 蓝圈三色区分');
+ok(/if \(_dred && duelRedBlocked\(\)\) \{ st\.t = 0\.2; return false; \}/.test(sbFn) && /if \(t\.color === 'red' && duelRedBlocked\(\)\) continue;/.test(suFn),
+  'P2 余下：红令牌既压红尾套选择，也在末段起手前再验一次（不被别的红招抢令牌）');
+ok(/st\.steps = \(pick\.lead \|\| \[\]\)\.concat\(\[pick\.coda\]\);/.test(suFn) && /st\.blackCd = U\.rand\(SQ\.blackCd\.min, SQ\.blackCd\.max\)/.test(suFn),
+  'P2 余下：连段模板 = lead + coda；黑光不排队独立起手（blackCd 独立计时）');
+ok(/const _p2 = !!\(b\.phase2 && b\.duel\._p2\);/.test(suFn) && /function duelColorsOf\(b\)/.test(game) && /phase2Marks\(out, skills\)/.test(fs.readFileSync(join(root, 'js/duel.js'), 'utf8')),
+  'P2 余下：二阶段换牌（b.phase2 → b.duel._p2 的颜色与模板）');
+ok(/duelWardCut\(pr\.src, _N\.parry\.wardCut, _N\.break\.stun\)/.test(game) && /_col === 'black' \? _N\.black\.wardCost : _N\.blue\.wardCost/.test(game),
+  'P2 余下：弹反蓝招削罩 18%；敌人出蓝 / 黑自扣罩 4% / 10%');
+ok(/function duelAssignSlots\(\)/.test(game) && /const _duelSlots = duelAssignSlots\(\);/.test(ueFn) && /if \(_duelSlots && !e\._slot\) \{/.test(ueFn),
+  'P2 余下：进攻名额（duelAssignSlots）+ 无名额小怪只在 180px 外圈游走');
+ok(/function duelWhiteThreats\(p\)/.test(game) && /function duelSideStep\(p, dt, idleInput\)/.test(game) && /const _sd = duelSideStep\(p, dt, dx === 0 && dy === 0\);/.test(game),
+  'P3：白招自动侧身（duelWhiteThreats 只认白 + duelSideStep 接管无输入时的一小步）');
+ok(/if \(b\.dcol && b\.dcol !== 'white'\) continue;/.test(game) && /_sideMul > 0 \? _sideMul : 1/.test(game),
+  'P3：非白弹幕不进自动侧身列表；侧身是纯移动（不改闪身 / 无敌帧）');
 ok(/if \(duelOn\(\) && _col\) \{[\s\S]*?b2\.dcol = _col;/.test(game), 'castBossSkill：红 / 黑招新生的弹幕 / 地面招式 / 持续区打 dcol 标签');
 ok(/id="duelDodge"/.test(html) && /id="duelRedEdge"/.test(html), 'index.html：含「闪」圈按钮与屏边泛红层');
 ok(/\.duel-dodge\.on \{ display: flex;/.test(css) && /#duelRedEdge\.on \{ opacity: 1;/.test(css), 'style.css：闪圈 / 屏边泛红只在 .on 时出现');
 ok(/<script src="js\/duel\.js\?v=/.test(html), 'index.html：duel.js 走版本号缓存（?v=）');
 
-const ueFn = (game.match(/function updateEnemies\(dt\)\s*\{[\s\S]*?\n  \}\n/) || [''])[0];
 ok(/function duelTrashRedStart\(e\)/.test(game) && /function duelRedBlocked\(\) \{ return !!duelRedTell\(\) \|\| \(G\._duelTrashGapAt \|\| 0\) > G\.time; \}/.test(game),
   'P2：小怪红招起手走 duelTrashRedStart + 红令牌 duelRedBlocked（红圈或全局间隔）');
 ok(/window\.DUEL\.trashColor\(type\) === 'red'/.test(game) && /e\.duelRed = true; e\.redPhase = ''; e\.redKind = _at;/.test(game),
@@ -62,11 +84,13 @@ ok(/if \(e\.duelRed && e\.redPhase\) \{/.test(ueFn) && /if \(e\.duelRed && !e\.k
   'P2：updateEnemies 接入红招状态机 / 冷却起手 / 红牌 cast 小怪不再打白弹');
 ok(/if \(!e\._redHit\) \{/.test(ueFn) && /hitPlayer\(e\._dashDmg \|\| e\.dmg, \{ n: \(e\.art && e\.art\.n\) \|\| '', dcol: 'red' \}, e\);/.test(ueFn),
   'P2：红突进 / 红冲撞单次命中（_redHit 防同一次冲刺连击）并带 dcol=red');
-ok(/if \(_dred && duelRedBlocked\(\)\) continue;/.test(game), 'P2：Boss / 精英红招也受红令牌约束（不与小怪红招叠红）');
+ok(/duelRedBlocked\(\)/.test(sbFn) && /duelRedBlocked\(\)/.test(suFn) && /if \(_dred && duelRedBlocked\(\)\) \{ st\.t = 0\.2; return false; \}/.test(sbFn),
+  'P2：Boss / 精英红招也受红令牌约束（不与小怪红招叠红）');
 ok(/bb\.dcol === 'red' \|\| bb\.dcol === 'black'/.test(game) && /if \(e\.duelRed && e\.redPhase === 'wind'\) \{/.test(game),
   'P2：红招弹体呼吸红晕 + 红牌小怪读条脚下红环');
-ok(/const VERSION = 'duel-20261229B';/.test(fs.readFileSync(join(root, 'js/duel.js'), 'utf8')) && /const TRASH = \{/.test(fs.readFileSync(join(root, 'js/duel.js'), 'utf8')),
-  'js/duel.js：VERSION = duel-20261229B，含 TRASH 小怪红招参数');
+const duelSrc = fs.readFileSync(join(root, 'js/duel.js'), 'utf8');
+ok(/const VERSION = 'duel-20261229C';/.test(duelSrc) && /const TRASH = \{/.test(duelSrc) && /const AUTO = \{/.test(duelSrc) && /phase2Marks: phase2Marks/.test(duelSrc),
+  'js/duel.js：VERSION = duel-20261229C，含 TRASH 小怪红招 / AUTO 自动侧身 / phase2Marks 换牌参数');
 
 console.log('\n== 真实页面 · ?duel=1 ==');
 const browser = await chromium.launch({ channel: 'chrome' });
@@ -106,11 +130,11 @@ const A = await page.evaluate(() => {
     out.elite = el ? { name: el.name, has: !!el.duel, len: el.duel ? el.duel.colors.length : 0, kitLen: el.kit.skills.length } : null;
   } catch (e) { out.elite = { err: String(e && e.message || e) }; }
 
-  // 3) 红招读条表现
+  // 3) 红招读条表现（P2 余下：连段模式下用 duelSeq 强制起这一段）
   p = setup();
   G.dashCd = 1.5; G.tells.length = 0; G.texts.length = 0;
   const sk0 = G.boss.kit.skills, ri = G.boss.duel.red[0];
-  G.boss.kit.skills.forEach((s, i) => { G.boss.cds[i] = i === ri ? 0 : 99; });
+  F.duelSeq([ri]);
   G.boss.pending = null;
   F.tickFrames(1, 0.01);
   out.tell = {
@@ -201,7 +225,7 @@ const B = await page.evaluate(() => {
   setup();
   {
     const b = G.boss, p = G.player;
-    b.kit.skills.forEach((s, i) => { b.cds[i] = i === b.duel.red[0] ? 0 : 99; });
+    F.duelSeq([b.duel.red[0]]);
     b.pending = null; b.ward = b.wardMax;
     G.parry.state = 'arming'; G.parry.pressT = G.time; G.parry.cd = 0; p.iv = 0;
     G.hazards.length = 0;
@@ -308,13 +332,13 @@ const T = await page.evaluate(() => {
     G.ebullets.length = 0;
     F.boss(); if (G.boss) { G.boss.spd = 0; G.boss.hp = G.boss.maxhp = 1e9; }
     const b = G.boss, ri = b && b.duel ? b.duel.red[0] : -1;
-    if (b && ri >= 0) { b.kit.skills.forEach((s, i) => { b.cds[i] = i === ri ? 0 : 99; }); b.pending = null; }
+    if (b && ri >= 0) { F.duelSeq([ri]); b.pending = null; }
     F.tickFrames(1, 0.01);
     const during = b ? (b.pending ? b.pending.sk.n : null) : 'no-boss';
     F.tickFrames(95, 0.01);                         // 小怪读条走完并落地
     const gapLeft = Math.max(0, G._duelTrashGapAt - G.time);
     const midBoss = b ? (b.pending ? b.pending.sk.n : null) : 'no-boss';
-    F.tickFrames(Math.ceil(gapLeft * 100) + 6, 0.01); // 等全局间隔过去
+    F.tickFrames(Math.ceil(gapLeft * 100) + 26, 0.01); // 等全局间隔过去（连段重试节拍 0.2s，多给几帧）
     const after = b ? (b.pending ? b.pending.sk.n : null) : 'no-boss';
     out.token = { both, during, midBoss, after, windKind: windE.art.n, err: F.lastError().err };
   }
@@ -411,8 +435,8 @@ const T = await page.evaluate(() => {
   return out;
 });
 
-ok(T.cfg && T.cfg.version === 'duel-20261229B' && T.cfg.tele >= 0.8 && T.cfg.teleMin >= 0.8 && T.cfg.pct.cast > 0.2 && T.cfg.gap.min >= 3,
-  'P2：DUEL.TRASH 参数就位（duel-20261229B / 读条 0.86s / 红伤 26–30% / 全局间隔 3.2–5.0s）', T.cfg);
+ok(T.cfg && T.cfg.version === 'duel-20261229C' && T.cfg.tele >= 0.8 && T.cfg.teleMin >= 0.8 && T.cfg.pct.cast > 0.2 && T.cfg.gap.min >= 3,
+  'P2：DUEL.TRASH 参数就位（duel-20261229C / 读条 0.86s / 红伤 26–30% / 全局间隔 3.2–5.0s）', T.cfg);
 ok(T.cast.mark.has && T.cast.mark.kind === 'cast' && T.cast.mark.redT >= 4 && T.cast.mark.redT <= 9,
   'P2 招生：cast 红牌小怪（kui2 灵光炮）出生即带红牌 + 首招延迟 4.5–8.5s', T.cast.mark);
 ok(T.cast.wind.phase === 'wind' && near(T.cast.wind.wind, 0.86, 0.03) && T.cast.wind.tellN === 1 && T.cast.wind.col === 'red' &&
@@ -449,6 +473,266 @@ ok(T.gap.gapT >= 3.0 && T.gap.gapT <= 5.05 && T.gap.during === '' && T.gap.befor
 
 ok(pageErrs.length === 0, '?duel=1 页面零未捕获异常', pageErrs.slice(0, 2));
 ok((await page.evaluate(() => window.__FR.lastError().err)) === '', '?duel=1 主循环 lastErr 为空');
+
+// ================= P2 余下 + P3（?duel=1）=================
+await page.goto('file://' + join(root, 'index.html') + '?test=1&duel=1&duelgate=3');
+await page.waitForFunction(() => !!window.__FR && !!window.DUEL, null, { timeout: 15000 });
+const M = await page.evaluate(() => {
+  const F = window.__FR, G = F.G, out = {};
+  function setupBoss() {
+    F.clearProgress(); F.setLevel(40); F.unlockAll(); F.muteStory(true); F.setGod(false);
+    if (F.setWeather) F.setWeather(null);
+    F.enterMap('mishi', 'easy');
+    for (let i = 0; i < 40 && G.state === 'dialog'; i++) F.skipStory();
+    if (F.setWeather) F.setWeather(null);
+    if (F.setSpawn) F.setSpawn(false);
+    G.enemies.length = 0; G.ebullets.length = 0; G.hazards.length = 0; G.tells.length = 0; G.zones.length = 0;
+    G.boss = null; G.bossSpawned = false; G.bossActive = false; G.bossWarned = true;
+    F.boss();
+    const pl = G.player; pl.maxhp = 100000; pl.hp = 100000; pl.iv = 0;
+    if (G.boss) { G.boss.spd = 0; G.boss.hp = G.boss.maxhp = 1e9; }
+    G.parry.state = 'idle'; G.parry.cd = 0; G.hitStop = 0;
+    return pl;
+  }
+  function arena() {
+    F.clearProgress(); F.setLevel(40); F.unlockAll(); F.muteStory(true); F.setGod(false);
+    if (F.setWeather) F.setWeather(null);
+    F.enterMap('mishi', 'easy');
+    for (let i = 0; i < 40 && G.state === 'dialog'; i++) F.skipStory();
+    if (F.setWeather) F.setWeather(null);
+    if (F.setSpawn) F.setSpawn(false);
+    G.enemies.length = 0; G.ebullets.length = 0; G.hazards.length = 0; G.tells.length = 0; G.zones.length = 0;
+    G.boss = null; G.bossSpawned = true; G.bossActive = false; G.bossWarned = true;
+    const pl = G.player; pl.maxhp = 100000; pl.hp = 100000; pl.iv = 0; pl.rootT = 0; pl.slowT = 0;
+    G.parry.state = 'idle'; G.parry.cd = 0; G.hitStop = 0; G.dashCd = 0; G.dashAt = -99; G._duelTrashGapAt = 0;
+    pl._sideT = 0; pl._sideDir = null; pl._sideReadyAt = 0; pl._sideEvalAt = 0;
+    return pl;
+  }
+  const DM = window.DUEL;
+  out.cfg = { v: DM.VERSION, auto: DM.AUTO ? DM.AUTO.dodge : null, blue: DM.NUM.blue, black: DM.NUM.black,
+    slots: DM.TOKENS.attackSlots, hoverR: DM.TOKENS.hoverR, stepGap: DM.SEQ.stepGap, blackCd: DM.SEQ.blackCd, parryCut: DM.NUM.parry.wardCut };
+
+  // C1：连段模板 lead → coda（白 → 红）
+  setupBoss();
+  {
+    const b = G.boss, sk = b.kit.skills, dm = b.duel;
+    const t0 = dm.templates[0];
+    const steps = (t0.lead || []).concat([t0.coda]);
+    F.duelSeq(steps);
+    F.tickFrames(1, 0.01);
+    const p1 = b.pending ? { n: b.pending.sk.n, tele: +b.pending.t.toFixed(2), col: dm.colors[sk.indexOf(b.pending.sk)] } : null;
+    F.tickFrames(Math.ceil((p1 ? p1.tele : 0) * 100) + 2, 0.01);
+    const mid = { i: b._seq.i, pending: b.pending ? b.pending.sk.n : null, t: +b._seq.t.toFixed(2), cast: G.hazards.length + G.ebullets.length + G.zones.length };
+    // 逐帧等 coda 前摇亮起：起手那一帧就读 pending.t（不被后续帧扣减），能按 0.80s 原值断言
+    for (let _n = 0, _lim = Math.ceil((mid.t + 0.03) * 100) + 6; _n < _lim && !b.pending; _n++) F.tickFrames(1, 0.01);
+    const c = b.pending;
+    const tell = G.tells[G.tells.length - 1] || {};
+    const p2 = c ? { n: c.sk.n, tele: +c.t.toFixed(2), tellCol: tell.col || '', tellColor: tell.color || '' } : null;
+    const tele2 = c ? c.t : 0;
+    F.tickFrames(Math.ceil((tele2 + 0.04) * 100), 0.01);
+    out.combo = { tpl: t0.id, tplColor: t0.color, steps, want1: sk[steps[0]].n, want2: sk[steps[steps.length - 1]].n, p1, mid, p2,
+      done: { seq: F.duel().boss.seq, pending: b.pending ? b.pending.sk.n : null, hazards: G.hazards.map(h => h.kind + ':' + (h.dcol || '')),
+        cd: +b._seq.cd.toFixed(2), err: F.lastError().err } };
+  }
+
+  // C2：自然选套（来自模板；红令牌被占时跳过红尾套）
+  setupBoss();
+  {
+    const b = G.boss;
+    F.duelSeq(null);
+    const st = b._seq;
+    st.cd = 0; st.blackCd = 999; st.lastId = ''; st.steps = []; st.i = 0; st.t = 0; st.wind = false;
+    F.tickFrames(2, 0.01);
+    const cols = b.duel.colors;
+    const st1 = (st.steps || []).slice();
+    const n1 = { id: st.id, steps: st1, i: st.i, codaCol: st1.length ? cols[st1[st1.length - 1]] : '',
+      leadWhite: st1.slice(0, -1).every(i => cols[i] === 'white') };
+    G.tells.push({ x: b.x, y: b.y, r: 60, t: 5, dur: 5, color: '#ff3524', col: 'red', duelName: '测试红招' });
+    st.cd = 0; st.lastId = ''; st.steps = []; st.i = 0; st.t = 0; st.wind = false;
+    b.pending = null;
+    F.tickFrames(2, 0.01);
+    const st2 = (st.steps || []).slice();
+    const n2 = { id: st.id, steps: st2, i: st.i, codaCol: st2.length ? cols[st2[st2.length - 1]] : '', leadWhite: st2.slice(0, -1).every(i => cols[i] === 'white') };
+    out.natural = { n1, n2, blockedName: (G.tells.find(t => t.col === 'red') || {}).duelName || '', err: F.lastError().err };
+  }
+
+  // C3：二阶段换牌（截断进行中的连段；原本的蓝招变红：前摇 0.8 + 红圈）
+  setupBoss();
+  {
+    const b = G.boss, sk = b.kit.skills;
+    const bi = b.duel.blue[0];
+    F.duelSeq([bi]); F.tickFrames(1, 0.01);
+    const before = { n: sk[bi].n, tele: b.pending ? +b.pending.t.toFixed(2) : -1, tellCol: (G.tells[G.tells.length - 1] || {}).col || '', col: b.duel.colors[bi] };
+    setupBoss();
+    const b2 = G.boss;
+    const tpl = b2.duel.templates[0];
+    const cs = (tpl.lead || []).concat([tpl.coda]);
+    F.duelSeq(cs); F.tickFrames(1, 0.01);
+    const hadPending = !!b2.pending;
+    const p2plan = b2.duel.p2;
+    F.phase2(); b2.phaseT = 0; G.hitStop = 0;
+    F.tickFrames(1, 0.01);
+    const cut = { hadPending, stepsAfter: (b2._seq.steps || []).length, p2: F.duel().boss.p2 };
+    F.duelSeq([bi]); b2.pending = null; b2.stunT = 0; G.tells.length = 0; G.hitStop = 0;
+    F.tickFrames(1, 0.01);
+    const tell2 = G.tells[G.tells.length - 1] || {};
+    const after = { n: b2.pending ? b2.pending.sk.n : null, tele: b2.pending ? +b2.pending.t.toFixed(2) : -1, tellCol: tell2.col || '', tellColor: tell2.color || '',
+      eff: F.duel().boss.eff.slice(), p2c: F.duel().boss.p2Colors.slice(), c1: b2.duel.colors.slice(), p2: F.duel().boss.p2 };
+    const exp = b2.duel.colors.slice();
+    for (const i of p2plan.whiteToBlue) if (exp[i] === 'white') exp[i] = 'blue';
+    for (const i of p2plan.blueToRed) if (exp[i] === 'blue') exp[i] = 'red';
+    after.mapOk = exp.join(',') === after.p2c.join(',');
+    out.swap = { bi, before, cut, after, p2plan, err: F.lastError().err };
+  }
+
+  // C4：弹反蓝招额外削罩 18%
+  setupBoss();
+  {
+    const b = G.boss; b.ward = b.wardMax; G.texts.length = 0;
+    const r = F.duelHitTest(300, 'blue', 'tap');
+    out.blueParry = { parried: r.parried, taken: r.taken, ward: r.ward, want: +(b.wardMax * 0.82).toFixed(1), max: +b.wardMax.toFixed(1),
+      texts: G.texts.map(t => t.text || '').join('|') };
+  }
+
+  // C5：出蓝扣罩 4%（蓝圈 + 「重招」）/ 黑光独立起手（紫黑圈）扣罩 10%
+  // 读条期间主角普攻会按 damageEnemy 正常规则削罩；这里把 Boss 挪到射程外并逐帧清主角弹幕，只量「出招自扣」
+  setupBoss();
+  {
+    const b = G.boss, sk = b.kit.skills, pl = G.player;
+    const bi = b.duel.blue.find(i => sk[i].fx === 'fan') != null ? b.duel.blue.find(i => sk[i].fx === 'fan') : b.duel.blue[0];
+    b.ward = b.wardMax; G.tells.length = 0; G.texts.length = 0; G.ebullets.length = 0; G.hazards.length = 0; G.zones.length = 0;
+    b.x = pl.x + 2600; b.y = pl.y; G.bullets.length = 0;
+    F.duelSeq([bi]); F.tickFrames(1, 0.01);
+    const tell = G.tells[G.tells.length - 1] || {};
+    const blueWind = { n: sk[bi].n, tele: b.pending ? +b.pending.t.toFixed(2) : -1, tellCol: tell.col || '', tellColor: tell.color || '', texts: G.texts.map(t => t.text || '').join('|') };
+    for (let k = 0, n = Math.ceil((blueWind.tele + 0.04) * 100); k < n; k++) { F.tickFrames(1, 0.01); G.bullets.length = 0; }
+    const blueCast = { wardFrac: +(b.ward / b.wardMax).toFixed(3) };
+    setupBoss();
+    const b2 = G.boss, blk = b2.duel.black, pl2 = G.player;
+    b2.ward = b2.wardMax; G.tells.length = 0; G.texts.length = 0;
+    b2.x = pl2.x + 2600; b2.y = pl2.y; G.bullets.length = 0;
+    F.duelSeq([blk]); F.tickFrames(1, 0.01);
+    const t2 = G.tells[G.tells.length - 1] || {};
+    const blackWind = { n: b2.pending ? b2.pending.sk.n : null, tele: b2.pending ? +b2.pending.t.toFixed(2) : -1, tellCol: t2.col || '', tellColor: t2.color || '' };
+    for (let k = 0, n = Math.ceil((blackWind.tele + 0.04) * 100); k < n; k++) { F.tickFrames(1, 0.01); G.bullets.length = 0; }
+    const blackCast = { wardFrac: +(b2.ward / b2.wardMax).toFixed(3) };
+    out.wardCost = { blueWind, blueCast, blackWind, blackCast, err: F.lastError().err };
+  }
+
+  // C6：进攻名额（纯小怪 3；有精英 2；无名额只在 180px 外圈游走）
+  {
+    const pl = arena();
+    for (let i = 0; i < 6; i++) F.spawnNear(Math.cos(i * 1.05) * 110, Math.sin(i * 1.05) * 110, 'wolf', false, 50);
+    for (let i = 0; i < 3; i++) F.spawnNear(Math.cos(i * 2.1) * 130, Math.sin(i * 2.1) * 130, 'kui2', false, 50);
+    for (const e of G.enemies) { e.maxhp = e.hp = 1e9; e.spd = 60; if (e.duelRed) e.redT = 99; }
+    F.tickFrames(1, 0.01);
+    const s1 = { n: G.enemies.length, slots: G.enemies.filter(e => e._slot).length,
+      redSlots: G.enemies.filter(e => e._slot && e.duelRed).length, whiteSlots: G.enemies.filter(e => e._slot && !e.duelRed).length };
+    F.tickFrames(150, 0.01);
+    const ds = G.enemies.map(e => ({ d: Math.round(Math.hypot(e.x - pl.x, e.y - pl.y)), slot: !!e._slot }));
+    const noSlot = ds.filter(x => !x.slot).map(x => x.d);
+    const whiteMin = noSlot.length ? Math.min.apply(null, noSlot) : -1;
+    F.elite(0);
+    F.tickFrames(1, 0.01);
+    const s2 = { slots: G.enemies.filter(e => e._slot).length, hasKit: G.enemies.some(e => e && e.kit) };
+    out.slots = { s1, whiteMin, s2, err: F.lastError().err };
+  }
+
+  // C7：白招自动侧身（只认白；纯走路不给无敌帧 / 不占闪身 CD；长按护让位）
+  function sideTest(mkBul) {
+    const pl = arena();
+    const x0 = pl.x, y0 = pl.y, dAt = G.dashAt;
+    G.ebullets.push(mkBul(pl));
+    F.tickFrames(60, 0.01);
+    return { moved: +Math.hypot(pl.x - x0, pl.y - y0).toFixed(1), dx: +(pl.x - x0).toFixed(1), dy: +(pl.y - y0).toFixed(1),
+      iv: +pl.iv.toFixed(2), dashAtSame: G.dashAt === dAt, dashCd: +G.dashCd.toFixed(2), readyAt: +(pl._sideReadyAt || 0).toFixed(2),
+      t: +G.time.toFixed(2), hp: Math.round(pl.hp), err: F.lastError().err };
+  }
+  out.sideW = sideTest(pl => ({ x: pl.x + 72, y: pl.y, vx: -110, vy: 0, r: 8, dmg: 1, life: 3 }));
+  out.sideR = sideTest(pl => ({ x: pl.x + 72, y: pl.y, vx: -110, vy: 0, r: 8, dmg: 1, life: 3, dcol: 'red' }));
+  out.sideB = sideTest(pl => ({ x: pl.x + 72, y: pl.y, vx: -110, vy: 0, r: 8, dmg: 1, life: 3, dcol: 'blue' }));
+  {
+    const pl = arena(); G.parry.state = 'hold'; G.parry.holdT = 0;
+    const x0 = pl.x, y0 = pl.y;
+    G.ebullets.push({ x: pl.x + 72, y: pl.y, vx: -110, vy: 0, r: 8, dmg: 0, life: 3 });
+    F.tickFrames(40, 0.01);
+    out.sideHold = { moved: +Math.hypot(pl.x - x0, pl.y - y0).toFixed(1) };
+  }
+  return out;
+});
+
+ok(M.cfg.v === 'duel-20261229C' && M.cfg.auto && M.cfg.auto.dist >= 46 && M.cfg.auto.dist <= 60 && M.cfg.auto.cd >= 1.3 && M.cfg.slots.squad === 3 && M.cfg.slots.withElite === 2 && M.cfg.hoverR >= 170,
+  'P2 余下 / P3 参数就位（duel-20261229C：侧身 52px / CD 1.4s / 名额 3–2 / 外圈 180px）', M.cfg);
+ok(M.combo && M.combo.p1 && M.combo.p1.n === M.combo.want1 && M.combo.p1.col === 'white',
+  '连段模板：第一段是 lead 白招（按前摇起手）', M.combo && M.combo.p1);
+ok(M.combo && M.combo.mid.i === 1 && M.combo.mid.pending === null && M.combo.mid.t > 0.1 && M.combo.mid.t <= 0.5,
+  '连段模板：lead 落地后进段间停顿（stepGap 0.32–0.50s），不立刻接末段', M.combo && M.combo.mid);
+ok(M.combo && M.combo.p2 && M.combo.p2.n === M.combo.want2 && M.combo.p2.tellCol === 'red' && M.combo.p2.tellColor === '#ff3524' && M.combo.p2.tele >= 0.78,
+  '连段模板：停顿过后起 coda 红招（红圈 + 前摇 ≥0.8s）', M.combo && M.combo.p2);
+ok(M.combo && M.combo.done.seq.steps.length === 0 && M.combo.done.pending === null && M.combo.done.hazards.indexOf('palm:red') >= 0 &&
+   M.combo.done.cd > 1.4 && M.combo.done.err === '',
+  '连段模板：红招落地（地面招式带 dcol=red）→ 一套收尾进后摇冷却', M.combo && M.combo.done);
+ok(M.natural && M.natural.n1.id && M.natural.n1.steps.length >= 1 && M.natural.n1.leadWhite && (M.natural.n1.codaCol === 'red' || M.natural.n1.codaCol === 'blue'),
+  '自然选套：从模板池选出合法连段（lead 全是白招，末段红 / 蓝）', M.natural && M.natural.n1);
+ok(M.natural && M.natural.n2.codaCol === 'blue' && M.natural.n2.id !== 'K' && M.natural.n2.leadWhite,
+  '红令牌被占（测试红圈在读）时只选蓝尾套，不硬起红尾', M.natural && M.natural.n2);
+ok(M.swap && M.swap.before.col === 'blue' && M.swap.before.tellCol === 'blue' && M.swap.before.tele <= 0.58,
+  '换牌前：毒砂撒手为蓝招（蓝圈 + 前摇 0.55s）', M.swap && M.swap.before);
+ok(M.swap && M.swap.cut.hadPending && M.swap.cut.stepsAfter === 0 && M.swap.cut.p2 === true,
+  '二阶段换牌：phase2 生效时截断进行中的连段（按新牌重选）', M.swap && M.swap.cut);
+ok(M.swap && M.swap.after.n === '毒砂撒手' && M.swap.after.eff[M.swap.bi] === 'red' && M.swap.after.tele >= 0.78 &&
+   M.swap.after.tellCol === 'red' && M.swap.after.tellColor === '#ff3524' && M.swap.after.mapOk && M.swap.p2plan.whiteToBlue.length === 1 && M.swap.p2plan.blueToRed.length === 1,
+  '二阶段换牌：原蓝招升红（红圈 + 前摇 ≥0.8s）；第一条白→蓝、第一条蓝→红', M.swap && M.swap.after);
+ok(M.blueParry && M.blueParry.parried === 1 && M.blueParry.taken < 5 && Math.abs(M.blueParry.ward - M.blueParry.want) <= 0.6 && /削罩 -18%/.test(M.blueParry.texts),
+  '弹反蓝招：额外削罩 18%（罩 ×0.82）+ 飘字「削罩 -18%」', M.blueParry);
+ok(M.wardCost && M.wardCost.blueWind.tellCol === 'blue' && M.wardCost.blueWind.tellColor === '#5ea8ff' && M.wardCost.blueWind.tele >= 0.53 &&
+   /重招/.test(M.wardCost.blueWind.texts),
+  '蓝招前摇：蓝圈 #5ea8ff + 招名标「重招」+ 前摇底线 0.55s', M.wardCost && M.wardCost.blueWind);
+ok(M.wardCost && near(M.wardCost.blueCast.wardFrac, 0.96, 0.005) && M.wardCost.blueWind.n === '毒砂撒手',
+  '出蓝扣罩：Boss 出蓝招自扣 4% 罩', M.wardCost && M.wardCost.blueCast);
+ok(M.wardCost && M.wardCost.blackWind.n === '神识夺舍' && M.wardCost.blackWind.tellCol === 'black' && M.wardCost.blackWind.tellColor === '#b878ff' &&
+   M.wardCost.blackWind.tele >= 0.78 && near(M.wardCost.blackCast.wardFrac, 0.90, 0.005) && M.wardCost.err === '',
+  '黑光独立起手：紫黑圈 #b878ff（前摇 ≥0.8s）+ 出黑自扣 10% 罩', M.wardCost);
+ok(M.slots && M.slots.s1.n === 9 && M.slots.s1.slots === 3 && M.slots.s1.redSlots === 3 && M.slots.s1.whiteSlots === 0,
+  '进攻名额：9 只小怪同场只有 3 只进攻态，红牌 3 只全部优先拿名额', M.slots && M.slots.s1);
+ok(M.slots && M.slots.whiteMin >= 150, '无名额小怪只在 180px 外圈游走（1.5s 后仍 ≥150px 不贴身）', M.slots && M.slots.whiteMin);
+ok(M.slots && M.slots.s2.slots === 2 && M.slots.s2.hasKit && M.slots.err === '', '有精英在场时进攻名额降到 2', M.slots && M.slots.s2);
+ok(M.sideW && M.sideW.moved >= 20 && M.sideW.moved <= 80 && M.sideW.iv === 0 && M.sideW.dashAtSame && M.sideW.dashCd === 0 &&
+   M.sideW.readyAt > 0 && M.sideW.hp === 100000 && M.sideW.err === '',
+  'P3 自动侧身：白弹逼近 → 无输入自动侧移 46–60px 躲开（纯走路：无敌帧 0 / 不占闪身 CD / 不掉血）', M.sideW);
+ok(M.sideR && M.sideR.moved <= 0.5 && M.sideR.readyAt === 0, 'P3 红弹永不自动侧身（留给闪身看破）', M.sideR);
+ok(M.sideB && M.sideB.moved <= 0.5 && M.sideB.readyAt === 0, 'P3 蓝弹永不自动侧身（留给点按弹反）', M.sideB);
+ok(M.sideHold && M.sideHold.moved <= 0.5, 'P3 长按护体时不自动侧身（让位给玩家当前动作）', M.sideHold);
+
+// P3：玩家有输入时让位（按住 W 上移的同时右侧一颗白弹逼近 → 只按输入走，不触发自动侧身）
+const K0 = await page.evaluate(() => {
+  const F = window.__FR, G = F.G;
+  F.clearProgress(); F.setLevel(40); F.unlockAll(); F.muteStory(true); F.setGod(false);
+  if (F.setWeather) F.setWeather(null);
+  F.enterMap('mishi', 'easy');
+  for (let i = 0; i < 40 && G.state === 'dialog'; i++) F.skipStory();
+  if (F.setWeather) F.setWeather(null);
+  if (F.setSpawn) F.setSpawn(false);
+  G.enemies.length = 0; G.ebullets.length = 0; G.hazards.length = 0; G.tells.length = 0; G.zones.length = 0;
+  G.boss = null; G.bossSpawned = true; G.bossActive = false; G.bossWarned = true;
+  const pl = G.player; pl.maxhp = 100000; pl.hp = 100000; pl.iv = 0; pl.rootT = 0; pl.slowT = 0;
+  G.parry.state = 'idle'; G.parry.cd = 0; G.hitStop = 0; G.dashCd = 0; G.dashAt = -99; G._duelTrashGapAt = 0;
+  pl._sideT = 0; pl._sideDir = null; pl._sideReadyAt = 0; pl._sideEvalAt = 0;
+  G.ebullets.push({ x: pl.x + 72, y: pl.y, vx: -110, vy: 0, r: 8, dmg: 0, life: 3 });
+  window.__kx = pl.x; window.__ky = pl.y;
+  return { x: pl.x, y: pl.y };
+});
+await page.keyboard.down('w');
+const K1 = await page.evaluate(() => {
+  const F = window.__FR, G = F.G, pl = G.player;
+  F.tickFrames(25, 0.01);
+  return { dx: +(pl.x - window.__kx).toFixed(1), dy: +(pl.y - window.__ky).toFixed(1), sideT: +(pl._sideT || 0).toFixed(2), readyAt: +(pl._sideReadyAt || 0).toFixed(2), err: F.lastError().err };
+});
+await page.keyboard.up('w');
+ok(Math.abs(K1.dx) <= 0.5 && K1.dy < -5 && K1.sideT === 0 && K1.readyAt === 0 && K1.err === '',
+  'P3 玩家有输入（按住 W）时自动侧身让位：只按输入走，不触发侧身', K1);
+ok(pageErrs.length === 0, '?duel=1 第 2 页零未捕获异常', pageErrs.slice(0, 2));
+
 
 console.log('\n== 对照组 · 不带 ?duel=1（旧节奏零影响）==');
 const page2 = await browser.newPage({ viewport: { width: 390, height: 844 } });

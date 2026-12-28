@@ -1,5 +1,5 @@
 /* =========================================================================
- * js/duel.js — 对决节奏「四色语法」数据层（P1 + P2 小怪红招）
+ * js/duel.js — 对决节奏「四色语法」数据层（P1 + P2 小怪红招 / 连段 / 名额 / 换牌 + P3 自动侧身）
  * -------------------------------------------------------------------------
  * 口径（2026-12-29 方案定稿）：
  *   敌人四色：白 = 普攻 / 蓝 = 重招（弹反）/ 红 = 必杀（只能闪·看破）/
@@ -14,17 +14,18 @@
  *   · 结果按 kit 缓存（同一张招式表只算一次）
  *
  * 接入（P1 起由 game.js 消费）：
- *   DUEL.marksFor(bossName, kind)  → 该 Boss 的招式着色 + 连段模板 + 黑光 + 二阶段换牌
+ *   DUEL.marksFor(bossName, kind)  → 该 Boss 的招式着色 + 连段模板 + 黑光 + 二阶段换牌（_p2）
  *   DUEL.eliteMarks(eliteName)     → 精英（先按名，再按族，兜底护卫族）
  *   DUEL.trashColor(trashType)     → 小怪颜色（白 / 红）
  *   DUEL.TRASH                     → 小怪红招参数（P2：读条 / 伤害 / 突进 / 全局间隔）
- *   DUEL.NUM / DUEL.TOKENS / DUEL.SEQ → 数值与调度
+ *   DUEL.NUM / DUEL.TOKENS / DUEL.SEQ → 数值与调度（连段 / 名额 / 换牌 / 削罩）
+ *   DUEL.AUTO                      → 主角自动化：P3 白招自动侧身（只认白，红蓝黑永不自动闪）
  *   DUEL.audit()                   → 自检（每只有红、模板合法、黑只从多余的红里出）
  * ========================================================================= */
 window.DUEL = (function () {
   'use strict';
 
-  const VERSION = 'duel-20261229B';
+  const VERSION = 'duel-20261229C';
 
   // —— 0. 四色语义 ——
   // act: auto 自动处理 / tap 点按「护」 / dash 闪身
@@ -88,7 +89,10 @@ window.DUEL = (function () {
   // lead 为空时引擎用「贴身普攻」补位（不进招式表、不发光）。
   const SEQ = {
     boss:  { max: 4, leadMax: 2, cdRed: 2.0, cdBlue: 2.4 },
-    elite: { max: 2, leadMax: 1, cdRed: 2.6, cdBlue: 3.0 }
+    elite: { max: 2, leadMax: 1, cdRed: 2.6, cdBlue: 3.0 },
+    stepGap: { min: 0.32, max: 0.50 },   // 连段两段之间的停顿（前一段落地 → 下一段起手）
+    firstCd: { min: 0.9, max: 1.8 },     // 进场后第一套的等待
+    blackCd: { min: 9.0, max: 14.0 }     // 黑光独立起手间隔（不排队，插在两套之间；二阶段 ×0.72）
   };
 
   // —— 6. 令牌与名额（调度）——
@@ -109,9 +113,9 @@ window.DUEL = (function () {
       teleMin: 0.80,
       guardDmgPct: 0.60, guardShaPct: 0.30           // 长按护硬接：吃六成 + 掉三成煞气
     },
-    blue: { teleMin: 0.55 },
+    blue: { teleMin: 0.55, wardCost: 0.04 },   // 蓝招前摇底线；出蓝自扣罩 4%（越凶越虚）
     parry: {
-      wardCut: 0.18,        // 弹反蓝招：额外削罩（占当时罩的比例）
+      wardCut: 0.18,        // 弹反蓝招：额外削罩 18%（占当时罩的比例）
       shaBack: 18,          // 沿用 parry JUICE.shaBack
       vulnSec: 2.4          // 沿用 JUICE.vulnSec
     },
@@ -126,7 +130,8 @@ window.DUEL = (function () {
     black: {
       dmgPct: 0.50,         // 硬接黑光：吃五成气血
       guardShaPct: 0.60,    // 长按护硬接：煞气掉六成
-      guardDmgPct: 0.50
+      guardDmgPct: 0.50,
+      wardCost: 0.10        // 出黑自扣罩 10%
     },
     break: { stun: 1.2, vulnSec: 6, vulnMul: 1.35 },  // 破罩：沿用 WARD_SEC 6s / WARD_VULN 1.35
     phase2: { at: 0.50, cdMul: 0.72 }
@@ -149,6 +154,21 @@ window.DUEL = (function () {
     dash:   { dur: 0.34, speedMul: 9.5, minSpeed: 560 },
     charge: { dur: 0.56, speedMul: 8.5, minSpeed: 420 },
     tellR: { cast: 112, melee: 92 }       // 读条红圈半径
+  };
+
+  // —— 7c. 主角自动化（P3）：白招自动侧身 ——
+  // 只在玩家没有任何输入、且不处于弹反 / 闪身无敌 / 定身时接管一小步：
+  //   · 只认白招（无 dcol 或 dcol=white 的弹幕 + 白色贴身 / 白冲撞）；红 / 蓝 / 黑 永不自动侧身
+  //   · 纯移动，不调用 dashPlayer（不吃无敌帧、不占闪身 CD、不触发看破）
+  //   · 一步 46–60px，CD 1.4s；玩家一给输入立刻让位
+  const AUTO = {
+    dodge: {
+      cd: 1.4,              // 两次自动侧身之间
+      dist: 52,             // 目标位移（px）
+      speedMul: 1.35,       // 侧身那一步的移速倍率（纯走路，不是闪身）
+      evalEvery: 0.05,      // 威胁评估节流（秒）
+      holdMax: 0.45         // 单步最长持续时间（秒）
+    }
   };
 
   // —— 8. 纯函数 ——
@@ -252,6 +272,23 @@ window.DUEL = (function () {
     return { at: NUM.phase2.at, whiteToBlue: w >= 0 ? [w] : [], blueToRed: b >= 0 ? [b] : [], black: blackIdx };
   }
 
+  // 二阶段换牌后的着色与连段模板（血量过线 / phase2 为真时生效）：
+  //   第一条白 → 蓝，第一条蓝 → 红；黑保持黑（不进连段，独立起手）。
+  //   模板按新颜色重建，所以「原来的蓝」会带上红圈 + 闪圈，读条底线也按红招走。
+  function phase2Marks(marks, skills) {
+    if (!marks || !marks.p2) return null;
+    const p2 = marks.p2, colors = marks.colors.slice();
+    for (let k = 0; k < p2.whiteToBlue.length; k++) { const i = p2.whiteToBlue[k]; if (colors[i] === 'white') colors[i] = 'blue'; }
+    for (let k = 0; k < p2.blueToRed.length; k++) { const i = p2.blueToRed[k]; if (colors[i] === 'blue') colors[i] = 'red'; }
+    return {
+      colors: colors,
+      templates: buildTemplates(skills, colors, marks.level),
+      red: idxs(skills.length).filter(i => colors[i] === 'red'),
+      blue: idxs(skills.length).filter(i => colors[i] === 'blue'),
+      white: idxs(skills.length).filter(i => colors[i] === 'white')
+    };
+  }
+
   // —— 9. 表查找（与 game.js 的 namedKitOf / eliteKitOf 同口径）——
   function namedKitOf(name) {
     if (!name) return null;
@@ -285,7 +322,7 @@ window.DUEL = (function () {
     const blackIdx = pickBlack(skills, colors, name);
     if (blackIdx >= 0) colors[blackIdx] = 'black';
     const templates = buildTemplates(skills, colors, level);
-    return {
+    const out = {
       level: level,
       colors: colors,
       black: blackIdx,
@@ -295,6 +332,8 @@ window.DUEL = (function () {
       blue: idxs(skills.length).filter(i => colors[i] === 'blue'),
       white: idxs(skills.length).filter(i => colors[i] === 'white')
     };
+    out._p2 = phase2Marks(out, skills);   // 二阶段换牌后的颜色 / 模板（懒算一次，挂在 marks 上）
+    return out;
   }
 
   const cache = {};
@@ -358,6 +397,11 @@ window.DUEL = (function () {
           if (codaColor !== 'red' && codaColor !== 'blue') out.tmplBad.push(key + ':' + t.id + ':coda=' + codaColor);
           for (const li of t.lead) if (a.colors[li] !== 'white') out.tmplBad.push(key + ':' + t.id + ':lead=' + a.colors[li]);
         }
+        // 二阶段换牌：新模板同样得合法（白段仍是白、末段仍是红 / 蓝）
+        if (a._p2) for (const t of a._p2.templates) {
+          if (t.color !== 'red' && t.color !== 'blue') out.tmplBad.push(key + ':p2:' + t.id + ':coda=' + t.color);
+          for (const li of t.lead) if (a._p2.colors[li] !== 'white') out.tmplBad.push(key + ':p2:' + t.id + ':lead=' + a._p2.colors[li]);
+        }
       }
     }
     for (const k of out.noRed) out.violations.push('no-red:' + k);
@@ -377,11 +421,13 @@ window.DUEL = (function () {
     TOKENS: TOKENS,
     NUM: NUM,
     TRASH: TRASH,
+    AUTO: AUTO,
     // 纯函数
     threat: threat,
     autoColor: autoColor,
     classify: classify,
     buildTemplates: buildTemplates,
+    phase2Marks: phase2Marks,
     // 对外
     marksFor: marksFor,
     eliteMarks: eliteMarks,
