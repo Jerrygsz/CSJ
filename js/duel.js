@@ -1,5 +1,5 @@
 /* =========================================================================
- * js/duel.js — 对决节奏「四色语法」数据层（P1）
+ * js/duel.js — 对决节奏「四色语法」数据层（P1 + P2 小怪红招）
  * -------------------------------------------------------------------------
  * 口径（2026-12-29 方案定稿）：
  *   敌人四色：白 = 普攻 / 蓝 = 重招（弹反）/ 红 = 必杀（只能闪·看破）/
@@ -17,13 +17,14 @@
  *   DUEL.marksFor(bossName, kind)  → 该 Boss 的招式着色 + 连段模板 + 黑光 + 二阶段换牌
  *   DUEL.eliteMarks(eliteName)     → 精英（先按名，再按族，兜底护卫族）
  *   DUEL.trashColor(trashType)     → 小怪颜色（白 / 红）
+ *   DUEL.TRASH                     → 小怪红招参数（P2：读条 / 伤害 / 突进 / 全局间隔）
  *   DUEL.NUM / DUEL.TOKENS / DUEL.SEQ → 数值与调度
  *   DUEL.audit()                   → 自检（每只有红、模板合法、黑只从多余的红里出）
  * ========================================================================= */
 window.DUEL = (function () {
   'use strict';
 
-  const VERSION = 'duel-20261229A';
+  const VERSION = 'duel-20261229B';
 
   // —— 0. 四色语义 ——
   // act: auto 自动处理 / tap 点按「护」 / dash 闪身
@@ -129,6 +130,25 @@ window.DUEL = (function () {
     },
     break: { stun: 1.2, vulnSec: 6, vulnMul: 1.35 },  // 破罩：沿用 WARD_SEC 6s / WARD_VULN 1.35
     phase2: { at: 0.50, cdMul: 0.72 }
+  };
+
+  // —— 7b. 小怪红招（P2；只作用于 TRASH_RED 名单里、带前摇的 10 个兵种）——
+  // 白牌小怪保持原样（贴身 / 白弹 / 白突进）；红牌小怪每 8–12 秒一次「必杀读条」：
+  // 原地蓄势 0.86s（≥0.80 底线）→ 按形体落地：cast 红弹 / dash 红突进 / charge 红冲撞。
+  // 伤害按玩家最大气血计（26%–30%，不吃弹反；长按护硬接六成、闪身无敌帧=看破）。
+  // 调度：与 Boss / 精英共用红令牌（全场同一时间最多 1 个红 / 黑读条），
+  // 并按 DUEL.TRASH.gap 在两次小怪红招之间留 3.2–5.0 秒全局间隔。
+  const TRASH = {
+    first: { min: 4.5, max: 8.5 },        // 进场 / 出生后第一发红招延迟（秒）
+    interval: { min: 8.0, max: 12.0 },    // 同一只小怪两次红招之间
+    gap: { min: 3.2, max: 5.0 },          // 两次小怪红招之间的全局间隔（从上一发落地起算）
+    tele: 0.86, teleMin: 0.80,            // 读条（守住红招前摇底线）
+    range: { cast: 460, melee: 240 },     // 玩家超出这个距离不读条（读出来也够不着）
+    pct: { cast: 0.26, dash: 0.28, charge: 0.30 },  // 未应对时按玩家最大气血
+    cast:   { spd: 230, r: 11, life: 3.4 },
+    dash:   { dur: 0.34, speedMul: 9.5, minSpeed: 560 },
+    charge: { dur: 0.56, speedMul: 8.5, minSpeed: 420 },
+    tellR: { cast: 112, melee: 92 }       // 读条红圈半径
   };
 
   // —— 8. 纯函数 ——
@@ -356,6 +376,7 @@ window.DUEL = (function () {
     SEQ: SEQ,
     TOKENS: TOKENS,
     NUM: NUM,
+    TRASH: TRASH,
     // 纯函数
     threat: threat,
     autoColor: autoColor,

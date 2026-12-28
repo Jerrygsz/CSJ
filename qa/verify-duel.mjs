@@ -1,10 +1,13 @@
-// 对决节奏 P1 回归闸门（第129轮 · ?duel=1 灰度）
+// 对决节奏回归闸门（第129轮 P1 + 第130轮 P2 小怪红招 · ?duel=1 灰度）
 //
 // 验的东西（与 js/duel.js 数据层配套的 runtime 接线）：
-//   招生：Boss / 精英 / 同场强敌生成时挂上四色标记（b.duel.colors 与 kit.skills 同下标）
+//   招生：Boss / 精英 / 同场强敌生成时挂上四色标记（b.duel.colors 与 kit.skills 同下标）；红牌小怪挂 e.duelRed
 //   表现：红 / 黑招前摇 ≥0.8s、红圈 + 屏边泛红 + 右侧「闪」圈、读条清零闪身 CD 一次、招名标「必杀 / 全力」
 //   判定：parryResolve 对红 / 黑直接失效（点按=硬吃）；长按护硬接吃六成（黑五成）并掉煞气；
 //         闪身无敌帧（0.30s）内吃住 = 看破（免伤 + 破绽 3.5s + 削罩 22% + 回煞 12）
+//   P2：TRASH_RED 名单里的 10 个前摇兵种（cast / dash / charge）读条 0.86s 后落地红招
+//       （红弹 26% / 红突进 28% / 红冲撞 30% 气血）；红令牌全场同时只允许 1 个红 / 黑读条 + 全局间隔 3.2–5.0s；
+//       白牌小怪与不带 ?duel=1 的旧节奏零影响
 //   守门：不带 ?duel=1 时全部关掉，旧节奏与在册 43 闸零影响（对照组实机验证）
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -49,6 +52,21 @@ ok(/if \(duelOn\(\) && _col\) \{[\s\S]*?b2\.dcol = _col;/.test(game), 'castBossS
 ok(/id="duelDodge"/.test(html) && /id="duelRedEdge"/.test(html), 'index.html：含「闪」圈按钮与屏边泛红层');
 ok(/\.duel-dodge\.on \{ display: flex;/.test(css) && /#duelRedEdge\.on \{ opacity: 1;/.test(css), 'style.css：闪圈 / 屏边泛红只在 .on 时出现');
 ok(/<script src="js\/duel\.js\?v=/.test(html), 'index.html：duel.js 走版本号缓存（?v=）');
+
+const ueFn = (game.match(/function updateEnemies\(dt\)\s*\{[\s\S]*?\n  \}\n/) || [''])[0];
+ok(/function duelTrashRedStart\(e\)/.test(game) && /function duelRedBlocked\(\) \{ return !!duelRedTell\(\) \|\| \(G\._duelTrashGapAt \|\| 0\) > G\.time; \}/.test(game),
+  'P2：小怪红招起手走 duelTrashRedStart + 红令牌 duelRedBlocked（红圈或全局间隔）');
+ok(/window\.DUEL\.trashColor\(type\) === 'red'/.test(game) && /e\.duelRed = true; e\.redPhase = ''; e\.redKind = _at;/.test(game),
+  'P2：makeEnemy 只给 TRASH_RED 名单里带前摇（cast / dash / charge）的兵种挂红牌');
+ok(/if \(e\.duelRed && e\.redPhase\) \{/.test(ueFn) && /if \(e\.duelRed && !e\.kit\) \{/.test(ueFn) && /if \(art && art\.t === 'cast' && !e\.duelRed\) \{/.test(ueFn),
+  'P2：updateEnemies 接入红招状态机 / 冷却起手 / 红牌 cast 小怪不再打白弹');
+ok(/if \(!e\._redHit\) \{/.test(ueFn) && /hitPlayer\(e\._dashDmg \|\| e\.dmg, \{ n: \(e\.art && e\.art\.n\) \|\| '', dcol: 'red' \}, e\);/.test(ueFn),
+  'P2：红突进 / 红冲撞单次命中（_redHit 防同一次冲刺连击）并带 dcol=red');
+ok(/if \(_dred && duelRedBlocked\(\)\) continue;/.test(game), 'P2：Boss / 精英红招也受红令牌约束（不与小怪红招叠红）');
+ok(/bb\.dcol === 'red' \|\| bb\.dcol === 'black'/.test(game) && /if \(e\.duelRed && e\.redPhase === 'wind'\) \{/.test(game),
+  'P2：红招弹体呼吸红晕 + 红牌小怪读条脚下红环');
+ok(/const VERSION = 'duel-20261229B';/.test(fs.readFileSync(join(root, 'js/duel.js'), 'utf8')) && /const TRASH = \{/.test(fs.readFileSync(join(root, 'js/duel.js'), 'utf8')),
+  'js/duel.js：VERSION = duel-20261229B，含 TRASH 小怪红招参数');
 
 console.log('\n== 真实页面 · ?duel=1 ==');
 const browser = await chromium.launch({ channel: 'chrome' });
@@ -223,6 +241,212 @@ ok(B.cast.hazardRed >= 1 && B.cast.hazardKind === 'palm' && B.cast.err === '', '
 ok(B.redBullet.taken > 100 && B.redBullet.parried === 0 && B.redBullet.err === '',
   '真实弹幕路径：红弹撞上弹反态 → 不格开、照常扣血', B.redBullet);
 
+// ================= P2：小怪红招（?duel=1）=================
+await page.goto('file://' + join(root, 'index.html') + '?test=1&duel=1&duelgate=2');
+await page.waitForFunction(() => !!window.__FR && !!window.DUEL, null, { timeout: 15000 });
+const T = await page.evaluate(() => {
+  const F = window.__FR, G = F.G, out = {};
+  function setup() {
+    F.clearProgress(); F.setLevel(40); F.unlockAll(); F.muteStory(true); F.setGod(false);
+    if (F.setWeather) F.setWeather(null);
+    F.enterMap('mishi', 'easy');
+    for (let i = 0; i < 40 && G.state === 'dialog'; i++) F.skipStory();
+    if (F.setWeather) F.setWeather(null);
+    if (F.setSpawn) F.setSpawn(false);
+    G.enemies.length = 0; G.ebullets.length = 0; G.hazards.length = 0; G.tells.length = 0; G.zones.length = 0;
+    G.boss = null; G.bossSpawned = true; G.bossActive = false; G.bossWarned = true;
+    const p = G.player; p.maxhp = 100000; p.hp = 100000; p.iv = 0;
+    G._duelTrashGapAt = 0; G.parry.state = 'idle'; G.parry.cd = 0; G.parry.chain = 0; G.parry.chainT = 0;
+    G.parry.vulnT = 0; G.parry.vulnE = null; G.hitStop = 0; G.dashCd = 0;
+    return p;
+  }
+  function mk(type, dx) {
+    const n0 = G.enemies.length;
+    F.spawnNear(dx, 0, type, false, 50);
+    const e = G.enemies[n0];
+    if (e) { e.maxhp = e.hp = 1e9; e.spd = 0; }
+    return e;
+  }
+  setup();
+  out.armor = F.combatNums().armor || 0;
+  const C = window.DUEL.TRASH;
+  out.cfg = C ? { version: window.DUEL.VERSION, tele: C.tele, teleMin: C.teleMin, pct: C.pct, gap: C.gap, first: C.first, interval: C.interval } : null;
+
+  // A. cast 型（kui2 灵光炮）：招生 → 读条 0.86s → 红弹 → 命中 26%
+  setup();
+  {
+    const e = mk('kui2', 130);
+    const mark = { has: !!e.duelRed, kind: e.redKind, redT: +e.redT.toFixed(2) };
+    G.dashCd = 1.8; e.redT = 0; G.tells.length = 0; G.texts.length = 0;
+    F.tickFrames(1, 0.01);
+    const tell = G.tells[0] || {};
+    const probe = F.duel();
+    const wind = { phase: e.redPhase, wind: +e.redWind.toFixed(2), dashCd: +G.dashCd.toFixed(2),
+      tellN: G.tells.length, col: tell.col, color: tell.color, name: tell.duelName, own: tell.own === e._id,
+      redTell: probe.redTell ? probe.redTell.col + ':' + probe.redTell.name : '', redGap: probe.redGap,
+      texts: G.texts.map(t => t.text || '').join('|') };
+    G.ebullets.length = 0;
+    F.tickFrames(90, 0.01);
+    const rb = G.ebullets.filter(x => x.dcol === 'red');
+    const bullet = { n: rb.length, dmg: rb[0] ? Math.round(rb[0].dmg) : 0, k: rb[0] ? rb[0].k : '',
+      c: rb[0] ? rb[0].c : '', phaseAfter: e.redPhase, gap: +(Math.max(0, G._duelTrashGapAt - G.time)).toFixed(2) };
+    const hp0 = G.player.hp;
+    for (let i = 0; i < 140 && G.player.hp >= hp0; i++) F.tickFrames(1, 0.01);
+    out.cast = { mark, wind, bullet, taken: +(hp0 - G.player.hp).toFixed(0),
+      takenPct: +((hp0 - G.player.hp) / G.player.maxhp * 100).toFixed(1), err: F.lastError().err };
+  }
+
+  // B. 红令牌：两只红牌同帧到点只起一只；Boss 红招在读条期间被压住，间隔过后才放行
+  setup();
+  {
+    const e1 = mk('kui2', 120), e2 = mk('kui2', -120);
+    e1.redT = 0; e2.redT = 0; G.tells.length = 0;
+    F.tickFrames(1, 0.01);
+    const windE = (e1.redPhase === 'wind') ? e1 : e2, idleE = (windE === e1) ? e2 : e1;
+    const both = { tells: G.tells.length, winds: G.enemies.filter(e => e.duelRed && e.redPhase === 'wind').length, other: idleE.redPhase };
+    idleE._dead = true; F.tickFrames(1, 0.01);
+    G.ebullets.length = 0;
+    F.boss(); if (G.boss) { G.boss.spd = 0; G.boss.hp = G.boss.maxhp = 1e9; }
+    const b = G.boss, ri = b && b.duel ? b.duel.red[0] : -1;
+    if (b && ri >= 0) { b.kit.skills.forEach((s, i) => { b.cds[i] = i === ri ? 0 : 99; }); b.pending = null; }
+    F.tickFrames(1, 0.01);
+    const during = b ? (b.pending ? b.pending.sk.n : null) : 'no-boss';
+    F.tickFrames(95, 0.01);                         // 小怪读条走完并落地
+    const gapLeft = Math.max(0, G._duelTrashGapAt - G.time);
+    const midBoss = b ? (b.pending ? b.pending.sk.n : null) : 'no-boss';
+    F.tickFrames(Math.ceil(gapLeft * 100) + 6, 0.01); // 等全局间隔过去
+    const after = b ? (b.pending ? b.pending.sk.n : null) : 'no-boss';
+    out.token = { both, during, midBoss, after, windKind: windE.art.n, err: F.lastError().err };
+  }
+
+  // C. 读条中被击杀：名下红圈同步收掉
+  setup();
+  {
+    const e = mk('assassin', 140); e.redT = 0; G.tells.length = 0;
+    F.tickFrames(1, 0.01);
+    const before = G.tells.length;
+    e._dead = true; F.tickFrames(1, 0.01);
+    out.kill = { before, after: G.tells.length, err: F.lastError().err };
+  }
+
+  // D. dash 型（assassin 淬毒匕首）：读条 → 红突进 → 只命中一次（28% 气血）
+  setup();
+  {
+    const e = mk('assassin', 170); e.redT = 0; G.tells.length = 0;
+    F.tickFrames(1, 0.01);
+    const windWind = +e.redWind.toFixed(2);
+    F.tickFrames(87, 0.01);
+    const atDash = { phase: e.redPhase, col: e._dashCol, dmg: Math.round(e._dashDmg || 0) };
+    const hp0 = G.player.hp, x0 = e.x;
+    let hitAt = -1;
+    for (let i = 0; i < 90 && e.redPhase === 'dash'; i++) {
+      F.tickFrames(1, 0.01);
+      if (hitAt < 0 && G.player.hp < hp0) hitAt = i;
+    }
+    const taken1 = hp0 - G.player.hp;
+    for (let i = 0; i < 50; i++) F.tickFrames(1, 0.01);
+    const takenAll = hp0 - G.player.hp;
+    out.dash = { windWind, atDash, taken: +taken1.toFixed(0), takenPct: +(takenAll / G.player.maxhp * 100).toFixed(1),
+      hitAt, hitOnce: hitAt >= 0 && Math.abs(takenAll - taken1) < 1, afterPhase: e.redPhase, afterCol: e._dashCol,
+      redT: +(e.redT || 0).toFixed(1), x0: Math.round(x0), x1: Math.round(e.x), err: F.lastError().err };
+  }
+
+  // E. 看破：闪身无敌帧内吃住红突进 → 免伤 + 破绽 3.5s（挂到该小怪）+ 回煞 12
+  setup();
+  {
+    const e = mk('assassin', 150); e.redT = 0; G.tells.length = 0;
+    F.tickFrames(1, 0.01); F.tickFrames(87, 0.01);
+    const p = G.player; p.iv = 0.30; G.dashAt = G.time; G.sha.v = 40;
+    const hp0 = p.hp, sha0 = G.sha.v;
+    for (let i = 0; i < 60 && !e._redHit; i++) F.tickFrames(1, 0.01);
+    out.kanpo = { hit: !!e._redHit, taken: +(hp0 - p.hp).toFixed(0), vulnT: +(G.parry.vulnT || 0).toFixed(2),
+      vulnOnE: G.parry.vulnE === e, sha: +(G.sha.v - sha0).toFixed(1), err: F.lastError().err };
+  }
+
+  // F. charge 型（boar 蛮兽冲撞）+ 长按护硬接：吃六成（30% → 18%）+ 煞气 -30%
+  setup();
+  {
+    const e = mk('boar', 130); e.redT = 0; G.tells.length = 0;
+    F.tickFrames(1, 0.01); F.tickFrames(87, 0.01);
+    const p = G.player; p.iv = 0; G.parry.state = 'hold'; G.parry.holdT = 0; G.parry.shaLow = false;
+    G.sha.v = G.sha.need * 0.8;
+    const hp0 = p.hp, sha0 = G.sha.v;
+    for (let i = 0; i < 80 && !e._redHit; i++) F.tickFrames(1, 0.01);
+    out.charge = { hit: !!e._redHit, taken: +(hp0 - p.hp).toFixed(0),
+      takenPct: +((hp0 - p.hp) / p.maxhp * 100).toFixed(1), shaDrop: +(sha0 - G.sha.v).toFixed(1),
+      need: G.sha.need, err: F.lastError().err };
+    G.parry.state = 'idle';
+  }
+
+  // G. 边界：白牌小怪不沾红；红牌 cast 小怪红招冷却期间不打白弹
+  setup();
+  {
+    const w = mk('wolf', 110);
+    F.tickFrames(90, 0.01);
+    const white = { hasRed: !!w.duelRed, tells: G.tells.length };
+    G.enemies.length = 0; G.ebullets.length = 0; G.tells.length = 0;
+    const k = mk('kui2', 220); k.redT = 99; k.castT = 0.01;
+    F.tickFrames(60, 0.01);
+    out.white = { hasRed: white.hasRed, tells: white.tells, castBullets: G.ebullets.length, err: F.lastError().err };
+  }
+
+  // H. 全局间隔：第一只落地后，另一只立即到点也要等 3.2–5.0s 才读条
+  setup();
+  {
+    const e1 = mk('kui2', 140), e2 = mk('kui2', -140);
+    e1.redT = 0; e2.redT = 0; G.tells.length = 0;
+    F.tickFrames(1, 0.01);
+    const first = e1.redPhase === 'wind' ? e1 : e2, second = first === e1 ? e2 : e1;
+    first.redT = 0; second.redT = 0;
+    F.tickFrames(90, 0.01);
+    const gapT = +(Math.max(0, G._duelTrashGapAt - G.time)).toFixed(2);
+    second.redT = 0;
+    F.tickFrames(1, 0.01);
+    const during = second.redPhase;
+    F.tickFrames(Math.max(1, Math.ceil((gapT - 0.2) * 100)), 0.01);
+    const before = second.redPhase;
+    F.tickFrames(40, 0.01);
+    out.gap = { gapT, during, before, after: second.redPhase, err: F.lastError().err };
+  }
+  return out;
+});
+
+ok(T.cfg && T.cfg.version === 'duel-20261229B' && T.cfg.tele >= 0.8 && T.cfg.teleMin >= 0.8 && T.cfg.pct.cast > 0.2 && T.cfg.gap.min >= 3,
+  'P2：DUEL.TRASH 参数就位（duel-20261229B / 读条 0.86s / 红伤 26–30% / 全局间隔 3.2–5.0s）', T.cfg);
+ok(T.cast.mark.has && T.cast.mark.kind === 'cast' && T.cast.mark.redT >= 4 && T.cast.mark.redT <= 9,
+  'P2 招生：cast 红牌小怪（kui2 灵光炮）出生即带红牌 + 首招延迟 4.5–8.5s', T.cast.mark);
+ok(T.cast.wind.phase === 'wind' && near(T.cast.wind.wind, 0.86, 0.03) && T.cast.wind.tellN === 1 && T.cast.wind.col === 'red' &&
+   T.cast.wind.color === '#ff3524' && T.cast.wind.name === '灵光炮' && T.cast.wind.own === true && T.cast.wind.dashCd === 0,
+  'P2 读条：站定蓄势 0.86s + 红圈（col=red / #ff3524 / 招名 / 归属读条者）+ 清零闪身 CD', T.cast.wind);
+ok(T.cast.wind.redTell === 'red:灵光炮' && /必杀/.test(T.cast.wind.texts) && T.cast.wind.redGap === 0,
+  'P2 读条：红招探针读到「灵光炮」、头顶标「必杀」、未落地前不占间隔', T.cast.wind);
+ok(T.cast.bullet.n === 1 && T.cast.bullet.dmg === 26000 && T.cast.bullet.k === 'heavy' && T.cast.bullet.c === '#ff5a48' &&
+   T.cast.bullet.phaseAfter === '' && T.cast.bullet.gap > 0,
+  'P2 落地 · cast：读条走完吐出一枚红弹（heavy / 红 / 26% 气血 / dcol=red），落地后进入全局间隔', T.cast.bullet);
+ok(near(T.cast.taken, 26000 * (1 - T.armor), 2) && T.cast.takenPct > 25 && T.cast.takenPct < 27 && !T.cast.err,
+  'P2 命中 · cast：红弹不弹反、按 26% 气血结算', T.cast);
+ok(T.token.both.tells === 1 && T.token.both.winds === 1 && T.token.both.other === '',
+  'P2 红令牌：两只红牌同帧到点，只有一只起手读条（全场同时 1 个红圈）', T.token.both);
+ok(T.token.during === null && T.token.midBoss === null,
+  'P2 红令牌：小怪读条期间 + 落地后间隔内，Boss 红招都被压住（不叠红）', T.token);
+ok(T.token.after === '魔银手' && !T.token.err, 'P2 全局间隔：小怪落地 + 间隔过后，Boss 红招才被放行', T.token);
+ok(T.kill.before === 1 && T.kill.after === 0 && !T.kill.err, 'P2 读条中被击杀：名下红圈同步收掉（不留悬空红圈）', T.kill);
+ok(T.dash.windWind >= 0.79 && T.dash.atDash.phase === 'dash' && T.dash.atDash.col === 'red' && T.dash.atDash.dmg === 28000,
+  'P2 落地 · dash：死士读条后进入红突进（dcol=red / 28% 气血）', T.dash);
+ok(near(T.dash.taken, 28000 * (1 - T.armor), 2) && T.dash.hitOnce && T.dash.hitAt >= 0 && T.dash.takenPct > 27 && T.dash.takenPct < 29,
+  'P2 命中 · dash：红突进只结算一次（28% 气血），同一次冲刺不连击', T.dash);
+ok(T.dash.afterPhase === '' && T.dash.afterCol === '' && T.dash.redT > 0 && !T.dash.err,
+  'P2 dash 收招：冲刺结束清红标、回冷却（拦截不再生效）', T.dash);
+ok(T.kanpo.hit && T.kanpo.taken === 0 && T.kanpo.vulnOnE && T.kanpo.vulnT > 3.0 && T.kanpo.vulnT <= 3.5 && near(T.kanpo.sha, 12, 0.5) && !T.kanpo.err,
+  'P2 看破 · 红突进：闪身无敌帧吃住 = 免伤 + 破绽 3.5s（挂到该小怪）+ 回煞 12', T.kanpo);
+ok(T.charge.hit && near(T.charge.takenPct, 30 * 0.6 * (1 - T.armor), 0.1) &&
+   T.charge.shaDrop >= T.charge.need * 0.30 && T.charge.shaDrop <= T.charge.need * 0.36 && !T.charge.err,
+  'P2 硬接 · 红冲撞：长按「护」吃六成（30%×0.6=18%）+ 煞气 -30%', T.charge);
+ok(T.white.hasRed === false && T.white.tells === 0 && T.white.castBullets === 0 && !T.white.err,
+  'P2 边界：白牌小怪不沾红；红牌 cast 小怪红招冷却期间不再打白弹', T.white);
+ok(T.gap.gapT >= 3.0 && T.gap.gapT <= 5.05 && T.gap.during === '' && T.gap.before === '' && T.gap.after === 'wind' && !T.gap.err,
+  'P2 全局间隔：第一只落地后，另一只到点也要等 3.2–5.0s 间隔过去才读条', T.gap);
+
 ok(pageErrs.length === 0, '?duel=1 页面零未捕获异常', pageErrs.slice(0, 2));
 ok((await page.evaluate(() => window.__FR.lastError().err)) === '', '?duel=1 主循环 lastErr 为空');
 
@@ -256,14 +480,24 @@ const C = await page2.evaluate(() => {
   out.parried = G.stats.parry - parry0;
   out.taken = +(100000 - p.hp).toFixed(1);
   out.err = F.lastError().err;
+  // 无 ?duel=1：红牌兵种不挂红、不读条
+  G.enemies.length = 0; G.tells.length = 0; G.ebullets.length = 0;
+  F.spawnNear(140, 0, 'kui2', false, 50);
+  const kz = G.enemies[G.enemies.length - 1];
+  if (kz) { kz.redT = 0; kz.maxhp = kz.hp = 1e9; kz.spd = 0; }
+  F.tickFrames(120, 0.01);
+  out.trashRed = !!(kz && kz.duelRed);
+  out.trashWind = !!(kz && kz.redPhase);
+  out.trashErr = F.lastError().err;
   return out;
 });
 ok(C.on === false, '无 ?duel=1：duelOn() = false', C.on);
 ok(C.bossDuel === false && C.btn === false, '无 ?duel=1：Boss 不挂标记、「闪」圈不亮', C);
 ok(C.parried === 1 && C.taken < 5, '无 ?duel=1：红标记弹仍走旧弹反（格开成功、不掉血）', C);
+ok(C.trashRed === false && C.trashWind === false && !C.trashErr, '无 ?duel=1：红牌兵种不挂红招、不读条', C);
 ok(page2Errs.length === 0 && C.err === '', '对照组页面零异常', { page2Errs, err: C.err });
 
 await browser.close();
 console.log('\n  结果: ' + pass + ' 通过 / ' + fail + ' 失败');
 if (fail) { console.log('  失败项:\n   - ' + bad.join('\n   - ')); process.exit(1); }
-console.log('对决节奏 P1 回归：' + pass + ' 通过，0 失败');
+console.log('对决节奏 P1+P2 回归：' + pass + ' 通过，0 失败');
