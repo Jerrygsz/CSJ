@@ -3343,6 +3343,183 @@
     if (window.FX3) FX3.spawn('poof', p.x, p.y, { pal: 'qi' });
     return p._sideDir;
   }
+  // ===== 对决 P4 · 三轮导演（?duel=1 + combat 图 + 单机）=====
+  // R1 试手（3 小怪 + 1 精英）→ 1.2s → R2 加压（4 小怪 + 1 精英）→ 1.2s → 静场 2s → R3 首领（主 Boss）。
+  // 导演接管刷怪（spawnDirector 见 G.duel 直接 return）、关掉旧的 bossAt 出场块；
+  // extraBoss 续战照旧走 onBossDead（轮次签标「续战」）。数值倍率取 js/duel.js 的 DUEL.NUM / DUEL.ROUND。
+  function duelDirectorOn(m) {
+    m = m || G.map;
+    if (!duelOn() || !m || !window.DUEL || !window.DUEL.ROUND) return false;
+    if (G.coopRole) return false;                         // 共斗首版回退旧节奏
+    if (m.type !== 'combat' || !m.boss) return false;      // 只给有主 Boss 的战斗图（boss 图开门即 Boss，不加前两轮）
+    if (m.trial || m.mode || G.trial || G.modeRun) return false;
+    return true;
+  }
+  function duelMobKinds() {
+    const list = (G.map && G.map.enemies) || [];
+    const out = [];
+    for (let i = 0; i < list.length; i++) if (ENEMY_TYPES[list[i]]) out.push(list[i]);
+    return out.length ? out : ['wolf'];
+  }
+  function duelRingPos(r0, r1) {
+    const p = G.player, a = Math.random() * Math.PI * 2, d = U.rand(r0, r1);
+    return { x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d };
+  }
+  function duelTuneHp() {
+    const T = window.DUEL.ROUND.tune, id = G.map && G.map.id;
+    return (T && T[id] && T[id].hpScale) || 1;
+  }
+  // 导演放的小怪：血 ×3.5、普攻 / 碰撞 ×0.45（教学图吃 tune.hpScale）；贴玩家 120–190px 放，不用满图找怪
+  function duelSpawnMob(type, isAdd) {
+    const p = G.player; if (!p) return null;
+    const N = window.DUEL.NUM, R = window.DUEL.ROUND;
+    const rg = isAdd ? R.spawnR.add : R.spawnR.mob;
+    const pos = duelRingPos(rg[0], rg[1]);
+    const e = makeEnemy(type, pos.x, pos.y, hpMulBase() * N.hp.trash * duelTuneHp(), dmgMulBase() * N.dmg.trash);
+    e.duelMob = 1;
+    if (isAdd) e._duelAdd = 1;
+    G.enemies.push(e);
+    return e;
+  }
+  // 每轮清场补发：经验折算「等量小怪」（xpVal × 数量 × 难度经验倍率）+ 灵石
+  function duelRoundReward(n) {
+    const p = G.player, R = window.DUEL.ROUND;
+    if (!p) return 0;
+    const kinds = duelMobKinds();
+    const kn = Math.max(1, Math.min(R.mobKindsMax || 2, kinds.length));
+    const cnt = n === 1 ? R.first.mobs : R.second.mobs;
+    let xp = 0;
+    for (let i = 0; i < cnt; i++) {
+      const d = ENEMY_TYPES[kinds[i % kn]];
+      xp += Math.max(1, Math.round(((d && d.xp) || 6) * (curDiff().xp || 1)));
+    }
+    const stones = Math.round((n === 1 ? R.first.stones : R.second.stones) || 0);
+    if (xp > 0) gainXp(xp);
+    if (stones > 0) save.stones = (save.stones || 0) + stones;
+    spawnText(p.x, p.y - 26, '轮次清算 · 修为 +' + xp + ' · 灵石 +' + stones, '#ffd98a', 13);
+    return xp;
+  }
+  function duelDirSpawnRound(n) {
+    const R = window.DUEL.ROUND, N = window.DUEL.NUM, m = G.map;
+    const kinds = duelMobKinds();
+    const kn = Math.max(1, Math.min(R.mobKindsMax || 2, kinds.length));
+    let cnt = (n === 1 ? R.first.mobs : R.second.mobs);
+    if (G.affix && G.affix.packMul && G.affix.packMul > 1) cnt += 1;   // 妖潮：每轮多 1 小怪
+    for (let i = 0; i < cnt; i++) duelSpawnMob(kinds[i % kn], false);
+    // 精英：R1 = elites[0]；R2 = elites[1]（无第 2 个则同精英 ×1.15）；4 精英的图（heisha）也只取前 2 位
+    const eList = (m.elites && m.elites.length) ? m.elites : [];
+    if (eList.length) {
+      let idx = 0, em = 1;
+      if (n === 2) { if (eList.length > 1) idx = 1; else em = R.second.r2EliteMul || 1.15; }
+      const pos = duelRingPos(R.spawnR.elite[0], R.spawnR.elite[1]);
+      spawnElite(idx, N.hp.elite * duelTuneHp() * em, N.dmg.elite * em, pos);
+    }
+  }
+  function duelDirStart(n) {
+    const D = G.duel, R = window.DUEL.ROUND;
+    D.phase = n === 1 ? 'r1' : 'r2';
+    D.tag = n === 1 ? 'r1' : 'r2';
+    D.round = n; D.t = 0; D.emptyT = 0;
+    D.buffer = (n === 1 ? R.first.buffer : R.second.buffer) || 1.2;
+    duelDirSpawnRound(n);
+    renderDuelRound();
+  }
+  function renderDuelRound() {
+    if (!elDuelRound) return;
+    const D = G.duel;
+    if (!D || !D.on || D.phase === 'done') { elDuelRound.classList.remove('on'); elDuelRound.innerHTML = ''; elDuelRound.title = ''; return; }
+    const R = window.DUEL.ROUND;
+    let main = '第3轮/3', sub = R.warn.label, tip = '对决三轮 · 首领（Boss 将至）';
+    if (D.tag === 'extra') { main = '续战'; sub = (G.boss && G.boss.name) || '强敌'; tip = '续战 · ' + sub; }
+    else if (D.tag === 'r1') { main = '第1轮/3'; sub = R.first.label; tip = '对决三轮 · 试手（小怪 + 精英）'; }
+    else if (D.tag === 'r2') { main = '第2轮/3'; sub = R.second.label; tip = '对决三轮 · 加压（小怪 + 精英）'; }
+    elDuelRound.classList.add('on');
+    elDuelRound.innerHTML = '<b>' + main + '</b><i>' + sub + '</i>';
+    elDuelRound.title = tip;
+  }
+  function duelDirBoss() {
+    const D = G.duel, R = window.DUEL.ROUND;
+    D.phase = 'boss'; D.tag = 'boss'; D.round = 3; D.t = 0;
+    D.addT = R.boss.addFirst || 6;
+    D.addGap = { min: R.boss.addEvery.min, max: R.boss.addEvery.max };
+    D.addCount = { min: R.boss.addCount.min, max: R.boss.addCount.max };
+    D.addCap = R.boss.addCap || 4;
+    if (!G.bossSpawned) spawnBoss();     // 主 Boss 单槽（coBoss / extraBoss 的旧流程不动）
+    renderDuelRound();
+  }
+  function duelTick(dt) {
+    if (!duelDirectorOn()) {
+      if (G.duel && G.duel.on) { G.duel = null; renderDuelRound(); }
+      return;
+    }
+    if (!G.duel) {
+      const R = window.DUEL.ROUND;
+      G.duel = {
+        on: true, phase: 'r1', tag: 'r1', round: 1, t: 0, emptyT: 0,
+        buffer: R.first.buffer || 1.2, warnSec: R.warn.sec || 2,
+        addT: 0, addGap: { min: R.boss.addEvery.min, max: R.boss.addEvery.max },
+        addCount: { min: R.boss.addCount.min, max: R.boss.addCount.max }, addCap: R.boss.addCap || 4,
+        rewardXp: 0, lastText: ''
+      };
+      duelDirStart(1);
+      return;
+    }
+    const D = G.duel;
+    D.t += dt;
+    if (D.phase === 'r1' || D.phase === 'r2') {
+      if (G.enemies.length === 0) {
+        D.emptyT += dt;
+        if (D.emptyT >= D.buffer) {
+          D.rewardXp += duelRoundReward(D.round);
+          if (D.phase === 'r1') {
+            D.phase = 'gap1'; D.t = 0; D.emptyT = 0;
+            D.lastText = '第1轮清场';
+          } else {
+            D.phase = 'gap2'; D.t = 0; D.emptyT = 0;
+            D.lastText = '第2轮清场';
+          }
+        }
+      } else D.emptyT = 0;
+      return;
+    }
+    if (D.phase === 'gap1') {
+      if (D.t >= D.buffer) { duelDirStart(2); D.lastText = '第2轮开始'; bsubNote('对决 · 第2轮 加压'); }
+      return;
+    }
+    if (D.phase === 'gap2') {
+      if (D.t >= D.buffer) {
+        const nm = (G.map.boss && G.map.boss.name) || '强敌';
+        D.phase = 'warn'; D.tag = 'warn'; D.round = 3; D.t = 0;
+        D.warnSec = window.DUEL.ROUND.warn.sec || 2;
+        D.lastText = '妖气逼近 · ' + nm + ' 将至';
+        bsubNote(D.lastText); Sfx.warn();
+        renderDuelRound();
+      }
+      return;
+    }
+    if (D.phase === 'warn') {
+      if (D.t >= D.warnSec) duelDirBoss();
+      return;
+    }
+    if (D.phase === 'boss') {
+      if (!G.bossActive && G.bossSpawned) { D.phase = 'done'; D.t = 0; renderDuelRound(); return; }
+      if (G.boss && G.boss.planRole === 'extra' && D.tag !== 'extra') { D.tag = 'extra'; renderDuelRound(); }
+      if (G.bossActive) {
+        D.addT -= dt;
+        if (D.addT <= 0) {
+          const alive = G.enemies.filter(e => e && !e._dead).length;
+          if (alive < D.addCap) {
+            const kinds = duelMobKinds();
+            const kn = Math.max(1, Math.min(window.DUEL.ROUND.mobKindsMax || 2, kinds.length));
+            const cnt = Math.floor(U.rand(D.addCount.min, D.addCount.max + 0.999));
+            for (let i = 0; i < cnt; i++) duelSpawnMob(kinds[i % kn], true);
+          }
+          D.addT = U.rand(D.addGap.min, D.addGap.max);
+        }
+      }
+      return;
+    }
+  }
   let _duelHudOn = false;
   function updateDuelHud() {
     const rt = (duelOn() && G.state === 'play') ? duelRedTell() : null;
@@ -4172,10 +4349,13 @@
   function spawnEliteWolf(x, y) {
     G.enemies.push(makeEnemy('wolf', x, y, hpMulBase(), dmgMulBase()));
   }
-  function spawnElite(idx) {
-    const pos = spawnPos();
+  // hpMul / dmgMul / at：对决 P4 三轮导演可选参数（倍率与落点）；旧调用不传 = 与原先完全一致
+  function spawnElite(idx, hpMul, dmgMul, at) {
+    const pos = at || spawnPos();
     const names = (G.map && G.map.elites) || ['精英·狼王', '精英·厉无极'];
     const k = 1 + idx * 0.22;
+    const hpK = k * (hpMul == null ? 1 : hpMul);
+    const dmgK = k * (dmgMul == null ? 1 : dmgMul);
     const dm = curDiff();
     // 精英血量按「该级玩家 6 秒输出」定，不吃 mapDiff：
     // 原先 300 + 时间×2.4 是绝对数，到元婴期就只是一只稍胖的狼。
@@ -4185,17 +4365,17 @@
     const dHp = (dm.hp || 1) * levelPad() * (1 + G.time / 150 * 0.3);
     const dDmg = dm.dmg || 1;
     if (idx % 2 === 0) {
-      const hp = baseHp * k * dHp;
+      const hp = baseHp * hpK * dHp;
       const e = {
         type: 'wolfking', x: pos.x, y: pos.y, hp, maxhp: hp,
-        spd: 66 * (dm.spd || 1), dmg: baseDmg * k * dDmg, r: 15, xpVal: 30, spr: 'wolf', scale: 2,
+        spd: 66 * (dm.spd || 1), dmg: baseDmg * dmgK * dDmg, r: 15, xpVal: 30, spr: 'wolf', scale: 2,
         wob: false, charge: true, dash: false, hitFlash: 0, t: 0, howlT: 7, _orbCd: {}, elite: true, name: names[idx] || names[0] || '头狼'
       };
       applyEliteKit(e, e.name); G.enemies.push(e); bsubNote('⚠ 精英 · ' + e.name); Sfx.warn();
     } else {
-      const hp = baseHp * k * 1.12 * dHp;
+      const hp = baseHp * hpK * 1.12 * dHp;
       const e = {
-        type: 'blacklord', x: pos.x, y: pos.y, hp, maxhp: hp, spd: 44 * (dm.spd || 1), dmg: baseDmg * k * 0.9 * dDmg, r: 14,
+        type: 'blacklord', x: pos.x, y: pos.y, hp, maxhp: hp, spd: 44 * (dm.spd || 1), dmg: baseDmg * dmgK * 0.9 * dDmg, r: 14,
         xpVal: 45, spr: 'blacklord', scale: 1.4, wob: false, charge: false, dash: false, hitFlash: 0,
         t: 0, shootT: 1.5, _orbCd: {}, elite: true, name: names[idx] || names[1] || '厉无极', ranged: true
       };
@@ -6106,8 +6286,11 @@
     const dpk = bal ? (isExtra ? window.BALANCE.extraDmg : 1) : 1;
     const baseHp = bal ? bal[0] * hpk : cfg.hp;
     const baseDmg = bal ? bal[1] * dpk : cfg.dmg;
-    const bhp = Math.round(baseHp * (dm.hp || 1) * (dm.bossHp || 1) * levelPad());
-    const bdmg = baseDmg * (dm.dmg || 1) * (dm.bossDmg || 1);
+    // 对决 P4 三轮导演的 R3 首领：HP ×1.7、普通招 ×0.45（红 / 黑按玩家气血另算，不走 b.dmg）
+    const _duelDir = duelDirectorOn();
+    const _dN = _duelDir ? window.DUEL.NUM : null;
+    const bhp = Math.round(baseHp * (dm.hp || 1) * (dm.bossHp || 1) * levelPad() * (_dN ? _dN.hp.boss : 1));
+    const bdmg = baseDmg * (dm.dmg || 1) * (dm.bossDmg || 1) * (_dN ? _dN.dmg.boss : 1);
     G.boss = {
       _id: ++enemySeq,
       type: cfg.kind, kind: cfg.kind, name: cfg.name,
@@ -7793,6 +7976,8 @@
     if (G.spawnOff) return;   // 回归专用：冻结刷怪，便于隔离测量单只敌人的索敌 / 风筝
     // 脚本战（m.trial）：只放脚本点名的那几只，刷怪调度整段不许插手 ——
     if (G.trial) return;
+    // 对决 P4：三轮导演接管刷怪（R1/R2 按名单一次放完不补怪；R3 由导演按 8–10s 补 1–2 只）
+    if (G.duel && G.duel.on) return;
     G.spawnT -= dt;
     if (G.spawnT <= 0) {
       if (G.enemies.length < 140) { const b = budget(); for (let i = 0; i < b.batch; i++) spawnEnemy(pickType()); }
@@ -10071,7 +10256,8 @@
     if (G.bossActive && !(G.coopRole === 'client' && G.coopShared)) updateBoss(dt);
 
     // Boss 登场调度（共斗时客机不自己刷：进度已对齐房主，Boss 走房主快照的镜像，避免两个 Boss）
-    if (G.map && G.map.boss && !G.bossSpawned && !(G.coopRole === 'client' && G.coopShared)) {
+    // 对决 P4：导演接管时（G.duel.on）不走 bossAt 时钟 —— R2 清场 → 静场 2s → 导演自己 spawnBoss()
+    if (G.map && G.map.boss && !G.bossSpawned && !(G.coopRole === 'client' && G.coopShared) && !(G.duel && G.duel.on)) {
       // 战斗图写了 Boss 却漏写 bossAt，在这里会静默变成「永远不刷」——at 恒为 0，条件是 at > 0。
       // 掩月宗就是这么卡了一个版本：小怪滚滚来，Boss 到不了，玩家一直打空场。
       // 所以给一个兜底时点：战斗图漏填一律 120s 登场，「有 Boss 就一定会来」。
@@ -10229,6 +10415,7 @@
       }
     }
     if (G.trial) updateTrial(dt);   // 开局教学战：场上清空即结算
+    if (duelOn()) duelTick(dt);     // 对决 P4：三轮导演（R1 → R2 → 静场 → R3 首领；非 combat 图 / 非 ?duel=1 直接空转）
     // Boss 战后收取战利品（演出 + 自动入袋）
     if (G.vacuumT > 0) {
       G.vacuumT -= dt;
@@ -12795,6 +12982,7 @@
     G.breakHinted = false;   // 瓶颈弹幕每图只提一次
     G._keT = 0;              // 「克」字节流按本图时间算，换图要归零（否则上一张图的时间戳会把它一直压着）
     resetBattleSub();        // 战斗字幕：每图从头放（进图后首次 update 补放 open）
+    G.duel = null; renderDuelRound();   // 对决 P4：三轮导演每图重来（combat 图进战首帧懒建）
     // 境界压制：缓存按等级对算，换图要清；「已经说过一次」的也清（每张图各报一次）
     G._press = null; G._pressKey = ''; G._pressShown = '';
     G.minorHint = 0;         // 小境界关口弹幕也每图只提一次
@@ -17259,6 +17447,7 @@
   const elSkillrow = document.getElementById('skillrow');
   const elBuffrow = document.getElementById('buffrow');
   const elWeatherTag = document.getElementById('weatherTag');
+  const elDuelRound = document.getElementById('duelRound');     // 对决 P4：三轮轮次签（第1轮/3 · 试手 …）
   const elSchoolTag = document.getElementById('schoolTag');
   const elVictoryTrial = document.getElementById('victoryTrial');
   const elVictoryPhase = document.getElementById('victoryPhase');
@@ -19383,7 +19572,12 @@
         trashWind: (G.enemies || []).filter(e => e && e.duelRed && e.redPhase === 'wind').length,
         slots: (G.enemies || []).filter(e => e && e._slot).length,
         redGap: +Math.max(0, (G._duelTrashGapAt || 0) - G.time).toFixed(2),
-        side: G.player ? { t: +((G.player._sideT || 0)).toFixed(2), readyAt: +(G.player._sideReadyAt || 0).toFixed(2), dir: G.player._sideDir ? [G.player._sideDir.x, G.player._sideDir.y] : null } : null
+        side: G.player ? { t: +((G.player._sideT || 0)).toFixed(2), readyAt: +(G.player._sideReadyAt || 0).toFixed(2), dir: G.player._sideDir ? [G.player._sideDir.x, G.player._sideDir.y] : null } : null,
+        // P4 三轮导演：当前阶段 / 轮次 / 补怪计时 / 轮次签（非导演图恒 null）
+        dir: G.duel ? { on: !!G.duel.on, phase: G.duel.phase, tag: G.duel.tag, round: G.duel.round, t: +G.duel.t.toFixed(2),
+          alive: (G.enemies || []).filter(e => e && !e._dead).length, addT: +(G.duel.addT || 0).toFixed(2),
+          rewardXp: G.duel.rewardXp || 0, lastText: G.duel.lastText || '' } : null,
+        roundTag: elDuelRound ? { on: elDuelRound.classList.contains('on'), text: elDuelRound.textContent, title: elDuelRound.title } : null
       };
     },
     // 对决 P2 探针：强制 Boss 下一套连段（steps = kit.skills 下标数组；空 = 只读当前状态）/ 读状态

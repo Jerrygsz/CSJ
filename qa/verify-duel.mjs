@@ -1,4 +1,4 @@
-// 对决节奏回归闸门（第129轮 P1 + 第130轮 P2 小怪红招 + 第131轮 P2余下/P3 · ?duel=1 灰度）
+// 对决节奏回归闸门（第129轮 P1 + 第130轮 P2 小怪红招 + 第131轮 P2余下/P3 + 第132轮 P4 三轮导演 · ?duel=1 灰度）
 //
 // 验的东西（与 js/duel.js 数据层配套的 runtime 接线）：
 //   招生：Boss / 精英 / 同场强敌生成时挂上四色标记（b.duel.colors 与 kit.skills 同下标）；红牌小怪挂 e.duelRed
@@ -11,7 +11,11 @@
 //       二阶段换牌（第一条白→蓝 / 第一条蓝→红）、弹反蓝削罩 18%、出蓝扣罩 4% / 出黑扣罩 10%、
 //       进攻名额（纯小怪 3 / 有精英或 Boss 2；无名额只在 180px 外圈游走）
 //   P3：白招自动侧身（只认白；红 / 蓝 / 黑永不自动；纯走路不给无敌帧 / 不占闪身 CD；有输入立刻让位）
-//   守门：不带 ?duel=1 时全部关掉，旧节奏与在册 43 闸零影响（对照组实机验证）
+//   P4：三轮导演（仅 ?duel=1 的 combat 图、单机）：R1 试手 3 小怪 + 1 精英（elites[0]）→ 清场 1.2s →
+//       R2 加压 4 小怪 + 1 精英（elites[1]；无则同精英 ×1.15）→ 清场 1.2s → 静场 2s「妖气逼近」→
+//       R3 首领（主 Boss：HP ×1.7、普通招 ×0.45；红 / 黑按玩家气血另算）；Boss 战每 8–10s 补 1–2 只小怪（同屏上限 4）；
+//       轮次签 #duelRound；回合清场补发经验 + 灵石；extraBoss 续战照旧（标「续战」）；spawnDirector / bossAt 旧时钟让位
+//   守门：不带 ?duel=1 时全部关掉，旧节奏与在册 44 闸零影响（对照组实机验证）
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -89,8 +93,24 @@ ok(/duelRedBlocked\(\)/.test(sbFn) && /duelRedBlocked\(\)/.test(suFn) && /if \(_
 ok(/bb\.dcol === 'red' \|\| bb\.dcol === 'black'/.test(game) && /if \(e\.duelRed && e\.redPhase === 'wind'\) \{/.test(game),
   'P2：红招弹体呼吸红晕 + 红牌小怪读条脚下红环');
 const duelSrc = fs.readFileSync(join(root, 'js/duel.js'), 'utf8');
-ok(/const VERSION = 'duel-20261229C';/.test(duelSrc) && /const TRASH = \{/.test(duelSrc) && /const AUTO = \{/.test(duelSrc) && /phase2Marks: phase2Marks/.test(duelSrc),
-  'js/duel.js：VERSION = duel-20261229C，含 TRASH 小怪红招 / AUTO 自动侧身 / phase2Marks 换牌参数');
+ok(/const VERSION = 'duel-20261229D';/.test(duelSrc) && /const TRASH = \{/.test(duelSrc) && /const AUTO = \{/.test(duelSrc) && /const ROUND = \{/.test(duelSrc) && /phase2Marks: phase2Marks/.test(duelSrc),
+  'js/duel.js：VERSION = duel-20261229D，含 TRASH 小怪红招 / AUTO 自动侧身 / ROUND 三轮导演 / phase2Marks 换牌参数');
+ok(/function duelDirectorOn\(m\)/.test(game) && /function duelTick\(dt\)/.test(game) && /function duelDirSpawnRound\(n\)/.test(game) && /function renderDuelRound\(\)/.test(game),
+  'P4：三轮导演（duelDirectorOn / duelTick / duelDirSpawnRound / renderDuelRound）');
+ok(/const ROUND = \{[\s\S]*?first:  \{ label: '试手', mobs: 3, elite: 0, buffer: 1\.2, stones: 6 \}[\s\S]*?second: \{ label: '加压', mobs: 4, elite: 1, buffer: 1\.2, r2EliteMul: 1\.15, stones: 10 \}[\s\S]*?warn:   \{ label: '首领', sec: 2\.0 \}/.test(duelSrc) &&
+   /boss:   \{ label: '首领', addEvery: \{ min: 8\.0, max: 10\.0 \}, addCount: \{ min: 1, max: 2 \}, addCap: 4, addFirst: 6\.0 \}/.test(duelSrc),
+  'P4：DUEL.ROUND 数值（R1 3+1 / R2 4+1 / 缓冲 1.2s / 静场 2s / 补怪 8–10s 1–2 只上限 4）');
+const sdFn = (game.match(/function spawnDirector\(dt\)\s*\{[\s\S]*?\n  \}\n/) || [''])[0];
+ok(/if \(G\.duel && G\.duel\.on\) return;/.test(sdFn), 'P4：spawnDirector 在导演接管时整段让位（不再按时间刷怪 / 定时精英）');
+ok(/&& !\(G\.duel && G\.duel\.on\)\) \{/.test(game) && /if \(duelOn\(\)\) duelTick\(dt\);/.test(game) && /G\.duel = null; renderDuelRound\(\);/.test(game),
+  'P4：旧 bossAt 出场块让位；update 尾部挂 duelTick；resetRun 清 G.duel 与轮次签');
+ok(/function spawnElite\(idx, hpMul, dmgMul, at\)/.test(game) && /const hpK = k \* \(hpMul == null \? 1 : hpMul\);/.test(game) && /const dmgK = k \* \(dmgMul == null \? 1 : dmgMul\);/.test(game),
+  'P4：spawnElite 支持倍率 / 落点可选参数（旧调用不传参 = 数值不变）');
+const sbfFn = (game.match(/function spawnBossFrom\(cfg, isExtra, role, noSub\)\s*\{[\s\S]*?\n  \}\n/) || [''])[0];
+ok(/const _duelDir = duelDirectorOn\(\);/.test(sbfFn) && /_dN \? _dN\.hp\.boss : 1/.test(sbfFn) && /_dN \? _dN\.dmg\.boss : 1/.test(sbfFn),
+  'P4：R3 首领数值（HP ×1.7 / 普通招 ×0.45 走 DUEL.NUM.hp.boss / dmg.boss）');
+ok(/id="duelRound"/.test(html) && /#duelRound\.on \{ display: inline-flex;/.test(css) && /const elDuelRound = document\.getElementById\('duelRound'\);/.test(game),
+  'P4：轮次签 #duelRound（顶栏小签 DOM / CSS .on / elDuelRound 引用）');
 
 console.log('\n== 真实页面 · ?duel=1 ==');
 const browser = await chromium.launch({ channel: 'chrome' });
@@ -435,8 +455,8 @@ const T = await page.evaluate(() => {
   return out;
 });
 
-ok(T.cfg && T.cfg.version === 'duel-20261229C' && T.cfg.tele >= 0.8 && T.cfg.teleMin >= 0.8 && T.cfg.pct.cast > 0.2 && T.cfg.gap.min >= 3,
-  'P2：DUEL.TRASH 参数就位（duel-20261229C / 读条 0.86s / 红伤 26–30% / 全局间隔 3.2–5.0s）', T.cfg);
+ok(T.cfg && T.cfg.version === 'duel-20261229D' && T.cfg.tele >= 0.8 && T.cfg.teleMin >= 0.8 && T.cfg.pct.cast > 0.2 && T.cfg.gap.min >= 3,
+  'P2：DUEL.TRASH 参数就位（duel-20261229D / 读条 0.86s / 红伤 26–30% / 全局间隔 3.2–5.0s）', T.cfg);
 ok(T.cast.mark.has && T.cast.mark.kind === 'cast' && T.cast.mark.redT >= 4 && T.cast.mark.redT <= 9,
   'P2 招生：cast 红牌小怪（kui2 灵光炮）出生即带红牌 + 首招延迟 4.5–8.5s', T.cast.mark);
 ok(T.cast.wind.phase === 'wind' && near(T.cast.wind.wind, 0.86, 0.03) && T.cast.wind.tellN === 1 && T.cast.wind.col === 'red' &&
@@ -661,8 +681,8 @@ const M = await page.evaluate(() => {
   return out;
 });
 
-ok(M.cfg.v === 'duel-20261229C' && M.cfg.auto && M.cfg.auto.dist >= 46 && M.cfg.auto.dist <= 60 && M.cfg.auto.cd >= 1.3 && M.cfg.slots.squad === 3 && M.cfg.slots.withElite === 2 && M.cfg.hoverR >= 170,
-  'P2 余下 / P3 参数就位（duel-20261229C：侧身 52px / CD 1.4s / 名额 3–2 / 外圈 180px）', M.cfg);
+ok(M.cfg.v === 'duel-20261229D' && M.cfg.auto && M.cfg.auto.dist >= 46 && M.cfg.auto.dist <= 60 && M.cfg.auto.cd >= 1.3 && M.cfg.slots.squad === 3 && M.cfg.slots.withElite === 2 && M.cfg.hoverR >= 170,
+  'P2 余下 / P3 参数就位（duel-20261229D：侧身 52px / CD 1.4s / 名额 3–2 / 外圈 180px）', M.cfg);
 ok(M.combo && M.combo.p1 && M.combo.p1.n === M.combo.want1 && M.combo.p1.col === 'white',
   '连段模板：第一段是 lead 白招（按前摇起手）', M.combo && M.combo.p1);
 ok(M.combo && M.combo.mid.i === 1 && M.combo.mid.pending === null && M.combo.mid.t > 0.1 && M.combo.mid.t <= 0.5,
@@ -734,6 +754,127 @@ ok(Math.abs(K1.dx) <= 0.5 && K1.dy < -5 && K1.sideT === 0 && K1.readyAt === 0 &&
 ok(pageErrs.length === 0, '?duel=1 第 2 页零未捕获异常', pageErrs.slice(0, 2));
 
 
+// ================= P4：三轮导演（?duel=1 · combat 图）=================
+console.log('\n== P4 三轮导演（?duel=1 · combat 图）==');
+const page3 = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const page3Errs = [];
+page3.on('pageerror', e => page3Errs.push(String(e)));
+await page3.goto('file://' + join(root, 'index.html') + '?test=1&duel=1&duelgate=4');
+await page3.waitForFunction(() => !!window.__FR && !!window.DUEL, null, { timeout: 15000 });
+const Q = await page3.evaluate(() => {
+  const F = window.__FR, G = F.G, out = {};
+  const dir = () => F.duel().dir, tag = () => F.duel().roundTag;
+  const wait = (pred, maxF, dt) => { let n = 0; while (n < maxF && !pred()) { F.tickFrames(1, dt || 0.05); n++; } return n; };
+  const setup = (id) => {
+    F.clearProgress(); F.setLevel(40); F.unlockAll(); F.muteStory(true); F.setGod(true);
+    if (F.setWeather) F.setWeather(null);
+    F.enterMap(id, 'easy');
+    for (let i = 0; i < 40 && G.state === 'dialog'; i++) F.skipStory();
+    if (F.setWeather) F.setWeather(null);
+  };
+  // —— ningcui：2 精英的 combat 图（无 intro / extra / coBoss）——
+  setup('ningcui');
+  out.enter = { state: G.state, dir: dir(), tag: tag() };
+  F.tickFrames(2, 0.02);
+  const r1 = G.enemies.slice();
+  const r1Ids = r1.map(e => e._id);
+  const m1 = r1.find(e => e.duelMob), e1 = r1.find(e => e.elite);
+  out.r1 = { dir: dir(), tag: tag(), n: r1.length, mobs: r1.filter(e => e.duelMob).length, elites: r1.filter(e => e.elite).length,
+    eliteName: e1 && e1.name, types: r1.filter(e => e.duelMob).map(e => e.type), bossSpawned: G.bossSpawned };
+  // 基准小怪（spawnNear 不带导演倍率）：血量 ×3.5 / 伤害 ×0.45
+  F.spawnNear(240, 0, m1.type, false, 0);
+  const bm = G.enemies[G.enemies.length - 1];
+  out.r1.mobHpK = +(m1.maxhp / bm.maxhp).toFixed(3); out.r1.mobDmgK = +(m1.dmg / bm.dmg).toFixed(3);
+  G.enemies.pop();
+  // 基准精英（F.elite(0) 不带导演倍率）：血量 ×2.2 / 伤害 ×0.45
+  F.elite(0);
+  const be = G.enemies[G.enemies.length - 1];
+  out.r1.eliteHpK = +(e1.maxhp / be.maxhp).toFixed(3); out.r1.eliteDmgK = +(e1.dmg / be.dmg).toFixed(3);
+  G.enemies.pop();
+  // 不补怪：1.3s 内场上没有新 id 的怪（旧 spawnDirector 已被导演屏蔽；导演 R1 只放一次）
+  F.tickFrames(26, 0.05);
+  out.noRespawn = { fresh: G.enemies.filter(e => r1Ids.indexOf(e._id) < 0).length, n: G.enemies.length, add: G.enemies.filter(e => e._duelAdd).length, phase: dir() && dir().phase };
+  // 清场 R1 → 1.2s → R2
+  G.enemies.length = 0;
+  const n1 = wait(() => dir() && dir().phase === 'gap1', 60);
+  out.gap1 = { n: n1, dir: dir(), tag: tag() };
+  const n2 = wait(() => dir() && dir().phase === 'r2', 60);
+  const r2 = G.enemies.slice();
+  out.r2 = { n: n2, dir: dir(), tag: tag(), total: r2.length, mobs: r2.filter(e => e.duelMob).length,
+    elites: r2.filter(e => e.elite).map(e => e.name), types: r2.filter(e => e.duelMob).map(e => e.type), bossSpawned: G.bossSpawned, bossActive: G.bossActive };
+  // 清场 R2 → gap2 → warn（2s 静场）→ Boss
+  G.enemies.length = 0;
+  wait(() => dir() && dir().phase === 'gap2', 60);
+  const nw = wait(() => dir() && dir().phase === 'warn', 60);
+  out.warn = { n: nw, dir: dir(), tag: tag(), bossSpawned: G.bossSpawned, bossActive: G.bossActive, st: G.duel.lastText };
+  const nb = wait(() => dir() && dir().phase === 'boss', 80);
+  out.boss = { n: nb, dir: dir(), tag: tag(), name: G.boss && G.boss.name, hp: G.boss && Math.round(G.boss.maxhp),
+    dmg: G.boss && +G.boss.dmg.toFixed(3), bossActive: G.bossActive, bossSpawned: G.bossSpawned, en: G.enemies.length, addT: +(G.duel.addT || 0).toFixed(1) };
+  if (G.boss) { G.boss.hp = G.boss.maxhp = 1e9; G.boss.spd = 0; }   // 防玩家自动输出在测量途中把 Boss 打死
+  // 补怪：Boss 出场后 6s 起，每 8–10s 补 1–2 只（带 _duelAdd）
+  const na = wait(() => G.enemies.some(e => e && e._duelAdd), 300);
+  const adds = G.enemies.filter(e => e && e._duelAdd);
+  out.add = { n: na, dt: +(na * 0.05).toFixed(2), count: adds.length, types: adds.map(e => e.type), nextT: +(G.duel.addT || 0).toFixed(2), cap: G.duel.addCap };
+  // 上限：场上凑满 4 只（普通怪）→ addT 归零也不补（把上限顶住）
+  G.enemies.length = 0;
+  for (let i = 0; i < 4; i++) F.spawnNear(200 + i * 6, 0, 'haishou', false, 0);
+  G.duel.addT = 0;
+  F.tickFrames(1, 0.05);
+  out.addCap = { total: G.enemies.length, adds: G.enemies.filter(e => e._duelAdd).length, nextT: +(G.duel.addT || 0).toFixed(2) };
+  G.enemies.length = 0;
+  // extraBoss 续战：planRole 变 extra 时轮次签改「续战」
+  if (G.boss) G.boss.planRole = 'extra';
+  F.tickFrames(1, 0.02);
+  out.extra = { tag: G.duel.tag, text: tag().text, title: tag().title };
+  // Boss 倒 → done（轮次签隐藏）
+  G.bossActive = false; G.bossSpawned = true; G.vacuumT = 0;
+  F.tickFrames(1, 0.02);
+  out.done = { dir: dir(), tag: tag() };
+  // —— xuechi：只有 1 个精英 → R2 同精英强化 ×1.15 ——
+  setup('xuechi');
+  F.tickFrames(2, 0.02);
+  const x1 = G.enemies.find(e => e.elite);
+  const x1Name = x1 && x1.name, x1Hp = x1 && x1.maxhp;
+  G.enemies.length = 0;
+  wait(() => dir() && dir().phase === 'gap1', 60);
+  wait(() => dir() && dir().phase === 'r2', 60);
+  const x2 = G.enemies.find(e => e.elite);
+  out.xuechi = { r1: x1Name, r2: x2 && x2.name, hpK: x2 && x1 ? +(x2.maxhp / x1Hp).toFixed(3) : 0, total: G.enemies.length, mobs: G.enemies.filter(e => e.duelMob).length };
+  out.err = F.lastError().err;
+  return out;
+});
+ok(Q.enter.dir === null && Q.r1 && Q.r1.dir && Q.r1.dir.phase === 'r1' && Q.r1.tag.on === true && /第1轮\/3/.test(Q.r1.tag.text) && /试手/.test(Q.r1.tag.text),
+  'P4 进场：首帧懒建导演 → R1 试手，轮次签亮「第1轮/3 · 试手」', Q.r1 && Q.r1.tag);
+ok(Q.r1 && Q.r1.n === 4 && Q.r1.mobs === 3 && Q.r1.elites === 1 && Q.r1.eliteName === '六级妖兽' && Q.r1.bossSpawned === false,
+  'P4 R1 试手：3 小怪（最多 2 种）+ 1 精英（elites[0] = 六级妖兽），Boss 尚未出场', Q.r1 && { n: Q.r1.n, types: Q.r1.types, elite: Q.r1.eliteName });
+ok(Q.r1 && near(Q.r1.mobHpK, 3.5, 0.02) && near(Q.r1.mobDmgK, 0.45, 0.01), 'P4 小怪数值：血量 ×3.5 / 伤害 ×0.45（血厚·普攻磨血）', Q.r1 && { hpK: Q.r1.mobHpK, dmgK: Q.r1.mobDmgK });
+ok(Q.r1 && near(Q.r1.eliteHpK, 2.2, 0.03) && near(Q.r1.eliteDmgK, 0.45, 0.01), 'P4 精英数值：血量 ×2.2 / 伤害 ×0.45', Q.r1 && { hpK: Q.r1.eliteHpK, dmgK: Q.r1.eliteDmgK });
+ok(Q.noRespawn && Q.noRespawn.fresh === 0 && Q.noRespawn.n <= 4 && Q.noRespawn.add === 0, 'P4 不补怪：R1 场上 1.3s 内没有新怪（旧 spawnDirector 让位）', Q.noRespawn);
+ok(Q.gap1 && Q.gap1.dir && Q.gap1.dir.phase === 'gap1' && Q.gap1.n >= 20 && Q.gap1.n <= 30,
+  'P4 清场缓冲：R1 全灭后等 1.2s（24 帧 @0.05s）才进下一段', Q.gap1 && { n: Q.gap1.n, dir: Q.gap1.dir });
+ok(Q.r2 && Q.r2.dir && Q.r2.dir.phase === 'r2' && Q.r2.tag.on === true && /第2轮\/3/.test(Q.r2.tag.text) && /加压/.test(Q.r2.tag.text) &&
+   Q.r2.total === 5 && Q.r2.mobs === 4 && Q.r2.elites.length === 1 && Q.r2.elites[0] === '妖蟒' && Q.r2.bossSpawned === false,
+  'P4 R2 加压：4 小怪 + 1 精英（elites[1] = 妖蟒），轮次签「第2轮/3 · 加压」，Boss 未出', Q.r2 && { d: Q.r2.dir, tag: Q.r2.tag && Q.r2.tag.text, elites: Q.r2.elites, total: Q.r2.total });
+ok(Q.warn && Q.warn.dir && Q.warn.dir.phase === 'warn' && Q.warn.tag.on === true && /第3轮\/3/.test(Q.warn.tag.text) && /首领/.test(Q.warn.tag.text) &&
+   /妖气逼近 · 七级妖兽 将至/.test(Q.warn.st) && Q.warn.bossSpawned === false && Q.warn.bossActive === false,
+  'P4 静场：R2 清场后 1.2s 进「妖气逼近 · 七级妖兽 将至」2s 静场（轮次签切「第3轮/3 · 首领」，Boss 未现身）', Q.warn && { d: Q.warn.dir, tag: Q.warn.tag && Q.warn.tag.text, st: Q.warn.st });
+ok(Q.boss && Q.boss.dir && Q.boss.dir.phase === 'boss' && Q.boss.n >= 38 && Q.boss.n <= 44 && Q.boss.tag.on === true && /第3轮\/3/.test(Q.boss.tag.text) &&
+   Q.boss.name === '七级妖兽' && Q.boss.bossActive === true && Q.boss.bossSpawned === true,
+  'P4 R3 首领：静场 2s（40 帧）到点后主 Boss 七级妖兽现身，轮次签「第3轮/3 · 首领」', Q.boss && { d: Q.boss.dir, name: Q.boss.name, n: Q.boss.n });
+ok(Q.add && Q.add.dt >= 5.9 && Q.add.dt <= 6.6 && Q.add.count >= 1 && Q.add.count <= 2 && Q.add.nextT >= 7.9 && Q.add.nextT <= 10.1 && Q.add.cap === 4 &&
+   Q.add.types.every(t => ['haishou', 'yuyao'].indexOf(t) >= 0),
+  'P4 Boss 战补怪：出场 6s 后第一波 1–2 只（取自本图小怪），下一次 8–10s 后', Q.add);
+ok(Q.addCap && Q.addCap.total === 4 && Q.addCap.adds === 0 && Q.addCap.nextT >= 7.9 && Q.addCap.nextT <= 10.1,
+  'P4 补怪上限：场上满 4 只时到点也不补（addT 重置为 8–10s）', Q.addCap);
+ok(Q.extra && Q.extra.tag === 'extra' && /续战/.test(Q.extra.text) && /七级妖兽/.test(Q.extra.text),
+  'P4 extraBoss 续战：planRole=extra 时轮次签改「续战 · 七级妖兽」', Q.extra);
+ok(Q.done && Q.done.dir && Q.done.dir.phase === 'done' && Q.done.tag.on === false,
+  'P4 收尾：Boss 倒后导演 done，轮次签收起', Q.done && { d: Q.done.dir, tag: Q.done.tag });
+ok(Q.xuechi && Q.xuechi.r1 === '守池尸魈' && Q.xuechi.r2 === '守池尸魈' && near(Q.xuechi.hpK, 1.15, 0.02) && Q.xuechi.total === 5 && Q.xuechi.mobs === 4,
+  'P4 单精英图（xuechi）：R1 elites[0] → R2 同精英强化 ×1.15（仍 4 小怪 + 1 精英）', Q.xuechi);
+ok(page3Errs.length === 0 && Q.err === '', '?duel=1 第 3 页（P4 导演）零未捕获异常', { page3Errs: page3Errs.slice(0, 2), err: Q.err });
+
+
 console.log('\n== 对照组 · 不带 ?duel=1（旧节奏零影响）==');
 const page2 = await browser.newPage({ viewport: { width: 390, height: 844 } });
 const page2Errs = [];
@@ -779,6 +920,28 @@ ok(C.on === false, '无 ?duel=1：duelOn() = false', C.on);
 ok(C.bossDuel === false && C.btn === false, '无 ?duel=1：Boss 不挂标记、「闪」圈不亮', C);
 ok(C.parried === 1 && C.taken < 5, '无 ?duel=1：红标记弹仍走旧弹反（格开成功、不掉血）', C);
 ok(C.trashRed === false && C.trashWind === false && !C.trashErr, '无 ?duel=1：红牌兵种不挂红招、不读条', C);
+// 对照组 P4：无 ?duel=1 的 combat 图（ningcui）不走三轮导演；同时取一份无倍率 Boss 基准做数值对照
+const C2 = await page2.evaluate(() => {
+  const F = window.__FR, G = F.G;
+  F.clearProgress(); F.setLevel(40); F.unlockAll(); F.muteStory(true); F.setGod(false);
+  if (F.setWeather) F.setWeather(null);
+  F.enterMap('ningcui', 'easy');
+  for (let i = 0; i < 40 && G.state === 'dialog'; i++) F.skipStory();
+  if (F.setWeather) F.setWeather(null);
+  if (F.setSpawn) F.setSpawn(false);
+  G.enemies.length = 0; G.boss = null; G.bossSpawned = false; G.bossActive = false;
+  F.tickFrames(5, 0.02);
+  const noDir = { state: G.state, dir: F.duel().dir, on: F.duel().on, tagOn: F.duel().roundTag ? F.duel().roundTag.on : null, en: G.enemies.length, bossSpawned: G.bossSpawned };
+  F.boss();
+  noDir.ref = { name: G.boss && G.boss.name, hp: G.boss && Math.round(G.boss.maxhp), dmg: G.boss && +G.boss.dmg.toFixed(3) };
+  noDir.err = F.lastError().err;
+  return noDir;
+});
+ok(C2.dir === null && C2.on === false && C2.tagOn === false && C2.en === 0 && C2.bossSpawned === false && C2.ref && C2.ref.name === '七级妖兽' && C2.err === '',
+  '对照组：无 ?duel=1 的 combat 图不走三轮导演（G.duel 空、无 R1 怪、轮次签隐藏、Boss 仍由旧 bossAt 时钟出场）', C2);
+const hpK = Q.boss.hp / C2.ref.hp, dmgK = Q.boss.dmg / C2.ref.dmg;
+ok(Math.abs(hpK - 1.7) <= 0.01 && Math.abs(dmgK - 0.45) <= 0.006,
+  'P4 首领数值：HP ×1.7 / 普通招 ×0.45（与无 ?duel=1 同图同等级 Boss 基准对照）', { hpK: +hpK.toFixed(3), dmgK: +dmgK.toFixed(3), duel: Q.boss, ref: C2.ref });
 ok(page2Errs.length === 0 && C.err === '', '对照组页面零异常', { page2Errs, err: C.err });
 
 await browser.close();

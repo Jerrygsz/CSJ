@@ -1733,6 +1733,15 @@ body[data-skin="guigu"] .bpip b { color: inherit; font-weight: 400; }
 #weatherTag i { font-style: normal; font-weight: 700; }
 body[data-skin="guigu"] #weatherTag { background: rgba(143,47,36,0.10); border-left-color: #8f2f24; color: #8f2f24; text-shadow: none; }
 
+/* ---------- 对决三轮（P4）：轮次签（与天时签同款） ---------- */
+#duelRound { display: none; align-self: flex-start; margin-top: 2px; padding: 0 6px; border-radius: 2px;
+  background: rgba(8,10,14,0.42); border-left: 2px solid currentColor; font-size: var(--fs-micro);
+  letter-spacing: 1px; color: #ffd98a; line-height: 1.6; text-shadow: 0 1px 2px rgba(0,0,0,0.7); }
+#duelRound.on { display: inline-flex; align-items: center; gap: 5px; }
+#duelRound b { font-weight: 400; opacity: .72; }
+#duelRound i { font-style: normal; font-weight: 700; }
+body[data-skin="guigu"] #duelRound { background: rgba(143,47,36,0.10); border-left-color: #8f2f24; color: #8f2f24; text-shadow: none; }
+
 /* ---------- 双人联机面板 ---------- */
 .coop-body { display: flex; flex-direction: column; gap: var(--sp-3); }
 .coop-line { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-cap); color: var(--ok-soft); }

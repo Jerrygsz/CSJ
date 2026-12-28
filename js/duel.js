@@ -1,5 +1,5 @@
 /* =========================================================================
- * js/duel.js — 对决节奏「四色语法」数据层（P1 + P2 小怪红招 / 连段 / 名额 / 换牌 + P3 自动侧身）
+ * js/duel.js — 对决节奏「四色语法」数据层（P1 + P2 小怪红招 / 连段 / 名额 / 换牌 + P3 自动侧身 + P4 三轮导演）
  * -------------------------------------------------------------------------
  * 口径（2026-12-29 方案定稿）：
  *   敌人四色：白 = 普攻 / 蓝 = 重招（弹反）/ 红 = 必杀（只能闪·看破）/
@@ -20,12 +20,13 @@
  *   DUEL.TRASH                     → 小怪红招参数（P2：读条 / 伤害 / 突进 / 全局间隔）
  *   DUEL.NUM / DUEL.TOKENS / DUEL.SEQ → 数值与调度（连段 / 名额 / 换牌 / 削罩）
  *   DUEL.AUTO                      → 主角自动化：P3 白招自动侧身（只认白，红蓝黑永不自动闪）
- *   DUEL.audit()                   → 自检（每只有红、模板合法、黑只从多余的红里出）
+ *   DUEL.ROUND                     → P4 三轮导演：R1 试手 → R2 加压 → 静场 → R3 首领（倍率 / 间隔 / 补怪 / 奖励）
+ *   DUEL.audit()                   → 自检（每只有红、模板合法、黑只从多余的红里出、导演数值合法）
  * ========================================================================= */
 window.DUEL = (function () {
   'use strict';
 
-  const VERSION = 'duel-20261229C';
+  const VERSION = 'duel-20261229D';
 
   // —— 0. 四色语义 ——
   // act: auto 自动处理 / tap 点按「护」 / dash 闪身
@@ -169,6 +170,23 @@ window.DUEL = (function () {
       evalEvery: 0.05,      // 威胁评估节流（秒）
       holdMax: 0.45         // 单步最长持续时间（秒）
     }
+  };
+
+  // —— 7d. 三轮导演（P4）——
+  // 只对「有主 Boss 的 combat 图」生效（?duel=1、单机、非试炼 / 非替代胜利）：
+  //   R1「试手」：3 小怪（最多 2 种，取自 m.enemies）+ 1 精英（m.elites[0]）→ 清场缓冲 1.2s
+  //   R2「加压」：4 小怪 + 1 精英（m.elites[1]；无第 2 个则同精英 ×1.15）→ 清场缓冲 1.2s
+  //   静场 2s「妖气逼近」+ 警示音 → R3「首领」：主 Boss（HP ×1.7、普通招 ×0.45；红 / 黑按玩家气血另算）
+  //   Boss 战期间每 8–10s 补 1–2 只小怪（同屏存活上限 4）；extraBoss 续战照旧（轮次签标「续战」）。
+  //   每轮清场补发经验（折算等量小怪）+ 灵石，保住升级 / 顿悟节奏。
+  const ROUND = {
+    first:  { label: '试手', mobs: 3, elite: 0, buffer: 1.2, stones: 6 },
+    second: { label: '加压', mobs: 4, elite: 1, buffer: 1.2, r2EliteMul: 1.15, stones: 10 },
+    warn:   { label: '首领', sec: 2.0 },
+    boss:   { label: '首领', addEvery: { min: 8.0, max: 10.0 }, addCount: { min: 1, max: 2 }, addCap: 4, addFirst: 6.0 },
+    spawnR: { mob: [120, 190], elite: [150, 210], add: [180, 260] },   // 以玩家为心的环距（px）
+    tune:   { houshan: { hpScale: 0.6 } },   // 教学图（后山）低倍率
+    mobKindsMax: 2
   };
 
   // —— 8. 纯函数 ——
@@ -407,6 +425,11 @@ window.DUEL = (function () {
     for (const k of out.noRed) out.violations.push('no-red:' + k);
     for (const k of out.noBlue) if (!NO_BLUE_OK[k]) out.violations.push('no-blue:' + k);
     for (const k of out.tmplBad) out.violations.push('tmpl:' + k);
+    // P4：三轮导演数值合法（每轮有怪、间隔正数、补怪上限与数量自洽）
+    if (!(ROUND.first.mobs >= 1 && ROUND.second.mobs >= ROUND.first.mobs && ROUND.warn.sec > 0 &&
+          ROUND.boss.addEvery.min > 0 && ROUND.boss.addCap >= ROUND.boss.addCount.max && ROUND.first.buffer > 0)) {
+      out.violations.push('round:bad');
+    }
     return Object.assign(out, { ok: out.violations.length === 0 });
   }
 
@@ -422,6 +445,7 @@ window.DUEL = (function () {
     NUM: NUM,
     TRASH: TRASH,
     AUTO: AUTO,
+    ROUND: ROUND,
     // 纯函数
     threat: threat,
     autoColor: autoColor,
