@@ -68,7 +68,8 @@ const ITEMS = [
   { key: 'battle-sub', file: 'verify-battle-sub.mjs', kind: 'gate', desc: '战斗字幕（原著字幕条 · 83 张战斗图 930 条）：每图 10–15 条（467 条核心事件句 + 463 条同章对白/旁白补入 mid 池，每图 mid ≥ 6），按进程切换（开场 / 中段 9·30·58·90s / Boss 现身 / 续战 / 二阶段 / 断招破绽 / 追兵 / 脱身 / 伏诛 / 收场）；同一条字幕一场战斗内只出现一次（用过即弃、绝不轮转重播，整池用尽静默）；#bsub 双皮（墨底金边 + 鬼谷纸底）、不挡点击、暂停/非战斗/破境/弹反时收起；旧战斗横幅全部移除、非战斗提示仍走 #banner' },
   { key: 'fun-batch', file: 'verify-fun-batch1.mjs', kind: 'gate', desc: '玩法第一批（20261219I）：天时异变（83 战斗图每局一条时令：雷雨/血月/雾瘴/煞潮/妖王巡山，实机验证雷法 +25%/来袭 +20%/煞气 +35%/妖速 +8%/精英提前至 60 息，战前可见 + 顶栏天时签）+ 三关试炼（通关/历练/破法，83 图四族判定，结算三枚星印 + 修行图卡片 ★ + save.trials 只记最好）+ 伏诛演出（主 Boss 倒下 1.6 秒斜墨斩 + 朱印 + 原著伏诛句，不阻塞收场）' },
   { key: 'fun-batch2', file: 'verify-fun-batch2.mjs', kind: 'gate', desc: '玩法第二批（20261219J）：功法觉醒（本境界封顶即质变：进攻型 7 式分光/追魂/漫天/连锁/罡环/天罗/镇岳 + 被动圆满 ×1.5，save.awakens 永久）+ 流派共鸣（六系剑鸣/雷动/煞渊/不灭/通玄/五行，同系 3 门成派，charmBonus 实机接入伤害/攻速/暴击/减伤/气血/煞气，顶栏共鸣签）+ 本命法相（首通首领战斗图铸一尊，结算题款 + 图卡小注，每尊全伤害与气血 +1.5% 封顶 30%，战斗中每 12 息现身一击）' },
-  { key: 'parry-reentry', file: 'verify-parry-reentry.mjs', kind: 'gate', desc: '弹反清场重入修复（第128轮）：弹幕 / 地面招式（光柱·横扫·地刺）触发弹反 → parryBlast 同帧清掉近身弹幕，updateEBullets / updateHazards 不再因下标越界读 undefined 抛 TypeError（「脚本出错 · 已跳过这一帧」）；命中后按引用 indexOf 移除不再误删远弹、循环下标对齐数组新长度；实机复现近弹×2+远弹、近弹在前远弹在后、连续 40 帧弹幕、3 光柱、地刺多点位皆零异常' }
+  { key: 'parry-reentry', file: 'verify-parry-reentry.mjs', kind: 'gate', desc: '弹反清场重入修复（第128轮）：弹幕 / 地面招式（光柱·横扫·地刺）触发弹反 → parryBlast 同帧清掉近身弹幕，updateEBullets / updateHazards 不再因下标越界读 undefined 抛 TypeError（「脚本出错 · 已跳过这一帧」）；命中后按引用 indexOf 移除不再误删远弹、循环下标对齐数组新长度；实机复现近弹×2+远弹、近弹在前远弹在后、连续 40 帧弹幕、3 光柱、地刺多点位皆零异常' },
+  { key: 'duel', file: 'verify-duel.mjs', kind: 'gate', desc: '对决节奏 P1（第129轮 · ?duel=1 灰度）：Boss / 精英 / 同场强敌按 js/duel.js 四色标记招生 + 红黑招前摇≥0.8s·红圈·屏边泛红·闪圈·读条清零闪身 CD + parryResolve 红黑不可弹（长按护硬接六成/五成并掉煞气）+ 闪身无敌帧吃住红黑=看破（免伤·破绽3.5s·削罩22%·回煞12）+ 不带 ?duel=1 旧节奏零影响' }
 ];
 
 const argv = process.argv.slice(2);

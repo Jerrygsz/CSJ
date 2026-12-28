@@ -39,6 +39,8 @@
   const STORY_BG_MAPS = { qixuan: 1, houshan: 1, mishi: 1 };
   // ?nobd=1：临时关掉剧情接战底图，回落到原生地图 + 场调（对比 / 排障用）。
   const NO_STORY_BG = /[?&]nobd=1/.test(location.search);
+  // 对决节奏 P1（影之刃零式四色语法）：?duel=1 灰度开启；默认关闭，旧节奏与在册 43 闸零影响。
+  const DUEL_FLAG = /[?&]duel=1/.test(location.search);
   // 剧情接战同一套色：没有烘焙底图的图压一层场调，避免「剧情暗、战斗亮」的风格断差。
   const BATTLE_GRADE = {
     qixuan: '26,21,16,.18',
@@ -904,6 +906,7 @@
     bonus: {}, realm: { dmg: 0, atk: 0, spd: 0 }, realmIdx: 0, realmHp: 0, gear: {},
     combo: 0, comboT: 0, hitStop: 0, lastCombo: -1, comboTier: 0,
     dashCd: 0,                 // 闪身冷却（秒）
+    dashAt: -99,               // 上一次闪身时刻（对决 · 看破判定用）
     vacuumT: 0, pendingEnding: false, runLoot: [], lastAutoSave: 0, pickLeft: 0,
     outroPhase: 0,             // 收场 Boss（m.outroBoss）阶段：0 未起 / 1 追袭战中 / 2 已打退、演第二段收场
     shopTab: 'buy', shopCat: 'dan',
@@ -1954,6 +1957,7 @@
     p.iv = DASH_IV;              // 复用受击无敌帧：hitPlayer 里 iv>0 直接免伤
     p.dashFx = 0.22;
     G.dashCd = DASH_CD;
+    G.dashAt = G.time || 0;      // 对决 · 看破判定：闪身起手时刻（红招在无敌帧内吃住 = 看破）
     // 镜头滞后：硬跟随每帧把玩家钉在中心，只改坐标画面纹丝不动。这里给镜头记一个「反方向偏移」，
     // 让它在闪身瞬间先停在原地（玩家相对中心滑出 90px，位移一眼可见），再平滑追上去恢复硬跟随。
     // 偏移量 = 旧位置 - 新位置：原地闪（撞 Boss）时自动为 0，不产生镜头晃动。
@@ -2995,6 +2999,8 @@
     const c = parryCarrier();
     if (!c || !c.enabled) return null;
     const pr = G.parry; if (!pr) return null;
+    // 对决：红 / 黑招不可弹（影之刃零：红只闪）—— 直接走未格开分支
+    if (duelOn() && duelDanger(duelHitColor(skLike, src))) return null;
     if (pr.state === 'idle' || pr.state === 'cd') return null;
     const P = window.PARRY;
     const attr = parryAttr(skLike, src);
@@ -3142,9 +3148,85 @@
     }
   }
 
+  // ---------- 对决节奏 P1（影之刃零式四色）：招生 / 红招表现 / 闪身看破 ----------
+  // 全部只在 ?duel=1 下生效（duelOn()），默认关闭；数值与口径见 js/duel.js 顶部与 docs/第129轮。
+  function duelOn() { return !!(DUEL_FLAG && window.DUEL); }
+  function duelDanger(col) { return col === 'red' || col === 'black'; }
+  // 实体（Boss / 精英 / 同场强敌）的招式颜色：按 b.duel.colors 与 kit.skills 下标对齐
+  function duelSkillColor(b, sk) {
+    if (!b || !sk || !b.duel || !b.kit || !b.kit.skills) return '';
+    const i = b.kit.skills.indexOf(sk);
+    return i >= 0 ? (b.duel.colors[i] || '') : '';
+  }
+  // 一次来袭的命中颜色：弹幕/地面招式带 dcol 标签；直接 hitPlayer(dmg, sk, b) 走 src.kit 下标
+  function duelHitColor(skLike, srcLike) {
+    if (!duelOn()) return '';
+    if (skLike && skLike.dcol) return skLike.dcol;
+    if (srcLike && srcLike.duel && srcLike.kit && skLike && srcLike.kit.skills) {
+      const i = srcLike.kit.skills.indexOf(skLike);
+      if (i >= 0) return srcLike.duel.colors[i] || '';
+    }
+    return '';
+  }
+  // 削罩（看破 / 弹反蓝招）：到 0 即破罩 —— 晕 1.2 秒 + 6 秒满伤（与 damageEnemy 破罩同口径）
+  function duelWardCut(e, frac, stun) {
+    if (!e || !(e.wardMax > 0) || !(e.ward > 0)) return false;
+    e.ward = Math.max(0, e.ward - e.ward * frac);
+    if (e.ward > 0.001) return false;
+    e.ward = 0; e.wardT = G.time + WARD_SEC;
+    if (stun > 0) e.stunT = Math.max(e.stunT || 0, stun);
+    spawnText(e.x, e.y - (e.r || 20) - 26, '罩破', '#e0573a', 16, { stroke: true });
+    G.shake = Math.max(G.shake, 4);
+    if (window.FX3) FX3.spawn('crit', e.x, e.y - (e.r || 20) * 0.3, { pal: save.skin === 'guigu' ? 'xue' : 'jin' });
+    if (e === G.boss) { if (G.stats) G.stats.bossBreak++; bsubNote('护体已破 · ' + WARD_SEC + ' 秒满伤'); Sfx.buff(); }
+    else Sfx.burst();
+    return true;
+  }
+  // 看破：红 / 黑招落在闪身无敌帧内 —— 免伤 + 破绽 3.5s + 削罩 22% + 回煞 12 + 锋芒
+  function duelKanpo(src) {
+    const p = G.player; if (!p) return;
+    const N = window.DUEL.NUM;
+    G.hitStop = Math.max(G.hitStop || 0, 0.07);
+    G.shake = Math.max(G.shake, 7);
+    if (Sfx && Sfx.parry) Sfx.parry(1);
+    spawnText(p.x, p.y - p.r - 54, '看破', '#ffd24a', 28, { punch: true, stroke: true, life: 1.1 });
+    if (!G.safeMode) G.parts.push({ ring: true, hard: true, x: p.x, y: p.y, r: 8, maxr: 132, life: 0.38, maxlife: 0.38, color: '#ffd24a' });
+    if (src && src.hp != null && !src._dead) {
+      if (G.parry) { G.parry.vulnE = src; G.parry.vulnT = N.dodge.vulnSec; }
+      duelWardCut(src, N.dodge.wardCut, N.break.stun);
+      spawnText(src.x, src.y - (src.r || 20) - 28, '破绽 ' + N.dodge.vulnSec.toFixed(1) + ' 秒', '#ffd88a', 15, { punch: true, stroke: true });
+    }
+    if (G.sha && G.sha.need > 0) G.sha.v = Math.min(G.sha.need, G.sha.v + N.dodge.shaBack);
+    if ((G.edgeT || 0) < DASH_EDGE_SEC) G.edgeT = DASH_EDGE_SEC;
+  }
+  // 红招读条时浮出的 88px「闪」圈：点击 = 闪身（清掉 CD 一次后走 dashPlayer 原链）
+  function duelDodgeTap() {
+    if (G.state !== 'play' || !G.player) return false;
+    G.dashCd = 0;
+    return dashPlayer();
+  }
+  function duelRedTell() {
+    if (!G.tells || !G.tells.length) return null;
+    let best = null;
+    for (const t of G.tells) if (t && duelDanger(t.col)) { if (!best || t.t > best.t) best = t; }
+    return best;
+  }
+  let _duelHudOn = false;
+  function updateDuelHud() {
+    const rt = (duelOn() && G.state === 'play') ? duelRedTell() : null;
+    const on = !!rt;
+    if (on !== _duelHudOn) {
+      _duelHudOn = on;
+      if (elDuelDodge) elDuelDodge.classList.toggle('on', on);
+      if (elDuelRedEdge) elDuelRedEdge.classList.toggle('on', on);
+    }
+    if (on) hudClass(elDuelDodge, 'cooling', (G.dashCd || 0) > 0.05);
+  }
+
   function hitPlayer(dmg, sk, src) {
     const p = G.player; if (!p || G.god) return;
     if (G.state === 'down') return;          // P6：已经躺着了，别再挨打（免得重复触发倒地）
+    const _dcol = duelOn() ? duelHitColor(sk, src) : '';
     // 天时「血月 / 煞潮」：妖物出手更重（所有来袭伤害同口径，护体减伤照旧按招式算）
     if (G.weather && G.weather.enemyDmg) dmg *= G.weather.enemyDmg;
     // 无敌帧（含弹反后的 0.5~2s）：默认一律免伤。
@@ -3153,6 +3235,11 @@
     // 判中了照常进连反 / 反震 / 续无敌，只是这一次不掉血（见下面的 taken = 0）。
     const wasIv = p.iv > 0;
     const guarding = !!(G.parry && (G.parry.state === 'arming' || G.parry.state === 'hold'));
+    // 对决 · 看破：红 / 黑招落在闪身无敌帧内 → 免伤 + 看破（格挡 / 弹反都不算，必须先闪）
+    if (duelOn() && wasIv && !guarding && duelDanger(_dcol) && (G.time - (G.dashAt == null ? -99 : G.dashAt)) <= DASH_IV + 0.02) {
+      duelKanpo(src);
+      return;
+    }
     if (wasIv && !(guarding && G.coopRole !== 'client')) return;
     // 元罡盾：傀儡替身 —— 带着它时，18 秒一次的重手由傀儡替着挨（轻伤不惊动它）。
     // 放在弹反判定之前，也放在无敌帧之后：不涨连反、不返煞气、不破罩，只保命。
@@ -3281,7 +3368,15 @@
     }
     // 无敌帧：没判到弹反（没护着 / 招架不了）就直接免伤 —— 这才是「无敌」的本意
     if (wasIv) return;
-    const taken = dmg * (1 - armorRate());
+    let taken = dmg * (1 - armorRate());
+    // 对决 · 红 / 黑招硬接：长按「护」只吃六成（黑五成）但清煞气三成（黑六成）；点按 / 空手吃满
+    if (duelOn() && duelDanger(_dcol) && G.parry && G.parry.state === 'hold' && G.coopRole !== 'client') {
+      const N = window.DUEL.NUM;
+      taken *= (_dcol === 'black' ? N.black.guardDmgPct : N.red.guardDmgPct);
+      const sc = (_dcol === 'black' ? N.black.guardShaPct : N.red.guardShaPct);
+      if (G.sha && G.sha.need > 0) G.sha.v = Math.max(0, G.sha.v - G.sha.need * sc);
+      spawnText(p.x, p.y - p.r - 32, (_dcol === 'black' ? '硬接 · 全力' : '硬接 · 必杀') + ' · 煞气 -' + Math.round(sc * 100) + '%', '#ff9a7a', 15, { punch: true, stroke: true });
+    }
     p.hp -= taken; p.iv = 0.55; p.hurtFlash = 0.2; G.shake = 8; G.flash = Math.max(G.flash, 0.45); Sfx.hurt();
     if (taken > 0) { bossPlanMarkHit(src); if (G.stats) G.stats.dmgTaken += taken; }
     spawnText(p.x, p.y - p.r - 6, '-' + Math.round(taken), '#ff7676', 16);
@@ -5590,6 +5685,11 @@
     if (!r.kit || !r.kit.skills || !r.kit.skills.length) return;
     e.kit = r.kit; e.kitNamed = r.named; e.cds = {};
     e.threatKind = 'elite';   // 招式伤害吃精英档，不是 Boss 档
+    // 对决 P1：精英四色标记（先按名，再按族，兜底护卫族；同一张表才挂）
+    if (duelOn() && window.DUEL) {
+      const _dm = window.DUEL.eliteMarks(name);
+      if (_dm && _dm.kit === r.kit) e.duel = _dm;
+    }
     // 起手错开：不然一现身就把两三招同时亮出来
     r.kit.skills.forEach((sk, i) => { e.cds[i] = (sk.cd || 8) * (0.7 + i * 0.34); });
   }
@@ -5734,7 +5834,8 @@
       }
       hurtAllyAt(e.x, e.y, e.r, e.dmg);   // 第118轮：小怪贴到谁，谁掉血
       if (U.dist(p.x, p.y, e.x, e.y) < e.r + p.r) {
-        hitPlayer(e.dmg, e, e);
+        if (duelOn() && e._dashCol && e.dashing > 0) hitPlayer(Math.max(e.dmg, e._dashDmg || 0), { n: '', dcol: e._dashCol }, e);
+        else hitPlayer(e.dmg, e, e);
         if (art && e._artCd <= 0) {
           artBurst(e.x, e.y, art, Math.atan2(p.y - e.y, p.x - e.x));
           e._artCd = 0.55;
@@ -5817,6 +5918,11 @@
       G.boss.kit = kit;
       G.boss.kitNamed = !!namedKit;   // 专属招式表 vs 同族通用表（召群时口径不同）
       G.boss.cds = {};
+      // 对决 P1：四色标记（必须在 kit 定下之后挂，且要求命中的正是同一张招式表）
+      if (duelOn() && window.DUEL) {
+        const _dm = window.DUEL.marksFor(cfg.name, cfg.kind);
+        if (_dm && _dm.kit === kit) G.boss.duel = _dm;
+      }
       G.boss.pending = null;
       // 起手错开：不然一现身七八招同时亮，第一秒就把玩家埋了
       kit.skills.forEach((sk, i) => { G.boss.cds[i] = (sk.cd || 6) * (0.5 + i * 0.16); });
@@ -5893,6 +5999,10 @@
       if (kit && kit.skills && kit.skills.length) {
         e.kit = kit; e.kitNamed = !!named; e.cds = {}; e.pending = null;
         kit.skills.forEach((sk, k) => { e.cds[k] = (sk.cd || 6) * (0.6 + k * 0.2); });
+        if (duelOn() && window.DUEL) {
+          const _dm = window.DUEL.marksFor(c.name, kind);
+          if (_dm && _dm.kit === kit) e.duel = _dm;
+        }
       }
       // 战法档案（AF 版）：同场强敌 / 追兵也吃自己那条规则（减伤 / 破绽 / 断招 / 回罩 / 反噬 / 遁形）
       if (attachBossPlan(e, c.name, _coRole)) {
@@ -6016,8 +6126,11 @@
 
   // ---------- 招式表驱动（js/bosskit.js） ----------
   // 预警圈：画在地上的一圈，随前摇收缩/淡出。Boss 出手前必须先看得见 —— 这是"能躲"的前提。
-  function tellAt(x, y, r, dur, color) {
-    G.tells.push({ x, y, r: r || 120, t: dur || 0.5, dur: dur || 0.5, color: color || '#ff7a52' });
+  // tag（可选）：{ col: 'red' | 'black', duelName } —— 对决模式下红 / 黑招的预警圈画红圈并点亮闪圈
+  function tellAt(x, y, r, dur, color, tag) {
+    const t = { x, y, r: r || 120, t: dur || 0.5, dur: dur || 0.5, color: color || '#ff7a52' };
+    if (tag) { t.col = tag.col || ''; t.duelName = tag.duelName || ''; }
+    G.tells.push(t);
   }
   // 地面持续区：招式「落在地上」的那一片。三型各有专属画法（见 drawZone），
   // 只做视觉 + 减速，不追加伤害 —— 加视觉不该顺手改难度。
@@ -6824,7 +6937,24 @@
   function castBossSkill(b, sk, tgt) {
     const p = G.player; if (!p || !b) return;
     const ang = Math.atan2(p.y - b.y, p.x - b.x);
-    const dmg = bossDmgOf(b, sk);
+    const _col = duelOn() ? duelSkillColor(b, sk) : '';
+    let dmg = bossDmgOf(b, sk);
+    // 对决 · 红招 / 黑招伤害按玩家最大气血计（22%–38% / 50%），至少不低于原伤害
+    if (duelOn() && duelDanger(_col)) {
+      const N = window.DUEL.NUM;
+      if (_col === 'black') dmg = Math.max(dmg, p.maxhp * N.black.dmgPct);
+      else {
+        const kk = sk.k == null ? 0.85 : sk.k;
+        let pct = U.clamp(N.red.pctMin + (kk - 0.85) * 0.8, N.red.pctMin, N.red.pctMax);
+        // 多段 / 持续型红招按段折算：一次读条里会反复结算的（光柱 / 横扫 / 地刺）与多发落雨 / 冲击波
+        // 不按单发 22–38% 叠乘，否则站进去 0.4 秒一 tick 就是满血蒸发。
+        const fxk = sk.fx;
+        if (fxk === 'pillar' || fxk === 'sweep' || fxk === 'spike') pct *= 0.45;
+        else if (fxk === 'rain' || fxk === 'nova') pct *= 0.65;
+        dmg = Math.max(dmg, p.maxhp * pct);
+      }
+    }
+    const _e0 = G.ebullets.length, _h0 = G.hazards.length, _z0 = G.zones.length;
     // 起手法阵：Boss 一出手，脚下先亮一圈阵纹 —— 比只有一圈预警环更像"在结印"
     if (window.FX3) FX3.spawn('rune', b.x, b.y + b.r * 0.55, { pal: 'mo', scale: 1 });
     switch (sk.fx) {
@@ -6851,7 +6981,7 @@
           const a = Math.random() * 6.28, rr = Math.sqrt(Math.random()) * rad;
           const tx = p.x + Math.cos(a) * rr, ty = p.y + Math.sin(a) * rr;
           G.ebullets.push({ x: tx, y: ty - 300, vx: 0, vy: 430 + Math.random() * 130, r: sk.r || 10, dmg: dmg, life: 2.2, k: 'drop', a: 1.5708, landY: ty, c: sk.c });
-          tellAt(tx, ty, (sk.r || 10) + 18, 0.55, '#ffb060');
+          tellAt(tx, ty, (sk.r || 10) + 18, 0.55, duelDanger(_col) ? (_col === 'black' ? '#b878ff' : '#ff3524') : '#ffb060', duelDanger(_col) ? { col: _col, duelName: sk.n || '' } : null);
         }
         Sfx.burst(); break;
       }
@@ -6943,7 +7073,9 @@
         // 起势先炸一圈尘：冲撞是「Boss 动了」最强的信号，之前只有一点点零星粒子，压根看不出要冲
         G.parts.push({ ring: true, x: b.x, y: b.y + b.r * 0.45, r: 5, maxr: b.r * 2.2, life: 0.30, maxlife: 0.30, color: '#d8b078' });
         G.parts.push({ ring: true, x: b.x, y: b.y + b.r * 0.45, r: b.r * 1.6, maxr: b.r * 0.8, life: 0.24, maxlife: 0.24, color: '#ffb060' });
-        b.dashing = 0.44; b.dashAng = ang; b.dashDist = sk.dist || 4.6; b._dashGap = 0; Sfx.warn(); break;
+        b.dashing = 0.44; b.dashAng = ang; b.dashDist = sk.dist || 4.6; b._dashGap = 0;
+        b._dashCol = _col || ''; b._dashDmg = dmg;   // 对决：红 / 黑冲撞撞上玩家按红黑结算
+        Sfx.warn(); break;
       case 'blink': {
         const a = Math.random() * 6.28, dd = sk.dist || 190;
         const ox = b.x, oy = b.y;
@@ -7003,6 +7135,12 @@
         Sfx.buff(); break;
       }
     }
+    // 对决：给这次出招新生的弹幕 / 地面招式 / 持续区打上颜色标签（红黑招受击时走专属判定）
+    if (duelOn() && _col) {
+      for (let i = _e0; i < G.ebullets.length; i++) { const b2 = G.ebullets[i]; if (b2 && b2.dcol == null) b2.dcol = _col; }
+      for (let i = _h0; i < G.hazards.length; i++) { const h2 = G.hazards[i]; if (h2 && h2.dcol == null) h2.dcol = _col; }
+      for (let i = _z0; i < G.zones.length; i++) { const z2 = G.zones[i]; if (z2 && z2.dcol == null) z2.dcol = _col; }
+    }
   }
   // 招式轮转：每招各算各的冷却，同一时刻只出一招（pending 是前摇）。
   // 前摇期间头顶报招式名 + 地上亮预警圈 —— 原著里高手出招也有兆头，玩家该有那半秒反应。
@@ -7024,6 +7162,7 @@
         b._dashGap = 0.055;
         G.parts.push({ ring: true, x: b.x, y: b.y + b.r * 0.35, r: b.r * 0.95, maxr: b.r * 1.3, life: 0.26, maxlife: 0.26, color: '#a89060' });
       }
+      if (b.dashing <= 0) { b._dashCol = ''; b._dashDmg = 0; }   // 冲撞结束：红黑结算也随之收掉
     }
     for (let i = 0; i < list.length; i++) {
       const sk = list[i];
@@ -7031,6 +7170,10 @@
       if (b.cds[i] > 0 || b.pending) continue;
       b.cds[i] = (sk.cd || 6) * (b.phase2 ? 0.72 : 1);   // 二阶段整体加快，跟旧版节奏一致
       let tele = sk.tele === undefined ? 0.5 : sk.tele;
+      // 对决 · 四色：红 / 黑招有前摇底线（读得出来才躲得开），并走红圈 + 闪圈那一套表现
+      const _dcol = duelOn() ? duelSkillColor(b, sk) : '';
+      const _dred = duelDanger(_dcol);
+      if (_dred) tele = Math.max(tele, window.DUEL.NUM.red.teleMin);
       // 蓄势规则：可断的领招前摇加长 teleAdd，并把「可断」挂在 pending 上（前摇里打够血/打出硬直就断）
       let _inter = false;
       if (b.plan && b.plan.r === 'interrupt' && b.planRule && tele > 0.02 && BOSS_PLAN_LEAD_FX[sk.fx]) {
@@ -7041,15 +7184,27 @@
         // 定桩类（光柱/地刺/巨掌）的落点是"前摇开始那一刻玩家站的地方"，预警圈就必须画在落点上，
         // 而不是画在 Boss 脚下 —— 画错了玩家根本不知道该躲哪儿。
         const needTgt = (sk.fx === 'pillar' || sk.fx === 'spike' || sk.fx === 'palm');
+        const _tcol = _dred ? (_dcol === 'black' ? '#b878ff' : '#ff3524') : '#ff7a52';
+        const _ttag = _dred ? { col: _dcol, duelName: sk.n || '' } : null;
         if (needTgt && pl) {
           const tg = { x: pl.x, y: pl.y };
           b.pending = { sk: sk, t: tele, tgt: tg, inter: _inter, dmg: 0 };
-          tellAt(tg.x, tg.y, sk.fx === 'spike' ? (sk.r || 26) * 1.6 : (sk.rad || 46) + 12, tele, '#ff7a52');
+          tellAt(tg.x, tg.y, sk.fx === 'spike' ? (sk.r || 26) * 1.6 : (sk.rad || 46) + 12, tele, _tcol, _ttag);
         } else {
           b.pending = { sk: sk, t: tele, inter: _inter, dmg: 0 };
-          tellAt(b.x, b.y, sk.fx === 'rain' ? 0 : (sk.rad || 130), tele, '#ff7a52');
+          tellAt(b.x, b.y, sk.fx === 'rain' ? 0 : (sk.rad || 130), tele, _tcol, _ttag);
         }
-        spawnText(b.x, b.y - b.r * 1.6 - 16, (sk.n || '') + (_inter ? ' · 可断' : ''), _inter ? '#7fe0a0' : '#ffc46a', 12);
+        const _slab = _dred ? ((sk.n || '') + ' · ' + (_dcol === 'black' ? '全力' : '必杀'))
+          : ((sk.n || '') + (_inter ? ' · 可断' : ''));
+        spawnText(b.x, b.y - b.r * 1.6 - 16, _slab,
+          _dred ? (_dcol === 'black' ? '#c79bff' : '#ff5a48') : (_inter ? '#7fe0a0' : '#ffc46a'),
+          _dred ? 15 : 12, _dred ? { punch: true, stroke: true } : undefined);
+        if (_dred) {
+          // 红招读条：闪身 CD 清零（每张红招一次，玩家不会因为刚躲完普攻而闪不掉）
+          G.dashCd = 0;
+          G.flash = Math.max(G.flash || 0, 0.16);
+          Sfx.warn();
+        }
       } else {
         castBossSkill(b, sk);
       }
@@ -7187,7 +7342,10 @@
     }
 
     // 贴身碰撞与招式同档：突进扑到人身上也必须真疼，否则「躲突进」没有意义
-    if (U.dist(p.x, p.y, b.x, b.y) < b.r + p.r) hitPlayer(bShot(b, 1), b, b);
+    if (U.dist(p.x, p.y, b.x, b.y) < b.r + p.r) {
+      if (duelOn() && b._dashCol && b.dashing > 0) hitPlayer(Math.max(bShot(b, 1), b._dashDmg || 0), { n: '', dcol: b._dashCol }, b);
+      else hitPlayer(bShot(b, 1), b, b);
+    }
     hurtAllyAt(b.x, b.y, b.r, bShot(b, 1));   // 第118轮：Boss 撞到随行者也算
     b._flip = p.x < b.x;
   }
@@ -8782,6 +8940,7 @@
     G.insight = { skills: {}, n: 0, refine: 0 };
     G.summon = null;
     G.dashCd = 0;
+    G.dashAt = -99;
     G.edgeT = 0;      // 闪身后的「锋芒」窗口，每图清零（见 dashPlayer）
     G.trial = null;   // 脚本战（只有挂 m.trial 的图会挂，见 startTrial）
   }
@@ -11651,6 +11810,25 @@
     for (const t of G.tells) {
       if (t.x < _zx0 || t.x > _zx1 || t.y < _zy0 || t.y > _zy1) continue;
       const k = Math.max(0, Math.min(1, t.t / t.dur));      // 1 → 0
+      const _dangerT = (t.col === 'red' || t.col === 'black');
+      if (_dangerT) {
+        // 对决：红 / 黑圈 —— 粗环呼吸 + 中心准星；颜色一眼与白 / 蓝预警分开
+        const rc = t.col === 'black' ? '#b878ff' : '#ff3524';
+        const rr = Math.max(6, t.r * (0.55 + 0.45 * (1 - k)));
+        const pulse = 0.5 + 0.5 * Math.sin((G.time || 0) * 24);
+        ctx.save();
+        ctx.globalAlpha = 0.20 + 0.26 * (1 - k);
+        ctx.fillStyle = rc;
+        ctx.beginPath(); ctx.arc(t.x, t.y, rr, 0, 6.28); ctx.fill();
+        ctx.globalAlpha = 0.72 + 0.26 * (1 - k);
+        ctx.strokeStyle = rc; ctx.lineWidth = 4 + pulse * 2.4;
+        ctx.beginPath(); ctx.arc(t.x, t.y, rr, 0, 6.28); ctx.stroke();
+        ctx.globalAlpha = 0.50;
+        ctx.strokeStyle = '#ffe0d8'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(t.x, t.y, Math.max(4, rr * 0.34), 0, 6.28); ctx.stroke();
+        ctx.restore();
+        continue;
+      }
       ctx.save();
       ctx.globalAlpha = 0.20 + 0.45 * (1 - k);
       ctx.strokeStyle = t.color; ctx.lineWidth = 3;
@@ -12024,6 +12202,7 @@
   // hudStyle / hudPct / hudClass：值没变就不碰 DOM，见文件上方「HUD 脏值缓存」那一段。
   function updateHUD() {
     const p = G.player; if (!p) return;
+    updateDuelHud();   // 对决 · 红招读条时浮出「闪」圈 / 屏边泛红（非对决模式恒关）
     hudPct(elHpfill, p.hp / p.maxhp);
     // 第二条是「煞气」：攒满就顿悟。修为本身不再用 Lv 数字露脸，只显示段位
     const sst = shaSt();
@@ -16715,6 +16894,8 @@
   // 所以 elQuickBtns[2] 指向它，着色 / 冷却 / 状态全部沿用原来那套绘制逻辑。
   // 第 1/2 格的两颗装配位已撤：战斗里只剩一颗补血（索引 0），中间留空让 2 仍是弹反。
   const elParryBtn = document.getElementById('parryBtn');
+  const elDuelDodge = document.getElementById('duelDodge');       // 对决 · 红招读条时浮出的「闪」圈
+  const elDuelRedEdge = document.getElementById('duelRedEdge');   // 对决 · 红招读条的屏边泛红
   const elFlyBtn = document.getElementById('flyBtn');   // 御空：筑基后出现的第三颗独立键
   const elQuickBtns = (() => {
     const arr = (elQuick && elQuick.querySelectorAll) ? Array.prototype.slice.call(elQuick.querySelectorAll('.qb')) : [];
@@ -16756,6 +16937,14 @@
       btn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); });
     }
   });
+  // 对决 · 红招「闪」圈：只做一件事 —— 点下去闪身（看破）；红招读条时会清零闪身 CD 一次
+  if (elDuelDodge) {
+    elDuelDodge.addEventListener('pointerdown', ev => {
+      ev.preventDefault(); ev.stopPropagation();
+      duelDodgeTap();
+    });
+    elDuelDodge.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); });
+  }
   const elPauseBtn = document.getElementById('pauseBtn');
   const elAutoBtn = document.getElementById('autoBtn');
   const elBosswrap = document.getElementById('bosswrap');
@@ -18794,6 +18983,38 @@
       return { left: elParryBtn.offsetLeft, top: elParryBtn.offsetTop, w: elParryBtn.offsetWidth, h: elParryBtn.offsetHeight, sw: st.clientWidth, sh: st.clientHeight };
     },
     parryVuln() { return G.parry ? { e: !!G.parry.vulnE, t: +(G.parry.vulnT || 0).toFixed(3), chain: G.parry.chain || 0 } : null; },
+    // 对决 P1 探针：四色标记是否挂上 / 红招读条 / 闪圈显隐 / 闪身 CD
+    duel() {
+      const b = G.boss;
+      const rt = duelRedTell();
+      return {
+        on: duelOn(), ver: (window.DUEL && window.DUEL.VERSION) || null,
+        boss: b ? { name: b.name, hasDuel: !!b.duel, kitLen: b.kit ? b.kit.skills.length : 0,
+          colors: b.duel ? b.duel.colors.slice() : null, red: b.duel ? b.duel.red.slice() : null } : null,
+        redTell: rt ? { col: rt.col, name: rt.duelName || '', t: +rt.t.toFixed(3) } : null,
+        dodgeBtn: elDuelDodge ? elDuelDodge.classList.contains('on') : null,
+        edge: elDuelRedEdge ? elDuelRedEdge.classList.contains('on') : null,
+        dashCd: +(G.dashCd || 0).toFixed(2), dashAt: +(G.dashAt == null ? -99 : G.dashAt).toFixed(2)
+      };
+    },
+    // 对决 P1 探针：造一次带颜色的来袭，走真实 hitPlayer（mode: none/tap/hold/dodge）
+    duelHitTest(dmg, col, mode) {
+      const p = G.player; if (!p) return null;
+      const pr = G.parry;
+      if (mode === 'tap') { pr.state = 'arming'; pr.pressT = G.time; pr.cd = 0; p.iv = 0; }
+      else if (mode === 'hold') { pr.state = 'hold'; pr.holdT = 0; pr.shaLow = false; pr.cd = 0; p.iv = 0; }
+      else if (mode === 'dodge') { pr.state = 'idle'; p.iv = 0.30; G.dashAt = G.time; }
+      else { pr.state = 'idle'; p.iv = 0; }
+      const hp0 = p.hp, sha0 = G.sha ? G.sha.v : 0, parry0 = G.stats ? G.stats.parry : 0;
+      const par0 = pr.chain || 0;
+      hitPlayer(dmg || 300, { n: '测试红招', dcol: col || 'red' }, G.boss);
+      return {
+        taken: +(hp0 - p.hp).toFixed(1), hp: +p.hp.toFixed(1), sha: G.sha ? +(G.sha.v - sha0).toFixed(1) : 0,
+        parried: (G.stats ? G.stats.parry : 0) - parry0, chain: pr.chain || 0, chain0: par0,
+        vulnT: +(pr.vulnT || 0).toFixed(2), ward: G.boss ? +(G.boss.ward || 0).toFixed(1) : 0,
+        iv: +(p.iv || 0).toFixed(2), err: G.lastErr || ''
+      };
+    },
     // 20261111I：主循环自保状态。lastError 是手机卡死后唯一能拿到的线索 ——
     // 复现时先看它：有栈 = 某处抛异常（循环已自愈，只丢了一帧）；空 = 是死循环/停摆（看 watchdog）。
     lastError() { return { err: G.lastErr || '', count: _loopErrN, okN: _loopOkN, safeMode: !!G.safeMode, frameReal: +_frameReal.toFixed(1), frameAvg: +_frameAvg.toFixed(1) }; },
