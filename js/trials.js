@@ -64,12 +64,17 @@ window.trialFamilyOf = function (m) {
   return 'combat';
 };
 // 历练星的限时线（息）：按该图自身节奏给，不用统一秒表硬卡。
+// 第133轮：对决三轮导演图（?duel=1 的 combat 图）三轮总时长比旧节奏长，限时线统一 ×1.1
+// （口径由 game.js 的 window.duelDirectorOn(m) 提供；无 ?duel=1 时它恒为 false，旧口径不动）。
 window.trialParTimeOf = function (m) {
   if (!m) return 70;
-  if (m.mode && m.mode.sec) return Math.round(m.mode.sec + 15);
-  if (m.escapeAt) return Math.round(m.escapeAt + 12);
-  if (m.bossAt) return Math.round(Math.max(45, Math.min(110, m.bossAt * 0.85)));
-  return 70;
+  let par;
+  if (m.mode && m.mode.sec) par = Math.round(m.mode.sec + 15);
+  else if (m.escapeAt) par = Math.round(m.escapeAt + 12);
+  else if (m.bossAt) par = Math.round(Math.max(45, Math.min(110, m.bossAt * 0.85)));
+  else par = 70;
+  if (window.duelDirectorOn && window.duelDirectorOn(m)) par = Math.round(par * 1.1);
+  return par;
 };
 // 破法星的目标：按图族给「这一仗最该做的那件事」，人话写清判定。
 window.trialGoalOf = function (m) {

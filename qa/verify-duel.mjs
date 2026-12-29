@@ -1,4 +1,4 @@
-// 对决节奏回归闸门（第129轮 P1 + 第130轮 P2 小怪红招 + 第131轮 P2余下/P3 + 第132轮 P4 三轮导演 · ?duel=1 灰度）
+// 对决节奏回归闸门（第129轮 P1 + 第130轮 P2 小怪红招 + 第131轮 P2余下/P3 + 第132轮 P4 三轮导演 + 第133轮 P4 收尾 · ?duel=1 灰度）
 //
 // 验的东西（与 js/duel.js 数据层配套的 runtime 接线）：
 //   招生：Boss / 精英 / 同场强敌生成时挂上四色标记（b.duel.colors 与 kit.skills 同下标）；红牌小怪挂 e.duelRed
@@ -15,6 +15,9 @@
 //       R2 加压 4 小怪 + 1 精英（elites[1]；无则同精英 ×1.15）→ 清场 1.2s → 静场 2s「妖气逼近」→
 //       R3 首领（主 Boss：HP ×1.7、普通招 ×0.45；红 / 黑按玩家气血另算）；Boss 战每 8–10s 补 1–2 只小怪（同屏上限 4）；
 //       轮次签 #duelRound；回合清场补发经验 + 灵石；extraBoss 续战照旧（标「续战」）；spawnDirector / bossAt 旧时钟让位
+//   第133轮（P4 收尾）：逐图三轮血量调平（DUEL.ROUND.tune[id] = { r1, r2, boss } 分别乘 小怪 / 精英 / 主 Boss，实测落在目标带）；
+//       coBoss 同场强敌在导演图压到 ≤1 只（zhuimo / xisha）；bsubTick 中段字幕改事件驱动（R1 开打 / R1 清场 / R2 开打 /
+//       R2 清场 / 首领开打 / 二阶段，跟导演节拍走，不再 9/30/58/90s 死点）；三关试炼限时线对导演图 ×1.1
 //   守门：不带 ?duel=1 时全部关掉，旧节奏与在册 44 闸零影响（对照组实机验证）
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -93,8 +96,8 @@ ok(/duelRedBlocked\(\)/.test(sbFn) && /duelRedBlocked\(\)/.test(suFn) && /if \(_
 ok(/bb\.dcol === 'red' \|\| bb\.dcol === 'black'/.test(game) && /if \(e\.duelRed && e\.redPhase === 'wind'\) \{/.test(game),
   'P2：红招弹体呼吸红晕 + 红牌小怪读条脚下红环');
 const duelSrc = fs.readFileSync(join(root, 'js/duel.js'), 'utf8');
-ok(/const VERSION = 'duel-20261229D';/.test(duelSrc) && /const TRASH = \{/.test(duelSrc) && /const AUTO = \{/.test(duelSrc) && /const ROUND = \{/.test(duelSrc) && /phase2Marks: phase2Marks/.test(duelSrc),
-  'js/duel.js：VERSION = duel-20261229D，含 TRASH 小怪红招 / AUTO 自动侧身 / ROUND 三轮导演 / phase2Marks 换牌参数');
+ok(/const VERSION = 'duel-20261229E';/.test(duelSrc) && /const TRASH = \{/.test(duelSrc) && /const AUTO = \{/.test(duelSrc) && /const ROUND = \{/.test(duelSrc) && /phase2Marks: phase2Marks/.test(duelSrc),
+  'js/duel.js：VERSION = duel-20261229E，含 TRASH 小怪红招 / AUTO 自动侧身 / ROUND 三轮导演 / phase2Marks 换牌参数');
 ok(/function duelDirectorOn\(m\)/.test(game) && /function duelTick\(dt\)/.test(game) && /function duelDirSpawnRound\(n\)/.test(game) && /function renderDuelRound\(\)/.test(game),
   'P4：三轮导演（duelDirectorOn / duelTick / duelDirSpawnRound / renderDuelRound）');
 ok(/const ROUND = \{[\s\S]*?first:  \{ label: '试手', mobs: 3, elite: 0, buffer: 1\.2, stones: 6 \}[\s\S]*?second: \{ label: '加压', mobs: 4, elite: 1, buffer: 1\.2, r2EliteMul: 1\.15, stones: 10 \}[\s\S]*?warn:   \{ label: '首领', sec: 2\.0 \}/.test(duelSrc) &&
@@ -107,10 +110,22 @@ ok(/&& !\(G\.duel && G\.duel\.on\)\) \{/.test(game) && /if \(duelOn\(\)\) duelTi
 ok(/function spawnElite\(idx, hpMul, dmgMul, at\)/.test(game) && /const hpK = k \* \(hpMul == null \? 1 : hpMul\);/.test(game) && /const dmgK = k \* \(dmgMul == null \? 1 : dmgMul\);/.test(game),
   'P4：spawnElite 支持倍率 / 落点可选参数（旧调用不传参 = 数值不变）');
 const sbfFn = (game.match(/function spawnBossFrom\(cfg, isExtra, role, noSub\)\s*\{[\s\S]*?\n  \}\n/) || [''])[0];
-ok(/const _duelDir = duelDirectorOn\(\);/.test(sbfFn) && /_dN \? _dN\.hp\.boss : 1/.test(sbfFn) && /_dN \? _dN\.dmg\.boss : 1/.test(sbfFn),
+ok(/const _duelDir = duelDirectorOn\(\);/.test(sbfFn) && /_dN \? _dN\.hp\.boss \* duelTuneHp\(3\) : 1/.test(sbfFn) && /_dN \? _dN\.dmg\.boss : 1/.test(sbfFn),
   'P4：R3 首领数值（HP ×1.7 / 普通招 ×0.45 走 DUEL.NUM.hp.boss / dmg.boss）');
 ok(/id="duelRound"/.test(html) && /#duelRound\.on \{ display: inline-flex;/.test(css) && /const elDuelRound = document\.getElementById\('duelRound'\);/.test(game),
   'P4：轮次签 #duelRound（顶栏小签 DOM / CSS .on / elDuelRound 引用）');
+// —— 第133轮：P4 收尾（逐图调平 / coBoss ≤1 / 字幕事件驱动 / 试炼 par ×1.1）——
+ok(/function duelTuneHp\(round\)/.test(game) && /N\.hp\.trash \* tk/.test(game) && /N\.hp\.elite \* duelTuneHp\(n\) \* em/.test(game) && /_dN \? _dN\.hp\.boss \* duelTuneHp\(3\) : 1/.test(sbfFn),
+  '第133轮：逐图三轮血量调平接线（duelTuneHp(r1/r2/boss) 分别乘进 小怪 / 精英 / 主 Boss）');
+ok(/if \(list && list\.length > 1 && duelDirectorOn\(\)\) list = list\.slice\(0, 1\);/.test(game),
+  '第133轮：coBoss 同场强敌在导演图压到 ≤1 只（zhuimo / xisha 各 2 只 → 1 只）');
+ok(/function bsubDuelMidWant\(\)/.test(game) && /if \(duelDirectorOn\(\) && G\.duel && G\.duel\.on\) \{[\s\S]*?st\.midN = nm \+ 1;[\s\S]*?battleSub\('mid'\);/.test(game),
+  '第133轮：bsubTick 在导演图改事件驱动中段字幕（bsubDuelMidWant 六个节点；旧 9/30/58/90s 只留非导演图）');
+const trialsSrc = fs.readFileSync(join(root, 'js/trials.js'), 'utf8');
+ok(/window\.duelDirectorOn = duelDirectorOn;/.test(game) && /if \(window\.duelDirectorOn && window\.duelDirectorOn\(m\)\) par = Math\.round\(par \* 1\.1\);/.test(trialsSrc),
+  '第133轮：三关试炼限时线对导演图 ×1.1（trials.js 复用 window.duelDirectorOn 同口径）');
+ok(/for \(const id in ROUND\.tune\)/.test(duelSrc) && /out\.violations\.push\('tune:' \+ id \+ ':' \+ k\)/.test(duelSrc) && /tune: \{[\s\S]*?houshan: \{ r1: [\d.]+, r2: [\d.]+, boss: [\d.]+ \}/.test(duelSrc),
+  '第133轮：DUEL.ROUND.tune 逐图调平表 + audit 校验（倍率 0.15–4，防 0 / 负数 / NaN）');
 
 console.log('\n== 真实页面 · ?duel=1 ==');
 const browser = await chromium.launch({ channel: 'chrome' });
@@ -455,8 +470,8 @@ const T = await page.evaluate(() => {
   return out;
 });
 
-ok(T.cfg && T.cfg.version === 'duel-20261229D' && T.cfg.tele >= 0.8 && T.cfg.teleMin >= 0.8 && T.cfg.pct.cast > 0.2 && T.cfg.gap.min >= 3,
-  'P2：DUEL.TRASH 参数就位（duel-20261229D / 读条 0.86s / 红伤 26–30% / 全局间隔 3.2–5.0s）', T.cfg);
+ok(T.cfg && T.cfg.version === 'duel-20261229E' && T.cfg.tele >= 0.8 && T.cfg.teleMin >= 0.8 && T.cfg.pct.cast > 0.2 && T.cfg.gap.min >= 3,
+  'P2：DUEL.TRASH 参数就位（duel-20261229E / 读条 0.86s / 红伤 26–30% / 全局间隔 3.2–5.0s）', T.cfg);
 ok(T.cast.mark.has && T.cast.mark.kind === 'cast' && T.cast.mark.redT >= 4 && T.cast.mark.redT <= 9,
   'P2 招生：cast 红牌小怪（kui2 灵光炮）出生即带红牌 + 首招延迟 4.5–8.5s', T.cast.mark);
 ok(T.cast.wind.phase === 'wind' && near(T.cast.wind.wind, 0.86, 0.03) && T.cast.wind.tellN === 1 && T.cast.wind.col === 'red' &&
@@ -681,8 +696,8 @@ const M = await page.evaluate(() => {
   return out;
 });
 
-ok(M.cfg.v === 'duel-20261229D' && M.cfg.auto && M.cfg.auto.dist >= 46 && M.cfg.auto.dist <= 60 && M.cfg.auto.cd >= 1.3 && M.cfg.slots.squad === 3 && M.cfg.slots.withElite === 2 && M.cfg.hoverR >= 170,
-  'P2 余下 / P3 参数就位（duel-20261229D：侧身 52px / CD 1.4s / 名额 3–2 / 外圈 180px）', M.cfg);
+ok(M.cfg.v === 'duel-20261229E' && M.cfg.auto && M.cfg.auto.dist >= 46 && M.cfg.auto.dist <= 60 && M.cfg.auto.cd >= 1.3 && M.cfg.slots.squad === 3 && M.cfg.slots.withElite === 2 && M.cfg.hoverR >= 170,
+  'P2 余下 / P3 参数就位（duel-20261229E：侧身 52px / CD 1.4s / 名额 3–2 / 外圈 180px）', M.cfg);
 ok(M.combo && M.combo.p1 && M.combo.p1.n === M.combo.want1 && M.combo.p1.col === 'white',
   '连段模板：第一段是 lead 白招（按前摇起手）', M.combo && M.combo.p1);
 ok(M.combo && M.combo.mid.i === 1 && M.combo.mid.pending === null && M.combo.mid.t > 0.1 && M.combo.mid.t <= 0.5,
@@ -763,6 +778,7 @@ await page3.goto('file://' + join(root, 'index.html') + '?test=1&duel=1&duelgate
 await page3.waitForFunction(() => !!window.__FR && !!window.DUEL, null, { timeout: 15000 });
 const Q = await page3.evaluate(() => {
   const F = window.__FR, G = F.G, out = {};
+  out.tune = window.DUEL.ROUND.tune;
   const dir = () => F.duel().dir, tag = () => F.duel().roundTag;
   const wait = (pred, maxF, dt) => { let n = 0; while (n < maxF && !pred()) { F.tickFrames(1, dt || 0.05); n++; } return n; };
   const setup = (id) => {
@@ -843,12 +859,14 @@ const Q = await page3.evaluate(() => {
   out.err = F.lastError().err;
   return out;
 });
+// 第133轮：P4 的倍率断言改成「基准 × DUEL.ROUND.tune[图]」（调平后 ningcui 等图不再是裸 3.5 / 2.2 / 1.7）
+const QT = (id, k) => { const t = Q.tune && Q.tune[id]; return t && typeof t[k] === 'number' ? t[k] : 1; };
 ok(Q.enter.dir === null && Q.r1 && Q.r1.dir && Q.r1.dir.phase === 'r1' && Q.r1.tag.on === true && /第1轮\/3/.test(Q.r1.tag.text) && /试手/.test(Q.r1.tag.text),
   'P4 进场：首帧懒建导演 → R1 试手，轮次签亮「第1轮/3 · 试手」', Q.r1 && Q.r1.tag);
 ok(Q.r1 && Q.r1.n === 4 && Q.r1.mobs === 3 && Q.r1.elites === 1 && Q.r1.eliteName === '六级妖兽' && Q.r1.bossSpawned === false,
   'P4 R1 试手：3 小怪（最多 2 种）+ 1 精英（elites[0] = 六级妖兽），Boss 尚未出场', Q.r1 && { n: Q.r1.n, types: Q.r1.types, elite: Q.r1.eliteName });
-ok(Q.r1 && near(Q.r1.mobHpK, 3.5, 0.02) && near(Q.r1.mobDmgK, 0.45, 0.01), 'P4 小怪数值：血量 ×3.5 / 伤害 ×0.45（血厚·普攻磨血）', Q.r1 && { hpK: Q.r1.mobHpK, dmgK: Q.r1.mobDmgK });
-ok(Q.r1 && near(Q.r1.eliteHpK, 2.2, 0.03) && near(Q.r1.eliteDmgK, 0.45, 0.01), 'P4 精英数值：血量 ×2.2 / 伤害 ×0.45', Q.r1 && { hpK: Q.r1.eliteHpK, dmgK: Q.r1.eliteDmgK });
+ok(Q.r1 && near(Q.r1.mobHpK, 3.5 * QT('ningcui', 'r1'), 0.03) && near(Q.r1.mobDmgK, 0.45, 0.01), 'P4 小怪数值：血量 ×3.5×tune.r1 / 伤害 ×0.45（血厚·普攻磨血）', Q.r1 && { hpK: Q.r1.mobHpK, exp: 3.5 * QT('ningcui', 'r1'), dmgK: Q.r1.mobDmgK });
+ok(Q.r1 && near(Q.r1.eliteHpK, 2.2 * QT('ningcui', 'r1'), 0.04) && near(Q.r1.eliteDmgK, 0.45, 0.01), 'P4 精英数值：血量 ×2.2×tune.r1 / 伤害 ×0.45', Q.r1 && { hpK: Q.r1.eliteHpK, exp: 2.2 * QT('ningcui', 'r1'), dmgK: Q.r1.eliteDmgK });
 ok(Q.noRespawn && Q.noRespawn.fresh === 0 && Q.noRespawn.n <= 4 && Q.noRespawn.add === 0, 'P4 不补怪：R1 场上 1.3s 内没有新怪（旧 spawnDirector 让位）', Q.noRespawn);
 ok(Q.gap1 && Q.gap1.dir && Q.gap1.dir.phase === 'gap1' && Q.gap1.n >= 20 && Q.gap1.n <= 30,
   'P4 清场缓冲：R1 全灭后等 1.2s（24 帧 @0.05s）才进下一段', Q.gap1 && { n: Q.gap1.n, dir: Q.gap1.dir });
@@ -870,10 +888,127 @@ ok(Q.extra && Q.extra.tag === 'extra' && /续战/.test(Q.extra.text) && /七级�
   'P4 extraBoss 续战：planRole=extra 时轮次签改「续战 · 七级妖兽」', Q.extra);
 ok(Q.done && Q.done.dir && Q.done.dir.phase === 'done' && Q.done.tag.on === false,
   'P4 收尾：Boss 倒后导演 done，轮次签收起', Q.done && { d: Q.done.dir, tag: Q.done.tag });
-ok(Q.xuechi && Q.xuechi.r1 === '守池尸魈' && Q.xuechi.r2 === '守池尸魈' && near(Q.xuechi.hpK, 1.15, 0.02) && Q.xuechi.total === 5 && Q.xuechi.mobs === 4,
-  'P4 单精英图（xuechi）：R1 elites[0] → R2 同精英强化 ×1.15（仍 4 小怪 + 1 精英）', Q.xuechi);
+ok(Q.xuechi && Q.xuechi.r1 === '守池尸魈' && Q.xuechi.r2 === '守池尸魈' && near(Q.xuechi.hpK, 1.15 * QT('xuechi', 'r2') / QT('xuechi', 'r1'), 0.03) && Q.xuechi.total === 5 && Q.xuechi.mobs === 4,
+  'P4 单精英图（xuechi）：R1 elites[0] → R2 同精英强化 ×1.15（× tune.r2/tune.r1；仍 4 小怪 + 1 精英）', Q.xuechi);
 ok(page3Errs.length === 0 && Q.err === '', '?duel=1 第 3 页（P4 导演）零未捕获异常', { page3Errs: page3Errs.slice(0, 2), err: Q.err });
 
+
+console.log('\n== 第133轮 P4 收尾（逐图调平 / coBoss ≤1 / 字幕事件驱动 / 试炼 par ×1.1）==');
+const page5 = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const page5Errs = [];
+page5.on('pageerror', e => page5Errs.push(String(e)));
+await page5.goto('file://' + join(root, 'index.html') + '?test=1&duel=1&duelgate=5');
+await page5.waitForFunction(() => !!window.__FR && !!window.DUEL, null, { timeout: 15000 });
+const R5 = await page5.evaluate(() => {
+  const F = window.__FR, G = F.G, out = {};
+  const dir = () => F.duel().dir;
+  const wait = (pred, maxF, dt) => { let n = 0; while (n < maxF && !pred()) { F.tickFrames(1, dt || 0.05); n++; } return n; };
+  const setup = (id, lv) => {
+    F.clearProgress(); F.setLevel(lv); F.unlockAll(); F.muteStory(true); F.setGod(true);
+    if (F.setWeather) F.setWeather(null);
+    F.enterMap(id, 'easy');
+    for (let i = 0; i < 40 && G.state === 'dialog'; i++) F.skipStory();
+    if (F.setWeather) F.setWeather(null);
+    if (G.player) { G.player.next = 1e12; G.player.xp = 0; }   // 冻经验：回合奖励不打断导演状态机
+  };
+  const tune = window.DUEL.ROUND.tune;
+
+  // —— A. 逐图调平接线：ningcui 的 r1 / r2 / boss 倍率分别乘进 小怪 / 精英 / 主 Boss 血量 ——
+  setup('ningcui', 52);
+  F.tickFrames(2, 0.02);
+  const tn = tune.ningcui || {};
+  const m1 = G.enemies.find(e => e.duelMob), e1 = G.enemies.find(e => e.elite);
+  F.spawnNear(240, 0, m1.type, false, 0);
+  const bm = G.enemies[G.enemies.length - 1]; G.enemies.pop();
+  F.elite(0);
+  const be = G.enemies[G.enemies.length - 1]; G.enemies.pop();
+  out.A = { r1: tn.r1 || 1, r2: tn.r2 || 1, boss: tn.boss || 1,
+    mobK1: +(m1.maxhp / bm.maxhp).toFixed(3), eliteK1: +(e1.maxhp / be.maxhp).toFixed(3) };
+  G.enemies.length = 0;
+  wait(() => dir() && dir().phase === 'gap1', 60);
+  wait(() => dir() && dir().phase === 'r2', 60);
+  const m2 = G.enemies.find(e => e.duelMob), e2 = G.enemies.find(e => e.elite);
+  F.spawnNear(240, 0, m2.type, false, 0);
+  const bm2 = G.enemies[G.enemies.length - 1]; G.enemies.pop();
+  F.elite(1);
+  const be2 = G.enemies[G.enemies.length - 1]; G.enemies.pop();
+  out.A.mobK2 = +(m2.maxhp / bm2.maxhp).toFixed(3); out.A.eliteK2 = +(e2.maxhp / be2.maxhp).toFixed(3);
+  // 首领：同图同级，boss 倍率先置 1 量一次基准，再换回真值量一次
+  const t0 = tune.ningcui;
+  tune.ningcui = Object.assign({}, t0, { boss: 1 });
+  G.enemies.length = 0;
+  G.duel.phase = 'warn'; G.duel.t = 0; G.duel.warnSec = 0.05; G.duel.tag = 'warn';
+  wait(() => dir() && dir().phase === 'boss', 20);
+  const hpBase = G.boss ? G.boss.maxhp : 0;
+  tune.ningcui = t0;
+  setup('ningcui', 52);
+  F.tickFrames(2, 0.02);
+  G.enemies.length = 0;
+  G.duel.phase = 'warn'; G.duel.t = 0; G.duel.warnSec = 0.05; G.duel.tag = 'warn';
+  wait(() => dir() && dir().phase === 'boss', 20);
+  const hpTuned = G.boss ? G.boss.maxhp : 0;
+  out.A.bossHP = { base: Math.round(hpBase), tuned: Math.round(hpTuned), k: hpBase ? +(hpTuned / hpBase).toFixed(3) : 0 };
+  if (G.boss) { G.boss.hp = G.boss.maxhp = 1e9; G.boss.spd = 0; }
+
+  // —— B. coBoss ≤1：zhuimo / xisha 各 2 只同场强敌 → 导演图只留 1 只 ——
+  out.B = {};
+  for (const [id, lv] of [['zhuimo', 90], ['xisha', 460]]) {
+    setup(id, lv);
+    F.tickFrames(2, 0.02);
+    G.enemies.length = 0;
+    G.duel.phase = 'warn'; G.duel.t = 0; G.duel.warnSec = 0.05; G.duel.tag = 'warn';
+    wait(() => dir() && dir().phase === 'boss', 20);
+    const co = G.enemies.filter(e => e && e.coBoss && !e._dead);
+    out.B[id] = { coN: co.length, names: co.map(e => e.name), boss: G.boss && G.boss.name };
+    if (G.boss) { G.boss.hp = G.boss.maxhp = 1e9; G.boss.spd = 0; }
+  }
+
+  // —— C. 字幕事件驱动（ningcui）：R1 开打 3s 就出第一条 mid（早于旧 9s 死点），六个节点依次补齐 ——
+  setup('ningcui', 52);
+  const seq = [];
+  const snap = (tag) => { const b = F.bsub(); seq.push({ tag, t: +G.time.toFixed(2), ev: b.cur && b.cur.ev, midN: G.bsub.midN, phase: dir() && dir().phase }); };
+  F.tickFrames(2, 0.02); snap('start');
+  F.tickFrames(30, 0.05); snap('t1.5');
+  F.tickFrames(40, 0.05); snap('t3.5');
+  G.enemies.length = 0;
+  wait(() => dir() && dir().phase === 'gap1', 60); F.tickFrames(40, 0.05); snap('gap1+2');
+  wait(() => dir() && dir().phase === 'r2', 60); F.tickFrames(50, 0.05); snap('r2+2.5');
+  G.enemies.length = 0;
+  wait(() => dir() && dir().phase === 'gap2', 80);
+  wait(() => dir() && dir().phase === 'warn', 60); F.tickFrames(50, 0.05); snap('gap2+2.5');
+  wait(() => dir() && dir().phase === 'boss', 60); snap('bossStart');
+  if (G.boss) { G.boss.hp = G.boss.maxhp = 1e9; G.boss.spd = 0; }
+  const tickPick = (n, dt) => { for (let i = 0; i < n; i++) { F.tickFrames(1, dt); if (G.state === 'levelup') F.autoPick(); } };   // 长驻 Boss 战会触发煞气顿悟面板，顺手自动选卡回 play
+  tickPick(130, 0.05); snap('boss+6.5');
+  if (G.boss) G.boss.phase2 = true;
+  tickPick(170, 0.05); snap('p2+6.5');
+  out.C = seq;
+
+  // —— D. 三关试炼限时线对导演图 ×1.1 ——
+  const mm = (id) => window.MAPS.find(x => x.id === id);
+  out.D = { ningcui: window.trialParTimeOf(mm('ningcui')), yanwu: window.trialParTimeOf(mm('yanwu')), mishi: window.trialParTimeOf(mm('mishi')),
+    dirMap: window.duelDirectorOn(mm('ningcui')), bossMap: window.duelDirectorOn(mm('mishi')) };
+  out.err = F.lastError().err;
+  return out;
+});
+const R5T = (id, k) => { const t = R5.tune && R5.tune[id]; return t && typeof t[k] === 'number' ? t[k] : 1; };
+ok(R5.A && Math.abs(R5.A.mobK1 - 3.5 * R5.A.r1) <= 0.03 && Math.abs(R5.A.eliteK1 - 2.2 * R5.A.r1) <= 0.04,
+  '第133轮 调平 R1：小怪 / 精英血量 = 基准 × 3.5 / 2.2 × tune.r1（ningcui ×' + R5.A.r1 + '）', R5.A);
+ok(R5.A && Math.abs(R5.A.mobK2 - 3.5 * R5.A.r2) <= 0.03 && Math.abs(R5.A.eliteK2 - 2.2 * R5.A.r2) <= 0.04,
+  '第133轮 调平 R2：小怪 / 精英血量 = 基准 × 3.5 / 2.2 × tune.r2（ningcui ×' + R5.A.r2 + '）', R5.A);
+ok(R5.A && R5.A.bossHP.k > 0 && Math.abs(R5.A.bossHP.k - R5.A.boss) <= 0.01 && R5.A.boss !== 1,
+  '第133轮 调平 R3 首领：主 Boss 血量随 tune.boss 缩放（ningcui ×' + R5.A.boss + '）', R5.A.bossHP);
+ok(R5.B && R5.B.zhuimo && R5.B.zhuimo.coN === 1 && R5.B.zhuimo.names[0] === '古魔·分魂甲' && R5.B.zhuimo.boss === '古魔主魂' &&
+   R5.B.xisha && R5.B.xisha.coN === 1 && R5.B.xisha.names[0] === '阴栝' && R5.B.xisha.boss === '鬼木',
+  '第133轮 coBoss ≤1：zhuimo / xisha 首领登场只带 1 只同场强敌（古魔·分魂甲 / 阴栝）', R5.B);
+const _c = (tag) => (R5.C || []).find(x => x.tag === tag) || {};
+ok(_c('start').ev === 'open' && _c('start').midN === 1 && _c('t1.5').midN === 1 && _c('t3.5').midN === 2 && _c('t3.5').ev === 'mid' && _c('t3.5').t < 5,
+  '第133轮 字幕事件驱动：R1 开打 3s 就出第一条中段（旧时钟要等 9s）', R5.C && R5.C.slice(0, 4));
+ok(_c('gap1+2').midN >= 3 && _c('r2+2.5').midN >= 4 && _c('gap2+2.5').midN >= 5 && _c('boss+6.5').midN >= 6 && _c('p2+6.5').midN === 7,
+  '第133轮 字幕事件驱动：R1 清场 / R2 开打 / R2 清场·静场 / 首领开打 / 二阶段依次补到 6 条', (R5.C || []).slice(-4));
+ok(R5.D && R5.D.dirMap === true && R5.D.bossMap === false && R5.D.ningcui === 121 && R5.D.yanwu === 75 && R5.D.mishi === 70,
+  '第133轮 试炼限时线：导演图 ×1.1（ningcui 110→121 / yanwu 68→75），非导演图 mishi 仍 70', R5.D);
+ok(page5Errs.length === 0 && R5.err === '', '?duel=1 第 5 页（P4 收尾）零未捕获异常', { page5Errs: page5Errs.slice(0, 2), err: R5.err });
 
 console.log('\n== 对照组 · 不带 ?duel=1（旧节奏零影响）==');
 const page2 = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -940,9 +1075,47 @@ const C2 = await page2.evaluate(() => {
 ok(C2.dir === null && C2.on === false && C2.tagOn === false && C2.en === 0 && C2.bossSpawned === false && C2.ref && C2.ref.name === '七级妖兽' && C2.err === '',
   '对照组：无 ?duel=1 的 combat 图不走三轮导演（G.duel 空、无 R1 怪、轮次签隐藏、Boss 仍由旧 bossAt 时钟出场）', C2);
 const hpK = Q.boss.hp / C2.ref.hp, dmgK = Q.boss.dmg / C2.ref.dmg;
-ok(Math.abs(hpK - 1.7) <= 0.01 && Math.abs(dmgK - 0.45) <= 0.006,
-  'P4 首领数值：HP ×1.7 / 普通招 ×0.45（与无 ?duel=1 同图同等级 Boss 基准对照）', { hpK: +hpK.toFixed(3), dmgK: +dmgK.toFixed(3), duel: Q.boss, ref: C2.ref });
+const bossTune = QT('ningcui', 'boss');
+ok(Math.abs(hpK - 1.7 * bossTune) <= 0.02 && Math.abs(dmgK - 0.45) <= 0.006,
+  'P4 首领数值：HP ×1.7×tune.boss / 普通招 ×0.45（与无 ?duel=1 同图同等级 Boss 基准对照）', { hpK: +hpK.toFixed(3), exp: +(1.7 * bossTune).toFixed(3), dmgK: +dmgK.toFixed(3), duel: Q.boss, ref: C2.ref });
 ok(page2Errs.length === 0 && C.err === '', '对照组页面零异常', { page2Errs, err: C.err });
+// 对照组 第133轮：无 ?duel=1 时 —— 试炼限时线旧口径 / coBoss 仍 2 只 / 字幕仍按 9s 时钟
+const C3 = await page2.evaluate(() => {
+  const F = window.__FR, G = F.G, out = {};
+  const mm = (id) => window.MAPS.find(x => x.id === id);
+  out.par = { ningcui: window.trialParTimeOf(mm('ningcui')), yanwu: window.trialParTimeOf(mm('yanwu')), mishi: window.trialParTimeOf(mm('mishi')) };
+  out.dirMap = window.duelDirectorOn ? window.duelDirectorOn(mm('ningcui')) : null;
+  F.clearProgress(); F.setLevel(90); F.unlockAll(); F.muteStory(true); F.setGod(true);
+  if (F.setWeather) F.setWeather(null);
+  F.enterMap('zhuimo', 'easy');
+  for (let i = 0; i < 40 && G.state === 'dialog'; i++) F.skipStory();
+  if (F.setWeather) F.setWeather(null);
+  G.enemies.length = 0; G.boss = null; G.bossSpawned = false; G.bossActive = false;
+  F.boss();
+  const co = G.enemies.filter(e => e && e.coBoss);
+  out.co = { coN: co.length, names: co.map(e => e.name), boss: G.boss && G.boss.name };
+  // 字幕：旧节奏仍在 9s 才出第一条 mid
+  F.clearProgress(); F.setLevel(40); F.unlockAll(); F.muteStory(true); F.setGod(true);
+  if (F.setWeather) F.setWeather(null);
+  F.enterMap('ningcui', 'easy');
+  for (let i = 0; i < 40 && G.state === 'dialog'; i++) F.skipStory();
+  if (F.setWeather) F.setWeather(null);
+  G.player.next = 1e12; G.player.xp = 0;
+  F.tickFrames(2, 0.05);
+  F.tickFrames(68, 0.05);            // 约 3.4s
+  out.bsub3 = { midN: G.bsub.midN, ev: F.bsub().cur && F.bsub().cur.ev, t: +G.time.toFixed(2) };
+  F.tickFrames(120, 0.05);           // 约 9.4s
+  out.bsub9 = { midN: G.bsub.midN, ev: F.bsub().cur && F.bsub().cur.ev, t: +G.time.toFixed(2) };
+  out.err = F.lastError().err;
+  return out;
+});
+ok(C3.par && C3.par.ningcui === 110 && C3.par.yanwu === 68 && C3.par.mishi === 70 && C3.dirMap === false,
+  '对照组 第133轮：无 ?duel=1 试炼限时线旧口径（ningcui 110 / yanwu 68 / mishi 70）', C3.par);
+ok(C3.co && C3.co.coN === 2 && C3.co.names.join('/') === '古魔·分魂甲/古魔·分魂乙',
+  '对照组 第133轮：无 ?duel=1 的 zhuimo 同场强敌仍是 2 只（coBoss ≤1 只在导演图生效）', C3.co);
+ok(C3.bsub3 && C3.bsub3.midN === 1 && C3.bsub9 && C3.bsub9.midN === 2 && C3.bsub9.ev === 'mid',
+  '对照组 第133轮：无 ?duel=1 中段字幕仍按 9s 时钟（3.4s 无 mid，9.4s 才出第 1 条）', { t3: C3.bsub3, t9: C3.bsub9 });
+ok(C3.err === '', '对照组 第133轮 页面零异常', C3.err);
 
 await browser.close();
 console.log('\n  结果: ' + pass + ' 通过 / ' + fail + ' 失败');

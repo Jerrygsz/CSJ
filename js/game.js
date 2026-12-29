@@ -3355,6 +3355,7 @@
     if (m.trial || m.mode || G.trial || G.modeRun) return false;
     return true;
   }
+  window.duelDirectorOn = duelDirectorOn;   // trials.js 的限时线 ×1.1 与导演同口径（是否三轮导演图）
   function duelMobKinds() {
     const list = (G.map && G.map.enemies) || [];
     const out = [];
@@ -3365,17 +3366,22 @@
     const p = G.player, a = Math.random() * Math.PI * 2, d = U.rand(r0, r1);
     return { x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d };
   }
-  function duelTuneHp() {
+  // 逐图三轮血量调平（第133轮）：DUEL.ROUND.tune[图] = { r1, r2, boss }；round = 1 / 2 / 3（3 只认 boss）
+  function duelTuneHp(round) {
     const T = window.DUEL.ROUND.tune, id = G.map && G.map.id;
-    return (T && T[id] && T[id].hpScale) || 1;
+    const t = T && T[id];
+    if (!t) return 1;
+    const k = round === 1 ? t.r1 : (round === 3 ? t.boss : t.r2);
+    return (typeof k === 'number' && k > 0) ? k : 1;
   }
-  // 导演放的小怪：血 ×3.5、普攻 / 碰撞 ×0.45（教学图吃 tune.hpScale）；贴玩家 120–190px 放，不用满图找怪
-  function duelSpawnMob(type, isAdd) {
+  // 导演放的小怪：血 ×3.5（× 该轮调平倍率）、普攻 / 碰撞 ×0.45；贴玩家 120–190px 放，不用满图找怪
+  function duelSpawnMob(type, isAdd, round) {
     const p = G.player; if (!p) return null;
     const N = window.DUEL.NUM, R = window.DUEL.ROUND;
     const rg = isAdd ? R.spawnR.add : R.spawnR.mob;
     const pos = duelRingPos(rg[0], rg[1]);
-    const e = makeEnemy(type, pos.x, pos.y, hpMulBase() * N.hp.trash * duelTuneHp(), dmgMulBase() * N.dmg.trash);
+    const tk = duelTuneHp(round || (isAdd ? 2 : 1));
+    const e = makeEnemy(type, pos.x, pos.y, hpMulBase() * N.hp.trash * tk, dmgMulBase() * N.dmg.trash);
     e.duelMob = 1;
     if (isAdd) e._duelAdd = 1;
     G.enemies.push(e);
@@ -3405,14 +3411,14 @@
     const kn = Math.max(1, Math.min(R.mobKindsMax || 2, kinds.length));
     let cnt = (n === 1 ? R.first.mobs : R.second.mobs);
     if (G.affix && G.affix.packMul && G.affix.packMul > 1) cnt += 1;   // 妖潮：每轮多 1 小怪
-    for (let i = 0; i < cnt; i++) duelSpawnMob(kinds[i % kn], false);
+    for (let i = 0; i < cnt; i++) duelSpawnMob(kinds[i % kn], false, n);
     // 精英：R1 = elites[0]；R2 = elites[1]（无第 2 个则同精英 ×1.15）；4 精英的图（heisha）也只取前 2 位
     const eList = (m.elites && m.elites.length) ? m.elites : [];
     if (eList.length) {
       let idx = 0, em = 1;
       if (n === 2) { if (eList.length > 1) idx = 1; else em = R.second.r2EliteMul || 1.15; }
       const pos = duelRingPos(R.spawnR.elite[0], R.spawnR.elite[1]);
-      spawnElite(idx, N.hp.elite * duelTuneHp() * em, N.dmg.elite * em, pos);
+      spawnElite(idx, N.hp.elite * duelTuneHp(n) * em, N.dmg.elite * em, pos);
     }
   }
   function duelDirStart(n) {
@@ -3512,7 +3518,7 @@
             const kinds = duelMobKinds();
             const kn = Math.max(1, Math.min(window.DUEL.ROUND.mobKindsMax || 2, kinds.length));
             const cnt = Math.floor(U.rand(D.addCount.min, D.addCount.max + 0.999));
-            for (let i = 0; i < cnt; i++) duelSpawnMob(kinds[i % kn], true);
+            for (let i = 0; i < cnt; i++) duelSpawnMob(kinds[i % kn], true, 2);
           }
           D.addT = U.rand(D.addGap.min, D.addGap.max);
         }
@@ -6289,7 +6295,7 @@
     // 对决 P4 三轮导演的 R3 首领：HP ×1.7、普通招 ×0.45（红 / 黑按玩家气血另算，不走 b.dmg）
     const _duelDir = duelDirectorOn();
     const _dN = _duelDir ? window.DUEL.NUM : null;
-    const bhp = Math.round(baseHp * (dm.hp || 1) * (dm.bossHp || 1) * levelPad() * (_dN ? _dN.hp.boss : 1));
+    const bhp = Math.round(baseHp * (dm.hp || 1) * (dm.bossHp || 1) * levelPad() * (_dN ? _dN.hp.boss * duelTuneHp(3) : 1));
     const bdmg = baseDmg * (dm.dmg || 1) * (dm.bossDmg || 1) * (_dN ? _dN.dmg.boss : 1);
     G.boss = {
       _id: ++enemySeq,
@@ -6421,7 +6427,11 @@
   }
   function spawnCoBosses() {
     if (!G.boss) return 0;
-    return spawnCoList((G.map && G.map.coBoss) || null, G.boss.maxhp, G.boss.dmg);
+    let list = (G.map && G.map.coBoss) || null;
+    // 对决三轮（第133轮）：同场强敌最多 1 只 —— zhuimo / xisha 原本各 2 只，主 Boss 已是 ×1.7，
+    // 再叠两只同场强敌就是三 Boss 群殴（红令牌还被分走，红招读条更乱）；旧节奏不传 ?duel=1 不受影响。
+    if (list && list.length > 1 && duelDirectorOn()) list = list.slice(0, 1);
+    return spawnCoList(list, G.boss.maxhp, G.boss.dmg);
   }
 
   // 逃亡图的追兵强敌：按配置的 at 秒数定时现身，不设主 Boss、不触发胜负结算。
@@ -14403,6 +14413,23 @@
     }, ms || 2400);
     return true;
   }
+  // 对决三轮（第133轮）：中段字幕改事件驱动 —— 跟着导演节拍走，不再按 9/30/58/90 秒死点。
+  // 返回「到此刻该放了几条 mid」：R1 开打 3s → 1 / R1 清场 → 2 / R2 开打 3s → 3 /
+  // R2 清场·静场 → 4 / 首领开打 6s → 5 / 二阶段（首领现身后）→ 6。
+  function bsubDuelMidWant() {
+    const D = G.duel; if (!D || !D.on) return 0;
+    const ph = D.phase;
+    if (ph === 'r1') return D.t >= 3 ? 1 : 0;
+    if (ph === 'gap1') return 2;
+    if (ph === 'r2') return D.t >= 3 ? 3 : 2;
+    if (ph === 'gap2' || ph === 'warn') return 4;
+    if (ph === 'boss') {
+      if (!G.bossActive) return 4;
+      if (G.boss && G.boss.phase2) return 6;
+      return D.t >= 6 ? 5 : 4;
+    }
+    return 6;
+  }
   function bsubTick(dt) {
     if (G.state !== 'play' || !G.map) return;
     const id = G.mapId || G.map.id;
@@ -14418,7 +14445,19 @@
       }
       return;
     }
-    // 中段原著字幕：按局时推进补放（9 / 30 / 58 / 90 秒；至少隔 2.5 秒不抢当前这条）。
+    // 对决三轮（第133轮）：事件驱动中段（导演接管刷怪的 combat 图）—— 每条中段跟着
+    // R1 开打 / R1 清场 / R2 开打 / R2 清场·静场 / 首领开打 / 二阶段 六个节点走；
+    // 仍然「至少隔 2.5 秒不抢当前这条」，池内未用优先、绝不重播。
+    if (duelDirectorOn() && G.duel && G.duel.on) {
+      const want = bsubDuelMidWant();
+      const nm = st.midN || 1;
+      if (nm <= want && (!st.cur || G.time - st.last >= 2.5)) {
+        st.midN = nm + 1;
+        battleSub('mid');
+      }
+      return;
+    }
+    // 中段原著字幕（旧节奏）：按局时推进补放（9 / 30 / 58 / 90 秒；至少隔 2.5 秒不抢当前这条）。
     // 每张图 mid 池 6–10 条，本场只用一次，不会重播；整池用尽后 battleSub 返回 false，静默不重复。
     const midAt = [9, 30, 58, 90];
     const n = st.midN || 1;

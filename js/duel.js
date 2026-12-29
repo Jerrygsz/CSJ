@@ -1,5 +1,5 @@
 /* =========================================================================
- * js/duel.js — 对决节奏「四色语法」数据层（P1 + P2 小怪红招 / 连段 / 名额 / 换牌 + P3 自动侧身 + P4 三轮导演）
+ * js/duel.js — 对决节奏「四色语法」数据层（P1 + P2 小怪红招 / 连段 / 名额 / 换牌 + P3 自动侧身 + P4 三轮导演 / 逐图调平）
  * -------------------------------------------------------------------------
  * 口径（2026-12-29 方案定稿）：
  *   敌人四色：白 = 普攻 / 蓝 = 重招（弹反）/ 红 = 必杀（只能闪·看破）/
@@ -26,7 +26,7 @@
 window.DUEL = (function () {
   'use strict';
 
-  const VERSION = 'duel-20261229D';
+  const VERSION = 'duel-20261229E';
 
   // —— 0. 四色语义 ——
   // act: auto 自动处理 / tap 点按「护」 / dash 闪身
@@ -185,7 +185,36 @@ window.DUEL = (function () {
     warn:   { label: '首领', sec: 2.0 },
     boss:   { label: '首领', addEvery: { min: 8.0, max: 10.0 }, addCount: { min: 1, max: 2 }, addCap: 4, addFirst: 6.0 },
     spawnR: { mob: [120, 190], elite: [150, 210], add: [180, 260] },   // 以玩家为心的环距（px）
-    tune:   { houshan: { hpScale: 0.6 } },   // 教学图（后山）低倍率
+    // 逐图三轮血量调平（第133轮）：键 = 图 id，值 = { r1, r2, boss } 三个倍率。
+    //   r1   → R1 试手（小怪 + 精英）全部血量 ×k
+    //   r2   → R2 加压（小怪 + 精英）与 Boss 战补怪 血量 ×k
+    //   boss → R3 主 Boss（及同场强敌派生的）血量 ×k（在原 ×1.7 之上再乘）
+    // 校准口径：_scratch/duel_pace.mjs（同 pacing.mjs 走位 / 冻经验 / god 保不死）测 22 图，
+    // 目标带 R1 18–25s / R2 22–30s / Boss 35–55s；缺省或空 = 全 1。
+    tune: {
+      houshan: { r1: 1.35, r2: 1.45, boss: 2 },
+      mkuang: { r1: 1.45, r2: 1.72, boss: 1 },
+      yanwu: { r1: 1.59, r2: 1.49, boss: 1.2 },
+      yaopu: { r1: 1.57, r2: 1.58, boss: 1.58 },
+      luxiong: { r1: 2.09, r2: 2.08, boss: 1.52 },
+      yaoyuan: { r1: 1.45, r2: 1.6, boss: 1 },
+      xuechi: { r1: 1.93, r2: 2.25, boss: 1.38 },
+      xuese: { r1: 2.07, r2: 2.44, boss: 2.72 },
+      yanjia: { r1: 1.23, r2: 1.41, boss: 2.2 },
+      heisha: { r1: 1.3, r2: 1.3, boss: 2.36 },
+      shiku: { r1: 1.39, r2: 1.48, boss: 1.97 },
+      liulian: { r1: 1.96, r2: 1.59, boss: 1.46 },
+      ningcui: { r1: 1.58, r2: 1.4, boss: 1.93 },
+      yinming: { r1: 1.17, r2: 0.98, boss: 0.95 },
+      shixiao: { r1: 1.12, r2: 0.99, boss: 1.18 },
+      sanjian: { r1: 1.26, r2: 1.04, boss: 1.08 },
+      fujia: { r1: 1, r2: 0.9, boss: 1.34 },
+      cangkun: { r1: 1.02, r2: 0.87, boss: 0.97 },
+      yanyue: { r1: 1.17, r2: 1.15, boss: 1.32 },
+      zhuimo: { r1: 0.99, r2: 0.84, boss: 1.18 },
+      xiaoji: { r1: 1.27, r2: 1.09, boss: 1.27 },
+      xisha: { r1: 1.13, r2: 1.12, boss: 1.33 }
+    },
     mobKindsMax: 2
   };
 
@@ -429,6 +458,13 @@ window.DUEL = (function () {
     if (!(ROUND.first.mobs >= 1 && ROUND.second.mobs >= ROUND.first.mobs && ROUND.warn.sec > 0 &&
           ROUND.boss.addEvery.min > 0 && ROUND.boss.addCap >= ROUND.boss.addCount.max && ROUND.first.buffer > 0)) {
       out.violations.push('round:bad');
+    }
+    // 逐图调平倍率：三个键都必须落在 0.15–4（防手滑写出 0 / 负数 / NaN 让某轮永远打不死）
+    for (const id in ROUND.tune) {
+      const t = ROUND.tune[id] || {};
+      for (const k of ['r1', 'r2', 'boss']) {
+        if (!(typeof t[k] === 'number' && isFinite(t[k]) && t[k] >= 0.15 && t[k] <= 4)) out.violations.push('tune:' + id + ':' + k);
+      }
     }
     return Object.assign(out, { ok: out.violations.length === 0 });
   }
