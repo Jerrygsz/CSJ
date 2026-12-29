@@ -1,5 +1,5 @@
 /* =========================================================================
- * js/duel.js — 对决节奏「四色语法」数据层（P1 + P2 小怪红招 / 连段 / 名额 / 换牌 + P3 自动侧身 + P4 三轮导演 / 逐图调平）
+ * js/duel.js — 对决节奏「四色语法」数据层（P1 + P2 小怪红招 / 连段 / 名额 / 换牌 + P3 自动侧身 + P4 三轮导演 / 逐图调平 + 第134轮 大衍自动应对）
  * -------------------------------------------------------------------------
  * 口径（2026-12-29 方案定稿）：
  *   敌人四色：白 = 普攻 / 蓝 = 重招（弹反）/ 红 = 必杀（只能闪·看破）/
@@ -20,13 +20,14 @@
  *   DUEL.TRASH                     → 小怪红招参数（P2：读条 / 伤害 / 突进 / 全局间隔）
  *   DUEL.NUM / DUEL.TOKENS / DUEL.SEQ → 数值与调度（连段 / 名额 / 换牌 / 削罩）
  *   DUEL.AUTO                      → 主角自动化：P3 白招自动侧身（只认白，红蓝黑永不自动闪）
+ *   DUEL.NUM.auto                  → 第134轮：大衍挂机自动应对红 / 蓝 / 黑光，收益按 rewardMul = 1/5 折算
  *   DUEL.ROUND                     → P4 三轮导演：R1 试手 → R2 加压 → 静场 → R3 首领（倍率 / 间隔 / 补怪 / 奖励）
  *   DUEL.audit()                   → 自检（每只有红、模板合法、黑只从多余的红里出、导演数值合法）
  * ========================================================================= */
 window.DUEL = (function () {
   'use strict';
 
-  const VERSION = 'duel-20261229E';
+  const VERSION = 'duel-20261229F';
 
   // —— 0. 四色语义 ——
   // act: auto 自动处理 / tap 点按「护」 / dash 闪身
@@ -135,7 +136,11 @@ window.DUEL = (function () {
       wardCost: 0.10        // 出黑自扣罩 10%
     },
     break: { stun: 1.2, vulnSec: 6, vulnMul: 1.35 },  // 破罩：沿用 WARD_SEC 6s / WARD_VULN 1.35
-    phase2: { at: 0.50, cdMul: 0.72 }
+    phase2: { at: 0.50, cdMul: 0.72 },
+    // 大衍挂机自动应对（第134轮）：红 / 黑 → 自动闪身看破；蓝 → 自动点按弹反。
+    // 收益 = 手动 × rewardMul（1/5）：破绽时长 / 削罩 / 回煞 / 反震 / 引气 / 锋芒 全部按 0.2 折算；
+    // 闪身仍吃 2.5s 冷却、弹反仍吃载体 tap 与状态机（冷却没好就照常吃招）。手动（未开挂机）恒为 1。
+    auto: { rewardMul: 0.2 }
   };
 
   // —— 7b. 小怪红招（P2；只作用于 TRASH_RED 名单里、带前摇的 10 个兵种）——
@@ -459,6 +464,9 @@ window.DUEL = (function () {
           ROUND.boss.addEvery.min > 0 && ROUND.boss.addCap >= ROUND.boss.addCount.max && ROUND.first.buffer > 0)) {
       out.violations.push('round:bad');
     }
+    // 大衍自动应对收益系数：必须落在 (0, 1]（1/5 = 0.2；写成 0 会让反震 / 削罩直接归零，写成 >1 就比手动还高）
+    const _ak = NUM.auto && NUM.auto.rewardMul;
+    if (!(typeof _ak === 'number' && isFinite(_ak) && _ak > 0 && _ak <= 1)) out.violations.push('auto:rewardMul');
     // 逐图调平倍率：三个键都必须落在 0.15–4（防手滑写出 0 / 负数 / NaN 让某轮永远打不死）
     for (const id in ROUND.tune) {
       const t = ROUND.tune[id] || {};

@@ -1,4 +1,4 @@
-// 对决节奏回归闸门（第129轮 P1 + 第130轮 P2 小怪红招 + 第131轮 P2余下/P3 + 第132轮 P4 三轮导演 + 第133轮 P4 收尾 · ?duel=1 灰度）
+// 对决节奏回归闸门（第129轮 P1 + 第130轮 P2 小怪红招 + 第131轮 P2余下/P3 + 第132轮 P4 三轮导演 + 第133轮 P4 收尾 + 第134轮 大衍自动应对 · ?duel=1 灰度）
 //
 // 验的东西（与 js/duel.js 数据层配套的 runtime 接线）：
 //   招生：Boss / 精英 / 同场强敌生成时挂上四色标记（b.duel.colors 与 kit.skills 同下标）；红牌小怪挂 e.duelRed
@@ -18,6 +18,9 @@
 //   第133轮（P4 收尾）：逐图三轮血量调平（DUEL.ROUND.tune[id] = { r1, r2, boss } 分别乘 小怪 / 精英 / 主 Boss，实测落在目标带）；
 //       coBoss 同场强敌在导演图压到 ≤1 只（zhuimo / xisha）；bsubTick 中段字幕改事件驱动（R1 开打 / R1 清场 / R2 开打 /
 //       R2 清场 / 首领开打 / 二阶段，跟导演节拍走，不再 9/30/58/90s 死点）；三关试炼限时线对导演图 ×1.1
+//   第134轮（大衍挂机自动应对）：挂着大衍时 —— 红 / 黑落在身上前自动闪身（走看破）；蓝自动点按弹反；收益按 DUEL.NUM.auto.rewardMul = 1/5
+//       折算（破绽时长 / 削罩 / 回煞 / 反震 / 引气 / 锋芒 ×0.2；清场荡清、Boss 断招破绽、法宝特效这些一次性大收益自动不触发）；
+//       闪身仍吃 2.5s 冷却、弹反仍吃载体 tap 与状态机（冷却 / CD 没好照常吃招）；挂机走位不再绕开红 / 蓝弹（白弹照旧绕开）；手动模式零变化
 //   守门：不带 ?duel=1 时全部关掉，旧节奏与在册 44 闸零影响（对照组实机验证）
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -70,7 +73,7 @@ ok(/st\.steps = \(pick\.lead \|\| \[\]\)\.concat\(\[pick\.coda\]\);/.test(suFn) 
   'P2 余下：连段模板 = lead + coda；黑光不排队独立起手（blackCd 独立计时）');
 ok(/const _p2 = !!\(b\.phase2 && b\.duel\._p2\);/.test(suFn) && /function duelColorsOf\(b\)/.test(game) && /phase2Marks\(out, skills\)/.test(fs.readFileSync(join(root, 'js/duel.js'), 'utf8')),
   'P2 余下：二阶段换牌（b.phase2 → b.duel._p2 的颜色与模板）');
-ok(/duelWardCut\(pr\.src, _N\.parry\.wardCut, _N\.break\.stun\)/.test(game) && /_col === 'black' \? _N\.black\.wardCost : _N\.blue\.wardCost/.test(game),
+ok(/const _wc = _N\.parry\.wardCut \* _ak;[\s\S]{0,160}duelWardCut\(pr\.src, _wc, _N\.break\.stun\)/.test(game) && /_col === 'black' \? _N\.black\.wardCost : _N\.blue\.wardCost/.test(game),
   'P2 余下：弹反蓝招削罩 18%；敌人出蓝 / 黑自扣罩 4% / 10%');
 ok(/function duelAssignSlots\(\)/.test(game) && /const _duelSlots = duelAssignSlots\(\);/.test(ueFn) && /if \(_duelSlots && !e\._slot\) \{/.test(ueFn),
   'P2 余下：进攻名额（duelAssignSlots）+ 无名额小怪只在 180px 外圈游走');
@@ -96,8 +99,8 @@ ok(/duelRedBlocked\(\)/.test(sbFn) && /duelRedBlocked\(\)/.test(suFn) && /if \(_
 ok(/bb\.dcol === 'red' \|\| bb\.dcol === 'black'/.test(game) && /if \(e\.duelRed && e\.redPhase === 'wind'\) \{/.test(game),
   'P2：红招弹体呼吸红晕 + 红牌小怪读条脚下红环');
 const duelSrc = fs.readFileSync(join(root, 'js/duel.js'), 'utf8');
-ok(/const VERSION = 'duel-20261229E';/.test(duelSrc) && /const TRASH = \{/.test(duelSrc) && /const AUTO = \{/.test(duelSrc) && /const ROUND = \{/.test(duelSrc) && /phase2Marks: phase2Marks/.test(duelSrc),
-  'js/duel.js：VERSION = duel-20261229E，含 TRASH 小怪红招 / AUTO 自动侧身 / ROUND 三轮导演 / phase2Marks 换牌参数');
+ok(/const VERSION = 'duel-20261229F';/.test(duelSrc) && /const TRASH = \{/.test(duelSrc) && /const AUTO = \{/.test(duelSrc) && /const ROUND = \{/.test(duelSrc) && /phase2Marks: phase2Marks/.test(duelSrc),
+  'js/duel.js：VERSION = duel-20261229F，含 TRASH 小怪红招 / AUTO 自动侧身 / ROUND 三轮导演 / phase2Marks 换牌参数');
 ok(/function duelDirectorOn\(m\)/.test(game) && /function duelTick\(dt\)/.test(game) && /function duelDirSpawnRound\(n\)/.test(game) && /function renderDuelRound\(\)/.test(game),
   'P4：三轮导演（duelDirectorOn / duelTick / duelDirSpawnRound / renderDuelRound）');
 ok(/const ROUND = \{[\s\S]*?first:  \{ label: '试手', mobs: 3, elite: 0, buffer: 1\.2, stones: 6 \}[\s\S]*?second: \{ label: '加压', mobs: 4, elite: 1, buffer: 1\.2, r2EliteMul: 1\.15, stones: 10 \}[\s\S]*?warn:   \{ label: '首领', sec: 2\.0 \}/.test(duelSrc) &&
@@ -126,6 +129,22 @@ ok(/window\.duelDirectorOn = duelDirectorOn;/.test(game) && /if \(window\.duelDi
   '第133轮：三关试炼限时线对导演图 ×1.1（trials.js 复用 window.duelDirectorOn 同口径）');
 ok(/for \(const id in ROUND\.tune\)/.test(duelSrc) && /out\.violations\.push\('tune:' \+ id \+ ':' \+ k\)/.test(duelSrc) && /tune: \{[\s\S]*?houshan: \{ r1: [\d.]+, r2: [\d.]+, boss: [\d.]+ \}/.test(duelSrc),
   '第133轮：DUEL.ROUND.tune 逐图调平表 + audit 校验（倍率 0.15–4，防 0 / 负数 / NaN）');
+// —— 第134轮：大衍挂机自动应对（红 / 蓝 / 黑 → 自动闪身看破 / 自动弹反，收益 ×1/5）——
+ok(/auto: \{ rewardMul: 0\.2 \}/.test(duelSrc) && /out\.violations\.push\('auto:rewardMul'\)/.test(duelSrc) && /NUM\.auto/.test(duelSrc),
+  '第134轮：DUEL.NUM.auto.rewardMul = 0.2（1/5）+ audit 校验（0 < rewardMul ≤ 1）');
+ok(/function duelAutoK\(\)/.test(game) && /\(duelOn\(\) && G\.autoOn && A && typeof A\.rewardMul === 'number'/.test(game) &&
+   /const _ak = duelAutoK\(\);/.test(game) && /N\.dodge\.vulnSec \* _ak/.test(game) && /N\.dodge\.wardCut \* _ak/.test(game) && /N\.dodge\.shaBack \* _ak/.test(game),
+  '第134轮：看破收益按 duelAutoK() 折算（破绽时长 / 削罩 / 回煞 ×1/5）');
+ok(/\/\/ 对决 · 大衍自动应对（第134轮 · 仅 \?duel=1 且开着挂机）/.test(game) && /G\.parry\.state = 'arming'; G\.parry\.pressT = G\.time; G\.parry\.autoTap = 1;/.test(game) &&
+   /if \(\(G\.dashCd \|\| 0\) <= 0 && dashPlayer\(\)\) wasIv = p\.iv > 0;/.test(game),
+  '第134轮：hitPlayer 红 / 黑 → 自动闪身（走看破）、蓝 → 自动点按弹反（?duel=1 + 挂机才触发）');
+ok(/_ak = _auto \? duelAutoK\(\) : 1/.test(game) && /byDmg, byHp\) \* mul \* _ak/.test(game) && /_N\.parry\.wardCut \* _ak/.test(game) && /J\.vulnSec \* _ak/.test(game) &&
+   /J\.shaBack \|\| 18\) \* \(1 \+ \(chain - 1\) \* 0\.5\) \* _ak/.test(game) && /healPct \* \(1 \+ \(chain - 1\) \* 0\.4\) \* _ak/.test(game) && /G\.edgeT \|\| 0\) < DASH_EDGE_SEC \* _ak/.test(game),
+  '第134轮：自动弹反数值收益 ×1/5（反震 / 削罩 / 破绽 / 回煞 / 引气 / 锋芒）');
+ok(/const blast = auto \? \{ kills: 0, wiped: 0, R: 0 \} : parryBlast\(\);/.test(game) && /if \(!_auto && pr\.src && pr\.src\.plan && pr\.src\.planRule\)/.test(game) && /if \(!_auto && pr\.special\) applyParrySpecial/.test(game),
+  '第134轮：自动弹反不触发一次性大收益（清场荡清 / Boss 断招破绽 / 法宝特效只留给手动）');
+ok(/function autoDuelThreats\(p\)/.test(game) && /const th = autoDuelThreats\(p\);/.test(game) && /dcol: b\.dcol \|\| ''/.test(game) && /col === 'blue' && canParry\) continue;/.test(game),
+  '第134轮：挂机走位放行红 / 蓝 / 黑弹幕（闪身可用时红黑不绕路、能弹反时蓝不绕路），白弹照旧绕开');
 
 console.log('\n== 真实页面 · ?duel=1 ==');
 const browser = await chromium.launch({ channel: 'chrome' });
@@ -470,8 +489,8 @@ const T = await page.evaluate(() => {
   return out;
 });
 
-ok(T.cfg && T.cfg.version === 'duel-20261229E' && T.cfg.tele >= 0.8 && T.cfg.teleMin >= 0.8 && T.cfg.pct.cast > 0.2 && T.cfg.gap.min >= 3,
-  'P2：DUEL.TRASH 参数就位（duel-20261229E / 读条 0.86s / 红伤 26–30% / 全局间隔 3.2–5.0s）', T.cfg);
+ok(T.cfg && T.cfg.version === 'duel-20261229F' && T.cfg.tele >= 0.8 && T.cfg.teleMin >= 0.8 && T.cfg.pct.cast > 0.2 && T.cfg.gap.min >= 3,
+  'P2：DUEL.TRASH 参数就位（duel-20261229F / 读条 0.86s / 红伤 26–30% / 全局间隔 3.2–5.0s）', T.cfg);
 ok(T.cast.mark.has && T.cast.mark.kind === 'cast' && T.cast.mark.redT >= 4 && T.cast.mark.redT <= 9,
   'P2 招生：cast 红牌小怪（kui2 灵光炮）出生即带红牌 + 首招延迟 4.5–8.5s', T.cast.mark);
 ok(T.cast.wind.phase === 'wind' && near(T.cast.wind.wind, 0.86, 0.03) && T.cast.wind.tellN === 1 && T.cast.wind.col === 'red' &&
@@ -696,8 +715,8 @@ const M = await page.evaluate(() => {
   return out;
 });
 
-ok(M.cfg.v === 'duel-20261229E' && M.cfg.auto && M.cfg.auto.dist >= 46 && M.cfg.auto.dist <= 60 && M.cfg.auto.cd >= 1.3 && M.cfg.slots.squad === 3 && M.cfg.slots.withElite === 2 && M.cfg.hoverR >= 170,
-  'P2 余下 / P3 参数就位（duel-20261229E：侧身 52px / CD 1.4s / 名额 3–2 / 外圈 180px）', M.cfg);
+ok(M.cfg.v === 'duel-20261229F' && M.cfg.auto && M.cfg.auto.dist >= 46 && M.cfg.auto.dist <= 60 && M.cfg.auto.cd >= 1.3 && M.cfg.slots.squad === 3 && M.cfg.slots.withElite === 2 && M.cfg.hoverR >= 170,
+  'P2 余下 / P3 参数就位（duel-20261229F：侧身 52px / CD 1.4s / 名额 3–2 / 外圈 180px）', M.cfg);
 ok(M.combo && M.combo.p1 && M.combo.p1.n === M.combo.want1 && M.combo.p1.col === 'white',
   '连段模板：第一段是 lead 白招（按前摇起手）', M.combo && M.combo.p1);
 ok(M.combo && M.combo.mid.i === 1 && M.combo.mid.pending === null && M.combo.mid.t > 0.1 && M.combo.mid.t <= 0.5,
@@ -1010,6 +1029,136 @@ ok(R5.D && R5.D.dirMap === true && R5.D.bossMap === false && R5.D.ningcui === 12
   '第133轮 试炼限时线：导演图 ×1.1（ningcui 110→121 / yanwu 68→75），非导演图 mishi 仍 70', R5.D);
 ok(page5Errs.length === 0 && R5.err === '', '?duel=1 第 5 页（P4 收尾）零未捕获异常', { page5Errs: page5Errs.slice(0, 2), err: R5.err });
 
+
+console.log('\n== 第134轮 大衍挂机自动应对（红 / 蓝 / 黑 → 自动闪身看破 / 自动弹反 · 收益 ×1/5）==');
+const page6 = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const page6Errs = [];
+page6.on('pageerror', e => page6Errs.push(String(e)));
+await page6.goto('file://' + join(root, 'index.html') + '?test=1&duel=1&duelgate=6');
+await page6.waitForFunction(() => !!window.__FR && !!window.DUEL, null, { timeout: 15000 });
+const R6 = await page6.evaluate(() => {
+  const F = window.__FR, G = F.G, out = {};
+  out.num = window.DUEL.NUM.auto ? window.DUEL.NUM.auto.rewardMul : null;
+  function setup() {
+    F.clearProgress(); F.setLevel(40); F.unlockAll(); F.muteStory(true); F.setGod(false); if (F.setWeather) F.setWeather(null);
+    F.enterMap('mishi', 'easy');
+    for (let i = 0; i < 40 && G.state === 'dialog'; i++) F.skipStory();
+    if (F.setWeather) F.setWeather(null);
+    if (F.setSpawn) F.setSpawn(false);
+    G.enemies.length = 0; G.ebullets.length = 0; G.hazards.length = 0; G.tells.length = 0; G.zones.length = 0;
+    G.boss = null; G.bossSpawned = false; G.bossActive = false; G.bossWarned = true;
+    F.boss();
+    const p = G.player; p.maxhp = 100000; p.hp = 50000; p.iv = 0;
+    if (G.boss) { G.boss.spd = 0; G.boss.hp = G.boss.maxhp; G.boss.ward = G.boss.wardMax; }
+    return p;
+  }
+  function clean() {
+    const p = G.player, b = G.boss;
+    p.iv = 0; p.hp = 50000; p.maxhp = 100000;
+    G.parry.state = 'idle'; G.parry.cd = 0; G.parry.chain = 0; G.parry.chainT = 0; G.parry.vulnT = 0; G.parry.vulnE = null; G.parry.holdT = 0; G.parry.autoTap = 0;
+    G.dashCd = 0; G.dashAt = -99; G.edgeT = 0; G.hitStop = 0; G.texts.length = 0; G.tells.length = 0; G.flash = 0; G.shake = 0;
+    if (G.sha) G.sha.v = 0;
+    if (b) { b.ward = b.wardMax; b.stunT = 0; b.hp = b.maxhp; b.phaseT = 0; b.plan = null; b.planTicks = null; }   // 去掉 Boss 战法带来的额外乘区，只量弹反本身
+  }
+  // 跑一次 hitPlayer：mode = tap / dodge / none；auto = 大衍挂机 开 / 关
+  function run(mode, col, auto, pre) {
+    setup(); clean();
+    out.wardMax = G.boss ? +G.boss.wardMax.toFixed(1) : 0;
+    F.autoMode(auto);
+    if (pre) pre();
+    G.texts.length = 0;
+    const b = G.boss, bh0 = b.hp;
+    const rnd = Math.random; Math.random = () => 0.999;   // 关暴击，量干净的 1/5
+    let r;
+    try { r = F.duelHitTest(300, col, mode); } finally { Math.random = rnd; }
+    r.dhp = Math.round(bh0 - b.hp);
+    r.autoOn = G.autoOn;
+    r.iv = +(G.player.iv || 0).toFixed(2);
+    return r;
+  }
+  // A. 手动基准（未开挂机，原规则不变）
+  out.mRed = run('dodge', 'red', false);
+  out.mBlack = run('dodge', 'black', false);
+  out.mBlue = run('tap', 'blue', false);
+  // B. 大衍挂机自动应对
+  out.aRed = run('none', 'red', true);
+  out.aBlack = run('none', 'black', true);
+  out.aBlue = run('none', 'blue', true);
+  // C. 资源没备好就照常吃招：闪身冷却中 / 弹反状态不对 / 没佩护体法宝
+  out.aRedCd = run('none', 'red', true, () => { G.dashCd = 1.5; });
+  out.aBlueCd = run('none', 'blue', true, () => { G.parry.state = 'cd'; G.parry.cd = 0.8; });
+  out.aBlueNoGear = run('none', 'blue', true, () => { F.parryEquip(''); });
+  F.parryEquip('g_xt_ftd');
+  F.autoMode(false);
+  // D. 端到端：弹幕飞向挂机主角（挂机不再绕开红 / 蓝弹 → 命中瞬间自动应对）
+  function e2e(col) {
+    setup(); clean();
+    G.boss = null; G.bossActive = false; G.bossSpawned = false; G.enemies.length = 0;
+    F.autoMode(true);
+    const p = G.player; p.x = 0; p.y = 0; p.dir = 1;
+    const parry0 = G.stats.parry;
+    G.ebullets.length = 0; G.texts.length = 0;
+    G.ebullets.push({ x: 60, y: 0, vx: -200, vy: 0, r: 8, dmg: 300, life: 3, dcol: col });
+    let n = 0, moved0 = 0;
+    const x0 = p.x, y0 = p.y;
+    for (; n < 70; n++) {
+      F.tickFrames(1, 0.01);
+      if (n === 8) moved0 = +Math.hypot(p.x - x0, p.y - y0).toFixed(1);   // 命中前有没有被走路绕开
+      if (p.hp < 50000 || G.dashAt > 0 || G.stats.parry > parry0) break;
+    }
+    return { n, moved0, hp: Math.round(p.hp), dashAt: +G.dashAt.toFixed(2), dashCd: +G.dashCd.toFixed(2), parried: G.stats.parry - parry0,
+      eb: G.ebullets.length, texts: (G.texts || []).map(t => t.text || '').join('|') };
+  }
+  out.eRed = e2e('red');
+  out.eBlue = e2e('blue');
+  // 白弹仍走原来的「挂机侧身绕开」（不闪身、不弹反）
+  {
+    setup(); clean();
+    G.boss = null; G.bossActive = false; G.bossSpawned = false; G.enemies.length = 0;
+    F.autoMode(true);
+    const p = G.player; p.x = 0; p.y = 0;
+    G.ebullets.length = 0;
+    G.ebullets.push({ x: 60, y: 0, vx: -200, vy: 0, r: 8, dmg: 1, life: 3 });
+    const x0 = p.x, y0 = p.y;
+    F.tickFrames(8, 0.01);
+    out.eWhite = { moved: +Math.hypot(p.x - x0, p.y - y0).toFixed(1), dashCd: +G.dashCd.toFixed(2), iv: +p.iv.toFixed(2) };
+  }
+  F.autoMode(false);
+  out.autoK = { off: F.duel().autoK };
+  F.autoMode(true); out.autoK.on = F.duel().autoK; F.autoMode(false);
+  out.err = F.lastError().err;
+  return out;
+});
+const R6W = R6.wardMax || 0;
+ok(R6.num === 0.2 && R6.autoK && R6.autoK.off === 1 && R6.autoK.on === 0.2,
+  '第134轮 收益系数：DUEL.NUM.auto.rewardMul = 0.2；手动 autoK = 1 / 大衍挂机 autoK = 0.2', R6.autoK);
+ok(R6.mRed.taken === 0 && near(R6.mRed.vulnT, 3.5, 0.01) && near(R6.mRed.ward, R6W * 0.78, 0.3) && near(R6.mRed.sha, 12, 0.01) && near(R6.mRed.edge, 1.4, 0.01) &&
+   R6.mBlack.taken === 0 && near(R6.mBlack.vulnT, 3.5, 0.01) && near(R6.mBlack.sha, 12, 0.01) && /看破/.test(R6.mRed.texts) && !/自动/.test(R6.mRed.texts),
+  '第134轮 手动基准：红 / 黑看破仍全收益（破绽 3.5s · 削罩 22% · 回煞 12 · 锋芒 1.4s）', { red: R6.mRed, black: R6.mBlack });
+ok(R6.mBlue.parried === 1 && R6.mBlue.dhp > 0 && near(R6.mBlue.vulnT, 2.4, 0.01) && near(R6.mBlue.ward, R6W * 0.82, 0.3) && near(R6.mBlue.edge, 1.4, 0.01) &&
+   /削罩 -18%/.test(R6.mBlue.texts) && /引气 \+2000/.test(R6.mBlue.texts) && /煞气 \+18/.test(R6.mBlue.texts) && /破 · /.test(R6.mBlue.texts),
+  '第134轮 手动基准：蓝招弹反仍全收益（削罩 18% · 破绽 2.4s · 反震 · 回煞 18 · 引气 2% · 破招）', R6.mBlue);
+ok(R6.aRed.taken === 0 && near(R6.aRed.vulnT, 0.7, 0.02) && near(R6.aRed.ward, R6W * 0.956, 0.3) && near(R6.aRed.sha, 2.4, 0.02) && near(R6.aRed.edge, 0.28, 0.01) &&
+   near(R6.aRed.dashCd, 2.5, 0.05) && near(R6.aRed.iv, 0.3, 0.01) && /自动 · 看破/.test(R6.aRed.texts) && /破绽 0\.7 秒/.test(R6.aRed.texts) && !/自动/.test(R6.mRed.texts),
+  '第134轮 自动红招：挂机自动闪身看破，收益 ×1/5（破绽 0.7s · 削罩 4.4% · 回煞 2.4 · 锋芒 0.28s；仍吃闪身 CD 2.5s）', R6.aRed);
+ok(R6.aBlack.taken === 0 && near(R6.aBlack.vulnT, 0.7, 0.02) && near(R6.aBlack.ward, R6W * 0.956, 0.3) && near(R6.aBlack.sha, 2.4, 0.02) && near(R6.aBlack.edge, 0.28, 0.01),
+  '第134轮 自动黑招：同样自动闪身看破 ×1/5（免伤 + 破绽 0.7s + 削罩 4.4% + 回煞 2.4）', R6.aBlack);
+ok(R6.aBlue.parried === 1 && near(R6.aBlue.vulnT, 0.48, 0.01) && near(R6.aBlue.ward, R6W * 0.964, 0.3) && near(R6.aBlue.edge, 0.28, 0.01) && R6.aBlue.st === 'idle' &&
+   /自动 · 格开/.test(R6.aBlue.texts) && /削罩 -4%/.test(R6.aBlue.texts) && /引气 \+400/.test(R6.aBlue.texts) && /煞气 \+4/.test(R6.aBlue.texts) && !/破 · /.test(R6.aBlue.texts),
+  '第134轮 自动蓝招：挂机自动弹反，收益 ×1/5（削罩 3.6% · 破绽 0.48s · 引气 0.4% · 回煞 3.6→4；自动不喊破招、弹反完回 idle 不烧煞气）', R6.aBlue);
+ok(R6.mBlue.dhp > 0 && Math.abs(R6.aBlue.dhp - R6.mBlue.dhp * 0.2) <= Math.max(2, R6.mBlue.dhp * 0.02),
+  '第134轮 自动反震 = 手动反震 ×1/5（同图同 Boss · 关暴击 · 无战法干扰）', { manual: R6.mBlue.dhp, auto: R6.aBlue.dhp, ratio: +(R6.aBlue.dhp / R6.mBlue.dhp).toFixed(3) });
+ok(R6.aRedCd.taken > 250 && R6.aRedCd.vulnT === 0 && R6.aRedCd.sha === 0 && near(R6.aRedCd.ward, R6W, 0.3) && !/看破/.test(R6.aRedCd.texts) &&
+   R6.aBlueCd.taken > 250 && R6.aBlueCd.parried === 0 && near(R6.aBlueCd.ward, R6W, 0.3) &&
+   R6.aBlueNoGear.taken > 250 && R6.aBlueNoGear.parried === 0,
+  '第134轮 资源没好照常吃招：闪身冷却中红招不闪、弹反 CD 中蓝招不弹、未佩护体法宝不弹（无看破 / 无削罩）', { redCd: R6.aRedCd, blueCd: R6.aBlueCd, noGear: R6.aBlueNoGear });
+ok(R6.eRed.moved0 === 0 && R6.eRed.hp === 50000 && R6.eRed.dashAt > 0 && near(R6.eRed.dashCd, 2.5, 0.05) && R6.eRed.eb === 0 && /自动 · 看破/.test(R6.eRed.texts) &&
+   R6.eBlue.moved0 === 0 && R6.eBlue.hp >= 50000 && R6.eBlue.parried === 1 && R6.eBlue.eb === 0 && /自动 · 格开/.test(R6.eBlue.texts) && /引气 \+400/.test(R6.eBlue.texts),
+  '第134轮 端到端：挂机不再绕开红 / 蓝弹（命中前原地不动）→ 命中瞬间自动闪身看破 / 自动弹反，免伤', { red: R6.eRed, blue: R6.eBlue });
+ok(R6.eWhite.moved > 2 && R6.eWhite.dashCd === 0 && R6.eWhite.iv === 0,
+  '第134轮 对照：白弹仍走挂机原侧身（纯走路让开，不闪身、不弹反）', R6.eWhite);
+ok(page6Errs.length === 0 && R6.err === '', '?duel=1 第 6 页（大衍自动应对）零未捕获异常', { page6Errs: page6Errs.slice(0, 2), err: R6.err });
+
 console.log('\n== 对照组 · 不带 ?duel=1（旧节奏零影响）==');
 const page2 = await browser.newPage({ viewport: { width: 390, height: 844 } });
 const page2Errs = [];
@@ -1116,6 +1265,39 @@ ok(C3.co && C3.co.coN === 2 && C3.co.names.join('/') === '古魔·分魂甲/古�
 ok(C3.bsub3 && C3.bsub3.midN === 1 && C3.bsub9 && C3.bsub9.midN === 2 && C3.bsub9.ev === 'mid',
   '对照组 第133轮：无 ?duel=1 中段字幕仍按 9s 时钟（3.4s 无 mid，9.4s 才出第 1 条）', { t3: C3.bsub3, t9: C3.bsub9 });
 ok(C3.err === '', '对照组 第133轮 页面零异常', C3.err);
+
+// 对照组 第134轮：无 ?duel=1 —— 挂机不会自动闪身 / 自动弹反（旧节奏：照常吃招）
+const C4 = await page2.evaluate(() => {
+  const F = window.__FR, G = F.G, out = {};
+  function run(mode, col) {
+    F.clearProgress(); F.setLevel(40); F.unlockAll(); F.muteStory(true); F.setGod(false); if (F.setWeather) F.setWeather(null);
+    F.enterMap('mishi', 'easy');
+    for (let i = 0; i < 40 && G.state === 'dialog'; i++) F.skipStory();
+    if (F.setWeather) F.setWeather(null);
+    if (F.setSpawn) F.setSpawn(false);
+    G.enemies.length = 0; G.ebullets.length = 0; G.hazards.length = 0; G.tells.length = 0; G.zones.length = 0;
+    G.boss = null; G.bossSpawned = false; G.bossActive = false; G.bossWarned = true;
+    F.boss();
+    const p = G.player; p.maxhp = 100000; p.hp = 50000; p.iv = 0;
+    if (G.boss) { G.boss.spd = 0; G.boss.hp = G.boss.maxhp; G.boss.ward = G.boss.wardMax; }
+    G.parry.state = 'idle'; G.parry.cd = 0; G.parry.chain = 0; G.parry.chainT = 0; G.parry.vulnT = 0; G.parry.vulnE = null;
+    G.dashCd = 0; G.dashAt = -99; G.edgeT = 0; G.hitStop = 0; G.texts.length = 0;
+    F.autoMode(true);
+    const r = F.duelHitTest(300, col, mode);
+    r.autoOn = G.autoOn; r.autoK = F.duel().autoK; r.dashCd = +(G.dashCd || 0).toFixed(2);
+    F.autoMode(false);
+    return r;
+  }
+  out.red = run('none', 'red');
+  out.blue = run('none', 'blue');
+  out.err = F.lastError().err;
+  return out;
+});
+ok(C4.red && C4.red.taken > 250 && C4.red.parried === 0 && C4.red.dashCd === 0 && C4.red.vulnT === 0 && C4.red.autoK === 1 && C4.red.autoOn === true &&
+   C4.blue && C4.blue.taken > 250 && C4.blue.parried === 0 && C4.blue.autoK === 1,
+  '对照组 第134轮：无 ?duel=1 时挂机不自动应对红 / 蓝（照常吃招，autoK = 1）', C4);
+ok(C4.err === '', '对照组 第134轮 页面零异常', C4.err);
+
 
 await browser.close();
 console.log('\n  结果: ' + pass + ' 通过 / ' + fail + ' 失败');

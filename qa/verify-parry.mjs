@@ -218,7 +218,7 @@ ok(!/G\.tells\.splice/.test(blastFn), '预警圈 G.tells 不清（删圈只会�
 
 // 顺序：反震先结算来源，再清场，最后连反飘字 —— 反了的话反震印蜕会随来源一起消失
 const iCounter = game.indexOf("if (src && src.hp != null && !src._dead)");
-const iBlast = game.indexOf('const blast = parryBlast()');
+const iBlast = game.search(/const blast = [^\n]*parryBlast\(\)/);   // 第134轮：blast = auto ? {...} : parryBlast()
 const iChainText = game.indexOf('// 9) 连反');
 ok(iCounter > 0 && iBlast > iCounter && iChainText > iBlast,
     'parryJuice 顺序：反震 → 大爆炸清场 → 连反', { counter: iCounter, blast: iBlast, chain: iChainText });
@@ -231,7 +231,7 @@ ok(/pr\.ivGrant = Math\.max\(pr\.ivGrant \|\| 0, Math\.min\(ivMax, ivSec \* Math
 ok(/p\.iv = Math\.max\(p\.iv \|\| 0, pr\.ivGrant\)/.test(game), '叠加后的无敌落到 p.iv（hitPlayer 唯一免伤判据）');
 ok(/if \(pr\.ivGrant > 0\) \{ pr\.ivGrant -= dt/.test(game), 'updateParry 每帧衰减 ivGrant（与实际无敌同步）');
 // 关键：无敌不能把后续弹反一起吞掉，否则连反链永远涨不起来
-ok(/const wasIv = p\.iv > 0;/.test(game) && /const guarding = !!\(G\.parry && \(G\.parry\.state === 'arming'/.test(game),
+ok(/(?:const|let) wasIv = p\.iv > 0;/.test(game) && /const guarding = !!\(G\.parry && \(G\.parry\.state === 'arming'/.test(game),
     'hitPlayer 区分「无敌中」与「正握着弹反」');
 ok(/if \(wasIv && !\(guarding && G\.coopRole !== 'client'\)\) return;/.test(game),
     '无敌期间：非招架状态一律免伤');

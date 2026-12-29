@@ -1915,9 +1915,10 @@
   // 锋芒：闪身 / 格开之后这一小段里出手更重。
   // 为什么要有它：实测「手动 213 次输入 30 杀 vs 挂机 0 输入 33 杀且零掉血」——
   // 自动开火是无条件触发的，手动多按的每一键都不换任何输出。而自动开火本身必须留着
-  // （单手拿手机时它是唯一的打怪方式），所以收益不能从「开不开火」里找，只能从
-  // 「主动闪身 / 格开」这两个动作里找：挂机 AI 走的是 allyDodgeDir 平滑侧身，从不调
-  // dashPlayer，也从不弹反，于是这个窗口天然只有手动能吃到 —— 不削挂机，也不逼玩家双持。
+  // （单手拿手机时它是唯一的打怪方式），所以收益不能从「不开火」里找，只能从
+  // 「主动闪身 / 格开」这两个动作里找：以往挂机 AI 走 allyDodgeDir 平滑侧身，从不调
+  // dashPlayer、也从不弹反，窗口天然只有手动吃得到；第134轮起大衍挂机在对决里也能
+  // 自动闪身 / 自动弹反，但收益按 DUEL.NUM.auto.rewardMul 折成手动的 1/5（见 duelAutoK）。
   // 数值口径：窗口 1.4s / 冷却 2.5s = 56% 覆盖，×1.45 → 持续输出 +25%（就是报告里的验收线）。
   // 不要为了「更爽」把窗口拉到贴着冷却跑 —— 一直亮着的加成不叫奖励。
   // 反面实测（_scratch/aiplay/probe-edge-ab.mjs）：每冷却就闪反而少打三成 ——
@@ -1980,14 +1981,19 @@
     // 锋芒窗口在这里开：闪成（撞 Boss 原地闪也算闪了）就有，不用再按第二个键 ——
     // 单手玩的时候「闪」已经在右半屏，多一个键就又变成两只手。
     // 字挂高一点（-58）：FX3 的 poof 正好压在 -30~-48 那一带，挂低了看不见。
-    G.edgeT = DASH_EDGE_SEC;
+    // 第134轮：大衍挂机自动应对（红 / 黑）也会走到这里 —— 锋芒窗口按 duelAutoK() 折算（手动 = 1，自动 = 1/5），
+    // 且自动不享「顺势出手」（不替它清零功法间隔，免得 1/5 收益被一次白送的首轮出手冲掉）。
+    const _ak = duelAutoK();
+    G.edgeT = DASH_EDGE_SEC * _ak;
     p.edgeOn = true;
     // 顺势出手：闪完这一刻，各门功法的出手间隔直接清零 —— 落脚就是一轮。
     // 只加时间窗口的话，实测「每冷却就闪」反而比不闪少打三成：闪的落点离怪 200px，
     // 身位成本比 1.45 倍贵（见 _scratch/aiplay/probe-edge-ab.mjs）。
     // 补上这一句，「闪身」才真的是一次「抢位 + 顺势一击」，而不是白挪一段路。
-    for (const e of equippedActives()) p['t_' + e.id] = 0;
-    spawnText(p.x, p.y - 58, '锋芒', save.skin === 'guigu' ? '#a8281e' : '#ffd24a', 14);
+    if (_ak >= 1) {
+      for (const e of equippedActives()) p['t_' + e.id] = 0;
+      spawnText(p.x, p.y - 58, '锋芒', save.skin === 'guigu' ? '#a8281e' : '#ffd24a', 14);
+    }
     Sfx.dodge();
     return true;
   }
@@ -2867,7 +2873,7 @@
 
   // 一整套命中反馈：顿帧 → 震动 → 音效 → 金环 → 刀光冲击波 → 击退硬直破绽 → 大爆炸清场 → 连反
   // 返回本次连反层数（1 = 断连后的第一下）
-  function parryJuice(src, ang) {
+  function parryJuice(src, ang, auto) {
     const J = parryJ(), p = G.player, pr = G.parry;
     // 美术档位（20261111H 建 / 20261111I 改看真实帧间隔）
     // heavy：已经掉到 ~30fps 以下 —— 再来 16 道光芒 + 26 颗火星 + 逐像素爆点，只会把「卡一下」变成「卡死」
@@ -2956,7 +2962,8 @@
     // 7) 大爆炸清场（20261111G）：冲击波扫过的地方，杂兵 / 弹幕 / 持续区 / 光柱一起没了。
     //    放在反震之后：先让「反震」那一记数字落到来源身上，再由爆炸收尾 —— 顺序反了，
     //    来源会先被爆炸抹掉，反震的印蜕和破绽就都没了。
-    const blast = parryBlast();
+    // 第134轮：大衍自动弹反（auto）不清场 —— 荡清一整片是「一次性大收益」，1/5 折不了，只留给手动；其余反馈照旧
+    const blast = auto ? { kills: 0, wiped: 0, R: 0 } : parryBlast();
     pr.lastBlast = blast;    // QA 探针读它（parryState().lastBlast.kills / .wiped）
     // 8) 无敌帧：格开之后的这半秒刀枪不入；连反往上叠，封顶 2 秒。
     //    时长 = 0.5s × 连反层数（×1 半秒 / ×2 一秒 / ×4 两秒封顶），而不是「剩余时间 +0.5」——
@@ -3007,6 +3014,7 @@
     const mat = P.MATRIX[attr] || P.MATRIX.phys;
     if (pr.state === 'arming') {
       const tap = c.tap; if (!tap) return null;   // 不支持单击的载体（金刚符）不应进入 arming
+      const auto = !!pr.autoTap; pr.autoTap = 0;   // 第134轮：大衍挂机自动弹反标记（手动按下恒为 false）
       // 载体可以直接钉死减伤（狼首玉如意 tap.reduce=1.0：一挡即免伤），也可以只缩放（reduceMul）
       const baseReduce = (tap.reduce != null) ? tap.reduce : mat.tap.reduce;
       const reduce = baseReduce * (tap.reduceMul != null ? tap.reduceMul : 1);
@@ -3015,7 +3023,7 @@
       // 没有才回落到招式属性自带的那一条（毒系清侵蚀 / 困禁解控）。
       // 这里原先只读 mat.tap.special —— 于是载体上写的 special 全是死数据。
       const sp = c.special || mat.tap.special || null;
-      return { handled: true, type: 'tap', reduce: reduce, counter: counter, special: sp, attr: attr, src: src, carrier: c };
+      return { handled: true, type: 'tap', reduce: reduce, counter: counter, special: sp, attr: attr, src: src, carrier: c, auto: auto };
     }
     if (pr.state === 'hold') {
       const defAttr = (c.hold && c.hold.attr) ? c.hold.attr : attr;
@@ -3152,6 +3160,11 @@
   // 全部只在 ?duel=1 下生效（duelOn()），默认关闭；数值与口径见 js/duel.js 顶部与 docs/第129轮。
   function duelOn() { return !!(DUEL_FLAG && window.DUEL); }
   function duelDanger(col) { return col === 'red' || col === 'black'; }
+  // 大衍挂机自动应对（第134轮）：挂机时自动闪身 / 自动弹反的数值收益系数 = DUEL.NUM.auto.rewardMul（1/5）；手动恒为 1
+  function duelAutoK() {
+    const A = window.DUEL && window.DUEL.NUM && window.DUEL.NUM.auto;
+    return (duelOn() && G.autoOn && A && typeof A.rewardMul === 'number' && A.rewardMul > 0 && A.rewardMul < 1) ? A.rewardMul : 1;
+  }
   // 实体（Boss / 精英 / 同场强敌）的招式颜色：按 b.duel.colors 与 kit.skills 下标对齐
   // 二阶段换牌后（b.phase2）改读 b.duel._p2.colors（第一条白升蓝 / 第一条蓝升红）
   function duelColorsOf(b) {
@@ -3193,21 +3206,24 @@
     return true;
   }
   // 看破：红 / 黑招落在闪身无敌帧内 —— 免伤 + 破绽 3.5s + 削罩 22% + 回煞 12 + 锋芒
+  // 第134轮：大衍挂机自动闪身也会走到这里，但收益按 duelAutoK() 折成 1/5（破绽 0.7s / 削罩 4.4% / 回煞 2.4 / 锋芒 0.28s）
   function duelKanpo(src) {
     const p = G.player; if (!p) return;
     const N = window.DUEL.NUM;
+    const _ak = duelAutoK();
+    const _auto = _ak < 1;
     G.hitStop = Math.max(G.hitStop || 0, 0.07);
     G.shake = Math.max(G.shake, 7);
     if (Sfx && Sfx.parry) Sfx.parry(1);
-    spawnText(p.x, p.y - p.r - 54, '看破', '#ffd24a', 28, { punch: true, stroke: true, life: 1.1 });
-    if (!G.safeMode) G.parts.push({ ring: true, hard: true, x: p.x, y: p.y, r: 8, maxr: 132, life: 0.38, maxlife: 0.38, color: '#ffd24a' });
+    spawnText(p.x, p.y - p.r - 54, _auto ? '自动 · 看破' : '看破', _auto ? '#9fe0ff' : '#ffd24a', _auto ? 22 : 28, { punch: true, stroke: true, life: 1.1 });
+    if (!G.safeMode) G.parts.push({ ring: true, hard: true, x: p.x, y: p.y, r: 8, maxr: 132, life: 0.38, maxlife: 0.38, color: _auto ? '#9fe0ff' : '#ffd24a' });
     if (src && src.hp != null && !src._dead) {
-      if (G.parry) { G.parry.vulnE = src; G.parry.vulnT = N.dodge.vulnSec; }
-      duelWardCut(src, N.dodge.wardCut, N.break.stun);
-      spawnText(src.x, src.y - (src.r || 20) - 28, '破绽 ' + N.dodge.vulnSec.toFixed(1) + ' 秒', '#ffd88a', 15, { punch: true, stroke: true });
+      if (G.parry) { G.parry.vulnE = src; G.parry.vulnT = N.dodge.vulnSec * _ak; }
+      duelWardCut(src, N.dodge.wardCut * _ak, N.break.stun);
+      spawnText(src.x, src.y - (src.r || 20) - 28, '破绽 ' + (N.dodge.vulnSec * _ak).toFixed(1) + ' 秒', '#ffd88a', 15, { punch: true, stroke: true });
     }
-    if (G.sha && G.sha.need > 0) G.sha.v = Math.min(G.sha.need, G.sha.v + N.dodge.shaBack);
-    if ((G.edgeT || 0) < DASH_EDGE_SEC) G.edgeT = DASH_EDGE_SEC;
+    if (G.sha && G.sha.need > 0) G.sha.v = Math.min(G.sha.need, G.sha.v + N.dodge.shaBack * _ak);
+    if ((G.edgeT || 0) < DASH_EDGE_SEC * _ak) G.edgeT = DASH_EDGE_SEC * _ak;
   }
   // 红招读条时浮出的 88px「闪」圈：点击 = 闪身（清掉 CD 一次后走 dashPlayer 原链）
   function duelDodgeTap() {
@@ -3548,8 +3564,21 @@
     // 但「正握着弹反」是唯一例外 —— 弹反成功会送自己无敌，如果无敌把后面所有来招都吞掉，
     // 那连反链就永远涨不起来（奖励反过来堵死了奖励）。所以护着的时候仍然让弹反判一次：
     // 判中了照常进连反 / 反震 / 续无敌，只是这一次不掉血（见下面的 taken = 0）。
-    const wasIv = p.iv > 0;
+    let wasIv = p.iv > 0;
     const guarding = !!(G.parry && (G.parry.state === 'arming' || G.parry.state === 'hold'));
+    // 对决 · 大衍自动应对（第134轮 · 仅 ?duel=1 且开着挂机）：红 / 黑 → 自动闪身（走看破）；蓝 → 自动点按弹反。
+    // 只在「这一下本来就要挨上」时出手；收益一律按 DUEL.NUM.auto.rewardMul = 1/5 折算（见 duelKanpo 与弹反奖励段）。
+    // 闪身仍吃 2.5s 冷却、弹反仍吃载体 tap 与状态机 —— 冷却没好就照常吃招，手动（未开挂机）完全不触发这里。
+    if (duelOn() && G.autoOn && !wasIv && !guarding && G.coopRole !== 'client') {
+      if (duelDanger(_dcol)) {
+        if ((G.dashCd || 0) <= 0 && dashPlayer()) wasIv = p.iv > 0;      // 方向不传：dashPlayer 自己背对最近之敌闪
+      } else if (_dcol === 'blue') {
+        const _pc = parryCarrier();
+        if (G.parry && G.parry.state === 'idle' && (G.parry.cd || 0) <= 0 && _pc && _pc.enabled && _pc.tap) {
+          G.parry.state = 'arming'; G.parry.pressT = G.time; G.parry.autoTap = 1;
+        }
+      }
+    }
     // 对决 · 看破：红 / 黑招落在闪身无敌帧内 → 免伤 + 看破（格挡 / 弹反都不算，必须先闪）
     if (duelOn() && wasIv && !guarding && duelDanger(_dcol) && (G.time - (G.dashAt == null ? -99 : G.dashAt)) <= DASH_IV + 0.02) {
       duelKanpo(src);
@@ -3592,10 +3621,11 @@
           G.flash = Math.max(G.flash, pr.lowSha ? 0.26 : 0.18);   // 护体 / 格挡仍是「硬接下来」的闷响
           Sfx.hurt();
         }
-        const col = pr.lowSha ? '#ffb060' : (pr.type === 'tap' ? '#7fe0a0' : '#9ad8ff');
+        const _auto = !!(pr.type === 'tap' && pr.auto);   // 第134轮：大衍挂机自动弹反
+        const col = pr.lowSha ? '#ffb060' : (pr.type === 'tap' ? (_auto ? '#9fe0ff' : '#7fe0a0') : '#9ad8ff');
         const label = pr.lowSha ? '格挡'
           : (pr.type === 'tap'
-            ? (PARRY.UI.tapSuccess[(Math.random() * PARRY.UI.tapSuccess.length) | 0])
+            ? (_auto ? '自动 · 格开' : PARRY.UI.tapSuccess[(Math.random() * PARRY.UI.tapSuccess.length) | 0])
             : '护体');
         // 「格开」是整套弹反最该被看见的两个字：大号 + 弹出 + 描边，且抬到冲击波之上，不被光芒盖住
         if (pr.type === 'tap') spawnText(p.x, p.y - p.r - 52, label, col, 28, { punch: true, stroke: true, life: 1.05 });
@@ -3606,16 +3636,20 @@
           const isBoss = !!(pr.src && (pr.src.boss || pr.src === G.boss));
           const ang = (pr.src && pr.src.x != null) ? Math.atan2(pr.src.y - p.y, pr.src.x - p.x) : -Math.PI / 2;
           // 命中反馈整包：顿帧 / 震动 / 音效 / 金环 / 刀光冲击波 / 击退硬直 / 连反链
-          const chain = parryJuice(pr.src, ang);
-          // 对决 P2：弹反蓝招额外削罩 18%（红 / 黑招在 parryResolve 就被挡了，走不到这里）
+          // 第134轮：大衍自动弹反的收益系数（手动 = 1，自动 = 1/5）—— 下面每一处数值收益都乘它
+          const _ak = _auto ? duelAutoK() : 1;
+          const chain = parryJuice(pr.src, ang, _auto);
+          // 对决 P2：弹反蓝招额外削罩 18%（红 / 黑招在 parryResolve 就被挡了，走不到这里；自动 ×1/5 → 3.6%）
           if (duelOn() && _dcol === 'blue' && pr.src && pr.src.ward > 0) {
             const _N = window.DUEL.NUM;
-            const _broke = duelWardCut(pr.src, _N.parry.wardCut, _N.break.stun);
-            if (!_broke) spawnText(pr.src.x, pr.src.y - (pr.src.r || 12) - 44, '削罩 -' + Math.round(_N.parry.wardCut * 100) + '%', '#8fd6ff', 13);
+            const _wc = _N.parry.wardCut * _ak;
+            const _broke = duelWardCut(pr.src, _wc, _N.break.stun);
+            if (!_broke) spawnText(pr.src.x, pr.src.y - (pr.src.r || 12) - 44, '削罩 -' + Math.round(_wc * 100) + '%', '#8fd6ff', 13);
           }
           // Boss 战法（AF）：弹反成功记一次「格开」，并按它的规则开破绽（蓄势领招则直接断招）。
           // 主线 / 续战 / 收场追袭与同场强敌、追兵一视同仁：谁打过来就按谁的档案记。
-          if (pr.src && pr.src.plan && pr.src.planRule) {
+          // 第134轮：断招 / 破绽是一次性大收益（折不了 1/5），只留给手动；自动弹反不触发这条。
+          if (!_auto && pr.src && pr.src.plan && pr.src.planRule) {
             const _pb = pr.src, _pr = _pb.planRule || {};
             if (_pb.pstat) _pb.pstat.parry = (_pb.pstat.parry || 0) + 1;
             if (_pb.pending && _pb.pending.inter) bossPlanBreakCast(_pb);
@@ -3625,8 +3659,9 @@
             }
           }
           // 破招：格开的是 Boss 的具名招式，就把招名喊出来 —— 「我用你的招名记住我挡下了什么」
+          // 第134轮：自动弹反不喊「破招」（那是手动挡下具名招的喝彩，自动只报「自动 · 格开」）
           const skName = (sk && (sk.n || sk.skN)) || '';
-          if (isBoss && skName) {
+          if (!_auto && isBoss && skName) {
             spawnText(p.x, p.y + p.r + 44, '破 · ' + skName, '#ffd88a', 18, { punch: true, stroke: true, life: 1.2 });
           }
           if (pr.counter > 0 && pr.src && pr.src.hp != null && !pr.src._dead) {
@@ -3640,7 +3675,7 @@
             // 除完之后弹反伤害恒等于 Boss 最大生命的固定百分比 —— 无论多少级都「一记 ≈ 一刀多一点」。
             const gm = Math.max(0.0001, dmgMul());
             const byHp = (pr.src.maxhp || 0) * (J.counterHpPct || 0.05) * (isBoss ? (J.bossCounterMul || 1.5) : 1) / gm;
-            const cdmg = Math.max(1, Math.round(Math.max(byDmg, byHp) * mul));
+            const cdmg = Math.max(1, Math.round(Math.max(byDmg, byHp) * mul * _ak));   // 自动反震 ×1/5
             // silentText：伤害数字交给下面那枚大印蜕显示，避免同一处叠两个数字
             // noVuln：反震本身不吃自己刚开出的「破绽」，免得连反 × 破绽双重叠乘
             const dealt = damageEnemy(pr.src, cdmg, { silentText: true, noVuln: true });
@@ -3649,16 +3684,16 @@
                       chain >= 3 ? 26 : (chain >= 2 ? 22 : 19), { seal: true, punch: true, life: 1.1 });
             // 破绽：反震之后这一小段里它挨打更疼（只认这一只，换目标不串）
             // 注意写回 G.parry —— 这里的 pr 是 parryResolve 的返回值，不是状态对象
-            if (G.parry) { G.parry.vulnE = pr.src; G.parry.vulnT = J.vulnSec; }
+            if (G.parry) { G.parry.vulnE = pr.src; G.parry.vulnT = J.vulnSec * _ak; }
           }
-          if (pr.special) applyParrySpecial(pr.special, pr.src);
+          // 法宝特效（蚀 / 定器 / 钟鸣 / 月华）是一次性大收益：自动弹反不触发
+          if (!_auto && pr.special) applyParrySpecial(pr.special, pr.src);
           // 奖励 3：格开之后顺势出手更重（锋芒）。
-          // 挂机（大衍）从头到尾不会弹反 —— 这一口只有手动吃得到，
-          // 也是「手动优于挂机」里唯一不依赖身位的那一份收益（见 dashPlayer 的注释）。
-          if ((G.edgeT || 0) < DASH_EDGE_SEC) G.edgeT = DASH_EDGE_SEC;
+          // 第134轮：大衍挂机也能自动弹反，但锋芒窗口按 _ak 折算（手动 1.4s，自动 0.28s）
+          if ((G.edgeT || 0) < DASH_EDGE_SEC * _ak) G.edgeT = DASH_EDGE_SEC * _ak;
           // 奖励 1：返还煞气（连反越多回得越多），长按护体才接得上
           if (G.sha) {
-            const back = Math.round((J.shaBack || 18) * (1 + (chain - 1) * 0.5));
+            const back = Math.round((J.shaBack || 18) * (1 + (chain - 1) * 0.5) * _ak);
             const before = G.sha.v;
             G.sha.v = Math.min(G.sha.need, G.sha.v + back);
             const got = Math.round(G.sha.v - before);
@@ -3667,7 +3702,7 @@
           // 奖励 2：卸力导引 —— 格开的一瞬把劲卸回自己身上，回一点气血
           const healPct = J.healPct || 0;
           if (healPct > 0 && p.hp > 0 && p.hp < p.maxhp) {
-            const heal = Math.max(1, Math.round(p.maxhp * healPct * (1 + (chain - 1) * 0.4)));
+            const heal = Math.max(1, Math.round(p.maxhp * healPct * (1 + (chain - 1) * 0.4) * _ak));
             p.hp = Math.min(p.maxhp, p.hp + heal);
             spawnText(p.x - 34, p.y + p.r + 10, '引气 +' + heal, '#a8e8b0', 14, { punch: true, stroke: true });
           }
@@ -3679,7 +3714,8 @@
           const wt = (c2 && c2.tap && c2.tap.window) || window.PARRY.TAP.window;
           const gpr = G.parry;
           if (gpr) {
-            if (c2 && c2.tap && c2.tap.cd) { gpr.state = 'cd'; gpr.cd = c2.tap.cd; gpr.holdT = 0; gpr.shaLow = false; }
+            if (_auto) { gpr.state = 'idle'; gpr.holdT = 0; gpr.cd = 0; gpr.shaLow = false; }   // 自动弹反：直接收招回 idle，不挂着 hold 继续烧煞气
+            else if (c2 && c2.tap && c2.tap.cd) { gpr.state = 'cd'; gpr.cd = c2.tap.cd; gpr.holdT = 0; gpr.shaLow = false; }
             else { gpr.state = 'hold'; gpr.holdT = wt; gpr.shaLow = false; }
           }
         }
@@ -5176,7 +5212,7 @@
       const dx = b.x - e.x, dy = b.y - e.y;
       const d2 = dx * dx + dy * dy;
       if (d2 > R2) continue;
-      out.push({ x: b.x, y: b.y, vx: b.vx, vy: b.vy, r: (b.r || 6) + e.r + 10, w: 1, d2 });
+      out.push({ x: b.x, y: b.y, vx: b.vx, vy: b.vy, r: (b.r || 6) + e.r + 10, w: 1, d2, dcol: b.dcol || '' });
     }
     for (const en of (G.enemies || [])) {
       if (en._dead) continue;
@@ -9798,6 +9834,26 @@
     if (p.kiting == null) p.kiting = false;
     if (p.autoThrEvery == null) p.autoThrEvery = 0;
   }
+  // 大衍挂机 + 对决（第134轮）：红 / 黑弹幕在闪身可用时不再绕路 —— 留给「自动闪身看破」；
+  // 蓝弹幕在自动弹反就绪时也不再绕路 —— 留给「自动弹反」。这样挂机才会真去「应对」而不是绕没 1/5 收益；
+  // 闪身冷却中 / 弹反不可用（无载体或状态不对）时照旧绕路躲开。白弹与怪物本体不动。
+  function autoDuelThreats(p) {
+    const th = allyThreats(p);
+    if (!duelOn() || !window.DUEL || !th.length) return th;
+    const pr = G.parry, c = parryCarrier();
+    const flee = (G.dashCd || 0) <= 0;
+    const canParry = !!(pr && pr.state === 'idle' && (pr.cd || 0) <= 0 && c && c.enabled && c.tap);
+    if (!flee && !canParry) return th;
+    let n = 0;
+    for (let i = 0; i < th.length; i++) {
+      const z = th[i], col = z.dcol;
+      if (col === 'red' || col === 'black') { if (flee) continue; }
+      else if (col === 'blue' && canParry) continue;
+      th[n++] = z;
+    }
+    th.length = n;
+    return th;
+  }
   // 大衍挂机每帧的方向：复用灵宠三件套（allyThreats / allyDodgeDir / allyTarget）。
   // 返回 {dx, dy} 给 update() 当移动方向；遇威胁侧身、有怪主动索敌、Boss/精英风筝，
   // 无怪原地待命。C档同款节流：威胁评估每 ALLY_EVAL_EVERY 帧算一次（~30Hz）。
@@ -9807,7 +9863,7 @@
     const doEval = !p.dodging && p.autoThrEvery >= ALLY_EVAL_EVERY;
     if (doEval) {
       p.autoThrEvery = 0;
-      const th = allyThreats(p);
+      const th = autoDuelThreats(p);   // 第134轮：对决里红 / 蓝 / 黑弹幕留给自动应对（见上），其余照旧绕路
       p.dodgeThreats = th.length;
       const dv = allyDodgeDir(p, th);
       if (dv) {
@@ -12961,7 +13017,7 @@
     // 弹反：状态机 + 连反链（chain/chainT）+ 破绽易伤（vulnE/vulnT）+ 爆炸无敌帧（ivGrant）+ 最近一次成功的记录（QA 探针用）
     G.parry = {
       state: 'idle', pressT: 0, holdT: 0, cd: 0, shaLow: false,
-      chain: 0, chainT: 0, vulnE: null, vulnT: 0, ivGrant: 0, last: null
+      chain: 0, chainT: 0, vulnE: null, vulnT: 0, ivGrant: 0, last: null, autoTap: 0
     };
     G.etch = [];   // 蚀 DoT：{ e, t, acc, dmg }
     G.enemies = []; G.bullets = []; G.ebullets = []; G.gems = []; G.herbs = []; G.parts = []; G.texts = []; G.loot = []; G.tells = []; G.zones = []; G.hazards = [];
@@ -19607,6 +19663,7 @@
         dodgeBtn: elDuelDodge ? elDuelDodge.classList.contains('on') : null,
         edge: elDuelRedEdge ? elDuelRedEdge.classList.contains('on') : null,
         dashCd: +(G.dashCd || 0).toFixed(2), dashAt: +(G.dashAt == null ? -99 : G.dashAt).toFixed(2),
+        auto: !!G.autoOn, autoK: duelAutoK(),   // 第134轮：大衍挂机自动应对（收益系数：手动 1 / 自动 0.2）
         trashRed: (G.enemies || []).filter(e => e && e.duelRed).length,
         trashWind: (G.enemies || []).filter(e => e && e.duelRed && e.redPhase === 'wind').length,
         slots: (G.enemies || []).filter(e => e && e._slot).length,
@@ -19644,7 +19701,9 @@
         taken: +(hp0 - p.hp).toFixed(1), hp: +p.hp.toFixed(1), sha: G.sha ? +(G.sha.v - sha0).toFixed(1) : 0,
         parried: (G.stats ? G.stats.parry : 0) - parry0, chain: pr.chain || 0, chain0: par0,
         vulnT: +(pr.vulnT || 0).toFixed(2), ward: G.boss ? +(G.boss.ward || 0).toFixed(1) : 0,
-        iv: +(p.iv || 0).toFixed(2), err: G.lastErr || ''
+        iv: +(p.iv || 0).toFixed(2), edge: +(G.edgeT || 0).toFixed(2), dashCd: +(G.dashCd || 0).toFixed(2),
+        autoK: duelAutoK(), st: pr.state, texts: (G.texts || []).map(t => t.text || '').join('|').slice(0, 300),
+        err: G.lastErr || ''
       };
     },
     // 20261111I：主循环自保状态。lastError 是手机卡死后唯一能拿到的线索 ——
