@@ -1,5 +1,5 @@
 /* =========================================================================
- * js/duel.js — 对决节奏「四色语法」数据层（P1 + P2 小怪红招 / 连段 / 名额 / 换牌 + P3 自动侧身 + P4 三轮导演 / 逐图调平 + 第134轮 大衍自动应对）
+ * js/duel.js — 对决节奏「四色语法」数据层（P1 + P2 小怪红招 / 连段 / 名额 / 换牌 + P3 自动侧身 + P4 三轮导演 / 逐图调平 + 第134轮 大衍自动应对 + 第135轮 红闪蓝弹黑躲）
  * -------------------------------------------------------------------------
  * 口径（2026-12-29 方案定稿）：
  *   敌人四色：白 = 普攻 / 蓝 = 重招（弹反）/ 红 = 必杀（只能闪·看破）/
@@ -27,15 +27,15 @@
 window.DUEL = (function () {
   'use strict';
 
-  const VERSION = 'duel-20261229F';
+  const VERSION = 'duel-20261229G';
 
-  // —— 0. 四色语义 ——
+  // —— 0. 四色语义（第135轮校正：红闪 · 蓝弹 · 黑躲）——
   // act: auto 自动处理 / tap 点按「护」 / dash 闪身
   const COLORS = {
     white: { key: 'white', label: '白', name: '普攻', act: 'auto', hint: '自动侧身；长按护也能挡' },
-    blue:  { key: 'blue',  label: '蓝', name: '重招', act: 'tap',  hint: '点按「护」弹反：反震 + 削罩' },
-    red:   { key: 'red',   label: '红', name: '必杀', act: 'dash', hint: '闪身看破（弹反无效）：绕后 + 破绽' },
-    black: { key: 'black', label: '黑', name: '全力', act: 'dash', hint: '闪开；格挡会清煞气' }
+    blue:  { key: 'blue',  label: '蓝', name: '重招', act: 'tap',  hint: '点按「护」弹反：鬼步反击 + 削罩 / 破绽' },
+    red:   { key: 'red',   label: '红', name: '必杀', act: 'dash', hint: '只能闪身看破：鬼步绕后 + 反击' },
+    black: { key: 'black', label: '黑', name: '全力', act: 'dash', hint: '只能闪：硬防会清空煞气并破防' }
   };
 
   // —— 1. 招生规则（阈值优先，再保底）——
@@ -140,7 +140,54 @@ window.DUEL = (function () {
     // 大衍挂机自动应对（第134轮）：红 / 黑 → 自动闪身看破；蓝 → 自动点按弹反。
     // 收益 = 手动 × rewardMul（1/5）：破绽时长 / 削罩 / 回煞 / 反震 / 引气 / 锋芒 全部按 0.2 折算；
     // 闪身仍吃 2.5s 冷却、弹反仍吃载体 tap 与状态机（冷却没好就照常吃招）。手动（未开挂机）恒为 1。
-    auto: { rewardMul: 0.2 }
+    auto: { rewardMul: 0.2 },
+    // 第135轮（按影之刃零校正 · 高风险高收益）：成功 / 失败的收益表
+    // 红 = 只能闪（看破 → 鬼步绕后 + 反击）；蓝 = 弹反（鬼步 + 反击）；蓝闪 / 黑闪 = 纯免伤 0 收益
+    counter: {
+      red: {
+        dodge: {
+          vulnSec: 5.0,        // 破绽窗口
+          wardCut: 0.36,       // 削罩（占当前罩）
+          shaBack: 26,         // 回煞
+          healPct: 0.025,      // 引气（最大气血）
+          edgeSec: 2.4,        // 锋芒窗口
+          backOff: 50,         // 鬼步绕后落点（敌人背后 50px）
+          riposteAtkMul: 3.0,  // 反击一刀：攻击 ×3.0
+          riposteHpPct: 0.05,  // 反击一刀：敌最大生命 ×5%（Boss ×1.5）
+          riposteBossMul: 1.5,
+          resetDashCd: 1       // 看破成功 → 闪身冷却清零（可连闪）
+        }
+      },
+      blue: {
+        parry: {
+          counterMul: 1.5,     // 反震倍率
+          vulnSec: 3.8,        // 破绽窗口
+          wardCut: 0.28,       // 削罩
+          shaBack: 30,         // 回煞
+          healPct: 0.035,      // 引气
+          edgeSec: 2.0,        // 锋芒窗口
+          backOff: 50,         // 鬼步绕后
+          riposteAtkMul: 2.5,  // 鬼步反击一刀：攻击 ×2.5
+          riposteHpPct: 0.04,  // 敌最大生命 ×4%（Boss ×1.5）
+          riposteBossMul: 1.5
+        }
+      }
+    },
+    // 失手 / 错键（高风险）：按错时机、按错颜色、闪早了都要重伤
+    mistime: {
+      earlyDashSec: 0.80,      // 闪身无敌帧结束后 0.50s 内被命中 → 空闪
+      dmgMul: 2.0,             // 失手吃招：伤害 ×2.0
+      capPct: 0.75,            // 封顶 75% 最大气血
+      shaPct: 0.30,            // 失手再扣煞气 30%
+      stun: 0.70,              // 失手硬直（不能弹反 / 闪身）
+      holdShaPct: 0.35,        // 蓝光架势硬挡：煞气 -35%
+      holdStun: 0.30,          // 蓝光架势硬挡：硬直 0.30s
+      blackBreakSec: 1.5,      // 黑光完美格挡（硬防）后的破防时长
+      blackHoldBreakSec: 2.5,  // 黑光长按护后的破防时长
+      breakDmgMul: 1.8,        // 破防期间受击伤害倍率
+      breakRecoverSha: 0.10    // 破防结束煞气回到 10%
+    },
+    breakState: { label: '破防', minSha: 0.10 }
   };
 
   // —— 7b. 小怪红招（P2；只作用于 TRASH_RED 名单里、带前摇的 10 个兵种）——
@@ -467,6 +514,18 @@ window.DUEL = (function () {
     // 大衍自动应对收益系数：必须落在 (0, 1]（1/5 = 0.2；写成 0 会让反震 / 削罩直接归零，写成 >1 就比手动还高）
     const _ak = NUM.auto && NUM.auto.rewardMul;
     if (!(typeof _ak === 'number' && isFinite(_ak) && _ak > 0 && _ak <= 1)) out.violations.push('auto:rewardMul');
+    // 第135轮：成功收益表 / 失手表范围校验（写反会让「按错比按对还赚」）
+    const _cr = NUM.counter && NUM.counter.red && NUM.counter.red.dodge;
+    const _cb = NUM.counter && NUM.counter.blue && NUM.counter.blue.parry;
+    const _mt = NUM.mistime;
+    if (!(_cr && _cr.vulnSec > 0 && _cr.wardCut > 0 && _cr.wardCut < 1 && _cr.shaBack > 0 && _cr.healPct >= 0 && _cr.edgeSec > 0 &&
+          _cr.backOff > 0 && _cr.riposteAtkMul > 0 && _cr.riposteHpPct > 0)) out.violations.push('counter:red');
+    if (!(_cb && _cb.counterMul > 0 && _cb.vulnSec > 0 && _cb.wardCut > 0 && _cb.wardCut < 1 && _cb.shaBack > 0 && _cb.healPct >= 0 &&
+          _cb.edgeSec > 0 && _cb.backOff > 0 && _cb.riposteAtkMul > 0 && _cb.riposteHpPct > 0)) out.violations.push('counter:blue');
+    if (!(_mt && _mt.dmgMul >= 1 && _mt.dmgMul <= 2.2 && _mt.capPct > 0 && _mt.capPct <= 0.8 && _mt.shaPct > 0 && _mt.shaPct < 1 &&
+          _mt.stun > 0 && _mt.earlyDashSec > 0 && _mt.holdShaPct > 0 && _mt.blackBreakSec > 0 && _mt.blackHoldBreakSec > 0 && _mt.breakDmgMul >= 1)) {
+      out.violations.push('mistime');
+    }
     // 逐图调平倍率：三个键都必须落在 0.15–4（防手滑写出 0 / 负数 / NaN 让某轮永远打不死）
     for (const id in ROUND.tune) {
       const t = ROUND.tune[id] || {};

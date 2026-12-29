@@ -1929,6 +1929,7 @@
   function dashPlayer(dir) {
     const p = G.player;
     if (!p || G.state !== 'play') return false;
+    if ((G.duelStunT || 0) > 0) { spawnText(p.x, p.y - 34, '硬直中', '#9aa7b8', 12); return false; }   // 第135轮：失手硬直不能闪
     if ((G.dashCd || 0) > 0) {
       spawnText(p.x, p.y - 34, '回气中 · ' + Math.ceil(G.dashCd), '#9aa7b8', 12);
       return false;
@@ -3043,6 +3044,9 @@
   }
   function parryPress() {
     if (G.state !== 'play') return;
+    // 第135轮：失手硬直 / 破防期间不能点按弹反
+    if ((G.duelStunT || 0) > 0) { if (G.player) spawnText(G.player.x, G.player.y - 34, '硬直中', '#9aa7b8', 12); return; }
+    if ((G.duelBreakT || 0) > 0) { if (G.player) spawnText(G.player.x, G.player.y - 34, '破防 · 不能弹反', '#c79bff', 13); return; }
     const c = parryCarrier();
     if (!c) {
       // 无载体不能静默 return：玩家按的是战斗里最重要的那颗键，
@@ -3075,6 +3079,17 @@
   }
   function updateParry(dt) {
     const pr = G.parry; if (!pr) return;
+    // 第135轮：破防 / 失手硬直计时（只在 ?duel=1 里会被写到；非对决恒为 0）
+    if ((G.duelBreakT || 0) > 0) {
+      G.duelBreakT = Math.max(0, G.duelBreakT - dt);
+      if (G.duelBreakT <= 0) {
+        G.duelBreakT = 0;
+        const _N0 = window.DUEL && window.DUEL.NUM;
+        const _bs = (_N0 && _N0.mistime && _N0.mistime.breakRecoverSha) || 0.10;
+        if (G.sha && G.sha.need > 0) G.sha.v = Math.max(G.sha.v, G.sha.need * _bs);   // 破防结束煞气回到 10%
+      }
+    }
+    if ((G.duelStunT || 0) > 0) G.duelStunT = Math.max(0, G.duelStunT - dt);
     const c = parryCarrier();
     // 连反窗口 / 破绽计时：与状态机无关，收招之后照样走
     if (pr.chainT > 0) { pr.chainT -= dt; if (pr.chainT <= 0) { pr.chainT = 0; pr.chain = 0; } }
@@ -3205,11 +3220,41 @@
     else Sfx.burst();
     return true;
   }
-  // 看破：红 / 黑招落在闪身无敌帧内 —— 免伤 + 破绽 3.5s + 削罩 22% + 回煞 12 + 锋芒
-  // 第134轮：大衍挂机自动闪身也会走到这里，但收益按 duelAutoK() 折成 1/5（破绽 0.7s / 削罩 4.4% / 回煞 2.4 / 锋芒 0.28s）
-  function duelKanpo(src) {
+  // 鬼步（第135轮 · 影之刃零口径）：绕到敌人背后（穿过敌人落在背后 backOff px）+ 反击一刀
+  // 只有「红 · 完美闪避（看破）」与「蓝 · 完美格挡（弹反）」触发；蓝闪 / 黑闪只是躲开，不给鬼步。
+  function duelKanpoStep(src, backOff) {
+    const p = G.player; if (!p || !src || src.x == null || src._dead) return false;
+    const dx = p.x - src.x, dy = p.y - src.y;
+    const len = Math.hypot(dx, dy) || 1;
+    const off = (src.r || 24) + (backOff == null ? 50 : backOff);
+    const nx = src.x - (dx / len) * off, ny = src.y - (dy / len) * off;
+    // 背后落点若贴到画面外，退回原坐标（宁可不挪，也不把人送出去）
+    if (!isFinite(nx) || !isFinite(ny)) return false;
+    p.x = nx; p.y = ny;
+    if (!G.safeMode) G.parts.push({ ring: true, hard: true, x: p.x, y: p.y, r: 8, maxr: 78, life: 0.34, maxlife: 0.34, color: '#ffd24a' });
+    return true;
+  }
+  // 鬼步反击一刀：max(攻击 × riposteAtkMul, 敌最大生命 × riposteHpPct × Boss 系数) / 全局倍率，再交 damageEnemy 结算
+  // （写法与反震保底同口径：除以 dmgMul()，否则高等级一记就是几倍血）
+  function duelRiposte(src, C, label) {
+    const p = G.player; if (!p || !src || src.hp == null || src._dead || !C) return 0;
+    const isBoss = !!(src.boss || src === G.boss);
+    const gm = Math.max(0.0001, dmgMul());
+    const byAtk = (p.dmg || 1) * 100 * (C.riposteAtkMul || 1);
+    const byHp = (src.maxhp || 0) * (C.riposteHpPct || 0) * (isBoss ? (C.riposteBossMul || 1.5) : 1) / gm;
+    const raw = Math.max(byAtk, byHp);
+    const dealt = damageEnemy(src, Math.max(1, Math.round(raw)), { silentText: true, noVuln: true });
+    spawnText(src.x, src.y - (src.r || 20) - 46, (label || '反击') + ' ' + fmtNum(dealt || raw), '#ffd24a', 20, { seal: true, punch: true, life: 1.1 });
+    return dealt || raw;
+  }
+  // 看破（第135轮）：**只有红招**落在闪身无敌帧内才走这里 —— 免伤 + 鬼步绕后 + 反击一刀
+  // + 破绽 5.0s + 削罩 36% + 回煞 26 + 引气 2.5% + 锋芒 2.4s + 闪身 CD 清零（全部读 DUEL.NUM.counter.red.dodge）
+  // 蓝闪 / 黑闪 = 纯免伤，不进这里；挂机（大衍）仍走这里但收益按 duelAutoK() ×1/5，且鬼步 / 反击 / 闪 CD 清零不触发。
+  function duelKanpo(src, col) {
     const p = G.player; if (!p) return;
     const N = window.DUEL.NUM;
+    const C = N.counter && N.counter.red && N.counter.red.dodge;
+    if (col !== 'red' || !C) return;
     const _ak = duelAutoK();
     const _auto = _ak < 1;
     G.hitStop = Math.max(G.hitStop || 0, 0.07);
@@ -3218,12 +3263,25 @@
     spawnText(p.x, p.y - p.r - 54, _auto ? '自动 · 看破' : '看破', _auto ? '#9fe0ff' : '#ffd24a', _auto ? 22 : 28, { punch: true, stroke: true, life: 1.1 });
     if (!G.safeMode) G.parts.push({ ring: true, hard: true, x: p.x, y: p.y, r: 8, maxr: 132, life: 0.38, maxlife: 0.38, color: _auto ? '#9fe0ff' : '#ffd24a' });
     if (src && src.hp != null && !src._dead) {
-      if (G.parry) { G.parry.vulnE = src; G.parry.vulnT = N.dodge.vulnSec * _ak; }
-      duelWardCut(src, N.dodge.wardCut * _ak, N.break.stun);
-      spawnText(src.x, src.y - (src.r || 20) - 28, '破绽 ' + (N.dodge.vulnSec * _ak).toFixed(1) + ' 秒', '#ffd88a', 15, { punch: true, stroke: true });
+      if (G.parry) { G.parry.vulnE = src; G.parry.vulnT = C.vulnSec * _ak; }
+      duelWardCut(src, C.wardCut * _ak, N.break.stun);
+      spawnText(src.x, src.y - (src.r || 20) - 28, '破绽 ' + (C.vulnSec * _ak).toFixed(1) + ' 秒', '#ffd88a', 15, { punch: true, stroke: true });
+      if (!_auto) {
+        // 鬼步：绕后 + 反击一刀（一次性大收益，挂机不触发）
+        duelKanpoStep(src, C.backOff);
+        duelRiposte(src, C, '看破反击');
+      }
     }
-    if (G.sha && G.sha.need > 0) G.sha.v = Math.min(G.sha.need, G.sha.v + N.dodge.shaBack * _ak);
-    if ((G.edgeT || 0) < DASH_EDGE_SEC * _ak) G.edgeT = DASH_EDGE_SEC * _ak;
+    if (G.sha && G.sha.need > 0) G.sha.v = Math.min(G.sha.need, G.sha.v + C.shaBack * _ak);
+    const healPct = C.healPct || 0;
+    if (healPct > 0 && p.hp > 0 && p.hp < p.maxhp) {
+      const heal = Math.max(1, Math.round(p.maxhp * healPct * _ak));
+      p.hp = Math.min(p.maxhp, p.hp + heal);
+      spawnText(p.x - 34, p.y + p.r + 10, '引气 +' + heal, '#a8e8b0', 14, { punch: true, stroke: true });
+    }
+    const _edge = (C.edgeSec || DASH_EDGE_SEC) * _ak;
+    if ((G.edgeT || 0) < _edge) G.edgeT = _edge;
+    if (!_auto && C.resetDashCd) G.dashCd = 0;     // 看破成功 → 闪身冷却清零
   }
   // 红招读条时浮出的 88px「闪」圈：点击 = 闪身（清掉 CD 一次后走 dashPlayer 原链）
   function duelDodgeTap() {
@@ -3579,10 +3637,15 @@
         }
       }
     }
-    // 对决 · 看破：红 / 黑招落在闪身无敌帧内 → 免伤 + 看破（格挡 / 弹反都不算，必须先闪）
-    if (duelOn() && wasIv && !guarding && duelDanger(_dcol) && (G.time - (G.dashAt == null ? -99 : G.dashAt)) <= DASH_IV + 0.02) {
-      duelKanpo(src);
-      return;
+    // 对决 · 看破（第135轮 · 按影之刃零校正）：只有红招落在闪身无敌帧内才走看破（鬼步绕后 + 反击）；
+    // 蓝闪 / 黑闪只是纯免伤（无看破 / 无鬼步 / 无破绽 / 不回煞）；破防期间闪身同样不触发看破。
+    if (duelOn() && wasIv && !guarding && (G.time - (G.dashAt == null ? -99 : G.dashAt)) <= DASH_IV + 0.02) {
+      if (duelDanger(_dcol)) {
+        if (_dcol === 'red' && !((G.duelBreakT || 0) > 0)) { duelKanpo(src, 'red'); return; }
+        spawnText(p.x, p.y - p.r - 34, _dcol === 'black' ? '闪 · 全力' : '闪 · 必杀', '#9fe0ff', 20, { punch: true, stroke: true, life: 1.0 });
+        return;
+      }
+      if (_dcol === 'blue') { spawnText(p.x, p.y - p.r - 34, '闪 · 蓝', '#9fe0ff', 20, { punch: true, stroke: true, life: 1.0 }); return; }
     }
     if (wasIv && !(guarding && G.coopRole !== 'client')) return;
     // 元罡盾：傀儡替身 —— 带着它时，18 秒一次的重手由傀儡替着挨（轻伤不惊动它）。
@@ -3609,6 +3672,14 @@
         let taken = dmg * (1 - pr.reduce);
         taken *= (1 - armorRate());           // 护甲仍叠加（两者独立减免）
         if (wasIv) taken = 0;                 // 无敌帧里判到的这一下：算格开，但不掉血
+        // 第135轮：蓝光长按「护」（或按早转架势）= 架势硬挡：免伤，但煞气 -35% + 硬直 0.30s（不吃失手 ×2）
+        if (duelOn() && _dcol === 'blue' && pr.type === 'hold') {
+          const _MT = (window.DUEL.NUM && window.DUEL.NUM.mistime) || {};
+          taken = 0;
+          if (G.sha && G.sha.need > 0) G.sha.v = Math.max(0, G.sha.v - G.sha.need * (_MT.holdShaPct || 0.35));
+          G.duelStunT = Math.max(G.duelStunT || 0, _MT.holdStun || 0.30);
+          spawnText(p.x, p.y - p.r - 34, '硬挡 · 煞气 -' + Math.round((_MT.holdShaPct || 0.35) * 100) + '%', '#8fd6ff', 15, { punch: true, stroke: true });
+        }
         p.hp -= taken; p.iv = 0.4;
         if (taken > 0) { bossPlanMarkHit(src); if (G.stats) G.stats.dmgTaken += taken; }
         if (pr.type === 'tap' && G.stats) G.stats.parry++;   // 三关试炼 · 破法：记一次成功格开
@@ -3633,16 +3704,18 @@
         if (!G.safeMode) G.parts.push({ ring: true, x: p.x, y: p.y, r: 6, maxr: p.r * 2.2, life: 0.28, maxlife: 0.28, color: col });
         if (pr.type === 'tap') {
           const J = parryJ();
+          // 第135轮：蓝招弹反收益读 DUEL.NUM.counter.blue.parry（手动满额；挂机仍 ×1/5）
+          const _CJ = (duelOn() && _dcol === 'blue' && window.DUEL.NUM.counter && window.DUEL.NUM.counter.blue) ? window.DUEL.NUM.counter.blue.parry : null;
           const isBoss = !!(pr.src && (pr.src.boss || pr.src === G.boss));
           const ang = (pr.src && pr.src.x != null) ? Math.atan2(pr.src.y - p.y, pr.src.x - p.x) : -Math.PI / 2;
           // 命中反馈整包：顿帧 / 震动 / 音效 / 金环 / 刀光冲击波 / 击退硬直 / 连反链
           // 第134轮：大衍自动弹反的收益系数（手动 = 1，自动 = 1/5）—— 下面每一处数值收益都乘它
           const _ak = _auto ? duelAutoK() : 1;
           const chain = parryJuice(pr.src, ang, _auto);
-          // 对决 P2：弹反蓝招额外削罩 18%（红 / 黑招在 parryResolve 就被挡了，走不到这里；自动 ×1/5 → 3.6%）
+          // 对决 P2：弹反蓝招额外削罩（第135轮读 counter.blue.parry.wardCut = 28%；自动 ×1/5 → 5.6%）
           if (duelOn() && _dcol === 'blue' && pr.src && pr.src.ward > 0) {
             const _N = window.DUEL.NUM;
-            const _wc = _N.parry.wardCut * _ak;
+            const _wc = ((_CJ && _CJ.wardCut) || _N.parry.wardCut) * _ak;
             const _broke = duelWardCut(pr.src, _wc, _N.break.stun);
             if (!_broke) spawnText(pr.src.x, pr.src.y - (pr.src.r || 12) - 44, '削罩 -' + Math.round(_wc * 100) + '%', '#8fd6ff', 13);
           }
@@ -3675,7 +3748,7 @@
             // 除完之后弹反伤害恒等于 Boss 最大生命的固定百分比 —— 无论多少级都「一记 ≈ 一刀多一点」。
             const gm = Math.max(0.0001, dmgMul());
             const byHp = (pr.src.maxhp || 0) * (J.counterHpPct || 0.05) * (isBoss ? (J.bossCounterMul || 1.5) : 1) / gm;
-            const cdmg = Math.max(1, Math.round(Math.max(byDmg, byHp) * mul * _ak));   // 自动反震 ×1/5
+            const cdmg = Math.max(1, Math.round(Math.max(byDmg, byHp) * mul * _ak * (_CJ ? (_CJ.counterMul || 1) : 1)));   // 自动反震 ×1/5；蓝招反震 ×1.5
             // silentText：伤害数字交给下面那枚大印蜕显示，避免同一处叠两个数字
             // noVuln：反震本身不吃自己刚开出的「破绽」，免得连反 × 破绽双重叠乘
             const dealt = damageEnemy(pr.src, cdmg, { silentText: true, noVuln: true });
@@ -3684,27 +3757,34 @@
                       chain >= 3 ? 26 : (chain >= 2 ? 22 : 19), { seal: true, punch: true, life: 1.1 });
             // 破绽：反震之后这一小段里它挨打更疼（只认这一只，换目标不串）
             // 注意写回 G.parry —— 这里的 pr 是 parryResolve 的返回值，不是状态对象
-            if (G.parry) { G.parry.vulnE = pr.src; G.parry.vulnT = J.vulnSec * _ak; }
+            if (G.parry) { G.parry.vulnE = pr.src; G.parry.vulnT = ((_CJ && _CJ.vulnSec) || J.vulnSec) * _ak; }
           }
           // 法宝特效（蚀 / 定器 / 钟鸣 / 月华）是一次性大收益：自动弹反不触发
           if (!_auto && pr.special) applyParrySpecial(pr.special, pr.src);
           // 奖励 3：格开之后顺势出手更重（锋芒）。
-          // 第134轮：大衍挂机也能自动弹反，但锋芒窗口按 _ak 折算（手动 1.4s，自动 0.28s）
-          if ((G.edgeT || 0) < DASH_EDGE_SEC * _ak) G.edgeT = DASH_EDGE_SEC * _ak;
+          // 第135轮：蓝招弹反读 counter.blue.parry.edgeSec（2.0s），挂机仍按 _ak 折算
+          const _edgeSec = (_CJ && _CJ.edgeSec) || DASH_EDGE_SEC;
+          if ((G.edgeT || 0) < _edgeSec * _ak) G.edgeT = _edgeSec * _ak;
           // 奖励 1：返还煞气（连反越多回得越多），长按护体才接得上
           if (G.sha) {
-            const back = Math.round((J.shaBack || 18) * (1 + (chain - 1) * 0.5) * _ak);
+            const _shaBack = (_CJ && _CJ.shaBack) || J.shaBack || 18;
+            const back = Math.round(_shaBack * (1 + (chain - 1) * 0.5) * _ak);
             const before = G.sha.v;
             G.sha.v = Math.min(G.sha.need, G.sha.v + back);
             const got = Math.round(G.sha.v - before);
             if (got >= 3) spawnText(p.x + 34, p.y + p.r + 10, '煞气 +' + got, '#8fd6ff', 15, { punch: true, stroke: true });
           }
           // 奖励 2：卸力导引 —— 格开的一瞬把劲卸回自己身上，回一点气血
-          const healPct = J.healPct || 0;
+          const healPct = (_CJ && _CJ.healPct) || J.healPct || 0;
           if (healPct > 0 && p.hp > 0 && p.hp < p.maxhp) {
             const heal = Math.max(1, Math.round(p.maxhp * healPct * (1 + (chain - 1) * 0.4) * _ak));
             p.hp = Math.min(p.maxhp, p.hp + heal);
             spawnText(p.x - 34, p.y + p.r + 10, '引气 +' + heal, '#a8e8b0', 14, { punch: true, stroke: true });
+          }
+          // 第135轮 · 鬼步：蓝 · 完美格挡 → 绕后 50px + 反击一刀（手动才触发；挂机不绕后、不反击）
+          if (!_auto && _CJ && pr.src && pr.src.hp != null && !pr.src._dead) {
+            duelKanpoStep(pr.src, _CJ.backOff);
+            duelRiposte(pr.src, _CJ, '反击');
           }
           // 单击成功：转为长按态继续护体（若仍按住），否则收招（无 CD，鼓励连反）。
           // 写的是 G.parry（状态对象），不是 pr（parryResolve 的返回副本）—— 写到 pr 上是死写。
@@ -3726,13 +3806,42 @@
     // 无敌帧：没判到弹反（没护着 / 招架不了）就直接免伤 —— 这才是「无敌」的本意
     if (wasIv) return;
     let taken = dmg * (1 - armorRate());
-    // 对决 · 红 / 黑招硬接：长按「护」只吃六成（黑五成）但清煞气三成（黑六成）；点按 / 空手吃满
-    if (duelOn() && duelDanger(_dcol) && G.parry && G.parry.state === 'hold' && G.coopRole !== 'client') {
-      const N = window.DUEL.NUM;
-      taken *= (_dcol === 'black' ? N.black.guardDmgPct : N.red.guardDmgPct);
-      const sc = (_dcol === 'black' ? N.black.guardShaPct : N.red.guardShaPct);
-      if (G.sha && G.sha.need > 0) G.sha.v = Math.max(0, G.sha.v - G.sha.need * sc);
-      spawnText(p.x, p.y - p.r - 32, (_dcol === 'black' ? '硬接 · 全力' : '硬接 · 必杀') + ' · 煞气 -' + Math.round(sc * 100) + '%', '#ff9a7a', 15, { punch: true, stroke: true });
+    // ===== 第135轮（按影之刃零校正 · 高风险高收益）：黑光硬防 / 红招举防失手 / 空闪失手 / 破防受击 =====
+    if (duelOn() && G.coopRole !== 'client') {
+      const _N135 = window.DUEL.NUM, MT = _N135.mistime || {};
+      const _pr0 = G.parry;
+      // 黑光：可以防，但代价是煞气清零 + 破防（完美格挡 1.5s / 长按护 2.5s）—— 正解仍是闪开
+      if (_dcol === 'black' && _pr0) {
+        const _c0 = parryCarrier();
+        const _win = (_c0 && _c0.tap && _c0.tap.window) || (window.PARRY && window.PARRY.TAP.window) || 0.25;
+        const _isTapIn = _pr0.state === 'arming' && _pr0.pressT != null && (G.time - _pr0.pressT) <= _win;
+        const _isHold = _pr0.state === 'hold';
+        if (_isTapIn || _isHold) {
+          if (G.sha) G.sha.v = 0;
+          const _bs = _isHold ? (MT.blackHoldBreakSec || 2.5) : (MT.blackBreakSec || 1.5);
+          G.duelBreakT = Math.max(G.duelBreakT || 0, _bs);
+          if (_pr0.state === 'arming') { _pr0.state = 'idle'; _pr0.autoTap = 0; _pr0.holdT = 0; }
+          p.iv = 0.4; p.hurtFlash = 0.1;
+          G.shake = Math.max(G.shake, 7); G.flash = Math.max(G.flash || 0, 0.3);
+          spawnText(p.x, p.y - p.r - 40, _isHold ? '破防 · 全力' : '硬防 · 杀气尽散', '#ff9a7a', 18, { punch: true, stroke: true });
+          spawnText(p.x, p.y - p.r - 12, '破防 ' + _bs.toFixed(1) + ' 秒', '#c79bff', 14);
+          return;
+        }
+      }
+      // 红招举防（点按 / 长按）→ 挡不住：失手
+      let _mis = false;
+      if (_dcol === 'red' && _pr0 && (_pr0.state === 'arming' || _pr0.state === 'hold')) _mis = true;
+      // 空闪（闪早了）：无敌帧已过，但仍在 0.80s 的余波里
+      const _dashDt = (G.dashAt == null ? -99 : G.time - G.dashAt);
+      if (_dcol && (G.dashCd || 0) > 0 && G.dashAt != null && G.dashAt > -1 && _dashDt > DASH_IV + 0.02 && _dashDt <= (MT.earlyDashSec || 0.8)) _mis = true;
+      if (_mis) {
+        taken = Math.min(taken * (MT.dmgMul || 2.0), p.maxhp * (MT.capPct || 0.75));
+        if (G.sha && G.sha.need > 0) G.sha.v = Math.max(0, G.sha.v - G.sha.need * (MT.shaPct || 0.30));
+        G.duelStunT = Math.max(G.duelStunT || 0, MT.stun || 0.70);
+        spawnText(p.x, p.y - p.r - 38, _dcol === 'red' ? '失手 · 红不可挡' : '失手 · 吃重', '#ff6a5a', 20, { punch: true, stroke: true });
+      }
+      // 破防期间受击 ×1.8
+      if ((G.duelBreakT || 0) > 0 && taken > 0) taken *= (MT.breakDmgMul || 1.8);
     }
     p.hp -= taken; p.iv = 0.55; p.hurtFlash = 0.2; G.shake = 8; G.flash = Math.max(G.flash, 0.45); Sfx.hurt();
     if (taken > 0) { bossPlanMarkHit(src); if (G.stats) G.stats.dmgTaken += taken; }
@@ -13019,6 +13128,7 @@
       state: 'idle', pressT: 0, holdT: 0, cd: 0, shaLow: false,
       chain: 0, chainT: 0, vulnE: null, vulnT: 0, ivGrant: 0, last: null, autoTap: 0
     };
+    G.duelBreakT = 0; G.duelStunT = 0;   // 第135轮：破防 / 失手硬直
     G.etch = [];   // 蚀 DoT：{ e, t, acc, dmg }
     G.enemies = []; G.bullets = []; G.ebullets = []; G.gems = []; G.herbs = []; G.parts = []; G.texts = []; G.loot = []; G.tells = []; G.zones = []; G.hazards = [];
     G.reclaimedLost = null;   // 上一张图"寻回失落"的结算提示不带到这张图
@@ -19664,6 +19774,7 @@
         edge: elDuelRedEdge ? elDuelRedEdge.classList.contains('on') : null,
         dashCd: +(G.dashCd || 0).toFixed(2), dashAt: +(G.dashAt == null ? -99 : G.dashAt).toFixed(2),
         auto: !!G.autoOn, autoK: duelAutoK(),   // 第134轮：大衍挂机自动应对（收益系数：手动 1 / 自动 0.2）
+        breakT: +(G.duelBreakT || 0).toFixed(2), stunT: +(G.duelStunT || 0).toFixed(2),   // 第135轮：破防 / 失手硬直
         trashRed: (G.enemies || []).filter(e => e && e.duelRed).length,
         trashWind: (G.enemies || []).filter(e => e && e.duelRed && e.redPhase === 'wind').length,
         slots: (G.enemies || []).filter(e => e && e._slot).length,
@@ -19687,12 +19798,14 @@
       return st ? { id: st.id, steps: (st.steps || []).slice(), i: st.i, t: +st.t.toFixed(2), cd: +st.cd.toFixed(2), blackCd: +st.blackCd.toFixed(2) } : null;
     },
     // 对决 P1 探针：造一次带颜色的来袭，走真实 hitPlayer（mode: none/tap/hold/dodge）
-    duelHitTest(dmg, col, mode) {
+    duelHitTest(dmg, col, mode, keepBreak) {
       const p = G.player; if (!p) return null;
       const pr = G.parry;
+      if (!keepBreak) { G.duelBreakT = 0; G.duelStunT = 0; }
       if (mode === 'tap') { pr.state = 'arming'; pr.pressT = G.time; pr.cd = 0; p.iv = 0; }
       else if (mode === 'hold') { pr.state = 'hold'; pr.holdT = 0; pr.shaLow = false; pr.cd = 0; p.iv = 0; }
-      else if (mode === 'dodge') { pr.state = 'idle'; p.iv = 0.30; G.dashAt = G.time; }
+      else if (mode === 'dodge') { pr.state = 'idle'; p.iv = 0.30; G.dashAt = G.time; G.dashCd = 2.5; }
+      else if (mode === 'dodgeEarly') { pr.state = 'idle'; p.iv = 0; G.dashAt = G.time - 0.45; G.dashCd = 2.0; }
       else { pr.state = 'idle'; p.iv = 0; }
       const hp0 = p.hp, sha0 = G.sha ? G.sha.v : 0, parry0 = G.stats ? G.stats.parry : 0;
       const par0 = pr.chain || 0;
@@ -19702,7 +19815,8 @@
         parried: (G.stats ? G.stats.parry : 0) - parry0, chain: pr.chain || 0, chain0: par0,
         vulnT: +(pr.vulnT || 0).toFixed(2), ward: G.boss ? +(G.boss.ward || 0).toFixed(1) : 0,
         iv: +(p.iv || 0).toFixed(2), edge: +(G.edgeT || 0).toFixed(2), dashCd: +(G.dashCd || 0).toFixed(2),
-        autoK: duelAutoK(), st: pr.state, texts: (G.texts || []).map(t => t.text || '').join('|').slice(0, 300),
+        breakT: +(G.duelBreakT || 0).toFixed(2), stunT: +(G.duelStunT || 0).toFixed(2),
+        autoK: duelAutoK(), st: pr.state, texts: (G.texts || []).map(t => t.text || '').join('|').slice(0, 400),
         err: G.lastErr || ''
       };
     },
