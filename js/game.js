@@ -39,8 +39,9 @@
   const STORY_BG_MAPS = { qixuan: 1, houshan: 1, mishi: 1 };
   // ?nobd=1：临时关掉剧情接战底图，回落到原生地图 + 场调（对比 / 排障用）。
   const NO_STORY_BG = /[?&]nobd=1/.test(location.search);
-  // 对决节奏 P1（影之刃零式四色语法）：?duel=1 灰度开启；默认关闭，旧节奏与在册 43 闸零影响。
-  const DUEL_FLAG = /[?&]duel=1/.test(location.search);
+  // 对决节奏（影之刃零式四色语法 · 第136轮转正）：正式页面默认开启，不用再加 ?duel=1；
+  //   ?duel=0 回退旧节奏；QA 闸门统一带 ?test=1 —— 除显式 ?duel=1 外按旧节奏基线跑（守住 43 闸）。
+  const DUEL_FLAG = !/[?&]duel=0/.test(location.search) && (/[?&]duel=1/.test(location.search) || !/[?&]test=1/.test(location.search));
   // 剧情接战同一套色：没有烘焙底图的图压一层场调，避免「剧情暗、战斗亮」的风格断差。
   const BATTLE_GRADE = {
     qixuan: '26,21,16,.18',
@@ -3069,7 +3070,7 @@
     }
     const pr = G.parry; if (!pr) return;
     if (pr.state !== 'idle' || pr.cd > 0) return;
-    // 第135轮 135-C：连按惩罚（仅 ?duel=1）——上一次按「护」后 0.40s 内再按，本次点按窗口缩成 1/3
+    // 第135轮 135-C：连按惩罚（仅 duelOn()）——上一次按「护」后 0.40s 内再按，本次点按窗口缩成 1/3
     let _wm = 1;
     if (duelOn()) {
       const _ms = window.DUEL && window.DUEL.NUM && window.DUEL.NUM.mash;
@@ -3099,7 +3100,7 @@
   }
   function updateParry(dt) {
     const pr = G.parry; if (!pr) return;
-    // 第135轮：破防 / 失手硬直计时（只在 ?duel=1 里会被写到；非对决恒为 0）
+    // 第135轮：破防 / 失手硬直计时（只在 duelOn() 时会被写到；非对决恒为 0）
     if ((G.duelBreakT || 0) > 0) {
       G.duelBreakT = Math.max(0, G.duelBreakT - dt);
       if (G.duelBreakT <= 0) {
@@ -3192,7 +3193,7 @@
   }
 
   // ---------- 对决节奏 P1（影之刃零式四色）：招生 / 红招表现 / 闪身看破 ----------
-  // 全部只在 ?duel=1 下生效（duelOn()），默认关闭；数值与口径见 js/duel.js 顶部与 docs/第129轮。
+  // 全部只在 duelOn() 下生效（正式页面默认开启；?duel=0 关闭；?test=1 闸门基线走旧节奏）；数值与口径见 js/duel.js 顶部与 docs/第129轮。
   function duelOn() { return !!(DUEL_FLAG && window.DUEL); }
   function duelDanger(col) { return col === 'red' || col === 'black'; }
   // 大衍挂机自动应对（第134轮）：挂机时自动闪身 / 自动弹反的数值收益系数 = DUEL.NUM.auto.rewardMul（1/5）；手动恒为 1
@@ -3309,7 +3310,7 @@
     G.dashCd = 0;
     return dashPlayer();
   }
-  // —— 对决 P2：小怪红招（?duel=1 且兵种在 js/duel.js TRASH_RED 名单里）——
+  // —— 对决 P2：小怪红招（duelOn() 且兵种在 js/duel.js TRASH_RED 名单里）——
   // 读条：原地蓄势 ≥0.8s（红圈 + 屏边泛红 + 右侧「闪」圈，与 Boss 红招同一套表现），
   // 到点按形体落三种形态：cast 红弹 / dash 红突进 / charge 红冲撞；伤害按玩家最大气血 26%–30%。
   // 红令牌：全场同一时间只允许一个红 / 黑读条；小怪红招落地后再留一段全局间隔（不与 Boss 红招紧贴叠杀）。
@@ -3380,7 +3381,7 @@
   // 影之刃零式反应窗：红 / 蓝 / 黑招式「将要命中主角」前（剩余 ≤ lead 0.28s 游戏内）把全局流速压到 k=0.40，
   // 真实反应时间 ≈ 0.70s；单次真实最多 maxReal 0.75s、冷却 cd 1.5s、同一发攻击实例只触发一次（_slowDone）。
   // 只挂 rAF 的 tickFrame：update(dt * ts * slowK)；__FR.tickFrames 仍直接 update(d) —— 测试口径零影响。
-  // 不触发：白招、挂机（G.autoOn）、联机（G.coopRole）、非 ?duel=1、非战斗态。
+  // 不触发：白招、挂机（G.autoOn）、联机（G.coopRole）、非 duelOn()、非战斗态。
   function duelSlowCfg() {
     const D = window.DUEL;
     const S = (duelOn() && D && D.NUM) ? D.NUM.slow : null;
@@ -3567,7 +3568,7 @@
     if (window.FX3) FX3.spawn('poof', p.x, p.y, { pal: 'qi' });
     return p._sideDir;
   }
-  // ===== 对决 P4 · 三轮导演（?duel=1 + combat 图 + 单机）=====
+  // ===== 对决 P4 · 三轮导演（duelOn() + combat 图 + 单机）=====
   // R1 试手（3 小怪 + 1 精英）→ 1.2s → R2 加压（4 小怪 + 1 精英）→ 1.2s → 静场 2s → R3 首领（主 Boss）。
   // 导演接管刷怪（spawnDirector 见 G.duel 直接 return）、关掉旧的 bossAt 出场块；
   // extraBoss 续战照旧走 onBossDead（轮次签标「续战」）。数值倍率取 js/duel.js 的 DUEL.NUM / DUEL.ROUND。
@@ -3774,7 +3775,7 @@
     // 判中了照常进连反 / 反震 / 续无敌，只是这一次不掉血（见下面的 taken = 0）。
     let wasIv = p.iv > 0;
     const guarding = !!(G.parry && (G.parry.state === 'arming' || G.parry.state === 'hold'));
-    // 对决 · 大衍自动应对（第134轮 · 仅 ?duel=1 且开着挂机）：红 / 黑 → 自动闪身（走看破）；蓝 → 自动点按弹反。
+    // 对决 · 大衍自动应对（第134轮 · 仅 duelOn() 且开着挂机）：红 / 黑 → 自动闪身（走看破）；蓝 → 自动点按弹反。
     // 只在「这一下本来就要挨上」时出手；收益一律按 DUEL.NUM.auto.rewardMul = 1/5 折算（见 duelKanpo 与弹反奖励段）。
     // 闪身仍吃 2.5s 冷却、弹反仍吃载体 tap 与状态机 —— 冷却没好就照常吃招，手动（未开挂机）完全不触发这里。
     if (duelOn() && G.autoOn && !wasIv && !guarding && G.coopRole !== 'client') {
@@ -6738,7 +6739,7 @@
     if (!G.boss) return 0;
     let list = (G.map && G.map.coBoss) || null;
     // 对决三轮（第133轮）：同场强敌最多 1 只 —— zhuimo / xisha 原本各 2 只，主 Boss 已是 ×1.7，
-    // 再叠两只同场强敌就是三 Boss 群殴（红令牌还被分走，红招读条更乱）；旧节奏不传 ?duel=1 不受影响。
+    // 再叠两只同场强敌就是三 Boss 群殴（红令牌还被分走，红招读条更乱）；旧节奏（?duel=0 / ?test=1 基线）不受影响。
     if (list && list.length > 1 && duelDirectorOn()) list = list.slice(0, 1);
     return spawnCoList(list, G.boss.maxhp, G.boss.dmg);
   }
@@ -10755,7 +10756,7 @@
       }
     }
     if (G.trial) updateTrial(dt);   // 开局教学战：场上清空即结算
-    if (duelOn()) duelTick(dt);     // 对决 P4：三轮导演（R1 → R2 → 静场 → R3 首领；非 combat 图 / 非 ?duel=1 直接空转）
+    if (duelOn()) duelTick(dt);     // 对决 P4：三轮导演（R1 → R2 → 静场 → R3 首领；非 combat 图 / 非 duelOn() 直接空转）
     // Boss 战后收取战利品（演出 + 自动入袋）
     if (G.vacuumT > 0) {
       G.vacuumT -= dt;

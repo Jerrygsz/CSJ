@@ -2974,7 +2974,7 @@ body[data-skin="guigu"] #atlas .at-bird { stroke: rgba(58,53,44,0.52); }
 body.atlas-open #hud, body.atlas-open #quickBtns { visibility: hidden; }
 
 /* ================= 对决节奏 P1 · 红招读条表现 =================
-   红 / 黑招读条时：屏幕四边泛红 + 右侧 88px「闪」圈。只在 ?duel=1 的页面里由 JS 点亮；
+   红 / 黑招读条时：屏幕四边泛红 + 右侧 88px「闪」圈。只在 duelOn() 的页面里由 JS 点亮；
    默认没有 .on 类就完全不可见、不可点，旧节奏与在册闸门零影响。 */
 #duelRedEdge {
   position: absolute; inset: 0; pointer-events: none; opacity: 0;
@@ -2985,7 +2985,7 @@ body.atlas-open #hud, body.atlas-open #quickBtns { visibility: hidden; }
 @keyframes duelEdgePulse { from { opacity: .55; } to { opacity: 1; } }
 /* ================= 对决节奏 135-B · 命中前慢动作反应窗 =================
    红 / 蓝 / 黑招式将要命中主角前：暗角 + 轻去饱和 + 向心波纹（0.15s 进 / 0.25s 出）+ 下沿提示条。
-   只在 ?duel=1 且慢动作生效时由 JS 加 .on；默认不可见、不挡操作（pointer-events: none）。 */
+   只在 duelOn() 且慢动作生效时由 JS 加 .on；默认不可见、不挡操作（pointer-events: none）。 */
 #duelSlow {
   position: absolute; inset: 0; pointer-events: none; opacity: 0; overflow: hidden;
   transition: opacity .25s ease-out; z-index: calc(var(--z-hud) - 1);

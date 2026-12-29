@@ -64,8 +64,8 @@ window.trialFamilyOf = function (m) {
   return 'combat';
 };
 // 历练星的限时线（息）：按该图自身节奏给，不用统一秒表硬卡。
-// 第133轮：对决三轮导演图（?duel=1 的 combat 图）三轮总时长比旧节奏长，限时线统一 ×1.1
-// （口径由 game.js 的 window.duelDirectorOn(m) 提供；无 ?duel=1 时它恒为 false，旧口径不动）。
+// 第133轮：对决三轮导演图（对决开启的 combat 图）三轮总时长比旧节奏长，限时线统一 ×1.1
+// （口径由 game.js 的 window.duelDirectorOn(m) 提供；?duel=0 / ?test=1 基线时它恒为 false，旧口径不动）。
 window.trialParTimeOf = function (m) {
   if (!m) return 70;
   let par;

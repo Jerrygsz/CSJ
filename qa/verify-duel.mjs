@@ -1,4 +1,4 @@
-// 对决节奏回归闸门（第129轮 P1 + 第130轮 P2 小怪红招 + 第131轮 P2余下/P3 + 第132轮 P4 三轮导演 + 第133轮 P4 收尾 + 第134轮 大衍自动应对 + 第135轮 红闪蓝弹黑躲 / 慢动作反应窗 / 连按惩罚与武技硬挡 · ?duel=1 灰度）
+// 对决节奏回归闸门（第129轮 P1 + 第130轮 P2 小怪红招 + 第131轮 P2余下/P3 + 第132轮 P4 三轮导演 + 第133轮 P4 收尾 + 第134轮 大衍自动应对 + 第135轮 红闪蓝弹黑躲 / 慢动作反应窗 / 连按惩罚与武技硬挡 + 第136轮 转正默认开启 · ?duel=1 灰度）
 //
 // 验的东西（与 js/duel.js 数据层配套的 runtime 接线）：
 //   招生：Boss / 精英 / 同场强敌生成时挂上四色标记（b.duel.colors 与 kit.skills 同下标）；红牌小怪挂 e.duelRed
@@ -34,7 +34,8 @@
 //   第135轮 135-C（调平）：连按惩罚（上一次按「护」后 0.40s 内再按 → 本次点按窗口缩成 1/3，按早即掉进架势硬挡 / 失手）；
 //       黑光「特定武技可硬挡」（装着护体剑盾 / 不朽金云 → 硬防不再清零煞气，只扣 50%，破防 0.6s / 1.0s；入门金光罩不算）；
 //       22 图三轮时长复核仍落在 133 轮目标带（无额外调平改动）；挂机 ×1/5 复核不变
-//   守门：不带 ?duel=1 时全部关掉，旧节奏与在册 44 闸零影响（对照组实机验证）
+//   第136轮 转正：正式页面默认开启（不带任何后缀即决斗节奏）；?duel=0 回退旧节奏；QA 闸门统一带 ?test=1 —— 除显式 ?duel=1 外按旧节奏基线跑（守住 43 闸）。
+//   守门：?duel=0 或 ?test=1（未显式 ?duel=1）时全部关掉，旧节奏与在册 43 闸零影响（对照组实机验证）
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -63,7 +64,8 @@ console.log('== 静态守门 ==');
 const iDuel = html.indexOf('js/duel.js'),
       iGame = html.indexOf('js/game.js');
 ok(iDuel > 0 && iGame > 0 && iDuel < iGame, 'index.html：js/duel.js 在 js/game.js 之前加载', { iDuel, iGame });
-ok(/const DUEL_FLAG = \/\[\?&\]duel=1\/\.test\(location\.search\);/.test(game), 'game.js：?duel=1 灰度开关（默认关闭）');
+ok(/const DUEL_FLAG = !\/\[\?&\]duel=0\/\.test\(location\.search\) && \(\/\[\?&\]duel=1\/\.test\(location\.search\) \|\| !\/\[\?&\]test=1\/\.test\(location\.search\)\);/.test(game),
+  '第136轮 转正：DUEL_FLAG 默认开启（正式页面不带后缀即开）——?duel=0 回退 / ?duel=1 强制开 / ?test=1 闸门基线走旧节奏');
 ok(/function duelOn\(\) \{ return !!\(DUEL_FLAG && window\.DUEL\); \}/.test(game), 'game.js：duelOn() 作为唯一总闸');
 const prFn = (game.match(/function parryResolve\(dmg, skLike, src\)\s*\{[\s\S]*?\n  \}\n/) || [''])[0];
 ok(/if \(duelOn\(\) && duelDanger\(duelHitColor\(skLike, src\)\)\) return null;/.test(prFn), 'parryResolve：红 / 黑招直接判不了（不可弹）');
@@ -130,8 +132,8 @@ ok(/duelRedBlocked\(\)/.test(sbFn) && /duelRedBlocked\(\)/.test(suFn) && /if \(_
 ok(/bb\.dcol === 'red' \|\| bb\.dcol === 'black'/.test(game) && /if \(e\.duelRed && e\.redPhase === 'wind'\) \{/.test(game),
   'P2：红招弹体呼吸红晕 + 红牌小怪读条脚下红环');
 const duelSrc = fs.readFileSync(join(root, 'js/duel.js'), 'utf8');
-ok(/const VERSION = 'duel-20261229I';/.test(duelSrc) && /const TRASH = \{/.test(duelSrc) && /const AUTO = \{/.test(duelSrc) && /const ROUND = \{/.test(duelSrc) && /phase2Marks: phase2Marks/.test(duelSrc),
-  'js/duel.js：VERSION = duel-20261229I，含 TRASH 小怪红招 / AUTO 自动侧身 / ROUND 三轮导演 / phase2Marks 换牌参数');
+ok(/const VERSION = 'duel-20261229J';/.test(duelSrc) && /const TRASH = \{/.test(duelSrc) && /const AUTO = \{/.test(duelSrc) && /const ROUND = \{/.test(duelSrc) && /phase2Marks: phase2Marks/.test(duelSrc),
+  'js/duel.js：VERSION = duel-20261229J，含 TRASH 小怪红招 / AUTO 自动侧身 / ROUND 三轮导演 / phase2Marks 换牌参数');
 ok(/counter: \{[\s\S]*?riposteAtkMul: 3\.0[\s\S]*?counterMul: 1\.5[\s\S]*?mistime: \{[\s\S]*?dmgMul: 2\.0,[\s\S]*?capPct: 0\.75,[\s\S]*?shaPct: 0\.30,[\s\S]*?stun: 0\.70,/.test(duelSrc) &&
    /out\.violations\.push\('counter:red'\)/.test(duelSrc) && /out\.violations\.push\('counter:blue'\)/.test(duelSrc) && /out\.violations\.push\('mistime'\)/.test(duelSrc),
   '第135轮：DUEL.NUM.counter（红看破 / 蓝弹反 高风险高收益）+ NUM.mistime（×2.0 封顶 75% / 煞气 -30% / 硬直 0.70）+ audit 校验');
@@ -169,7 +171,7 @@ ok(/auto: \{ rewardMul: 0\.2 \}/.test(duelSrc) && /out\.violations\.push\('auto:
 ok(/function duelAutoK\(\)/.test(game) && /\(duelOn\(\) && G\.autoOn && A && typeof A\.rewardMul === 'number'/.test(game) &&
    /const _ak = duelAutoK\(\);/.test(game) && /C\.vulnSec \* _ak/.test(game) && /C\.wardCut \* _ak/.test(game) && /C\.shaBack \* _ak/.test(game),
   '第134轮：看破收益按 duelAutoK() 折算（破绽时长 / 削罩 / 回煞 / 引气 / 锋芒 ×1/5）');
-ok(/\/\/ 对决 · 大衍自动应对（第134轮 · 仅 \?duel=1 且开着挂机）/.test(game) && /G\.parry\.state = 'arming'; G\.parry\.pressT = G\.time; G\.parry\.autoTap = 1;/.test(game) &&
+ok(/\/\/ 对决 · 大衍自动应对（第134轮 · 仅 duelOn\(\) 且开着挂机）/.test(game) && /G\.parry\.state = 'arming'; G\.parry\.pressT = G\.time; G\.parry\.autoTap = 1;/.test(game) &&
    /if \(\(G\.dashCd \|\| 0\) <= 0 && dashPlayer\(\)\) wasIv = p\.iv > 0;/.test(game),
   '第134轮：hitPlayer 红 / 黑 → 自动闪身（走看破）、蓝 → 自动点按弹反（?duel=1 + 挂机才触发）');
 ok(/_ak = _auto \? duelAutoK\(\) : 1/.test(game) && /byDmg, byHp\) \* mul \* _ak \* \(_CJ \? \(_CJ\.counterMul \|\| 1\) : 1\)/.test(game) &&
@@ -613,8 +615,8 @@ const T = await page.evaluate(() => {
   return out;
 });
 
-ok(T.cfg && T.cfg.version === 'duel-20261229I' && T.cfg.tele >= 0.8 && T.cfg.teleMin >= 0.8 && T.cfg.pct.cast > 0.2 && T.cfg.gap.min >= 3,
-  'P2：DUEL.TRASH 参数就位（duel-20261229I / 读条 0.86s / 红伤 26–30% / 全局间隔 3.2–5.0s）', T.cfg);
+ok(T.cfg && T.cfg.version === 'duel-20261229J' && T.cfg.tele >= 0.8 && T.cfg.teleMin >= 0.8 && T.cfg.pct.cast > 0.2 && T.cfg.gap.min >= 3,
+  'P2：DUEL.TRASH 参数就位（duel-20261229J / 读条 0.86s / 红伤 26–30% / 全局间隔 3.2–5.0s）', T.cfg);
 ok(T.cast.mark.has && T.cast.mark.kind === 'cast' && T.cast.mark.redT >= 4 && T.cast.mark.redT <= 9,
   'P2 招生：cast 红牌小怪（kui2 灵光炮）出生即带红牌 + 首招延迟 4.5–8.5s', T.cast.mark);
 ok(T.cast.wind.phase === 'wind' && near(T.cast.wind.wind, 0.86, 0.03) && T.cast.wind.tellN === 1 && T.cast.wind.col === 'red' &&
@@ -840,8 +842,8 @@ const M = await page.evaluate(() => {
   return out;
 });
 
-ok(M.cfg.v === 'duel-20261229I' && M.cfg.auto && M.cfg.auto.dist >= 46 && M.cfg.auto.dist <= 60 && M.cfg.auto.cd >= 1.3 && M.cfg.slots.squad === 3 && M.cfg.slots.withElite === 2 && M.cfg.hoverR >= 170,
-  'P2 余下 / P3 参数就位（duel-20261229I：侧身 52px / CD 1.4s / 名额 3–2 / 外圈 180px）', M.cfg);
+ok(M.cfg.v === 'duel-20261229J' && M.cfg.auto && M.cfg.auto.dist >= 46 && M.cfg.auto.dist <= 60 && M.cfg.auto.cd >= 1.3 && M.cfg.slots.squad === 3 && M.cfg.slots.withElite === 2 && M.cfg.hoverR >= 170,
+  'P2 余下 / P3 参数就位（duel-20261229J：侧身 52px / CD 1.4s / 名额 3–2 / 外圈 180px）', M.cfg);
 ok(M.combo && M.combo.p1 && M.combo.p1.n === M.combo.want1 && M.combo.p1.col === 'white',
   '连段模板：第一段是 lead 白招（按前摇起手）', M.combo && M.combo.p1);
 ok(M.combo && M.combo.mid.i === 1 && M.combo.mid.pending === null && M.combo.mid.t > 0.1 && M.combo.mid.t <= 0.5,
@@ -1537,6 +1539,84 @@ ok(R8.lastSet === true && R8.afterReset.last === null && R8.afterReset.winMul ==
   '第135轮 135-C 复位：resetRun 清 parryLastPressT 与 winMul', R8.afterReset);
 ok(page8Errs.length === 0 && R8.err === '' && R8.state === 'play',
   '?duel=1 第 8 页（连按惩罚）零未捕获异常', { page8Errs: page8Errs.slice(0, 2), err: R8.err });
+
+// ================= 第136轮 转正：正式页面默认开启（不带任何后缀）=================
+console.log('\n== 第136轮 转正：正式页面默认开启（不带后缀）==');
+const pageDef = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const pageDefErrs = [];
+pageDef.on('pageerror', e => pageDefErrs.push(String(e)));
+await pageDef.goto('file://' + join(root, 'index.html'));
+await pageDef.waitForFunction(() => !!window.__FR && !!window.DUEL, null, { timeout: 15000 });
+const DEF = await pageDef.evaluate(() => {
+  const F = window.__FR, G = F.G, out = {};
+  F.clearProgress(); F.setLevel(40); F.unlockAll(); F.muteStory(true); F.setGod(false);
+  if (F.setWeather) F.setWeather(null);
+  F.enterMap('mishi', 'easy');
+  for (let i = 0; i < 40 && G.state === 'dialog'; i++) F.skipStory();
+  if (F.setWeather) F.setWeather(null);
+  if (F.setSpawn) F.setSpawn(false);
+  G.enemies.length = 0; G.ebullets.length = 0; G.hazards.length = 0; G.tells.length = 0; G.zones.length = 0;
+  G.boss = null; G.bossSpawned = false; G.bossActive = false; G.bossWarned = true;
+  F.boss();
+  out.search = location.search || '';
+  out.on = F.duel().on;
+  out.bossColors = (G.boss && G.boss.duel && G.boss.duel.colors) ? G.boss.duel.colors.length : 0;
+  const p = G.player; p.maxhp = 100000; p.hp = 100000; p.iv = 0;
+  if (G.boss) { G.boss.spd = 0; G.boss.hp = 1e9; }
+  if (G.sha) G.sha.v = 0;
+  const r = F.duelHitTest(300, 'red', 'dodge');
+  out.dodge = { taken: r.taken, vulnT: r.vulnT, dashCd: r.dashCd, texts: r.texts };
+  // 慢动作反应窗：红弹 ETA ≈ 0.24s → k 0.40
+  G.ebullets.length = 0; G.hazards.length = 0; G.tells.length = 0;
+  F.duelSlowReset();
+  G.ebullets.push({ x: p.x + 90, y: p.y, vx: -300, vy: 0, r: 10, dmg: 10, life: 4, dcol: 'red' });
+  out.slow = F.duelSlowStep(0.016);
+  F.duelSlowReset();
+  out.err = F.lastError().err;
+  return out;
+});
+ok(DEF.search === '' && DEF.on === true && DEF.bossColors > 0 && DEF.err === '',
+  '第136轮 转正：不带任何后缀打开正式页面 → duelOn() = true，Boss 照挂四色标记', DEF);
+ok(DEF.dodge && DEF.dodge.taken === 0 && near(DEF.dodge.vulnT, 5.0, 0.01) && DEF.dodge.dashCd === 0 && /看破/.test(DEF.dodge.texts),
+  '第136轮 转正：默认页面直接生效 135-A（红招闪身看破 · 破绽 5.0s · 闪 CD 清零）', DEF.dodge);
+ok(DEF.slow && DEF.slow.cur === 0.4 && DEF.slow.n === 1 && DEF.slow.col === 'red' && DEF.slow.ui === true && DEF.slow.hint === '红 · 只能闪',
+  '第136轮 转正：默认页面直接生效 135-B（红弹 ETA 0.24s → 慢动作 k=0.40 · 提示条「红 · 只能闪」）', DEF.slow);
+ok(pageDefErrs.length === 0, '第136轮 转正：默认页面零未捕获异常', pageDefErrs.slice(0, 2));
+
+// 回退开关：?duel=0 关回旧节奏
+const pageBack = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const pageBackErrs = [];
+pageBack.on('pageerror', e => pageBackErrs.push(String(e)));
+await pageBack.goto('file://' + join(root, 'index.html') + '?duel=0');
+await pageBack.waitForFunction(() => !!window.__FR && !!window.DUEL, null, { timeout: 15000 });
+const BKOFF = await pageBack.evaluate(() => {
+  const F = window.__FR, G = F.G, out = {};
+  F.clearProgress(); F.setLevel(40); F.unlockAll(); F.muteStory(true); F.setGod(false);
+  if (F.setWeather) F.setWeather(null);
+  F.enterMap('mishi', 'easy');
+  for (let i = 0; i < 40 && G.state === 'dialog'; i++) F.skipStory();
+  if (F.setWeather) F.setWeather(null);
+  if (F.setSpawn) F.setSpawn(false);
+  G.enemies.length = 0; G.ebullets.length = 0; G.hazards.length = 0; G.tells.length = 0; G.zones.length = 0;
+  G.boss = null; G.bossSpawned = false; G.bossActive = false; G.bossWarned = true;
+  F.boss();
+  out.on = F.duel().on;
+  out.bossColors = (G.boss && G.boss.duel && G.boss.duel.colors) ? G.boss.duel.colors.length : 0;
+  const p = G.player; p.maxhp = 100000; p.hp = 100000; p.iv = 0;
+  if (G.boss) { G.boss.spd = 0; G.boss.hp = 1e9; }
+  const r = F.duelHitTest(300, 'red', 'none');
+  out.taken = r.taken; out.vulnT = r.vulnT;
+  G.ebullets.length = 0; G.hazards.length = 0; G.tells.length = 0;
+  F.duelSlowReset();
+  G.ebullets.push({ x: p.x + 90, y: p.y, vx: -300, vy: 0, r: 10, dmg: 10, life: 4, dcol: 'red' });
+  out.slow = F.duelSlowStep(0.016);
+  F.duelSlowReset();
+  out.err = F.lastError().err;
+  return out;
+});
+ok(BKOFF.on === false && BKOFF.bossColors === 0 && BKOFF.taken > 250 && BKOFF.vulnT === 0 && BKOFF.slow.cur === 1 && BKOFF.slow.n === 0 && BKOFF.err === '',
+  '第136轮 回退开关：?duel=0 → duelOn() = false（Boss 不挂标 / 红招照旧挨打不看破 / 不触发慢动作）', BKOFF);
+ok(pageBackErrs.length === 0, '第136轮 回退开关：?duel=0 页面零未捕获异常', pageBackErrs.slice(0, 2));
 
 console.log('\n== 对照组 · 不带 ?duel=1（旧节奏零影响）==');
 const page2 = await browser.newPage({ viewport: { width: 390, height: 844 } });
