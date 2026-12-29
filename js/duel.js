@@ -1,5 +1,5 @@
 /* =========================================================================
- * js/duel.js — 对决节奏「四色语法」数据层（P1 + P2 小怪红招 / 连段 / 名额 / 换牌 + P3 自动侧身 + P4 三轮导演 / 逐图调平 + 第134轮 大衍自动应对 + 第135轮 红闪蓝弹黑躲 / 慢动作反应窗）
+ * js/duel.js — 对决节奏「四色语法」数据层（P1 + P2 小怪红招 / 连段 / 名额 / 换牌 + P3 自动侧身 + P4 三轮导演 / 逐图调平 + 第134轮 大衍自动应对 + 第135轮 红闪蓝弹黑躲 / 慢动作反应窗 / 连按惩罚与武技硬挡）
  * -------------------------------------------------------------------------
  * 口径（2026-12-29 方案定稿）：
  *   敌人四色：白 = 普攻 / 蓝 = 重招（弹反）/ 红 = 必杀（只能闪·看破）/
@@ -7,6 +7,7 @@
  *   主角三键：点「护」= 弹蓝 / 闪身 = 看破红 / 长按「护」= 应急架势；
  *             白招由自动侧身处理；普攻、连段、绝技、服丹全自动。
  *   第135轮 135-B：红 / 蓝 / 黑「将要命中」前 lead 0.28s 触发慢动作（k=0.40 · 真实 ≤0.75s · 冷却 1.5s）。
+ *   第135轮 135-C：连按惩罚（0.40s 内再按「护」→ 点按窗口缩成 1/3）；黑光「特定武技可硬挡」（护体类功法在身 → 硬防不再清零煞气、破防 0.6 / 1.0s）。
  *
  * 本文件只做数据 + 纯函数：
  *   · 只读 window.BOSS_KITS / BOSS_KIT_MORE / BOSS_KIT_KIND /
@@ -28,7 +29,7 @@
 window.DUEL = (function () {
   'use strict';
 
-  const VERSION = 'duel-20261229H';
+  const VERSION = 'duel-20261229I';
 
   // —— 0. 四色语义（第135轮校正：红闪 · 蓝弹 · 黑躲）——
   // act: auto 自动处理 / tap 点按「护」 / dash 闪身
@@ -193,7 +194,15 @@ window.DUEL = (function () {
     // 招式「将要命中主角」前 lead 秒（游戏内）把全局流速压到 k；
     // 真实时间最多 maxReal 秒、冷却 cd 秒；同一发攻击实例只触发一次；
     // 只挂 rAF 主循环（tickFrame），__FR.tickFrames 不走它（测试口径零影响）。
-    slow: { lead: 0.28, k: 0.40, maxReal: 0.75, cd: 1.5 }
+    slow: { lead: 0.28, k: 0.40, maxReal: 0.75, cd: 1.5 },
+    // 第135轮 135-C：连按惩罚（影之刃零口径）——上一次按「护」后 gap 秒内再按，本次点按窗口缩成 windowMul（1/3）。
+    // 只作用于手动点按窗口（?duel=1）；按早了照样会掉进架势硬挡 / 失手，逼玩家看准了再按。
+    mash: { gap: 0.40, windowMul: 1 / 3 },
+    // 第135轮 135-C：黑光「特定武技可硬挡」——身上装着护体类功法（护体剑盾 / 不朽金云，取装备栏 p.skills 键名）时，
+    // 硬防黑光不再把煞气清零（只扣 shaPct），破防时长也大幅缩短（点按 0.6s / 长按 1.0s）。
+    // 没装武技就维持 135-A 的原判（清零 + 1.5 / 2.5s）；即便带武技，闪开仍是 0 代价的正解。
+    // （不把入门期的金光罩算进来：它几乎人人常驻，算进来「硬防代价极大」就成了摆设）
+    blackArts: { ids: ['hutijian', 'buxiu'], shaPct: 0.50, breakSec: 0.60, holdBreakSec: 1.00 }
   };
 
   // —— 7b. 小怪红招（P2；只作用于 TRASH_RED 名单里、带前摇的 10 个兵种）——
@@ -538,6 +547,12 @@ window.DUEL = (function () {
           _sl.maxReal > 0.1 && _sl.maxReal <= 1.5 && _sl.cd >= _sl.maxReal * 0.5 && _sl.cd <= 4)) {
       out.violations.push('slow');
     }
+    // 135-C：连按惩罚（0<windowMul<1、gap 合理）与黑光武技硬挡（武技表非空、破防必须比原判更短、扣煞 <100%）
+    const _ms2 = NUM.mash, _ba = NUM.blackArts;
+    if (!(_ms2 && _ms2.gap > 0.1 && _ms2.gap <= 1.0 && _ms2.windowMul > 0 && _ms2.windowMul < 1)) out.violations.push('mash');
+    if (!(_ba && Array.isArray(_ba.ids) && _ba.ids.length > 0 && _ba.shaPct >= 0 && _ba.shaPct < 1 &&
+          _ba.breakSec > 0 && _ba.breakSec < _mt.blackBreakSec &&
+          _ba.holdBreakSec > 0 && _ba.holdBreakSec < _mt.blackHoldBreakSec)) out.violations.push('blackArts');
     // 逐图调平倍率：三个键都必须落在 0.15–4（防手滑写出 0 / 负数 / NaN 让某轮永远打不死）
     for (const id in ROUND.tune) {
       const t = ROUND.tune[id] || {};

@@ -2761,6 +2761,12 @@
     }
     return null;
   }
+  // 第135轮 135-C：本次点按的有效窗口 = 载体窗口 × 连按惩罚系数（pr.winMul；没连按恒为 1）
+  function parryTapWin(c, pr) {
+    const base = (c && c.tap && c.tap.window) || (window.PARRY && window.PARRY.TAP && window.PARRY.TAP.window) || 0.25;
+    const wm = (pr && pr.winMul) || 1;
+    return base * wm;
+  }
   // ---------- 弹反命中的「爽感」（20261111E）----------
   // 数值全在 js/parry.js 的 JUICE；这里只负责把它落成顿帧 / 震动 / 音效 / 粒子 / 击退 / 破绽。
   function parryJ() {
@@ -3063,8 +3069,22 @@
     }
     const pr = G.parry; if (!pr) return;
     if (pr.state !== 'idle' || pr.cd > 0) return;
+    // 第135轮 135-C：连按惩罚（仅 ?duel=1）——上一次按「护」后 0.40s 内再按，本次点按窗口缩成 1/3
+    let _wm = 1;
+    if (duelOn()) {
+      const _ms = window.DUEL && window.DUEL.NUM && window.DUEL.NUM.mash;
+      if (_ms) {
+        const _last = G.parryLastPressT;
+        if (_last != null && (G.time - _last) < _ms.gap) _wm = _ms.windowMul || (1 / 3);
+        G.parryLastPressT = G.time;
+      }
+    }
+    pr.winMul = _wm;
     if (c.tap == null) { pr.state = 'hold'; pr.holdT = 0; pr.shaLow = false; }
-    else { pr.state = 'arming'; pr.pressT = G.time; }
+    else {
+      pr.state = 'arming'; pr.pressT = G.time;
+      if (_wm < 1 && G.player) spawnText(G.player.x, G.player.y - 30, '连按 · 窗口 1/3', '#ffb060', 13);
+    }
   }
   function parryRelease() {
     const pr = G.parry; if (!pr) return;
@@ -3097,7 +3117,7 @@
     // 爆炸无敌帧的授权额度也跟着时间走：它只负责「这一下给到多久」，真正免伤看 p.iv
     if (pr.ivGrant > 0) { pr.ivGrant -= dt; if (pr.ivGrant < 0) pr.ivGrant = 0; }
     if (pr.state === 'arming') {
-      if (c && c.tap && (G.time - pr.pressT) >= c.tap.window) { pr.state = 'hold'; pr.holdT = 0; pr.shaLow = false; }
+      if (c && c.tap && (G.time - pr.pressT) >= parryTapWin(c, pr)) { pr.state = 'hold'; pr.holdT = 0; pr.shaLow = false; }
     } else if (pr.state === 'hold') {
       pr.holdT += dt;
       const P = window.PARRY;
@@ -3921,7 +3941,7 @@
           // 载体若声明了 tap.cd（精钢环 0.35s / 狼首玉如意 3.5s），成功之后强制进入 CD：
           //   「一挡之后要缓」是这两件的代价，不然 CD 字段只是写在数据里好看。
           const c2 = parryCarrier();
-          const wt = (c2 && c2.tap && c2.tap.window) || window.PARRY.TAP.window;
+          const wt = parryTapWin(c2, G.parry);
           const gpr = G.parry;
           if (gpr) {
             if (_auto) { gpr.state = 'idle'; gpr.holdT = 0; gpr.cd = 0; gpr.shaLow = false; }   // 自动弹反：直接收招回 idle，不挂着 hold 继续烧煞气
@@ -3943,17 +3963,31 @@
       // 黑光：可以防，但代价是煞气清零 + 破防（完美格挡 1.5s / 长按护 2.5s）—— 正解仍是闪开
       if (_dcol === 'black' && _pr0) {
         const _c0 = parryCarrier();
-        const _win = (_c0 && _c0.tap && _c0.tap.window) || (window.PARRY && window.PARRY.TAP.window) || 0.25;
+        const _win = parryTapWin(_c0, _pr0);
         const _isTapIn = _pr0.state === 'arming' && _pr0.pressT != null && (G.time - _pr0.pressT) <= _win;
         const _isHold = _pr0.state === 'hold';
         if (_isTapIn || _isHold) {
-          if (G.sha) G.sha.v = 0;
-          const _bs = _isHold ? (MT.blackHoldBreakSec || 2.5) : (MT.blackBreakSec || 1.5);
+          // 第135轮 135-C：黑光「特定武技可硬挡」——身上装着护体类功法（DUEL.NUM.blackArts.ids）时，
+          // 硬防不再清空煞气（只扣 shaPct），破防时长也缩短；没装武技就维持清零 + 1.5 / 2.5s
+          const _BA = _N135.blackArts || null;
+          let _hasArt = false;
+          if (_BA && _BA.ids && _BA.ids.length) {
+            const _psk = (p && p.skills) || {};
+            for (const _aid of _BA.ids) if ((_psk[_aid] || 0) > 0) { _hasArt = true; break; }
+          }
+          if (G.sha) {
+            if (_hasArt) {
+              if (G.sha.need > 0) G.sha.v = Math.max(0, G.sha.v - G.sha.need * (_BA.shaPct != null ? _BA.shaPct : 0.5));
+            } else G.sha.v = 0;
+          }
+          const _bs = _hasArt
+            ? (_isHold ? (_BA.holdBreakSec || 1.0) : (_BA.breakSec || 0.6))
+            : (_isHold ? (MT.blackHoldBreakSec || 2.5) : (MT.blackBreakSec || 1.5));
           G.duelBreakT = Math.max(G.duelBreakT || 0, _bs);
           if (_pr0.state === 'arming') { _pr0.state = 'idle'; _pr0.autoTap = 0; _pr0.holdT = 0; }
           p.iv = 0.4; p.hurtFlash = 0.1;
           G.shake = Math.max(G.shake, 7); G.flash = Math.max(G.flash || 0, 0.3);
-          spawnText(p.x, p.y - p.r - 40, _isHold ? '破防 · 全力' : '硬防 · 杀气尽散', '#ff9a7a', 18, { punch: true, stroke: true });
+          spawnText(p.x, p.y - p.r - 40, _hasArt ? '武技 · 硬挡' : (_isHold ? '破防 · 全力' : '硬防 · 杀气尽散'), _hasArt ? '#ffd27a' : '#ff9a7a', 18, { punch: true, stroke: true });
           spawnText(p.x, p.y - p.r - 12, '破防 ' + _bs.toFixed(1) + ' 秒', '#c79bff', 14);
           return;
         }
@@ -13257,8 +13291,9 @@
     // 弹反：状态机 + 连反链（chain/chainT）+ 破绽易伤（vulnE/vulnT）+ 爆炸无敌帧（ivGrant）+ 最近一次成功的记录（QA 探针用）
     G.parry = {
       state: 'idle', pressT: 0, holdT: 0, cd: 0, shaLow: false,
-      chain: 0, chainT: 0, vulnE: null, vulnT: 0, ivGrant: 0, last: null, autoTap: 0
+      chain: 0, chainT: 0, vulnE: null, vulnT: 0, ivGrant: 0, last: null, autoTap: 0, winMul: 1
     };
+    G.parryLastPressT = null;   // 第135轮 135-C：上一次按「护」的时刻（连按惩罚）
     G.duelBreakT = 0; G.duelStunT = 0;   // 第135轮：破防 / 失手硬直
     G.duelSlow = { hold: 0, cd: 0, col: '', k: null, n: 0 };   // 第135轮 135-B：慢动作反应窗（每图复位）
     _duelSlowUiOn = false; _duelSlowUiCol = '';
@@ -19845,6 +19880,16 @@
     etchState() { return (G.etch || []).map(x => ({ id: x.e && x.e._id, t: +x.t.toFixed(2), dmg: x.dmg })); },
     // 弹反系统探针（verify-parry 用）
     parryState() { return G.parry ? Object.assign({}, G.parry) : null; },
+    // 第135轮 135-C：点按窗口探针（连按惩罚：winMul < 1 = 本次缩窗；last = 上一次按「护」时刻）
+    parryWin() {
+      const c = parryCarrier(), pr = G.parry;
+      const base = (c && c.tap && c.tap.window) || (window.PARRY && window.PARRY.TAP && window.PARRY.TAP.window) || 0.25;
+      return {
+        base: +base.toFixed(3), winMul: +((pr && pr.winMul) || 1).toFixed(3), win: +parryTapWin(c, pr).toFixed(3),
+        state: pr ? pr.state : '', last: (G.parryLastPressT == null ? null : +G.parryLastPressT.toFixed(3)),
+        t: +(G.time || 0).toFixed(3)
+      };
+    },
     parryCarrier() { const c = parryCarrier(); return c ? { id: c.itemId, name: c.name, req: c.req, enabled: c.enabled, tier: c.tier } : null; },
     parryEquip(id) { save.equip = save.equip || {}; save.equip.guard = id || null; return save.equip.guard; },
     // 护体法宝探针（verify-guard-gear 用）：包里有什么、槽里是什么、载体认不认得出
@@ -19939,8 +19984,8 @@
       const p = G.player; if (!p) return null;
       const pr = G.parry;
       if (!keepBreak) { G.duelBreakT = 0; G.duelStunT = 0; }
-      if (mode === 'tap') { pr.state = 'arming'; pr.pressT = G.time; pr.cd = 0; p.iv = 0; }
-      else if (mode === 'hold') { pr.state = 'hold'; pr.holdT = 0; pr.shaLow = false; pr.cd = 0; p.iv = 0; }
+      if (mode === 'tap') { pr.state = 'arming'; pr.pressT = G.time; pr.cd = 0; p.iv = 0; pr.winMul = 1; }
+      else if (mode === 'hold') { pr.state = 'hold'; pr.holdT = 0; pr.shaLow = false; pr.cd = 0; p.iv = 0; pr.winMul = 1; }
       else if (mode === 'dodge') { pr.state = 'idle'; p.iv = 0.30; G.dashAt = G.time; G.dashCd = 2.5; }
       else if (mode === 'dodgeEarly') { pr.state = 'idle'; p.iv = 0; G.dashAt = G.time - 0.45; G.dashCd = 2.0; }
       else { pr.state = 'idle'; p.iv = 0; }

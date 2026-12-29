@@ -1,4 +1,4 @@
-// 对决节奏回归闸门（第129轮 P1 + 第130轮 P2 小怪红招 + 第131轮 P2余下/P3 + 第132轮 P4 三轮导演 + 第133轮 P4 收尾 + 第134轮 大衍自动应对 + 第135轮 红闪蓝弹黑躲校正 · ?duel=1 灰度）
+// 对决节奏回归闸门（第129轮 P1 + 第130轮 P2 小怪红招 + 第131轮 P2余下/P3 + 第132轮 P4 三轮导演 + 第133轮 P4 收尾 + 第134轮 大衍自动应对 + 第135轮 红闪蓝弹黑躲 / 慢动作反应窗 / 连按惩罚与武技硬挡 · ?duel=1 灰度）
 //
 // 验的东西（与 js/duel.js 数据层配套的 runtime 接线）：
 //   招生：Boss / 精英 / 同场强敌生成时挂上四色标记（b.duel.colors 与 kit.skills 同下标）；红牌小怪挂 e.duelRed
@@ -31,6 +31,9 @@
 //   第135轮 135-B（命中前慢动作反应窗）：红 / 蓝 / 黑招式「将要命中主角」前 lead 0.28s（游戏内）→ 全局流速 k=0.40；
 //       真实最多 0.75s、冷却 1.5s、同一发攻击实例只触发一次（_slowDone）；挂机 / 联机 / 非战斗态 / 白招不触发；
 //       只挂 rAF tickFrame（__FR.tickFrames 不受影响）；#duelSlow 暗角 + 下沿提示条（红 · 只能闪 / 蓝 · 弹反 / 黑 · 全力 · 闪）
+//   第135轮 135-C（调平）：连按惩罚（上一次按「护」后 0.40s 内再按 → 本次点按窗口缩成 1/3，按早即掉进架势硬挡 / 失手）；
+//       黑光「特定武技可硬挡」（装着护体剑盾 / 不朽金云 → 硬防不再清零煞气，只扣 50%，破防 0.6s / 1.0s；入门金光罩不算）；
+//       22 图三轮时长复核仍落在 133 轮目标带（无额外调平改动）；挂机 ×1/5 复核不变
 //   守门：不带 ?duel=1 时全部关掉，旧节奏与在册 44 闸零影响（对照组实机验证）
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -127,8 +130,8 @@ ok(/duelRedBlocked\(\)/.test(sbFn) && /duelRedBlocked\(\)/.test(suFn) && /if \(_
 ok(/bb\.dcol === 'red' \|\| bb\.dcol === 'black'/.test(game) && /if \(e\.duelRed && e\.redPhase === 'wind'\) \{/.test(game),
   'P2：红招弹体呼吸红晕 + 红牌小怪读条脚下红环');
 const duelSrc = fs.readFileSync(join(root, 'js/duel.js'), 'utf8');
-ok(/const VERSION = 'duel-20261229H';/.test(duelSrc) && /const TRASH = \{/.test(duelSrc) && /const AUTO = \{/.test(duelSrc) && /const ROUND = \{/.test(duelSrc) && /phase2Marks: phase2Marks/.test(duelSrc),
-  'js/duel.js：VERSION = duel-20261229H，含 TRASH 小怪红招 / AUTO 自动侧身 / ROUND 三轮导演 / phase2Marks 换牌参数');
+ok(/const VERSION = 'duel-20261229I';/.test(duelSrc) && /const TRASH = \{/.test(duelSrc) && /const AUTO = \{/.test(duelSrc) && /const ROUND = \{/.test(duelSrc) && /phase2Marks: phase2Marks/.test(duelSrc),
+  'js/duel.js：VERSION = duel-20261229I，含 TRASH 小怪红招 / AUTO 自动侧身 / ROUND 三轮导演 / phase2Marks 换牌参数');
 ok(/counter: \{[\s\S]*?riposteAtkMul: 3\.0[\s\S]*?counterMul: 1\.5[\s\S]*?mistime: \{[\s\S]*?dmgMul: 2\.0,[\s\S]*?capPct: 0\.75,[\s\S]*?shaPct: 0\.30,[\s\S]*?stun: 0\.70,/.test(duelSrc) &&
    /out\.violations\.push\('counter:red'\)/.test(duelSrc) && /out\.violations\.push\('counter:blue'\)/.test(duelSrc) && /out\.violations\.push\('mistime'\)/.test(duelSrc),
   '第135轮：DUEL.NUM.counter（红看破 / 蓝弹反 高风险高收益）+ NUM.mistime（×2.0 封顶 75% / 煞气 -30% / 硬直 0.70）+ audit 校验');
@@ -200,6 +203,18 @@ ok(/slow\(\) \{ if \(gate\('slow', 90\)\) \{ tone\(78, 0\.42, 'sine', 0\.11, 46\
   '第135轮 135-B：低频闷响 Sfx.slow()（与 warn 高频分开）');
 ok(/G\.duelSlow = \{ hold: 0, cd: 0, col: '', k: null, n: 0 \};/.test(game) && /duelSlowReset\(\) \{/.test(game) && /duelSlowForce\(k, sec\) \{/.test(game) && /duelSlowStep\(rawDt\) \{/.test(game),
   '第135轮 135-B：resetRun 复位 G.duelSlow；探针 duelSlow / duelSlowStep / duelSlowForce / duelSlowReset');
+// —— 第135轮 135-C：连按惩罚（0.40s 内再按 → 窗口 1/3）+ 黑光「特定武技可硬挡」——
+ok(/mash: \{ gap: 0\.40, windowMul: 1 \/ 3 \}/.test(duelSrc) && /blackArts: \{ ids: \['hutijian', 'buxiu'\], shaPct: 0\.50, breakSec: 0\.60, holdBreakSec: 1\.00 \}/.test(duelSrc) &&
+   /out\.violations\.push\('mash'\)/.test(duelSrc) && /out\.violations\.push\('blackArts'\)/.test(duelSrc),
+  '第135轮 135-C：DUEL.NUM.mash（gap 0.40 / windowMul 1/3）+ NUM.blackArts（护体剑盾 / 不朽金云 · 扣煞 50% · 破防 0.6/1.0s）+ audit 校验');
+ok(/function parryTapWin\(c, pr\)/.test(game) && /const _last = G\.parryLastPressT;/.test(game) && /if \(_last != null && \(G\.time - _last\) < _ms\.gap\) _wm = _ms\.windowMul \|\| \(1 \/ 3\);/.test(game) &&
+   /pr\.winMul = _wm;/.test(game) && /连按 · 窗口 1\/3/.test(game) && /G\.parryLastPressT = null;/.test(game) && /winMul: 1/.test(game),
+  '第135轮 135-C：parryPress 记上一次按「护」时刻（parryLastPressT）→ 0.40s 内再按缩窗 1/3 + 飘字「连按 · 窗口 1/3」；resetRun 复位');
+ok(/\(G\.time - pr\.pressT\) >= parryTapWin\(c, pr\)/.test(game) && /const wt = parryTapWin\(c2, G\.parry\);/.test(game) && /const _win = parryTapWin\(_c0, _pr0\);/.test(game),
+  '第135轮 135-C：点按窗口统一走 parryTapWin（状态机 arming→hold / 弹反收招 holdT / 黑光硬防窗口三处）');
+ok(/const _BA = _N135\.blackArts \|\| null;/.test(game) && /for \(const _aid of _BA\.ids\) if \(\(_psk\[_aid\] \|\| 0\) > 0\) \{ _hasArt = true; break; \}/.test(game) &&
+   /G\.sha\.v = Math\.max\(0, G\.sha\.v - G\.sha\.need \* \(_BA\.shaPct != null \? _BA\.shaPct : 0\.5\)\);/.test(game) && /武技 · 硬挡/.test(game),
+  '第135轮 135-C：黑光硬防读 blackArts —— 身上装着护体武技（p.skills）→ 煞气只扣 50% + 破防 0.6 / 1.0s + 飘字「武技 · 硬挡」');
 
 console.log('\n== 真实页面 · ?duel=1 ==');
 const browser = await chromium.launch({ channel: 'chrome' });
@@ -317,6 +332,7 @@ const B = await page.evaluate(() => {
     const p = G.player, b = G.boss;
     p.hp = p.maxhp = 100000; p.iv = 0;
     G.parry.state = 'idle'; G.parry.cd = 0; G.parry.chain = 0; G.parry.chainT = 0; G.parry.vulnT = 0; G.parry.vulnE = null; G.parry.holdT = 0;
+    G.parry.winMul = 1; G.parryLastPressT = null;   // 第135轮 135-C：连按窗口 / 上一次按「护」时刻
     G.hitStop = 0; G.duelBreakT = 0; G.duelStunT = 0; G.dashCd = 0; G.dashAt = -99; G.edgeT = 0; G.texts.length = 0;
     if (G.sha) G.sha.v = shaNeed;
     if (b) { b.ward = b.wardMax; b.stunT = 0; b.hp = 1e9; }
@@ -331,6 +347,14 @@ const B = await page.evaluate(() => {
   setup(); reset(); out.blackTap = F.duelHitTest(300, 'black', 'tap');
   setup(); reset(); out.blackDodge = F.duelHitTest(300, 'black', 'dodge');
   setup(); reset(); out.blackNone = F.duelHitTest(300, 'black', 'none');
+  // 第135轮 135-C：黑光「特定武技可硬挡」（护体剑盾 / 不朽金云在身；入门金光罩不算）
+  setup(); reset(); G.player.skills = { hutijian: 3 };
+  out.blackArtTap = F.duelHitTest(300, 'black', 'tap');
+  setup(); reset(); G.player.skills = { buxiu: 2 };
+  out.blackArtHold = F.duelHitTest(300, 'black', 'hold');
+  setup(); reset(); G.player.skills = { orb: 4, sword: 2 };
+  out.blackOrb = F.duelHitTest(300, 'black', 'tap');
+  setup(); reset();
   setup(); reset(); out.blueTap = F.duelHitTest(300, 'blue', 'tap');
   setup(); reset(); out.blueHold = F.duelHitTest(300, 'blue', 'hold');
   setup(); reset(); out.blueDodge = F.duelHitTest(300, 'blue', 'dodge');
@@ -391,6 +415,15 @@ ok(B.blackDodge.taken === 0 && B.blackDodge.vulnT === 0 && B.blackDodge.sha === 
   '第135轮 黑招闪身（唯一正解）：纯免伤 · 无看破 / 无削罩 / 无回煞 / 无反击', B.blackDodge);
 ok(B.blackNone.taken > 250 && B.blackNone.breakT === 0 && !/硬防|破防/.test(B.blackNone.texts),
   '第135轮 黑招漏按吃原伤（不触发破防）', B.blackNone);
+ok(B.blackArtTap.taken === 0 && near(B.blackArtTap.sha, -0.5 * B.shaNeed, 0.8) && near(B.blackArtTap.breakT, 0.6, 0.02) &&
+   /武技 · 硬挡/.test(B.blackArtTap.texts) && /破防 0\.6 秒/.test(B.blackArtTap.texts) && !/杀气尽散/.test(B.blackArtTap.texts),
+  '第135轮 135-C 黑招 + 护体剑盾：点按硬挡 → 煞气只扣 50% + 破防 0.6s + 「武技 · 硬挡」', B.blackArtTap);
+ok(B.blackArtHold.taken === 0 && near(B.blackArtHold.sha, -0.5 * B.shaNeed, 0.8) && near(B.blackArtHold.breakT, 1.0, 0.02) &&
+   /武技 · 硬挡/.test(B.blackArtHold.texts) && /破防 1\.0 秒/.test(B.blackArtHold.texts),
+  '第135轮 135-C 黑招 + 不朽金云：长按硬挡 → 煞气只扣 50% + 破防 1.0s', B.blackArtHold);
+ok(B.blackOrb.taken === 0 && near(B.blackOrb.sha, -B.shaNeed, 0.6) && near(B.blackOrb.breakT, 1.5, 0.02) &&
+   /硬防 · 杀气尽散/.test(B.blackOrb.texts) && !/武技 · 硬挡/.test(B.blackOrb.texts),
+  '第135轮 135-C：入门金光罩不算「特定武技」→ 仍走原判（煞气清零 + 破防 1.5s）', B.blackOrb);
 ok(B.blueTap.parried === 1 && B.blueTap.taken < 5 && near(B.blueTap.vulnT, 3.8, 0.01) && near(B.blueTap.ward, B.wardMax * 0.72, 0.6) &&
    near(B.blueTap.edge, 2.0, 0.02) && /削罩 -28%/.test(B.blueTap.texts) && /反击 /.test(B.blueTap.texts) && /反震 /.test(B.blueTap.texts),
   '第135轮 蓝招弹反（主解）：反震 ×1.5 + 破绽 3.8s + 削罩 28% + 鬼步反击 + 锋芒 2.0s', B.blueTap);
@@ -580,8 +613,8 @@ const T = await page.evaluate(() => {
   return out;
 });
 
-ok(T.cfg && T.cfg.version === 'duel-20261229H' && T.cfg.tele >= 0.8 && T.cfg.teleMin >= 0.8 && T.cfg.pct.cast > 0.2 && T.cfg.gap.min >= 3,
-  'P2：DUEL.TRASH 参数就位（duel-20261229H / 读条 0.86s / 红伤 26–30% / 全局间隔 3.2–5.0s）', T.cfg);
+ok(T.cfg && T.cfg.version === 'duel-20261229I' && T.cfg.tele >= 0.8 && T.cfg.teleMin >= 0.8 && T.cfg.pct.cast > 0.2 && T.cfg.gap.min >= 3,
+  'P2：DUEL.TRASH 参数就位（duel-20261229I / 读条 0.86s / 红伤 26–30% / 全局间隔 3.2–5.0s）', T.cfg);
 ok(T.cast.mark.has && T.cast.mark.kind === 'cast' && T.cast.mark.redT >= 4 && T.cast.mark.redT <= 9,
   'P2 招生：cast 红牌小怪（kui2 灵光炮）出生即带红牌 + 首招延迟 4.5–8.5s', T.cast.mark);
 ok(T.cast.wind.phase === 'wind' && near(T.cast.wind.wind, 0.86, 0.03) && T.cast.wind.tellN === 1 && T.cast.wind.col === 'red' &&
@@ -807,8 +840,8 @@ const M = await page.evaluate(() => {
   return out;
 });
 
-ok(M.cfg.v === 'duel-20261229H' && M.cfg.auto && M.cfg.auto.dist >= 46 && M.cfg.auto.dist <= 60 && M.cfg.auto.cd >= 1.3 && M.cfg.slots.squad === 3 && M.cfg.slots.withElite === 2 && M.cfg.hoverR >= 170,
-  'P2 余下 / P3 参数就位（duel-20261229H：侧身 52px / CD 1.4s / 名额 3–2 / 外圈 180px）', M.cfg);
+ok(M.cfg.v === 'duel-20261229I' && M.cfg.auto && M.cfg.auto.dist >= 46 && M.cfg.auto.dist <= 60 && M.cfg.auto.cd >= 1.3 && M.cfg.slots.squad === 3 && M.cfg.slots.withElite === 2 && M.cfg.hoverR >= 170,
+  'P2 余下 / P3 参数就位（duel-20261229I：侧身 52px / CD 1.4s / 名额 3–2 / 外圈 180px）', M.cfg);
 ok(M.combo && M.combo.p1 && M.combo.p1.n === M.combo.want1 && M.combo.p1.col === 'white',
   '连段模板：第一段是 lead 白招（按前摇起手）', M.combo && M.combo.p1);
 ok(M.combo && M.combo.mid.i === 1 && M.combo.mid.pending === null && M.combo.mid.t > 0.1 && M.combo.mid.t <= 0.5,
@@ -1148,6 +1181,7 @@ const R6 = await page6.evaluate(() => {
     const p = G.player, b = G.boss;
     p.iv = 0; p.hp = 50000; p.maxhp = 100000;
     G.parry.state = 'idle'; G.parry.cd = 0; G.parry.chain = 0; G.parry.chainT = 0; G.parry.vulnT = 0; G.parry.vulnE = null; G.parry.holdT = 0; G.parry.autoTap = 0;
+    G.parry.winMul = 1; G.parryLastPressT = null;
     G.dashCd = 0; G.dashAt = -99; G.edgeT = 0; G.hitStop = 0; G.texts.length = 0; G.tells.length = 0; G.flash = 0; G.shake = 0;
     if (G.sha) G.sha.v = 0;
     if (b) { b.ward = b.wardMax; b.stunT = 0; b.hp = b.maxhp; b.phaseT = 0; b.plan = null; b.planTicks = null; }   // 去掉 Boss 战法带来的额外乘区，只量弹反本身
@@ -1393,6 +1427,117 @@ ok(R7.force.cur === 0.25 && R7.force.ui === true && R7.force.hint === '红 · �
   '第135轮 135-B 强设 0.25×/0.5s：cur 0.25 · 提示亮；__FR.tickFrames(10×0.05) 仍推进 0.5s（不走慢动作）；复位归零', { force: R7.force, step: R7.forceStep, tfDelta: R7.tfDelta, reset: R7.afterReset });
 ok(page7Errs.length === 0 && R7.err === '' && R7.state === 'play', '?duel=1 第 7 页（慢动作反应窗）零未捕获异常', { page7Errs: page7Errs.slice(0, 2), err: R7.err, state: R7.state });
 
+console.log('\n== 第135轮 135-C 连按惩罚（0.40s 内再按「护」→ 点按窗口 1/3）+ 调平复核 ==');
+const page8 = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const page8Errs = [];
+page8.on('pageerror', e => page8Errs.push(String(e)));
+await page8.goto('file://' + join(root, 'index.html') + '?test=1&duel=1&duelgate=8');
+await page8.waitForFunction(() => !!window.__FR && !!window.DUEL, null, { timeout: 15000 });
+const R8 = await page8.evaluate(() => {
+  const F = window.__FR, G = F.G, out = {};
+  out.cfg = Object.assign({}, window.DUEL.NUM.mash);
+  const BA = window.DUEL.NUM.blackArts;
+  out.arts = BA ? { ids: BA.ids.slice(), shaPct: BA.shaPct, breakSec: BA.breakSec, holdBreakSec: BA.holdBreakSec } : null;
+  out.paceTune = Object.keys(window.DUEL.ROUND.tune || {}).length;
+  F.clearProgress(); F.setLevel(40); F.unlockAll(); F.muteStory(true); F.setGod(false);
+  if (F.setWeather) F.setWeather(null);
+  F.enterMap('mishi', 'easy');
+  for (let i = 0; i < 40 && G.state === 'dialog'; i++) F.skipStory();
+  if (F.setWeather) F.setWeather(null);
+  if (F.setSpawn) F.setSpawn(false);
+  G.enemies.length = 0; G.ebullets.length = 0; G.hazards.length = 0; G.tells.length = 0; G.zones.length = 0;
+  G.boss = null; G.bossSpawned = false; G.bossActive = false; G.bossWarned = true;
+  F.boss();
+  const p = G.player; p.maxhp = 100000; p.hp = 100000; p.iv = 0;
+  p.next = 1e12; p.xp = 0;   // 冻经验：防顿悟弹窗把 G.state 打成 levelup（tickFrames 只推 play）
+  if (G.boss) { G.boss.spd = 0; G.boss.hp = 1e9; }
+  out.state = G.state;
+  const pr = G.parry;
+  const rset = () => {
+    pr.state = 'idle'; pr.cd = 0; pr.pressT = 0; pr.holdT = 0; pr.shaLow = false; pr.autoTap = 0; pr.winMul = 1;
+    pr.chain = 0; pr.chainT = 0; pr.vulnT = 0; pr.vulnE = null;
+    G.parryLastPressT = null; G.time = 10; G.texts.length = 0; G.duelStunT = 0; G.duelBreakT = 0; p.iv = 0.01;
+    p.hp = p.maxhp = 100000;
+    if (G.sha) { G.sha.v = (G.sha.need || 120); G.sha.pending = 0; G.sha.cool = 9999; }   // 压住煞气顿悟（tickFrames 里不让弹选卡打断）
+  };
+  out.base = F.parryWin().base;
+
+  // 1) 首次按：满窗、无飘字
+  rset();
+  F.parryPress();
+  out.first = F.parryWin(); out.firstTexts = G.texts.map(t => t.text || '').join('|');
+  F.parryRelease();
+
+  // 2) 0.20s 内再按：缩成 1/3 + 飘字
+  G.time += 0.20;
+  F.parryPress();
+  out.second = F.parryWin(); out.secondTexts = G.texts.map(t => t.text || '').join('|');
+
+  // 3) 缩窗后推 0.10s（> 1/3 窗、< 满窗）→ 已转 hold（掉进架势）
+  const w3 = F.parryWin();
+  F.tickFrames(2, 0.05);
+  out.shrunk = { before: w3, after: F.parryWin() };
+
+  // 4) 对照：隔 0.50s 再按恢复满窗；0.10s 后仍 arming
+  rset(); F.parryPress(); F.parryRelease(); G.time += 0.50; F.parryPress();
+  const w4 = F.parryWin();
+  F.tickFrames(2, 0.05);
+  out.fresh = { before: w4, after: F.parryWin() };
+
+  // 5) 连按 3 次（每 0.10s）：1 → 1/3 → 1/3
+  rset();
+  out.seq = [];
+  for (let i = 0; i < 3; i++) { F.parryPress(); out.seq.push(F.parryWin().winMul); F.parryRelease(); G.time += 0.10; }
+
+  // 6) 连按缩窗后 0.10s 撞上蓝招（正常 0.28s 窗本该弹反）→ 已成 hold = 架势硬挡（拿不到弹反收益）
+  rset();
+  F.parryPress(); F.parryRelease(); G.time += 0.20; F.parryPress();
+  F.tickFrames(2, 0.05);
+  const rM = F.duelHitTest(300, 'blue', 'hold');
+  out.mashBlue = { st: F.parryWin().state, taken: rM.taken, parried: rM.parried, stun: rM.stunT, sha: rM.sha, texts: rM.texts };
+
+  // 7) 对照：不连按、0.10s 后被蓝打中 → 正常弹反（破绽 + 削罩 + 反击）
+  rset();
+  F.parryPress();
+  const rN = F.duelHitTest(300, 'blue', 'tap');
+  out.freshBlue = { win: F.parryWin().win, taken: rN.taken, parried: rN.parried, texts: rN.texts };
+
+  // 8) 复位：重进地图（resetRun）清掉上一次按「护」时刻与 winMul
+  F.parryPress();
+  out.lastSet = F.parryWin().last != null;
+  F.parryRelease();
+  F.enterMap('mishi', 'easy');
+  out.afterReset = { last: G.parryLastPressT == null ? null : G.parryLastPressT, winMul: G.parry ? G.parry.winMul : null };
+
+  out.err = F.lastError().err;
+  return out;
+});
+ok(R8.cfg && R8.cfg.gap === 0.40 && near(R8.cfg.windowMul, 1 / 3, 0.001),
+  '第135轮 135-C：DUEL.NUM.mash = gap 0.40s / windowMul 1/3', R8.cfg);
+ok(R8.arts && R8.arts.ids.join(',') === 'hutijian,buxiu' && R8.arts.shaPct === 0.5 && R8.arts.breakSec === 0.6 && R8.arts.holdBreakSec === 1.0,
+  '第135轮 135-C：DUEL.NUM.blackArts = 护体剑盾 / 不朽金云 · 煞气 -50% · 破防 0.6 / 1.0s', R8.arts);
+ok(R8.paceTune === 22, '第135轮 135-C：22 图三轮调平表在全（本轮复核后未改倍率）', R8.paceTune);
+ok(R8.first.winMul === 1 && R8.first.win === R8.base && R8.first.state === 'arming' && R8.firstTexts === '',
+  '第135轮 135-C 首次按「护」：满窗（= 载体窗口）· 无连按飘字', R8.first);
+ok(near(R8.second.winMul, 1 / 3, 0.002) && near(R8.second.win, R8.base / 3, 0.003) && R8.second.state === 'arming' &&
+   /连按 · 窗口 1\/3/.test(R8.secondTexts),
+  '第135轮 135-C 0.20s 内再按：窗口缩成 1/3 + 飘字「连按 · 窗口 1/3」', R8.second);
+ok(R8.shrunk.before.state === 'arming' && R8.shrunk.after.state === 'hold' && near(R8.shrunk.after.t - R8.shrunk.before.t, 0.10, 0.011),
+  '第135轮 135-C 缩窗生效：再推 0.10s（> 1/3 窗、< 满窗）arming 已转 hold', R8.shrunk);
+ok(R8.fresh.before.winMul === 1 && R8.fresh.before.win === R8.base && R8.fresh.after.state === 'arming',
+  '第135轮 135-C 对照：隔 0.50s 再按恢复满窗，0.10s 后仍 arming', R8.fresh);
+ok(R8.seq.length === 3 && R8.seq[0] === 1 && near(R8.seq[1], 1 / 3, 0.002) && near(R8.seq[2], 1 / 3, 0.002),
+  '第135轮 135-C 连按 3 次（每 0.10s）：窗口 1 → 1/3 → 1/3', R8.seq);
+ok(R8.mashBlue.taken === 0 && R8.mashBlue.parried === 0 && near(R8.mashBlue.stun, 0.30, 0.01) &&
+   /硬挡 · 煞气 -35%/.test(R8.mashBlue.texts) && !/反击 /.test(R8.mashBlue.texts) && R8.mashBlue.st === 'hold',
+  '第135轮 135-C 连按后撞上蓝招：掉进架势硬挡（免伤 · 煞气 -35% · 硬直 0.30s），拿不到弹反收益', R8.mashBlue);
+ok(R8.freshBlue.taken === 0 && R8.freshBlue.parried === 1 && /反击 /.test(R8.freshBlue.texts) && /破绽/.test(R8.freshBlue.texts),
+  '第135轮 135-C 对照：不连按、同是 0.10s 后被蓝打中 → 正常弹反（破绽 + 反击）', R8.freshBlue);
+ok(R8.lastSet === true && R8.afterReset.last === null && R8.afterReset.winMul === 1,
+  '第135轮 135-C 复位：resetRun 清 parryLastPressT 与 winMul', R8.afterReset);
+ok(page8Errs.length === 0 && R8.err === '' && R8.state === 'play',
+  '?duel=1 第 8 页（连按惩罚）零未捕获异常', { page8Errs: page8Errs.slice(0, 2), err: R8.err });
+
 console.log('\n== 对照组 · 不带 ?duel=1（旧节奏零影响）==');
 const page2 = await browser.newPage({ viewport: { width: 390, height: 844 } });
 const page2Errs = [];
@@ -1544,6 +1689,33 @@ const C5 = await page2.evaluate(() => {
 });
 ok(C5.on === false && C5.slow.cur === 1 && C5.slow.k === null && C5.slow.n === 0 && C5.slow.ui === false && C5.err === '',
   '对照组 第135轮 135-B：无 ?duel=1 不启用慢动作（k null · cur 1 · 提示层不亮）', C5);
+
+// 对照组 第135轮 135-C：无 ?duel=1 —— 连按不缩窗；装着护体武技也不触发黑光硬防（旧节奏零影响）
+const C6 = await page2.evaluate(() => {
+  const F = window.__FR, G = F.G, out = {};
+  const pr = G.parry, p = G.player;
+  pr.state = 'idle'; pr.cd = 0; pr.pressT = 0; pr.holdT = 0; pr.winMul = 1; G.parryLastPressT = null;
+  pr.chain = 0; pr.chainT = 0; pr.vulnT = 0; pr.vulnE = null;
+  G.time = 10; G.texts.length = 0; G.duelStunT = 0; G.duelBreakT = 0; p.iv = 0.01; p.hp = p.maxhp = 100000;
+  if (G.sha) G.sha.v = G.sha.need;
+  out.base = F.parryWin().base;
+  F.parryPress(); out.first = F.parryWin(); F.parryRelease();
+  G.time += 0.2; F.parryPress(); out.second = F.parryWin();
+  out.texts = G.texts.map(t => t.text || '').join('|');
+  F.parryRelease();
+  p.skills = { hutijian: 3 };
+  pr.state = 'idle'; pr.cd = 0; pr.winMul = 1; pr.holdT = 0; G.texts.length = 0; G.duelBreakT = 0; G.duelStunT = 0;
+  const r = F.duelHitTest(300, 'black', 'hold');
+  out.black = { taken: r.taken, breakT: r.breakT, sha: r.sha, texts: r.texts };
+  p.skills = {};
+  out.err = F.lastError().err;
+  return out;
+});
+ok(C6.base > 0 && C6.first.winMul === 1 && C6.second.winMul === 1 && near(C6.second.win, C6.base, 0.001) && !/连按/.test(C6.texts),
+  '对照组 第135轮 135-C：无 ?duel=1 连按不缩窗（0.20s 内再按仍满窗 · 无飘字）', { base: C6.base, first: C6.first, second: C6.second, texts: C6.texts });
+ok(C6.black.taken > 0 && C6.black.breakT === 0 && !/破防|武技/.test(C6.black.texts),
+  '对照组 第135轮 135-C：无 ?duel=1 不触发黑光硬防 / 武技硬挡（仍走旧弹反口径，无破防）', C6.black);
+ok(C6.err === '', '对照组 第135轮 135-C 页面零异常', C6.err);
 
 
 await browser.close();
