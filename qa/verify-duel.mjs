@@ -28,6 +28,9 @@
 //   第135轮（按影之刃零校正 · 高风险高收益，?duel=1）：红闪看破 / 蓝弹反 / 黑闪躲，三者失手代价拉大——
 //       看破 / 弹反的成功收益与挂机折算全读 DUEL.NUM.counter（红 dodge / 蓝 parry）；挂机红看破 ×1/5 仍不鬼步不反击、蓝自动弹反 ×1/5；
 //       黑自动闪身 = 纯免伤 0 收益；失手 ×2.0 封顶 75% 气血 + 煞气 -30% + 硬直 0.70s；破防受击 ×1.8 / 禁弹反 / 禁看破
+//   第135轮 135-B（命中前慢动作反应窗）：红 / 蓝 / 黑招式「将要命中主角」前 lead 0.28s（游戏内）→ 全局流速 k=0.40；
+//       真实最多 0.75s、冷却 1.5s、同一发攻击实例只触发一次（_slowDone）；挂机 / 联机 / 非战斗态 / 白招不触发；
+//       只挂 rAF tickFrame（__FR.tickFrames 不受影响）；#duelSlow 暗角 + 下沿提示条（红 · 只能闪 / 蓝 · 弹反 / 黑 · 全力 · 闪）
 //   守门：不带 ?duel=1 时全部关掉，旧节奏与在册 44 闸零影响（对照组实机验证）
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -124,8 +127,8 @@ ok(/duelRedBlocked\(\)/.test(sbFn) && /duelRedBlocked\(\)/.test(suFn) && /if \(_
 ok(/bb\.dcol === 'red' \|\| bb\.dcol === 'black'/.test(game) && /if \(e\.duelRed && e\.redPhase === 'wind'\) \{/.test(game),
   'P2：红招弹体呼吸红晕 + 红牌小怪读条脚下红环');
 const duelSrc = fs.readFileSync(join(root, 'js/duel.js'), 'utf8');
-ok(/const VERSION = 'duel-20261229G';/.test(duelSrc) && /const TRASH = \{/.test(duelSrc) && /const AUTO = \{/.test(duelSrc) && /const ROUND = \{/.test(duelSrc) && /phase2Marks: phase2Marks/.test(duelSrc),
-  'js/duel.js：VERSION = duel-20261229G，含 TRASH 小怪红招 / AUTO 自动侧身 / ROUND 三轮导演 / phase2Marks 换牌参数');
+ok(/const VERSION = 'duel-20261229H';/.test(duelSrc) && /const TRASH = \{/.test(duelSrc) && /const AUTO = \{/.test(duelSrc) && /const ROUND = \{/.test(duelSrc) && /phase2Marks: phase2Marks/.test(duelSrc),
+  'js/duel.js：VERSION = duel-20261229H，含 TRASH 小怪红招 / AUTO 自动侧身 / ROUND 三轮导演 / phase2Marks 换牌参数');
 ok(/counter: \{[\s\S]*?riposteAtkMul: 3\.0[\s\S]*?counterMul: 1\.5[\s\S]*?mistime: \{[\s\S]*?dmgMul: 2\.0,[\s\S]*?capPct: 0\.75,[\s\S]*?shaPct: 0\.30,[\s\S]*?stun: 0\.70,/.test(duelSrc) &&
    /out\.violations\.push\('counter:red'\)/.test(duelSrc) && /out\.violations\.push\('counter:blue'\)/.test(duelSrc) && /out\.violations\.push\('mistime'\)/.test(duelSrc),
   '第135轮：DUEL.NUM.counter（红看破 / 蓝弹反 高风险高收益）+ NUM.mistime（×2.0 封顶 75% / 煞气 -30% / 硬直 0.70）+ audit 校验');
@@ -174,6 +177,29 @@ ok(/const blast = auto \? \{ kills: 0, wiped: 0, R: 0 \} : parryBlast\(\);/.test
   '第134轮：自动弹反不触发一次性大收益（清场荡清 / Boss 断招破绽 / 法宝特效只留给手动）');
 ok(/function autoDuelThreats\(p\)/.test(game) && /const th = autoDuelThreats\(p\);/.test(game) && /dcol: b\.dcol \|\| ''/.test(game) && /col === 'blue' && canParry\) continue;/.test(game),
   '第134轮：挂机走位放行红 / 蓝 / 黑弹幕（闪身可用时红黑不绕路、能弹反时蓝不绕路），白弹照旧绕开');
+// —— 第135轮 135-B：命中前慢动作反应窗（红 / 蓝 / 黑 · k=0.40 · maxReal 0.75s · 冷却 1.5s）——
+const audioSrc = fs.readFileSync(join(root, 'js/audio.js'), 'utf8');
+ok(/slow: \{ lead: 0\.28, k: 0\.40, maxReal: 0\.75, cd: 1\.5 \}/.test(duelSrc) && /out\.violations\.push\('slow'\)/.test(duelSrc) &&
+   /slowHint: '红 · 只能闪'/.test(duelSrc) && /slowHint: '蓝 · 弹反'/.test(duelSrc) && /slowHint: '黑 · 全力 · 闪'/.test(duelSrc),
+  '第135轮 135-B：DUEL.NUM.slow（lead 0.28 / k 0.40 / maxReal 0.75 / cd 1.5）+ 三色 slowHint + audit 校验');
+ok(/function duelSlowCfg\(\)/.test(game) && /function duelSlowScan\(S\)/.test(game) && /function duelSlowTick\(rawDt\)/.test(game) && /function duelSlowK\(\)/.test(game),
+  '第135轮 135-B：duelSlowCfg / duelSlowScan / duelSlowTick / duelSlowK（威胁扫描 → 触发 → 倒计时）');
+ok(/const _slowK = duelSlowTick\(rawDt\);/.test(game) && /if \(G\.state === 'play'\) update\(dt \* \(G\.ts \|\| 1\) \* _slowK\);/.test(game) &&
+   /tickFrames\(n, dt\) \{\s*const k = n \|\| 1, d = dt \|\| 0\.05;\s*for \(let i = 0; i < k; i\+\+\) \{\s*if \(G\.state === 'play'\) update\(d\);/.test(game),
+  '第135轮 135-B：只挂 tickFrame（update(dt × ts × slowK)）；__FR.tickFrames 直接 update(d) 不受慢动作影响');
+ok(/if \(s\.hold <= 0 && s\.cd <= 0 && G\.state === 'play' && !G\.autoOn && !G\.coopRole\)/.test(game) && /if \(hit\.inst\) hit\.inst\._slowDone = true;/.test(game) &&
+   /s\.hold = Math\.max\(0\.05, S\.maxReal \|\| 0\.75\);/.test(game) && /s\.cd = Math\.max\(s\.hold, S\.cd \|\| 1\.5\);/.test(game),
+  '第135轮 135-B：触发闸（play 且非挂机非联机）+ 同一发实例只触发一次（_slowDone）+ 0.75s / 冷却 1.5s');
+ok(/b\._slowDone = false;/.test(game) && /e\._slowDone = false;/.test(game) && /if \(inst && inst\._slowDone\) return;/.test(game),
+  '第135轮 135-B：每次 Boss 彩色冲撞 / 小怪红突进起手重置 _slowDone（下一次还能触发）');
+ok(/e\.redPhase === 'dash' && e\._dashCol/.test(game) && /e\.dashing > 0 && e\._dashCol/.test(game) && /for \(const h of \(G\.hazards \|\| \[\]\)\)/.test(game) && /h\.age \|\| 0\) > 0\.14/.test(game),
+  '第135轮 135-B：扫描覆盖 彩色弹幕 / Boss 彩色读条 / 小怪红突进红冲撞与 Boss 彩色冲撞 / 刚生成的彩色地面区');
+ok(/id="duelSlow"/.test(html) && /id="duelSlowHint"/.test(html) && /#duelSlow\.on \{ opacity: 1;/.test(css) && /#duelSlowHint/.test(css) && /@keyframes duelSlowRipple/.test(css) && /\[data-col="red"\] #duelSlowHint/.test(css),
+  '第135轮 135-B：#duelSlow 暗角 + 向心波纹 + 下沿提示条（红 / 蓝 / 黑三色描边）+ #duelSlowHint');
+ok(/slow\(\) \{ if \(gate\('slow', 90\)\) \{ tone\(78, 0\.42, 'sine', 0\.11, 46\);/.test(audioSrc) && /if \(window\.Sfx && Sfx\.slow\) Sfx\.slow\(\);/.test(game),
+  '第135轮 135-B：低频闷响 Sfx.slow()（与 warn 高频分开）');
+ok(/G\.duelSlow = \{ hold: 0, cd: 0, col: '', k: null, n: 0 \};/.test(game) && /duelSlowReset\(\) \{/.test(game) && /duelSlowForce\(k, sec\) \{/.test(game) && /duelSlowStep\(rawDt\) \{/.test(game),
+  '第135轮 135-B：resetRun 复位 G.duelSlow；探针 duelSlow / duelSlowStep / duelSlowForce / duelSlowReset');
 
 console.log('\n== 真实页面 · ?duel=1 ==');
 const browser = await chromium.launch({ channel: 'chrome' });
@@ -554,8 +580,8 @@ const T = await page.evaluate(() => {
   return out;
 });
 
-ok(T.cfg && T.cfg.version === 'duel-20261229G' && T.cfg.tele >= 0.8 && T.cfg.teleMin >= 0.8 && T.cfg.pct.cast > 0.2 && T.cfg.gap.min >= 3,
-  'P2：DUEL.TRASH 参数就位（duel-20261229G / 读条 0.86s / 红伤 26–30% / 全局间隔 3.2–5.0s）', T.cfg);
+ok(T.cfg && T.cfg.version === 'duel-20261229H' && T.cfg.tele >= 0.8 && T.cfg.teleMin >= 0.8 && T.cfg.pct.cast > 0.2 && T.cfg.gap.min >= 3,
+  'P2：DUEL.TRASH 参数就位（duel-20261229H / 读条 0.86s / 红伤 26–30% / 全局间隔 3.2–5.0s）', T.cfg);
 ok(T.cast.mark.has && T.cast.mark.kind === 'cast' && T.cast.mark.redT >= 4 && T.cast.mark.redT <= 9,
   'P2 招生：cast 红牌小怪（kui2 灵光炮）出生即带红牌 + 首招延迟 4.5–8.5s', T.cast.mark);
 ok(T.cast.wind.phase === 'wind' && near(T.cast.wind.wind, 0.86, 0.03) && T.cast.wind.tellN === 1 && T.cast.wind.col === 'red' &&
@@ -781,8 +807,8 @@ const M = await page.evaluate(() => {
   return out;
 });
 
-ok(M.cfg.v === 'duel-20261229G' && M.cfg.auto && M.cfg.auto.dist >= 46 && M.cfg.auto.dist <= 60 && M.cfg.auto.cd >= 1.3 && M.cfg.slots.squad === 3 && M.cfg.slots.withElite === 2 && M.cfg.hoverR >= 170,
-  'P2 余下 / P3 参数就位（duel-20261229G：侧身 52px / CD 1.4s / 名额 3–2 / 外圈 180px）', M.cfg);
+ok(M.cfg.v === 'duel-20261229H' && M.cfg.auto && M.cfg.auto.dist >= 46 && M.cfg.auto.dist <= 60 && M.cfg.auto.cd >= 1.3 && M.cfg.slots.squad === 3 && M.cfg.slots.withElite === 2 && M.cfg.hoverR >= 170,
+  'P2 余下 / P3 参数就位（duel-20261229H：侧身 52px / CD 1.4s / 名额 3–2 / 外圈 180px）', M.cfg);
 ok(M.combo && M.combo.p1 && M.combo.p1.n === M.combo.want1 && M.combo.p1.col === 'white',
   '连段模板：第一段是 lead 白招（按前摇起手）', M.combo && M.combo.p1);
 ok(M.combo && M.combo.mid.i === 1 && M.combo.mid.pending === null && M.combo.mid.t > 0.1 && M.combo.mid.t <= 0.5,
@@ -1236,6 +1262,137 @@ ok(R6.eWhite.moved > 2 && R6.eWhite.dashCd === 0 && R6.eWhite.iv === 0,
   '第134轮 对照：白弹仍走挂机原侧身（纯走路让开，不闪身、不弹反）', R6.eWhite);
 ok(page6Errs.length === 0 && R6.err === '', '?duel=1 第 6 页（大衍自动应对）零未捕获异常', { page6Errs: page6Errs.slice(0, 2), err: R6.err });
 
+console.log('\n== 第135轮 135-B 命中前慢动作反应窗（红 / 蓝 / 黑 · k=0.40 · 0.75s · 冷却 1.5s）==');
+const page7 = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const page7Errs = [];
+page7.on('pageerror', e => page7Errs.push(String(e)));
+await page7.goto('file://' + join(root, 'index.html') + '?test=1&duel=1&duelgate=7');
+await page7.waitForFunction(() => !!window.__FR && !!window.DUEL, null, { timeout: 15000 });
+const R7 = await page7.evaluate(() => {
+  const F = window.__FR, G = F.G, out = {};
+  out.cfg = Object.assign({}, window.DUEL.NUM.slow);
+  F.clearProgress(); F.setLevel(40); F.unlockAll(); F.muteStory(true); F.setGod(false); if (F.setWeather) F.setWeather(null);
+  F.enterMap('mishi', 'easy');
+  for (let i = 0; i < 40 && G.state === 'dialog'; i++) F.skipStory();
+  if (F.setWeather) F.setWeather(null);
+  if (F.setSpawn) F.setSpawn(false);
+  G.enemies.length = 0; G.ebullets.length = 0; G.hazards.length = 0; G.tells.length = 0; G.zones.length = 0;
+  G.boss = null; G.bossSpawned = false; G.bossActive = false; G.bossWarned = true;
+  F.boss();
+  const p = G.player; p.maxhp = 100000; p.hp = 100000; p.iv = 0;
+  if (G.boss) { G.boss.spd = 0; G.boss.hp = G.boss.maxhp; }
+  out.state = G.state;
+  const eb0 = () => { G.ebullets.length = 0; G.hazards.length = 0; G.tells.length = 0; G.enemies.length = 0; if (G.boss) G.boss.pending = null; };
+  const reset = () => { eb0(); F.duelSlowReset(); };
+  const mkBullet = (col, dist, ang, spd, r) => {
+    const a = ang == null ? Math.PI : ang;
+    const x0 = p.x - Math.cos(a) * dist, y0 = p.y - Math.sin(a) * dist;
+    const b = { x: x0, y: y0, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r: r || 10, dmg: 10, life: 4, dcol: col };
+    G.ebullets.push(b); return b;
+  };
+  out.base = F.duelSlow();
+  reset(); out.idle = F.duelSlowStep(0.016);
+
+  // 1) 红弹 ETA ≈ 0.24s（速度 300 · 距离 90 · r 10 · p.r 9）
+  reset(); mkBullet('red', 90, null, 300, 10);
+  out.redTrig = F.duelSlowStep(0.016);
+  for (let i = 0; i < 14; i++) F.duelSlowStep(0.05);   // 0.70s → hold 0.05
+  out.capMid = F.duelSlow();
+  out.capEnd = F.duelSlowStep(0.05);                    // 0.75s → hold 0
+  for (let i = 0; i < 20; i++) F.duelSlowStep(0.05);   // 冷却走完
+  out.redSame = F.duelSlow();
+
+  // 2) 冷却期内的新弹不触发；冷却过后才触发
+  reset(); mkBullet('red', 90, null, 300, 10);
+  F.duelSlowStep(0.016);
+  for (let i = 0; i < 16; i++) F.duelSlowStep(0.05);
+  G.ebullets.length = 0; mkBullet('blue', 90, null, 300, 10);
+  out.cdBlocked = F.duelSlowStep(0.016);
+  for (let i = 0; i < 16; i++) F.duelSlowStep(0.05);
+  out.cdAfter = F.duelSlowStep(0.016);
+
+  // 3) 三色提示条
+  reset(); mkBullet('blue', 90, null, 300, 10); out.blueTrig = F.duelSlowStep(0.016);
+  reset(); mkBullet('black', 90, null, 300, 10); out.blackTrig = F.duelSlowStep(0.016);
+
+  // 4) 白弹 / 擦边 / 太远 不触发
+  reset(); mkBullet('white', 90, null, 300, 10); out.whiteTrig = F.duelSlowStep(0.016);
+  reset(); mkBullet('red', 200, 0.6, 300, 10); out.missTrig = F.duelSlowStep(0.016);
+  reset(); mkBullet('red', 160, null, 300, 10); out.farTrig = F.duelSlowStep(0.016);
+
+  // 5) Boss 彩色读条（红 / 蓝 / 黑 pending 剩余 ≤ 0.28s）
+  const b = G.boss;
+  out.bossCols = b.duel ? b.duel.colors.slice() : null;
+  const idx = { red: -1, blue: -1, black: -1 };
+  if (b.duel) { idx.red = b.duel.colors.indexOf('red'); idx.blue = b.duel.colors.indexOf('blue'); idx.black = b.duel.colors.indexOf('black'); }
+  out.idx = idx;
+  if (idx.red >= 0) { reset(); b.pending = { sk: b.kit.skills[idx.red], t: 0.2, tgt: null, dmg: 0 }; out.pendRed = F.duelSlowStep(0.016); b.pending = null; }
+  if (idx.blue >= 0) { reset(); b.pending = { sk: b.kit.skills[idx.blue], t: 0.25, tgt: null, dmg: 0 }; out.pendBlue = F.duelSlowStep(0.016); b.pending = null; }
+  if (idx.black >= 0) { reset(); b.pending = { sk: b.kit.skills[idx.black], t: 0.25, tgt: null, dmg: 0 }; out.pendBlack = F.duelSlowStep(0.016); b.pending = null; }
+
+  // 6) 小怪红突进（redPhase=dash · 速度 570 · 距离 140 → ETA ≈ 0.21s）
+  reset();
+  G.enemies.push({ _dead: false, duelRed: true, redPhase: 'dash', redKind: 'dash', _dashCol: 'red', redAng: Math.PI, x: p.x + 140, y: p.y, r: 10, spd: 60, hp: 100, maxhp: 100 });
+  out.dashTrig = F.duelSlowStep(0.016);
+
+  // 7) 彩色地面区刚生成且主角在内
+  reset();
+  G.hazards.push({ kind: 'zone', x: p.x, y: p.y, r: 80, age: 0.02, t: 1.5, dmg: 10, dcol: 'blue' });
+  out.hazTrig = F.duelSlowStep(0.016);
+
+  // 8) 挂机 / 联机 / 非战斗态不触发
+  reset(); mkBullet('red', 90, null, 300, 10);
+  F.autoMode(true); out.autoTrig = F.duelSlowStep(0.016); F.autoMode(false);
+  reset(); mkBullet('red', 90, null, 300, 10);
+  G.coopRole = 'host'; out.coopTrig = F.duelSlowStep(0.016); G.coopRole = null;
+  reset(); mkBullet('red', 90, null, 300, 10);
+  { const st0 = G.state; G.state = 'dialog'; out.dialogTrig = F.duelSlowStep(0.016); G.state = st0; }
+
+  // 9) 强设 + __FR.tickFrames 不受慢动作影响（update(d) 原速）
+  reset();
+  out.force = F.duelSlowForce(0.25, 0.5);
+  const t0 = G.time; F.tickFrames(10, 0.05); out.tfDelta = +(G.time - t0).toFixed(3);
+  out.forceStep = F.duelSlowStep(0.016);
+  F.duelSlowReset();
+  out.afterReset = F.duelSlow();
+
+  out.err = F.lastError().err;
+  return out;
+});
+ok(R7.cfg && R7.cfg.lead === 0.28 && R7.cfg.k === 0.4 && R7.cfg.maxReal === 0.75 && R7.cfg.cd === 1.5,
+  '第135轮 135-B：DUEL.NUM.slow = lead 0.28s / k 0.40 / maxReal 0.75s / cd 1.5s', R7.cfg);
+ok(R7.base && R7.base.on === true && R7.base.cur === 1 && R7.base.ui === false && R7.idle.cur === 1 && R7.idle.stepK === 1 && R7.idle.n === 0,
+  '第135轮 135-B 无威胁：流速倍率 1 · 不触发 · 提示层不亮', { base: R7.base, idle: R7.idle });
+ok(R7.redTrig.cur === 0.4 && R7.redTrig.stepK === 0.4 && R7.redTrig.n === 1 && R7.redTrig.col === 'red' && R7.redTrig.ui === true &&
+   R7.redTrig.dcol === 'red' && R7.redTrig.hint === '红 · 只能闪' && near(R7.redTrig.hold, 0.75, 0.01) && near(R7.redTrig.cd, 1.5, 0.02),
+  '第135轮 135-B 红弹 ETA 0.24s：触发 → k=0.40 · hold 0.75s · cd 1.5s · 提示条「红 · 只能闪」+ .on', R7.redTrig);
+ok(R7.capMid.cur === 0.4 && R7.capMid.ui === true && R7.capEnd.cur === 1 && R7.capEnd.ui === false && R7.capEnd.hold === 0 && R7.capEnd.hint === '',
+  '第135轮 135-B 时长：真实 0.70s 仍慢（0.40）· 0.75s 到点退出（cur 1 · 提示层收起）', { mid: R7.capMid, end: R7.capEnd });
+ok(R7.redSame.n === 1 && R7.redSame.cur === 1 && R7.redSame.cd === 0 && R7.redSame.ui === false,
+  '第135轮 135-B 同一发实例只触发一次：冷却走完整发旧弹不再触发（n 仍 1）', R7.redSame);
+ok(R7.cdBlocked.cur === 1 && R7.cdBlocked.n === 1 && R7.cdBlocked.cd > 0 && R7.cdAfter.cur === 0.4 && R7.cdAfter.n === 2 &&
+   R7.cdAfter.col === 'blue' && R7.cdAfter.hint === '蓝 · 弹反',
+  '第135轮 135-B 冷却 1.5s：冷却中的新弹不触发；冷却过后同一发触发（n 1→2 · 蓝提示条）', { blocked: R7.cdBlocked, after: R7.cdAfter });
+ok(R7.blueTrig.cur === 0.4 && R7.blueTrig.col === 'blue' && R7.blueTrig.hint === '蓝 · 弹反' && R7.blueTrig.ui === true &&
+   R7.blackTrig.cur === 0.4 && R7.blackTrig.col === 'black' && R7.blackTrig.hint === '黑 · 全力 · 闪' && R7.blackTrig.ui === true,
+  '第135轮 135-B 蓝 / 黑弹：同样触发 · 提示条「蓝 · 弹反」/「黑 · 全力 · 闪」', { blue: R7.blueTrig, black: R7.blackTrig });
+ok(R7.whiteTrig.cur === 1 && R7.whiteTrig.n === 0 && R7.whiteTrig.ui === false &&
+   R7.missTrig.cur === 1 && R7.missTrig.n === 0 && R7.farTrig.cur === 1 && R7.farTrig.n === 0,
+  '第135轮 135-B 不触发：白弹 / 擦边飞过 / 还差 0.5s+ 的远弹', { white: R7.whiteTrig, miss: R7.missTrig, far: R7.farTrig });
+ok(R7.idx.red >= 0 && R7.pendRed && R7.pendRed.cur === 0.4 && R7.pendRed.col === 'red' && R7.pendRed.hint === '红 · 只能闪' &&
+   R7.pendBlue && R7.pendBlue.cur === 0.4 && R7.pendBlue.col === 'blue' &&
+   (R7.idx.black < 0 || (R7.pendBlack && R7.pendBlack.cur === 0.4 && R7.pendBlack.col === 'black')),
+  '第135轮 135-B Boss 彩色读条：剩余 ≤ 0.28s 触发（红 / 蓝 / 黑 pending 读同色）', { cols: R7.bossCols, pendRed: R7.pendRed, pendBlue: R7.pendBlue, pendBlack: R7.pendBlack });
+ok(R7.dashTrig.cur === 0.4 && R7.dashTrig.col === 'red' && R7.dashTrig.hint === '红 · 只能闪' &&
+   R7.hazTrig.cur === 0.4 && R7.hazTrig.col === 'blue' && R7.hazTrig.hint === '蓝 · 弹反',
+  '第135轮 135-B 小怪红突进（ETA ≈ 0.21s）与刚生成的彩色地面区（人在圈内）→ 触发', { dash: R7.dashTrig, haz: R7.hazTrig });
+ok(R7.autoTrig.cur === 1 && R7.autoTrig.n === 0 && R7.coopTrig.cur === 1 && R7.coopTrig.n === 0 && R7.dialogTrig.cur === 1 && R7.dialogTrig.n === 0,
+  '第135轮 135-B 不触发：挂机（autoOn）/ 联机（coopRole）/ 非战斗态（state≠play）', { auto: R7.autoTrig, coop: R7.coopTrig, dialog: R7.dialogTrig });
+ok(R7.force.cur === 0.25 && R7.force.ui === true && R7.force.hint === '红 · 只能闪' && R7.forceStep.cur === 0.25 && R7.forceStep.stepK === 0.25 &&
+   R7.tfDelta === 0.5 && R7.afterReset.cur === 1 && R7.afterReset.n === 0 && R7.afterReset.ui === false,
+  '第135轮 135-B 强设 0.25×/0.5s：cur 0.25 · 提示亮；__FR.tickFrames(10×0.05) 仍推进 0.5s（不走慢动作）；复位归零', { force: R7.force, step: R7.forceStep, tfDelta: R7.tfDelta, reset: R7.afterReset });
+ok(page7Errs.length === 0 && R7.err === '' && R7.state === 'play', '?duel=1 第 7 页（慢动作反应窗）零未捕获异常', { page7Errs: page7Errs.slice(0, 2), err: R7.err, state: R7.state });
+
 console.log('\n== 对照组 · 不带 ?duel=1（旧节奏零影响）==');
 const page2 = await browser.newPage({ viewport: { width: 390, height: 844 } });
 const page2Errs = [];
@@ -1374,6 +1531,19 @@ ok(C4.red && C4.red.taken > 250 && C4.red.parried === 0 && C4.red.dashCd === 0 &
    C4.blue && C4.blue.taken > 250 && C4.blue.parried === 0 && C4.blue.autoK === 1,
   '对照组 第134轮：无 ?duel=1 时挂机不自动应对红 / 蓝（照常吃招，autoK = 1）', C4);
 ok(C4.err === '', '对照组 第134轮 页面零异常', C4.err);
+
+// 对照组 第135轮 135-B：无 ?duel=1 —— 不启用慢动作（即使红弹将命中）
+const C5 = await page2.evaluate(() => {
+  const F = window.__FR, G = F.G, out = {};
+  out.on = F.duel().on;
+  const p = G.player;
+  if (p) G.ebullets.push({ x: p.x - 60, y: p.y, vx: 300, vy: 0, r: 10, dmg: 1, life: 2, dcol: 'red' });
+  out.slow = F.duelSlowStep(0.016);
+  out.err = F.lastError().err;
+  return out;
+});
+ok(C5.on === false && C5.slow.cur === 1 && C5.slow.k === null && C5.slow.n === 0 && C5.slow.ui === false && C5.err === '',
+  '对照组 第135轮 135-B：无 ?duel=1 不启用慢动作（k null · cur 1 · 提示层不亮）', C5);
 
 
 await browser.close();

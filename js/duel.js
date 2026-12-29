@@ -1,11 +1,12 @@
 /* =========================================================================
- * js/duel.js — 对决节奏「四色语法」数据层（P1 + P2 小怪红招 / 连段 / 名额 / 换牌 + P3 自动侧身 + P4 三轮导演 / 逐图调平 + 第134轮 大衍自动应对 + 第135轮 红闪蓝弹黑躲）
+ * js/duel.js — 对决节奏「四色语法」数据层（P1 + P2 小怪红招 / 连段 / 名额 / 换牌 + P3 自动侧身 + P4 三轮导演 / 逐图调平 + 第134轮 大衍自动应对 + 第135轮 红闪蓝弹黑躲 / 慢动作反应窗）
  * -------------------------------------------------------------------------
  * 口径（2026-12-29 方案定稿）：
  *   敌人四色：白 = 普攻 / 蓝 = 重招（弹反）/ 红 = 必杀（只能闪·看破）/
  *             黑 = 全力一击（Boss 专属，格挡清煞气）
  *   主角三键：点「护」= 弹蓝 / 闪身 = 看破红 / 长按「护」= 应急架势；
  *             白招由自动侧身处理；普攻、连段、绝技、服丹全自动。
+ *   第135轮 135-B：红 / 蓝 / 黑「将要命中」前 lead 0.28s 触发慢动作（k=0.40 · 真实 ≤0.75s · 冷却 1.5s）。
  *
  * 本文件只做数据 + 纯函数：
  *   · 只读 window.BOSS_KITS / BOSS_KIT_MORE / BOSS_KIT_KIND /
@@ -27,15 +28,15 @@
 window.DUEL = (function () {
   'use strict';
 
-  const VERSION = 'duel-20261229G';
+  const VERSION = 'duel-20261229H';
 
   // —— 0. 四色语义（第135轮校正：红闪 · 蓝弹 · 黑躲）——
   // act: auto 自动处理 / tap 点按「护」 / dash 闪身
   const COLORS = {
     white: { key: 'white', label: '白', name: '普攻', act: 'auto', hint: '自动侧身；长按护也能挡' },
-    blue:  { key: 'blue',  label: '蓝', name: '重招', act: 'tap',  hint: '点按「护」弹反：鬼步反击 + 削罩 / 破绽' },
-    red:   { key: 'red',   label: '红', name: '必杀', act: 'dash', hint: '只能闪身看破：鬼步绕后 + 反击' },
-    black: { key: 'black', label: '黑', name: '全力', act: 'dash', hint: '只能闪：硬防会清空煞气并破防' }
+    blue:  { key: 'blue',  label: '蓝', name: '重招', act: 'tap',  hint: '点按「护」弹反：鬼步反击 + 削罩 / 破绽', slowHint: '蓝 · 弹反' },
+    red:   { key: 'red',   label: '红', name: '必杀', act: 'dash', hint: '只能闪身看破：鬼步绕后 + 反击', slowHint: '红 · 只能闪' },
+    black: { key: 'black', label: '黑', name: '全力', act: 'dash', hint: '只能闪：硬防会清空煞气并破防', slowHint: '黑 · 全力 · 闪' }
   };
 
   // —— 1. 招生规则（阈值优先，再保底）——
@@ -187,7 +188,12 @@ window.DUEL = (function () {
       breakDmgMul: 1.8,        // 破防期间受击伤害倍率
       breakRecoverSha: 0.10    // 破防结束煞气回到 10%
     },
-    breakState: { label: '破防', minSha: 0.10 }
+    breakState: { label: '破防', minSha: 0.10 },
+    // 第135轮 135-B：命中前慢动作反应窗（红 / 蓝 / 黑三色统一）
+    // 招式「将要命中主角」前 lead 秒（游戏内）把全局流速压到 k；
+    // 真实时间最多 maxReal 秒、冷却 cd 秒；同一发攻击实例只触发一次；
+    // 只挂 rAF 主循环（tickFrame），__FR.tickFrames 不走它（测试口径零影响）。
+    slow: { lead: 0.28, k: 0.40, maxReal: 0.75, cd: 1.5 }
   };
 
   // —— 7b. 小怪红招（P2；只作用于 TRASH_RED 名单里、带前摇的 10 个兵种）——
@@ -525,6 +531,12 @@ window.DUEL = (function () {
     if (!(_mt && _mt.dmgMul >= 1 && _mt.dmgMul <= 2.2 && _mt.capPct > 0 && _mt.capPct <= 0.8 && _mt.shaPct > 0 && _mt.shaPct < 1 &&
           _mt.stun > 0 && _mt.earlyDashSec > 0 && _mt.holdShaPct > 0 && _mt.blackBreakSec > 0 && _mt.blackHoldBreakSec > 0 && _mt.breakDmgMul >= 1)) {
       out.violations.push('mistime');
+    }
+    // 慢动作反应窗：k 必须 (0,1)，lead 不超过 0.6s，maxReal / cd 自洽（冷却不能比慢动作本身还短）
+    const _sl = NUM.slow;
+    if (!(_sl && _sl.lead > 0.05 && _sl.lead <= 0.6 && _sl.k > 0 && _sl.k < 1 &&
+          _sl.maxReal > 0.1 && _sl.maxReal <= 1.5 && _sl.cd >= _sl.maxReal * 0.5 && _sl.cd <= 4)) {
+      out.violations.push('slow');
     }
     // 逐图调平倍率：三个键都必须落在 0.15–4（防手滑写出 0 / 负数 / NaN 让某轮永远打不死）
     for (const id in ROUND.tune) {

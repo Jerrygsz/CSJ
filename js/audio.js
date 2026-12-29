@@ -107,6 +107,8 @@ window.Sfx = (function () {
     enemyDie() { if (gate('die', 70)) noise(0.08, 0.05); },
     boss() { tone(90, 0.5, 'sawtooth', 0.12, 60); setTimeout(() => noise(0.4, 0.08), 60); },
     warn() { tone(520, 0.12, 'square', 0.07); setTimeout(() => tone(390, 0.2, 'square', 0.07), 110); },
+    // 第135轮 135-B：慢动作反应窗触发 —— 一记低频闷响（和「妖气逼近」的高频 warn 分开）
+    slow() { if (gate('slow', 90)) { tone(78, 0.42, 'sine', 0.11, 46); setTimeout(() => noise(0.18, 0.035, 420), 12); } },
     bossPhase() {
       tone(70, 0.7, 'sawtooth', 0.15, 45);
       setTimeout(() => noise(0.6, 0.11, 600), 80);

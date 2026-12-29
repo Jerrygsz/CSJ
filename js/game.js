@@ -3342,6 +3342,7 @@
       e.redPhase = 'dash'; e.redAng = ang;
       e.redDur = (kind === 'charge' ? TC.charge : TC.dash).dur;
       e._redHit = false;
+      e._slowDone = false;              // 第135轮 135-B：这一冲可以再触发一次慢动作反应窗
       e._dashCol = 'red';
       e._dashDmg = dmg;
       G.parts.push({ ring: true, x: e.x, y: e.y, r: (e.r || 10), maxr: (e.r || 10) * 3.4, life: 0.24, maxlife: 0.24, color: '#ff3a26' });
@@ -3354,6 +3355,135 @@
     let best = null;
     for (const t of G.tells) if (t && duelDanger(t.col)) { if (!best || t.t > best.t) best = t; }
     return best;
+  }
+  // ---------- 第135轮 135-B：命中前慢动作反应窗 ----------
+  // 影之刃零式反应窗：红 / 蓝 / 黑招式「将要命中主角」前（剩余 ≤ lead 0.28s 游戏内）把全局流速压到 k=0.40，
+  // 真实反应时间 ≈ 0.70s；单次真实最多 maxReal 0.75s、冷却 cd 1.5s、同一发攻击实例只触发一次（_slowDone）。
+  // 只挂 rAF 的 tickFrame：update(dt * ts * slowK)；__FR.tickFrames 仍直接 update(d) —— 测试口径零影响。
+  // 不触发：白招、挂机（G.autoOn）、联机（G.coopRole）、非 ?duel=1、非战斗态。
+  function duelSlowCfg() {
+    const D = window.DUEL;
+    const S = (duelOn() && D && D.NUM) ? D.NUM.slow : null;
+    return (S && S.k > 0 && S.k < 1 && S.lead > 0) ? S : null;
+  }
+  function duelSlowState() {
+    if (!G.duelSlow) G.duelSlow = { hold: 0, cd: 0, col: '', k: null, n: 0 };
+    return G.duelSlow;
+  }
+  function duelSlowK() {
+    const S = duelSlowCfg(), st = G.duelSlow;
+    if (!S || !st || !(st.hold > 0)) return 1;
+    return (st.k != null && st.k > 0 && st.k < 1) ? st.k : S.k;
+  }
+  let _duelSlowUiOn = false, _duelSlowUiCol = '';
+  function duelSlowUI(st, S) {
+    const on = !!(S && st && st.hold > 0 && G.state === 'play');
+    const col = on ? (st.col || '') : '';
+    if (on !== _duelSlowUiOn) {
+      _duelSlowUiOn = on;
+      if (elDuelSlow) elDuelSlow.classList.toggle('on', on);
+    }
+    if (col !== _duelSlowUiCol) {
+      _duelSlowUiCol = col;
+      if (elDuelSlow) elDuelSlow.setAttribute('data-col', col);
+      if (elDuelSlowHint) {
+        const C = (window.DUEL && window.DUEL.COLORS && window.DUEL.COLORS[col]) || null;
+        elDuelSlowHint.textContent = on && C && C.slowHint ? C.slowHint : '';
+      }
+    }
+  }
+  // 扫「将要命中主角」的彩色招式：返回最早到达的那一发 { col, eta, inst }
+  function duelSlowScan(S) {
+    const p = G.player; if (!p || !(p.hp > 0)) return null;
+    const lead = S.lead;
+    let best = null;
+    const take = (col, eta, inst) => {
+      if (col !== 'red' && col !== 'blue' && col !== 'black') return;
+      if (!(eta >= 0) || eta > lead) return;
+      if (inst && inst._slowDone) return;
+      if (!best || eta < best.eta) best = { col: col, eta: eta, inst: inst || null };
+    };
+    // ① Boss / 精英 / 同场强敌的彩色读条：剩余 ≤ lead 直接算
+    const pend = (e) => {
+      if (!e || e._dead || !e.pending || !e.pending.sk) return;
+      const c = duelHitColor(e.pending.sk, e);
+      if (c && c !== 'white') take(c, Math.max(0, e.pending.t || 0), e.pending);
+    };
+    pend(G.boss);
+    for (const e of (G.enemies || [])) { if (e && e.pending) pend(e); }
+    // ② 彩色弹幕：按速度估算到达时间（最短路径点到主角命中半径内才算将中）
+    for (const b of (G.ebullets || [])) {
+      if (!b || (b.dcol !== 'red' && b.dcol !== 'blue' && b.dcol !== 'black')) continue;
+      if (b._slowDone) continue;
+      const vx = b.vx || 0, vy = b.vy || 0, v2 = vx * vx + vy * vy;
+      if (v2 < 9) continue;
+      const dx = p.x - b.x, dy = p.y - b.y;
+      const t = (dx * vx + dy * vy) / v2;
+      if (t <= 0) continue;                       // 已经飞过去了
+      const R = (b.r || 6) + p.r;
+      const cx = b.x + vx * t - p.x, cy = b.y + vy * t - p.y;
+      if (cx * cx + cy * cy > R * R) continue;    // 擦边过 → 不触发
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist <= R) continue;
+      take(b.dcol, (dist - R) / Math.sqrt(v2), b);
+    }
+    // ③ 彩色突进 / 冲撞：小怪红突进红冲撞（redPhase='dash'）与 Boss / 精英彩色冲撞（_dashCol）
+    const dash = (e) => {
+      if (!e || e._dead) return;
+      let spd = 0, ang = 0;
+      if (e.duelRed && e.redPhase === 'dash' && e._dashCol) {
+        const TC = window.DUEL.TRASH, D = (e.redKind === 'charge' ? TC.charge : TC.dash);
+        spd = Math.max((e.spd || 0) * D.speedMul, D.minSpeed); ang = e.redAng || 0;
+      } else if (e.dashing > 0 && e._dashCol) {
+        spd = (e.spd || 0) * (e.dashDist || 4.6); ang = e.dashAng || 0;
+      }
+      if (!(spd > 1)) return;
+      const dx = p.x - e.x, dy = p.y - e.y;
+      if (dx * Math.cos(ang) + dy * Math.sin(ang) <= 0) return;   // 背向主角
+      const d = Math.hypot(dx, dy) - (e.r || 10) - p.r;
+      if (d <= 0) return;
+      take(e._dashCol, d / spd, e);
+    };
+    dash(G.boss);
+    for (const e of (G.enemies || [])) dash(e);
+    // ④ 彩色地面区 / 持续区：刚生成（≤0.14s）且主角站在里面
+    for (const h of (G.hazards || [])) {
+      if (!h || (h.dcol !== 'red' && h.dcol !== 'blue' && h.dcol !== 'black')) continue;
+      if (h._slowDone) continue;
+      if ((h.age || 0) > 0.14) continue;
+      let inside;
+      if (h.kind === 'sweep') inside = distToSeg(p.x, p.y, h.x, h.y, h.x + Math.cos(h.ang) * h.len, h.y + Math.sin(h.ang) * h.len) < h.r + p.r * 0.4;
+      else inside = Math.hypot(p.x - h.x, p.y - h.y) < h.r + p.r * 0.4;
+      if (inside) take(h.dcol, 0.02, h);
+    }
+    return best;
+  }
+  // 每个 rAF 帧调用一次（真实秒）：推进倒计时 / 扫威胁 / 触发慢动作 / 同步 UI；返回本帧流速倍率（1 或 k）
+  function duelSlowTick(rawDt) {
+    const S = duelSlowCfg();
+    const st = G.duelSlow;
+    if (!S) {
+      if (st && (st.hold > 0 || st.cd > 0)) { st.hold = 0; st.cd = 0; }
+      if (_duelSlowUiOn) duelSlowUI(st || null, null);
+      return 1;
+    }
+    const s = duelSlowState();
+    const rd = Math.max(0, Math.min(0.1, rawDt || 0));
+    if (s.hold > 0) s.hold = Math.max(0, s.hold - rd);
+    if (s.cd > 0) s.cd = Math.max(0, s.cd - rd);
+    if (s.hold <= 0 && s.cd <= 0 && G.state === 'play' && !G.autoOn && !G.coopRole) {
+      const hit = duelSlowScan(S);
+      if (hit) {
+        if (hit.inst) hit.inst._slowDone = true;     // 同一发攻击实例只触发一次
+        s.hold = Math.max(0.05, S.maxReal || 0.75);
+        s.cd = Math.max(s.hold, S.cd || 1.5);
+        s.col = hit.col; s.k = S.k; s.n = (s.n || 0) + 1;
+        G.shake = Math.max(G.shake || 0, 3);
+        if (window.Sfx && Sfx.slow) Sfx.slow();
+      }
+    }
+    duelSlowUI(s, S);
+    return (s.hold > 0) ? duelSlowK() : 1;
   }
   // —— 对决 P3：白招自动侧身（只认白，红 / 蓝 / 黑 永不自动侧身）——
   // 威胁口径与灵宠 / 大衍同一套（allyDodgeDir 评分），但按颜色过滤：只有白弹 / 白色贴身 / 白冲撞进列表。
@@ -7647,6 +7777,7 @@
         G.parts.push({ ring: true, x: b.x, y: b.y + b.r * 0.45, r: b.r * 1.6, maxr: b.r * 0.8, life: 0.24, maxlife: 0.24, color: '#ffb060' });
         b.dashing = 0.44; b.dashAng = ang; b.dashDist = sk.dist || 4.6; b._dashGap = 0;
         b._dashCol = _col || ''; b._dashDmg = dmg;   // 对决：红 / 黑冲撞撞上玩家按红黑结算
+        b._slowDone = false;                          // 第135轮 135-B：这一冲可以再触发一次慢动作反应窗
         Sfx.warn(); break;
       case 'blink': {
         const a = Math.random() * 6.28, dd = sk.dist || 190;
@@ -13129,6 +13260,9 @@
       chain: 0, chainT: 0, vulnE: null, vulnT: 0, ivGrant: 0, last: null, autoTap: 0
     };
     G.duelBreakT = 0; G.duelStunT = 0;   // 第135轮：破防 / 失手硬直
+    G.duelSlow = { hold: 0, cd: 0, col: '', k: null, n: 0 };   // 第135轮 135-B：慢动作反应窗（每图复位）
+    _duelSlowUiOn = false; _duelSlowUiCol = '';
+    if (elDuelSlow) elDuelSlow.classList.remove('on');
     G.etch = [];   // 蚀 DoT：{ e, t, acc, dmg }
     G.enemies = []; G.bullets = []; G.ebullets = []; G.gems = []; G.herbs = []; G.parts = []; G.texts = []; G.loot = []; G.tells = []; G.zones = []; G.hazards = [];
     G.reclaimedLost = null;   // 上一张图"寻回失落"的结算提示不带到这张图
@@ -17671,6 +17805,8 @@
   const elParryBtn = document.getElementById('parryBtn');
   const elDuelDodge = document.getElementById('duelDodge');       // 对决 · 红招读条时浮出的「闪」圈
   const elDuelRedEdge = document.getElementById('duelRedEdge');   // 对决 · 红招读条的屏边泛红
+  const elDuelSlow = document.getElementById('duelSlow');         // 第135轮 135-B：红/蓝/黑将命中前的慢动作反应窗（暗角 + 下沿提示条）
+  const elDuelSlowHint = document.getElementById('duelSlowHint');
   const elFlyBtn = document.getElementById('flyBtn');   // 御空：筑基后出现的第三颗独立键
   const elQuickBtns = (() => {
     const arr = (elQuick && elQuick.querySelectorAll) ? Array.prototype.slice.call(elQuick.querySelectorAll('.qb')) : [];
@@ -19093,7 +19229,8 @@
     _frameReal += (Math.min(400, rawDt) - _frameReal) * 0.12;
     _frameAvg += (Math.min(50, dt * 1000) - _frameAvg) * 0.1;
     sampleQuality(rawDt);
-    if (G.state === 'play') update(dt * (G.ts || 1));
+    const _slowK = duelSlowTick(rawDt);   // 第135轮 135-B：红/蓝/黑将命中前的慢动作反应窗（只挂 rAF 主循环）
+    if (G.state === 'play') update(dt * (G.ts || 1) * _slowK);
     else if (G.state === 'down') updateDown(dt * (G.ts || 1));   // P6 倒地观战：世界照转，自己不能动
     // 战斗字幕只在战斗态显示：进对话 / 面板 / 结算 / 过场就收起（统一在帧入口收，免得各状态入口漏改）
     if (elBsub && elBsub.classList.contains('on') && G.state !== 'play' && G.state !== 'down') bsubHide();
@@ -19819,6 +19956,42 @@
         autoK: duelAutoK(), st: pr.state, texts: (G.texts || []).map(t => t.text || '').join('|').slice(0, 400),
         err: G.lastErr || ''
       };
+    },
+    // 第135轮 135-B：慢动作反应窗探针（不依赖 rAF 节拍；duelSlowStep 与 tickFrame 走同一个 duelSlowTick）
+    duelSlow() {
+      const D = window.DUEL;
+      const S = (duelOn() && D && D.NUM && D.NUM.slow) || null;
+      const st = G.duelSlow || {};
+      return {
+        on: duelOn(), k: S ? S.k : null, lead: S ? S.lead : null, maxReal: S ? S.maxReal : null, cdSec: S ? S.cd : null,
+        hold: +(st.hold || 0).toFixed(3), cd: +(st.cd || 0).toFixed(3), col: st.col || '', n: st.n || 0,
+        cur: +duelSlowK().toFixed(3),
+        ui: elDuelSlow ? elDuelSlow.classList.contains('on') : null,
+        dcol: elDuelSlow ? (elDuelSlow.getAttribute('data-col') || '') : null,
+        hint: elDuelSlowHint ? elDuelSlowHint.textContent : null
+      };
+    },
+    duelSlowStep(rawDt) {
+      const k = duelSlowTick(rawDt == null ? 0.016 : rawDt);
+      const o = window.__FR.duelSlow();
+      o.stepK = +k.toFixed(3);
+      return o;
+    },
+    duelSlowForce(k, sec) {
+      const S = duelSlowCfg();
+      if (!S) return window.__FR.duelSlow();
+      const st = duelSlowState();
+      st.hold = Math.max(0, sec == null ? 0.5 : sec);
+      st.cd = 0; st.col = st.col || 'red';
+      st.k = (k != null && k > 0 && k < 1) ? k : S.k;
+      duelSlowUI(st, S);
+      return window.__FR.duelSlow();
+    },
+    duelSlowReset() {
+      const st = duelSlowState();
+      st.hold = 0; st.cd = 0; st.col = ''; st.k = null; st.n = 0;
+      duelSlowUI(st, null);
+      return window.__FR.duelSlow();
     },
     // 20261111I：主循环自保状态。lastError 是手机卡死后唯一能拿到的线索 ——
     // 复现时先看它：有栈 = 某处抛异常（循环已自愈，只丢了一帧）；空 = 是死循环/停摆（看 watchdog）。

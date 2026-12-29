@@ -2983,6 +2983,39 @@ body.atlas-open #hud, body.atlas-open #quickBtns { visibility: hidden; }
 }
 #duelRedEdge.on { opacity: 1; animation: duelEdgePulse .5s ease-in-out infinite alternate; }
 @keyframes duelEdgePulse { from { opacity: .55; } to { opacity: 1; } }
+/* ================= 对决节奏 135-B · 命中前慢动作反应窗 =================
+   红 / 蓝 / 黑招式将要命中主角前：暗角 + 轻去饱和 + 向心波纹（0.15s 进 / 0.25s 出）+ 下沿提示条。
+   只在 ?duel=1 且慢动作生效时由 JS 加 .on；默认不可见、不挡操作（pointer-events: none）。 */
+#duelSlow {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; overflow: hidden;
+  transition: opacity .25s ease-out; z-index: calc(var(--z-hud) - 1);
+  background: radial-gradient(ellipse at 50% 48%, rgba(18,24,44,0) 34%, rgba(10,14,30,0.40) 74%, rgba(4,6,16,0.72) 100%);
+}
+#duelSlow.on { opacity: 1; transition: opacity .15s ease-out; }
+#duelSlow::before, #duelSlow::after {
+  content: ""; position: absolute; left: 50%; top: 48%; width: 130%; height: 130%;
+  margin: -65% 0 0 -65%; border-radius: 50%; border: 2px solid rgba(186,208,255,0.24);
+  opacity: 0; pointer-events: none;
+}
+#duelSlow.on::before { animation: duelSlowRipple .62s linear infinite; }
+#duelSlow.on::after { animation: duelSlowRipple .62s linear .31s infinite; }
+@keyframes duelSlowRipple {
+  0% { transform: scale(1.18); opacity: 0; }
+  22% { opacity: .9; }
+  100% { transform: scale(.56); opacity: 0; }
+}
+#duelSlowHint {
+  position: absolute; left: 50%; bottom: calc(58px / var(--view-scale)); transform: translateX(-50%);
+  padding: 5px 16px; border-radius: 999px; white-space: nowrap;
+  font-size: 15px; letter-spacing: 2px; font-weight: 700;
+  color: #f2f6ff; background: rgba(8,10,20,0.78); border: 1px solid rgba(255,255,255,0.22);
+  box-shadow: 0 0 18px rgba(0,0,0,0.45);
+  opacity: 0; transition: opacity .25s ease-out;
+}
+#duelSlow.on #duelSlowHint { opacity: 1; transition: opacity .15s ease-out; }
+#duelSlow[data-col="red"] #duelSlowHint { border-color: rgba(255,86,64,0.9); color: #ffe0d8; box-shadow: 0 0 20px rgba(255,60,40,0.42); }
+#duelSlow[data-col="blue"] #duelSlowHint { border-color: rgba(94,168,255,0.9); color: #d9ebff; box-shadow: 0 0 20px rgba(80,150,255,0.45); }
+#duelSlow[data-col="black"] #duelSlowHint { border-color: rgba(184,120,255,0.9); color: #eedcff; box-shadow: 0 0 20px rgba(150,90,255,0.45); }
 .duel-dodge {
   position: absolute; right: calc(8px / var(--view-scale)); top: calc(48% + var(--tap) * 0.10);
   width: calc(var(--tap) * 1.24); height: calc(var(--tap) * 1.24); padding: 0;
