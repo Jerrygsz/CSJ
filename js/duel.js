@@ -9,8 +9,9 @@
  *   第135轮 135-B：红 / 蓝 / 黑「将要命中」前 lead 0.28s 触发慢动作（k=0.40 · 真实 ≤0.75s · 冷却 1.5s）。
  *   第135轮 135-C：连按惩罚（0.40s 内再按「护」→ 点按窗口缩成 1/3）；黑光「特定武技可硬挡」（护体类功法在身 → 硬防不再清零煞气、破防 0.6 / 1.0s）。
  *   第136轮 转正：正式页面默认开启（game.js DUEL_FLAG，不需要 ?duel=1）；?duel=0 回退旧节奏；?test=1 闸门旧基线仍走旧节奏。
- *   第137轮 敌人战斗逻辑与积极性（参考影之刃零）：进攻名额轮换（打完让位、观战者试探逼近）、
- *         主攻小怪主动白招突刺、Boss/精英「压力值」(-100~100) 调节出招节奏、被成功应对后概率「变招复读」。
+ *   第137轮 敌人战斗逻辑与积极性（参考影之刃零）：主攻小怪主动白招突刺、Boss/精英「压力值」(-100~100)
+ *         调节出招节奏、被成功应对后概率「变招复读」。
+ *   第138轮 小怪不再轮换名额：近战一起压上（碰撞 + 白招突刺），远程在外围环带游弋放远程招。
  *
  * 本文件只做数据 + 纯函数：
  *   · 只读 window.BOSS_KITS / BOSS_KIT_MORE / BOSS_KIT_KIND /
@@ -27,13 +28,13 @@
  *   DUEL.AUTO                      → 主角自动化：P3 白招自动侧身（只认白，红蓝黑永不自动闪）
  *   DUEL.NUM.auto                  → 第134轮：大衍挂机自动应对红 / 蓝 / 黑光，收益按 rewardMul = 1/5 折算
  *   DUEL.ROUND                     → P4 三轮导演：R1 试手 → R2 加压 → 静场 → R3 首领（倍率 / 间隔 / 补怪 / 奖励）
- *   DUEL.AI                        → 第137轮：敌人战斗逻辑与积极性（进攻名额轮换 / 主攻白招突刺 / 压力值 / 变招复读）
+ *   DUEL.AI                        → 第137/138轮：敌人战斗逻辑与积极性（远程游弋环带 / 主攻白招突刺 / 压力值 / 变招复读）
  *   DUEL.audit()                   → 自检（每只有红、模板合法、黑只从多余的红里出、导演数值合法）
  * ========================================================================= */
 window.DUEL = (function () {
   'use strict';
 
-  const VERSION = 'duel-20261229K';
+  const VERSION = 'duel-20261229L';
 
   // —— 0. 四色语义（第135轮校正：红闪 · 蓝弹 · 黑躲）——
   // act: auto 自动处理 / tap 点按「护」 / dash 闪身
@@ -107,21 +108,22 @@ window.DUEL = (function () {
   const TOKENS = {
     redMax: 1,                    // 全场同时最多 1 个红招读条
     redInterval: { boss: { min: 12, max: 15 }, boss2: { min: 9, max: 11 } },
-    attackSlots: { squad: 3, withElite: 2 }, // 同时处于进攻态的小怪数
     redFrontR: 150,               // 红招者先被拉到镜头内 150px 再读条
-    hoverR: 180                   // 无名额者只在 180px 外绕圈
+    hoverR: 180                   // 外围参考圈（远程小怪游弋环带以它为准）
   };
 
-  // —— 6b. 第137轮：敌人战斗逻辑与积极性（参考影之刃零）——
-  // 影之刃零的敌人不是一窝蜂贴身：主攻名额轮换（观战者在外圈游走，轮到自己才上）、
-  // 普通杂兵也会主动出手（白招 · 可侧身 / 可格挡），Boss / 精英受「压力值」调节积极性 ——
+  // —— 6b. 第137/138轮：敌人战斗逻辑与积极性（参考影之刃零）——
+  // 第137轮：普通杂兵主动出手（白招 · 可侧身 / 可格挡），Boss / 精英受「压力值」调节积极性 ——
   // 玩家挨打 / 被破防 → 压力升 → 出招更密更快；玩家连续完美应对 → 压力降 → 稍稍收敛；
   // 玩家成功应对后敌人还可能「复读」一次变招（提前接上下一套）。
+  // 第138轮：小怪不轮换（不设进攻名额）—— 近战一起压上碰撞玩家，远程在玩家外围环带游弋放远程招。
   const AI = {
-    slot: {
-      hold: 4.5,                      // 单只连续主攻上限（秒）→ 让位给下一只
-      cd: { min: 3.0, max: 5.4 },     // 让位后的观战冷却（秒）
-      stepIn: 156                     // 无名额者试探逼近的最近圈（px；外圈仍为 TOKENS.hoverR）
+    ranged: {
+      ring: 195,                      // 远程小怪游弋的目标半径（px，围绕玩家）
+      band: 45,                       // 环带半宽：ring ± band（150–240）
+      orbit: 0.30,                    // 绕行角速度（rad/s）
+      kite: 1.15,                     // 被贴身时后撤的移速倍率
+      minSpd: 48                      // 游弋保底移速（原 spd 太慢的远程也转得起来）
     },
     strike: {
       cd: { min: 1.8, max: 3.0 },     // 同一只两次主动普攻之间
@@ -585,10 +587,11 @@ window.DUEL = (function () {
     if (!(_ba && Array.isArray(_ba.ids) && _ba.ids.length > 0 && _ba.shaPct >= 0 && _ba.shaPct < 1 &&
           _ba.breakSec > 0 && _ba.breakSec < _mt.blackBreakSec &&
           _ba.holdBreakSec > 0 && _ba.holdBreakSec < _mt.blackHoldBreakSec)) out.violations.push('blackArts');
-    // 第137轮：敌人积极性参数（名额轮换 / 主动普攻 / 压力值）自洽
+    // 第137/138轮：敌人积极性参数（远程游弋环带 / 主动普攻 / 压力值）自洽
     const _ai = AI;
-    if (!(_ai && _ai.slot && _ai.slot.hold > 1 && _ai.slot.hold <= 10 && _ai.slot.cd && _ai.slot.cd.min > 0 &&
-          _ai.slot.cd.min < _ai.slot.cd.max && _ai.slot.stepIn >= 130 && _ai.slot.stepIn <= TOKENS.hoverR &&
+    if (!(_ai && _ai.ranged && _ai.ranged.ring >= TOKENS.hoverR && _ai.ranged.ring <= 320 &&
+          _ai.ranged.band > 10 && _ai.ranged.band <= 100 && _ai.ranged.ring - _ai.ranged.band >= TOKENS.hoverR * 0.6 &&
+          _ai.ranged.orbit > 0 && _ai.ranged.orbit <= 1.2 && _ai.ranged.kite >= 1 && _ai.ranged.kite <= 2 && _ai.ranged.minSpd >= 20 &&
           _ai.strike && _ai.strike.wind > 0.15 && _ai.strike.wind <= 0.6 && _ai.strike.lunge > 0.05 && _ai.strike.lunge <= 0.5 &&
           _ai.strike.speed > 100 && _ai.strike.reach > 30 && _ai.strike.backoff >= 0 &&
           _ai.heat && _ai.heat.min < 0 && _ai.heat.max > 0 && _ai.heat.decay > 0 && _ai.heat.k > 0 && _ai.heat.k < 1 &&

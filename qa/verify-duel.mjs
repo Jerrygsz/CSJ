@@ -1,4 +1,4 @@
-// 对决节奏回归闸门（第129轮 P1 + 第130轮 P2 小怪红招 + 第131轮 P2余下/P3 + 第132轮 P4 三轮导演 + 第133轮 P4 收尾 + 第134轮 大衍自动应对 + 第135轮 红闪蓝弹黑躲 / 慢动作反应窗 / 连按惩罚与武技硬挡 + 第136轮 转正默认开启 + 第137轮 敌人战斗逻辑与积极性 · ?duel=1 灰度）
+// 对决节奏回归闸门（第129轮 P1 + 第130轮 P2 小怪红招 + 第131轮 P2余下/P3 + 第132轮 P4 三轮导演 + 第133轮 P4 收尾 + 第134轮 大衍自动应对 + 第135轮 红闪蓝弹黑躲 / 慢动作反应窗 / 连按惩罚与武技硬挡 + 第136轮 转正默认开启 + 第137轮 敌人战斗逻辑与积极性 + 第138轮 小怪不轮换（近战一拥而上 / 远程外围游弋）· ?duel=1 灰度）
 //
 // 验的东西（与 js/duel.js 数据层配套的 runtime 接线）：
 //   招生：Boss / 精英 / 同场强敌生成时挂上四色标记（b.duel.colors 与 kit.skills 同下标）；红牌小怪挂 e.duelRed
@@ -13,7 +13,7 @@
 //       （红弹 26% / 红突进 28% / 红冲撞 30% 气血）；红令牌全场同时只允许 1 个红 / 黑读条 + 全局间隔 3.2–5.0s；
 //   P2 余下：连段模板（lead 白 → coda 蓝 / 红，一套一套打）、黑光不排队独立起手、
 //       二阶段换牌（第一条白→蓝 / 第一条蓝→红）、弹反蓝削罩 18%、出蓝扣罩 4% / 出黑扣罩 10%、
-//       进攻名额（纯小怪 3 / 有精英或 Boss 2；无名额只在 180px 外圈游走）
+//       第138轮起小怪不轮换：近战一起压上碰撞（+ 白招突刺），远程（art.t=cast）在 195±45px 环带游弋放远程招
 //   P3：白招自动侧身（只认白；红 / 蓝 / 黑永不自动；纯走路不给无敌帧 / 不占闪身 CD；有输入立刻让位）
 //   P4：三轮导演（仅 ?duel=1 的 combat 图、单机）：R1 试手 3 小怪 + 1 精英（elites[0]）→ 清场 1.2s →
 //       R2 加压 4 小怪 + 1 精英（elites[1]；无则同精英 ×1.15）→ 清场 1.2s → 静场 2s「妖气逼近」→
@@ -35,6 +35,9 @@
 //       黑光「特定武技可硬挡」（装着护体剑盾 / 不朽金云 → 硬防不再清零煞气，只扣 50%，破防 0.6s / 1.0s；入门金光罩不算）；
 //       22 图三轮时长复核仍落在 133 轮目标带（无额外调平改动）；挂机 ×1/5 复核不变
 //   第136轮 转正：正式页面默认开启（不带任何后缀即决斗节奏）；?duel=0 回退旧节奏；QA 闸门统一带 ?test=1 —— 除显式 ?duel=1 外按旧节奏基线跑（守住 43 闸）。
+//   第137轮 敌人战斗逻辑与积极性（影之刃零）：白招突刺 / Boss·精英压力值 heat / 变招复读。
+//   第138轮 小怪不轮换：取消进攻名额与观战轮换 —— 近战一起积极压上碰撞玩家，远程在外围环带游弋放远程招；
+//       放招逻辑仍沿用第137轮（红牌红招令牌 + 全局间隔 / 白招突刺 / heat / 复读）。
 //   守门：?duel=0 或 ?test=1（未显式 ?duel=1）时全部关掉，旧节奏与在册 43 闸零影响（对照组实机验证）
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -108,8 +111,12 @@ ok(/const _p2 = !!\(b\.phase2 && b\.duel\._p2\);/.test(suFn) && /function duelCo
   'P2 余下：二阶段换牌（b.phase2 → b.duel._p2 的颜色与模板）');
 ok(/const _wc = \(\(_CJ && _CJ\.wardCut\) \|\| _N\.parry\.wardCut\) \* _ak;[\s\S]{0,160}duelWardCut\(pr\.src, _wc, _N\.break\.stun\)/.test(game) && /_col === 'black' \? _N\.black\.wardCost : _N\.blue\.wardCost/.test(game),
   'P2 余下：弹反蓝招削罩（第135轮 28%）；敌人出蓝 / 黑自扣罩 4% / 10%');
-ok(/function duelAssignSlots\(dt\)/.test(game) && /const _duelSlots = duelAssignSlots\(dt\);/.test(ueFn) && /if \(_duelSlots && !e\._slot\) \{/.test(ueFn),
-  'P2 余下：进攻名额（duelAssignSlots）+ 无名额小怪只在 180px 外圈游走');
+ok(/function duelRangedOrbit\(e, p, dt\)/.test(game) && /function trashCastWhite\(e, p, dt, PR\)/.test(game) &&
+   /const _dRanged = _duelOn && !e\.kit && !e\.coBoss && !e\.elite && isRangedTrash\(e\.type\);/.test(ueFn) &&
+   /duelRangedOrbit\(e, p, dt\);/.test(ueFn) && /trashCastWhite\(e, p, dt, PR\);/.test(ueFn),
+  '第138轮：小怪分职 —— 近战一起压上（碰撞 + 白招突刺），远程（isRangedTrash）外围环带游弋放招');
+ok(!/duelAssignSlots/.test(game) && !/duelSlotConsumed/.test(game) && !/e\._slot\b/.test(game) && !/_duelSlots/.test(game),
+  '第138轮：进攻名额轮换彻底移除（无 duelAssignSlots / duelSlotConsumed / _slot）');
 ok(/function duelWhiteThreats\(p\)/.test(game) && /function duelSideStep\(p, dt, idleInput\)/.test(game) && /const _sd = duelSideStep\(p, dt, dx === 0 && dy === 0\);/.test(game),
   'P3：白招自动侧身（duelWhiteThreats 只认白 + duelSideStep 接管无输入时的一小步）');
 ok(/if \(b\.dcol && b\.dcol !== 'white'\) continue;/.test(game) && /_sideMul > 0 \? _sideMul : 1/.test(game),
@@ -123,7 +130,7 @@ ok(/function duelTrashRedStart\(e\)/.test(game) && /function duelRedBlocked\(\) 
   'P2：小怪红招起手走 duelTrashRedStart + 红令牌 duelRedBlocked（红圈或全局间隔）');
 ok(/window\.DUEL\.trashColor\(type\) === 'red'/.test(game) && /e\.duelRed = true; e\.redPhase = ''; e\.redKind = _at;/.test(game),
   'P2：makeEnemy 只给 TRASH_RED 名单里带前摇（cast / dash / charge）的兵种挂红牌');
-ok(/if \(e\.duelRed && e\.redPhase\) \{/.test(ueFn) && /if \(e\.duelRed && !e\.kit\) \{/.test(ueFn) && /if \(art && art\.t === 'cast' && !e\.duelRed\) \{/.test(ueFn),
+ok(/if \(e\.duelRed && e\.redPhase\) \{/.test(ueFn) && /if \(e\.duelRed && !e\.kit\) \{/.test(ueFn) && /trashCastWhite\(e, p, dt, PR\);/.test(ueFn) && /if \(!\(art && art\.t === 'cast' && !e\.duelRed\)\) return;/.test(game),
   'P2：updateEnemies 接入红招状态机 / 冷却起手 / 红牌 cast 小怪不再打白弹');
 ok(/if \(!e\._redHit\) \{/.test(ueFn) && /hitPlayer\(e\._dashDmg \|\| e\.dmg, \{ n: \(e\.art && e\.art\.n\) \|\| '', dcol: 'red' \}, e\);/.test(ueFn),
   'P2：红突进 / 红冲撞单次命中（_redHit 防同一次冲刺连击）并带 dcol=red');
@@ -132,8 +139,8 @@ ok(/duelRedBlocked\(\)/.test(sbFn) && /duelRedBlocked\(\)/.test(suFn) && /if \(_
 ok(/bb\.dcol === 'red' \|\| bb\.dcol === 'black'/.test(game) && /if \(e\.duelRed && e\.redPhase === 'wind'\) \{/.test(game),
   'P2：红招弹体呼吸红晕 + 红牌小怪读条脚下红环');
 const duelSrc = fs.readFileSync(join(root, 'js/duel.js'), 'utf8');
-ok(/const VERSION = 'duel-20261229K';/.test(duelSrc) && /const TRASH = \{/.test(duelSrc) && /const AUTO = \{/.test(duelSrc) && /const ROUND = \{/.test(duelSrc) && /phase2Marks: phase2Marks/.test(duelSrc),
-  'js/duel.js：VERSION = duel-20261229K，含 TRASH 小怪红招 / AUTO 自动侧身 / ROUND 三轮导演 / phase2Marks 换牌参数');
+ok(/const VERSION = 'duel-20261229L';/.test(duelSrc) && /const TRASH = \{/.test(duelSrc) && /const AUTO = \{/.test(duelSrc) && /const ROUND = \{/.test(duelSrc) && /phase2Marks: phase2Marks/.test(duelSrc),
+  'js/duel.js：VERSION = duel-20261229L，含 TRASH 小怪红招 / AUTO 自动侧身 / ROUND 三轮导演 / phase2Marks 换牌参数');
 ok(/counter: \{[\s\S]*?riposteAtkMul: 3\.0[\s\S]*?counterMul: 1\.5[\s\S]*?mistime: \{[\s\S]*?dmgMul: 2\.0,[\s\S]*?capPct: 0\.75,[\s\S]*?shaPct: 0\.30,[\s\S]*?stun: 0\.70,/.test(duelSrc) &&
    /out\.violations\.push\('counter:red'\)/.test(duelSrc) && /out\.violations\.push\('counter:blue'\)/.test(duelSrc) && /out\.violations\.push\('mistime'\)/.test(duelSrc),
   '第135轮：DUEL.NUM.counter（红看破 / 蓝弹反 高风险高收益）+ NUM.mistime（×2.0 封顶 75% / 煞气 -30% / 硬直 0.70）+ audit 校验');
@@ -219,14 +226,13 @@ ok(/const _BA = _N135\.blackArts \|\| null;/.test(game) && /for \(const _aid of 
   '第135轮 135-C：黑光硬防读 blackArts —— 身上装着护体武技（p.skills）→ 煞气只扣 50% + 破防 0.6 / 1.0s + 飘字「武技 · 硬挡」');
 
 // —— 第137轮：敌人战斗逻辑与积极性（影之刃零：名额轮换 / 主攻白招突刺 / 压力值 / 变招复读）——
-ok(/const AI = \{/.test(duelSrc) && /slot: \{/.test(duelSrc) && /strike: \{/.test(duelSrc) && /heat: \{/.test(duelSrc) &&
-   /out\.violations\.push\('ai'\)/.test(duelSrc) && /AI: AI,/.test(duelSrc) && /const VERSION = 'duel-20261229K';/.test(duelSrc),
-  '第137轮：DUEL.AI（slot 名额轮换 / strike 白招突刺 / heat 压力值）+ audit 校验 + 版本 duel-20261229K');
-ok(/function duelAssignSlots\(dt\)/.test(game) && /e\._slotT >= S\.hold/.test(game) && /e\._slotCd = U\.rand\(S\.cd\.min, S\.cd\.max\)/.test(game) &&
-   /function duelSlotConsumed\(e\)/.test(game) && /duelSlotConsumed\(e\)/.test(game) && /e\._waitT = e\._slot \? 0 : \(e\._waitT \|\| 0\) \+ step/.test(game),
-  '第137轮：名额轮换（占槽 hold 4.5s / 命中后让位进观战冷却 / 排序：红牌优先 → 等得最久 → 最近）');
-ok(/function duelMobStrike\(e, p, dt\)/.test(game) && /e\._atkW = SK\.wind/.test(game) && /突刺/.test(game) && /const _stk = duelMobStrike\(e, p, dt\);/.test(game),
-  '第137轮：主攻小怪主动白招突刺（0.30s 前摇 → 0.16s 突进 → hitPlayer 白招，可侧身 / 可格挡）');
+ok(/const AI = \{/.test(duelSrc) && /ranged: \{/.test(duelSrc) && /ring: 195/.test(duelSrc) && /orbit: 0\.30/.test(duelSrc) &&
+   /strike: \{/.test(duelSrc) && /heat: \{/.test(duelSrc) &&
+   /out\.violations\.push\('ai'\)/.test(duelSrc) && /AI: AI,/.test(duelSrc) && /const VERSION = 'duel-20261229L';/.test(duelSrc),
+  '第137/138轮：DUEL.AI（ranged 远程游弋环带 / strike 白招突刺 / heat 压力值）+ audit 校验 + 版本 duel-20261229L');
+ok(/function duelMobStrike\(e, p, dt\)/.test(game) && /e\._atkW = SK\.wind/.test(game) && /突刺/.test(game) && /const _stk = duelMobStrike\(e, p, dt\);/.test(game) &&
+   /if \(_duelOn\) \{/.test(ueFn) && /if \(!e\.kit && !e\.ranged && G\.coopRole !== 'client'\) \{/.test(ueFn),
+  '第137/138轮：近战小怪主动白招突刺（0.30s 前摇 → 0.16s 突进 → hitPlayer 白招，每只近战都可出手）');
 ok(/function duelHeatAdd\(v\)/.test(game) && /function duelHeatK\(\)/.test(game) && /function duelBossCountered\(src\)/.test(game) &&
    /G\.duelHeat = 0;/.test(game) && /const _hk = duelOn\(\) \? duelHeatK\(\) : 1;/.test(game) && /变招复读/.test(game) &&
    /const spd = b\.spd \* mul \* bossPlanSpdMul\(b\) \* \(duelOn\(\) \? duelHeatK\(\) : 1\);/.test(game),
@@ -305,8 +311,9 @@ ok(A.tell && A.tell.tells.length === 1 && A.tell.tells[0].col === 'red' && A.tel
 ok(A.tell && A.tell.cdAfter === 0, '红招读条清零闪身 CD（原 1.5s → 0）', A.tell && A.tell.cdAfter);
 ok(A.tell && /必杀/.test(A.tell.texts) && !A.tell.err, '红招招名标「必杀」且无异常', A.tell && A.tell.texts);
 
-// 等真实主循环跑几帧，让 updateHUD → updateDuelHud 点亮「闪」圈与屏边泛红
-await page.waitForTimeout(130);
+// 等真实主循环跑几帧，让 updateHUD → updateDuelHud 点亮「闪」圈与屏边泛红（轮询等 .on，避免机器忙时 130ms 没跑出一帧）
+await page.waitForFunction(() => { const e = document.getElementById('duelDodge'); return !!(e && e.classList.contains('on')); }, null, { timeout: 1200 }).catch(() => {});
+await page.waitForTimeout(60);
 const dom = await page.evaluate(() => {
   const el = document.getElementById('duelDodge'), ed = document.getElementById('duelRedEdge');
   const r = el ? el.getBoundingClientRect() : null;
@@ -632,8 +639,8 @@ const T = await page.evaluate(() => {
   return out;
 });
 
-ok(T.cfg && T.cfg.version === 'duel-20261229K' && T.cfg.tele >= 0.8 && T.cfg.teleMin >= 0.8 && T.cfg.pct.cast > 0.2 && T.cfg.gap.min >= 3,
-  'P2：DUEL.TRASH 参数就位（duel-20261229K / 读条 0.86s / 红伤 26–30% / 全局间隔 3.2–5.0s）', T.cfg);
+ok(T.cfg && T.cfg.version === 'duel-20261229L' && T.cfg.tele >= 0.8 && T.cfg.teleMin >= 0.8 && T.cfg.pct.cast > 0.2 && T.cfg.gap.min >= 3,
+  'P2：DUEL.TRASH 参数就位（duel-20261229L / 读条 0.86s / 红伤 26–30% / 全局间隔 3.2–5.0s）', T.cfg);
 ok(T.cast.mark.has && T.cast.mark.kind === 'cast' && T.cast.mark.redT >= 4 && T.cast.mark.redT <= 9,
   'P2 招生：cast 红牌小怪（kui2 灵光炮）出生即带红牌 + 首招延迟 4.5–8.5s', T.cast.mark);
 ok(T.cast.wind.phase === 'wind' && near(T.cast.wind.wind, 0.86, 0.03) && T.cast.wind.tellN === 1 && T.cast.wind.col === 'red' &&
@@ -708,7 +715,7 @@ const M = await page.evaluate(() => {
   }
   const DM = window.DUEL;
   out.cfg = { v: DM.VERSION, auto: DM.AUTO ? DM.AUTO.dodge : null, blue: DM.NUM.blue, black: DM.NUM.black,
-    slots: DM.TOKENS.attackSlots, hoverR: DM.TOKENS.hoverR, stepGap: DM.SEQ.stepGap, blackCd: DM.SEQ.blackCd, parryCut: DM.NUM.parry.wardCut };
+    ranged: DM.AI ? DM.AI.ranged : null, hoverR: DM.TOKENS.hoverR, stepGap: DM.SEQ.stepGap, blackCd: DM.SEQ.blackCd, parryCut: DM.NUM.parry.wardCut };
 
   // C1：连段模板 lead → coda（白 → 红）
   setupBoss();
@@ -817,23 +824,24 @@ const M = await page.evaluate(() => {
     out.wardCost = { blueWind, blueCast, blackWind, blackCast, err: F.lastError().err };
   }
 
-  // C6：进攻名额（纯小怪 3；有精英 2；无名额只在 180px 外圈游走）
+  // C6：第138轮 小怪不轮换 —— 近战一起压上贴身，远程在外围环带游弋（放招见 R9）
   {
     const pl = arena();
-    for (let i = 0; i < 6; i++) F.spawnNear(Math.cos(i * 1.05) * 110, Math.sin(i * 1.05) * 110, 'wolf', false, 50);
-    for (let i = 0; i < 3; i++) F.spawnNear(Math.cos(i * 2.1) * 130, Math.sin(i * 2.1) * 130, 'kui2', false, 50);
+    const melee = [], shooters = [];
+    for (let i = 0; i < 6; i++) { F.spawnNear(Math.cos(i * 1.05) * 110, Math.sin(i * 1.05) * 110, 'wolf', false, 50); melee.push(G.enemies[G.enemies.length - 1]); }
+    for (let i = 0; i < 3; i++) { F.spawnNear(Math.cos(i * 2.1) * 130, Math.sin(i * 2.1) * 130, 'kui2', false, 50); shooters.push(G.enemies[G.enemies.length - 1]); }
     for (const e of G.enemies) { e.maxhp = e.hp = 1e9; e.spd = 60; e.dmg = 0; if (e.duelRed) e.redT = 99; }
     F.tickFrames(1, 0.01);
-    const s1 = { n: G.enemies.length, slots: G.enemies.filter(e => e._slot).length,
-      redSlots: G.enemies.filter(e => e._slot && e.duelRed).length, whiteSlots: G.enemies.filter(e => e._slot && !e.duelRed).length };
+    const s1 = { n: G.enemies.length, slots: G.enemies.filter(e => e._slot).length };
     F.tickFrames(150, 0.01);
-    const ds = G.enemies.map(e => ({ d: Math.round(Math.hypot(e.x - pl.x, e.y - pl.y)), slot: !!e._slot }));
-    const noSlot = ds.filter(x => !x.slot).map(x => x.d);
-    const whiteMin = noSlot.length ? Math.min.apply(null, noSlot) : -1;
+    const distTo = (e) => Math.round(Math.hypot(e.x - pl.x, e.y - pl.y));
+    const md = melee.map(distTo), rd = shooters.map(distTo);
+    const s1d = { meleeMax: Math.max.apply(null, md), meleeMin: Math.min.apply(null, md), rangedMin: Math.min.apply(null, rd),
+      rangedMax: Math.max.apply(null, rd), slots: G.enemies.filter(e => e._slot).length, rangedTrash: F.duel().rangedTrash };
     F.elite(0);
     F.tickFrames(1, 0.01);
     const s2 = { slots: G.enemies.filter(e => e._slot).length, hasKit: G.enemies.some(e => e && e.kit) };
-    out.slots = { s1, whiteMin, s2, err: F.lastError().err };
+    out.slots = { s1, s1d, s2, err: F.lastError().err };
   }
 
   // C7：白招自动侧身（只认白；纯走路不给无敌帧 / 不占闪身 CD；长按护让位）
@@ -859,8 +867,9 @@ const M = await page.evaluate(() => {
   return out;
 });
 
-ok(M.cfg.v === 'duel-20261229K' && M.cfg.auto && M.cfg.auto.dist >= 46 && M.cfg.auto.dist <= 60 && M.cfg.auto.cd >= 1.3 && M.cfg.slots.squad === 3 && M.cfg.slots.withElite === 2 && M.cfg.hoverR >= 170,
-  'P2 余下 / P3 参数就位（duel-20261229K：侧身 52px / CD 1.4s / 名额 3–2 / 外圈 180px）', M.cfg);
+ok(M.cfg.v === 'duel-20261229L' && M.cfg.auto && M.cfg.auto.dist >= 46 && M.cfg.auto.dist <= 60 && M.cfg.auto.cd >= 1.3 &&
+   M.cfg.ranged && M.cfg.ranged.ring === 195 && M.cfg.ranged.band === 45 && M.cfg.ranged.orbit === 0.3 && M.cfg.hoverR >= 170,
+  'P2 余下 / P3 参数就位（duel-20261229L：侧身 52px / CD 1.4s / 远程游弋环 195±45 / 外圈 180px）', M.cfg);
 ok(M.combo && M.combo.p1 && M.combo.p1.n === M.combo.want1 && M.combo.p1.col === 'white',
   '连段模板：第一段是 lead 白招（按前摇起手）', M.combo && M.combo.p1);
 ok(M.combo && M.combo.mid.i === 1 && M.combo.mid.pending === null && M.combo.mid.t > 0.1 && M.combo.mid.t <= 0.5,
@@ -891,10 +900,13 @@ ok(M.wardCost && near(M.wardCost.blueCast.wardFrac, 0.96, 0.005) && M.wardCost.b
 ok(M.wardCost && M.wardCost.blackWind.n === '神识夺舍' && M.wardCost.blackWind.tellCol === 'black' && M.wardCost.blackWind.tellColor === '#b878ff' &&
    M.wardCost.blackWind.tele >= 0.78 && near(M.wardCost.blackCast.wardFrac, 0.90, 0.005) && M.wardCost.err === '',
   '黑光独立起手：紫黑圈 #b878ff（前摇 ≥0.8s）+ 出黑自扣 10% 罩', M.wardCost);
-ok(M.slots && M.slots.s1.n === 9 && M.slots.s1.slots === 3 && M.slots.s1.redSlots === 3 && M.slots.s1.whiteSlots === 0,
-  '进攻名额：9 只小怪同场只有 3 只进攻态，红牌 3 只全部优先拿名额', M.slots && M.slots.s1);
-ok(M.slots && M.slots.whiteMin >= 150, '无名额小怪只在 180px 外圈游走（1.5s 后仍 ≥150px 不贴身）', M.slots && M.slots.whiteMin);
-ok(M.slots && M.slots.s2.slots === 2 && M.slots.s2.hasKit && M.slots.err === '', '有精英在场时进攻名额降到 2', M.slots && M.slots.s2);
+ok(M.slots && M.slots.s1.n === 9 && M.slots.s1.slots === 0 && M.slots.s1d.slots === 0 && M.slots.s1d.rangedTrash === 3 &&
+   M.slots.s1d.meleeMax <= 60 && M.slots.s1d.meleeMin >= 0,
+  '第138轮 小怪不轮换：9 只小怪同场无进攻名额，6 只近战 1.5s 内一起压到贴身（≤60px）', M.slots && M.slots.s1d);
+ok(M.slots && M.slots.s1d.rangedMin >= 150 && M.slots.s1d.rangedMax <= 250,
+  '第138轮 远程小怪外围游弋：3 只 cast 小怪留在 150–250px 环带（不贴身）', M.slots && M.slots.s1d);
+ok(M.slots && M.slots.s2.slots === 0 && M.slots.s2.hasKit && M.slots.err === '',
+  '第138轮 有精英在场也不缩名额：照旧近战压上 / 远程游弋', M.slots && M.slots.s2);
 ok(M.sideW && M.sideW.moved >= 20 && M.sideW.moved <= 80 && M.sideW.iv === 0 && M.sideW.dashAtSame && M.sideW.dashCd === 0 &&
    M.sideW.readyAt > 0 && M.sideW.hp === 100000 && M.sideW.err === '',
   'P3 自动侧身：白弹逼近 → 无输入自动侧移 46–60px 躲开（纯走路：无敌帧 0 / 不占闪身 CD / 不掉血）', M.sideW);
@@ -1558,8 +1570,8 @@ ok(R8.lastSet === true && R8.afterReset.last === null && R8.afterReset.winMul ==
 ok(page8Errs.length === 0 && R8.err === '' && R8.state === 'play',
   '?duel=1 第 8 页（连按惩罚）零未捕获异常', { page8Errs: page8Errs.slice(0, 2), err: R8.err });
 
-// ================= 第137轮 敌人战斗逻辑与积极性（影之刃零：名额轮换 / 白招突刺 / 压力值 / 变招复读）=================
-console.log('\n== 第137轮 敌人战斗逻辑与积极性（名额轮换 / 主动突刺 / 压力值 / 复读）==');
+// ================= 第137轮 敌人战斗逻辑与积极性（白招突刺 / 压力值 / 变招复读）+ 第138轮 小怪不轮换 =================
+console.log('\n== 第137/138轮 敌人战斗逻辑与积极性（不轮换 · 近战压上 / 远程游弋 / 压力值 / 复读）==');
 const page9 = await browser.newPage({ viewport: { width: 390, height: 844 } });
 const page9Errs = [];
 page9.on('pageerror', e => page9Errs.push(String(e)));
@@ -1588,7 +1600,7 @@ const R9 = await page9.evaluate(() => {
   if (b) { b.spd = 60; b.hp = b.maxhp = 1e9; }
   out.state = G.state;
   const AI = window.DUEL.AI;
-  out.ai = { hold: AI.slot.hold, cdMin: AI.slot.cd.min, cdMax: AI.slot.cd.max, stepIn: AI.slot.stepIn,
+  out.ai = { rRing: AI.ranged.ring, rBand: AI.ranged.band, rOrbit: AI.ranged.orbit, rKite: AI.ranged.kite, rMinSpd: AI.ranged.minSpd,
     stCdMin: AI.strike.cd.min, stCdMax: AI.strike.cd.max, wind: AI.strike.wind, lunge: AI.strike.lunge, speed: AI.strike.speed,
     reach: AI.strike.reach, backoff: AI.strike.backoff, hMin: AI.heat.min, hMax: AI.heat.max, decay: AI.heat.decay,
     ev: Object.assign({}, AI.heat.ev), k: AI.heat.k, rChance: AI.heat.repeat.chance, rCdMul: AI.heat.repeat.cdMul };
@@ -1665,49 +1677,54 @@ const R9 = await page9.evaluate(() => {
   R.chance = oldCh;
   out.repeat = { cd1: rep1.cd, lastId1: rep1.lastId, txt: /变招复读/.test(repTxt), cd2: rep2.cd, state: G.state };
 
-  // 5) 名额轮换 + 观战者试探逼近
+  // 5) 第138轮：小怪不轮换 —— 3 只近战一起积极压上（无进攻名额，全部贴身）
   p = enter();
   G.boss = null; G.bossActive = false; G.bossSpawned = true;
-  const mk = (dx, dy, type) => {
+  const mk = (dx, dy, type, spd, dmg) => {
     F.spawnNear(dx, dy, type, false, 50);
     const e = G.enemies[G.enemies.length - 1];
-    e.maxhp = e.hp = 1e9; e.spd = 0; e.dmg = 0; if (e.duelRed) e.redT = 999;
+    e.maxhp = e.hp = 1e9; e.spd = spd == null ? 0 : spd; e.dmg = dmg == null ? 0 : dmg; if (e.duelRed) e.redT = 999;
     return e;
   };
-  for (let i = 0; i < 6; i++) mk(Math.cos(i * 1.05) * 110, Math.sin(i * 1.05) * 110, 'wolf');
-  for (let i = 0; i < 3; i++) mk(Math.cos(i * 2.1) * 130, Math.sin(i * 2.1) * 130, 'kui2');
-  const snap = () => ({
-    slots: G.enemies.filter(e => e._slot).length,
-    redSlots: G.enemies.filter(e => e._slot && e.duelRed).length,
-    whiteSlots: G.enemies.filter(e => e._slot && !e.duelRed).length,
-    cdPos: G.enemies.filter(e => e._slotCd > 0).length,
-    slotT: G.enemies.filter(e => e._slot).map(e => +(e._slotT || 0).toFixed(2)),
-    whiteCds: G.enemies.filter(e => e.duelRed && e._slotCd > 0).map(e => +e._slotCd.toFixed(2))
-  });
-  F.tickFrames(1, 0.01);
-  const s0 = snap();
-  F.tickFrames(100, 0.05);   // 5s > hold 4.5s
-  const s1 = snap();
-  out.slots = { s0: s0, s1: s1 };
+  // 单帧循环并清掉主角法宝给怪挂的硬直（法宝自动开火会 stun，干扰小怪走位 / 突刺时序的测量）
+  const tickClear = (n, dt, list) => { for (let i = 0; i < n; i++) { for (const e of list) if (e && e.stunT > 0) e.stunT = 0; F.tickFrames(1, dt); } };
+  const mts = [mk(260, 0, 'wolf', 80), mk(-260, 0, 'wolf', 80), mk(0, -260, 'wolf', 80)];
+  const mt0 = mts.map(e => Math.round(Math.hypot(e.x - p.x, e.y - p.y)));
+  tickClear(1, 0.01, mts);
+  const s0 = { slots: G.enemies.filter(e => e._slot).length, rangedTrash: F.duel().rangedTrash };
+  tickClear(300, 0.01, mts);   // 3s
+  const mt1 = mts.map(e => Math.round(Math.hypot(e.x - p.x, e.y - p.y)));
+  const s1 = { slots: G.enemies.filter(e => e._slot).length };
+  out.zerg = { d0: mt0, d1: mt1, s0: s0, s1: s1, err: F.lastError().err };
 
-  // 6) 主攻小怪主动普攻（白招突刺）：前摇 0.30s 站定 → 0.16s 突进命中 → 让位进观战冷却
-  G.enemies.length = 0; G.tells.length = 0; G.texts.length = 0;
+  // 6) 远程小怪（非红牌 cast：冷焰宗执事 lh_baishi）在外围环带游弋 + 远程白招造成伤害
+  G.enemies.length = 0; G.ebullets.length = 0; G.tells.length = 0; G.texts.length = 0;
   p.hp = p.maxhp = 100000; p.iv = 0;
-  const e1 = mk(70, 0, 'wolf'); e1.spd = 0; e1.dmg = 500; e1._atkT = 0;
-  F.tickFrames(1, 0.01);
-  const wind = { slot: !!e1._slot, w: +(e1._atkW || 0).toFixed(2), hp: Math.round(p.hp), txt: /突刺/.test(G.texts.map(t => t.text || '').join('|')) };
-  F.tickFrames(40, 0.01);
-  const hit = { w: +(e1._atkW || 0).toFixed(2), slot: !!e1._slot, cd: +(e1._slotCd || 0).toFixed(2), taken: 100000 - Math.round(p.hp), atkT: +(e1._atkT || 0).toFixed(2) };
-  out.strike = { wind: wind, hit: hit };
+  const rs = [mk(70, 0, 'lh_baishi', 60, 5000), mk(-70, 0, 'lh_baishi', 60, 5000)];
+  const rd0 = rs.map(e => Math.round(Math.hypot(e.x - p.x, e.y - p.y)));
+  rs.forEach(e => { e.castT = 9999; });   // 先不发射，单测退到环带
+  tickClear(300, 0.01, rs);   // 3s
+  const rd1 = rs.map(e => Math.round(Math.hypot(e.x - p.x, e.y - p.y)));
+  const noContact = Math.round(p.hp) === 100000;
+  const r1 = rs[0]; G.ebullets.length = 0; G.tells.length = 0; p.rootT = 99; r1.castT = 0.02;   // 定身：让白招自动侧身让位，测站桩吃白弹
+  const hp0 = p.hp; let shot = null, shotsN = 0;
+  for (let i = 0; i < 300 && p.hp >= hp0; i++) {
+    tickClear(1, 0.01, rs);
+    if (!shot && G.ebullets.length) { shot = G.ebullets[0]; shotsN = G.ebullets.length; }
+  }
+  out.ranged = { d0: rd0, d1: rd1, noContact: noContact, taken: Math.round(hp0 - p.hp), shots: shotsN,
+    dcol: shot ? (shot.dcol || '') : 'none', err: F.lastError().err };
 
-  // 7) 观战者试探逼近（外圈 180px → stepIn 156px，不许切进圈内）
-  G.enemies.length = 0; G.tells.length = 0; G.texts.length = 0; p.hp = p.maxhp = 100000; p.iv = 0;
-  const blk = [mk(70, 0, 'wolf'), mk(-70, 0, 'wolf'), mk(0, 70, 'wolf')];
-  const e2 = mk(300, 0, 'wolf'); e2.spd = 60; e2.dmg = 0;
-  const d0 = Math.round(Math.hypot(e2.x - p.x, e2.y - p.y));
-  F.tickFrames(70, 0.05);   // 3.5s < hold 4.5s：e2 仍无名额（3 只近身占槽）
-  const d1 = Math.round(Math.hypot(e2.x - p.x, e2.y - p.y));
-  out.approach = { d0: d0, d1: d1, slot: !!e2._slot, blockers: blk.filter(e => e._slot).length };
+  // 7) 白招突刺（第137轮逻辑，第138轮起每只近战都可出手）：0.30s 站定前摇 → 0.16s 突进 → 命中 500 白招
+  G.enemies.length = 0; G.tells.length = 0; G.texts.length = 0; G.ebullets.length = 0;
+  p.hp = p.maxhp = 100000; p.iv = 0;
+  p.rootT = 0;
+  const e1 = mk(70, 0, 'wolf', 0, 500); e1._atkT = 0;
+  tickClear(1, 0.01, [e1]);
+  const wind = { w: +(e1._atkW || 0).toFixed(2), hp: Math.round(p.hp), txt: /突刺/.test(G.texts.map(t => t.text || '').join('|')) };
+  tickClear(45, 0.01, [e1]);
+  const hit = { w: +(e1._atkW || 0).toFixed(2), taken: 100000 - Math.round(p.hp), atkT: +(e1._atkT || 0).toFixed(2), slotKey: e1._slot !== undefined };
+  out.strike = { wind: wind, hit: hit };
 
   // 8) 复位：resetRun 清掉压力值
   F.duelHeat(55);
@@ -1717,11 +1734,11 @@ const R9 = await page9.evaluate(() => {
   out.err = F.lastError().err;
   return out;
 });
-ok(R9.ai && R9.ai.hold === 4.5 && R9.ai.cdMin === 3.0 && R9.ai.cdMax === 5.4 && R9.ai.stepIn === 156 &&
+ok(R9.ai && R9.ai.rRing === 195 && R9.ai.rBand === 45 && R9.ai.rOrbit === 0.30 && R9.ai.rKite === 1.15 && R9.ai.rMinSpd === 48 &&
    R9.ai.wind === 0.30 && R9.ai.lunge === 0.16 && R9.ai.speed === 520 && R9.ai.reach === 92 && R9.ai.backoff === 0.55 &&
    R9.ai.hMin === -100 && R9.ai.hMax === 100 && R9.ai.decay === 3 && R9.ai.k === 0.25 && R9.ai.rChance === 0.35 && R9.ai.rCdMul === 0.55 &&
    R9.auditOk === true,
-  '第137轮：DUEL.AI 参数就位（占槽 4.5s / 冷却 3.0–5.4s / 试探圈 156px / 突刺 0.30s·0.16s·520 / 压力 -100~100 · 3/s / k 0.25 / 复读 0.35·0.55）+ audit 通过', R9.ai);
+  '第137/138轮：DUEL.AI 参数就位（远程环带 195±45 · 绕速 0.30 · 后撤 ×1.15 · 保底 48 / 突刺 0.30s·0.16s·520 / 压力 -100~100 · 3/s / k 0.25 / 复读 0.35·0.55）+ audit 通过', R9.ai);
 ok(R9.ev.kanpo === -8 && R9.ev.parry === -12 && R9.ev.dodgeBlue === -5 && R9.ev.dodgeBlack === -5 &&
    R9.ev.guardBlue === 2 && R9.ev.guardBlack === 42 && R9.ev.hurtRed === 30 && R9.ev.hurtTap === 30 &&
    R9.ev.clampHi === 100 && R9.ev.clampLo === -100,
@@ -1733,16 +1750,15 @@ ok(R9.scale && R9.scale.nat0 > 0 && near(R9.scale.natRatio, 0.8, 0.012) && R9.sc
   '第137轮 压力值驱动积极性：heat 100 时自然选套冷却 ×0.8、黑招间隔 ×0.8、Boss 压进速度 ×1.25（heat -100 → ×0.75）', R9.scale);
 ok(R9.repeat && near(R9.repeat.cd1, 1.1, 0.02) && R9.repeat.lastId1 === '' && R9.repeat.txt === true && R9.repeat.cd2 === 2,
   '第137轮 变招复读：被弹反成功 → 下一套冷却 2.0→1.1（×0.55）+「变招复读」+ 允许同模板；1 秒内不连复读', R9.repeat);
-ok(R9.slots && R9.slots.s0.slots === 3 && R9.slots.s0.redSlots === 3 && R9.slots.s0.whiteSlots === 0 &&
-   R9.slots.s1.slots === 3 && R9.slots.s1.redSlots === 0 && R9.slots.s1.whiteSlots === 3 && R9.slots.s1.cdPos === 3 &&
-   R9.slots.s1.whiteCds.length === 3 && R9.slots.s1.whiteCds.every(v => v > 0 && v <= 5.4),
-  '第137轮 名额轮换：开局红牌 3 只占槽；占满 4.5s 后集体让位进观战冷却（3.0–5.4s）→ 白牌 3 只接槽', R9.slots);
-ok(R9.strike && R9.strike.wind.slot === true && R9.strike.wind.w === 0.3 && R9.strike.wind.hp === 100000 && R9.strike.wind.txt === true &&
-   R9.strike.hit.w === 0 && R9.strike.hit.slot === false && R9.strike.hit.cd >= 3.0 && R9.strike.hit.cd <= 5.4 &&
-   R9.strike.hit.taken === 500 && R9.strike.hit.atkT >= 1.8 && R9.strike.hit.atkT <= 3.0,
-  '第137轮 主攻小怪白招突刺：0.30s 前摇站定（出「突刺」白字、不伤人）→ 突进命中 500（白招）→ 命中后让位进观战冷却', R9.strike);
-ok(R9.approach && R9.approach.d0 === 300 && R9.approach.d1 >= 150 && R9.approach.d1 <= 172 && R9.approach.slot === false && R9.approach.blockers === 3,
-  '第137轮 观战者试探逼近：无名额者从 300px 压到 stepIn 156px 外圈（不切进 150px 内），不抢名额', R9.approach);
+ok(R9.zerg && R9.zerg.s0.slots === 0 && R9.zerg.s1.slots === 0 && R9.zerg.s0.rangedTrash === 0 &&
+   R9.zerg.d0.every(v => v >= 250) && R9.zerg.d1.every((v, i) => v <= 100 && v <= R9.zerg.d0[i] - 160),
+  '第138轮 小怪不轮换：3 只近战无进攻名额，3s 内从 260px 一起压到贴身（≤100px）', R9.zerg);
+ok(R9.ranged && R9.ranged.d0.every(v => v <= 80) && R9.ranged.d1.every(v => v >= 150 && v <= 250) && R9.ranged.noContact === true &&
+   R9.ranged.taken > 0 && R9.ranged.shots >= 1 && R9.ranged.dcol === '',
+  '第138轮 远程小怪：从 70px 退到 150–250px 环带游弋（不贴身碰撞）；白招远程命中造成伤害（dcol 空 = 白招）', R9.ranged);
+ok(R9.strike && R9.strike.wind.w === 0.3 && R9.strike.wind.hp === 100000 && R9.strike.wind.txt === true &&
+   R9.strike.hit.w === 0 && R9.strike.hit.taken === 500 && R9.strike.hit.atkT >= 1.8 && R9.strike.hit.atkT <= 3.0 && R9.strike.hit.slotKey === false,
+  '第137/138轮 近战白招突刺：0.30s 前摇站定（出「突刺」白字、不伤人）→ 突进命中 500（白招）→ 回冷却（无占槽/让位字段）', R9.strike);
 ok(R9.resetHeat === 0 && R9.stateEnd === 'play', '第137轮 复位：resetRun 清压力值（heat → 0）', { resetHeat: R9.resetHeat, stateEnd: R9.stateEnd });
 ok(page9Errs.length === 0 && R9.err === '' && R9.state === 'play',
   '?duel=1 第 9 页（敌人战斗逻辑与积极性）零未捕获异常', { page9Errs: page9Errs.slice(0, 2), err: R9.err, state: R9.state });
